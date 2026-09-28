@@ -28,7 +28,7 @@ class GemShopRepo(Repository[GemShopItem]):
     price but no item -- and `GemShopItem.sold` says which. They are still
     rows: a consumer that indexes the shop by position needs the grid whole,
     and the TypeScript export is one. What drops them is whatever is publishing
-    a page for a reader; `core/wiki/data_pages.gem_shop_rows` does.
+    a page for a reader; `core/wiki/subjects/gemshop.gem_shop_rows` does.
 
     Built in the grid's own order, so what this holds is the order the shop
     draws.

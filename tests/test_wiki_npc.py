@@ -11,7 +11,7 @@ import json
 from collections.abc import Callable
 from types import SimpleNamespace
 
-from idleonwikibot.core.wiki import data_pages, template
+from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.compare import Kind, classify, compare_page
 from idleonwikibot.core.wiki.npc import (
     FILLER,
@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.npc import (
 )
 from idleonwikibot.core.wiki.prose import Prose
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import item_source, item_uses, npc, quest
 from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_head import NpcHead
@@ -219,11 +220,11 @@ def test_an_npc_is_published_under_its_pages_title(extracted: Callable[[str], Ve
     # holds the name, and `D._Coral` the page `Dancing Coral`. Every row that
     # names an NPC links to it, so every row carries the page's title.
     source = Source.for_version(extracted("1.22"))
-    names = {row["name"] for row in data_pages.npc_rows(source)}
+    names = {row["name"] for row in npc.npc_rows(source)}
     assert {"Dog Bone (NPC)", "Dancing Coral"} <= names
     assert not {"Dog Bone", "D. Coral"} & names
-    assert {row["npc"] for row in data_pages.quest_rows(source)} >= {"Dog Bone (NPC)"}
-    sources = json.loads(data_pages.item_source_data(source, "1.22").text)["sources"]
+    assert {row["npc"] for row in quest.quest_rows(source)} >= {"Dog Bone (NPC)"}
+    sources = json.loads(item_source.item_source_data(source, "1.22").text)["sources"]
     assert "Dog Bone" not in {row.get("reference") for row in sources if row.get("kind") == "Quest"}
-    uses = json.loads(data_pages.item_uses_data(source, "1.22").text)["uses"]
+    uses = json.loads(item_uses.item_uses_data(source, "1.22").text)["uses"]
     assert not [row for row in uses if str(row.get("key")).startswith("Dog Bone: ")]

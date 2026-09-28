@@ -1,6 +1,8 @@
-"""Data pages for one subject each, beside the ones `data_pages` holds.
+"""The data pages, one module per ``Module:*/data.json`` page.
 
-Every module here builds one ``Module:*/data.json`` page as a
-:class:`~idleonwikibot.core.wiki.data_pages.DataPage`, and `data_pages.pages`
-lists it with the rest.
+Every module here builds exactly one page as a
+:class:`~idleonwikibot.core.wiki.subjects.shared.DataPage`, and
+`data_pages.BUILDERS` lists its builder. A subject too large for one file is a
+package that still builds one page (`caverns/`, `spelunking/`). What more than
+one subject uses is in :mod:`.shared`, which builds no page.
 """

@@ -17,22 +17,14 @@ import math
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.caverns.holes_info import (
-    ENHANCE_MAX,
-    holes_info,
-    number,
-    said,
-)
+from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
+from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
 from idleonwikibot.repos.world5.hole.cosmo_upgrade_repo import CosmoUpgradeRepo
+from idleonwikibot.repos.world5.hole.cove_upgrade_repo import CoveUpgradeRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
-
-#: `HolesBuildings` columns: name, the resource paid in, the flat price, the
-#: flag that the flat price applies, and the description.
-NAME, PAID_IN, PRICE, FLAT, DESCRIPTION = 0, 2, 3, 4, 5
-#: The rows of `HolesBuildings` in the order Kaipu lists them (``BuildCost``).
-SCHEMATIC_ORDER = 40
+from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
 
 #: The most schematics the game ever offers (``SchematicsAvailable``).
 MOST_SCHEMATICS = 105
@@ -70,15 +62,16 @@ def unlock_level(position: int) -> int | None:
     return level
 
 
-def build_cost(position: int, row: list[str]) -> float:
+def build_cost(position: int, building: HoleBuilding) -> float:
     """``BuildCost(t)`` for the schematic at display position ``t``, before discounts.
 
-    ``row`` is the `HolesBuildings` row shown there: column 4 ``"1"`` means the
-    price is column 3 as written; otherwise column 2 picks one of three curves.
+    ``building`` is the schematic shown there: where its flat cost applies the
+    price is that cost as written; otherwise the resource it is paid in picks
+    one of three curves.
     """
-    if str(row[FLAT]) == "1":
-        return float(row[PRICE])
-    tier = float(row[PAID_IN])
+    if building.flat_cost_applies:
+        return float(building.flat_cost)
+    tier = float(building.cost_resource)
     t = position
     if tier < 10:
         return float(50 * 1.28 ** (t + math.floor(t / 2.7)))
@@ -95,25 +88,21 @@ def schematic_rows(source: Source) -> list[dict[str, Any]]:
     ``position`` is the place in that order (``HolesInfo[40]``) and names the
     picture (``Schematic<position>``); ``level`` is the Kaipu level that offers
     it, None for a schematic past the most he offers. ``currency`` indexes the
-    Hole's resources (column 2 of the building).
-
-    Read from the sections rather than `HoleBuildingRepo`: the order is a list
-    of rows by position (``BuildCost`` reads ``HolesInfo[40][t]`` as the row at
-    ``t``), so the repository's ``display_order``, which pairs each row with
-    ``HolesInfo[40][row]``, is not the row's position.
+    Hole's resources. A building with no position is not offered.
     """
-    buildings = source.version.section("HolesBuildings")
-    order = holes_info(source)[SCHEMATIC_ORDER]
+    offered = [
+        one for one in source.repo(HoleBuildingRepo).as_list if one.position is not None
+    ]
     rows = []
-    for position, at in enumerate(order):
-        row = buildings[int(at)]
+    for one in sorted(offered, key=lambda one: one.position or 0):
+        position = one.position or 0
         rows.append({
             "position": position,
-            "name": said(row[NAME]),
+            "name": said(game(one.name)),
             "level": unlock_level(position),
-            "cost": round(build_cost(position, row)),
-            "currency": int(float(row[PAID_IN])),
-            "description": said(row[DESCRIPTION]),
+            "cost": round(build_cost(position, one)),
+            "currency": one.cost_resource,
+            "description": said(game(one.description)),
         })
     return rows
 
@@ -124,7 +113,6 @@ def majik_rows(source: Source) -> list[list[dict[str, Any]]]:
     ``maxLevel`` is one conjured level and ``EnhanceMaxLV`` enhanced ones.
     ``compounds`` is set where a level multiplies the bonus by that much.
     """
-    caps = holes_info(source)
     groups: list[list[dict[str, Any]]] = [[] for _ in MAJIKS_MADE]
     for upgrade in source.repo(CosmoUpgradeRepo).as_list:
         assert isinstance(upgrade, CosmoUpgrade)
@@ -134,7 +122,9 @@ def majik_rows(source: Source) -> list[list[dict[str, Any]]]:
         row: dict[str, Any] = {
             "name": said(upgrade.name),
             "perLevel": number(upgrade.bonus_per_level),
-            "maxLevel": 1 + int(caps[ENHANCE_MAX + group][index]),
+            "maxLevel": (
+                None if upgrade.enhance_max_level is None else 1 + upgrade.enhance_max_level
+            ),
             "description": said(upgrade.description),
         }
         if (group, index) in COMPOUNDING:
@@ -172,10 +162,6 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
     ]
 
 
-#: The Cove's upgrades in `RandoListo2`: names, descriptions, the bonus a
-#: level gives (``Cglunko_upgBon``) and the base of the cost curve
-#: (``Cglunko_upgCost``).
-COVE_NAMES, COVE_TEXT, COVE_BONUS, COVE_COST = 11, 12, 13, 14
 #: Upgrades on each of the Cove's two pages, Crystal then Jeweled.
 COVE_PAGE = 12
 #: The name the game gives a Cove upgrade it has not made.
@@ -191,19 +177,19 @@ def cove_rows(source: Source) -> list[dict[str, Any]]:
     item ``HoleGshape<shape>`` (the screen reads ``OptionsListAccount[654 +
     floor(i / 2) + 6p]``); ``shape`` is that item's name.
     """
-    lists = source.version.section("RandoListo2")
     rows = []
-    for at, name in enumerate(lists[COVE_NAMES]):
-        if name == UNMADE_COVE:
+    for one in source.repo(CoveUpgradeRepo).as_list:
+        if game(one.name) == UNMADE_COVE:
             continue
-        page, i = divmod(at, COVE_PAGE)
+        at, page = one.index, one.page
+        i = at % COVE_PAGE
         rows.append({
             "upgrade": at,
             "page": page,
-            "name": said(name),
-            "description": said(lists[COVE_TEXT][at]),
-            "perLevel": number(lists[COVE_BONUS][at]),
-            "costBase": number(lists[COVE_COST][at]),
+            "name": said(game(one.name)),
+            "description": said(game(one.description)),
+            "perLevel": number(one.bonus_per_level),
+            "costBase": number(one.cost_base),
             "costTimes": 5 if at % 2 == 1 else 1,
             "shape": source.item_name(f"HoleGshape{i // 2 + 6 * page}"),
         })

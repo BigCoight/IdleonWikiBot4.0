@@ -25,8 +25,8 @@ import json
 import math
 from typing import Any
 
-from idleonwikibot.core.wiki.data_pages import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = 20

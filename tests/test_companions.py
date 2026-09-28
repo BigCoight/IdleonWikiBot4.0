@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.wiki.data_pages import DataPage
+from idleonwikibot.core.wiki.subjects.shared import DataPage
 from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
 from idleonwikibot.models.misc.companion_odds import CompanionOdds
 from idleonwikibot.models.misc.companion_pool import CompanionPool
@@ -125,7 +125,7 @@ class TestThePagesThisProjectOwns:
         # 81 of the 175 rows carry the developer's own sentence saying they are
         # not in the game. Publishing those would put companions on the wiki
         # that nobody can obtain, and the wiki lists none of them either.
-        from idleonwikibot.core.wiki.data_pages import SHELVED
+        from idleonwikibot.core.wiki.subjects.companion import SHELVED
 
         assert SHELVED == "Not officially in the game and may never be"
 
@@ -134,7 +134,7 @@ class TestThePagesThisProjectOwns:
         # object so somebody opening the page reads it before the rows.
         import json
 
-        from idleonwikibot.core.wiki.data_pages import NOTICE, DataPage
+        from idleonwikibot.core.wiki.subjects.shared import NOTICE, DataPage
 
         payload = json.dumps({"_generated": {"notice": NOTICE}, "companions": []})
         assert "Do not edit it" in payload
@@ -146,8 +146,8 @@ class TestThePagesThisProjectOwns:
         # `Module:Companion/data.json` holds a colon and a slash, so
         # unlike every other page this project writes it cannot be named by its
         # file. The manifest is what carries the title instead.
-        from idleonwikibot.core.wiki.data_pages import DataPage
         from idleonwikibot.core.wiki.export import UNSAFE
+        from idleonwikibot.core.wiki.subjects.shared import DataPage
 
         page = DataPage(
             title="Module:Companion/data.json",

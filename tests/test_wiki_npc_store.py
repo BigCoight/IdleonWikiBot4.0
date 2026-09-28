@@ -1,6 +1,6 @@
 """The NPC, quest and dialogue rows reach their Cargo tables whole.
 
-Each row crosses three hand-written lists: the keys `data_pages` writes, the
+Each row crosses three hand-written lists: the keys the subject module writes, the
 `|param=` mapping in the store module, and the parameters the store template
 reads and the columns it declares. A key missing from any one of them is a
 column that stores nothing, with no error anywhere.
@@ -16,19 +16,20 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = ROOT / "wiki"
-BUILDERS = ROOT / "idleonwikibot" / "core" / "wiki" / "data_pages.py"
+SUBJECTS = ROOT / "idleonwikibot" / "core" / "wiki" / "subjects"
 
-#: Builder, the module that stores its rows, and the template it calls.
+#: Builder, the subject file holding it, the module that stores its rows, and
+#: the template it calls.
 TABLES = [
-    ("npc_rows", "Module_NPC.lua", "Template_NPCStore.wiki"),
-    ("quest_rows", "Module_Quest.lua", "Template_QuestStore.wiki"),
-    ("dialogue_rows", "Module_NPCDialogue.lua", "Template_DialogueStore.wiki"),
+    ("npc_rows", "npc.py", "Module_NPC.lua", "Template_NPCStore.wiki"),
+    ("quest_rows", "quest.py", "Module_Quest.lua", "Template_QuestStore.wiki"),
+    ("dialogue_rows", "npc_dialogue.py", "Module_NPCDialogue.lua", "Template_DialogueStore.wiki"),
 ]
 
 
-def row_keys(builder: str) -> set[str]:
+def row_keys(builder: str, subject: str) -> set[str]:
     """The string keys of the dict literals a builder appends as rows."""
-    tree = ast.parse(BUILDERS.read_text(encoding="utf-8"))
+    tree = ast.parse((SUBJECTS / subject).read_text(encoding="utf-8"))
     function = next(
         node for node in ast.walk(tree)
         if isinstance(node, ast.FunctionDef) and node.name == builder
@@ -60,17 +61,21 @@ def store(template: str) -> tuple[set[str], set[str], set[str]]:
     )
 
 
-@pytest.mark.parametrize(("builder", "module", "template"), TABLES)
-def test_every_row_key_is_passed_to_the_store(builder: str, module: str, template: str) -> None:
-    keys = row_keys(builder)
+@pytest.mark.parametrize(("builder", "subject", "module", "template"), TABLES)
+def test_every_row_key_is_passed_to_the_store(
+    builder: str, subject: str, module: str, template: str
+) -> None:
+    keys = row_keys(builder, subject)
     assert keys, f"no row keys found in {builder}"
     passed = set(module_mapping(module).values())
     assert keys - passed == set(), f"{module} does not pass {sorted(keys - passed)}"
     assert passed - keys == set(), f"{module} passes keys {builder} does not write"
 
 
-@pytest.mark.parametrize(("builder", "module", "template"), TABLES)
-def test_every_parameter_passed_is_stored(builder: str, module: str, template: str) -> None:
+@pytest.mark.parametrize(("builder", "subject", "module", "template"), TABLES)
+def test_every_parameter_passed_is_stored(
+    builder: str, subject: str, module: str, template: str
+) -> None:
     params = set(module_mapping(module))
     read, stored, declared = store(template)
     assert params - read == set(), f"{template} ignores {sorted(params - read)}"

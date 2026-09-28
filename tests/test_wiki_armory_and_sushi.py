@@ -15,8 +15,9 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.wiki import data_pages, handover
+from idleonwikibot.core.wiki import handover
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import royal_armory, shared, sushi_station
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import (
     SHELF_ORDER,
@@ -88,15 +89,15 @@ class TestTheArmorysShelves:
 
 class TestTheSushiSentence:
     def test_a_multiplier_is_written_with_two_decimals(self) -> None:
-        assert data_pages._multiplier(2) == "2.00"
-        assert data_pages._multiplier(1.3) == "1.30"
+        assert sushi_station._multiplier(2) == "2.00"
+        assert sushi_station._multiplier(1.3) == "1.30"
 
     def test_both_marks_are_filled_from_the_bonus(self) -> None:
         text = "}x multiplier, and {% more"
-        assert data_pages._sushi_unlock(text, 100) == "2.00x multiplier, and 100% more"
+        assert sushi_station._sushi_unlock(text, 100) == "2.00x multiplier, and 100% more"
 
     def test_the_research_level_follows_the_game(self) -> None:
-        levels = [data_pages._sushi_research_level(slot) for slot in range(6)]
+        levels = [sushi_station._sushi_research_level(slot) for slot in range(6)]
         assert levels == [1, 6, 11, 15, 19, 21]
 
 
@@ -109,7 +110,7 @@ class TestOnTheLatestBuild:
 
     def test_the_armory_is_drawn_in_research_43s_order(self, source: Source) -> None:
         order = [int(one) for one in source.version.section("Research")[SHELF_ORDER]]
-        rows = data_pages.royal_armory_rows(source)
+        rows = royal_armory.royal_armory_rows(source)
         shelved = [row["row"] for row in rows if row["shelf"] is not None]
         assert shelved == order
         assert len(shelved) == 69
@@ -117,7 +118,7 @@ class TestOnTheLatestBuild:
     def test_the_fourteen_off_the_list_are_published_without_a_shelf(
         self, source: Source
     ) -> None:
-        rows = data_pages.royal_armory_rows(source)
+        rows = royal_armory.royal_armory_rows(source)
         loose = [row for row in rows if row["shelf"] is None]
         assert len(loose) == 14
         assert all(row["resource"] is None and row["requires"] is None for row in loose)
@@ -125,7 +126,7 @@ class TestOnTheLatestBuild:
     def test_the_first_shelf_is_the_one_the_game_opens_first(
         self, source: Source
     ) -> None:
-        first = data_pages.royal_armory_rows(source)[0]
+        first = royal_armory.royal_armory_rows(source)[0]
         assert (first["shelf"], first["name"]) == (1, "Collect Resources Tool")
         assert (first["resource"], first["requires"]) == (0, 0)
 
@@ -133,7 +134,7 @@ class TestOnTheLatestBuild:
         order = [
             int(one) for one in source.version.section("Research")[UPGRADE_ORDER]
         ]
-        rows = data_pages.sushi_upgrade_rows(source)
+        rows = sushi_station.sushi_upgrade_rows(source)
         assert [row["row"] for row in rows] == order
 
     def test_the_sushi_past_the_category_list_take_the_first_type(
@@ -191,29 +192,29 @@ class TestThePrices:
     def test_a_price_is_whole_above_a_hundred_and_to_the_cent_below(self) -> None:
         from fractions import Fraction
 
-        assert data_pages._price(Fraction(2051)) == "2051"
-        assert data_pages._price(Fraction(1049, 100)) == "10.49"
-        assert data_pages._price(Fraction(205, 2)) == "103"
-        assert data_pages._price(Fraction(8)) == "8"
+        assert shared.price(Fraction(2051)) == "2051"
+        assert shared.price(Fraction(1049, 100)) == "10.49"
+        assert shared.price(Fraction(205, 2)) == "103"
+        assert shared.price(Fraction(8)) == "8"
 
     def test_a_geometric_run_sums_every_level(self) -> None:
         from fractions import Fraction
 
-        assert data_pages._geometric(Fraction(2), Fraction(3), 3) == 2 + 6 + 18
-        assert data_pages._geometric(Fraction(5), Fraction(1), 4) == 20
+        assert shared.geometric(Fraction(2), Fraction(3), 3) == 2 + 6 + 18
+        assert shared.geometric(Fraction(5), Fraction(1), 4) == 20
 
     def test_the_first_station_prices_follow_the_game(self) -> None:
-        firsts = [data_pages._sushi_costs(slot, 0, 1.1, 1)[0] for slot in range(6)]
+        firsts = [sushi_station._sushi_costs(slot, 0, 1.1, 1)[0] for slot in range(6)]
         assert firsts == ["5", "6", "8", "12", "18", "42.25"]
 
     def test_a_station_upgrade_nobody_can_buy_has_no_price(self) -> None:
-        assert data_pages._sushi_costs(45, 0, 1.1, 0) == (None, None)
+        assert sushi_station._sushi_costs(45, 0, 1.1, 0) == (None, None)
 
 
 def test_the_armorys_flat_opening_prices_are_applied(
     extracted: Callable[[str], Version],
 ) -> None:
-    rows = data_pages.royal_armory_rows(Source.for_version(extracted("1.22")))
+    rows = royal_armory.royal_armory_rows(Source.for_version(extracted("1.22")))
     by_name = {row["name"]: row for row in rows}
     assert by_name["Royal Talent Points I"]["firstCost"] == "2"
     assert by_name["Solo Militia Status"]["firstCost"] == "3"

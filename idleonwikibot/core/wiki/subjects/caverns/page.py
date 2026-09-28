@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 
-from idleonwikibot.core.wiki.data_pages import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns import (
     buff_caverns,
@@ -15,6 +14,7 @@ from idleonwikibot.core.wiki.subjects.caverns import (
 from idleonwikibot.core.wiki.subjects.caverns.layers import MOST_LAYER, layer_rows
 from idleonwikibot.core.wiki.subjects.caverns.scaling import grid_rows
 from idleonwikibot.core.wiki.subjects.caverns.villagers import MOST_LEVEL, villager_rows
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 
 
 def caverns_data(source: Source, version: str) -> DataPage:
