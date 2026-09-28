@@ -13,6 +13,7 @@ out, so the sandbox stores nothing.
 
     python .claude/scratch/stage1_all.py OUT_DIR            dry run: writes the plan and the pages to OUT_DIR
     python .claude/scratch/stage1_all.py OUT_DIR --go       creates and edits, then verifies
+    ... --only=Orion,Poppy                                   only the titles containing one of the words
 """
 
 from __future__ import annotations
@@ -210,6 +211,10 @@ def main() -> None:
         else:
             diff = "".join(difflib.unified_diff(current.splitlines(True), text.splitlines(True), title, title + " (new)"))
             plan.append(("edit", title, text, model, rev["revid"], diff))
+    only = next((arg.split("=", 1)[1].split(",") for arg in sys.argv if arg.startswith("--only=")), None)
+    if only:
+        plan = [one for one in plan if any(word in one[1] for word in only)]
+        sandboxes = [box for box in sandboxes if any(word in box for word in only)]
     lines = []
     for kind, title, text, _model, revid, diff in plan:
         lines.append(f"{kind:6} {len(text.encode()):9,} bytes  {title}" + (f"  (rev {revid})" if revid else ""))
