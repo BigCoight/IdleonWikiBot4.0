@@ -1,0 +1,32 @@
+<noinclude>
+An editor's note on Sailing's islands, artifacts or captains tables, kept on
+[[Data:Sailing Notes]].
+
+'''This is the editable half of the arrangement.''' IdleonWikiBot publishes what
+the game says (the islands, the artifacts and their forms, the captain bonuses)
+to [[Module:SailingShips/data.json]]. Anything the game does not say belongs
+here.
+
+This template stores nothing. [[Module:SailingShips]] reads the notes page's
+text through [[Module:Notes]], so saving the notes page updates every table
+that draws the row.
+
+=== Usage ===
+<pre>{{SailingNote|Captains|after|display=The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance}}
+{{SailingNote|Artifacts|Moai Head|note=Depends on the Shrine World Tour lab node.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The table: <code>Islands</code>, <code>Artifacts</code> or <code>Captains</code>. Required.
+|-
+| <code>2</code> || The row: an island's or artifact's name as the game spells it; a captain bonus's number (0 to 4), or <code>after</code> for a row under the captains table. Required.
+|-
+| <code>display</code> || Shown instead of the game's text: the island's name, the artifact's main bonus, the captain bonus's effect, or the row under the table.
+|-
+| <code>note</code> || Artifacts only: a remark shown after the main bonus.
+|}
+</noinclude><includeonly>
+|-
+| {{{1|}}} || {{{2|}}} || {{{display|}}} || {{{note|}}}</includeonly>

@@ -88,6 +88,10 @@
   "title": "Data:Royal Armory"
  },
  {
+  "file": "Data_Sailing_Notes.wiki",
+  "title": "Data:Sailing Notes"
+ },
+ {
   "file": "Data_Skill_Mastery_Notes.wiki",
   "title": "Data:Skill Mastery Notes"
  },
@@ -518,6 +522,10 @@
  {
   "file": "Template_RoyalArmoryTable.wiki",
   "title": "Template:RoyalArmoryTable"
+ },
+ {
+  "file": "Template_SailingNote.wiki",
+  "title": "Template:SailingNote"
  },
  {
   "file": "Template_SetTable.wiki",
