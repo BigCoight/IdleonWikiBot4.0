@@ -17,6 +17,8 @@ the game spells it), and each column to show your own text in. See
 The tables and their columns:
 * <code>upgrades</code>: row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>effect</code>
 * <code>tarUpgrades</code>: row = the Tar Pit upgrade's name; columns <code>image</code>, <code>name</code>, <code>effect</code>
+* <code>bonuses</code>: row = the bonus's place, 1 to 7; columns <code>image</code>, <code>bonus</code>
+* <code>megas</code>: row = the reward's name (Squid Megafish); columns <code>image</code>, <code>name</code>, <code>effect</code>
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -25,4 +27,5 @@ A line that matches no row, or a call missing its closing
 ! Table !! Row !! Note
 {{TableNote|upgrades|Quick Reeling|effect=Bluefin fishing speed is +0.05x Faster}}
 {{TableNote|upgrades|Lightning Quickness|effect=Shiny fishing speed is 1x faster}}
+{{TableNote|megas|Eclectic Megafish|effect=Poppy's bonuses are now 3.5x higher than they were at first{{refn|+0.25x per subsequent upgrade of The Great Mega Reset}}}}
 |}

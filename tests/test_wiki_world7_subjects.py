@@ -51,7 +51,15 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert [len(_page(bubba.bubba_data, version)[k]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
     pond = _page(poppy.poppy_data, version)
     assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
-    assert len(_page(orion.orion_data, version)["upgrades"]) == 9
+    owl = _page(orion.orion_data, version)
+    assert len(owl["upgrades"]) == 9
+    # The bonuses and the rewards are the code's: the live tables' figures.
+    assert [(one["text"], one["amount"]) for one in owl["bonuses"]][:2] == [("+{% Class XP", 5), ("+{ Base DMG", 10)]
+    assert [one["amount"] for one in pond["bonuses"]] == [3, 3, 5, 2, 2, 0.5, 3]
+    assert (len(owl["megas"]), len(pond["megas"])) == (10, 12)
+    assert owl["megas"][0]["name"] == "Maple Megafeather"
+    assert (owl["megas"][-1]["repeatFirst"], owl["megas"][-1]["repeatStep"]) == (6, 0.5)
+    assert (pond["megas"][-1]["repeatFirst"], pond["megas"][-1]["repeatStep"]) == (3.5, 0.25)
     assert len(_page(minehead.minehead_data, version)["upgrades"]) == 30
     reef = _page(coral_reef.coral_reef_data, version)
     # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.

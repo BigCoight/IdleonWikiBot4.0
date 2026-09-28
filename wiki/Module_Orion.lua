@@ -6,14 +6,17 @@
 -- Data:Orion Notes (see Template:TableNote).
 --
 -- p.upgrades  every upgrade: picture, name, feathers to unlock, effect
+-- p.bonuses   the bonuses Bonuses of Orion grants in turn: picture, bonus per turn
+-- p.megas     the Megafeathers The Great Mega Reset gives: picture, name, effect
 
 local data = mw.loadJsonData('Module:Orion/data.json')
 local T = require('Module:GameTable')
 
 local p = {}
+local notes
 
 function p.upgrades(frame)
-    local notes = T.notes('Data:Orion Notes')
+    notes = notes or T.notes('Data:Orion Notes')
     local rows = {}
     for at, one in ipairs(data.upgrades) do
         local fill = {}
@@ -29,6 +32,38 @@ function p.upgrades(frame)
         columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
             { id = 'unlock', head = 'Feathers to Unlock' }, { id = 'effect', head = 'Bonus Per Level' } },
         rows = rows })
+end
+
+function p.bonuses(frame)
+    notes = notes or T.notes('Data:Orion Notes')
+    local rows = {}
+    for at, one in ipairs(data.bonuses) do
+        rows[#rows + 1] = { key = tostring(at), cells = {
+            image = '[[File:Orion_Bonus_' .. at .. '.png|link=]]',
+            bonus = T.text(one.text, { ['{'] = T.amount(one.amount) }),
+        } }
+    end
+    return T.draw(frame, { name = 'bonuses', notes = notes, caption = frame.args.caption,
+        columns = { { id = 'image', head = 'Image' }, { id = 'bonus', head = 'Stat Bonus per Upgrade' } },
+        rows = rows })
+end
+
+-- The last Megafeather repeats: its { is what it gives when first given.
+function p.megas(frame)
+    notes = notes or T.notes('Data:Orion Notes')
+    local rows = {}
+    for at, one in ipairs(data.megas) do
+        local fill = {}
+        if one.repeatFirst then fill['{'] = T.amount(one.repeatFirst) end
+        rows[#rows + 1] = { key = one.name, cells = {
+            image = '[[File:Orion Megafeather ' .. at .. '.png|link=]]',
+            name = one.name,
+            effect = T.text(one.text, fill),
+        } }
+    end
+    return T.draw(frame, { name = 'megas', notes = notes, caption = frame.args.caption,
+        columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
+            { id = 'effect', head = 'Description' } }, rows = rows })
 end
 
 return p

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count, DisplayText
+from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
 class OrionBonus(Model):
@@ -12,12 +12,15 @@ class OrionBonus(Model):
     ``Owlz`` rows 1 to 6, column 4. **That column is not the upgrade's own in
     the same row**: the side panel draws column 4 of rows 0 to 7 as a list of
     its own, and rows 1 to 6 are the six bonuses the game's ``OwlBonuses`` rule
-    computes, in order. The amounts are computed in code and are not carried.
+    computes, in order. ``amount`` is the code's (``core.extract.orion_poppy_bonuses``).
     """
 
     #: Which of Orion's bonuses, from 0: ``Owlz`` row ``index + 1``.
     index: Count
     bonus: DisplayText
+    #: What the label's ``{`` is for each time the upgrade's levels reach this
+    #: bonus, before the game's multipliers. ``None`` where the build's code was not read.
+    amount: Numeric | None = None
 
     class Meta:
         match_on = "index"

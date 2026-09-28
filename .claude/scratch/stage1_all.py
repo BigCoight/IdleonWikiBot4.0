@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 import table_swap  # noqa: E402
 from skill_mastery_migrate import STORES, spans  # noqa: E402
-from table_swap import Table, call_end, template_calls  # noqa: E402
+from table_swap import Table, call_end, table_spans, template_calls  # noqa: E402
 
 from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
@@ -99,12 +99,17 @@ def where(text: str, table: Table) -> tuple[int, int, int, int] | None:
             # The run sits in a table opened before it (a tab's head template).
             return min(at, s), s, e, close + 3
         return s, s, e, e
-    found = [(s, e) for s, e in spans(text) if table.marker in text[s:e]]
+    found = [(s, e) for s, e in table_spans(text, table) if table.marker in text[s:e]]
     inner = [(s, e) for s, e in found if not any(o != (s, e) and s <= o[0] and o[1] <= e for o in found)]
     if len(inner) != 1:
         return None
     s, e = inner[0]
     return s, s, e, e
+
+
+def as_data(text: str) -> object:
+    """A JSON page's value with every number a float: the wiki writes a large whole float as an integer."""
+    return json.loads(text, parse_int=float)
 
 
 def without_stores(text: str) -> str:
@@ -199,7 +204,7 @@ def main() -> None:
             continue
         rev = live["revisions"][0]
         current = rev["slots"]["main"]["*"]
-        same = json.loads(current) == json.loads(text) if model == "json" else current.rstrip() == text.rstrip()
+        same = as_data(current) == as_data(text) if model == "json" else current.rstrip() == text.rstrip()
         if same:
             plan.append(("same", title, text, model, rev["revid"], ""))
         else:
@@ -235,7 +240,7 @@ def main() -> None:
         print(f"  {kind}d {title} (rev {answer['edit'].get('newrevid')})")
     for kind, title, text, model, _revid, _diff in plan:
         saved = w.read(title) or ""
-        same = json.loads(saved) == json.loads(text) if model == "json" else saved.rstrip() == text.rstrip()
+        same = as_data(saved) == as_data(text) if model == "json" else saved.rstrip() == text.rstrip()
         print(f"  {'ok' if same else 'DIFFERS'}  {title}")
     for box in sandboxes:
         parsed = w._call({"action": "parse", "format": "json", "page": box, "prop": "text|limitreportdata"})["parse"]

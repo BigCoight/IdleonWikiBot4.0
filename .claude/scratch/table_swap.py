@@ -80,6 +80,9 @@ class Table:
     #: Live rows the wiki keeps as placeholders for rows the game has not
     #: filled (Star Signs' "Unknown"), by their key's text: dropped, and reported.
     drops: tuple[str, ...] = ()
+    #: A template that opens the table ({{Alchemy/Liquidshophead}}): the table
+    #: runs from its call to the next |}.
+    opener: str | None = None
 
 
 @dataclass
@@ -269,6 +272,17 @@ def table_rows(text: str, table: Table) -> list[list[str]]:
     return out
 
 
+def table_spans(text: str, table: Table) -> list[tuple[int, int]]:
+    """The page's tables: those opened by {| and, for a table naming its opener, those its template opens."""
+    found = list(spans(text))
+    if table.opener:
+        for call in template_calls(text, table.opener):
+            close = text.find("\n|}", call.start())
+            if close >= 0:
+                found.append((call.start(), close + 3))
+    return found
+
+
 def template_calls(text: str, template: str) -> list[re.Match[str]]:
     """Where each call to `template` opens, its first letter in either case."""
     first, rest = template[0], template[1:]
@@ -335,7 +349,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 continue
             s, e = calls[0].start(), call_end(text, calls[-1].start())
         else:
-            found = [(s, e) for s, e in spans(text) if table.marker in text[s:e]]
+            found = [(s, e) for s, e in table_spans(text, table) if table.marker in text[s:e]]
             inner = [(s, e) for s, e in found if not any(o != (s, e) and s <= o[0] and o[1] <= e for o in found)]
             if len(inner) != 1:
                 result.refused.append(f"{table.name}: {len(inner)} tables carry {table.marker!r}")

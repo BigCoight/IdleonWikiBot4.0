@@ -2,6 +2,10 @@
 
 `OrionUpgradeRepo` holds the nine upgrades in the order the game lists them,
 each with the feathers it needs to unlock and the game's text, marks and all.
+
+`OrionBonusRepo` holds the bonuses the Bonuses upgrade grants in turn, each with its
+amount per turn; `MegaRewardRepo` the Megafeathers the final reset gives, the
+last with what its `{` is when first given and how much each reset after adds.
 """
 
 from __future__ import annotations
@@ -11,6 +15,8 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
+from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 
 
@@ -20,10 +26,31 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
+def bonuses(source: Source) -> list[dict[str, object]]:
+    """Each bonus: the label the game draws and what its ``{`` is per turn."""
+    return [{"text": said(one.bonus), "amount": one.amount} for one in source.repo(OrionBonusRepo).as_list]
+
+
+def megas(source: Source) -> list[dict[str, object]]:
+    """Each reward the final reset gives, in order."""
+    return [
+        {
+            "name": said(one.name),
+            "text": said(one.description),
+            "repeatFirst": one.repeat_first,
+            "repeatStep": one.repeat_step,
+        }
+        for one in source.repo(MegaRewardRepo).as_list
+        if one.owner == "orion"
+    ]
+
+
 def orion_data(source: Source, version: str) -> DataPage:
     """Orion's upgrades."""
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "bonuses": bonuses(source),
+        "megas": megas(source),
         "upgrades": [
             {
                 "key": key,

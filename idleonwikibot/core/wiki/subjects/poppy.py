@@ -3,6 +3,10 @@
 `PoppyUpgradeRepo` holds twenty upgrades in the order the game lists them: the
 pond's twelve, then the Tar Pit's eight. Each keeps the game's text, marks and
 all, and the amount per level its `{` stands for.
+
+`PoppyBonusRepo` holds the bonuses the Bonuses upgrade grants in turn, each with its
+amount per turn; `MegaRewardRepo` the Megafish the final reset gives, the
+last with what its `{` is when first given and how much each reset after adds.
 """
 
 from __future__ import annotations
@@ -13,6 +17,8 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
+from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 
 #: How many of the upgrades are the pond's; the rest are the Tar Pit's.
@@ -23,6 +29,25 @@ def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
+
+
+def bonuses(source: Source) -> list[dict[str, object]]:
+    """Each bonus: the label the game draws and what its ``{`` is per turn."""
+    return [{"text": said(one.bonus), "amount": one.amount} for one in source.repo(PoppyBonusRepo).as_list]
+
+
+def megas(source: Source) -> list[dict[str, object]]:
+    """Each reward the final reset gives, in order."""
+    return [
+        {
+            "name": said(one.name),
+            "text": said(one.description),
+            "repeatFirst": one.repeat_first,
+            "repeatStep": one.repeat_step,
+        }
+        for one in source.repo(MegaRewardRepo).as_list
+        if one.owner == "poppy"
+    ]
 
 
 def poppy_data(source: Source, version: str) -> DataPage:
@@ -41,6 +66,8 @@ def poppy_data(source: Source, version: str) -> DataPage:
     ]
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "bonuses": bonuses(source),
+        "megas": megas(source),
         "upgrades": rows[:POND_UPGRADES],
         "tarUpgrades": rows[POND_UPGRADES:],
     }

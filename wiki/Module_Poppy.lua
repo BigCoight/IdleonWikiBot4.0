@@ -7,6 +7,8 @@
 --
 -- p.upgrades     the pond's upgrades: picture, name, effect
 -- p.tarUpgrades  the Tar Pit's upgrades: picture, name, effect
+-- p.bonuses      the bonuses Bonuses from Poppy grants in turn: picture, bonus per turn
+-- p.megas        the Megafish Greatest Catch gives: picture, name, effect
 
 local data = mw.loadJsonData('Module:Poppy/data.json')
 local T = require('Module:GameTable')
@@ -37,6 +39,38 @@ end
 
 function p.tarUpgrades(frame)
     return draw(frame, data.tarUpgrades, 'tarUpgrades', 'Poppy_Tar Upgrade_')
+end
+
+function p.bonuses(frame)
+    notes = notes or T.notes('Data:Poppy Notes')
+    local rows = {}
+    for at, one in ipairs(data.bonuses) do
+        rows[#rows + 1] = { key = tostring(at), cells = {
+            image = '[[File:Poppy_Bonus_' .. at .. '.png|link=]]',
+            bonus = T.text(one.text, { ['{'] = T.amount(one.amount) }),
+        } }
+    end
+    return T.draw(frame, { name = 'bonuses', notes = notes, caption = frame.args.caption,
+        columns = { { id = 'image', head = 'Image' }, { id = 'bonus', head = 'Bonus per Level' } },
+        rows = rows })
+end
+
+-- The last Megafish repeats: its { is what it gives when first given.
+function p.megas(frame)
+    notes = notes or T.notes('Data:Poppy Notes')
+    local rows = {}
+    for at, one in ipairs(data.megas) do
+        local fill = {}
+        if one.repeatFirst then fill['{'] = T.amount(one.repeatFirst) end
+        rows[#rows + 1] = { key = one.name, cells = {
+            image = '[[File:Poppy Megafish ' .. at .. '.png]]',
+            name = one.name,
+            effect = T.text(one.text, fill),
+        } }
+    end
+    return T.draw(frame, { name = 'megas', notes = notes, caption = frame.args.caption,
+        columns = { { id = 'image', head = 'colspan="2" | Megafish' }, { id = 'name' },
+            { id = 'effect', head = 'Description' } }, rows = rows })
 end
 
 return p
