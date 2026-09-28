@@ -4,7 +4,9 @@
   unlock points and the merits it gives (`TaskDescriptionRepo`).
 - **Daily tasks**: the rows from position 8 on. The board's ninth slot shows
   one of them at a time; each has one tier and gives no merits.
-- **Merit shop**: each world's purchases (`TaskShopDescRepo`).
+- **Merit shop**: each world's purchases (`TaskShopDescRepo`): the text, the
+  words its `}` takes (one per purchase), and the task a purchase needs with
+  the tier the first purchase needs (each one after needs one more).
 - **Unlocks**: the items and gems each unlock tier opens (`TaskUnlocksRepo`),
   the task trophies each unlock needs, and the unlocks each anvil tab needs.
 
@@ -122,10 +124,16 @@ def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[
             continue
         required = int(one.required_task) if one.requires_task else None
         names = task_names.get(shop, [])
+        # The shop draws the second line only where no task is needed; on the
+        # others it holds the placeholder `Descline2` and the requirement shows.
+        lines = [said(one.description_1)] + ([said(one.description_2)] if required is None else [])
+        # `}` takes the word at the purchases made so far: one per purchase.
+        words = said(one.fill_words).split("|") if "}" in said(one.description_1) else []
         shops.setdefault(shop, []).append(
             {
                 "position": position,
-                "text": " ".join(part for part in (said(one.description_1), said(one.description_2)) if part),
+                "text": " ".join(part for part in lines if part),
+                "fills": words[: int(one.max_purchases or 0)],
                 "bonusPerPurchase": one.bonus_per_purchase,
                 "cost": float(one.cost),
                 "maxPurchases": one.max_purchases,

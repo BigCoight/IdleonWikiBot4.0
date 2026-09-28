@@ -43,9 +43,10 @@ def _task(name: str, group: int, points: float, thresholds: list[float | None]) 
                            first_tier_points=points, thresholds=thresholds, group=group)
 
 
-def _shop(text: str, cost: str, shop: int = 0) -> SimpleNamespace:
-    return SimpleNamespace(description_1=text, description_2="", requires_task=0, required_task=0,
-                           required_tier=0, max_purchases=10, cost=cost, bonus_per_purchase=2, shop=shop)
+def _shop(text: str, cost: str, shop: int = 0, **rest: Any) -> SimpleNamespace:
+    return SimpleNamespace(**({"description_1": text, "description_2": "", "requires_task": 0, "required_task": 0,
+                               "required_tier": 0, "max_purchases": 10, "cost": cost, "bonus_per_purchase": 2,
+                               "shop": shop, "fill_words": "Blank420q"} | rest))
 
 
 def test_the_task_rules_are_the_games() -> None:
@@ -80,6 +81,22 @@ def test_the_shop_leaves_out_the_rows_the_game_has_not_written() -> None:
     shop = tasks.merit_shops(source, [])[0]
     assert [row["position"] for row in shop] == [1]
     assert shop[0]["cost"] == 2.0
+
+
+def test_a_purchase_needing_a_task_shows_the_task_not_its_second_line() -> None:
+    world = {"world": 0, "tasks": [{"name": f"Task {n}"} for n in range(7)]}
+    row = _shop("Unlocks recipe to craft Amarok }.", "2", description_2="Descline2", requires_task=1,
+                required_task=6, required_tier=2, max_purchases=5,
+                fill_words="Shoes|Pants|Torso|Helmet|Pendant|SoldOut")
+    free = _shop("Inventory Bag } is applied,", "1", description_2="but only on the 1st.", max_purchases=2,
+                 fill_words="B|C|E|F|H|BCEFH")
+    source: Any = _Source({TaskShopDescRepo: [row, free]})
+    locked, bag = tasks.merit_shops(source, [world])[0]
+    assert locked["text"] == "Unlocks recipe to craft Amarok }."
+    assert locked["fills"] == ["Shoes", "Pants", "Torso", "Helmet", "Pendant"]
+    assert (locked["requiredTask"], locked["requiredTier"]) == ("Task 6", 2)
+    assert bag["text"] == "Inventory Bag } is applied, but only on the 1st."
+    assert bag["fills"] == ["B", "C"]
 
 
 def test_a_gem_unlock_carries_its_amount() -> None:

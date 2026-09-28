@@ -21,6 +21,7 @@
 local data = mw.loadJsonData('Module:Tasks/data.json')
 local Numbers = require('Module:NumberFormater')
 local Notes = require('Module:Notes')
+local Autolink = require('Module:Autolink')
 
 local NOTES_PAGE = 'Data:Tasks Notes'
 local NOTE_TEMPLATE = 'TasksNote'
@@ -105,9 +106,9 @@ local function filled(text, value, word)
 end
 
 local function rewards(world, points, merits)
-    local cell = '[[File:Unlockpoint.png|20px]]' .. amount(points)
+    local cell = '[[File:Unlockpoint.png|20px]] ' .. amount(points)
     if merits then
-        cell = cell .. '<br>[[File:' .. WORLDS[world] .. ' Merit.png|20px]]' .. amount(merits)
+        cell = cell .. '<br>[[File:' .. WORLDS[world] .. ' Merit.png|20px]] ' .. amount(merits)
     end
     return cell
 end
@@ -158,13 +159,15 @@ function p.dailies(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
--- A purchase's text: `{` is the bonus per purchase, `}` a value the game
--- fills from the save.
+-- A purchase's text: `{` is the bonus per purchase, `}` the word for the
+-- purchase being made (Shoes, then Pants, ...), all of them listed. Words the
+-- wiki links (Data:Autolink) are linked.
 local function purchase_text(one)
     local per = (string.format('%.10g', one.bonusPerPurchase))
-    local text = one.text:gsub('}', 'X')
+    local text = one.text:gsub('}', function() return table.concat(one.fills or {}, ' / ') end)
     text = text:gsub('{', function() return '{' .. per .. ' per level}' end)
-    return (text:gsub('%s+', ' '))
+    text = text:gsub('%s+', ' ')
+    return Autolink.text({ args = { text } })
 end
 
 function p.shop(frame)
@@ -177,15 +180,17 @@ function p.shop(frame)
     for _, one in ipairs(world.shop) do
         local note = note_for(world.world, 'Merit Shop', one.position + 1)
         local image = given(note, 'image')
+        -- The game draws the task a purchase needs in place of the text's
+        -- second line, in its own font; here it is its own small line.
         local needs = ''
         if one.requiredTask then
-            needs = '<br>Requires ' .. one.requiredTask .. ' tier ' .. amount(one.requiredTier + 1) ..
-                ', one more for each purchase'
+            needs = "<br><small>''Requires [[#" .. one.requiredTask .. '|' .. one.requiredTask .. ']] tier ' ..
+                amount(one.requiredTier) .. ", one more for each purchase''</small>"
         end
         out[#out + 1] = '|-'
         out[#out + 1] = '|align="center"|' .. (image ~= '' and ('[[File:' .. image .. '.png|50px]]') or '') ..
             '\n|align="center"|' .. purchase_text(one) .. needs ..
-            '\n|align="center"|[[File:' .. WORLDS[world.world] .. ' Merit.png|20px]]' .. amount(one.cost) ..
+            '\n|align="center"|[[File:' .. WORLDS[world.world] .. ' Merit.png|20px]] ' .. amount(one.cost) ..
             '\n|align="center"|' .. amount(one.maxPurchases) ..
             '\n| ' .. given(note, 'note')
     end
@@ -211,9 +216,9 @@ function p.unlocks(frame)
         local cells = {}
         for _, opened in ipairs(tier.opens) do
             if opened.gems then
-                cells[#cells + 1] = '[[File:Gem.png|50px]]' .. amount(opened.gems)
+                cells[#cells + 1] = '[[File:Gem.png|50px]] ' .. amount(opened.gems)
             else
-                cells[#cells + 1] = '[[File:' .. opened.item .. '.png|50px]][[' .. opened.item .. ']]'
+                cells[#cells + 1] = '[[File:' .. opened.item .. '.png|50px]] [[' .. opened.item .. ']]'
             end
         end
         out[#out + 1] = '|-'

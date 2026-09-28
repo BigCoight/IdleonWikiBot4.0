@@ -15,9 +15,9 @@ class TaskShopEntry(Model):
     far are under `max_purchases` (column 5), and either `requires_task` is 0 or
     the task at `required_task` has reached tier `required_tier` plus the
     purchases so far (columns 2 to 4, drawn as "Complete <task> <tier>"). The
-    bonus is `bonus_per_purchase` (column 11) times the purchases. Column 9 is
-    still unexplained, keeps a neutral name, and is asked about in
-    `reports/questions-for-the-developer.md`.
+    bonus is `bonus_per_purchase` (column 11) times the purchases. The shop
+    draws `description_2` only where `requires_task` is 0; a purchase needing a
+    task shows "Complete <task> <tier>" on that line instead.
 
     Columns 7 and 8 are the constants `bonusGiven` and `BonusPerLv` on all 48
     rows, so they say nothing about the row and are not carried.
@@ -39,9 +39,10 @@ class TaskShopEntry(Model):
     #: columns read `IDK_YET`, `Descline2` and `Blank`. Coercing `cost` to
     #: nothing would need it in `types.BLANK_WORDS`, which every model shares.
     cost: DisplayText = at(6)
-    #: `B|C|E|F|H`-style letters on some rows and the game's `Blank420q` on
-    #: others. Nothing says what it is for.
-    x6: DisplayText = at(9)
+    #: The words the description's `}` takes, `|`-separated: the word at the
+    #: number of purchases made so far (`Shoes|Pants|Torso|Helmet|SoldOut`).
+    #: `Blank420q` where the description has no `}`.
+    fill_words: DisplayText = at(9)
     #: What the purchase gives -- an item name, `TalentBook1`, or `Blank`.
     reward: str = at(10)
     #: The bonus each purchase adds: what the description's `{` stands for.
