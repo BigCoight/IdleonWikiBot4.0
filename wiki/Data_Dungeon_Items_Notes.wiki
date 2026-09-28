@@ -1,0 +1,73 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Dungeon Items tables need that the game does not state. [[Module:DungeonItems]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>items</code>: row = the item's name; arguments are the box's own: <code>name</code>, <code>desc</code>, <code>increment</code>, <code>rarity</code>, <code>maxlvl</code>, <code>achievement</code>, <code>world</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|items|Helping Heart|world=Blunder Hills}}
+{{TableNote|items|Rusty Blade|world=Blunder Hills}}
+{{TableNote|items|Mana Crystal|world=Blunder Hills}}
+{{TableNote|items|Sandulls|world=Blunder Hills}}
+{{TableNote|items|Pan Lid|world=Blunder Hills}}
+{{TableNote|items|Rabbit Paw|world=Blunder Hills}}
+{{TableNote|items|Tax Ledger|world=Blunder Hills}}
+{{TableNote|items|Big Ol Belly|world=Blunder Hills}}
+{{TableNote|items|Decaf Latte|world=Blunder Hills}}
+{{TableNote|items|Sharp Eye|world=Blunder Hills}}
+{{TableNote|items|Unbalanced Scale|achievement=5 'hunned Copper|world=Blunder Hills}}
+{{TableNote|items|Sugar Rush|achievement=1.5 Ki'log'grams|world=Blunder Hills}}
+{{TableNote|items|Handy Icepick|achievement=Copper Quipment|world=Blunder Hills}}
+{{TableNote|items|Stardew Drop|achievement=Rat-a-tat-tat|world=Yum Yum Desert}}
+{{TableNote|items|Grey Grumblo|achievement=Naked and Unafraid|world=Blunder Hills}}
+{{TableNote|items|Muscle Memory|achievement=20 Bundles of Jungle|world=Blunder Hills}}
+{{TableNote|items|Boss Skull|achievement=Shut it Poochy|world=Blunder Hills}}
+{{TableNote|items|Golden Dice|achievement=2 Tons of Iron|world=Blunder Hills}}
+{{TableNote|items|Plump Dice|achievement=Croakin' Froge|world=Frostbite Tundra}}
+{{TableNote|items|Recycler|achievement=Specializational!|world=Yum Yum Desert}}
+{{TableNote|items|Sucker Punch|world=Blunder Hills}}
+{{TableNote|items|Thorny Rose|world=Blunder Hills}}
+{{TableNote|items|Battery|world=Blunder Hills}}
+{{TableNote|items|Liars Craps|world=Blunder Hills}}
+{{TableNote|items|Blood Vial|achievement=Colosseum Contender|world=Blunder Hills}}
+{{TableNote|items|Fashion Sense|achievement=Careful, it's Sharp!|world=Yum Yum Desert}}
+{{TableNote|items|Can of Varnish|achievement=Bigtime Bloacher|world=Yum Yum Desert}}
+{{TableNote|items|Spare Change|achievement=Wode Together|world=Blunder Hills}}
+{{TableNote|items|Sneaky Cap|achievement=Well Learned|world=Yum Yum Desert}}
+{{TableNote|items|Ninja Smoke|achievement=Hammer Bub|world=Yum Yum Desert}}
+{{TableNote|items|Tortoise Shell|achievement=Jellyfish Jelly|world=Yum Yum Desert}}
+{{TableNote|items|Vampire Fangs|achievement=Right to Bear Iron|world=Blunder Hills}}
+{{TableNote|items|Dead Book|world=Blunder Hills}}
+{{TableNote|items|Armadillo|world=Blunder Hills}}
+{{TableNote|items|Spiky Spine|achievement=Blunder Skull|world=Frostbite Tundra}}
+{{TableNote|items|Single Cut|achievement=Vial Noob|world=Yum Yum Desert}}
+{{TableNote|items|RNG Voucher|achievement=Souped Up Salts|world=Frostbite Tundra}}
+{{TableNote|items|Prepaid Debit Card|achievement=Michelin Ranked|world=Hyperion Nebula}}
+{{TableNote|items|Super Soda|achievement=Milky Wayfarer|world=Hyperion Nebula}}
+{{TableNote|items|3 of a Kind|achievement=Good Plate|world=Hyperion Nebula}}
+{{TableNote|items|Angelite|achievement=Smirky Souls|world=Frostbite Tundra}}
+{{TableNote|items|Genesis Sphere|achievement=Good Times Roll|world=Frostbite Tundra}}
+{{TableNote|items|Shattered Mirror|achievement=Efaunt Trumped|world=Yum Yum Desert}}
+{{TableNote|items|Transmogrifier Box|achievement=Vial Connoisseur|world=Yum Yum Desert}}
+{{TableNote|items|Coin Flip|achievement=Mutant Massacrer|world=Hyperion Nebula}}
+{{TableNote|items|Horn of the Foal|achievement=House Flipper|world=Blunder Hills}}
+{{TableNote|items|Stone of the Bulwark|achievement=I Sawed...|world=Frostbite Tundra}}
+{{TableNote|items|Triad of Manafine|achievement=Matrix Wickermen|world=Hyperion Nebula}}
+|}

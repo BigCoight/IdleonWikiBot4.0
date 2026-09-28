@@ -44,6 +44,10 @@
   "title": "Data:Coral Reef Notes"
  },
  {
+  "file": "Data_Dungeon_Items_Notes.wiki",
+  "title": "Data:Dungeon Items Notes"
+ },
+ {
   "file": "Data_Equinox_Notes.wiki",
   "title": "Data:Equinox Notes"
  },
@@ -282,6 +286,10 @@
  {
   "file": "Module_CurrencyIcon.lua",
   "title": "Module:CurrencyIcon"
+ },
+ {
+  "file": "Module_DungeonItems.lua",
+  "title": "Module:DungeonItems"
  },
  {
   "file": "Module_Equinox.lua",

@@ -42,6 +42,7 @@ from idleonwikibot.core.wiki.subjects import (
     companion,
     cooking,
     coral_reef,
+    dungeon_items,
     equinox,
     farming,
     gemshop,
@@ -160,6 +161,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     upgrade_vault.upgrade_vault_data,
     grimoire.grimoire_data,
     tesseract.tesseract_data,
+    dungeon_items.dungeon_items_data,
 )
 
 

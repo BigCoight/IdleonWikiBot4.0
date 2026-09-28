@@ -500,3 +500,16 @@ upgrade sits in is not yet read from `CompassUpgrade.group`. The Abominations
 (the HP the wiki shows is `Titan.total_hp` scaled by a rule not yet read; the
 area and weakness need a map and attack-type naming). The Arcane Crystal's
 bonus by kills (a formula table).
+
+**340. Batch 9 (dungeons): the five RNG Items pages are drawn from
+`DungeonItemRepo` as {{RNGItem}} boxes**, one rarity a page (Common to
+Legendary; the counts match the wiki's 20, 12, 8, 5, 3). An item's `{` is its
+level-1 value, and its next-level text's `{` what a level adds. The achievement
+and world that unlock an item are the editors'. The five pages share one notes
+table, keyed per page by the call (`table_swap` looks keys up by the draft call
+first). The boxes are a portable infobox, which the draft console returns as
+strip markers; their render is checked on the sandbox. Left typed: the
+Dungeons page's traits, passive stats and equipment enhancers (rowspan layouts,
+and the traits' wording and order differ from the game's), the Keychains page
+(bonuses by tier; the repository is per keychain), the Flurbo shop, and the
+dungeon room and enemy tables.

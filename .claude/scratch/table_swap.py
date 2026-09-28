@@ -332,7 +332,8 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
             result.refused.append(f"{table.name}: the table holds a store call")
             continue
         drafted_rows = split_rows(table_rows(drafts[table.draft], table), table)
-        game_keys = keys[table.name]
+        # Keys by the draft call where tables share a notes name (one rarity a page).
+        game_keys = keys.get(table.draft) or keys[table.name]
         if len(drafted_rows) != len(game_keys):
             result.refused.append(f"{table.name}: {len(drafted_rows)} drafted rows for {len(game_keys)} keys")
             continue
