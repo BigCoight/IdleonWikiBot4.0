@@ -1,45 +1,32 @@
 """The monuments (Bravery, Justice, Wisdom) and the Dawg Den's amplifiers.
 
-Monuments read three `HolesInfo` entries: the hours at which bonuses unlock
-(``[30]``), the bonuses themselves, eight per monument (``[31]``), and the
-rewards a run can give, ten per monument (``[32]``). A reward's value per level
-is ``HolesInfo[37][10 * monument + i]`` (``MonumentROGbonuses``): below 30 it
+A monument has bonuses that unlock by hours, eight each
+(`MonumentUnlockRepo`), and rewards a run can give, ten each
+(`MonumentRewardRepo`). A reward's value (``MonumentROGbonuses``): below 30 it
 is linear, that much per level; at 30 and above it decays toward a cap,
 ``0.1 * ceil(level / (250 + level) * 10 * value)``, so the value is the cap.
 
-The Bravery monument's lines are ``[33]`` to ``[36]``.
+The Bravery monument's foes and lines are `BraveryEnemyRepo` and
+`BraveryLineRepo`.
 """
 
 from __future__ import annotations
 
-from itertools import zip_longest
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.caverns.holes_info import (
-    MONUMENT_HOURS,
-    MONUMENT_REWARDS,
-    MONUMENT_UNLOCKS,
-    holes_info,
-    number,
-    said,
-)
+from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
+from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
+from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
+from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
+from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
+from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 
 #: The monuments with pages, in the game's order (``HolesInfo[41]``).
 MONUMENTS = ("Bravery", "Justice", "Wisdom")
-#: Unlock bonuses and rewards per monument.
-UNLOCKS_EACH, REWARDS_EACH = 8, 10
-#: Each reward's value per level, or its cap.
-REWARD_VALUES = 37
 #: A reward value at or above this decays toward it rather than adding per level.
 DECAYS_FROM = 30
 
-#: The Bravery monument's lines: the foes, what each says, and the story's
-#: endings when the run is lost and when it is fled.
-BRAVERY_FOES, BRAVERY_FOE_LINES, BRAVERY_DEFEAT, BRAVERY_FLED = 33, 34, 35, 36
-
-#: The Dawg Den's amplifiers: name and effect, two entries each.
-AMPLIFIERS = 28
 #: Score multi per amplifier level, in hundredths (``AmpMulti``'s coefficients).
 AMP_SCORE = (11, 9, 8, 10, 8, 7, 10, 7)
 #: Each amplifier's most levels (``AmpStoneMAX``).
@@ -47,28 +34,31 @@ AMP_MAX = (100, 100, 20, 100, 30, 20, 24, 40)
 
 
 def monument_rows(source: Source) -> list[dict[str, Any]]:
-    """Each monument: its unlocks by hours, and its rewards with value and kind."""
-    info = holes_info(source)
-    hours = [number(h) for h in info[MONUMENT_HOURS]]
+    """Each monument: its unlocks by hours, and its rewards with value and kind.
+
+    An unlock past the list of hours has no hours and is left out.
+    """
+    unlocks = source.repo(MonumentUnlockRepo).as_list
+    rewards = source.repo(MonumentRewardRepo).as_list
     monuments = []
     for at, name in enumerate(MONUMENTS):
-        unlocks = info[MONUMENT_UNLOCKS][at * UNLOCKS_EACH : (at + 1) * UNLOCKS_EACH]
-        rewards = []
-        for i in range(REWARDS_EACH):
-            spot = at * REWARDS_EACH + i
-            if spot >= len(info[MONUMENT_REWARDS]):
-                break
-            value = number(info[REWARD_VALUES][spot])
-            rewards.append({
-                "bonus": said(info[MONUMENT_REWARDS][spot]),
-                "decays": value >= DECAYS_FROM,
-                "value": value,
-            })
+        mine = [one for one in rewards if one.monument == at]
         monuments.append({
             "monument": at,
             "name": name,
-            "unlocks": [{"hours": h, "bonus": said(b)} for h, b in zip(hours, unlocks, strict=False)],
-            "rewards": rewards,
+            "unlocks": [
+                {"hours": number(one.hours_required), "bonus": said(game(one.description))}
+                for one in sorted(unlocks, key=lambda one: one.position)
+                if one.monument == at and one.hours_required is not None
+            ],
+            "rewards": [
+                {
+                    "bonus": said(game(one.description)),
+                    "decays": number(one.value) >= DECAYS_FROM,
+                    "value": number(one.value),
+                }
+                for one in sorted(mine, key=lambda one: one.position)
+            ],
         })
     return monuments
 
@@ -78,28 +68,29 @@ def bravery_lines(source: Source) -> dict[str, Any]:
 
     The game holds one more line than foe names; that line's foe is left blank.
     """
-    info = holes_info(source)
-    foes, lines = info[BRAVERY_FOES], info[BRAVERY_FOE_LINES]
+    endings = source.repo(BraveryLineRepo).as_list
     return {
         "foes": [
-            {"foe": said(f), "line": said(line)}
-            for f, line in zip_longest(foes, lines, fillvalue="")
+            {
+                "foe": "" if one.name is None else said(game(one.name)),
+                "line": "" if one.line is None else said(game(one.line)),
+            }
+            for one in source.repo(BraveryEnemyRepo).as_list
         ],
-        "defeat": [said(line) for line in info[BRAVERY_DEFEAT]],
-        "fled": [said(line) for line in info[BRAVERY_FLED]],
+        "defeat": [said(game(one.text)) for one in endings if one.kind == "defeat"],
+        "fled": [said(game(one.text)) for one in endings if one.kind == "fled"],
     }
 
 
 def amplifier_rows(source: Source) -> list[dict[str, Any]]:
     """The Dawg Den's amplifiers: name, effect, score multi per level, most levels."""
-    entries = holes_info(source)[AMPLIFIERS]
     return [
         {
-            "amplifier": at,
-            "name": said(entries[2 * at]),
-            "effect": said(entries[2 * at + 1]),
-            "scorePerLevel": AMP_SCORE[at] / 100,
-            "maxLevel": AMP_MAX[at],
+            "amplifier": one.index,
+            "name": said(game(one.name)),
+            "effect": said(game(one.description)),
+            "scorePerLevel": AMP_SCORE[one.index] / 100,
+            "maxLevel": AMP_MAX[one.index],
         }
-        for at in range(len(entries) // 2)
+        for one in source.repo(DenAmplifierRepo).as_list
     ]

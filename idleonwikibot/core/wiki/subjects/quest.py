@@ -15,6 +15,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
 
 
 def quest_rows(source: Source) -> list[dict[str, Any]]:
@@ -32,7 +33,9 @@ def quest_rows(source: Source) -> list[dict[str, Any]]:
     account_wide = {
         str(one.quest) for _key, one in source.repo(AccountWideQuestRepo).items()
     }
-    reclaimable = {str(one) for one in source.repo(NpcRepo).section("QuestsToRECLAIM")}
+    reclaimable = {
+        one.internal_name for one in source.repo(QuestNameRepo).as_list if one.reclaimable
+    }
 
     rows: list[dict[str, Any]] = []
     for key, one in source.repo(NpcRepo).items():

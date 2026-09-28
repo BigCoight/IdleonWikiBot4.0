@@ -1,28 +1,14 @@
-"""The villagers' own tables: Minau's measurements, Bolaia's studies, the Well's sediments.
-
-All three are entries of `HolesInfo` (see :mod:`.holes_info`), read by
-position.
-"""
+"""The villagers' own tables: Minau's measurements, Bolaia's studies, the Well's sediments."""
 
 from __future__ import annotations
 
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.caverns.holes_info import (
-    CAVERN_NAMES,
-    MEASUREMENT_BONUSES,
-    MEASUREMENT_CURRENCY,
-    MEASUREMENT_STAT,
-    MEASUREMENT_STATS,
-    SEDIMENT_ROCKS,
-    STUDY_BONUSES,
-    STUDY_VALUES,
-    UNMADE,
-    holes_info,
-    number,
-    said,
-)
+from idleonwikibot.core.wiki.subjects.caverns.values import UNMADE, game, number, said
+from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
+from idleonwikibot.repos.world5.hole.measurement_repo import MeasurementRepo
+from idleonwikibot.repos.world5.hole.sediment_repo import SedimentRepo
 
 #: Studies whose bonus is not the level times the value (``StudyBolaiaBonuses``):
 #: Bravery's is ``min(32, 12 + level * value)``, Justice's ``50 + level * value``.
@@ -33,42 +19,39 @@ STUDY_CAP = {3: 32}
 def measurement_rows(source: Source) -> list[dict[str, Any]]:
     """Every measurement Minau offers: what it gives, the stat that multiplies
     it, and the resource it is paid in."""
-    info = holes_info(source)
-    stats = info[MEASUREMENT_STATS]
     return [
         {
-            "position": at,
-            "bonus": said(bonus),
-            "statIndex": int(info[MEASUREMENT_STAT][at]),
-            "stat": said(stats[int(info[MEASUREMENT_STAT][at])]),
-            "currency": int(info[MEASUREMENT_CURRENCY][at]),
+            "position": one.index,
+            "bonus": said(game(one.description)),
+            "statIndex": one.stat_index,
+            "stat": said(game(one.stat)),
+            "currency": one.cost_resource,
         }
-        for at, bonus in enumerate(info[MEASUREMENT_BONUSES])
+        for one in source.repo(MeasurementRepo).as_list
     ]
 
 
 def study_rows(source: Source) -> list[dict[str, Any]]:
     """Every cavern Bolaia can study, and what a study level gives there.
 
-    A cavern the game has not made (named ``BRUH``) is left out. ``base`` and
-    ``cap`` are set on the two studies that have them.
+    A cavern the game has not made (named ``BRUH``) is left out, as is a
+    cavern past the list of study bonuses. ``base`` and ``cap`` are set on the
+    two studies that have them.
     """
-    info = holes_info(source)
-    names, bonuses, values = info[CAVERN_NAMES], info[STUDY_BONUSES], info[STUDY_VALUES]
     rows = []
-    for at, bonus in enumerate(bonuses):
-        if at >= len(names) or names[at] == UNMADE:
+    for one in source.repo(BolaiaStudyRepo).as_list:
+        if one.description is None or game(one.cavern) == UNMADE:
             continue
         row: dict[str, Any] = {
-            "cavern": at,
-            "name": said(names[at]),
-            "bonus": said(bonus),
-            "perLevel": number(values[at]),
+            "cavern": one.index,
+            "name": said(game(one.cavern)),
+            "bonus": said(game(one.description)),
+            "perLevel": number(one.bonus_per_level),
         }
-        if at in STUDY_BASE:
-            row["base"] = STUDY_BASE[at]
-        if at in STUDY_CAP:
-            row["cap"] = STUDY_CAP[at]
+        if one.index in STUDY_BASE:
+            row["base"] = STUDY_BASE[one.index]
+        if one.index in STUDY_CAP:
+            row["cap"] = STUDY_CAP[one.index]
         rows.append(row)
     return rows
 
@@ -76,6 +59,6 @@ def study_rows(source: Source) -> list[dict[str, Any]]:
 def sediment_rows(source: Source) -> list[dict[str, Any]]:
     """The Well's sediments, and the rocks cleared that open each."""
     return [
-        {"sediment": at, "rocks": number(rocks)}
-        for at, rocks in enumerate(holes_info(source)[SEDIMENT_ROCKS])
+        {"sediment": one.index, "rocks": number(one.rocks_to_clear)}
+        for one in source.repo(SedimentRepo).as_list
     ]

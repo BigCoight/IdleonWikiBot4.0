@@ -1,0 +1,100 @@
+"""The two rules the wiki's data pages are built by.
+
+1. One Python module builds one ``data.json`` page: no title is built by two
+   modules, no module builds two pages, and every page builder is listed in
+   `data_pages.BUILDERS`.
+2. Wiki code reads game data through repositories: no module under
+   ``core/wiki/`` calls ``.section(...)``, whether on a `Version` or a
+   repository.
+
+Both are read from the source, so they hold without a build extracted.
+"""
+
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+
+from idleonwikibot.core.wiki import data_pages
+
+WIKI = Path(__file__).resolve().parents[1] / "idleonwikibot" / "core" / "wiki"
+PACKAGE = "idleonwikibot.core.wiki"
+
+
+def _module(path: Path) -> str:
+    parts = path.relative_to(WIKI).with_suffix("").parts
+    return ".".join((PACKAGE, *parts))
+
+
+def _sources() -> list[tuple[Path, ast.Module]]:
+    return [
+        (path, ast.parse(path.read_text(encoding="utf-8")))
+        for path in sorted(WIKI.rglob("*.py"))
+    ]
+
+
+def _page_builds() -> list[tuple[str, str, str]]:
+    """Every ``DataPage(title=...)`` call: its module, its function, its title."""
+    found = []
+    for path, tree in _sources():
+        for function in ast.walk(tree):
+            if not isinstance(function, ast.FunctionDef):
+                continue
+            for call in ast.walk(function):
+                if not (
+                    isinstance(call, ast.Call)
+                    and isinstance(call.func, ast.Name)
+                    and call.func.id == "DataPage"
+                ):
+                    continue
+                title = next(k.value for k in call.keywords if k.arg == "title")
+                assert isinstance(title, ast.Constant), (
+                    f"{path.name}:{call.lineno} builds a page whose title is not "
+                    "written out, so no test can tell which page it is"
+                )
+                found.append((_module(path), function.name, str(title.value)))
+    return found
+
+
+def test_each_page_title_is_built_by_one_module() -> None:
+    by_title: dict[str, list[str]] = {}
+    for module, _function, title in _page_builds():
+        by_title.setdefault(title, []).append(module)
+    shared = {title: modules for title, modules in by_title.items() if len(modules) > 1}
+    assert shared == {}, f"titles built in more than one place: {shared}"
+
+
+def test_each_module_builds_one_page() -> None:
+    by_module: dict[str, list[str]] = {}
+    for module, _function, title in _page_builds():
+        by_module.setdefault(module, []).append(title)
+    many = {module: titles for module, titles in by_module.items() if len(titles) > 1}
+    assert many == {}, f"modules building more than one page: {many}"
+
+
+def test_every_page_builder_is_listed() -> None:
+    built = {(module, function) for module, function, _title in _page_builds()}
+    listed = {(one.__module__, one.__name__) for one in data_pages.BUILDERS}
+    assert built - listed == set(), f"not in data_pages.BUILDERS: {sorted(built - listed)}"
+    assert listed - built == set(), f"listed but builds no page: {sorted(listed - built)}"
+    assert len(data_pages.BUILDERS) == len(listed), "a builder is listed twice"
+
+
+def test_page_builders_live_under_subjects() -> None:
+    outside = [
+        module for module, _function, _title in _page_builds()
+        if not module.startswith(f"{PACKAGE}.subjects.")
+    ]
+    assert outside == [], f"pages built outside core/wiki/subjects/: {outside}"
+
+
+def test_no_wiki_module_reads_a_raw_section() -> None:
+    raw = [
+        f"{path.relative_to(WIKI)}:{call.lineno}"
+        for path, tree in _sources()
+        for call in ast.walk(tree)
+        if isinstance(call, ast.Call)
+        and isinstance(call.func, ast.Attribute)
+        and call.func.attr == "section"
+    ]
+    assert raw == [], f"raw section reads; read the repository instead: {raw}"

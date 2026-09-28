@@ -1,8 +1,8 @@
 """The buff caverns: the Harp, the Lamp, the Jars, the Gambit and the Bell's methods.
 
 Numbers the game computes are ported from its rules and checked against their
-text by the suite; numbers it stores are read from `HolesInfo` and
-`LampWishes`.
+text by the suite; numbers it stores are read through the Caverns'
+repositories.
 """
 
 from __future__ import annotations
@@ -10,24 +10,17 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.caverns.holes_info import holes_info, number, said
+from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
+from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
+from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
+from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
+from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
+from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
 from idleonwikibot.repos.world5.hole.lamp_wish_repo import LampWishRepo
 
-#: The harp's strings: what a strum does, then ``@``, then its level bonus.
-HARP_STRINGS = 45
-#: Each string's level bonus per level (``HarpStringLVbonus``); 0 on a string
-#: the game has not made, whose text is a placeholder.
-HARP_STRING_BONUS = 47
 #: The harp's notes the game has made; the tenth is the last with a picture.
 HARP_NOTES = 10
-#: The Bell's improvement methods, and each method's base cost
-#: (``BellCosts``: ``HolesInfo[42][t]``).
-BELL_METHODS, BELL_COSTS = 60, 42
-#: What each jar gives, and the collectibles: ``NAME|value|kind|text``.
-JAR_BONUSES, COLLECTIBLES = 65, 67
-#: The Gambit's bonuses: ``value|grows|note|text``, where a note of ``no`` is none.
-GAMBIT_BONUSES = 71
 
 #: ``LampBonuses``: the per-level values of each wish that grants several
 #: bonuses, and the wish they belong to (``Holes[21][min(11, 4 + 2t)]``).
@@ -40,20 +33,18 @@ INFINITE_WISH, INFINITE_PER_LEVEL = 7, 0.25
 def harp_rows(source: Source) -> dict[str, Any]:
     """The harp's strings and notes.
 
-    A string's text is split at ``@`` into what a strum does and its level
-    bonus. A note's cost (``HarpNewNote_Cost``) is
+    A string's level bonus per level (``HarpStringLVbonus``) is 0 on a string
+    the game has not made, whose text is a placeholder. A note's cost (``HarpNewNote_Cost``) is
     ``150 * (1 + k) ** 1.5 * 4.5 ** k`` for the note after the ``k``-th, paid in
     note ``k - 1`` of the Hole's resources.
     """
-    info = holes_info(source)
     strings = []
-    for at, text in enumerate(info[HARP_STRINGS]):
-        strum, _, bonus = said(text).partition("@")
-        per_level = number(info[HARP_STRING_BONUS][at])
+    for one in source.repo(HarpStringRepo).as_list:
+        per_level = number(one.level_bonus_per_level)
         strings.append({
-            "string": at,
-            "strum": strum.strip(),
-            "bonus": bonus.replace("LV bonus:", "").strip(),
+            "string": one.index,
+            "strum": said(game(one.strum_effect)),
+            "bonus": said(game(one.level_bonus)),
             "perLevel": per_level,
             "made": per_level != 0,
         })
@@ -102,15 +93,23 @@ def jar_rows(source: Source) -> dict[str, Any]:
     ``rupies`` is ``JarRupieTypeGiven``: each rupie, the jar it comes from,
     and the count of another rupie that must be held first.
     """
-    info = holes_info(source)
     jars = [
-        {"jar": at, "bonus": said(text), "cost": None if at == 0 else round(50 * at**1.5 * 4.8 ** (at - 1))}
-        for at, text in enumerate(info[JAR_BONUSES])
+        {
+            "jar": one.index,
+            "bonus": said(game(one.description)),
+            "cost": None if one.index == 0 else round(50 * one.index**1.5 * 4.8 ** (one.index - 1)),
+        }
+        for one in source.repo(JarTypeRepo).as_list
     ]
-    collectibles = []
-    for at, entry in enumerate(info[COLLECTIBLES]):
-        name, value, _kind, text = (str(entry).split("|") + ["", "", "", ""])[:4]
-        collectibles.append({"collectible": at, "name": said(name), "value": number(value), "bonus": said(text)})
+    collectibles = [
+        {
+            "collectible": one.index,
+            "name": said(game(one.name)),
+            "value": number(one.bonus_per_level),
+            "bonus": said(game(one.description)),
+        }
+        for one in source.repo(JarCollectibleRepo).as_list
+    ]
     return {"jars": jars, "collectibles": collectibles, "rupies": RUPIES}
 
 
@@ -135,24 +134,22 @@ RUPIES = [
 def gambit_rows(source: Source) -> list[dict[str, Any]]:
     """The Gambit's bonuses and the points each needs (``GambitPtsREQ``:
     ``2000 + 1000 * (t + 1) * (1 + t / 5) * 1.26 ** t``)."""
-    rows = []
-    for at, entry in enumerate(holes_info(source)[GAMBIT_BONUSES]):
-        value, grows, note, text = (str(entry).split("|") + ["", "", "", ""])[:4]
-        rows.append({
-            "bonus": at,
-            "points": round(2000 + 1000 * (at + 1) * (1 + at / 5) * 1.26**at),
-            "value": number(value),
-            "grows": grows == "1",
-            "text": said(text),
-            "note": "" if note == "no" else said(note),
-        })
-    return rows
+    return [
+        {
+            "bonus": one.index,
+            "points": round(2000 + 1000 * (one.index + 1) * (1 + one.index / 5) * 1.26**one.index),
+            "value": number(one.value),
+            "grows": one.grows_with_points,
+            "text": said(game(one.description)),
+            "note": "" if one.note is None else said(game(one.note)),
+        }
+        for one in source.repo(GambitBonusRepo).as_list
+    ]
 
 
 def bell_method_rows(source: Source) -> list[dict[str, Any]]:
     """The Bell's improvement methods and each one's base cost."""
-    info = holes_info(source)
     return [
-        {"method": at, "text": said(text), "baseCost": number(info[BELL_COSTS][at])}
-        for at, text in enumerate(info[BELL_METHODS])
+        {"method": one.index, "text": said(game(one.description)), "baseCost": number(one.base_cost)}
+        for one in source.repo(BellMethodRepo).as_list
     ]
