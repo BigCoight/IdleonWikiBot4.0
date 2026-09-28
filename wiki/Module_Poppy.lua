@@ -20,8 +20,13 @@ local function draw(frame, list, name, picture)
     notes = notes or T.notes('Data:Poppy Notes')
     local rows = {}
     for at, one in ipairs(list) do
+        -- { is the bonus, ] 1 plus it in hundredths, ~ it as a discount.
         local fill = {}
-        if one.perLevel and one.perLevel ~= 0 then fill['{'] = T.perLevel(one.perLevel) end
+        if one.perLevel and one.perLevel ~= 0 then
+            fill['{'] = T.perLevel(one.perLevel)
+            fill[']'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')'
+            fill['~'] = '100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))'
+        end
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:' .. picture .. at .. '.png]]',
             name = one.name,

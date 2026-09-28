@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
+from idleonwikibot.repos.world7.orion_fills_repo import OrionFillsRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 
 
@@ -47,16 +48,20 @@ def megas(source: Source) -> list[dict[str, object]]:
 
 def orion_data(source: Source, version: str) -> DataPage:
     """Orion's upgrades."""
+    fills = source.repo(OrionFillsRepo).by_key.get("orion")
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": bonuses(source),
         "megas": megas(source),
+        "discountPerLevel": fills.discount_per_level if fills else None,
+        "restartBase": fills.restart_base if fills else None,
         "upgrades": [
             {
                 "key": key,
                 "name": said(one.name),
                 "text": said(one.description),
                 "perLevel": one.x2,
+                "fillPerLevel": fills.per_level[int(key)] if fills and int(key) < len(fills.per_level) else None,
                 "cost": one.cost,
                 "costExponent": one.cost_exponent,
                 "unlock": one.unlock,

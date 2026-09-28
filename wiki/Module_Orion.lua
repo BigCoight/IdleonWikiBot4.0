@@ -19,8 +19,16 @@ function p.upgrades(frame)
     notes = notes or T.notes('Data:Orion Notes')
     local rows = {}
     for at, one in ipairs(data.upgrades) do
+        -- The screen's own fills: } per level, @ a discount per level, { the
+        -- restart multiplier (restartBase to the resets made plus one).
         local fill = {}
-        if one.perLevel and one.perLevel ~= 0 then fill['{'] = T.perLevel(one.perLevel) end
+        if one.fillPerLevel then fill['}'] = T.perLevel(one.fillPerLevel) end
+        if data.discountPerLevel then
+            fill['@'] = '100 × (1 − 1 ÷ (1 + ' .. T.perLevel(data.discountPerLevel) .. ' ÷ 100))'
+        end
+        if data.restartBase then
+            fill['{'] = '{' .. string.format('%.10g', data.restartBase) .. '^(resets + 1)}'
+        end
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:Orion Upgrade ' .. at .. '.png|link=]]',
             name = one.name,

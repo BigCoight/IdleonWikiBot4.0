@@ -53,6 +53,9 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
     owl = _page(orion.orion_data, version)
     assert len(owl["upgrades"]) == 9
+    # The screen's own per-level fills, and its restart base.
+    assert [one["fillPerLevel"] for one in owl["upgrades"][:4]] == [1, 0, 5, 10]
+    assert (owl["discountPerLevel"], owl["restartBase"]) == (10, 3)
     # The bonuses and the rewards are the code's: the live tables' figures.
     assert [(one["text"], one["amount"]) for one in owl["bonuses"]][:2] == [("+{% Class XP", 5), ("+{ Base DMG", 10)]
     assert [one["amount"] for one in pond["bonuses"]] == [3, 3, 5, 2, 2, 0.5, 3]

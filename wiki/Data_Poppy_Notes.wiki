@@ -25,7 +25,5 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|upgrades|Quick Reeling|effect=Bluefin fishing speed is +0.05x Faster}}
-{{TableNote|upgrades|Lightning Quickness|effect=Shiny fishing speed is 1x faster}}
 {{TableNote|megas|Eclectic Megafish|effect=Poppy's bonuses are now 3.5x higher than they were at first{{refn|+0.25x per subsequent upgrade of The Great Mega Reset}}}}
 |}

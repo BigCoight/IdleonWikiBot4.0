@@ -195,6 +195,10 @@ def row_lines(table: str) -> list[str]:
     return [str(one["line"]) for one in parse_rows(table)]
 
 
+#: Templates that add to a cell rather than show a value: a footnote, a calculator.
+ADDS = re.compile(r"\{\{\s*(?:refn|efn|calculator|note)\s*\|", re.I)
+
+
 def same_line(live: str, drawn: str) -> bool:
     """Whether two |- lines' attributes are the same, spacing and quotes aside."""
     return re.sub(r"[\s'\"]", "", live) == re.sub(r"[\s'\"]", "", drawn)
@@ -427,6 +431,10 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                     continue
                 if files(live) and sorted(files(live)) != sorted(files(new)):
                     # A cell showing a picture and a name: the wiki's picture stands.
+                    args.append(f"{column}={live.strip()}")
+                    continue
+                if ADDS.search(live) and not ADDS.search(new) and live.strip():
+                    # A footnote or calculator is the editors' addition to the cell: it stands.
                     args.append(f"{column}={live.strip()}")
                     continue
                 if plain(live) == plain(new):
