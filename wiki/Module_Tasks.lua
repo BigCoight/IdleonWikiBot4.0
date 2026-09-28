@@ -8,7 +8,7 @@
 -- read through Module:Notes:
 --   TasksNote|<world>|<task>|<tier>        note= fills the tier's Notes cell
 --   TasksNote|<world>|<daily task>|1       note= fills the daily task's Notes cell
---   TasksNote|<world>|Merit Shop|<n>       image=, note= for the shop's nth purchase
+--   TasksNote|<world>|Merit Shop|<n>       note= for the shop's nth purchase
 -- where <world> is the Tasks page's name (Blunder Hills, Yum Yum Desert, ...).
 --
 -- p.task      one task's tiers: world=<0-6>, position=<0-7>, caption=
@@ -182,7 +182,9 @@ function p.shop(frame)
     out[#out + 1] = '!style="width:15%"|Img\n! Description\n! Cost\n! Tiers\n!|Notes'
     for _, one in ipairs(world.shop) do
         local note = note_for(world.world, 'Merit Shop', one.position + 1)
-        local image = given(note, 'image')
+        -- The shop draws the reward's picture: an item's own, or the game's
+        -- picture of the reward's id (uploaded as Merit Shop <id>.png).
+        local image = one.rewardName or (one.reward and ('Merit Shop ' .. one.reward)) or ''
         -- The game draws the task a purchase needs in place of the text's
         -- second line, in its own font; here it is its own small line.
         local needs = ''

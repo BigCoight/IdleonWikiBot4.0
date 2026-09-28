@@ -23,6 +23,9 @@ class _Repo:
     def items(self) -> list[tuple[str, Any]]:
         return [(str(at), row) for at, row in enumerate(self.as_list)]
 
+    def get(self, key: str) -> Any:
+        return None
+
     def is_placeholder(self, key: str, value: Any) -> bool:
         return str(value.description_1) == "IDK YET"
 
@@ -46,7 +49,8 @@ def _task(name: str, group: int, points: float, thresholds: list[float | None]) 
 def _shop(text: str, cost: str, shop: int = 0, **rest: Any) -> SimpleNamespace:
     return SimpleNamespace(**({"description_1": text, "description_2": "", "requires_task": 0, "required_task": 0,
                                "required_tier": 0, "max_purchases": 10, "cost": cost, "bonus_per_purchase": 2,
-                               "shop": shop, "fill_words": "Blank420q"} | rest))
+                               "shop": shop, "fill_words": "Blank420q",
+                               "reward": "Blank"} | rest))
 
 
 def test_the_task_rules_are_the_games() -> None:

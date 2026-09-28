@@ -18,7 +18,7 @@ in the shop. Those three are what the tables join on. See
 #* the world, as the Tasks page is named;
 #* the task's name as the game spells it, or <code>Merit Shop</code>;
 #* the tier (1 to 10), <code>1</code> for a daily task, or the purchase's place in the shop (1 is the first);
-#* <code>note=</code> for the Notes cell, and for a merit shop purchase <code>image=</code> for its picture's file name, without <code>.png</code>.
+#* <code>note=</code> for the Notes cell. A merit shop purchase's picture is the game's own and needs no note.
 # Save. Every table that draws that row shows the note.
 
 Example from this page:
@@ -93,7 +93,7 @@ A line that matches no row, or a call missing its closing
 {{TasksNote|Blunder Hills|Look son, a legend!|1|note=Turn on 2x tap player in Options, then tap on a player}}
 {{TasksNote|Blunder Hills|Statue Simp|1|note=Deposit a statue into the [[Town Marble|Statue Man]]}}
 {{TasksNote|Blunder Hills|Forge Foreman Grillin|1|note=Smelt Iron Ore into Iron Bars}}
-{{TasksNote|Blunder Hills|Merit Shop|1|image=Blunder Hills Merit Shop 1|note=This merit will ONLY unlock bags for your account if your first character has already used them, by earning them as quest rewards. The applicable bags are:
+{{TasksNote|Blunder Hills|Merit Shop|1|note=This merit will ONLY unlock bags for your account if your first character has already used them, by earning them as quest rewards. The applicable bags are:
 <ul>
  <li>Level 1 {{ItemDisplay|Inventory Bag B}} (and {{ItemDisplay|Inventory Bag A}})</li>
  <li>Level 2 {{ItemDisplay|Inventory Bag C}}</li>
@@ -101,11 +101,11 @@ A line that matches no row, or a call missing its closing
  <li>Level 4 {{ItemDisplay|Inventory Bag F}}</li>
  <li>Level 5 {{ItemDisplay|Inventory Bag H}}</li>
 </ul>}}
-{{TasksNote|Blunder Hills|Merit Shop|2|image=Blunder Hills Merit Shop 2|note=+2% Respawn Per Purchase}}
-{{TasksNote|Blunder Hills|Merit Shop|3|image=Blunder Hills Merit Shop 3|note=+4% Each Purchase}}
-{{TasksNote|Blunder Hills|Merit Shop|4|image=Special Talent Book|note=First Purchase unlocks the Talent, +5 Levels Max per Purchase LVL}}
-{{TasksNote|Blunder Hills|Merit Shop|5|image=Blunder Hills Merit Shop 5|note=4-40% To drop 1 Key, depending on Purchase LVL}}
-{{TasksNote|Blunder Hills|Merit Shop|6|image=Beginner_Recipe|note=Requires completing '''Such Rock Very Dog Wow''' 2-6
+{{TasksNote|Blunder Hills|Merit Shop|2|note=+2% Respawn Per Purchase}}
+{{TasksNote|Blunder Hills|Merit Shop|3|note=+4% Each Purchase}}
+{{TasksNote|Blunder Hills|Merit Shop|4|note=First Purchase unlocks the Talent, +5 Levels Max per Purchase LVL}}
+{{TasksNote|Blunder Hills|Merit Shop|5|note=4-40% To drop 1 Key, depending on Purchase LVL}}
+{{TasksNote|Blunder Hills|Merit Shop|6|note=Requires completing '''Such Rock Very Dog Wow''' 2-6
 <ul>
  <li>Level 1 {{ItemDisplay|Amarok Paws}}</li>
  <li>Level 2 {{ItemDisplay|Amarok Hinds}}</li>
@@ -113,7 +113,7 @@ A line that matches no row, or a call missing its closing
  <li>Level 4 {{ItemDisplay|Amarok Helmet}}</li>
  <li>Level 5 {{ItemDisplay|Chaotic Amarok Pendant}}</li>
 </ul>}}
-{{TasksNote|Blunder Hills|Merit Shop|7|image=Special Talent Book|note=+30% chance per purchase. Although it says "higher," [[Baba Yaga]] & [[Dr Defecaus]] will not drop the books without this merit.}}
+{{TasksNote|Blunder Hills|Merit Shop|7|note=+30% chance per purchase. Although it says "higher," [[Baba Yaga]] & [[Dr Defecaus]] will not drop the books without this merit.}}
 {{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|1|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}}}
 {{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|2|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 20}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 25}}}}}}
 {{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|3|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 75}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 100}}}}}}
@@ -133,19 +133,19 @@ A line that matches no row, or a call missing its closing
 {{TasksNote|Yum Yum Desert|Lol Gottem!|1|note=Get hit by Efaunt's Lower Left Arm (Finger Gun)}}
 {{TasksNote|Yum Yum Desert|Into the Mix You Go!|1|note=You do not need to unlock the vial nor do you need any vial chances left, you just need to drop the pickle.}}
 {{TasksNote|Yum Yum Desert|Take a Breather|1|note=This was a joke about mining in w2, but the mines got removed. Now you have to fight in the w2 colloseum and get some platinum ore.}}
-{{TasksNote|Yum Yum Desert|Merit Shop|1|image=Desert Merit Shop 1|note=+5% per purchase}}
-{{TasksNote|Yum Yum Desert|Merit Shop|2|image=Desert Merit Shop 2|note=+2% per purchase}}
-{{TasksNote|Yum Yum Desert|Merit Shop|3|image=Desert Merit Shop 3|note=1 character per purchase}}
-{{TasksNote|Yum Yum Desert|Merit Shop|4|image=Desert Merit Shop 4|note=+5 per purchase}}
-{{TasksNote|Yum Yum Desert|Merit Shop|5|image=Desert Merit Shop 5|note=+7% per purchase?}}
-{{TasksNote|Yum Yum Desert|Merit Shop|6|image=Novice Recipe|note=Requires completing '''Twilight Tombstone''' 2-6
+{{TasksNote|Yum Yum Desert|Merit Shop|1|note=+5% per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|2|note=+2% per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|3|note=1 character per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|4|note=+5 per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|5|note=+7% per purchase?}}
+{{TasksNote|Yum Yum Desert|Merit Shop|6|note=Requires completing '''Twilight Tombstone''' 2-6
 <ul><li>Level 2 {{ItemDisplay|Efaunts Broken Ankles}}</li>
 <li>Level 3 {{ItemDisplay|Efaunt Hipilium}}</li>
 <li>Level 4 {{ItemDisplay|Efaunt Ribcage}}</li>
 <li>Level 5 {{ItemDisplay|Efaunt Helmet}}</li>
 <li>Level 6 {{ItemDisplay|Efaunt Trunculus}}</li></ul>}}
-{{TasksNote|Yum Yum Desert|Merit Shop|7|image=Special Talent Book|note=+30% chance per purchase}}
-{{TasksNote|Yum Yum Desert|Merit Shop|8|image=Desert Merit Shop 8|note=+5% increased rate per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|7|note=+30% chance per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|8|note=+5% increased rate per purchase}}
 {{TasksNote|Frostbite Tundra|Chill Out Big Boy!|3|note=Unequip your helmet AND your shirt AND your pants before entering the boss room, keep them unequipped for the entire fight.}}
 {{TasksNote|Frostbite Tundra|Achievement Inuit|1|note=See [[Frostbite Tundra Achievements]] for more details.}}
 {{TasksNote|Frostbite Tundra|Achievement Inuit|8|note=There are currently 49 Frostbite Tundra achievements.}}
@@ -154,32 +154,16 @@ A line that matches no row, or a call missing its closing
 {{TasksNote|Frostbite Tundra|Critter Collector C|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
 {{TasksNote|Frostbite Tundra|Critter Collector D|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
 {{TasksNote|Frostbite Tundra|Star Spangled Bookworm|1|note=Check out the talent from the [[Construction#Talent Book Library|Talent Book Library]]}}
-{{TasksNote|Frostbite Tundra|Merit Shop|1|image=Frostbite Merit Shop 1}}
-{{TasksNote|Frostbite Tundra|Merit Shop|2|image=Frostbite Merit Shop 2}}
-{{TasksNote|Frostbite Tundra|Merit Shop|3|image=Frostbite Merit Shop 3}}
-{{TasksNote|Frostbite Tundra|Merit Shop|4|image=Frostbite Merit Shop 4|note=+5 per level}}
-{{TasksNote|Frostbite Tundra|Merit Shop|5|image=Frostbite Merit Shop 5}}
-{{TasksNote|Frostbite Tundra|Merit Shop|6|image=Frostbite Merit Shop 6}}
-{{TasksNote|Frostbite Tundra|Merit Shop|7|image=Apprentice Recipe}}
-{{TasksNote|Hyperion Nebula|Merit Shop|1|image=Hyperion Merit Shop 1}}
-{{TasksNote|Hyperion Nebula|Merit Shop|2|image=Hyperion Merit Shop 2}}
-{{TasksNote|Hyperion Nebula|Merit Shop|3|image=Hyperion Merit Shop 3}}
-{{TasksNote|Hyperion Nebula|Merit Shop|4|image=Hyperion Merit Shop 4|note=Max Lvl +20 per purchase}}
-{{TasksNote|Hyperion Nebula|Merit Shop|5|image=Hyperion Merit Shop 5}}
-{{TasksNote|Hyperion Nebula|Merit Shop|6|image=Journeyman_Recipe|note=Requires completing '''Begone Troll!''' 2-5
+{{TasksNote|Frostbite Tundra|Merit Shop|4|note=+5 per level}}
+{{TasksNote|Hyperion Nebula|Merit Shop|4|note=Max Lvl +20 per purchase}}
+{{TasksNote|Hyperion Nebula|Merit Shop|6|note=Requires completing '''Begone Troll!''' 2-5
 <ul>
  <li>Level 2 {{ItemDisplay|Soles of the Troll}}</li>
  <li>Level 3 {{ItemDisplay|Twisted Scales}}</li>
  <li>Level 4 {{ItemDisplay|Trollish Garb}}</li>
  <li>Level 5 {{ItemDisplay|Thin Veil of The Troll}}</li>
 </ul>}}
-{{TasksNote|Hyperion Nebula|Merit Shop|7|image=Hyperion Merit Shop 6}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|1|image=Talent Point Tab 4}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|2|image=Smoulderin Merit Shop 2}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|3|image=Smoulderin Merit Shop 3}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|4|image=Stat Overload}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|5|image=Smoulderin Merit Shop 5}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|6|image=Adept Recipe|note=Requires completing '''Cracking the Kruk!''' 2-10
+{{TasksNote|Smolderin' Plateau|Merit Shop|6|note=Requires completing '''Cracking the Kruk!''' 2-10
 <ul>
  <li>Level 2 {{ItemDisplay|Devious Slippers of the Divine}}</li>
  <li>Level 3 {{ItemDisplay|Spiked Leggings of the Divine}}</li>
@@ -191,25 +175,14 @@ A line that matches no row, or a call missing its closing
 <li>Level 9 {{ItemDisplay|Crackled Skull Destroyer}}</li>
 <li>Level 10 {{ItemDisplay|The Divine Scarf}}</li>
 </ul>}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|7|image=Smoulderin Merit Shop 7}}
-{{TasksNote|Spirited Valley|Merit Shop|1|image=Talent Point Tab 5}}
-{{TasksNote|Spirited Valley|Merit Shop|2|image=Spirited Merit Shop 2}}
-{{TasksNote|Spirited Valley|Merit Shop|3|image=Spirited Merit Shop 3}}
-{{TasksNote|Spirited Valley|Merit Shop|4|image=Spirited Merit Shop 4}}
-{{TasksNote|Spirited Valley|Merit Shop|5|image=Spirited Merit Shop 5}}
-{{TasksNote|Spirited Valley|Merit Shop|6|image=Master Recipe|note=Requires completing '''Pillaging The Emperor!''' 2-5
+{{TasksNote|Spirited Valley|Merit Shop|6|note=Requires completing '''Pillaging The Emperor!''' 2-5
 <ul><!-- ItemDisplay templates can be added when the items themselves are added. -->
  <li>Level 2 {{ItemDisplay|Emperor Geta}} </li>
  <li>Level 3 {{ItemDisplay|Emperor Zubon}}</li>
  <li>Level 4 {{ItemDisplay|Emperor Sokutai Ho}}</li>
  <li>Level 5 {{ItemDisplay|Emperor Kabuto}}</li>
 </ul>}}
-{{TasksNote|Shimmerfin Deep|Merit Shop|1|image=Shimmerfin Merit Shop 1}}
-{{TasksNote|Shimmerfin Deep|Merit Shop|2|image=Shimmerfin Merit Shop 2}}
-{{TasksNote|Shimmerfin Deep|Merit Shop|3|image=Shimmerfin Merit Shop 3}}
-{{TasksNote|Shimmerfin Deep|Merit Shop|4|image=Shimmerfin Merit Shop 4}}
-{{TasksNote|Shimmerfin Deep|Merit Shop|5|image=Shimmerfin Merit Shop 5}}
-{{TasksNote|Shimmerfin Deep|Merit Shop|6|image=Virtuoso Recipe|note=Requires completing '''Sinking the Nautilus!''' 2-5
+{{TasksNote|Shimmerfin Deep|Merit Shop|6|note=Requires completing '''Sinking the Nautilus!''' 2-5
 <ul><!-- ItemDisplay templates can be added when the items themselves are added. -->
 
 </ul>}}

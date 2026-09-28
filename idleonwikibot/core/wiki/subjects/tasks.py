@@ -22,6 +22,7 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.task_description_repo import TaskDescriptionRepo
 from idleonwikibot.repos.misc.task_shop_desc_repo import TaskShopDescRepo
 from idleonwikibot.repos.misc.task_unlocks_repo import TaskUnlocksRepo
@@ -109,6 +110,12 @@ def world_tasks(source: Source) -> list[dict[str, Any]]:
     return worlds
 
 
+def reward_name(source: Source, reward: str) -> str | None:
+    """A merit shop reward's item name, where the reward is an item."""
+    item = source.repo(ItemRepo).get(reward)
+    return said(item.display_name) if item is not None else None
+
+
 def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[dict[str, Any]]]:
     """Each world's merit shop in the order the shop lists it, unwritten rows left out."""
     repo = source.repo(TaskShopDescRepo)
@@ -139,6 +146,10 @@ def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[
                 "maxPurchases": one.max_purchases,
                 "requiredTask": names[required] if required is not None and required < len(names) else None,
                 "requiredTier": one.required_tier if required is not None else None,
+                # The picture the shop draws: the reward's own (an item's, by its
+                # name) or the game's picture of that id.
+                "reward": None if str(one.reward) == "Blank" else str(one.reward),
+                "rewardName": reward_name(source, str(one.reward)),
             }
         )
     return shops
