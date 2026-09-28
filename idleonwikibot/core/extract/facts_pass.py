@@ -28,6 +28,7 @@ from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.item_uses import ITEM_USES
+from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
@@ -58,6 +59,7 @@ FACTS: tuple[Fact, ...] = (
     DAILY_DIG,
     SNEAKING_MASTERY_LOOT,
     SNEAKING_MASTERY_SCALING,
+    JADE_EMPORIUM_PRICES,
 )
 
 

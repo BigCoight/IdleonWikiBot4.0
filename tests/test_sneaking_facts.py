@@ -1,4 +1,5 @@
-"""Sneak Mastery's loot and rescaling, read from the game's code.
+"""Sneaking's facts read from the game's code: Sneak Mastery's loot and rescaling,
+and the Jade Emporium's prices.
 
 The readers are checked on snippets written the way the minified bundle writes
 them; the repositories on build 1.22.
@@ -10,12 +11,14 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.facts import FactNotFound, block_body
+from idleonwikibot.core.extract.jade_emporium_prices import read_emporium_prices
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.sneaking_mastery_loot import read_mastery_loot
 from idleonwikibot.core.extract.sneaking_mastery_scaling import read_mastery_scaling
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
 from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMasteryLootRepo
 from idleonwikibot.repos.world6.sneaking_mastery_scaling_repo import (
@@ -111,3 +114,38 @@ def test_build_122_mastery_loot_and_scaling(extracted: Callable[[str], Version])
     assert doors[1] == pytest.approx(6e10)
     # Floor 12 is raised to floor 11's rescaled door, not its shipped one.
     assert doors[11] == pytest.approx(0.01 * 45e12 * doors[10])
+
+
+NINJA = (
+    "w._customBlock_Ninja=function(e,t,i){"
+    'if("EmporiumCost"==e)return(300+500*t+Math.pow(t,3))*Math.pow(2.52,t)'
+    "*Math.pow(3.07,Math.max(0,t-28))*Math.pow(160,Math.max(0,t-38));"
+    'if("AvailableEmporiumPurchases"==e)return 3;return 0};'
+)
+
+
+def test_the_emporium_price_is_run_for_every_place() -> None:
+    source = NINJA.encode()
+    tree = parse(source)
+    body = block_body(tree, source, "Ninja")
+    assert body is not None
+    record = read_emporium_prices(body, source)
+    assert record["prices"] == pytest.approx([300, 801 * 2.52, 1308 * 2.52**2])
+
+
+def test_a_price_reading_the_save_is_refused() -> None:
+    source = NINJA.replace("300+500*t", 'G("Ninja")[102][1]+500*t').encode()
+    tree = parse(source)
+    body = block_body(tree, source, "Ninja")
+    assert body is not None
+    with pytest.raises(FactNotFound):
+        read_emporium_prices(body, source)
+
+
+def test_build_122_prices_each_emporium_place(
+    extracted: Callable[[str], Version],
+) -> None:
+    slots = JadeEmporiumOrderRepo.load(extracted("1.22")).as_list
+    assert [slot.price for slot in slots[:3]] == pytest.approx([300, 2018.52, 8306.3232])
+    # 47 places are priced; the three placeholders past them are not.
+    assert [slot.position for slot in slots if slot.price is None] == [47, 48, 49]

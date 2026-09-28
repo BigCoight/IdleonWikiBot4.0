@@ -9,7 +9,8 @@
 --              stealth for 0% detection, door HP, coin and EXP gain
 -- p.untie      the floor each character's Ninja Twin starts on
 -- p.upgrades   the Ninja Knowledge upgrades: picture and name, bonus, cost
--- p.emporium   the Jade Emporium, in the Emporium's order: name, text, price, notes
+-- p.emporium   the Jade Emporium, in the Emporium's order: name, text, the price of
+--              its place, notes
 -- p.scientist  the Emporium's Science upgrades, for Farming's Scientist Blobulyte
 -- p.helmets    helmets: name, drop chance per floor, floors
 -- p.weapons    nunchaku, kunai and gloves in their groups: name, base, drop, floor
@@ -173,7 +174,7 @@ function p.emporium(frame)
             attrs = { bonus = 'id="' .. mw.uri.anchorEncode(one.name) .. '" style="text-align:center;"' },
             cells = {
                 bonus = '[[File:Emporium ' .. one.name .. '.png|link=]]<br><b>' .. one.name .. '</b>',
-                description = T.text(one.text), price = '', note = '',
+                description = T.text(one.text), price = one.price and T.amount(one.price) or '', note = '',
             },
         }
     end

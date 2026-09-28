@@ -155,7 +155,11 @@ def sneaking_data(source: Source, version: str) -> DataPage:
             for _key, one in source.repo(NinjaUpgradeRepo).items()
         ],
         "emporium": [
-            {"name": said(slot.upgrade), "text": jade.get(said(slot.upgrade), "")}
+            {
+                "name": said(slot.upgrade),
+                "text": jade.get(said(slot.upgrade), ""),
+                "price": slot.price,
+            }
             for slot in source.repo(JadeEmporiumOrderRepo).as_list
             if slot.upgrade is not None
         ],

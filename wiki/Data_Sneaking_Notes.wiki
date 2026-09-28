@@ -53,51 +53,24 @@ A line that matches no row, or a call missing its closing
 {{TableNote|upgrades|Cheaper Bargain|bonus=The cost of '''Way of Bargain''' upgrade goes up '''+(1%/Lvl)''' slower.}}
 {{TableNote|upgrades|True Battering|bonus='''+(2%/Lvl)''' more Door Damage for all Ninjas.}}
 {{TableNote|upgrades|Jadevalanche|bonus='''+(3%/Lvl)''' higher Jade Gain for all Ninjas.}}
-{{TableNote|emporium|Quick Ref Access|price=1080}}
-{{TableNote|emporium|MSA Expander I|price=2018|note=[[Automation Arm|MSA]] now gives +1% [[Farming]] EXP bonus per 10 total Waves.}}
-{{TableNote|emporium|Level Exemption|price=8306|note=Under-Leveled Bonus Reduction can be found in Stamps, when your character's skill level lower than stamp's and their bonus will be reduced to match it. This upgrade removes it.}}
-{{TableNote|emporium|The Artifact Matrix|price=29237|note=Adds {{Icons|Artifact Attraction Lab Bonus|text=Artifact Attraction Node}} to Mainframe to be connected to.}}
-{{TableNote|emporium|Crop Depot Scientist|price=95334|note=Adds new NPC near [[Farming|Farming Shop]], where you can see all found Crops and Bonuses per each of them.}}
-{{TableNote|emporium|Reinforced Science Pencil|price={{Numdisplay|297254}}}}
-{{TableNote|emporium|Essence Confetti|price={{Numdisplay|900434}}}}
-{{TableNote|emporium|Gold Food Beanstalk|price={{Numdisplay|2673737}}|note=Bonuses are passive. Game calculates 10,000x Amount of [[Food#Golden_Food|Golden Food]]'s Bonus with all your upgardes and etc. Once they've been added to Beanstalk you can still equip them and get additional bonus.}}
-{{TableNote|emporium|Jade Coin Magnetism|price={{Numdisplay|7825821}}}}
-{{TableNote|emporium|Science Pen|price={{Numdisplay|22659559}}}}
-{{TableNote|emporium|Shrine Collective Bargaining Agreement|price={{Numdisplay|65064778}}}}
-{{TableNote|emporium|Science Marker|price={{Numdisplay|185590774}}}}
-{{TableNote|emporium|MSA Expander II|price={{Numdisplay|526518764}}|note=[[Automation Arm|MSA]] now gives +1% Jade Coin Gain bonus per 10 total Waves.}}
-{{TableNote|emporium|No Meal Left Behind|price={{Numdisplay|1486978710}}}}
-{{TableNote|emporium|Science Featherpen|price={{Numdisplay|4183254385}}}}
-{{TableNote|emporium|Revenge of the Pickle|description=Adds a new boss page to the left of World 1 in [[Death Note]]. Each {{ItemDisplay|BoneJoePickle}} in your inventory counts as +1 Boss Deathnote Kill!|price={{Numdisplay|11728855708}}|note=Each BoneJoePickle in your inventory ('''not in storage''') multiplies Miniboss HP by 1.10x and adds additional kill to Deathnote. For example, you have 23 {{ItemDisplay|BoneJoePickle}}, that way Miniboss HP gonna be ~9x and 24 Kills to Deathnote for this Miniboss.}}
-{{TableNote|emporium|The Slab Matrix|price={{Numdisplay|32786134794}}|note=Adds {{Icons|Slab_Sovereignty_Lab_Bonus|text=Slab Sovereignty Node}} to Mainframe to be connected to.}}
-{{TableNote|emporium|Science Environmentally Sourced Pencil|price={{Numdisplay|91399047387}}}}
-{{TableNote|emporium|MSA Expander III|price={{Numdisplay|254159335694}}|note=[[Automation Arm|MSA]] now gives +1% All [[Summoning|Essence]] Gain bonus per 10 total Waves.}}
-{{TableNote|emporium|Papa Blob's Quality Guarantee|price={{Numdisplay|705113781442}}}}
-{{TableNote|emporium|Science Crayon|price={{Numdisplay|1951919511674}}}}
-{{TableNote|emporium|Supersized Gold Beanstacking|price={{Numdisplay|5392174451133}}|note=Must add the 10,000 stack of gold food to the beanstalk before it can be supersized.}}
-{{TableNote|emporium|Charmed, I'm Sure|price={{Numdisplay|14866435423496}}}}
-{{TableNote|emporium|Deal Sweetening|description=Earn +25% more [[File:FarmCropBean.png|20px|link=]] Magic Beans from the mysterious [[Legumulyte]] bean merchant found in the [[Worlds#Troll Broodnest|Troll Broodnest]] map.|price={{Numdisplay|40909682961694}}}}
-{{TableNote|emporium|The Spirit Matrix|price={{Numdisplay|112370588116246}}|note=Adds {{Icons|Spiritual Growth_Lab_Bonus|text=Spiritual Growth Node}} to Mainframe to be connected to.}}
-{{TableNote|emporium|The Crop Matrix|price={{Numdisplay|308115816772118}}|note=Adds {{Icons|Depot Studies PhD_Lab_Bonus|text=Depot Studies PhD Node}} to Mainframe to be connected to.}}
-{{TableNote|emporium|Gaming to the MAX|price={{Numdisplay|843402905041792}}}}
-{{TableNote|emporium|Chef Geustloaf's Cutting Edge Philosophy|price={{Numdisplay|2304830349241355}}}}
-{{TableNote|emporium|Sovereign Artifacts|price={{Numdisplay|6288500694327211}}|note=Sovereign Form quadruples Artifacts' Bonuses.}}
-{{TableNote|emporium|New Critter|price={{Numdisplay|52591824768894380}}|note=Unlocks {{ItemDisplay|Tottoise}} and {{ItemDisplay|Tuttle}} to trap; located in [[Worlds#Bamboo Laboredge|Bamboo Laboredge]] map.}}
-{{TableNote|emporium|Brighter Lighthouse Bulb|price={{Numdisplay|439170683863067500}}|note=Adds {{Icons|The Onyx Lantern|text=The Onyx Lantern}}, {{Icons|The Shim Lantern|text=The Shim Lantern}} and {{Icons|The Winz Lantern|text=The Winz Lantern}} to last, The Edge, island in [[Sailing]].}}
-{{TableNote|emporium|Laboratory Bling|price={{Numdisplay|3661938184047181000}}|note=Adds {{Icons|Console Jewel Pure Opal Rhinestone|text=Pure Opal Rhinestone}}, {{Icons|Console Jewel Pure Opal Navette|text=Pure Opal Navette}} and {{Icons|Console Jewel Pure Opal Rhombol|text=Pure Opal Rhombol Jewels}} to [[Laboratory#Jewels|Jewel Spinner]].}}
-{{TableNote|emporium|Science Paintbrush|price={{Numdisplay|30490824168117140000}}}}
-{{TableNote|emporium|Ionized Sigils|price={{Numdisplay|253527540927140950000}}}}
-{{TableNote|emporium|The Endercaptain|price={{Numdisplay|2105211635657258300000}}}}
-{{TableNote|emporium|Mob Cosplay Craze|price={{Numdisplay|17458114628156054000000}}}}
-{{TableNote|emporium|New Bribes|price={{Numdisplay|144592492796867150000000}}|note=Unlocks new set of [[Stamps#Bribes|Bribes]].}}
-{{TableNote|emporium|True Godly Blessings|price={{Numdisplay|1196069450343942200000000}}}}
-{{TableNote|emporium|Science Highlighter|price={{Numdisplay|9880000000000000000000000}}}}
-{{TableNote|emporium|Emperor Season Pass|price={{Numdisplay|13000000000000000000000000000}}}}
-{{TableNote|emporium|Science Fancy Pen|price={{Numdisplay|17200000000000000000000000000000}}}}
-{{TableNote|emporium|Palette Slot|price={{Numdisplay|22600000000000000000000000000000000}}}}
-{{TableNote|emporium|Another Gallery Podium|price={{Numdisplay|29800000000000000000000000000000000000}}}}
-{{TableNote|emporium|Coral Conservationism|price={{Numdisplay|39200000000000000000000000000000000000000}}}}
-{{TableNote|emporium|Science Chalk|price={{Numdisplay|5150000000000000000000000000000000000000000}}}}
+{{TableNote|emporium|MSA Expander I|note=[[Automation Arm|MSA]] now gives +1% [[Farming]] EXP bonus per 10 total Waves.}}
+{{TableNote|emporium|Level Exemption|note=Under-Leveled Bonus Reduction can be found in Stamps, when your character's skill level lower than stamp's and their bonus will be reduced to match it. This upgrade removes it.}}
+{{TableNote|emporium|The Artifact Matrix|note=Adds {{Icons|Artifact Attraction Lab Bonus|text=Artifact Attraction Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|Crop Depot Scientist|note=Adds new NPC near [[Farming|Farming Shop]], where you can see all found Crops and Bonuses per each of them.}}
+{{TableNote|emporium|Gold Food Beanstalk|note=Bonuses are passive. Game calculates 10,000x Amount of [[Food#Golden_Food|Golden Food]]'s Bonus with all your upgardes and etc. Once they've been added to Beanstalk you can still equip them and get additional bonus.}}
+{{TableNote|emporium|MSA Expander II|note=[[Automation Arm|MSA]] now gives +1% Jade Coin Gain bonus per 10 total Waves.}}
+{{TableNote|emporium|Revenge of the Pickle|description=Adds a new boss page to the left of World 1 in [[Death Note]]. Each {{ItemDisplay|BoneJoePickle}} in your inventory counts as +1 Boss Deathnote Kill!|note=Each BoneJoePickle in your inventory ('''not in storage''') multiplies Miniboss HP by 1.10x and adds additional kill to Deathnote. For example, you have 23 {{ItemDisplay|BoneJoePickle}}, that way Miniboss HP gonna be ~9x and 24 Kills to Deathnote for this Miniboss.}}
+{{TableNote|emporium|The Slab Matrix|note=Adds {{Icons|Slab_Sovereignty_Lab_Bonus|text=Slab Sovereignty Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|MSA Expander III|note=[[Automation Arm|MSA]] now gives +1% All [[Summoning|Essence]] Gain bonus per 10 total Waves.}}
+{{TableNote|emporium|Supersized Gold Beanstacking|note=Must add the 10,000 stack of gold food to the beanstalk before it can be supersized.}}
+{{TableNote|emporium|Deal Sweetening|description=Earn +25% more [[File:FarmCropBean.png|20px|link=]] Magic Beans from the mysterious [[Legumulyte]] bean merchant found in the [[Worlds#Troll Broodnest|Troll Broodnest]] map.}}
+{{TableNote|emporium|The Spirit Matrix|note=Adds {{Icons|Spiritual Growth_Lab_Bonus|text=Spiritual Growth Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|The Crop Matrix|note=Adds {{Icons|Depot Studies PhD_Lab_Bonus|text=Depot Studies PhD Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|Sovereign Artifacts|note=Sovereign Form quadruples Artifacts' Bonuses.}}
+{{TableNote|emporium|New Critter|note=Unlocks {{ItemDisplay|Tottoise}} and {{ItemDisplay|Tuttle}} to trap; located in [[Worlds#Bamboo Laboredge|Bamboo Laboredge]] map.}}
+{{TableNote|emporium|Brighter Lighthouse Bulb|note=Adds {{Icons|The Onyx Lantern|text=The Onyx Lantern}}, {{Icons|The Shim Lantern|text=The Shim Lantern}} and {{Icons|The Winz Lantern|text=The Winz Lantern}} to last, The Edge, island in [[Sailing]].}}
+{{TableNote|emporium|Laboratory Bling|note=Adds {{Icons|Console Jewel Pure Opal Rhinestone|text=Pure Opal Rhinestone}}, {{Icons|Console Jewel Pure Opal Navette|text=Pure Opal Navette}} and {{Icons|Console Jewel Pure Opal Rhombol|text=Pure Opal Rhombol Jewels}} to [[Laboratory#Jewels|Jewel Spinner]].}}
+{{TableNote|emporium|New Bribes|note=Unlocks new set of [[Stamps#Bribes|Bribes]].}}
 {{TableNote|charms|Ninja Log|description=If detected, '''+(8%/60% Max.)''' chance to not be knocked out}}
 {{TableNote|charms|Smoke Bomb|description=All other Ninjas on same floor get '''+(15%/800% Max.)''' Stealth}}
 {{TableNote|charms|Blue Belt|description=Gives '''+(10%/400% Max.)''' Sneaking EXP. If there are no other ninjas on floor, this bonus is tripled}}

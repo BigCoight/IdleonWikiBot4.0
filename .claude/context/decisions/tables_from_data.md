@@ -340,3 +340,13 @@ collection screen fills them: `}` as 1 + value / 100, `{` as the value, `#`
 dropped. Build 1.22's `_customblocks` in main needs
 `extract --facts-only --version 1.22` after the merge; the worktree holds its
 own copy of the sections.
+
+**323. The Jade Emporium's prices are the game's formula for each place.** The
+`EmporiumCost` branch of `_customBlock_Ninja`, run by the evaluator for places
+0 to the `AvailableEmporiumPurchases` count (47), is the `jade_emporium_prices`
+fact; `JadeEmporiumOrderRepo` prices each place with it (reading the fact
+without declaring `_customblocks`, so a build without facts keeps its order).
+The price belongs to the place, not the upgrade. It matches the wiki's Price
+column at 44 places; Quick Ref Access costs 300 (the wiki had 1080, a figure
+the Emporium screen uses for an animation) and Science Chalk 5.15e43 (the
+wiki had 5.15e42). The Price column is now the game's.

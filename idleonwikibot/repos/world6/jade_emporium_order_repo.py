@@ -4,10 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.jade_emporium_slot import JadeEmporiumSlot
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
 from idleonwikibot.repos.world6.jade_upgrade_repo import JadeUpgradeRepo
 
 #: The entry of `NinjaInfo` holding the order, one `JadeUpg` row number a place.
 ORDER = 24
+
+#: The record the facts pass writes each place's price under.
+PRICES = "jade_emporium_prices"
 
 
 class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
@@ -18,6 +22,8 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     reported and kept, unnamed.
     """
 
+    # The prices are read with `code_fact`, not declared: a build extracted
+    # before the facts pass still has the order, and its prices are None.
     sections = ("NinjaInfo",)
     category = "Worlds/6"
 
@@ -29,6 +35,8 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
             self.version.problem(f"NinjaInfo has no entry {ORDER}")
             return
         rows = self.upgrades.as_list
+        found = code_fact(self, PRICES)
+        prices = list(found.get("prices") or []) if found is not None else []
         for position, number in enumerate(entries[ORDER]):
             index = int(number)
             name = None
@@ -40,7 +48,10 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
                 name = getattr(rows[index].name, "raw", rows[index].name)
             try:
                 slot = JadeEmporiumSlot(
-                    position=position, upgrade_index=index, upgrade=name
+                    position=position,
+                    upgrade_index=index,
+                    upgrade=name,
+                    price=prices[position] if position < len(prices) else None,
                 )
             except ValueError as error:
                 self.version.problem(f"NinjaInfo[{ORDER}] place {position}: {error}")

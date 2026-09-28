@@ -1,6 +1,6 @@
 """Sneaking's tables onto Module:Sneaking (table_swap.py does the work).
 
-The Jade Emporium's Price and Notes are the editors' columns. Farming's
+The Jade Emporium's Notes are the editors' column. Farming's
 Scientist Blobulyte table reads the Emporium's Science upgrades, so its notes
 sit on Data:Sneaking Notes too.
 
@@ -29,7 +29,7 @@ tables = [
     Table("Sneaking", "!Upgrade!!Bonus", "{{#invoke:Sneaking|upgrades}}", "upgrades", "upgrade",
           ["upgrade", "bonus", "cost"], ["upgrade", "bonus", "cost"], "upgrades"),
     Table("Sneaking", "!Bonus!!Description!!Price!!Notes", "{{#invoke:Sneaking|emporium}}", "emporium", "bonus",
-          ["bonus", "description", "price", "note"], ["bonus", "description"], "emporium"),
+          ["bonus", "description", "price", "note"], ["bonus", "description", "price"], "emporium"),
     Table("Sneaking", "!Name!!Drop Rate!!Source", "{{#invoke:Sneaking|helmets}}", "helmets", "name",
           ["name", "drop", "source"], ["name", "drop", "source"], "helmets"),
     Table("Sneaking", "colspan='4'|Nunchaku", "{{#invoke:Sneaking|weapons}}", "weapons", "item",
