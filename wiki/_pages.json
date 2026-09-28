@@ -8,6 +8,10 @@
   "title": "Data:Autolink"
  },
  {
+  "file": "Data_Bubba_Notes.wiki",
+  "title": "Data:Bubba Notes"
+ },
+ {
   "file": "Data_Caverns_Notes.wiki",
   "title": "Data:Caverns Notes"
  },
@@ -18,6 +22,10 @@
  {
   "file": "Data_Companions.wiki",
   "title": "Data:Companions"
+ },
+ {
+  "file": "Data_Coral_Reef_Notes.wiki",
+  "title": "Data:Coral Reef Notes"
  },
  {
   "file": "Data_Gem_shop.wiki",
@@ -72,6 +80,10 @@
   "title": "Data:Item 4"
  },
  {
+  "file": "Data_Minehead_Notes.wiki",
+  "title": "Data:Minehead Notes"
+ },
+ {
   "file": "Data_NPCDialogue.wiki",
   "title": "Data:NPCDialogue"
  },
@@ -82,6 +94,14 @@
  {
   "file": "Data_NPCs.wiki",
   "title": "Data:NPCs"
+ },
+ {
+  "file": "Data_Orion_Notes.wiki",
+  "title": "Data:Orion Notes"
+ },
+ {
+  "file": "Data_Poppy_Notes.wiki",
+  "title": "Data:Poppy Notes"
  },
  {
   "file": "Data_Quests.wiki",
@@ -144,6 +164,10 @@
   "title": "Module:Autolink"
  },
  {
+  "file": "Module_Bubba.lua",
+  "title": "Module:Bubba"
+ },
+ {
   "file": "Module_CardTable.lua",
   "title": "Module:CardTable"
  },
@@ -164,8 +188,16 @@
   "title": "Module:Companion"
  },
  {
+  "file": "Module_CoralReef.lua",
+  "title": "Module:CoralReef"
+ },
+ {
   "file": "Module_CurrencyIcon.lua",
   "title": "Module:CurrencyIcon"
+ },
+ {
+  "file": "Module_GameTable.lua",
+  "title": "Module:GameTable"
  },
  {
   "file": "Module_Gemshop.lua",
@@ -224,6 +256,10 @@
   "title": "Module:ItemUses"
  },
  {
+  "file": "Module_Minehead.lua",
+  "title": "Module:Minehead"
+ },
+ {
   "file": "Module_NPC.lua",
   "title": "Module:NPC"
  },
@@ -238,6 +274,14 @@
  {
   "file": "Module_NumberFormater.lua",
   "title": "Module:NumberFormater"
+ },
+ {
+  "file": "Module_Orion.lua",
+  "title": "Module:Orion"
+ },
+ {
+  "file": "Module_Poppy.lua",
+  "title": "Module:Poppy"
  },
  {
   "file": "Module_Quest.lua",
@@ -666,6 +710,10 @@
  {
   "file": "Template_SushiUpgradeTable.wiki",
   "title": "Template:SushiUpgradeTable"
+ },
+ {
+  "file": "Template_TableNote.wiki",
+  "title": "Template:TableNote"
  },
  {
   "file": "Template_TableNotes.wiki",

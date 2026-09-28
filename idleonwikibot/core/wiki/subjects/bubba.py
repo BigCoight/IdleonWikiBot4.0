@@ -1,0 +1,57 @@
+"""``Module:Bubba/data.json``: Bubba's upgrades, gifts and the bonuses he gives.
+
+- **Upgrades** (`BubbaUpgradeRepo`): name, the game's text, and the bonus per
+  level the text's `{` stands for.
+- **Gifts** (`BubbaGiftRepo`): name, the game's text, and the amount its `{`
+  or `}` stands for.
+- **Bonuses** (`BubbaBonusRepo`): the rest-of-game bonus and its amount per
+  level.
+
+Every text is the game's own, marks and all; `Module:Bubba` fills them.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
+from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
+from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
+
+
+def said(text: object) -> str:
+    """The game's text with its underscores made spaces."""
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return raw.replace("_", " ")
+
+
+def bubba_data(source: Source, version: str) -> DataPage:
+    """Bubba's upgrades, gifts and bonuses."""
+    upgrades = [
+        {"index": at, "name": name, "text": said(one.description), "bonus": one.bonus}
+        for at, (name, one) in enumerate(source.repo(BubbaUpgradeRepo).items())
+    ]
+    gifts = [
+        {"index": one.index, "name": said(one.name), "text": said(one.description), "bonus": one.bonus}
+        for _key, one in source.repo(BubbaGiftRepo).items()
+    ]
+    bonuses = [
+        {"index": one.index, "text": said(one.bonus), "perLevel": one.bonus_per_level}
+        for _key, one in source.repo(BubbaBonusRepo).items()
+    ]
+    payload: dict[str, Any] = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "upgrades": upgrades,
+        "gifts": gifts,
+        "bonuses": bonuses,
+    }
+    return DataPage(
+        title="Module:Bubba/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Bubba-data.json",
+    )

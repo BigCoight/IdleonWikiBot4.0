@@ -1,0 +1,31 @@
+<noinclude>
+An editor's note on one row of a table drawn from game data, kept on the
+subject's notes page (Data:Bubba Notes, Data:Orion Notes, ...).
+
+'''This is the editable half of the arrangement.''' IdleonWikiBot publishes what
+the game says to the subject's Module:X/data.json. Anything the game does not
+say belongs here: a link, a picture, a remark, a clearer wording.
+
+This template stores nothing. The subject's module reads the notes page's text
+through [[Module:GameTable]] and [[Module:Notes]], so saving the notes page
+updates every table that draws the row.
+
+=== Usage ===
+<pre>{{TableNote|gifts|Beeg Slice|description=2x extra Meat Slice production<br>Generates 20 minutes of Meat Slices when triggered.}}
+{{TableNote|upgrades|Bubba Boon|note=Never resets.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The table, as the notes page lists them (<code>upgrades</code>, <code>gifts</code>, ...). Required.
+|-
+| <code>2</code> || The row: the name as the game spells it, or its number, as the notes page says. Required.
+|-
+| any column's id || Shown instead of the game's text in that column; the notes page lists each table's columns.
+|-
+| <code>note</code> || The Notes cell, on a table that has one.
+|}
+</noinclude><includeonly>
+|-
+| {{{1|}}} || {{{2|}}} || {{{note|}}}</includeonly>

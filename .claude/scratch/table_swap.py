@@ -1,0 +1,320 @@
+"""Swap typed tables for module calls, carrying every editor-written cell to a notes page.
+
+Shared by the subjects drawn through Module:GameTable. A subject's config (a
+small script calling `run`) lists its tables:
+
+    Table(page=..., marker=..., call=..., name=..., key=..., columns=[...], game=[...], draft=...)
+
+    page     the article
+    marker   text that occurs in the live table and nowhere else on the page
+    call     the module call that replaces the table
+    name     the table's name on the notes page (TableNote's first argument)
+    key      the id of the column whose text identifies a row (the game's name)
+    columns  the ids of the live table's columns, in order
+    game     the ids of the columns whose text is the game's
+    draft    the call's key in the drafts file (draft_any.py's output)
+
+Every live cell is compared with the drafted cell of the same row and column,
+after both are reduced to plain text (templates, tags, links, amounts and case
+set aside). A cell that differs becomes a TableNote argument, word for word,
+when its column is the editors' or when it holds wiki markup the game's text
+does not (a link, a template, a picture, an inner table); otherwise the game's
+text is drawn and the difference is reported. Rows only on the wiki or only in
+the game are reported.
+
+A page is refused if a replaced table holds a store call, if a row cannot be
+paired, if its store calls differ in number before and after, if a second build
+differs, or (with --go) if a needed note line is not on the notes page as saved.
+"""
+
+from __future__ import annotations
+
+import difflib
+import html
+import json
+import pathlib
+import re
+import sys
+from dataclasses import dataclass, field
+from difflib import SequenceMatcher
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from skill_mastery_migrate import STORES, spans  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from idleonwikibot.core.wiki import upload  # noqa: E402
+from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
+
+DIFFS = ROOT / ".claude" / "scratch" / "table_swap_diffs"
+MARKUP = re.compile(r"\[\[|\{\{|<table|<ul|<li|\[http", re.I)
+
+
+@dataclass
+class Table:
+    page: str
+    marker: str
+    call: str
+    name: str
+    key: str
+    columns: list[str]
+    game: list[str]
+    draft: str
+    #: Pair live rows with the game's by position, for a table with no column
+    #: naming its rows (a bonus list drawn in the game's order).
+    by_order: bool = False
+    #: Pair live rows with the game's by the drafted text of this column (a
+    #: figure each row has uniquely), where the wiki lists rows in another order
+    #: and no column names them.
+    match_on: str | None = None
+
+
+@dataclass
+class Result:
+    notes: list[str] = field(default_factory=list)
+    changed: list[str] = field(default_factory=list)
+    refused: list[str] = field(default_factory=list)
+
+
+def split_top(text: str, sep: str) -> list[str]:
+    """`text` split at `sep` outside [[ ]] and {{ }}."""
+    parts, depth, start, at = [], 0, 0, 0
+    while at < len(text):
+        pair = text[at:at + 2]
+        if pair in ("[[", "{{"):
+            depth += 1
+            at += 2
+            continue
+        if pair in ("]]", "}}"):
+            depth = max(0, depth - 1)
+            at += 2
+            continue
+        if depth == 0 and text.startswith(sep, at):
+            parts.append(text[start:at])
+            at += len(sep)
+            start = at
+            continue
+        at += 1
+    parts.append(text[start:])
+    return parts
+
+
+def strip_attrs(cell: str) -> str:
+    """A cell's content without a leading `attr="..."|`."""
+    parts = split_top(cell, "|")
+    if len(parts) > 1 and re.fullmatch(r"\s*([\w-]+\s*=\s*(\"[^\"]*\"|'[^']*'|[\w%#-]+)\s*)+", parts[0]):
+        return "|".join(parts[1:]).strip()
+    return cell.strip()
+
+
+def rows_of(table: str) -> list[list[str]]:
+    """A wikitable's data rows as lists of cells (header rows left out)."""
+    body = table.split("\n", 1)[1] if "\n" in table else ""
+    out: list[list[str]] = []
+    for chunk in re.split(r"\n\|-[^\n]*", "\n" + body):
+        cells: list[str] = []
+        header = False
+        for line in chunk.split("\n"):
+            if line.startswith("|}") or line.startswith("|+"):
+                continue
+            if line.startswith("!"):
+                header = True
+                continue
+            if line.startswith("|"):
+                for part in split_top(line[1:], "||"):
+                    cells.append(strip_attrs(part))
+            elif cells:
+                cells[-1] += "\n" + line
+        if cells and not header:
+            out.append(cells)
+    return out
+
+
+def plain(text: str) -> str:
+    """A cell reduced to comparable text."""
+    t = re.sub(r'<span[^>]*data-simple-tooltip="([^"]*)"[^>]*>[^<]*</span>', r"\1", text)
+    t = re.sub(r"\{\{\s*Numdisplay\s*\|([^}|]*)[^}]*\}\}", r"\1", t, flags=re.I)
+    t = re.sub(r"\{\{[^{}]*\|text=([^{}|]*)\}\}", r"\1", t)
+    t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    t = re.sub(r"\[\[File:[^\]]*\]\]", "", t)
+    t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    t = t.lower().replace(",", "").replace("×", "x")
+    t = re.sub(r"(\d+(?:\.\d+)?)\s*([kmbt])\b", lambda m: f"{float(m.group(1)) * SCALE[m.group(2)]:.0f}", t)
+    return re.sub(r"[\s.!'’]+", "", t)
+
+
+#: The ladder the wiki writes figures with (10M, 5000M, 100B).
+SCALE = {"k": 1e3, "m": 1e6, "b": 1e9, "t": 1e12}
+
+
+def pair(key: str, drafted: dict[str, list[str]]) -> str | None:
+    if key in drafted:
+        return key
+    best = max(drafted, key=lambda k: SequenceMatcher(None, key, k).ratio(), default=None)
+    if best is not None and SequenceMatcher(None, key, best).ratio() >= 0.8:
+        return best
+    return None
+
+
+def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str, list[str]]) -> tuple[str, Result]:
+    """One page: every configured table compared, carried and replaced."""
+    result = Result()
+    out = text
+    edits = []
+    for table in tables:
+        found = [(s, e) for s, e in spans(text) if table.marker in text[s:e]]
+        inner = [(s, e) for s, e in found if not any(o != (s, e) and s <= o[0] and o[1] <= e for o in found)]
+        if len(inner) != 1:
+            result.refused.append(f"{table.name}: {len(inner)} tables carry {table.marker!r}")
+            continue
+        s, e = inner[0]
+        live_table = text[s:e]
+        if STORES.search(live_table):
+            result.refused.append(f"{table.name}: the table holds a store call")
+            continue
+        drafted_rows = rows_of(drafts[table.draft])
+        game_keys = keys[table.name]
+        if len(drafted_rows) != len(game_keys):
+            result.refused.append(f"{table.name}: {len(drafted_rows)} drafted rows for {len(game_keys)} keys")
+            continue
+        drafted = {plain(k): (k, cells) for k, cells in zip(game_keys, drafted_rows)}
+        key_at = table.columns.index(table.key)
+        seen = set()
+        order = list(drafted)
+        for at, cells in enumerate(rows_of(live_table)):
+            if len(cells) != len(table.columns):
+                result.refused.append(f"{table.name}: a row has {len(cells)} cells, not {len(table.columns)}: {cells[:2]}")
+                continue
+            if table.match_on:
+                col = table.columns.index(table.match_on)
+                by_cell = {plain(cells_[col]): k for k, (_g, cells_) in drafted.items()}
+                match = by_cell.get(plain(cells[col]))
+            elif table.by_order:
+                match = order[at] if at < len(order) else None
+            else:
+                match = pair(plain(cells[key_at]), {k: v for k, v in drafted.items()})
+            if match is None:
+                result.changed.append(f"{table.name}: row {cells[key_at][:50]!r} is not in the game")
+                if any(c.strip() for i, c in enumerate(cells)
+                       if table.columns[i] not in table.game and table.columns[i] != "image"):
+                    result.refused.append(f"{table.name}: row {cells[key_at][:50]!r} carries editor text and pairs with no game row")
+                continue
+            seen.add(match)
+            game_key, drafted_cells = drafted[match]
+            args = []
+            for column, live, new in zip(table.columns, cells, drafted_cells):
+                if plain(live) == plain(new):
+                    continue
+                editors = column not in table.game
+                # The draft could only write X where the game fills a value from a
+                # save or a mark nothing names; a live figure there is the editors'.
+                unfilled = re.search(r"(?<![A-Za-z])X(?![A-WYZa-wyz])", new) is not None
+                if editors or unfilled or (MARKUP.search(live) and not MARKUP.search(new)):
+                    if live.strip():
+                        args.append(f"{column}={live.strip()}")
+                else:
+                    result.changed.append(f"{table.name}: {game_key}: {column} {live.strip()[:60]!r} -> the game's")
+            if args:
+                result.notes.append(f"{{{{TableNote|{table.name}|{game_key}|" + "|".join(args) + "}}")
+        for k, (game_key, _cells) in drafted.items():
+            if k not in seen:
+                result.changed.append(f"{table.name}: {game_key} is added (in the game, not on the wiki)")
+        edits.append((s, e, table.call))
+    for s, e, call in sorted(edits, reverse=True):
+        out = out[:s] + call + out[e:]
+    return out, result
+
+
+def with_box(text: str, subject: str) -> str:
+    """The page with `subject` named in its {{TableNotes}} call, adding the call if it has none."""
+    m = re.match(r"\{\{TableNotes\|([^}]*)\}\}\n", text)
+    if m:
+        names = m.group(1).split("|")
+        if subject in names:
+            return text
+        return "{{TableNotes|" + "|".join(names + [subject]) + "}}\n" + text[m.end():]
+    return "{{TableNotes|" + subject + "}}\n" + text
+
+
+def run(subject: str, notes_page: str, tables: list[Table], drafts_path: str,
+        keys: dict[str, list[str]], notes_head: str, notes_out: str, go: bool) -> None:
+    """Dry run (and with `go`, the edits) for one subject's tables."""
+    drafts = {k: v["wikitext"] for k, v in json.loads(pathlib.Path(drafts_path).read_text(encoding="utf-8")).items()}
+    w = Wiki(DEFAULT_API)
+    DIFFS.mkdir(parents=True, exist_ok=True)
+    by_page: dict[str, list[Table]] = {}
+    for table in tables:
+        by_page.setdefault(table.page, []).append(table)
+    all_notes: list[str] = []
+    plans = []
+    for page, page_tables in by_page.items():
+        got = w._call({"action": "query", "format": "json", "prop": "revisions",
+                       "titles": page, "rvprop": "ids|user", "rvlimit": "1"})
+        base = next(iter(got["query"]["pages"].values()))["revisions"][0]
+        live = w.read(page) or ""
+        new, result = swap(live, page_tables, drafts, keys)
+        if new != live:
+            new = with_box(new, subject)
+        again, _ = swap(new, page_tables, drafts, keys)
+        if with_box(again, subject) != new:
+            result.refused.append("not idempotent")
+        if len(STORES.findall(new)) != len(STORES.findall(live)):
+            result.refused.append("store calls differ before and after")
+        all_notes += result.notes
+        diff = "".join(difflib.unified_diff(live.splitlines(True), new.splitlines(True), page, page + " (new)"))
+        (DIFFS / (re.sub(r"[^\w]+", "_", page) + ".diff")).write_text(diff, encoding="utf-8")
+        print(f"{page:52} rev {base['revid']} by {base['user']:14} tables {len(page_tables)} "
+              f"notes {len(result.notes)} bytes {len(live)}->{len(new)}")
+        for one in result.changed:
+            print("    changed  " + one)
+        for one in result.refused:
+            print("    REFUSED  " + one)
+        plans.append((page, base, new, live, result))
+    pathlib.Path(notes_out).write_text(notes_head + "\n".join(all_notes) + "\n|}\n", encoding="utf-8")
+    print(f"{notes_page}: {len(all_notes)} note lines -> {notes_out}")
+    if not go:
+        return
+    saved = set((w.read(notes_page) or "").split("\n"))
+    missing = [line for line in all_notes if line not in saved]
+    w.log_in(*upload.credentials(None, None))
+    for page, base, new, live, result in plans:
+        if result.refused or missing or new == live:
+            print(f"  not written: {page}" + (" (notes not carried)" if missing else ""))
+            continue
+        got = w._call({"action": "query", "format": "json", "prop": "revisions",
+                       "titles": page, "rvprop": "ids", "rvlimit": "1"})
+        if next(iter(got["query"]["pages"].values()))["revisions"][0]["revid"] != base["revid"]:
+            print(f"  REFUSED  {page}: the page moved since it was read")
+            continue
+        w.edit(page, new, f"{subject} tables drawn from game data; editors' notes kept on {notes_page}")
+        print(f"  written  {page}")
+
+
+def notes_head(subject: str, tables_doc: str) -> str:
+    """The top of a Data:X Notes page: what it is, how to add a note, the tables and their columns."""
+    return f"""{{{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the {subject} tables need that the game does not state. [[Module:{subject.replace(' ', '')}]] reads this page's text: saving it updates every table that draws the row.
+}}}}
+
+One <code>{{{{tl|TableNote}}}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}}</nowiki></code>: <code><nowiki>{{{{TableNote|table|row|column=text}}}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+{tables_doc}
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{{| class="wikitable sortable"
+! Table !! Row !! Note
+"""

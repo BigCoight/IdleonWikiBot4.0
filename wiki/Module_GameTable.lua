@@ -1,0 +1,119 @@
+-- Shared drawing for the tables IdleonWikiBot publishes as Module:X/data.json.
+--
+-- A subject's module (Module:Bubba, Module:Orion, ...) loads its own data and
+-- builds rows; this library draws them, fills the game's marks, writes every
+-- amount as {{Numdisplay}} does, and joins the editors' notes from the
+-- subject's Data:X Notes page. It is presentation, and safe to edit.
+--
+-- Notes are TableNote calls, one per note, read through Module:Notes:
+--   {{TableNote|<table>|<row>|<column>=<text shown instead>|note=<Notes cell>}}
+-- <table> is the name a subject gives the table, <row> the row's key (a name
+-- as the game spells it, or a number), <column> one of the table's column ids.
+
+local Numbers = require('Module:NumberFormater')
+local Notes = require('Module:Notes')
+
+local p = {}
+
+--- An amount as {{Numdisplay}} draws it: the game's notation, the full figure
+--- on hover. `nil` is a dash.
+function p.amount(value)
+    if value == nil then return '&mdash;' end
+    local text = string.format('%.10f', value):gsub('0+$', ''):gsub('%.$', '')
+    return Numbers.formatnumberwithtootip(text)
+end
+
+--- The game's text as a table draws it. `fill` maps a mark to its text:
+--- `['{'] = '+{10 per level}'`-style strings are the subject's to build. A mark
+--- with no fill that the game fills from a save is X. `@` is a line break,
+--- a run of them one, none at either end. A line with no Latin letter or digit
+--- in it (the game's picture glyphs, 貴貯) is left out.
+function p.text(text, fill)
+    fill = fill or {}
+    -- One pass over the game's text, so a filled mark's own braces are never
+    -- read as marks.
+    local out = tostring(text or ''):gsub('[{}%$~%^#%]]', function(mark) return fill[mark] or 'X' end)
+    local lines = {}
+    for line in mw.text.gsplit(out, '@', true) do
+        line = mw.text.trim(line)
+        if line:find('[%w]') then lines[#lines + 1] = line end
+    end
+    return (table.concat(lines, '<br>'):gsub('%s+', ' '))
+end
+
+--- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`.
+function p.perLevel(value)
+    return '{' .. (string.format('%.10g', value)) .. ' per level}'
+end
+
+--- A reader of one subject's notes page. `get(table, row)` returns the note's
+--- arguments (and records the row as drawn); `problems(table)` returns error
+--- lines for unreadable calls and for notes on `table` that matched no row.
+function p.notes(page)
+    local read = Notes.read(page, 'TableNote')
+    local by, used = {}, {}
+    for _, one in ipairs(read.notes) do
+        local key = (one.args[1] or '') .. '|' .. (one.args[2] or '')
+        by[key] = one.args
+    end
+    local reader = {}
+    function reader.get(tableName, row)
+        local key = tableName .. '|' .. tostring(row)
+        used[key] = true
+        return by[key]
+    end
+    function reader.problems(tableName)
+        local out = {}
+        for _, problem in ipairs(read.problems) do
+            out[#out + 1] = '<span class="error">' .. page .. ', ' .. problem .. '</span>'
+        end
+        local prefix, stray = tableName .. '|', {}
+        for key, _ in pairs(by) do
+            if key:sub(1, #prefix) == prefix and not used[key] then stray[#stray + 1] = key end
+        end
+        table.sort(stray)
+        for _, key in ipairs(stray) do
+            out[#out + 1] = '<span class="error">' .. page .. ': TableNote ' .. mw.text.nowiki(key) ..
+                ' matches no row</span>'
+        end
+        return out
+    end
+    return reader
+end
+
+--- One table. `spec` holds:
+---   caption, class      the table's caption and class
+---   columns             a list of { id = 'effect', head = 'Effect', align = 'center' }; a
+---                       column with no head sits under the one before it (a
+---                       head written `colspan="2" | Upgrade`)
+---   rows                a list of { key = <row key>, cells = { effect = '...', ... } }
+---   notes, name         the notes reader and the table's name in it
+--- A note's argument named after a column replaces that cell; `note` fills a
+--- column whose id is `note`.
+function p.draw(frame, spec)
+    local out = { '{| class="' .. (spec.class or 'wikitable') .. '"' }
+    if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ ' .. spec.caption end
+    local heads = {}
+    for _, column in ipairs(spec.columns) do
+        if column.head then heads[#heads + 1] = column.head end
+    end
+    out[#out + 1] = '!' .. table.concat(heads, '!!')
+    for _, row in ipairs(spec.rows) do
+        local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
+        local cells = {}
+        for _, column in ipairs(spec.columns) do
+            local cell = row.cells[column.id] or ''
+            if note and note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+            cells[#cells + 1] = (column.align and ('align="' .. column.align .. '"|') or '') .. cell
+        end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. table.concat(cells, '\n|')
+    end
+    out[#out + 1] = '|}'
+    if spec.notes then
+        for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
+    end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+return p

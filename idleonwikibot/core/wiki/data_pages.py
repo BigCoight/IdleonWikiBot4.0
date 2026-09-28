@@ -35,15 +35,20 @@ from collections.abc import Callable, Sequence
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     arcade,
+    bubba,
     companion,
+    coral_reef,
     gemshop,
     item,
     item_extras,
     item_recipe,
     item_source,
     item_uses,
+    minehead,
     npc,
     npc_dialogue,
+    orion,
+    poppy,
     quest,
     royal_armory,
     sailing,
@@ -114,6 +119,11 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     caverns_page.caverns_data,
     skill_mastery.skill_mastery_data,
     tasks.tasks_data,
+    bubba.bubba_data,
+    poppy.poppy_data,
+    orion.orion_data,
+    minehead.minehead_data,
+    coral_reef.coral_reef_data,
 )
 
 

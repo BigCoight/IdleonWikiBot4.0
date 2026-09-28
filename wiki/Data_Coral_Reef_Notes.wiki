@@ -1,0 +1,55 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Coral Reef tables need that the game does not state. [[Module:CoralReef]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>fish</code>: row = the fish's number in the game (0 to 4); columns <code>image</code>, <code>coral</code>, <code>place</code>, <code>pow</code>
+* <code>kid</code>: row = the upgrade's number (1 to 6); columns <code>number</code>, <code>effect</code>, <code>unlock</code>, <code>cost</code>
+* <code>dancing</code>: row = the coral's number (1 to 9); columns <code>coral</code>, <code>cost</code>, <code>bonus</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|fish|0|coral=Brain Coral|place=Refraction Bend}}
+{{TableNote|fish|3|coral=Pillar Coral|place=Seaweed Street}}
+{{TableNote|fish|2|coral=Anemone Coral|place=Balloon Bay}}
+{{TableNote|fish|4|coral=Paragoria Coral|place=Coralcave Outskirts}}
+{{TableNote|kid|1|effect=Lets you click the volcano, linking the divinity of your choice to ALL players! If player has the [[companions|King Doot Companion]], this upgrade instead unlocks Ballthezar who increases Gold Ball gain by 50%! Also, +10% (per level) Divinity EXP for all!|unlock={{Numdisplay|20000000}} Divinity PTS (10% chance)|cost='''Base: '''{{Numdisplay|10000000}}<br>'''Increment: ''' 1.1x}}
+{{TableNote|kid|2|effect=The Max Level of the "Blessing" upgrade for each Divinity is +2 (per level) levels higher!|cost='''Base: '''{{Numdisplay|60000000}}<br>'''Increment: ''' 1.25x}}
+{{TableNote|kid|3|effect=God Rank now also gives ??x Class EXP to all players!|unlock=Total Divinity level 900|cost='''Base: '''{{Numdisplay|360000000}}<br>'''Increment: ''' 1.1x}}
+{{TableNote|kid|4|effect=Divinity Skill Lv boosts Minor Link Bonuses a bit more!|unlock=Total Divinity level 1250|cost='''Base: '''{{Numdisplay|2160000000}}<br>'''Increment: ''' 1.1x}}
+{{TableNote|kid|5|effect=Boosts Divinity PTS gain by +2% (per level) per [[Coral Reef]] upgrade!|unlock=Total Divinity level 1700|cost='''Base: '''{{Numdisplay|12960000000}}<br>'''Increment: '''?}}
+{{TableNote|kid|6|effect=You now generate +% more Daily Coral for the [[Coral Reef]] back in town!|unlock=Total Divinity level 2200}}
+{{TableNote|dancing|1|bonus=<nowiki>+100 Max LV for Woodular Shrine</nowiki>
+
++2% Daily Reef Coral per Woodular Shrine LV above Lv.200}}
+{{TableNote|dancing|2|bonus=<nowiki>+100 Max LV for Isaccian Shrine</nowiki>
+
++5% Spelunking POW per Isaccian Shrine LV above Lv.200}}
+{{TableNote|dancing|3|bonus=<nowiki>+100 Max LV for Crystal Shrine</nowiki>
+
++3% Spelunking Amber gain per Crystal  Shrine LV above Lv.200}}
+{{TableNote|dancing|4|bonus=<nowiki>+100 Max LV for Pantheon Shrine</nowiki>
+
+1.04x Class EXP gain per Pantheon Shrine LV above Lv.200}}
+{{TableNote|dancing|5|bonus=<nowiki>+100 Max LV for Clover Shrine</nowiki>
+
++3% Research EXP per Clover Shrine LV above Lv.200}}
+{{TableNote|dancing|6|bonus=<nowiki>+100 Max LV for Summereading Shrine</nowiki>
+
++5% Minehead DMG & Money per Summereading Shrine LV above Lv.200}}
+|}
