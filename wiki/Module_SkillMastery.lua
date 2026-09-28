@@ -151,6 +151,13 @@ function kept_lines(list)
     return #lines > 0 and lines or nil
 end
 
+-- Said under a skill the editors keep, which the game's Rift screen does not list.
+local function kept_label(name)
+    local skill = name:gsub('^%l', string.upper)
+    return "''Kept by the wiki's editors: the game's Rift screen does not list " ..
+        skill .. " (build " .. data._generated.from .. ").''"
+end
+
 function find_skill(name)
     for _, skill in ipairs(data.skills) do
         if skill.name:lower() == name:lower() or (PAGE[skill.name] or ''):lower() == name:lower() then
@@ -186,7 +193,7 @@ local function skill_table(frame, name, caption, collapsed)
             local text = line.bonus
             if note.note and note.note ~= '' then text = text .. ' ' .. note.note end
             return text
-        end)
+        end) .. '\n' .. kept_label(name)
     end
     return '<span class="error">SkillMastery has no skill named ' .. mw.text.nowiki(name) .. '</span>'
 end
@@ -255,7 +262,7 @@ local function overview(frame, caption, collapsed)
     table.sort(extra)
     for _, list in ipairs(extra) do
         local name = list:gsub('^%l', string.upper)
-        cells[#cells + 1] = { icon(name), bullets(list, kept_lines(list), true) }
+        cells[#cells + 1] = { icon(name), bullets(list, kept_lines(list), true) .. '\n\n' .. kept_label(name) }
     end
     local out = open(frame, caption, collapsed)
     out[#out + 1] = "!Skill!!Bonus For Account's Skill Lv!!Skill!!Bonus For Account's Skill Lv!!Skill!!Bonus For Account's Skill Lv"

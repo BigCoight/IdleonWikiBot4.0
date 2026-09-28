@@ -132,3 +132,19 @@ waits.**
 
 **299. Part-2 repositories with no table stay unpublished.** `ItemUseRepo`,
 `PenPalsBonusRepo` and `WorshipWaveRepo` get a data page when a page wants one.
+
+## Skill Mastery (batch 1)
+
+**300. Research's Skill Mastery is editor-kept and labelled as such.**
+- No build can select Research on the Rift's mastery screen: the selected
+  skill is clamped with `Math.min(18, ...)` in all 53 archived bundles, and
+  entries 19 to 23 of the skill words are `FILLER`. Asked of the developer
+  (`overrides/tables/written_questions.toml`).
+- `Data:Skill Mastery Notes` carries the Research page's seven lines, which
+  equal the game's general lines with Research's name (line 200: +10%
+  efficiency). The Rift grid's +30% is not carried.
+- Drawn with the line *Kept by the wiki's editors: the game's Rift screen does
+  not list Research (build 1.22).*
+
+**301. The game's `#` in Sneak Mastery rank IV (`1.10# DMG MULTI`) is drawn
+as `x`**, as the live table had it, pending the developer's answer.
