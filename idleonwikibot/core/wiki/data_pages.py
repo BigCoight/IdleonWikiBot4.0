@@ -38,6 +38,7 @@ from idleonwikibot.core.wiki.subjects import (
     bubba,
     clamworks,
     companion,
+    cooking,
     coral_reef,
     farming,
     gemshop,
@@ -138,6 +139,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     farming.farming_data,
     sneaking.sneaking_data,
     summoning.summoning_data,
+    cooking.cooking_data,
 )
 
 

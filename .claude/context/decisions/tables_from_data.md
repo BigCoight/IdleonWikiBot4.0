@@ -394,3 +394,8 @@ row, with a "next crop every N levels" figure no rule gives), the Exotic
 Market (in-cell calculators). Summoning: the boss stones (the bosses of stones
 7 and 8 carry the game's placeholder names) and the familiars (no repository
 names the units).
+
+**328. Batch 6 (World 4 skills) starts with Cooking's meals**, drawn from
+`MealRepo`. The wiki lists them in the game's order under some older names
+(Head Chef Bread for Chef Geustloaf, Burned Marshmallow for Burned Mello), so
+the rows pair by position and the wiki's names and pictures are carried.

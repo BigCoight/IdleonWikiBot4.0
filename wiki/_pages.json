@@ -28,6 +28,10 @@
   "title": "Data:Companions"
  },
  {
+  "file": "Data_Cooking_Notes.wiki",
+  "title": "Data:Cooking Notes"
+ },
+ {
   "file": "Data_Coral_Reef_Notes.wiki",
   "title": "Data:Coral Reef Notes"
  },
@@ -218,6 +222,10 @@
  {
   "file": "Module_Companion.lua",
   "title": "Module:Companion"
+ },
+ {
+  "file": "Module_Cooking.lua",
+  "title": "Module:Cooking"
  },
  {
   "file": "Module_CoralReef.lua",
