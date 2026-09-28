@@ -7,13 +7,13 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **M** |
-| **Status** | **Ready.** Builds on W1's `Module:RoyalArmory`, merged into `item-templates-of-our-own`. The brief's two questions are asked in the worker's question round. |
+| **Status** | **Ready.** Builds on W1's `Module:RoyalArmory`, on `main`. The brief's two questions are asked in the worker's question round. |
 
 **Why this model.** Opus: each shelf's value is read from a formula in `N.js` (`ArmoryUpgBonus`, 505 references), and a wrong per-level figure is published as the game's.
 
 **Why this effort.** `high`: a formula per shelf, several not linear in the level, one chance whose per-level change has to be derived (shelf 8), four selectable bonuses (shelf 17) and a unit table (shelf 28).
 
-**Where it runs.** Wiki work lives on the branch `item-templates-of-our-own`, which is ahead of `main` in `wiki/` and in the wiki scripts, kept in `scratch/` on that branch (`main` keeps its own in `.claude/scratch/`). The worker branches from it, not from `main`. The board, the guide and the brief are on `main`, so the worker reads them in the main checkout by absolute path.
+**Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -29,8 +29,7 @@ BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W8-expla
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
-   - Read the guide and the brief from the main checkout's paths above; the
-     branch you work on does not carry them.
+   - Read the guide and the brief from the main checkout's paths above.
    - Measure before believing anything, including the brief's own numbers.
    - Read narrowly: `grep -n` to locate, `sed -n` for the span.
 
@@ -44,10 +43,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    with the reasoning. What the data cannot settle ->
    `reports/questions-for-the-developer.md`.
 
-4. BRANCH from the wiki branch, in the worktree you were given:
-         git switch -c task-W8-armory-placeholders item-templates-of-our-own
+4. BRANCH from `main`, in the worktree you were given:
+         git switch -c task-W8-armory-placeholders main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W8-armory-placeholders ../wt-W8 item-templates-of-our-own
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W8-armory-placeholders ../wt-W8 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 

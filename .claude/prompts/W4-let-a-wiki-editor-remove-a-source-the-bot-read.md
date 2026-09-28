@@ -13,7 +13,7 @@
 
 **Why this effort.** `medium`: the design is in the brief and the refill is already scripted. The judgement left is the two questions the brief names (whether a removal leaves a trace, and when a correction belongs in the bot instead).
 
-**Where it runs.** Wiki work lives on the branch `item-templates-of-our-own`, which is ahead of `main` in `wiki/` and in the wiki scripts, kept in `scratch/` on that branch (`main` keeps its own in `.claude/scratch/`). The worker branches from it, not from `main`. The board, the guide and the brief are on `main`, so the worker reads them in the main checkout by absolute path.
+**Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -29,8 +29,7 @@ BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W4-let-a
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
-   - Read the guide and the brief from the main checkout's paths above; the
-     branch you work on does not carry them.
+   - Read the guide and the brief from the main checkout's paths above.
    - Measure before believing anything, including the brief's own numbers.
    - Read narrowly: `grep -n` to locate, `sed -n` for the span.
 
@@ -44,10 +43,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    with the reasoning. What the data cannot settle ->
    `reports/questions-for-the-developer.md`.
 
-4. BRANCH from the wiki branch, in the worktree you were given:
-         git switch -c task-W4-remove-a-source item-templates-of-our-own
+4. BRANCH from `main`, in the worktree you were given:
+         git switch -c task-W4-remove-a-source main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W4-remove-a-source ../wt-W4 item-templates-of-our-own
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W4-remove-a-source ../wt-W4 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -73,7 +72,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - After publishing: purge what transcludes the change, re-check, report
      counts.
    - **The declaration change empties `WrittenSourceData`.** The
-     maintainer runs Recreate data; then `scratch/refill_written.py`
+     maintainer runs Recreate data; then `.claude/scratch/refill_written.py`
      null-edits the pages it left empty. Count the rows before and after;
      the count after equals the count before.
    - `Module:ItemSources` runs on every item page: test the change on the

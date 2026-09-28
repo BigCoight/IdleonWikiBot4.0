@@ -275,17 +275,16 @@ them.
 
 ## Where the work is
 
-- Wiki work is on the branch **`item-templates-of-our-own`**, in the worktree
-  `wt-sources` beside this checkout, until the maintainer merges it. `wiki/`
-  holds the local copies of the bot's pages, and `wiki/_pages.json` maps titles
-  to files. `idleonwikibot/core/wiki/client.py` is the API client: `read`,
-  `read_many`, `edit`, `null_edit`, `log_in`.
+- **Wiki work branches from `main`.** The wiki branch `item-templates-of-our-own`
+  was merged into `main` at `32063b3`. `wiki/` holds the local copies of the
+  bot's pages, and `wiki/_pages.json` maps titles to files.
+  `idleonwikibot/core/wiki/client.py` is the API client: `read`, `read_many`,
+  `edit`, `null_edit`, `log_in`.
 - Commands: `wiki-data` (the `data.json` pages), `wiki-pages` (create
   presentation pages, once), `wiki-edit-once` (one article, one edit, no marker),
   `wiki-item-migrate`, `wiki-upload`, `wiki-changes`. Every one prints its plan
   and sends nothing without `--upload`.
-- Scripts: in `scratch/` on the wiki branch, and in `.claude/scratch/` once it
-  is merged into `main` (the paths in this guide are `main`'s):
+- Scripts, in `.claude/scratch/`:
   `purge_embedding.py`, `null_edit_items.py`, `refill_written.py`, and
   `npc_migrate.py`, the model for an article migration:
   notes carried word for word, store calls counted before and after, text

@@ -7,13 +7,13 @@
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **M** |
-| **Status** | **Waits for Task 6**, which builds the repositories the modules switch to; then **before W3, W6 part 2 and W8**. The brief's two questions are asked in the worker's question round. |
+| **Status** | **Ready.** Task 6 has landed on `main` (`258791b`) with the mapping table; runs **before W3, W6 part 2 and W8**. The brief's two questions are asked in the worker's question round. |
 
 **Why this model.** Opus: a behaviour-preserving split of a 2,222-line file that every data task edits, with 19 pages that must come out byte for byte the same.
 
 **Why this effort.** `medium`: the moves are mechanical and the check is fixed (19 of 19 pages byte-identical on 1.22 and 1.21); the judgement is where the shared helpers live and how the registry lists the subjects.
 
-**Where it runs.** Wiki work lives on the branch `item-templates-of-our-own`, which is ahead of `main` in `wiki/` and in the wiki scripts, kept in `scratch/` on that branch (`main` keeps its own in `.claude/scratch/`). The worker branches from it, not from `main`. The board, the guide and the brief are on `main`, so the worker reads them in the main checkout by absolute path.
+**Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -29,8 +29,7 @@ BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W9-one-p
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
-   - Read the guide and the brief from the main checkout's paths above; the
-     branch you work on does not carry them.
+   - Read the guide and the brief from the main checkout's paths above.
    - Measure before believing anything, including the brief's own numbers.
    - Read narrowly: `grep -n` to locate, `sed -n` for the span.
 
@@ -44,10 +43,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    with the reasoning. What the data cannot settle ->
    `reports/questions-for-the-developer.md`.
 
-4. BRANCH from the wiki branch, in the worktree you were given:
-         git switch -c task-W9-one-module-per-page item-templates-of-our-own
+4. BRANCH from `main`, in the worktree you were given:
+         git switch -c task-W9-one-module-per-page main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W9-one-module-per-page ../wt-W9 item-templates-of-our-own
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W9-one-module-per-page ../wt-W9 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 

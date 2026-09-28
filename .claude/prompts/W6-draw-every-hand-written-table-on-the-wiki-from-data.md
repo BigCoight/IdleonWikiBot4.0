@@ -11,9 +11,9 @@
 
 **Why this model.** Opus: the task touches more articles than any other, each owned by editors, and every batch pairs a data finding with a migration that must carry editor-written facts word for word.
 
-**Why this effort.** `high`: classifying 543 tables and 4,686 row-template rows by kind, matching each to a repository or deciding it is the wiki's own, and a migration per batch with the checks of `scratch/npc_migrate.py`.
+**Why this effort.** `high`: classifying 543 tables and 4,686 row-template rows by kind, matching each to a repository or deciding it is the wiki's own, and a migration per batch with the checks of `.claude/scratch/npc_migrate.py`.
 
-**Where it runs.** Wiki work lives on the branch `item-templates-of-our-own`, which is ahead of `main` in `wiki/` and in the wiki scripts, kept in `scratch/` on that branch (`main` keeps its own in `.claude/scratch/`). The worker branches from it, not from `main`. The board, the guide and the brief are on `main`, so the worker reads them in the main checkout by absolute path.
+**Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -29,8 +29,7 @@ BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W6-draw-
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
-   - Read the guide and the brief from the main checkout's paths above; the
-     branch you work on does not carry them.
+   - Read the guide and the brief from the main checkout's paths above.
    - Measure before believing anything, including the brief's own numbers.
    - Read narrowly: `grep -n` to locate, `sed -n` for the span.
 
@@ -44,10 +43,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    with the reasoning. What the data cannot settle ->
    `reports/questions-for-the-developer.md`.
 
-4. BRANCH from the wiki branch, in the worktree you were given:
-         git switch -c task-W6-tables-from-data item-templates-of-our-own
+4. BRANCH from `main`, in the worktree you were given:
+         git switch -c task-W6-tables-from-data main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W6-tables-from-data ../wt-W6 item-templates-of-our-own
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W6-tables-from-data ../wt-W6 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -87,7 +86,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      them), although part 1's inventory marks them done in W2.
    - **An article edit is a migration**: every editor-written fact carried
      word for word, store calls counted before and after, the page re-read
-     at write time, as `scratch/npc_migrate.py` does.
+     at write time, as `.claude/scratch/npc_migrate.py` does.
    - **A row template that stores a Cargo row is already data.** Find its
      readers before retiring or changing it.
    - A behaviour the guide does not cover: state it in the report as a rule,

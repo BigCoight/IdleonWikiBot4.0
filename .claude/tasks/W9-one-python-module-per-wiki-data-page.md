@@ -6,7 +6,7 @@
 wiki page changes in this task: the pages it generates come out byte for byte
 the same.
 
-**Waits for Task 6**, which builds the repositories the modules switch to.
+**Task 6 has landed** (`258791b`); the repositories the modules switch to are on `main`.
 
 ## What and why
 
@@ -14,7 +14,7 @@ The maintainer's rule: **one Python file generates one wiki `.json` page**, so
 the page for a subject is maintained in one place, and a change to one subject
 cannot disturb another's.
 
-Measured on `item-templates-of-our-own` (`e977ac8`), 2026-09-28:
+Measured on `main` (`32063b3`, with Task 6 merged), 2026-09-28:
 
 - `data_pages.pages()` returns **19** `Module:X/data.json` pages.
 - **17** are built in one file, `core/wiki/data_pages.py`, **2,222 lines**:
@@ -43,9 +43,11 @@ The wiki code reads raw game data in three places today:
 
 Task 6 builds the repositories and fields that carry them: the 14 `HolesInfo`
 repositories, what `HoleBuildingRepo` and `RandoListo2Repo` lack, and a
-`QuestsToRECLAIM` field. It writes the table mapping each raw read to its
-repository and field at `.claude/context/state/wiki-reads-repositories.md` on
-its branch. **Switching the modules over is this task's.**
+`QuestsToRECLAIM` field. The table mapping each raw read to its repository and
+field is on `main` at `.claude/context/state/wiki-reads-repositories.md`: 14 page
+functions, 446 rows, all equal on 1.22. `HoleBuildingRepo`'s `display_order` is
+now `position`, and its columns 1–4 are `frame`, `costResource`, `flatCost` and
+`flatCostApplies`. **Switching the modules over is this task's.**
 
 ## What to build
 
