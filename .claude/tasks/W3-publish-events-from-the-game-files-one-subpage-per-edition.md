@@ -62,11 +62,12 @@ W3's.
 
 On part 1's finding (`context/state/events.md`, branch `task-W3-events-research`):
 
-1. **Past editions.** The eight editions the archive ran (Summer Break 2025 to
-   Cropfall 2026) are generated from the build each ran in, the **Read** column
-   of the finding's §3. Every earlier edition's wiki text moves word for word
-   to its subpage. **Summer Break 2025's Buried Treasure odds and prizes, held
-   in 1.00 and absent from the wiki, are added** to `Events/Summer Break/2025`.
+1. **Past editions.** The editions the archive ran, **Cropfall 2025 to Cropfall
+   2026**, are generated from the build each ran in, the **Read** column of the
+   finding's §3. Every earlier edition's wiki text moves word for word to its
+   subpage, **Summer Break 2025 included**: 1.00 postdates it. **Its Buried
+   Treasure odds and prizes, held in 1.00 and absent from the wiki, are added**
+   to `Events/Summer Break/2025`.
 2. **The hub.** Each `Events/<Event>` page becomes an overview: what the event
    is, the mechanics its editions share, and the editions table linking every
    subpage. It keeps no edition's table.
