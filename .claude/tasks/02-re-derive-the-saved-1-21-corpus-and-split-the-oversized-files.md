@@ -1,11 +1,12 @@
 # Task 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots
 
-**Absorbs four residues**, each read in full:
+**Absorbs five residues**, each read in full:
 
 - `tasks/done/what-the-saved-1-21-corpus-is-behind-on.md` (from Task A118)
 - `tasks/done/sixty-one-files-are-over-the-four-hundred-line-cap.md` (from Task A116)
 - `tasks/done/render-an-assignment-used-as-an-expression-with-its-parentheses.md` (from Task A117)
 - `tasks/done/propose-names-for-the-jelly-operation-save-slots.md` (from Task 1)
+- `tasks/done/classify-the-text-fields-the-bonus-sweep-refuses.md` (from Task 6)
 
 Unrelated to each other, merged because a worker reloads the project's context
 on every spawn.
@@ -92,7 +93,17 @@ proposal `?`; default output unchanged.
 
 ---
 
-## Across all four
+## Part 5 — Classify the 19 text fields the bonus sweep refuses
+
+`overrides/names/bonus_fields.toml` has no entry for **19 fields**, measured on
+1.22 (the residue lists them), so the bonus sweep reads none and its report
+exits non-zero. Several are not bonus text — `sources[].page` is a page title,
+`ReadoutRepo.at` a save address. **Acceptance:** an entry per field as the file's
+header specifies; `gather(Version("1.22")).unclassified` empty.
+
+---
+
+## Across all five
 
 Tests, `ruff`, `mypy --strict` clean; test count has not fallen. **Run the suite
 where the archive is, not in a worktree**, and say which you used — task A118
