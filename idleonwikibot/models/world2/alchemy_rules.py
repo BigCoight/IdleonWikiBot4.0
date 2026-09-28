@@ -1,0 +1,85 @@
+"""Alchemy's code-held rules: bubble requirements, vial rolls, shop rewards, the Level Up Gift."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Numeric
+
+
+class AlchemyRules(Model):
+    """Constants of the game's code (``core.extract.alchemy_rules``).
+
+    A cauldron's next bubble needs ``unlock_fixed[N]`` of its bar while ``N``,
+    the bubbles it has unlocked, is below their count, and
+    ``1 + (unlock_scale * (N - unlock_shift)) ** unlock_power *
+    unlock_growth ** (N - unlock_shift)`` after. A vial's upgrade from level
+    ``LV`` takes ``vial_liquid_per_level * LV`` of its liquid, up to level
+    ``vial_max_level``; an item finds its
+    vial on a roll of 1 to ``vial_dice`` at or above ``vial_dice - chance``.
+    """
+
+    unlock_fixed: list[float]
+    unlock_scale: Numeric
+    unlock_shift: Numeric
+    unlock_power: Numeric
+    unlock_growth: Numeric
+    vial_liquid_per_level: Numeric
+    vial_dice: Numeric
+    vial_max_level: Numeric
+
+    def requirement(self, unlocked: int) -> float:
+        """What the next bubble needs with ``unlocked`` bubbles unlocked."""
+        if unlocked < len(self.unlock_fixed):
+            return self.unlock_fixed[unlocked]
+        past = unlocked - self.unlock_shift
+        return float(1 + (self.unlock_scale * past) ** self.unlock_power * self.unlock_growth**past)
+
+    def render(self) -> str:
+        return f"bubble requirements {self.unlock_fixed}"
+
+
+class ShopReward(Model):
+    """What one Liquid Shop purchase gives (``core.extract.alchemy_shop_rewards``).
+
+    A random purchase has ``steps``: the items below each threshold of one roll
+    (``below`` None for the last), alike among a step's items. A fixed one has
+    ``item`` and ``quantity`` (None where the code computes it).
+    """
+
+    index: int
+    steps: list[dict[str, Any]] | None = None
+    item: str | None = None
+    quantity: float | None = None
+
+    def odds(self) -> list[tuple[str, float]]:
+        """Each item of a random purchase and its chance, in the game's order."""
+        found: list[tuple[str, float]] = []
+        floor = 0.0
+        for step in self.steps or []:
+            top = 1.0 if step["below"] is None else step["below"]
+            for item in step["items"]:
+                found.append((item, (top - floor) / len(step["items"])))
+            floor = top
+        return found
+
+    def render(self) -> str:
+        return f"purchase {self.index}: {self.item or len(self.steps or [])}"
+
+
+class LevelUpGift(Model):
+    """The Level Up Gift bubble's drops (``core.extract.level_up_gift``).
+
+    ``bands`` in the order the roll meets them: each gives its ``items`` below
+    its threshold and above the band before, under its named conditions (see
+    the fact's module); ``bands`` inside one split it further. Every gift also
+    drops ``also`` while the quest ``while_quest`` is unfinished.
+    """
+
+    bands: list[dict[str, Any]]
+    while_quest: str
+    also: str
+
+    def render(self) -> str:
+        return f"{len(self.bands)} gift bands"

@@ -19,6 +19,11 @@ The tables and their columns:
 * <code>Quicc Cauldron</code>: row = the bubble's name as the game writes it (ROID RAGIN); arguments are the card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, <code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, <code>x2</code>, <code>func</code>, <code>notes</code>
 * <code>High-IQ Cauldron</code>: row = the bubble's name as the game writes it (ROID RAGIN); arguments are the card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, <code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, <code>x2</code>, <code>func</code>, <code>notes</code>
 * <code>Kazam Cauldron</code>: row = the bubble's name as the game writes it (ROID RAGIN); arguments are the card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, <code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, <code>x2</code>, <code>func</code>, <code>notes</code>
+* <code>shop</code>: row = the purchase's number, 1 to 18 in the game's order (Liquid Shop 2 starts at 10); columns <code>image</code>, <code>name</code>, <code>text</code>, <code>cost</code>, <code>note</code>
+* <code>sigils</code>: row = the sigil's name (Big Muscle); columns <code>name</code>, <code>costs</code>, <code>effect</code>
+* <code>gift</code>: row = the item id of the band's first item (StampA23); columns <code>type</code>, <code>name</code>, <code>chance</code>, <code>condition</code>, <code>note</code>
+* <code>vials</code>: row = the vial's name (Skinny 0 Cal); <code>note</code> follows the game's text
+* <code>vialLevels</code>: row = the level, 1 to 13; <code>colorName</code> follows the level's picture
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -30,4 +35,28 @@ A line that matches no row, or a call missing its closing
 {{TableNote|Kazam Cauldron|UNDEVELOPED COSTS|notes=Capped at 95%}}
 {{TableNote|Kazam Cauldron|GIFTS ABOUND|notes=Capped at 35%}}
 {{TableNote|Kazam Cauldron|CODFREY RULZ OK|notes=Capped at 20%}}
+{{TableNote|shop|5|note=Tick Tock [[Special Talents|Special Talent]], Level 4-204}}
+{{TableNote|shop|7|note=This is used for a quest (need to buy it 4 times).}}
+{{TableNote|shop|8|note=This can give either a bronze or a silver obol}}
+{{TableNote|shop|9|note=[[Talent Point Tab 2]]}}
+{{TableNote|shop|11|note=25 + (25* (0,75* stack))<br />8 purchases to reach 90%<br />First 8 each day's total:<br />15 Nitrogen, 15 Trench Seawater}}
+{{TableNote|shop|18|note=[[Talent Point Tab 3]]}}
+{{TableNote|gift|StampA23|note=Only source for this stamp}}
+{{TableNote|gift|StampC9|note=Only source for this stamp}}
+{{TableNote|gift|Quest25|note=Give some coins (random) or a very rare hat recipe}}
+{{TableNote|vials|Skinny 0 Cal|note=(Note: Applies to whole stack at time (a stack of 6 will count for 12 or 6, no in-between), so deposit individually if you wish to reduce variance.)}}
+{{TableNote|vials|Poison Tincture|note=[It will always give less then if you manually collected the traps though.]}}
+{{TableNote|vialLevels|1|colorName=Red}}
+{{TableNote|vialLevels|2|colorName=Orange}}
+{{TableNote|vialLevels|3|colorName=Yellow}}
+{{TableNote|vialLevels|4|colorName=Green}}
+{{TableNote|vialLevels|5|colorName=Cyan}}
+{{TableNote|vialLevels|6|colorName=Blue}}
+{{TableNote|vialLevels|7|colorName=Purple}}
+{{TableNote|vialLevels|8|colorName=Silver}}
+{{TableNote|vialLevels|9|colorName=Gold}}
+{{TableNote|vialLevels|10|colorName=Aquamarine}}
+{{TableNote|vialLevels|11|colorName=Rose Quartz}}
+{{TableNote|vialLevels|12|colorName=Emerald}}
+{{TableNote|vialLevels|13|colorName=Royal Rhodonite}}
 |}

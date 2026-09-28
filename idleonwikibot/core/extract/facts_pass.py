@@ -13,6 +13,8 @@ from pathlib import Path
 
 from tree_sitter import Tree
 
+from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
+from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
@@ -32,6 +34,7 @@ from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
+from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
 from idleonwikibot.core.extract.minehead_rules import MINEHEAD_RULES
 from idleonwikibot.core.extract.orion_fills import ORION_FILLS
@@ -86,6 +89,9 @@ FACTS: tuple[Fact, ...] = (
     ORION_FILLS,
     BUBBA_FILLS,
     SUMMONING_DISCOUNTS,
+    ALCHEMY_RULES,
+    ALCHEMY_SHOP_REWARDS,
+    LEVEL_UP_GIFT,
 )
 
 

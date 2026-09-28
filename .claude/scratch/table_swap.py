@@ -91,6 +91,11 @@ class Table:
     #: draws beside the game's own cell rather than in its place (Coral Reef's
     #: coral names, beside the game's coral picture).
     rename: dict[str, str] = field(default_factory=dict)
+    #: The table is the game's throughout (figures the module computes): it is
+    #: replaced as it stands, with no row compared; `carried` holds the
+    #: editors' notes on it, each a whole TableNote line, chosen by the config.
+    whole: bool = False
+    carried: tuple[str, ...] = ()
 
 
 @dataclass
@@ -374,6 +379,14 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
             s, e = inner[0]
         live_table = text[s:e]
         stores_in_table = len(STORES.findall(live_table))
+        if table.whole:
+            if stores_in_table:
+                result.refused.append(f"{table.name}: {stores_in_table} store calls in a table replaced whole")
+                continue
+            result.changed.append(f"{table.name}: replaced whole ({len(rows_of(live_table))} live rows)")
+            result.notes.extend(table.carried)
+            edits.append((s, e, table.call))
+            continue
         kept_stores: list[str] = []
         drafted_rows = split_rows(table_rows(drafts[table.draft], table), table)
         # Keys by the draft call where tables share a notes name (one rarity a page).

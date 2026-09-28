@@ -139,7 +139,7 @@ end
 ---                       as it stands (a group's heading rows)
 ---   head                false leaves out the heading row (the rows' own `raw` heads)
 ---   perRow              entries drawn side by side in one row (default 1); the
----                       columns are one entry's
+---                       columns (and their heads, repeated) are one entry's
 ---   notes, name         the notes reader and the table's name in it; a note on
 ---                       row `before <row>` with `raw=` draws that wikitext as a
 ---                       row of its own before <row>
@@ -149,9 +149,12 @@ function p.draw(frame, spec)
     local out = { '{| class="' .. (spec.class or 'wikitable') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') }
     if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ ' .. spec.caption end
+    -- Entries side by side (perRow) each repeat the columns' heads.
     local heads = {}
-    for _, column in ipairs(spec.columns) do
-        if column.head then heads[#heads + 1] = column.head end
+    for _ = 1, spec.perRow or 1 do
+        for _, column in ipairs(spec.columns) do
+            if column.head then heads[#heads + 1] = column.head end
+        end
     end
     if spec.head ~= false then out[#out + 1] = '!' .. table.concat(heads, '!!') end
     local perRow = spec.perRow or 1
