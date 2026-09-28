@@ -136,6 +136,10 @@
   "title": "Data:Skill Mastery Notes"
  },
  {
+  "file": "Data_Sneaking_Notes.wiki",
+  "title": "Data:Sneaking Notes"
+ },
+ {
   "file": "Data_Spelunking.wiki",
   "title": "Data:Spelunking"
  },
@@ -338,6 +342,10 @@
  {
   "file": "Module_SkillMastery.lua",
   "title": "Module:SkillMastery"
+ },
+ {
+  "file": "Module_Sneaking.lua",
+  "title": "Module:Sneaking"
  },
  {
   "file": "Module_Spelunking.lua",

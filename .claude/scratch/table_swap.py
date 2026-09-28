@@ -134,6 +134,9 @@ def plain(text: str) -> str:
     """A cell reduced to comparable text."""
     t = re.sub(r'<span[^>]*data-simple-tooltip="([^"]*)"[^>]*>[^<]*</span>', r"\1", text)
     t = re.sub(r"\{\{\s*Numdisplay\s*\|([^}|]*)[^}]*\}\}", r"\1", t, flags=re.I)
+    t = re.sub(r"\{\{\s*Chancedisplay\s*\|([^}|]*)[^}]*\}\}", lambda m: f"chance{float(m.group(1)):g}", t, flags=re.I)
+    t = re.sub(r'<span class="tooltip" data-sort-value="([^"]*)"[^>]*>[^<]*<span class="text-only">[^<]*</span></span>',
+               lambda m: f"chance{float(m.group(1)):g}", t)
     t = re.sub(r"\{\{[^{}]*\|text=([^{}|]*)\}\}", r"\1", t)
     t = re.sub(r"\{\{[^{}]*\}\}", "", t)
     t = re.sub(r"\[\[File:[^\]]*\]\]", "", t)
@@ -141,6 +144,7 @@ def plain(text: str) -> str:
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     t = t.lower().replace(",", "").replace("×", "x")
     t = re.sub(r"(\d+(?:\.\d+)?)\s*([kmbt])\b", lambda m: f"{float(m.group(1)) * SCALE[m.group(2)]:.0f}", t)
+    t = re.sub(r"(\d+\.\d*?)0+(?!\d)", r"\1", t)
     return re.sub(r"[\s.!'’]+", "", t)
 
 
@@ -152,7 +156,12 @@ def files(text: str) -> list[str]:
     """The pictures a cell shows, as file names compared without case or underscores."""
     names = re.findall(r"\[\[\s*(?:File|Image):([^|\]]+)", text, re.I)
     names += re.findall(r"\{\{\s*Icons\s*\|([^|}]+)", text, re.I)
-    return [re.sub(r"[\s_]+", " ", name).strip().lower() for name in names]
+    return [re.sub(r"\.(png|gif|jpg)$", "", re.sub(r"[\s_]+", " ", name).strip().lower()) for name in names]
+
+
+def unnumbered(text: str) -> str:
+    """A cell without the number templates a module draws itself."""
+    return re.sub(r"\{\{\s*(?:Numdisplay|Chancedisplay)\s*\|[^{}]*\}\}", "", text, flags=re.I)
 
 
 def pair(key: str, drafted: dict[str, list[str]]) -> str | None:
@@ -216,16 +225,21 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                     if files(live) != files(new) and live.strip():
                         args.append(f"{column}={live.strip()}")
                     continue
+                if files(live) and files(live) != files(new):
+                    # A cell showing a picture and a name: the wiki's picture stands.
+                    args.append(f"{column}={live.strip()}")
+                    continue
                 if plain(live) == plain(new):
                     continue
-                editors = column not in table.game
+                # The game holds nothing for this cell: the editors' text stands.
+                editors = column not in table.game or not new.strip()
                 # The draft could only write X where the game fills a value from a
                 # save or a mark nothing names; a live figure there is the editors'.
                 # A live cell with no figure or word the draft lacks only drops the
                 # mark or cuts a line, and the game's text stands.
                 unfilled = (re.search(r"(?<![A-Za-z])X(?![A-WYZa-wyz])", new) is not None
                             and bool(tokens(live) - tokens(new)))
-                if editors or unfilled or (MARKUP.search(live) and not MARKUP.search(new)):
+                if editors or unfilled or (MARKUP.search(unnumbered(live)) and not MARKUP.search(new)):
                     if live.strip():
                         args.append(f"{column}={live.strip()}")
                 else:

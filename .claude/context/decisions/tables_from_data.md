@@ -296,3 +296,26 @@ value is not a step per level (Evolution Boost holds 250), so `{N per level}`
 the value goes to the Architect with the other formula tables (297). Seed
 evolution chances draw through {{Chancedisplay}}; the Medal Seed's crop count
 is the game's (100 crop items, FarmCrop230 to FarmCrop329; the wiki had 50).
+
+**319. The worker builds the repositories and code facts a table needs**
+(the maintainer, 2026-09-28; narrows 297 and 298). A gap is filled in the
+branch and listed in the change note, not queued for the Architect. First:
+`JadeEmporiumOrderRepo` (`NinjaInfo[24]`, the Emporium's display order; the
+three `UNDER_CONSTRUCTION` rows kept unnamed).
+
+**320. Sneaking's items are grouped as the game groups them.** `hand_kind` 1
+is the nunchaku (5), 2 the kunai (4), 0 the gloves (3); the wiki's group
+titles stand. Ninja Knowledge upgrades are drawn in the game's declared order
+(no display list exists); the wiki's own order is not kept.
+
+**321. The carry check compares what a module draws, as drawn** (revises
+314). A chance compares as one figure whether written `{{Chancedisplay}}` or
+as its expansion; a decimal's trailing zeros are dropped (1.80 = 1.8);
+`{{Numdisplay}}` and `{{Chancedisplay}}` are not the editors' markup; a
+picture in any column (`[[File:]]` or `{{Icons}}`, extension aside) that
+differs is carried; a cell the game leaves empty keeps the editors' text.
+`Module:GameTable` writes each cell as `| text`: a cell opening with `+` or
+`-` on its own line read as a caption or a row break, which dropped cells from
+batch 4's drafts. Batch 4's notes pages are rebuilt on these rules; they gain
+the Legend Talents' † marks, Posty Note 14's level, two Research shape
+figures and Dancing Coral's coral pictures.

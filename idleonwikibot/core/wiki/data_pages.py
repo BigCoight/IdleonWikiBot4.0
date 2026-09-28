@@ -57,6 +57,7 @@ from idleonwikibot.core.wiki.subjects import (
     royal_armory,
     sailing,
     skill_mastery,
+    sneaking,
     sushi_station,
     talent,
     talent_tab,
@@ -134,6 +135,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     clamworks.clamworks_data,
     research.research_data,
     farming.farming_data,
+    sneaking.sneaking_data,
 )
 
 

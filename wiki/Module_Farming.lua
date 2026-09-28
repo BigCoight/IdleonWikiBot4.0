@@ -26,7 +26,8 @@ function p.seeds(frame)
     for _, one in ipairs(data.seeds) do
         local name = T.name(one.name) .. ' Seed'
         rows[#rows + 1] = { key = name, cells = {
-            name = name, evolve = T.chance(one.evolve), crops = T.amount(one.crops), note = '',
+            name = '[[File:Farm_Seed_' .. T.name(one.name) .. '.gif]]<br>' .. name,
+            evolve = T.chance(one.evolve), crops = T.amount(one.crops), note = '',
         } }
     end
     return T.draw(frame, { name = 'seeds', notes = reader(), caption = frame.args.caption,

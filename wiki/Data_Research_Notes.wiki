@@ -80,4 +80,7 @@ A line that matches no row, or a call missing its closing
 {{TableNote|postyNotes|11|level=110}}
 {{TableNote|postyNotes|12|level=120}}
 {{TableNote|postyNotes|13|level=130}}
+{{TableNote|postyNotes|14|level=140}}
+{{TableNote|shapes|Cyan Hexagon|effect=Multiplies highlighted bonuses by 1.20}}
+{{TableNote|shapes|Maroon Triangle|effect=Multiplies highlighted bonuses by 1.25}}
 |}

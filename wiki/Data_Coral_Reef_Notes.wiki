@@ -34,22 +34,22 @@ A line that matches no row, or a call missing its closing
 {{TableNote|kid|4|unlock=Total Divinity level 1250|cost='''Base: '''{{Numdisplay|2160000000}}<br>'''Increment: ''' 1.1x}}
 {{TableNote|kid|5|effect=Boosts Divinity PTS gain by +2% (per level) per [[Coral Reef]] upgrade!|unlock=Total Divinity level 1700|cost='''Base: '''{{Numdisplay|12960000000}}<br>'''Increment: '''?}}
 {{TableNote|kid|6|effect=You now generate +% more Daily Coral for the [[Coral Reef]] back in town!|unlock=Total Divinity level 2200}}
-{{TableNote|dancing|1|bonus=<nowiki>+100 Max LV for Woodular Shrine</nowiki>
+{{TableNote|dancing|1|coral={{Icons|Daily Coral|text=Reef Coral|link=Coral Reef}}|bonus=<nowiki>+100 Max LV for Woodular Shrine</nowiki>
 
 +2% Daily Reef Coral per Woodular Shrine LV above Lv.200}}
-{{TableNote|dancing|2|bonus=<nowiki>+100 Max LV for Isaccian Shrine</nowiki>
+{{TableNote|dancing|2|coral={{Icons|Vibrant Coral|text=Vibrant Coral|link=Vibrant Coral}}|bonus=<nowiki>+100 Max LV for Isaccian Shrine</nowiki>
 
 +5% Spelunking POW per Isaccian Shrine LV above Lv.200}}
-{{TableNote|dancing|3|bonus=<nowiki>+100 Max LV for Crystal Shrine</nowiki>
+{{TableNote|dancing|3|coral={{Icons|Glowing Coral|text=Glowing Coral|link=Glowing Coral}}|bonus=<nowiki>+100 Max LV for Crystal Shrine</nowiki>
 
 +3% Spelunking Amber gain per Crystal  Shrine LV above Lv.200}}
-{{TableNote|dancing|4|bonus=<nowiki>+100 Max LV for Pantheon Shrine</nowiki>
+{{TableNote|dancing|4|coral={{Icons|Char Coral|text=Char Coral|link=Char Coral}}|bonus=<nowiki>+100 Max LV for Pantheon Shrine</nowiki>
 
 1.04x Class EXP gain per Pantheon Shrine LV above Lv.200}}
-{{TableNote|dancing|5|bonus=<nowiki>+100 Max LV for Clover Shrine</nowiki>
+{{TableNote|dancing|5|coral={{Icons|Neon Coral|text=Neon Coral|link=Neon Coral}}|bonus=<nowiki>+100 Max LV for Clover Shrine</nowiki>
 
 +3% Research EXP per Clover Shrine LV above Lv.200}}
-{{TableNote|dancing|6|bonus=<nowiki>+100 Max LV for Summereading Shrine</nowiki>
+{{TableNote|dancing|6|coral={{Icons|Aegean Coral|text=Aegean Coral|link=Aegean Coral}}|bonus=<nowiki>+100 Max LV for Summereading Shrine</nowiki>
 
 +5% Minehead DMG & Money per Summereading Shrine LV above Lv.200}}
 |}

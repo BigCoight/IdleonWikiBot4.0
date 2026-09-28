@@ -103,7 +103,11 @@ end
 ---   columns             a list of { id = 'effect', head = 'Effect', align = 'center' }; a
 ---                       column with no head sits under the one before it (a
 ---                       head written `colspan="2" | Upgrade`)
----   rows                a list of { key = <row key>, cells = { effect = '...', ... } }
+---   rows                a list of { key = <row key>, cells = { effect = '...', ... } };
+---                       a row's `attrs` maps a column id to that cell's attributes
+---                       (`id="Quick_Ref_Access"`), and a row with `raw` is written
+---                       as it stands (a group's heading rows)
+---   head                false leaves out the heading row (the rows' own `raw` heads)
 ---   notes, name         the notes reader and the table's name in it
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`.
@@ -114,17 +118,25 @@ function p.draw(frame, spec)
     for _, column in ipairs(spec.columns) do
         if column.head then heads[#heads + 1] = column.head end
     end
-    out[#out + 1] = '!' .. table.concat(heads, '!!')
+    if spec.head ~= false then out[#out + 1] = '!' .. table.concat(heads, '!!') end
     for _, row in ipairs(spec.rows) do
-        local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
-        local cells = {}
-        for _, column in ipairs(spec.columns) do
-            local cell = row.cells[column.id] or ''
-            if note and note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
-            cells[#cells + 1] = (column.align and ('align="' .. column.align .. '"|') or '') .. cell
-        end
         out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. table.concat(cells, '\n|')
+        if row.raw then
+            out[#out + 1] = row.raw
+        else
+            local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
+            local attrs = row.attrs or {}
+            local cells = {}
+            for _, column in ipairs(spec.columns) do
+                local cell = row.cells[column.id] or ''
+                if note and note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+                local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
+                cells[#cells + 1] = (attr and (attr .. ' |') or '') .. cell
+            end
+            -- A space after each bar: a cell opening with + or - would otherwise
+            -- read as a caption (|+) or a row break (|-).
+            out[#out + 1] = '| ' .. table.concat(cells, '\n| ')
+        end
     end
     out[#out + 1] = '|}'
     if spec.notes then
