@@ -432,8 +432,9 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 divider = None
             args = row_args
             for column, live, new in zip(table.columns, cells, drafted_cells):
-                if column == "image" and column in table.strict:
-                    # The game's own picture, drawn from its files: it stands.
+                if column in table.strict and not ADDS.search(live):
+                    # The game's own value or picture stands; only a footnote or
+                    # calculator the editors add to it is carried.
                     continue
                 if column == "image":
                     # Pictures compare by file name; plain text sets files aside.
@@ -462,8 +463,6 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 # mark or cuts a line, and the game's text stands.
                 unfilled = (re.search(r"(?<![A-Za-z])X(?![A-WYZa-wyz])", new) is not None
                             and bool(tokens(live) - tokens(new)))
-                if column in table.strict:
-                    beyond = unfilled = False
                 if editors or unfilled or (beyond and column in table.game and MARKUP.search(unnumbered(live))):
                     if live.strip():
                         args.append(f"{table.rename.get(column, column)}={live.strip()}")

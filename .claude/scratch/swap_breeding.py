@@ -22,7 +22,8 @@ tables = [
     Table("Breeding", "|+ Territory Fights", "{{#invoke:Breeding|territories}}", "territories", "group",
           ["territory", "group", "health", "enemies"], ["group", "health", "enemies"], "territories"),
     Table("Breeding", "|+ Territory & Spices", "{{#invoke:Breeding|spices}}", "spices", "forage",
-          ["territory", "forage", "spice"], ["forage"], "spices", match_on="forage"),
+          ["territory", "forage", "spice"], ["territory", "forage", "spice"], "spices", match_on="forage",
+          strict=("territory", "spice")),
     Table("Breeding", "!Rounds Defeated!!Reward Unlocked", "{{#invoke:Breeding|arena}}", "arena", "reward",
           ["rounds", "reward"], ["rounds", "reward"], "arena", by_order=True),
 ]

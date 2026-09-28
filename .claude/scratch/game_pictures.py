@@ -2,8 +2,9 @@
 
     python .claude/scratch/game_pictures.py VERSION OUT_DIR "PREFIX" ID [ID ...]
 
-Writes ``<PREFIX><ID>.png`` for each id the game ships, upscaled as the other
-exports are, and lists the ids it does not ship.
+Writes ``<PREFIX><ID>.png`` for each id the game ships (or ``<PREFIX><NAME>.png``
+for an argument ``ID=NAME``), upscaled as the other exports are, and lists the
+ids it does not ship.
 """
 
 from __future__ import annotations
@@ -39,13 +40,14 @@ def main() -> None:
     read = picture_source(Pictures(archive, ImageCache(), pak, read_manifest(source)), entry,
                           version.read(Artefact.ASSETS)).read
     written, missing = [], []
-    for one in ids:
+    for argument in ids:
+        one, _, called = argument.partition("=")
         try:
             data = read(f"assets/data/{one}.png")
         except (KeyError, FileNotFoundError, OSError):
             missing.append(one)
             continue
-        name = f"{prefix}{one}.png"
+        name = f"{prefix}{called or one}.png"
         upscaled([Image.open(io.BytesIO(data)).convert("RGBA")])[0].save(out / name)
         written.append(name)
     with zipfile.ZipFile(out / f"{prefix.strip() or 'pictures'}.zip", "w") as bundle:

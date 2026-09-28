@@ -59,10 +59,17 @@ function p.territories(frame)
             { id = 'health', head = 'Total Health' }, { id = 'enemies', head = 'Enemies' } }, rows = rows })
 end
 
+-- Territory i forages spice i (the game sets it to CookingSpice<i>), drawn
+-- as the game's picture of it. The territory's name is the wiki's, from the
+-- Territory Fights table's notes; the spice is named after it.
 function p.spices(frame)
     local rows = {}
-    for _, one in ipairs(data.territories) do
-        rows[#rows + 1] = { key = one.group, cells = { territory = '', forage = T.amount(one.forage), spice = '' } }
+    for at, one in ipairs(data.territories) do
+        local name = (reader().get('territories', one.group) or {}).territory or ''
+        rows[#rows + 1] = { key = one.group, cells = {
+            territory = name, forage = T.amount(one.forage),
+            spice = '[[File:Cooking Spice ' .. (at - 1) .. '.png|link=]]' .. (name ~= '' and (' ' .. name .. ' Spice') or ''),
+        } }
     end
     return T.draw(frame, { name = 'spices', notes = reader(), class = 'wikitable mw-collapsible mw-collapsed',
         caption = 'Territory & Spices',
