@@ -583,3 +583,16 @@ bubba_fills, summoning_discounts. Each reads one rule anchored on its name and
 refuses any other shape; each has a one-row repository or fills its rows'
 repository. GrimoireUpg column 3 is named cost_type (the code spends the bone
 it names).
+
+**349. Stage 1 updated with the notes-free drawing (the maintainer's go,
+2026-09-29).** 49 pages edited (Module:GameTable and the data pages, modules
+and notes pages of the subjects rebuilt under 346-348); every page read back as
+sent and every sandbox renders with no error, <BAD NUMBER> or 1 in INF. No
+article edited; Alchemy is not yet sent.
+
+**350. The Worlds page and the Area templates and modules belong to W11 (the
+wiki agent, 2026-09-29).** Worlds, {{AreaSection}}, the AreaData table,
+Template:Area, Template:Areas, Module:Area, Module:AreaMapDisplay and
+Module:Areas leave W6; the inventory family "Maps and mechanics" goes with them.
+W6 had touched none of them. Portal Requirements stays in W6 only if it does
+not read AreaData.
