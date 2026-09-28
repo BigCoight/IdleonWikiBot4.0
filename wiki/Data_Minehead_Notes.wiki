@@ -22,34 +22,7 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|upgrades|Base Damage I|research=1}}
-{{TableNote|upgrades|Numbahs|effect=Increase the max possible Tile Number you can find to <1-19>! These are a MULTI for damage!|research=4}}
-{{TableNote|upgrades|Grid Expansion|effect=Expands your grid to 2x2 (Max 12x6) tiles, that's 16 total tiles! Way more than your current 5x3 grid.|research=7}}
-{{TableNote|upgrades|Bettah Numbahs|research=11}}
-{{TableNote|upgrades|Mega Damage I|research=14}}
-{{TableNote|upgrades|Miney Farmey I|research=17}}
-{{TableNote|upgrades|Extra Lives|research=21}}
-{{TableNote|upgrades|Base Damage II|research=24}}
-{{TableNote|upgrades|Golden Tiles|research=27}}
-{{TableNote|upgrades|Big Hit Combos|research=31}}
-{{TableNote|upgrades|Boom Blocker|research=34}}
-{{TableNote|upgrades|Final Round Fury|research=38}}
-{{TableNote|upgrades|Multiplier Madness|research=42}}
-{{TableNote|upgrades|Moar Moar Multi's|research=45}}
-{{TableNote|upgrades|Triple Crown Hunter|research=48}}
-{{TableNote|upgrades|Crown Craze|research=52}}
-{{TableNote|upgrades|Legal Cheating Button|research=55}}
-{{TableNote|upgrades|Awesome Additives|research=58}}
-{{TableNote|upgrades|Always Adding|research=62}}
-{{TableNote|upgrades|Clutch Overtime Block|research=65}}
-{{TableNote|upgrades|Classic Flags|research=68}}
-{{TableNote|upgrades|Mega Damage II|research=72}}
-{{TableNote|upgrades|Miney Farmey II|research=76}}
-{{TableNote|upgrades|Jackpot Time|research=79}}
-{{TableNote|upgrades|Record Breaking Jackpots|research=83}}
-{{TableNote|upgrades|Base Damage III|research=86}}
-{{TableNote|upgrades|El' Cheapo Upgrado|research=89}}
-{{TableNote|upgrades|Mega Damage III|research=93}}
-{{TableNote|upgrades|Miney Damagey Synergy|effect=+% Mine Currency per POW 10 of your best ever hit, so +% total|research=96}}
-{{TableNote|upgrades|Rift Guy's Upgrade|research=99}}
+{{TableNote|upgrades|Numbahs|effect=Increase the max possible Tile Number you can find to <1-19>! These are a MULTI for damage!}}
+{{TableNote|upgrades|Grid Expansion|effect=Expands your grid to 2x2 (Max 12x6) tiles, that's 16 total tiles! Way more than your current 5x3 grid.}}
+{{TableNote|upgrades|Miney Damagey Synergy|effect=+% Mine Currency per POW 10 of your best ever hit, so +% total}}
 |}

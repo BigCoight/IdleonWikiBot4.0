@@ -60,7 +60,10 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert owl["megas"][0]["name"] == "Maple Megafeather"
     assert (owl["megas"][-1]["repeatFirst"], owl["megas"][-1]["repeatStep"]) == (6, 0.5)
     assert (pond["megas"][-1]["repeatFirst"], pond["megas"][-1]["repeatStep"]) == (3.5, 0.25)
-    assert len(_page(minehead.minehead_data, version)["upgrades"]) == 30
+    mine = _page(minehead.minehead_data, version)["upgrades"]
+    assert len(mine) == 30
+    # The Research level each upgrade needs is the game's UpgLvREQ.
+    assert [one["research"] for one in mine[:4]] == [1, 4, 7, 11]
     reef = _page(coral_reef.coral_reef_data, version)
     # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
     assert reef["fish"][0]["pow"] == 5000

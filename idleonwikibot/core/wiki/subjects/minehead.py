@@ -12,6 +12,7 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.world7.minehead_rules_repo import MineheadRulesRepo
 from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
 
 
@@ -23,6 +24,7 @@ def said(text: object) -> str:
 
 def minehead_data(source: Source, version: str) -> DataPage:
     """Mr Minehead's upgrades."""
+    rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": [
@@ -32,8 +34,9 @@ def minehead_data(source: Source, version: str) -> DataPage:
                 "perLevel": one.bonus_per_level,
                 "costExponent": one.cost_exponent,
                 "text": said(one.description),
+                "research": rules.research_level(at) if rules else None,
             }
-            for _key, one in source.repo(MineheadUpgradeRepo).items()
+            for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items())
         ],
     }
     return DataPage(

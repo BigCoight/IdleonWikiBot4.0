@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 tables = [
     Table(PAGE, "Minehead Upgrade 1.png", "{{#invoke:Minehead|upgrades}}", "upgrades", "name",
-          ["image", "name", "max", "effect", "research"], ["name", "max", "effect"], "upgrades"),
+          ["image", "name", "max", "effect", "research"], ["name", "max", "effect", "research"], "upgrades"),
 ]
 keys = {"upgrades": [one["name"] for one in data["upgrades"]]}
 doc = """* <code>upgrades</code>: row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>max</code>, <code>effect</code>, <code>research</code> (the Research level it needs)"""

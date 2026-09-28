@@ -21,8 +21,10 @@ function p.upgrades(frame)
             image = '[[File:Minehead Upgrade ' .. at .. '.png]]',
             name = one.name,
             max = T.amount(one.maxLevel),
-            effect = T.text(one.text, { ['{'] = T.perLevel(one.perLevel) }),
-            research = '',
+            -- { is the bonus, } the bonus as a multiplier.
+            effect = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
+                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
+            research = one.research and T.amount(one.research) or '',
         } }
     end
     return T.draw(frame, { name = 'upgrades', notes = notes, caption = frame.args.caption,
