@@ -65,7 +65,8 @@ Hall and Dreadnaught Chamber. The slots `uAquaA13`, `uAquaA14` (`Unused`) and
    This includes an image that shows World 7's second half with its 11 areas.
 5. **The Worlds page**: its 133 `{{AreaSection}}` tables become calls over the
    data, and every fact only the wiki holds is carried word for word. This page
-   is W11's, not W6's.
+   is W11's, not W6's; W6 has touched none of these pages (its worker,
+   2026-09-29).
 6. **The unused pages**: `Template:Area/tooltipbox` and `Module:AreaConnection`
    have no transclusions. List them for the maintainer; the bot deletes only in
    its own sandbox.
