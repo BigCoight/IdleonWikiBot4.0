@@ -1,0 +1,17 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''Sushi''' Cargo table, which [[Data:Sushi Station]] fills from [[Module:SushiStation/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
+}}
+
+Every sushi the Sushi Station can make, by tier: its unlock bonus, the
+knowledge it builds, and that knowledge's value per level.
+
+=== Usage ===
+<pre>{{SushiTable}}</pre>
+
+=== X in a knowledge bonus ===
+Stands for a number the game fills in from a save.
+</noinclude><includeonly>{{#invoke:SushiStation|sushi}}</includeonly>

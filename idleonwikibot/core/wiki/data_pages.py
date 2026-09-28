@@ -44,6 +44,7 @@ from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.use_kind import UseKind
+from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -56,6 +57,7 @@ from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
+from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -69,6 +71,10 @@ from idleonwikibot.repos.world7.spelunking.elixir_repo import ElixirRepo
 from idleonwikibot.repos.world7.spelunking.haul_repo import HaulRepo
 from idleonwikibot.repos.world7.spelunking.tunnel_repo import TunnelRepo
 from idleonwikibot.repos.world7.spelunking.upgrade_repo import UpgradeRepo
+from idleonwikibot.repos.world7.sushi_repo import SushiRepo
+from idleonwikibot.repos.world7.sushi_station_upgrade_repo import (
+    SushiStationUpgradeRepo,
+)
 
 #: What the game writes as a companion's bonus for a row it has not released.
 #: The developer's own sentence, and a better answer than anything derived.
@@ -1352,6 +1358,314 @@ def arcade_data(source: Source, version: str) -> DataPage:
     )
 
 
+#: The smallest max level the levelled-upgrade tables write for "no limit". The
+#: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
+ARMORY_NO_LIMIT = 99999
+
+
+def _price(value: Fraction) -> str:
+    """A price as a string a page formats exactly.
+
+    Whole above a hundred, two decimals below it. Kept as a string, as the
+    spelunking shop's are: the largest is past 1e60, which no float holds to
+    the unit.
+    """
+    if value >= 100:
+        return str(math.floor(value + Fraction(1, 2)))
+    cents = math.floor(value * 100 + Fraction(1, 2))
+    whole, part = divmod(cents, 100)
+    return str(whole) if part == 0 else f"{whole}.{part:02d}"
+
+
+def _geometric(first: Fraction, ratio: Fraction, count: int) -> Fraction:
+    """``first * ratio**level`` summed over levels 0 to ``count - 1``."""
+    if count <= 0:
+        return Fraction(0)
+    if ratio == 1:
+        return first * count
+    return first * (ratio**count - 1) / (ratio - 1)
+
+
+#: `ArmoryUpgCost`'s factor for the shelf an upgrade is on: 25 * 1.24**k * (3 + 5k).
+_ARMORY_SHELF_STEP = Fraction(124, 100)
+
+#: The two upgrades `ArmoryUpgCost` prices flat for their first levels, by row:
+#: (levels priced flat, the flat price).
+_ARMORY_FLAT = {46: (3, 2), 58: (1, 3)}
+
+
+def _armory_costs(
+    one: ArmoryUpgrade, row: int, most: int | None
+) -> tuple[str | None, str | None]:
+    """What the first level and every level cost, before discounts read from a save.
+
+    From the game's ``ArmoryUpgCost``: the shelf's factor times the base cost
+    times the scaling to the power of the level, with two upgrades priced flat
+    for their first levels. Left out: the masterclass cost reduction and the
+    Jelly bonuses on the first five and ten shelves, which read a save.
+
+    None for an upgrade on no shelf, which the game never prices; the second is
+    None where the upgrade has no limit.
+    """
+    if one.shelf is None:
+        return None, None
+    shelf = int(one.shelf)
+    step = (
+        25 * _ARMORY_SHELF_STEP**shelf * (3 + 5 * shelf)
+        * Fraction(str(float(one.base_cost)))
+    )
+    scaling = Fraction(str(float(one.cost_scaling)))
+    flat_levels, flat_price = _ARMORY_FLAT.get(row, (0, 0))
+    first = Fraction(flat_price) if flat_levels else step
+    if most is None:
+        return _price(first), None
+    flat = min(flat_levels, most)
+    total = flat * flat_price + _geometric(
+        step * scaling**flat, scaling, most - flat
+    )
+    return _price(first), _price(total)
+
+
+def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
+    """Every upgrade the Armory holds: the 69 on shelves in shelf order, then the rest.
+
+    ``shelf`` counts from 1, as the game's own *"Shelf #N"* does, and is None
+    for an upgrade on no shelf. ``resource`` and ``requires`` are that shelf's:
+    what it is paid in and the total upgrades at which it opens. A shelf past
+    the last upgrade carries a requirement of 8800, and none is published.
+
+    ``baseCost`` and ``costScaling`` are the table's own columns. ``firstCost``
+    and ``costToMax`` are the game's prices from them, before discounts read
+    from a save (see :func:`_armory_costs`).
+
+    ``maxLevel`` is the game's own number, 999999 included; such a row has no
+    ``costToMax``.
+    """
+    upgrades = source.repo(ArmoryUpgradeRepo).as_list
+    rows: list[dict[str, Any]] = []
+    for at, one in enumerate(upgrades):
+        assert isinstance(one, ArmoryUpgrade)
+        name = str(one.name)
+        most = int(one.max_level)
+        first, total = _armory_costs(
+            one, at, None if most >= ARMORY_NO_LIMIT else most
+        )
+        rows.append(
+            {
+                "shelf": one.shelf + 1 if one.shelf is not None else None,
+                "row": at,
+                "name": name,
+                "nameKey": _name_key(name),
+                "description": str(one.description),
+                "resource": one.shelf_cost_type,
+                "requires": one.shelf_requires,
+                "baseCost": _whole(one.base_cost),
+                "costScaling": _whole(one.cost_scaling),
+                "bonusPerLevel": _whole(one.value),
+                "maxLevel": most,
+                "firstCost": first,
+                "costToMax": total,
+            }
+        )
+    rows.sort(
+        key=lambda row: (row["shelf"] is None, row["shelf"] or 0, row["row"])
+    )
+    return rows
+
+
+def royal_armory_data(source: Source, version: str) -> DataPage:
+    """The Royal Armory's upgrades and the shelves they sit on."""
+    rows = royal_armory_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "upgrades": len(rows),
+            "shelves": sum(1 for row in rows if row["shelf"] is not None),
+        },
+        "upgrades": rows,
+    }
+    return DataPage(
+        title="Module:RoyalArmory/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="RoyalArmory-data.json",
+    )
+
+
+#: What the sushi station's upgrade table writes as a max level to mean none:
+#: `CanWeBuyUpg` lets any level through where the max is above this.
+SUSHI_NO_LIMIT = 998
+
+
+def _multiplier(value: float) -> str:
+    """A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it.
+
+    Two decimals always, a whole million shortened to ``M``: 2 is ``2.00``, 1.3
+    is ``1.30``. The game's trailing ``#`` is dropped, as the sushi screen drops
+    it.
+    """
+    if value > 1e6:
+        return f"{round(value / 1e6 * 100) / 100:.2f}M"
+    return f"{round(value * 100) / 100:.2f}"
+
+
+def _sushi_unlock(text: str, bonus: float) -> str:
+    """A sushi's unlock sentence with its number in, as the Bonus screen draws it.
+
+    ``{`` is the bonus, rounded. ``}`` is the multiplier ``1 + bonus/100``. Both
+    come from the game's own drawing of `Research[36]` against `Research[37]`.
+    """
+    return text.replace("{", str(round(bonus))).replace(
+        "}", _multiplier(1 + bonus / 100)
+    )
+
+
+def sushi_rows(source: Source) -> list[dict[str, Any]]:
+    """Every sushi, by tier.
+
+    ``tier`` counts from 1, which is what the wiki numbers the pictures by:
+    ``Sushi Station Sushi 1.png`` is Fish Eggs, the game's row 0.
+    ``unlockBonus`` is the sentence the Bonus screen draws, numbers filled in.
+    ``knowledge`` is the game's label, marks left in: the number in it reads a
+    save.
+    """
+    rows: list[dict[str, Any]] = []
+    for one in source.repo(SushiRepo).as_list:
+        name = str(one.name)
+        rows.append(
+            {
+                "tier": int(one.index) + 1,
+                "name": name,
+                "nameKey": _name_key(name),
+                "unlockBonus": _sushi_unlock(
+                    str(one.unlock_description), float(one.unlock_bonus)
+                ),
+                "bonus": _whole(one.unlock_bonus),
+                "knowledgeCategory": one.knowledge_category,
+                "knowledge": str(one.knowledge_label),
+                "knowledgeBase": _whole(one.knowledge_base),
+            }
+        )
+    rows.sort(key=lambda row: row["tier"])
+    return rows
+
+
+def _sushi_research_level(slot: int) -> int:
+    """The Research level the upgrade in ``slot`` needs: the game's ``UpgLvREQ``."""
+    return math.floor(
+        1
+        + min(2, slot)
+        + min(4, slot)
+        + 3 * slot
+        - max(0, slot - 4)
+        - max(0, slot - 8)
+        + slot // 6
+        + slot // 17
+    )
+
+
+def _sushi_costs(
+    slot: int, multiplier: float, exponent: float, most: int | None
+) -> tuple[str | None, str | None]:
+    """What the first level and every level cost, before discounts read from a save.
+
+    From the game's sushi ``UpgCost``, which prices by where the upgrade is
+    listed::
+
+        max(0.1, multiplier or 1) * (5 + k + max(0, k-1)**2)
+            * (1.5 + max(0, k-3)/16)**max(0, k-4) * 1.3**max(0, k-20)
+            * exponent**level
+
+    Left out: the upgrade, knowledge, Jelly and Royal Guardian discounts, which
+    read a save. None for an upgrade the game never lets be bought (a max of 0);
+    the second is None where the upgrade has no limit.
+    """
+    if most == 0:
+        return None, None
+    scale = Fraction(str(multiplier)) if multiplier else Fraction(1)
+    first = (
+        max(Fraction(1, 10), scale)
+        * (5 + slot + max(0, slot - 1) ** 2)
+        * (Fraction(3, 2) + Fraction(max(0, slot - 3), 16)) ** max(0, slot - 4)
+        * Fraction(13, 10) ** max(0, slot - 20)
+    )
+    if most is None:
+        return _price(first), None
+    ratio = Fraction(str(exponent))
+    return _price(first), _price(_geometric(first, ratio, most))
+
+
+def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
+    """Every upgrade to the station, in the order the Upgrades screen lists them.
+
+    ``order`` counts from 1. ``row`` is the game's own row, which is what the
+    wiki names the pictures by: ``SushiUpg41.png`` is Hourly Wage Meter, listed
+    first. ``maxLevel`` is the game's own number; a row above 998, which the
+    game never stops, has no ``costToMax``.
+    ``costExponent`` and ``costMultiplier`` are the table's own columns; a
+    multiplier of 0 is read by the game as 1. ``firstCost`` and ``costToMax``
+    are the game's prices from them (see :func:`_sushi_costs`).
+    """
+    rows: list[dict[str, Any]] = []
+    for at, one in enumerate(source.repo(SushiStationUpgradeRepo).as_list):
+        name = str(one.name)
+        slot = int(one.display_order)
+        most = int(one.max_level)
+        first, total = (
+            _sushi_costs(
+                slot,
+                float(one.cost_multiplier),
+                float(one.cost_exponent),
+                None if most > SUSHI_NO_LIMIT else most,
+            )
+            if slot >= 0
+            else (None, None)
+        )
+        rows.append(
+            {
+                "order": slot + 1 if slot >= 0 else None,
+                "row": at,
+                "name": name,
+                "nameKey": _name_key(name),
+                "description": str(one.description),
+                "researchLevel": _sushi_research_level(slot) if slot >= 0 else None,
+                "bonusPerLevel": _whole(one.bonus_per_level),
+                "maxLevel": most,
+                "costExponent": _whole(one.cost_exponent),
+                "costMultiplier": _whole(one.cost_multiplier),
+                "firstCost": first,
+                "costToMax": total,
+            }
+        )
+    rows.sort(key=lambda row: (row["order"] is None, row["order"] or 0, row["row"]))
+    return rows
+
+
+def sushi_station_data(source: Source, version: str) -> DataPage:
+    """The sushi and the station's upgrades."""
+    sushi = sushi_rows(source)
+    upgrades = sushi_upgrade_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "sushi": len(sushi),
+            "upgrades": len(upgrades),
+        },
+        "sushi": sushi,
+        "upgrades": upgrades,
+    }
+    return DataPage(
+        title="Module:SushiStation/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="SushiStation-data.json",
+    )
+
+
 #: The scalar fields an item's kind-specific block can hold, in the order the
 #: declaration lists them. **Only scalars**: Cargo has no nesting, so the seven
 #: blocks that are objects -- `cardData`, `stampData`, `statueData`,
@@ -1881,6 +2195,10 @@ def pages(source: Source, version: str) -> list[DataPage]:
     build, so they are not rewritten every run -- a page nothing has to say
     anything new about should not appear in a diff.
     """
+    # Imported here: a subject module builds on DataPage, which this module holds.
+    from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data
+    from idleonwikibot.core.wiki.subjects.sailing import sailing_ships_data
+
     return [
         companion_data(source, version),
         talent_data(source, version),
@@ -1889,6 +2207,8 @@ def pages(source: Source, version: str) -> list[DataPage]:
         tome_data(source, version),
         spelunking_data(source, version),
         arcade_data(source, version),
+        royal_armory_data(source, version),
+        sushi_station_data(source, version),
         quest_data(source, version),
         npc_data(source, version),
         dialogue_data(source, version),
@@ -1897,4 +2217,6 @@ def pages(source: Source, version: str) -> list[DataPage]:
         item_uses_data(source, version),
         item_recipe_data(source, version),
         item_extras_data(source, version),
+        sailing_ships_data(source, version),
+        caverns_data(source, version),
     ]

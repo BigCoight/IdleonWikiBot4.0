@@ -1060,6 +1060,8 @@ class TestTheFolderOfPagesWrittenOnce:
         models = {one.filename: one.content_model for one in handover.read()}
         assert models["Module_Tome.lua"] == "Scribunto"
         assert models["Template_TomeStore.wiki"] == ""
+        # TemplateStyles loads only a stylesheet saved under its own model.
+        assert models["Template_CurrencyIcon_styles.css"] == "sanitized-css"
 
     def test_a_file_nobody_gave_a_title_stops_the_run(self, tmp_path: Path) -> None:
         (tmp_path / "_pages.json").write_text("[]", encoding="utf-8")

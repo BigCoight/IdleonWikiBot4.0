@@ -21,7 +21,7 @@ released. <code>hasUpgrade</code> is that list: without it a companion shows no
 upgraded bonus, no upgraded power and no upgrade cost.
 
 {| class="wikitable sortable"
-! Companion !! Page !! Note !! Source !! Image !! Colour !! + released
+! Companion !! Page !! Note !! Source !! Image !! Colour !! + released !! Pet Mart !! Pet Mart price
 {{CompanionNote|Abacus Frog|hasUpgrade=y}}
 {{CompanionNote|Ancient Golem|hasUpgrade=y}}
 {{CompanionNote|Bloque|hasUpgrade=y}}

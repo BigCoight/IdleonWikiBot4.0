@@ -3,7 +3,7 @@
 -- The data page is written by IdleonWikiBot from the game's files and must not
 -- be edited. This module is presentation and glue, and is safe to edit.
 --
---   p.store  one {{TalentTabStore}} per tab slot: 28 class tabs of 15 and 5
+--   p.store  one TalentTabStore per tab slot: 28 class tabs of 15 and 5
 --            special tabs of 13, 485 in all. Called by Data:Talent tabs.
 --   p.slots  how many slots the data holds.
 --

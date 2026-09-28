@@ -1,0 +1,27 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''RoyalArmory''' Cargo table, which [[Data:Royal Armory]] fills from [[Module:RoyalArmory/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
+}}
+
+The Royal Armory's shelves in the order the game draws them. The upgrades the
+game puts on no shelf are in the '''RoyalArmory''' table but not drawn.
+
+=== Usage ===
+<pre>{{RoyalArmoryTable}}</pre>
+
+=== Resource names ===
+The game names no royal resource. [[Module:RoyalArmory]] holds the wiki's
+names in its <code>RESOURCES</code> list, by the game's index. A resource with
+no entry shows by world, as the game's resource panel groups them ten to a
+world: index 0 is ''World 1 Resource 1'', 13 is ''World 2 Resource 4''.
+
+=== Costs ===
+'''First Cost''' and '''Cost to Max''' are the game's own prices before the
+discounts that read a save. An upgrade with a max of 999,999 has no Cost to Max, shown as a dash.
+
+=== X in a description ===
+Stands for a number the game fills in from a save.
+</noinclude><includeonly>{{#invoke:RoyalArmory|table}}</includeonly>

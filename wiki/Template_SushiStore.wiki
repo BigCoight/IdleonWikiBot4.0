@@ -1,0 +1,51 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:SushiStation/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''Sushi''' table.
+}}
+
+Declares and fills the '''Sushi''' Cargo table — every sushi the station can
+make. [[Data:Sushi Station]] calls it once per sushi.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/SushiStore]].
+
+=== Tier ===
+Counts from 1, which is what the wiki numbers the pictures by:
+<code>Tier</code> 1 is [[:File:Sushi Station Sushi 1.png]], Fish Eggs.
+
+=== UnlockBonus ===
+The sentence the game's Bonus screen draws, with its number filled in from
+<code>Bonus</code>.
+
+=== Knowledge ===
+The game's label, with its mark left in: the number there reads a save.
+<code>KnowledgeBase</code> is the value per knowledge level. The newest sushi
+are past the end of the game's list of knowledge types, and the game gives them
+the first type.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=Sushi
+ |Tier=Integer
+ |Name=String
+ |NameKey=String
+ |UnlockBonus=Text
+ |Bonus=Float
+ |KnowledgeCategory=Integer
+ |Knowledge=String
+ |KnowledgeBase=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=Sushi
+ |Tier={{{tier|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |UnlockBonus={{{unlockBonus|}}}
+ |Bonus={{{bonus|}}}
+ |KnowledgeCategory={{{knowledgeCategory|}}}
+ |Knowledge={{{knowledge|}}}
+ |KnowledgeBase={{{knowledgeBase|}}}
+}}</includeonly>

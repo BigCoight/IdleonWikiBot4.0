@@ -1,0 +1,752 @@
+-- Draws The Caverns' tables from the data IdleonWikiBot publishes.
+--
+-- The data lives at Module:Caverns/data.json and is written by the bot
+-- from the game's own rules. Do not edit that page: the next run replaces it.
+-- This module is safe to edit -- it is presentation.
+--
+-- p.villagerExp  one villager's EXP table: villager=<name>, from=<first level>,
+--               to=<last level>. The EXP each level takes to finish, laid
+--               out in three column pairs as the villager pages have them.
+-- p.layers       one layered cavern's table: cavern=<0 Motherlode, 1 Undying
+--               Hive, 2 Evertree, 3 fishing>, to=<last layer>, resource=<the
+--               column's word>, caption=. The efficiency the screen shows and
+--               the resource each layer takes, in two column pairs.
+
+local data = mw.loadJsonData('Module:Caverns/data.json')
+local Numbers = require('Module:NumberFormater')
+local p = {}
+
+-- What the wiki calls each villager, by the game's index. The game names them
+-- only by role (Explorer, Engineer, Conjuror, Measurer, Librarian). Editors
+-- keep this, one line per villager.
+local NAMES = {
+    Polonai = 0,
+    Kaipu = 1,
+    Cosmo = 2,
+    Minau = 3,
+    Bolaia = 4,
+}
+
+-- The column pairs a table is laid out in.
+local COLUMNS = 3
+
+-- Every amount is drawn as {{Numdisplay}} draws it: the game's own notation,
+-- the exact figure on hover. '%.0f' writes the whole number out in full, which
+-- NumberFormater needs: it refuses exponent notation.
+local function amount(value)
+    if value == nil then return '&mdash;' end
+    return Numbers.formatnumberwithtootip(string.format('%.0f', value))
+end
+
+local function villager(name)
+    local index = NAMES[name]
+    if index == nil then return nil end
+    for _, one in ipairs(data.villagers) do
+        if one.villager == index then return one end
+    end
+    return nil
+end
+
+function p.villagerExp(frame)
+    local one = villager(frame.args.villager)
+    local first = tonumber(frame.args.from) or 2
+    local last = tonumber(frame.args.to)
+    if one == nil or last == nil or last < first then
+        return '<span class="error">Caverns villagerExp needs villager=, from= and to=</span>'
+    end
+    -- `exp[k]` finishes level k, so reaching level L takes `exp[L - 1]`.
+    local exp = {}
+    for level, value in ipairs(one.exp) do exp[level + 1] = value end
+
+    local per = math.ceil((last - first + 1) / COLUMNS)
+    local heads = {}
+    for _ = 1, COLUMNS do heads[#heads + 1] = 'Level!!Xp required' end
+    local out = {
+        '{| class="wikitable mw-collapsible"',
+        '|+ EXP Requirements',
+        '!' .. table.concat(heads, '!!'),
+    }
+    for row = 0, per - 1 do
+        local cells = {}
+        for column = 0, COLUMNS - 1 do
+            local level = first + column * per + row
+            if level <= last then
+                cells[#cells + 1] = tostring(level) .. '||' .. amount(exp[level])
+            end
+        end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. table.concat(cells, '||')
+    end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
+end
+
+function p.layers(frame)
+    local wanted = tonumber(frame.args.cavern)
+    local last = tonumber(frame.args.to)
+    local resource = frame.args.resource or ''
+    local cavern
+    for _, one in ipairs(data.layers) do
+        if one.cavern == wanted then cavern = one end
+    end
+    if cavern == nil or last == nil or resource == '' then
+        return '<span class="error">Caverns layers needs cavern=, to= and resource=</span>'
+    end
+    local rows = {}
+    for _, row in ipairs(cavern.layers) do
+        if row.layer <= last then rows[row.layer] = row end
+    end
+    local pairs_ = 2
+    local per = math.ceil(last / pairs_)
+    local heads = {}
+    for _ = 1, pairs_ do heads[#heads + 1] = 'Layer!!Eff!!' .. resource end
+    local out = { '{| class="wikitable"' }
+    local caption = frame.args.caption
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!' .. table.concat(heads, '!!')
+    for at = 1, per do
+        local cells = {}
+        for column = 0, pairs_ - 1 do
+            local row = rows[at + column * per]
+            if row then
+                cells[#cells + 1] = tostring(row.layer) .. '||' .. amount(row.efficiency) ..
+                    '||' .. amount(row.required)
+            end
+        end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. table.concat(cells, '||')
+    end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
+end
+
+-- One rule-per-step table: grid=<name in the data's grids>, heads=<the
+-- column headings of one group, comma-separated, the step's first>,
+-- groups=<how many groups side by side>, caption=, collapsible=yes.
+function p.grid(frame)
+    local rows = data.grids[frame.args.grid or '']
+    local heads = mw.text.split(frame.args.heads or '', ',', true)
+    local groups = tonumber(frame.args.groups) or 1
+    if rows == nil or #heads < 2 then
+        return '<span class="error">Caverns grid needs grid= and heads=</span>'
+    end
+    local list = {}
+    for _, row in ipairs(rows) do list[#list + 1] = row end
+    local per = math.ceil(#list / groups)
+    local head = {}
+    for _ = 1, groups do head[#head + 1] = table.concat(heads, '!!') end
+    local class = 'wikitable'
+    if frame.args.collapsible == 'yes' then class = class .. ' mw-collapsible' end
+    local out = { '{| class="' .. class .. '"' }
+    local caption = frame.args.caption
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!' .. table.concat(head, '!!')
+    for at = 1, per do
+        local cells = {}
+        for group = 0, groups - 1 do
+            local row = list[at + group * per]
+            if row then
+                local one = { tostring(row.at) }
+                for _, value in ipairs(row.values) do one[#one + 1] = amount(value) end
+                cells[#cells + 1] = table.concat(one, '||')
+            end
+        end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. table.concat(cells, '||')
+    end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
+end
+
+-- The tables read from the game's own tables, below. Each takes, besides its
+-- own arguments, wiki-written text the game does not hold:
+--   note<k>=   appended under row k's last game cell, with a line break
+--   <Column>:<k>=  row k's cell in a column only the wiki writes; the column
+--              is named, with its place, in extra=<Column>@<place>,...
+-- Rows count from 1 in the order the table draws them.
+
+-- What the wiki calls each of the Hole's resources, by the game's index. The
+-- game draws each as a glyph and names none of them. 0-9 the Well's sediments,
+-- 10-19 the harp notes, 20-29 the rupies, 30 on the Fountain's currencies.
+-- Editors keep this: file= the picture, text= the name beside it.
+local RESOURCES = {
+    [0] = { file = 'Gravel', text = 'Gravel' },
+    [1] = { file = 'Goldust', text = 'Goldust' },
+    [2] = { file = 'Redstone', text = 'Redstone' },
+    [3] = { file = 'Mythril', text = 'Mythril' },
+    [4] = { file = 'Cobaltine', text = 'Cobaltine' },
+    [5] = { file = 'Bruntine', text = 'Bruntine' },
+    [6] = { file = 'Freezium', text = 'Freezium' },
+    [7] = { file = 'Sweetium', text = 'Sweetium' },
+    [8] = { file = 'Rad Coral', text = 'Rad Coral' },
+    [9] = { file = 'Hyper Coral', text = 'Hyper Coral' },
+    [10] = { file = 'Harp Note0', text = 'Crotchet Note', plain = true },
+    [11] = { file = 'Harp Note1', text = 'Natural Note', plain = true },
+    [12] = { file = 'Harp Note2', text = 'Bass Note', plain = true },
+    [13] = { file = 'Harp Note3', text = 'Treble Note', plain = true },
+    [14] = { file = 'Harp Note4', text = 'Eighth Note', plain = true },
+    [15] = { file = 'Harp Note5', text = 'Quaver Note', plain = true },
+    [16] = { file = 'Harp Note6', text = 'Sharp Note', plain = true },
+    [17] = { file = 'Harp Note7', text = '(F)Clef Note', plain = true },
+    [18] = { file = 'Harp Note8', text = '(G)Clef Note', plain = true },
+    [19] = { file = 'Harp Note9', text = 'Sixteenth Note', plain = true },
+    [30] = { file = 'HoleFountainCoin0', text = 'Bronze Coin' },
+    [31] = { file = 'HoleFountainCoin1', text = 'Silver Coin' },
+    [32] = { file = 'HoleFountainCoin2', text = 'Gold Coin' },
+    [33] = { file = 'HoleFountainCoin3', text = 'Dollar Bill' },
+    [34] = { file = 'HoleFountainCoin4', text = 'Credit Bill' },
+    [35] = { file = 'HoleFountainCoin5', text = 'Treasury Bill' },
+    [36] = { file = 'HoleFountainCoin6', text = 'Moolah Stack' },
+    [37] = { file = 'HoleFountainCoin7', text = 'Shilling Stack' },
+    [38] = { file = 'HoleFountainCoin8', text = 'Greane Stack' },
+}
+-- A currency picture (beside a price, a cost or a requirement), drawn by
+-- Module:CurrencyIcon: at its own size, no wider than 24px, or 16px for a
+-- harp note. Each table that draws one loads the stylesheet once.
+local Icon = require('Module:CurrencyIcon')
+local CURRENCY, NOTE = 24, 16
+
+local function currency(file, max, extension)
+    return Icon.icon(file, { max = max, extension = extension })
+end
+
+-- The stylesheet follows the table on a line of its own: a table's `{|` opens
+-- one only at the start of a line.
+local function styled(text)
+    return text .. '\n' .. Icon.styles()
+end
+
+-- What the wiki calls each rupie, by the game's number. The game draws them
+-- and names none. Editors keep this, one line per rupie.
+local RUPIE_NAMES = {
+    [0] = 'Basic Red Rupie',
+    [1] = 'Basic Green Rupie',
+    [2] = 'Basic Blue Rupie',
+    [3] = 'Decent Yellow Rupie',
+    [4] = 'Decent Pink Rupie',
+    [5] = 'Decent Green Rupie',
+    [6] = 'Elegant Orange Rupie',
+    [7] = 'Elegant Blue Rupie',
+    [8] = 'Elegant Purple Rupie',
+    [9] = 'Master Rupie',
+    [10] = 'White Rupie',
+    [11] = 'Dark Rupie',
+}
+-- Rupies 0 to 9 are also resources 20 to 29, drawn with their picture and name.
+for rupie = 0, 9 do RESOURCES[20 + rupie] = { file = 'Rupie' .. rupie, text = RUPIE_NAMES[rupie] } end
+
+-- A rupie with its picture and the wiki's name for it.
+local function rupie(number)
+    return currency('Rupie' .. number, CURRENCY) .. ' '
+        .. (RUPIE_NAMES[number] or ('Rupie ' .. number))
+end
+
+-- What the wiki shows for each measurement's stat, by the stat's index in the
+-- game's list (GLOOMIE_KILLS, CROPS_FOUND, ...). A stat not listed shows the
+-- game's name.
+local STATS = {
+    [0] = '[[Gloomie Mushroom]] Kills',
+    [1] = '[[Farming|Crops]] Found',
+    [2] = 'Account Level',
+    [3] = '[[Tome]] Score',
+    [4] = 'Total [[Skills]] level',
+    [6] = '[[Deathnote]] PTS',
+    [7] = 'Highest Damage Dealt',
+    [8] = '[[Slab]] Items',
+    [9] = '[[The Caverns/Bolaia|Studies]] done',
+    [10] = '[[Ancient Golem]] Kills',
+}
+
+-- The harp strings' letters and pictures, by string. The game draws them.
+local STRINGS = {
+    [0] = { 'C', 'Note String' }, [1] = { 'D', 'Opal Twine' }, [2] = { 'E', 'Power Chord' },
+    [3] = { 'F', 'Triplet String' }, [4] = { 'G', 'Melodic Twine' },
+    [5] = { 'A', 'Resonant String' }, [6] = { 'B', 'Kunwonn Twine' },
+}
+
+-- The jars' names, the rupie kinds each gives, and what the Bell's methods are
+-- paid with: the game draws all three and names none.
+local JARS = {
+    [0] = 'Simple Jar', [1] = 'Tall Jar', [2] = 'Ornate Jar', [3] = 'Great Jar',
+    [4] = 'Enchanted Jar', [5] = 'Artisan Jar', [6] = 'Epic Jar', [7] = 'Gilded Jar',
+    [8] = 'Ceremony Jar', [9] = 'Heirloom Jar',
+}
+local RUPIE_KINDS = { [0] = 'Basic', [3] = 'Decent', [5] = 'White', [6] = 'Elegant', [8] = 'Dark', [9] = 'Master' }
+local METHOD_COSTS = {
+    [0] = function () return currency('Coins', CURRENCY, 'gif') .. '[[Coins]]' end,
+    [1] = function () return currency('Mythril', CURRENCY) .. ' Mythril' end,
+    [2] = function () return currency('Bits', CURRENCY) .. ' [[Bits]]' end,
+    [3] = function () return currency('Harp Note4', NOTE) .. ' Eighth Note' end,
+    [4] = function () return currency('Atoms', CURRENCY) .. '[[Atom Collider|Atoms]]' end,
+    [5] = function () return rupie(5) end,
+}
+
+-- A number as written, never in exponent notation: whole numbers in full,
+-- fractions to what they hold.
+local function written(value)
+    if value == math.floor(value) then return string.format('%.0f', value) end
+    local text = string.format('%.6f', value):gsub('0+$', '')
+    return text
+end
+
+-- An amount as {{Numdisplay}} draws it, keeping a fraction the game keeps.
+local function figure(value)
+    if value == nil then return '&mdash;' end
+    return Numbers.formatnumberwithtootip(written(value))
+end
+
+local function picture(file, size)
+    return '[[File:' .. file .. '.png|' .. (size and (size .. 'px|') or '') .. 'link=]]'
+end
+
+-- One of the Hole's resources, as the wiki shows it.
+local function resource(index)
+    local one = RESOURCES[index]
+    if one == nil then return 'Resource ' .. tostring(index) end
+    if one.file == nil then return one.text end
+    local cap = one.file:find('^Harp Note') and NOTE or CURRENCY
+    if one.text == nil then return currency(one.file, cap) end
+    if one.plain then return currency(one.file, cap) .. ' ' .. one.text end
+    return currency(one.file, cap) .. '&nbsp;' .. one.text
+end
+
+-- Words the game writes in capitals that stay in capitals.
+local UPPER = { EXP = true, AFK = true, DMG = true, MP = true, HP = true, LV = true, EMP = true, POW = true }
+
+-- 'THE WELL' as 'The Well'. The game writes these names in capitals.
+local function titled(text)
+    return (tostring(text):gsub("(%w[%w']*)", function (word)
+        if UPPER[word:upper()] then return word:upper() end
+        return word:sub(1, 1):upper() .. word:sub(2):lower()
+    end))
+end
+
+-- Glyphs of the game's icon font inside its text, and what each stands for:
+-- '&', a multiplication sign, and three icons with no word.
+local GLYPHS = {
+    ['\232\174\191'] = '&', ['\232\128\140'] = 'x',
+    ['\230\162\166'] = '', ['\229\176\172'] = '', ['\233\137\162'] = '',
+}
+
+-- A line of a description that reads the player's save back to them ("Total
+-- Bonus: +$%", "This will happen in #"): it holds no fact about the game.
+local function readout(line)
+    return line:find('[%$#%^~]') or line:find('|[%%x]') or line:find('Total Bonus', 1, true)
+        or mw.text.trim(line):match('^%u$')
+end
+
+-- The game's text as a page shows it. `@` is a line break (a run of them one,
+-- none at either end), and a line after the first that is a readout of the
+-- save is left out; `|` breaks a line in a small box and is a space here.
+-- `value`, where given, stands for `{` (and `1 + value/100` for `}`); every
+-- other mark is a number the game fills from a save, and is shown as X.
+-- `drop` removes the marks instead, where the article writes the bonus bare.
+local function said(text, value, drop)
+    local raw = tostring(text or '')
+    for glyph, meant in pairs(GLYPHS) do raw = raw:gsub(glyph, meant) end
+    local kept = {}
+    for line in mw.text.gsplit(raw, '@', true) do
+        if line:match('%S') and (#kept == 0 or not readout(line)) then
+            kept[#kept + 1] = mw.text.trim(line)
+        end
+    end
+    local out = table.concat(kept, '<br>')
+    out = out:gsub('{~}', 'MinDmg-MaxDmg')
+    out = out:gsub('|', ' ')
+    if drop then
+        out = out:gsub('{', ''):gsub('}%%', '%%'):gsub('}x', 'x'):gsub('}', 'x')
+    elseif value ~= nil then
+        out = out:gsub('{', written(value)):gsub('}', written(1 + value / 100))
+    end
+    out = out:gsub('[{}%$%^~#]', 'X')
+    return (out:gsub('%s+', ' '):gsub('^ ', ''))
+end
+
+-- A per-level bonus as the Caverns pages write it: `{` is `(v per lvl)`, and
+-- `}` (a multiplier) is `(1 + v/100 per lvl)`.
+local function perLevel(text, value, compounds)
+    local out = said(text, nil, true)
+    if value == nil then return out end
+    local each = compounds and ('(x' .. written(compounds) .. ' per lvl)')
+        or ('(' .. written(value) .. ' per lvl)')
+    local raw = tostring(text or '')
+    if raw:find('{', 1, true) then
+        out = said(raw:gsub('{', '\1'), nil, true):gsub('\1', each)
+    elseif raw:find('}', 1, true) then
+        out = said(raw:gsub('}', '\1'), nil, true):gsub('\1', '(1 + ' .. written(value / 100) .. ' per lvl)')
+    end
+    return out
+end
+
+-- The wiki's own columns: extra=<Column>@<place>,... and <Column>:<k>= per row.
+local function extras(frame)
+    local list = {}
+    for one in mw.text.gsplit(frame.args.extra or '', ',', true) do
+        local name, place = one:match('^%s*(.-)@(%d+)%s*$')
+        if name then list[#list + 1] = { name = name, place = tonumber(place) } end
+    end
+    table.sort(list, function (a, b) return a.place < b.place end)
+    return list
+end
+
+local function withExtras(frame, cells, k, heads)
+    local list = extras(frame)
+    local note = frame.args['note' .. k]
+    local at = cells.noteAt or #cells
+    if note and note ~= '' and #cells > 0 then cells[at] = cells[at] .. '<br>' .. note end
+    for _, one in ipairs(list) do
+        local cell = heads and one.name or (frame.args[one.name .. ':' .. k] or '')
+        table.insert(cells, math.min(one.place, #cells + 1), cell)
+    end
+    return cells
+end
+
+-- Column headings, with the wiki's own heading (a tooltip, say) where head<i>=
+-- gives one for column i.
+local function headed(frame, head)
+    for i = 1, #head do
+        local own = frame.args['head' .. i]
+        if own and own ~= '' then head[i] = own end
+    end
+    return head
+end
+
+-- A table from rows of cells: head is the column names, rows a list of cells.
+local function drawn(frame, class, caption, head, rows)
+    local out = { '{| class="' .. class .. '"' }
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!' .. table.concat(headed(frame, withExtras(frame, head, 0, true)), '!!')
+    local width = #head + #extras(frame)
+    for k, cells in ipairs(rows) do
+        local before = frame.args['before' .. k]
+        if before and before ~= '' then
+            out[#out + 1] = '|-'
+            out[#out + 1] = '!colspan="' .. width .. '"|' .. before
+        end
+        out[#out + 1] = '|-'
+        if cells.header then
+            out[#out + 1] = cells.header
+        end
+        out[#out + 1] = '|' .. table.concat(withExtras(frame, cells, k), '||')
+    end
+    out[#out + 1] = '|}'
+    return styled(table.concat(out, '\n'))
+end
+
+local function list(rows)
+    local out = {}
+    for _, row in ipairs(rows) do out[#out + 1] = row end
+    return out
+end
+
+local function classOf(frame, default)
+    local class = frame.args.class
+    if class == nil or class == '' then class = default or 'wikitable' end
+    return class
+end
+
+function p.sediments(frame)
+    local rows = {}
+    for _, one in ipairs(data.sediments) do
+        local needs = one.sediment == 0 and 'Unlocked from start'
+            or ('Clear ' .. figure(one.rocks) .. ' ' .. currency('Rock Layer', CURRENCY))
+        rows[#rows + 1] = { resource(one.sediment), needs }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Sediment', 'Rocks to Unlock' }, rows)
+end
+
+-- How many measurements have a picture on the wiki (Measure 1 Icon to Measure
+-- 16 Icon; the first is drawn as an opal). Editors raise it as they upload.
+local MEASURE_PICTURES = 17
+
+-- How many schematics have a picture on the wiki (Schematic0 to Schematic105).
+-- Editors raise it as pictures are uploaded.
+local SCHEMATIC_PICTURES = 106
+
+function p.schematics(frame)
+    local rows, last = {}, false
+    for _, one in ipairs(data.schematics) do
+        local paid = RESOURCES[one.currency]
+        local row = {
+            one.position < SCHEMATIC_PICTURES and picture('Schematic' .. one.position) or '',
+            "'''" .. one.name .. "'''",
+            figure(one.cost) .. ((paid and (paid.plain or paid.file == nil)) and ' ' or '')
+                .. resource(one.currency),
+            said(one.description),
+        }
+        local level = one.level and tostring(one.level) or 'Never'
+        row.header = '!' .. (level ~= last and level or '')
+        last = level
+        rows[#rows + 1] = row
+    end
+    return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption,
+        { 'level', 'Image', 'Name', 'Cost', 'Bonus' }, rows)
+end
+
+function p.majiks(frame)
+    local group = data.majiks[(tonumber(frame.args.group) or 0) + 1]
+    if group == nil then return '<span class="error">Caverns majiks needs group=0, 1 or 2</span>' end
+    local rows = {}
+    for _, one in ipairs(group) do
+        rows[#rows + 1] = {
+            one.name, perLevel(one.description, one.perLevel, one.compounds), tostring(one.maxLevel),
+            noteAt = 2,
+        }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Max Level' }, rows)
+end
+
+function p.fountain(frame)
+    local number = tonumber(frame.args.water) or 0
+    local water = data.fountain[number + 1]
+    if water == nil then return '<span class="error">Caverns fountain needs water=0, 1 or 2</span>' end
+    local rows = {}
+    for _, one in ipairs(water) do
+        rows[#rows + 1] = {
+            picture('HoleFountainUpg' .. number .. '_' .. one.index),
+            one.name, resource(one.currency), figure(one.baseCost), figure(one.costScaling),
+            perLevel(one.description, one.perLevel),
+        }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption,
+        { 'Image', 'Name', 'Currency', 'Base Cost', 'Cost Scaling', 'Bonus/Description' }, rows)
+end
+
+-- The Cove's upgrades on one page: page=0 Crystal, page=1 Jeweled. A level
+-- costs base^LV + LV of the upgrade's shape, five times that on every second
+-- upgrade, before the discounts a save gives.
+function p.cove(frame)
+    local page = tonumber(frame.args.page) or 0
+    local rows = {}
+    for _, one in ipairs(data.cove) do
+        if one.page == page then
+            local cost = written(one.costBase) .. '<sup>LV</sup> + LV'
+            if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
+            rows[#rows + 1] = {
+                one.name, perLevel(one.description, one.perLevel),
+                currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]', cost,
+            }
+        end
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Currency', 'Cost' }, rows)
+end
+
+function p.measurements(frame)
+    local rows = {}
+    for _, one in ipairs(data.measurements) do
+        local image = one.position == 0 and picture('Opal', 32)
+            or (one.position < MEASURE_PICTURES and picture('Measure ' .. one.position .. ' Icon') or '')
+        rows[#rows + 1] = {
+            tostring(one.position + 1), image, titled(said(one.bonus, nil, true)),
+            STATS[one.statIndex] or titled(one.stat), resource(one.currency),
+        }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption,
+        { 'Level', 'Image', 'Bonus', 'Multi Stat', 'Cost' }, rows)
+end
+
+function p.studies(frame)
+    local rows = {}
+    for _, one in ipairs(data.studies) do
+        rows[#rows + 1] = { titled(one.name), perLevel(one.bonus, one.perLevel) }
+    end
+    return drawn(frame, classOf(frame, 'wikitable mw-collapsible mw-uncollapsed'), frame.args.caption,
+        { 'Cavern', 'Bonus' }, rows)
+end
+
+function p.amplifiers(frame)
+    local rows = {}
+    for _, one in ipairs(data.amplifiers) do
+        rows[#rows + 1] = {
+            picture('Den Amplifier ' .. one.amplifier), titled(one.name), said(one.effect),
+            '+' .. string.format('%.2f', one.scorePerLevel) .. 'x', tostring(one.maxLevel),
+        }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Buff', 'Score', 'Max Level' }, rows)
+end
+
+local function monument(frame)
+    return data.monuments[(tonumber(frame.args.monument) or 0) + 1]
+end
+
+function p.monumentUnlocks(frame)
+    local one = monument(frame)
+    if one == nil then return '<span class="error">Caverns monumentUnlocks needs monument=0, 1 or 2</span>' end
+    local rows = {}
+    for _, unlock in ipairs(one.unlocks) do rows[#rows + 1] = { figure(unlock.hours), said(unlock.bonus) } end
+    return drawn(frame, classOf(frame), frame.args.caption or 'Monument Unlocks by Hours', { 'Hours', 'Bonus' }, rows)
+end
+
+-- A monument's rewards: an opal, then each bonus with how it grows. A bonus
+-- worth 30 or more a level decays toward that cap; a multiplier's cap is
+-- written `1 + cap/100`x.
+function p.monumentRewards(frame)
+    local one = monument(frame)
+    if one == nil then return '<span class="error">Caverns monumentRewards needs monument=0, 1 or 2</span>' end
+    local rows = { { ' +1 ' .. picture('Opal', 36) .. '&nbsp;Opal', '', '' } }
+    for _, reward in ipairs(one.rewards) do
+        local bonus = ' ' .. said(reward.bonus, nil, true)
+        local cap = ''
+        if reward.decays then
+            cap = tostring(reward.bonus):find('}', 1, true) and (written(1 + reward.value / 100) .. 'x')
+                or (written(reward.value) .. '%')
+        end
+        rows[#rows + 1] = { bonus, reward.decays and 'Decay' or 'Linear', cap }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Bonus', 'Scale Type', 'Cap' }, rows)
+end
+
+function p.braveryLines(frame)
+    local part, lines = frame.args.part, data.braveryLines
+    local rows, head = {}, nil
+    if part == 'foes' then
+        head = { 'Enemy', 'DIalogue' }
+        -- `[` is the font's per cent sign. A line whose foe the game's list
+        -- does not name takes the wiki's name, foe<k>=.
+        for k, one in ipairs(lines.foes) do
+            local foe = one.foe ~= '' and said((one.foe:gsub('%[', '%%'))) or (frame.args['foe' .. k] or '')
+            rows[#rows + 1] = { foe, said(one.line) }
+        end
+    elseif part == 'defeat' or part == 'fled' then
+        for _, line in ipairs(lines[part]) do rows[#rows + 1] = { said(line) } end
+    else
+        return '<span class="error">Caverns braveryLines needs part=foes, defeat or fled</span>'
+    end
+    local out = drawn(frame, classOf(frame), frame.args.caption, head or {}, rows)
+    if head == nil then out = out:gsub('\n!\n', '\n', 1) end
+    return out
+end
+
+function p.harpStrings(frame)
+    local rows = {}
+    for _, one in ipairs(data.harp.strings) do
+        local names = STRINGS[one.string] or { '?', '?' }
+        rows[#rows + 1] = {
+            picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png]]',
+            one.made and said(one.strum) or 'N/A', one.made and said(one.bonus, nil, true) or 'N/A',
+            noteAt = 3,
+        }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Letter', 'Name', 'Strum Effect', 'LV Bonus' }, rows)
+end
+
+function p.harpNotes(frame)
+    local rows = {}
+    for _, one in ipairs(data.harp.notes) do
+        local note = RESOURCES[10 + one.note]
+        local cost = one.cost and (figure(one.cost) .. ' ' .. currency('Harp Note' .. (one.note - 1), NOTE))
+            or 'Unlocked From Start'
+        rows[#rows + 1] = { picture(note.file, 36), note.text, cost }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Cost to unlock' }, rows)
+end
+
+-- A Lamp wish's cost after the first: its base, then one more every 1/perLevel
+-- levels, as the game floors `level * perLevel + base`.
+local function wishCost(one)
+    if one.base == nil or one.perLevel == nil then return nil end
+    if one.perLevel == 0 then return written(one.base) end
+    if one.perLevel >= 1 then return written(one.base) .. ' (+' .. written(one.perLevel) .. ' per level)' end
+    return written(one.base) .. ' (+1 every ' .. written(1 / one.perLevel) .. ' levels)'
+end
+
+-- The Lamp's wishes. What a wish grants is the wiki's to write: the game's text
+-- is the Lamp's reply, not the bonus. Pass it as extra=Buff@4 and Buff:<k>=.
+function p.lampWishes(frame)
+    local rows = {}
+    for _, one in ipairs(data.lamp) do
+        rows[#rows + 1] = {
+            picture('Lamp Wish' .. one.wish), one.name,
+            one.unlock and tostring(one.unlock) or ' - ',
+            one.made and (frame.args['cost' .. (one.wish + 1)] or wishCost(one) or '') or '?',
+        }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption,
+        { 'Image', 'Name', 'Unlock<br>Cost', 'Cost per Upgrade' }, rows)
+end
+
+function p.rupies(frame)
+    local out = { '{| class="' .. classOf(frame, 'wikitable mw-collapsible') .. '"' }
+    if frame.args.caption then out[#out + 1] = '|+ ' .. frame.args.caption end
+    out[#out + 1] = '!' .. table.concat(headed(frame, { 'Type', 'Rupie', 'Req', 'Source' }), '!!')
+    local rupies = list(data.jars.rupies)
+    local at = 1
+    while at <= #rupies do
+        local jar, span = rupies[at].jar, 0
+        while rupies[at + span] and rupies[at + span].jar == jar do span = span + 1 end
+        for k = at, at + span - 1 do
+            local one, cells = rupies[k], {}
+            if k == at then
+                local lead = span > 1 and ('rowspan="' .. span .. '"|') or ''
+                cells[#cells + 1] = lead .. (RUPIE_KINDS[jar] or '')
+            end
+            cells[#cells + 1] = rupie(one.rupie)
+            cells[#cells + 1] = one.needs and (figure(one.needs[2]) .. ' ' .. rupie(one.needs[1])) or 'NA'
+            if k == at then
+                local lead = span > 1 and ('rowspan="' .. span .. '"|') or ''
+                cells[#cells + 1] = lead .. picture('HoleJar' .. jar) .. '<br>' .. (JARS[jar] or '')
+            end
+            out[#out + 1] = '|-'
+            out[#out + 1] = '|' .. table.concat(cells, '||')
+        end
+        at = at + span
+    end
+    out[#out + 1] = '|}'
+    return styled(table.concat(out, '\n'))
+end
+
+function p.jars(frame)
+    local rows = {}
+    for _, one in ipairs(data.jars.jars) do
+        rows[#rows + 1] = {
+            picture('HoleJar' .. one.jar) .. '<br>' .. (JARS[one.jar] or ''),
+            said(one.bonus, nil, true),
+            one.cost and (figure(one.cost) .. ' ' .. rupie(one.jar - 1)) or 'Unlocked from start',
+        }
+    end
+    return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption,
+        { 'Name', 'Bonus', 'Cost To Unlock' }, rows)
+end
+
+function p.collectibles(frame)
+    local rows = {}
+    -- The picture and the page are the wiki's, given by the collectible's name
+    -- (image:<Name>=, page:<Name>=): the article need not list them in the
+    -- game's order. A divider row before a collectible is before:<Name>=.
+    local out = { '{| class="' .. classOf(frame, 'wikitable mw-collapsible') .. '"' }
+    if frame.args.caption then out[#out + 1] = '|+ ' .. frame.args.caption end
+    out[#out + 1] = '!' .. table.concat(headed(frame, { 'Name', 'Bonus', 'Page' }), '!!')
+    for _, one in ipairs(data.jars.collectibles) do
+        local name = titled(one.name)
+        local before = frame.args['before:' .. name]
+        if before and before ~= '' then
+            out[#out + 1] = '|-'
+            out[#out + 1] = '!colspan="3"|' .. before
+        end
+        local file = frame.args['image:' .. name] or (name:gsub(' ', '_'))
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. picture(file) .. ' ' .. name .. '||' .. said(one.bonus, one.value)
+            .. '||' .. (frame.args['page:' .. name] or '')
+    end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
+end
+
+function p.gambitBonuses(frame)
+    local rows = {}
+    for _, one in ipairs(data.gambit) do
+        local text = one.grows and said(one.text, nil, true) or said(one.text, one.value)
+        rows[#rows + 1] = { figure(one.points), text, said(one.note) }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Points', 'Bonus', 'Note' }, rows)
+end
+
+function p.bellMethods(frame)
+    local rows = {}
+    for _, one in ipairs(data.bellMethods) do
+        rows[#rows + 1] = { ' ' .. said(one.text, nil, true), (METHOD_COSTS[one.method] and METHOD_COSTS[one.method]() or '') }
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Method', 'Cost' }, rows)
+end
+
+return p

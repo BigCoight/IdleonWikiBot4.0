@@ -4,7 +4,7 @@
 -- bot from the game's own files. Do not edit that page: the next run replaces
 -- it. This module is safe to edit -- it is presentation and glue.
 --
--- p.store   emits one {{CompanionStore}} per companion. Data:Companions calls
+-- p.store   emits one CompanionStore per companion. Data:Companions calls
 --           this, and that is what fills the Cargo table.
 -- p.count   how many companions the data holds, for a page that wants to say.
 

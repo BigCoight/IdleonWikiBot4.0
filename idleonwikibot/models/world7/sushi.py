@@ -12,10 +12,13 @@ class Sushi(Model):
 
     Six rows of `Research` describe the sushi between them, and they are **not
     all parallel**. Names, unlock descriptions and unlock bonuses run one per
-    sushi, 63 each. The knowledge category runs 58 -- one per sushi that has
-    one -- and its value is an index into an eleven-entry table of knowledge
-    labels and base values. So a sushi's knowledge is reached in two hops, and
-    the five sushi past the end of the category list have none.
+    sushi, 64 each on 1.22. The knowledge category runs 59, and its value is an
+    index into an eleven-entry table of knowledge labels and base values. So a
+    sushi's knowledge is reached in two hops.
+
+    **The five sushi past the end of the category list feed category 0.** The
+    game's knowledge loop runs to `MaxTier` and reads `Research[33][59..63]`
+    past the end; `asNumber` turns the missing value into 0.
 
     None of the six is named by a logic rule; two are named in
     `overrides/names/section_indexes/` on the strength of their contents.
@@ -27,7 +30,7 @@ class Sushi(Model):
     unlock_bonus: Numeric
 
     #: Which knowledge type the sushi feeds, and what that type gives. Absent
-    #: for the sushi the category list does not reach.
+    #: where the category names a type the knowledge table has not got.
     knowledge_category: Count | None = None
     knowledge_label: DisplayText = ""
     knowledge_base: Numeric = 0

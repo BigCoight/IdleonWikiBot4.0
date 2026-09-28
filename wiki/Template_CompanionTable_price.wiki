@@ -1,0 +1,9 @@
+<noinclude>
+One Pet Mart price in [[Template:CompanionTable/row]], called by its Cargo
+query. Presentation only; safe to edit.
+
+The price comes from a [[Template:CompanionNote|CompanionNotes]] row. A Cargo
+query's result cannot be formatted in place, so the query hands the value here
+as an ordinary parameter. It is a price paid exactly, so it is written in full
+with separators rather than through <code>{{Numdisplay}}</code>.
+</noinclude><includeonly>{{formatnum:{{{PetMartPrice|}}}}} {{ItemDisplay|Pet Crystal}}s</includeonly>

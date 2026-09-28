@@ -1,0 +1,68 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:SushiStation/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''SushiUpgrades''' table.
+}}
+
+Declares and fills the '''SushiUpgrades''' Cargo table — every upgrade to the
+Sushi Station. [[Data:Sushi Station]] calls it once per upgrade.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/SushiUpgradeStore]].
+
+=== Ordering and RowIndex ===
+<code>Ordering</code> is where the game lists the upgrade, counting from 1.
+<code>RowIndex</code> is the game's own row, which is what the wiki names the
+pictures by: [[:File:SushiUpg41.png]] is Hourly Wage Meter, listed first.
+
+=== ResearchLevel ===
+The Research level the game requires before the upgrade can be bought, from
+where it is listed.
+
+=== MaxLevel ===
+The game's own number. The game lets any upgrade whose max is above 998 go on
+being bought, so a 9999 is no limit, and such a row has no
+<code>CostToMax</code>.
+
+=== CostExponent and CostMultiplier ===
+The game's own two columns. A multiplier of 0 is read by the game as 1.
+
+=== FirstCost and CostToMax ===
+What the first level costs and what every level costs together, from the game's
+own price rule, before the discounts that read a save. Written out in full as
+text, because the largest is past 1e60. <code>CostToMax</code> is empty where
+there is no limit, and both are empty for an upgrade that cannot be bought.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SushiUpgrades
+ |Ordering=Integer
+ |RowIndex=Integer
+ |Name=String
+ |NameKey=String
+ |Description=Text
+ |ResearchLevel=Integer
+ |BonusPerLevel=Float
+ |MaxLevel=Integer
+ |CostExponent=Float
+ |CostMultiplier=Float
+ |FirstCost=String
+ |CostToMax=String
+}}</noinclude><includeonly>{{#cargo_store:_table=SushiUpgrades
+ |Ordering={{{order|}}}
+ |RowIndex={{{row|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Description={{{description|}}}
+ |ResearchLevel={{{researchLevel|}}}
+ |BonusPerLevel={{{bonusPerLevel|}}}
+ |MaxLevel={{{maxLevel|}}}
+ |CostExponent={{{costExponent|}}}
+ |CostMultiplier={{{costMultiplier|}}}
+ |FirstCost={{{firstCost|}}}
+ |CostToMax={{{costToMax|}}}
+}}</includeonly>

@@ -40,7 +40,7 @@ up, which is why those companions can be seen in the Pet Park and not bought.
 That does not change what this table shows: a banner's odds are what they would
 be when it is up.
 </noinclude><includeonly>{| class='wikitable'
-! colspan="2"|Pet||Chances!!Effect!!Tournament Power!!Upgrade Cost!!Crystals For Recycle
+! colspan="2"|Pet||Chances!!Effect!!Tournament Power!!Upgrade Cost!!Pet Mart!!Crystals For Recycle
 {{#cargo_query:tables=Companions
 |fields=Name,NameKey,Effect,EffectUpgraded,TournamentPower,TournamentPowerPlus,UpgradeCost,RecycleCrystals,Chance1,Chance2,Chance3,Chance4,Chance5,Band,CompanionGroup
 |where=CompanionGroup='{{{group|}}}'{{#if:{{{also|}}}| OR CompanionGroup='{{{also}}}'}}

@@ -70,9 +70,12 @@ class HandedOverPage:
 
         Empty for wikitext, which is right for a template and a data page. A
         Lua module is ``Scribunto``, and the wiki validates against it -- a
-        module with a syntax error is refused rather than published broken.
+        module with a syntax error is refused rather than published broken. A
+        stylesheet is ``sanitized-css``, the model TemplateStyles loads.
         """
-        return "Scribunto" if self.filename.endswith(".lua") else ""
+        if self.filename.endswith(".lua"):
+            return "Scribunto"
+        return "sanitized-css" if self.filename.endswith(".css") else ""
 
 
 def read(folder: Path = FOLDER) -> list[HandedOverPage]:

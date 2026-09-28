@@ -37,12 +37,17 @@ PREDATES_THE_CONVENTION = frozenset(
 #: and the eight that exist are named this way.
 DATA_PAGE = "data.json"
 
+#: A module's TemplateStyles sheet. Lower case by the same convention: the
+#: wiki's own is Module:Documentation/styles.css.
+STYLES_PAGE = "styles.css"
+
 
 def _capitalised(title: str) -> bool:
     tail = title.split(":", 1)[1] if ":" in title else title
     words = [one for one in tail.replace("/", " ").split() if one]
     return all(
-        one[0].isupper() or one[0].isdigit() or one == DATA_PAGE for one in words
+        one[0].isupper() or one[0].isdigit() or one in (DATA_PAGE, STYLES_PAGE)
+        for one in words
     )
 
 
