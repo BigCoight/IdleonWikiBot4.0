@@ -1,0 +1,37 @@
+<noinclude>
+An editor's note on one line of the Rift's mastery tables, kept on
+[[Data:Skill Mastery Notes]].
+
+'''This is the editable half of the arrangement.''' IdleonWikiBot publishes what
+the game says (every skill's seven lines, Construct Mastery and Sneak Mastery)
+to [[Module:SkillMastery/data.json]]. Anything the game does not say belongs
+here: a link, a remark, a skill the game's list does not hold.
+
+This template stores nothing. [[Module:SkillMastery]] reads the notes page's
+text through [[Module:Notes]], so saving the notes page updates every table
+that draws the line.
+
+=== Usage ===
+<pre>{{SkillMasteryNote|Mining|300|note=(''P'')}}
+{{SkillMasteryNote|Sneak|5|display=+10% Daily [[Coral Reef|Coral]]}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The list: a skill's name as the game spells it (Mining, Chopping, Spelunking, …), <code>Construct</code> or <code>Sneak</code>. Required.
+|-
+| <code>2</code> || The line: its total level for a skill or Construct, its rank (1, 2, …) for Sneak. Required.
+|-
+| <code>display</code> || Shown instead of the game's text. For Sneak, the account bonus.
+|-
+| <code>skill</code> || Sneak only: shown instead of the game's sneaking skill bonus.
+|-
+| <code>note</code> || A remark, shown after the bonus.
+|}
+
+A skill the game's list does not hold is written as one call per line, each
+with <code>display</code>; the tables draw it after the game's skills.
+</noinclude><includeonly>
+|-
+| {{{1|}}} || {{{2|}}} || {{{display|}}} || {{{skill|}}} || {{{note|}}}</includeonly>

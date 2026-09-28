@@ -88,6 +88,10 @@
   "title": "Data:Royal Armory"
  },
  {
+  "file": "Data_Skill_Mastery_Notes.wiki",
+  "title": "Data:Skill Mastery Notes"
+ },
+ {
   "file": "Data_Spelunking.wiki",
   "title": "Data:Spelunking"
  },
@@ -216,6 +220,10 @@
   "title": "Module:NPCDialogue"
  },
  {
+  "file": "Module_Notes.lua",
+  "title": "Module:Notes"
+ },
+ {
   "file": "Module_NumberFormater.lua",
   "title": "Module:NumberFormater"
  },
@@ -234,6 +242,10 @@
  {
   "file": "Module_SetTable.lua",
   "title": "Module:SetTable"
+ },
+ {
+  "file": "Module_SkillMastery.lua",
+  "title": "Module:SkillMastery"
  },
  {
   "file": "Module_Spelunking.lua",
@@ -510,6 +522,14 @@
  {
   "file": "Template_SetTable.wiki",
   "title": "Template:SetTable"
+ },
+ {
+  "file": "Template_SkillMasteryNote.wiki",
+  "title": "Template:SkillMasteryNote"
+ },
+ {
+  "file": "Template_SkillMasteryTable.wiki",
+  "title": "Template:SkillMasteryTable"
  },
  {
   "file": "Template_SlabGrid_Cell.wiki",

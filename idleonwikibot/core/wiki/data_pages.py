@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.subjects import (
     quest,
     royal_armory,
     sailing,
+    skill_mastery,
     sushi_station,
     talent,
     talent_tab,
@@ -110,6 +111,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     item_extras.item_extras_data,
     sailing.sailing_ships_data,
     caverns_page.caverns_data,
+    skill_mastery.skill_mastery_data,
 )
 
 
