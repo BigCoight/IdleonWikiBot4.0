@@ -264,6 +264,10 @@
   "title": "Module:SushiStation"
  },
  {
+  "file": "Module_TableNotes.lua",
+  "title": "Module:TableNotes"
+ },
+ {
   "file": "Module_Talent.lua",
   "title": "Module:Talent"
  },
@@ -654,6 +658,10 @@
  {
   "file": "Template_SushiUpgradeTable.wiki",
   "title": "Template:SushiUpgradeTable"
+ },
+ {
+  "file": "Template_TableNotes.wiki",
+  "title": "Template:TableNotes"
  },
  {
   "file": "Template_TalentFromStore.wiki",

@@ -71,12 +71,14 @@ read by the module without Cargo.**
   Notes` serves all 24 tables `Module:SkillMastery/data.json` draws; a note's
   first argument names its list (`Mining`, `Sneak`, `Construct`), and a note
   on a line shows wherever that line is drawn.
-- **Every article whose tables read a notes page carries a comment at the top of
-  its wikitext** naming the notes page, added in the batch's migration edit:
-  `<!-- The Skill Mastery tables on this page are drawn from game data. Notes
-  on their lines are kept on [[Data:Skill Mastery Notes]]; that page says how to
-  add one. -->`. A link to a general "how to add notes" page is added to these
-  comments once that page exists; the page itself is not part of W6.
+- **Every article whose tables read a notes page carries `{{TableNotes|...}}` at
+  the top of its wikitext**, visible to readers and editors: a `{{MessageBox}}`
+  saying the tables are drawn from game data and linking each notes page the
+  article's tables read, one name per page, as many as there are
+  (`{{TableNotes|Skill Mastery|Sailing}}`; `Module:TableNotes` joins them).
+  *(Revised: first a hidden comment; replaced on the 24 articles of batches 1
+  and 2.)* A link to a general "how to add notes" page is added once that page
+  exists; the page itself is not part of W6.
 - **Every notes page carries a "How to add a note" section**: the steps, the
   template's parameters, and an example taken from the page.
 - The key is chosen per subject and stated on the notes page's header: the case
