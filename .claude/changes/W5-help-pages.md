@@ -30,3 +30,9 @@ added by W1) and `test_the_commands_page_is_what_the_parser_renders` (the
 commands page names `wt-08`'s path). `ruff check idleonwikibot tests` passes;
 `mypy` reports 82 errors, 80 on `main`, the two more in
 `tests/test_tesseract_rules.py`, which this branch does not touch.
+
+Written to the wiki on 2026-09-30, with the maintainer's go: the four pages
+created (revisions 98822 to 98825) and one paragraph added to `Help:Editing`
+(revision 98826, built on 92924). After a purge the five pages parse with no
+errors and no red links except `Template:Obol` and `Template:Resource`, which
+were red on `Help:Editing` before. Live text equals the local copies.
