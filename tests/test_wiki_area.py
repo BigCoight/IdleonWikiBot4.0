@@ -40,5 +40,7 @@ def test_area_on_build_122(extracted: Callable[[str], Version]) -> None:
     # World 7's second half is on its one page.
     assert sum(one["world"] == 7 and "x" in one for one in page["areas"]) == 24
     assert areas["Dreadnaught Chamber"]["world"] == 7
-    assert [one["file"] for one in page["worlds"]][6] == "Shimmerfin Deep World Map.png"
+    assert [one["file"] for one in page["worlds"]][6] == "Shimmerfin Deep Area Map.png"
+    # The map keeps the anchor the Worlds page's jump links have always used.
+    assert page["worlds"][1]["anchor"] == "Yum Yum Desert World Map"
     assert page["nodes"]["town"] == {"file": "World Map Town Node.png", "width": 29, "height": 24}

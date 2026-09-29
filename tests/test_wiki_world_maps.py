@@ -45,14 +45,14 @@ def _pixel(png: bytes, at: tuple[int, int]) -> tuple[int, ...]:
 
 def test_a_world_with_nothing_added_is_the_games_own_file(images: ImageIndex) -> None:
     drawn = {one.name: one for one in world_maps.worlds(images)}
-    first = drawn["Blunder Hills World Map.png"]
+    first = drawn["Blunder Hills Area Map.png"]
     assert first.png == (images.root / "UImap1.png").read_bytes()
     assert len(drawn) == 7
 
 
 def test_world_4_carries_the_rift_where_the_screen_attaches_it(images: ImageIndex) -> None:
     # Attached at (741, 33) of the screen, whose background sits at (75, 27).
-    png = {one.name: one for one in world_maps.worlds(images)}["Hyperion Nebula World Map.png"].png
+    png = {one.name: one for one in world_maps.worlds(images)}["Hyperion Nebula Area Map.png"].png
     assert _pixel(png, (666, 6)) == RED
     assert _pixel(png, (665, 6)) != RED
     assert Image.open(io.BytesIO(png)).size == (811, 433)

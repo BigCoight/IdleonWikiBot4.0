@@ -37,17 +37,22 @@ from PIL import Image
 
 from idleonwikibot.core.wiki.files import ImageIndex
 
-#: The wiki's file for each world's map, by world counted from 1. The wiki's
-#: own names, which the world articles' infoboxes already show.
+#: The file the bot uploads for each world's map, by world counted from 1. New
+#: names: the wiki's older ``<World> World Map.png`` files, which the world
+#: articles' infoboxes show, are left as they are (the maintainer's choice).
 FILES = {
-    1: "Blunder Hills World Map.png",
-    2: "Yum Yum Desert World Map.png",
-    3: "Frostbite Tundra World Map.png",
-    4: "Hyperion Nebula World Map.png",
-    5: "Smolderin' Plateau World Map.png",
-    6: "Spirited Valley World Map.png",
-    7: "Shimmerfin Deep World Map.png",
+    1: "Blunder Hills Area Map.png",
+    2: "Yum Yum Desert Area Map.png",
+    3: "Frostbite Tundra Area Map.png",
+    4: "Hyperion Nebula Area Map.png",
+    5: "Smolderin' Plateau Area Map.png",
+    6: "Spirited Valley Area Map.png",
+    7: "Shimmerfin Deep Area Map.png",
 }
+
+#: Each world's map's anchor on the Worlds page: the name of the wiki's older
+#: map file, which the page's jump links have always used.
+ANCHORS = {world: name.replace("Area Map.png", "World Map") for world, name in FILES.items()}
 
 #: A world's background, and where the screen attaches it.
 BACKGROUND = "assets/data/UImap{}.png"

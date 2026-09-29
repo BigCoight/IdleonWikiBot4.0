@@ -1,6 +1,6 @@
 """``wiki-world-maps`` -- the world maps and their node glyphs, from one build.
 
-Writes the seven ``<World> World Map.png`` files and the two node glyphs to
+Writes the seven ``<World> Area Map.png`` files and the two node glyphs to
 ``exported/<v>/wiki/files/``, with a manifest beside each, and sends nothing.
 The pictures reach the wiki through ``wiki-files --generated``, which plans them
 like any other upload.

@@ -81,6 +81,7 @@ def area_data(source: Source, version: str) -> DataPage:
                 "world": world,
                 "name": names[world - 1],
                 "file": file,
+                "anchor": world_maps.ANCHORS[world],
                 "width": PICTURE[0],
                 "height": PICTURE[1],
             }

@@ -90,7 +90,7 @@ def run(args: argparse.Namespace) -> int:
             pictures += [
                 star_charts.world_picture(
                     world, by_world[world], images,
-                    world_maps.FILES[world].replace("World Map", "Constellations Map"),
+                    world_maps.FILES[world].replace("Area Map", "Constellations Map"),
                 )
                 for world in worlds
             ]
