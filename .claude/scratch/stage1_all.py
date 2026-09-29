@@ -56,6 +56,7 @@ SUBJECTS = [
     "star_signs",
     "worship",
     "alchemy",
+    "windwalker",
 ]
 
 #: Pages every subject reads, created or brought up to date first.

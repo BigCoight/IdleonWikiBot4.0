@@ -78,6 +78,7 @@ from idleonwikibot.core.wiki.subjects import (
     tome,
     upgrade_vault,
     weekly_battles,
+    windwalker,
     worship,
     zenith_market,
 )
@@ -168,6 +169,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     star_signs.star_signs_data,
     worship.worship_data,
     alchemy.alchemy_data,
+    windwalker.windwalker_data,
 )
 
 

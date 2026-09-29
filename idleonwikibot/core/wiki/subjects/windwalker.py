@@ -1,0 +1,129 @@
+"""``Module:WindWalker/data.json``: the Wind Walker's abominations and Compass upgrades.
+
+- **Abominations** (`TitanRepo`, `CompassUpgradeRepo`, `MapNameRepo`,
+  `ItemRepo`, `WindwalkerRulesRepo`): each abomination in the game's order, its
+  map, HP and weakness (the game's rules), and the bonus its Abomination Slayer
+  upgrade gives, with the dust that upgrade is bought with.
+- **Compass** (`CompassUpgradeRepo`, `RandoListRepo`, `ItemRepo`,
+  `WindwalkerRulesRepo`): each upgrade with its group, in the group's order (the
+  game's `RANDOlist` lists), its dust, the cost of its first level at the least
+  dust price (spread by the list its own column 10 names, as the game prices
+  it), its growth, its most levels and every level's cost summed
+  (``costToMax``, none where the most is unbounded). The Abomination Slayer
+  upgrades past the abominations the game has are left out.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS, CompassUpgradeRepo
+from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.misc.titan_repo import TitanRepo
+from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
+
+#: The group of the Abomination Slayer upgrades: its nth is abomination n's.
+SLAYERS = "Abomination"
+
+#: Most levels past which an upgrade counts as unbounded (the game writes 999999).
+UNBOUNDED = 100000
+
+
+def said(text: object) -> str:
+    """The game's text with its underscores made spaces."""
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return raw.replace("_", " ")
+
+
+def dust_name(items: ItemRepo, kind: int) -> str:
+    """The dust an upgrade is bought with, by the game's number (item ``Dust<n>``)."""
+    item = items.get(f"Dust{kind}")
+    return said(item.display_name) if item is not None else f"Dust{kind}"
+
+
+def windwalker_data(source: Source, version: str) -> DataPage:
+    """The abominations and the Compass."""
+    rules = source.repo(WindwalkerRulesRepo).get("windwalker")
+    items = source.repo(ItemRepo)
+    maps = source.repo(MapNameRepo).as_list
+    titans = source.repo(TitanRepo).as_list
+    upgrades = source.repo(CompassUpgradeRepo).as_list
+    rando = source.repo(RandoListRepo)
+    slayers = [one for one in upgrades if one.group == SLAYERS]
+
+    abominations: list[dict[str, Any]] = []
+    for index, titan in enumerate(titans):
+        slayer = slayers[index] if index < len(slayers) else None
+        map_id = int(titan.map_id)
+        abominations.append(
+            {
+                "index": index,
+                "name": said(titan.monster),
+                "area": said(maps[map_id].name) if map_id < len(maps) else None,
+                "hp": rules.hp(index) if rules else None,
+                "weakness": rules.weakness(map_id, int(titan.face_x)) if rules else None,
+                "bonus": said(slayer.description).split("@")[-1].strip() if slayer else None,
+                "value": slayer.bonus_value if slayer else None,
+                "dust": dust_name(items, int(slayer.dust_type)) if slayer else None,
+            }
+        )
+
+    compass: list[dict[str, Any]] = []
+    for listing, label in GROUPS:
+        try:
+            members = [int(one) for one in rando.elements(listing)]
+        except KeyError:
+            members = []
+        for position, at in enumerate(members):
+            if label == SLAYERS and position >= len(titans):
+                continue
+            compass.append(_upgrade(upgrades[at], at, label, rules, items, rando))
+    for at, one in enumerate(upgrades):
+        if not one.group:
+            compass.append(_upgrade(one, at, "", rules, items, rando))
+
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "abominations": abominations,
+        "compass": compass,
+    }
+    return DataPage(
+        title="Module:WindWalker/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="WindWalker-data.json",
+    )
+
+
+def _upgrade(one: Any, at: int, group: str, rules: Any, items: ItemRepo, rando: RandoListRepo) -> dict[str, Any]:
+    most = int(one.max_level)
+    # CompassUpgrade names columns 6 to 10 x1 to x5: the surplus test's column
+    # and the price's list number (column 10, x5) are among them.
+    surplus = rules is not None and rules.surplus_word in str(getattr(one, f"x{rules.surplus_column - 5}", ""))
+    listed = _listing(rando, (rules.group_list if rules else 0) + int(one.x5))
+    size, position = len(listed), (listed.index(str(at)) if str(at) in listed else -1)
+    cost = (lambda level: rules.cost(one.base_cost, one.cost_scaling, size, position, level, surplus)) if rules else None
+    return {
+        "index": at,
+        "name": said(one.name),
+        "group": group,
+        "dust": dust_name(items, int(one.dust_type)),
+        "cost": cost(0) if cost else None,
+        "growth": one.cost_scaling,
+        "maxLevel": most,
+        "costToMax": sum(cost(level) for level in range(most)) if cost and most < UNBOUNDED else None,
+        "value": one.bonus_value,
+        "text": said(one.description),
+    }
+
+
+def _listing(rando: RandoListRepo, number: int) -> list[str]:
+    """`RANDOlist` entry ``number``'s elements, as the game reads them by position."""
+    rows = rando.as_list
+    return [str(one) for one in rows[number].elements] if number < len(rows) else []

@@ -50,6 +50,7 @@ from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
+from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
 
 #: Where the records go, beside the game's own sections.
@@ -96,6 +97,7 @@ FACTS: tuple[Fact, ...] = (
     LEVEL_UP_GIFT,
     ZENITH_MARKET_COST,
     CLAMWORKS_CLASS_EXP,
+    WINDWALKER_RULES,
 )
 
 

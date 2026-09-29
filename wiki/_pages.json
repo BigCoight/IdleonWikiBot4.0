@@ -1,5 +1,9 @@
 [
  {
+  "file": "Data_Alchemy_Notes.wiki",
+  "title": "Data:Alchemy Notes"
+ },
+ {
   "file": "Data_Arcade.wiki",
   "title": "Data:Arcade"
  },
@@ -232,12 +236,20 @@
   "title": "Data:Weekly Battles Notes"
  },
  {
+  "file": "Data_Wind_Walker_Notes.wiki",
+  "title": "Data:Wind Walker Notes"
+ },
+ {
   "file": "Data_Worship_Notes.wiki",
   "title": "Data:Worship Notes"
  },
  {
   "file": "Data_Zenith_Market_Notes.wiki",
   "title": "Data:Zenith Market Notes"
+ },
+ {
+  "file": "Module_Alchemy.lua",
+  "title": "Module:Alchemy"
  },
  {
   "file": "Module_Arcade.lua",
@@ -494,6 +506,10 @@
  {
   "file": "Module_Wikitext.lua",
   "title": "Module:Wikitext"
+ },
+ {
+  "file": "Module_WindWalker.lua",
+  "title": "Module:WindWalker"
  },
  {
   "file": "Module_Worship.lua",
