@@ -1,6 +1,6 @@
 # Task W4 — Let a wiki editor remove a source the bot read
 
-**Model:** Opus · **Size:** M · **Touches:** `wiki/Module_ItemSources.lua`, `wiki/Template_ItemWrittenSourceStore.wiki` · **Parked** by the maintainer: "Yes, but not right now".
+**Model:** Sonnet 5.5 · **Size:** M · **Touches:** `wiki/Module_ItemSources.lua`, `wiki/Template_ItemWrittenSourceStore.wiki` · **Parked** by the maintainer: "Yes, but not right now".
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
 

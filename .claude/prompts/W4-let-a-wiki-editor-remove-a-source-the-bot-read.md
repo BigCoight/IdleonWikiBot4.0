@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | W4 — Let a wiki editor remove a source the bot read |
 | **Brief** | [`.claude/tasks/W4-let-a-wiki-editor-remove-a-source-the-bot-read.md`](../tasks/W4-let-a-wiki-editor-remove-a-source-the-bot-read.md) |
-| **Model** | **Opus** |
+| **Model** | **Sonnet 5.5** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **M** |
 | **Status** | ⏸️ **Parked by the maintainer.** Dispatch only when the maintainer lifts it. |
 
-**Why this model.** Opus: the change touches `Module:ItemSources`, which every item page runs, and a Cargo declaration whose rebuild empties a table 808 pages refill.
+**Why this model.** Sonnet 5.5: the design is written in the brief (a `Remove=yes` flag, the matching `same_source()` already does, a declaration change and a scripted refill), and the refusals are tested; the judgement left is two presentation questions for the maintainer.
 
-**Why this effort.** `medium`: the design is in the brief and the refill is already scripted. The judgement left is the two questions the brief names (whether a removal leaves a trace, and when a correction belongs in the bot instead).
+**Why this effort.** `medium`: the mechanics are known and scripted; the row counts before and after are the check.
 
 **Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 

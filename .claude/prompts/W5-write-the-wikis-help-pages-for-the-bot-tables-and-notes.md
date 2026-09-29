@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | W5 — Write the wiki's help pages for the bot's tables and notes |
 | **Brief** | [`.claude/tasks/W5-write-the-wikis-help-pages-for-the-bot-tables-and-notes.md`](../tasks/W5-write-the-wikis-help-pages-for-the-bot-tables-and-notes.md) |
-| **Model** | **Opus** |
-| **Effort** | **`medium`** — `/effort medium` |
+| **Model** | **Sonnet 5.5** |
+| **Effort** | **`high`** — `/effort high` |
 | **Size** | **M** |
 | **Status** | **Ready.** The brief's three questions (titles and layout, editing `Help:Editing`, where a wrong value is reported) are asked in the worker's question round. |
 
-**Why this model.** Opus: the pages are the editors' only account of how the bot's tables behave, and every parameter they document must match the live template.
+**Why this model.** Sonnet 5.5: writing help pages from live template sources, with every parameter checked by script and every example rendered, is well-specified work whose checks catch its errors. Opus is kept for tasks that trace values through compiled game code.
 
-**Why this effort.** `medium`: the content is known and written down; the work is reading every template's live source, writing plain instructions for editors, and checking every example renders.
+**Why this effort.** `high`: on Sonnet, the extra effort goes to reading every live template in full and checking each documented parameter against it.
 
 **Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 

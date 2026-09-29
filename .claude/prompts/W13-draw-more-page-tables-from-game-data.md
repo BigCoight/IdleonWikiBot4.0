@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | W13 — Draw the Research, Farming, Cooking, Breeding, Dungeons and Gaming tables from game data, and fix the Item text spacing |
+| **Task** | W13 — Draw the Royal Guardian, Research, Farming, Cooking, Breeding, Dungeons and Gaming tables from game data, and fix the Item text spacing |
 | **Brief** | [`.claude/tasks/W13-draw-more-page-tables-from-game-data.md`](../tasks/W13-draw-more-page-tables-from-game-data.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
@@ -24,7 +24,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W13 — Draw the Research, Farming, Cooking, Breeding, Dungeons and Gaming tables from game data, and fix the Item text spacing
+TASK: W13 — Draw the Royal Guardian, Research, Farming, Cooking, Breeding, Dungeons and Gaming tables from game data, and fix the Item text spacing
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W13-draw-more-page-tables-from-game-data.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
@@ -82,6 +82,17 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **The Item fix**: a part beginning `_` begins with a space when strings
      are joined; a test over every joined string in `Module:Item/data.json`;
      republished with the maintainer's go.
+   - **Part B, the Royal Armory (was W8)**:
+     - **The maintainer's figures are expectations, not values.** Shelf 2
+     `+1 Talent PTS per level`, shelf 3 `+4% per level`, shelf 5
+     `+1 PTS per level`: check each against the code and report any that
+     differ. A formula that is not linear is stated as it is.
+     - **Every shelf with `{` or `$`** gets an explanation or a stated
+     reason for none, not only the seven the brief names.
+     - Shelf 28's table is collapsed by default.
+     - **The "Bonus Per Lv" column is removed**, its values folded into each
+     row's description, as other tables were today. It is dropped only when
+     every row is carried; name any row that cannot be.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 
