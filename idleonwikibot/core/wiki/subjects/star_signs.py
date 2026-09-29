@@ -2,13 +2,17 @@
 
 - **Signs** (`StarSignRepo`): each sign in the game's order, with its bonuses and
   its cost in star chart points. The game's placeholders (named ``Fillerz``)
-  are left out.
+  are left out. Each sign's row in the star chart's interface, and where its
+  icon sits on its chart's picture.
+- **Charts**: the three tabs of the star chart, the rows each holds, the row
+  drawn with the larger cosmos icon, the picture and the icons.
 """
 
 from __future__ import annotations
 
 import json
 
+from idleonwikibot.core.wiki import star_charts
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -34,9 +38,28 @@ def star_signs_data(source: Source, version: str) -> DataPage:
                 "name": said(one.name),
                 "bonus": " ".join(said(line) for line in one.bonuses),
                 "cost": one.cost,
+                **_placed(one.interface_row, one.x, one.y),
             }
             for one in source.repo(StarSignRepo).as_list
             if not said(one.name).startswith(PLACEHOLDER)
+        ],
+        "charts": [
+            {
+                "chart": chart.name,
+                "first": chart.first,
+                "last": chart.first + chart.rows - 1,
+                "cosmos": chart.first + chart.cosmos,
+                "file": f"{chart.name} Star Chart Background.png",
+                "width": star_charts.PICTURE[0],
+                "height": star_charts.PICTURE[1],
+                "icon": chart.icon(chart.first + 1).rsplit("/", 1)[-1],
+                "iconWidth": star_charts.ICON[0],
+                "iconHeight": star_charts.ICON[1],
+                "cosmosIcon": chart.icon(chart.first + chart.cosmos).rsplit("/", 1)[-1],
+                "cosmosWidth": star_charts.COSMOS_ICON[0],
+                "cosmosHeight": star_charts.COSMOS_ICON[1],
+            }
+            for chart in star_charts.CHARTS
         ],
     }
     return DataPage(
@@ -45,3 +68,11 @@ def star_signs_data(source: Source, version: str) -> DataPage:
         content_model=JSON_MODEL,
         filename="StarSigns-data.json",
     )
+
+
+def _placed(row: int | None, x: int, y: int) -> dict[str, int]:
+    """A sign's interface row and its icon's top-left on its chart's picture."""
+    if row is None:
+        return {}
+    left, top = star_charts.sign_at(int(x), int(y))
+    return {"row": int(row), "x": left, "y": top}

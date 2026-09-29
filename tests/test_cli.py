@@ -40,6 +40,7 @@ COMMANDS = (
     "wiki-files",
     "wiki-sailing-map",
     "wiki-world-maps",
+    "wiki-star-maps",
     "wiki-sandbox",
     "logic",
     "sections",
@@ -94,10 +95,12 @@ READS_THE_EXPORT = (
     "sprites",
     "sweep",
     # All read the `images` export: one uploads from it, the others draw the
-    # Sailing map and the world maps from it into `exported/<version>/wiki/files/`.
+    # Sailing map, the world maps and the star maps from it into
+    # `exported/<version>/wiki/files/`.
     "wiki-files",
     "wiki-sailing-map",
     "wiki-world-maps",
+    "wiki-star-maps",
 )
 
 

@@ -26,6 +26,12 @@ class StarSign(Model):
 
     x: Count = 0
     y: Count = 0
+    #: The sign's row in `SSignInfoUI`, which is where the chart draws it: rows
+    #: 0-33 are the first chart, 34-63 the second, 64-93 the third, and the
+    #: interface draws the sign in row 21, 9 or 15 of its chart with the larger
+    #: cosmos icon. Not the sign's index: row 8 holds sign 21. `None` for a sign
+    #: with no interface row.
+    interface_row: Count | None = None
     #: How many signs must be unlocked first.
     previous_required: Count = 0
     cost: Count = 0

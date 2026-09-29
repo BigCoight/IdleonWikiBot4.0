@@ -22,8 +22,8 @@ plus an offset: an area `[` (23 × 18) at (x + 4, y + 5), a town `₹` (29 × 24
 glyphs' rectangles are in `assets/graphics/1x/font-106.fnt`.
 
 **402. A node is drawn when its y is below 800**, and, while its map is locked,
-only when `MapDetails[m][2][2]` is 0. The value is 1 on 12 maps, which appear
-once unlocked: the three sewers, three colosseums, Grandfrog's Backyard and
+only when `MapDetails[m][2][2]` is 0. Of the maps it draws, the value is 1 on
+12, which appear once unlocked: the three sewers, three colosseums, Grandfrog's Backyard and
 Gazebo, Grand Owl Perch, The Oasis, The Rift and The Hole. `GrasslandsH` sits at
 (300, 900) and is never drawn. 141 nodes are drawn when everything is unlocked.
 
@@ -116,6 +116,21 @@ measured with `action=parse`): raw `<svg>` in wikitext is escaped to text;
 absolutely positioned HTML over a `[[File:]]` renders; `<imagemap>` is
 installed; SVG otherwise appears only inside SimpleTooltip's data attribute,
 drawn by its script, as `Module:Area` uses it.
+
+**418. W11 adds each sign's interface row to `StarSignRepo`** (the maintainer's
+authorisation). The chart draws the sign in row 21, 9 or 15 of its tab with the
+larger `SignStarA/B/C` icon, and `SSignInfoUI`'s rows are not in the signs'
+order (row 8 holds sign 21), so the row is published beside x and y. Each
+tab's rows hold the same signs as the index ranges `Module:StarSigns` reads.
+
+**419. The comparison uploads one sample of each form**: the Chronus chart and
+World 1's constellations. Form 1 is `Chronus Star Chart.png` and `Blunder Hills
+Constellations Map.png`, generated with their labels. Form 2 is `Chronus Star
+Chart Background.png`, the raw `SignStar2a.png` and `SignStarA2.png`, and
+`Constellation A-1.png` to `A-10.png`, each constellation's own picture: frame
+2i + 1 (done) of the `StarSign` animation, 36 × 36 cells of
+`sprite-54-41.png`. The rest is built once a form is chosen; the unchosen
+form's files are the maintainer's to delete.
 
 ## Unused pages
 

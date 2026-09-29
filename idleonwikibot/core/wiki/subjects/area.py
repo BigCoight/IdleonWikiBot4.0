@@ -22,7 +22,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from idleonwikibot.core.wiki import world_maps
+from idleonwikibot.core.wiki import star_charts, world_maps
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -89,6 +89,11 @@ def area_data(source: Source, version: str) -> DataPage:
         "nodes": {
             "area": _glyph(world_maps.AREA),
             "town": _glyph(world_maps.TOWN),
+            "constellation": {
+                "file": "Constellation %s.png",
+                "width": star_charts.FRAME,
+                "height": star_charts.FRAME,
+            },
         },
         "areas": areas,
     }
