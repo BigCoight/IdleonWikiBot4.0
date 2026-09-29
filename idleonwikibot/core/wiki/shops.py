@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
-from idleonwikibot.repos.world5.slab_item_sort_repo import SlabItemSortRepo
+from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 
 
 def gem_shop(source: Source) -> list[tuple[str, str]]:
@@ -32,9 +32,9 @@ def gem_shop(source: Source) -> list[tuple[str, str]]:
                 ("costIncrement", entry.cost_increment),
             ],
         )
-        for _key, entry in source.repo(GemShopRepo).items()
+        for _key, entry in source.repo(GemShopItemRepo).items()
     ]
-    return [("GemShopRepo", "".join(rows))]
+    return [("GemShopItemRepo", "".join(rows))]
 
 
 def slab(source: Source) -> list[tuple[str, str]]:
@@ -46,6 +46,6 @@ def slab(source: Source) -> list[tuple[str, str]]:
     """
     names = [
         str(entry.display_name or entry.internal_name)
-        for _key, entry in source.repo(SlabItemSortRepo).items()
+        for _key, entry in source.repo(SlabItemOrderRepo).items()
     ]
-    return [("SlabItemSortRepo", ",".join(names))]
+    return [("SlabItemOrderRepo", ",".join(names))]

@@ -17,9 +17,9 @@ import pytest
 
 from idleonwikibot.repos.dungeons.dungeon_passive_repo import DungeonPassiveRepo
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
-from idleonwikibot.repos.misc.tome_repo import TomeRepo
+from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world5.island_info_repo import IslandInfoRepo
+from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 
 BuildVersion = Callable[..., Version]
 
@@ -74,7 +74,7 @@ class TestIslands:
             IslandInfobox=[[144, 65, 4, 239], [1, 2, 9, 3]],
             SailingMapPaths=[[[195, 111], [202, 199]], [[195, 111], [188, 290]]],
         )
-        islands = IslandInfoRepo.load(version)
+        islands = SailingIslandRepo.load(version)
         assert islands.require("Safari Island").artifacts == 4
         assert islands.require("Beachy Coast").artifacts == 9
 
@@ -85,7 +85,7 @@ class TestIslands:
         version = build(IslandInfo=[island()] * 17, IslandInfobox=[[0, 0, 0]] * 17,
             SailingMapPaths=[[[195, 111]]] * 17,
         )
-        islands = IslandInfoRepo.load(version)
+        islands = SailingIslandRepo.load(version)
         assert "Sahara" not in islands.by_key
         assert "Island 16" in islands.by_key
 
@@ -98,7 +98,7 @@ class TestIslands:
             IslandInfobox=[[0, 0, 0]],
             SailingMapPaths=[[[195, 111]]],
         )
-        assert IslandInfoRepo.load(version).require("Safari Island").x1 == "4.6.3"
+        assert SailingIslandRepo.load(version).require("Safari Island").x1 == "4.6.3"
 
 
     def test_the_map_centre_and_the_dock_come_from_the_other_two_sections(
@@ -113,7 +113,7 @@ class TestIslands:
             IslandInfobox=[[144, 65, 4, 239, 232, 0, 0]],
             SailingMapPaths=[[[195, 111], [202, 199]]],
         )
-        safari = IslandInfoRepo.load(version).require("Safari Island")
+        safari = SailingIslandRepo.load(version).require("Safari Island")
         assert (safari.map_x, safari.map_y) == (239, 232)
         assert (safari.dock_x, safari.dock_y) == (202, 199)
         assert safari.position == "0,0"
@@ -125,7 +125,7 @@ class TestIslands:
         version = build(
             IslandInfo=[island()], IslandInfobox=[[0, 0, 4]], SailingMapPaths=[[]]
         )
-        safari = IslandInfoRepo.load(version).require("Safari Island")
+        safari = SailingIslandRepo.load(version).require("Safari Island")
         assert safari.map_x is None and safari.dock_x is None
 
 
@@ -179,7 +179,7 @@ class TestTome:
             ],
             NinjaInfo=[[]] * 32 + [["1", "0"]],
         )
-        tome = TomeRepo.load(version)
+        tome = TomeLineRepo.load(version)
         assert tome.require("First").ui_position == 1
         assert tome.require("Second").ui_position == 0
 
@@ -191,7 +191,7 @@ class TestTome:
             Tome=[["Only", "10", "0", "1000", "filler", "desc"]],
             NinjaInfo=[[]] * 32 + [[]],
         )
-        assert TomeRepo.load(version).require("Only").ui_position == 0
+        assert TomeLineRepo.load(version).require("Only").ui_position == 0
 
     def test_a_scaling_number_nobody_knows_is_reported_but_kept(
         self, build: BuildVersion
@@ -205,7 +205,7 @@ class TestTome:
             Tome=[["Odd", "10", "9", "1000", "filler", "desc"]],
             NinjaInfo=[[]] * 32 + [[]],
         )
-        tome = TomeRepo.load(version)
+        tome = TomeLineRepo.load(version)
         line = tome.require("Odd")
         assert str(line.scaling) == ""
         assert line.scaling_id == 9
@@ -220,4 +220,4 @@ class TestTome:
             Tome=[["Button_Presses_膛", "10", "0", "1000", "filler", "d"]],
             NinjaInfo=[[]] * 32 + [[]],
         )
-        assert TomeRepo.load(version).require("Button Presses").name == "Button Presses"
+        assert TomeLineRepo.load(version).require("Button Presses").name == "Button Presses"

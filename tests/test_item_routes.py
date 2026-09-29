@@ -1,7 +1,7 @@
 """A reference to an item is not a source, and the sweep must not read it as one.
 
 Everything here defends one line. `AssetRepo` names 2,415 items because each has
-a picture and `SlabItemSortRepo` names 1,927 because each has a slab position;
+a picture and `SlabItemOrderRepo` names 1,927 because each has a slab position;
 a sweep that counted either as a source would produce a table that looks
 comprehensive and says a card drops from its own artwork.
 """
@@ -70,7 +70,7 @@ def test_every_repository_that_names_an_item_carries_a_reason() -> None:
 def test_the_item_core_is_not_classified() -> None:
     # The three item repositories and the three that answer for them hold an
     # item id in every row by construction. A verdict on any of them would be
-    # noise, and `SourceRepo` classified as a source of its own rows is circular.
+    # noise, and `ItemSourceRepo` classified as a source of its own rows is circular.
     assert not ITEM_CORE & set(item_routes())
 
 
@@ -95,7 +95,7 @@ def test_the_art_catalogue_and_the_slab_are_mentions() -> None:
     # nothing.
     routes = item_routes()
     assert routes["AssetRepo"].verdict is RouteVerdict.Mention
-    assert routes["SlabItemSortRepo"].verdict is RouteVerdict.Mention
+    assert routes["SlabItemOrderRepo"].verdict is RouteVerdict.Mention
 
 
 def test_a_placeholder_is_not_counted_as_unaccounted() -> None:
@@ -148,11 +148,11 @@ def _origins(module: str, keyword: str) -> set[str]:
 
 def test_no_source_is_mined_from_a_repository_that_only_mentions_an_item() -> None:
     # The whole task in one assertion. `AssetRepo` names 2,415 items because
-    # each has a picture and `SlabItemSortRepo` 1,927 because each has a slab
+    # each has a picture and `SlabItemOrderRepo` 1,927 because each has a slab
     # position; a route added from either would multiply the coverage figure and
     # tell a reader a card drops from its own artwork.
     routes = item_routes()
-    for origin in _origins("repos/item/source_repo.py", "origin"):
+    for origin in _origins("repos/item/item_source_repo.py", "origin"):
         if origin.startswith("overrides/"):
             continue
         assert origin in routes, f"{origin} is a source route with no verdict"
@@ -163,7 +163,7 @@ def test_no_source_is_mined_from_a_repository_that_only_mentions_an_item() -> No
 
 def test_no_use_is_mined_from_a_repository_that_only_mentions_an_item() -> None:
     routes = item_routes()
-    for origin in _origins("repos/item/uses_repo.py", "repository"):
+    for origin in _origins("repos/item/item_usage_repo.py", "repository"):
         assert origin in routes, f"{origin} is a use route with no verdict"
         assert routes[origin].verdict.uses, (
             f"{origin} is classified {routes[origin].verdict} and may not be a use"

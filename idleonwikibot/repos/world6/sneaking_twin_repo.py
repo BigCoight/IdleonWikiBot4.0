@@ -1,0 +1,41 @@
+"""Ninja Twin slots."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world6.sneaking_twin import SneakingTwin
+from idleonwikibot.repos.base import Repository
+
+#: The `NinjaInfo` entries holding one value per character slot.
+UNTIE_BAR_X_OFFSET, START_FLOOR, UNTIE_REQUIRED = 6, 7, 8
+
+
+class SneakingTwinRepo(Repository[SneakingTwin]):
+    """`NinjaInfo[6..8]`, keyed by the character slot.
+
+    The three entries share one index; the starting floors fix how many slots
+    there are. A slot a shorter entry does not reach is reported and left out.
+    """
+
+    sections = ("NinjaInfo",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        section = self.section()
+        if len(section) <= UNTIE_REQUIRED:
+            self.version.problem(
+                f"NinjaInfo has {len(section)} entries; the Ninja Twin slots were at "
+                f"{UNTIE_BAR_X_OFFSET}-{UNTIE_REQUIRED}. The array's layout may have changed."
+            )
+            return
+        for slot, floor in enumerate(section[START_FLOOR]):
+            try:
+                twin = SneakingTwin(
+                    slot=slot,
+                    start_floor=floor,
+                    untie_required=section[UNTIE_REQUIRED][slot],
+                    untie_bar_x_offset=section[UNTIE_BAR_X_OFFSET][slot],
+                )
+            except (ValueError, IndexError) as error:
+                self.version.problem(f"Ninja Twin slot {slot}: {error}")
+                continue
+            self.add(str(slot), twin)

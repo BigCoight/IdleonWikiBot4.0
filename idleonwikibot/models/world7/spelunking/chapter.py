@@ -8,7 +8,7 @@ from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class ChapterBonus(Model):
+class SpelunkingChapterBonus(Model):
     """One bonus line inside a chapter."""
 
     name: DisplayText = at(0)
@@ -48,7 +48,7 @@ class SpelunkingChapter(Model):
 
     index: Count
     name: str
-    bonuses: list[ChapterBonus] = []
+    bonuses: list[SpelunkingChapterBonus] = []
 
     class Meta:
         match_on = "name"

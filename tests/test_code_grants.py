@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.repos.item.code_grant_repo import CodeGrantRepo
+from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 
 BONES = frozenset({"Bone0", "Bone1", "Bone2", "Bone3"})
 NAMETAGS = frozenset(
@@ -35,7 +35,7 @@ def _row(**fields: Any) -> dict[str, Any]:
 
 
 def _items(row: dict[str, Any], known: frozenset[str]) -> list[tuple[str, bool]]:
-    repo = CodeGrantRepo.__new__(CodeGrantRepo)
+    repo = ItemCodeGrantRepo.__new__(ItemCodeGrantRepo)
     repo._refused = set()
     return repo._items_of(row, known)
 

@@ -12,8 +12,8 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     item_field,
 )
+from idleonwikibot.repos.item.equipment_set_member_repo import EquipmentSetMemberRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.item.item_set_repo import ItemSetRepo
 
 
 def item_extras_data(source: Source, version: str) -> DataPage:
@@ -48,10 +48,10 @@ def item_extras_data(source: Source, version: str) -> DataPage:
         said = one.model_dump(by_alias=True)
         held = said.get("specific") or {}
 
-        # Every membership, not the item's first: `ItemSetRepo` is keyed by set
+        # Every membership, not the item's first: `EquipmentSetMemberRepo` is keyed by set
         # and item together because two items are in more than one set, and the
         # row on `Item` carries only the first of them.
-        for joined in source.repo(ItemSetRepo).for_item(item):
+        for joined in source.repo(EquipmentSetMemberRepo).for_item(item):
             membership = joined.model_dump(by_alias=True)
             row: dict[str, Any] = {"item": item}
             for field in ("setName", "slot", "members", "toolsNeeded",

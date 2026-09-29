@@ -1,0 +1,125 @@
+# Repositories and exported fields that were renamed after a capture was stored.
+#
+# The archive keeps each capture's data under the names the code of its day
+# used, and it has no second copy, so nothing there is rewritten. Anything that
+# compares a stored capture with another one reads it through this file
+# instead: a repository or a field listed here is the same one under its
+# current name, and a comparison reports it unchanged rather than removed and
+# added.
+#
+# ## [repositories]
+#
+#   OldName = "NewName"     class names, as the export's file names spell them.
+#
+# ## [fields.<CurrentRepositoryName>]
+#
+#   oldKey = "newKey"       exported keys (camelCase), as the JSON spells them.
+#
+# A nested field is addressed by its path from the row: `bonuses[].x3` is `x3`
+# inside each element of the row's `bonuses` list, `extra.x1` is `x1` inside the
+# row's `extra` object. The new side is written as the last segment only.
+#
+# ## Adding one
+#
+# Every rename of an exported repository or field is recorded here in the same
+# change. `tests/test_renamed.py` fails when an old name is still a repository,
+# when a new name is not one, or when a name is renamed twice without the first
+# entry being updated -- a chain `A -> B`, `B -> C` is written `A -> C`.
+#
+# WRITTEN BY CODE: no.
+
+[repositories]
+AmberRepo = "SpelunkingAmberRepo"
+AnvilRepo = "AnvilProductionRepo"
+ArenaBonusRepo = "BreedingArenaBonusRepo"
+ArtifactRepo = "SailingArtifactRepo"
+BonusRepo = "StatBonusRepo"
+BubbleRepo = "AlchemyBubbleRepo"
+BuildingRepo = "ConstructionBuildingRepo"
+CaptainBonusRepo = "SailingCaptainBonusRepo"
+ChapterRepo = "SpelunkingChapterRepo"
+ChipRepo = "LabChipRepo"
+CodeGrantRepo = "ItemCodeGrantRepo"
+CogBoostAreaRepo = "ConstructionCogBoostAreaRepo"
+ConstellationRepo = "StarChartConstellationRepo"
+ConstructMasteryRepo = "RiftConstructMasteryRepo"
+CritterRepo = "TrappingCritterRepo"
+DancingCoralRepo = "DancingCoralUpgradeRepo"
+DeathNoteRepo = "DeathNoteMonsterRepo"
+DiscoveryRepo = "SpelunkingDiscoveryRepo"
+DreamChallengeRepo = "EquinoxChallengeRepo"
+DreamUpgradeRepo = "EquinoxUpgradeRepo"
+ElixirRepo = "SpelunkingElixirRepo"
+EnemyTableRepo = "MonsterDropRepo"
+EventShopRepo = "EventShopUpgradeRepo"
+ExoticMarketRepo = "ExoticMarketUpgradeRepo"
+FeatherRepo = "OrionFeatherRepo"
+FishPoolRepo = "FishingPoolRepo"
+FlagRequirementRepo = "ConstructionFlagRequirementRepo"
+FlurboShopRepo = "DungeonFlurboShopRepo"
+GamingSuperbitsRepo = "GamingSuperbitRepo"
+GemShopRepo = "GemShopItemRepo"
+GodInfoRepo = "DivinityGodRepo"
+HarpNotesRepo = "HarpNoteRepo"
+HaulRepo = "SpelunkingHaulRepo"
+InfiniteTerritoryRepo = "BreedingInfiniteTerritoryRepo"
+IslandInfoRepo = "SailingIslandRepo"
+ItemSetRepo = "EquipmentSetMemberRepo"
+ItemUseRepo = "ItemUseOutcomeRepo"
+JadeUpgradeRepo = "JadeEmporiumUpgradeRepo"
+JewelRepo = "LabJewelRepo"
+KeychainBonusRepo = "DungeonKeychainBonusRepo"
+LandRankUpgradeRepo = "FarmingLandRankUpgradeRepo"
+MapDataRepo = "MonsterMapRepo"
+MapPortalsRepo = "MapPortalRepo"
+MarketInfoRepo = "FarmingMarketUpgradeRepo"
+MealRepo = "CookingMealRepo"
+MeasurementRepo = "HoleMeasurementRepo"
+NinjaItemRepo = "SneakingItemRepo"
+NinjaTwinRepo = "SneakingTwinRepo"
+NinjaUpgradeRepo = "SneakingUpgradeRepo"
+OrbletMarketRepo = "OrbletMarketUpgradeRepo"
+PaletteTipRepo = "GamingPaletteTipRepo"
+PetGeneRepo = "BreedingGeneRepo"
+PetRepo = "BreedingPetRepo"
+PetStatRepo = "BreedingPetStatRepo"
+PetUpgradeRepo = "BreedingUpgradeRepo"
+PostOfficeRepo = "PostOfficeOrderRepo"
+PostOfficeUpgradesRepo = "PostOfficeBoxUpgradeRepo"
+PostyNoteRepo = "ResearchPostyNoteRepo"
+PrayerRepo = "WorshipPrayerRepo"
+ReadoutRepo = "TextMarkReadoutRepo"
+RecipeRepo = "AnvilRecipeRepo"
+SedimentRepo = "WellSedimentRepo"
+SeedInfoRepo = "FarmingSeedRepo"
+ShrineRepo = "ConstructionShrineRepo"
+SigilRepo = "AlchemySigilRepo"
+SkillMasteryRepo = "RiftSkillMasteryRepo"
+SkullShopRepo = "SkullShopItemRepo"
+SlabItemSortRepo = "SlabItemOrderRepo"
+SneakMasteryRepo = "SneakingMasteryRepo"
+SourceRepo = "ItemSourceRepo"
+SteamAchieveRepo = "SteamAchievementRewardRepo"
+StickerRepo = "FarmingStickerRepo"
+SubTableRepo = "DropTableSourceRepo"
+SummonUnitRepo = "SummoningUnitRepo"
+SummonUpgradeRepo = "SummoningUpgradeRepo"
+TaskDescriptionRepo = "TaskRepo"
+TaskShopDescRepo = "TaskShopUpgradeRepo"
+TaskUnlocksRepo = "TaskUnlockRepo"
+TerritoryFightRepo = "BreedingTerritoryFightRepo"
+TitanRepo = "CompassTitanRepo"
+TomeRepo = "TomeLineRepo"
+TowerTraitRepo = "WorshipTowerTraitRepo"
+TrapBoxRepo = "TrappingTrapBoxRepo"
+TunnelRepo = "SpelunkingTunnelRepo"
+UpgradeRepo = "SpelunkingUpgradeRepo"
+UpgradeVaultRepo = "VaultUpgradeRepo"
+UsesRepo = "ItemUsageRepo"
+VialLevelRepo = "AlchemyVialLevelRepo"
+VialRepo = "AlchemyVialRepo"
+VipBookRepo = "TalentLibraryVipRepo"
+WeeklyActionRepo = "WeeklyBossActionRepo"
+WeeklyShopRepo = "WeeklyBossShopRepo"
+WorshipRepo = "WorshipTotemRepo"
+ZenithMarketRepo = "ZenithMarketUpgradeRepo"

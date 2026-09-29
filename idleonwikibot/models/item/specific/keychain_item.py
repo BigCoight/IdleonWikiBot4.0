@@ -16,7 +16,7 @@ MISC_2_TABLE = "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
 class KeychainItem(StatItem):
     """A keychain, whose two bonus slots come from elsewhere.
 
-    The first is rolled from `KeychainBonusRepo`, which lists three tiers per
+    The first is rolled from `DungeonKeychainBonusRepo`, which lists three tiers per
     keychain; the second is a table on the wiki rather than anything in the
     game's data. Both replace the ``UQ`` slots a normal equipment item uses.
     """
@@ -30,7 +30,7 @@ class KeychainItem(StatItem):
         Args:
             definition: The item's entry.
             bonus: The rolled first bonus, rendered by the repository from
-                `KeychainBonusRepo`. Empty where the keychain has no entry
+                `DungeonKeychainBonusRepo`. Empty where the keychain has no entry
                 there.
         """
         return cls(**{**cls.stats(definition), "misc_1": bonus,

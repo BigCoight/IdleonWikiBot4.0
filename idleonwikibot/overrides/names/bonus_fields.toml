@@ -40,7 +40,7 @@
 # ## What an entry needs
 #
 #   [[field]]
-#   repository = "MealRepo"
+#   repository = "CookingMealRepo"
 #   path       = "bonusText"     # the field path within one row, `[]` for a list
 #   verdict    = "Effect"
 #   shape      = "prose"
@@ -57,13 +57,13 @@
 # The game substitutes a computed number at `{`, and at `}`, `$`, `^`, `~`, `[`
 # and `]` for the second and later ones. `@` is a line break and `&` is one in
 # `AchievementRepo`; neither is a value. Counting `{` alone finds 4,710 strings
-# and misses `PetUpgradeRepo.boostEffect` entirely, which is twelve bonuses
+# and misses `BreedingUpgradeRepo.boostEffect` entirely, which is twelve bonuses
 # written with `}`.
 #
 # ## The traps this file is mostly made of
 #
 # **An unmarked field can still be the effect.** `BribeRepo.desc` writes its
-# numbers out -- "All stamps cost 5% less coins to upgrade" -- and `ArenaBonusRepo`
+# numbers out -- "All stamps cost 5% less coins to upgrade" -- and `BreedingArenaBonusRepo`
 # shouts them in capitals. Sorting by whether a marker is present classifies both
 # as flavour.
 #
@@ -77,12 +77,12 @@
 # `TalentDetailRepo`, `TalentTreeRepo.talents[].*` repeats `TalentRepo` -- and
 # repeats *itself*, because a talent on two tabs is laid out twice, which is why
 # its 433 rows are more than `TalentRepo`'s 383 over the same talents -- and
-# `FeatherRepo.bonus1`/`bonus2` repeats `Owlz` columns 4 and 5 (`OrionBonusRepo.bonus`,
+# `OrionFeatherRepo.bonus1`/`bonus2` repeats `Owlz` columns 4 and 5 (`OrionBonusRepo.bonus`,
 # `OrionUpgradeRepo.description`).
 # All are recorded, so a count of rows across this file is not a count of
 # bonuses in the game.
 #
-# **The game ships its own filler and it reads like data.** `WeeklyShopRepo`
+# **The game ships its own filler and it reads like data.** `WeeklyBossShopRepo`
 # says `filler` in all 21 rows and `ResearchGridBonusRepo` says `desc` in 183 of
 # 240. These are marked `Effect` where the rest of the field is one; the empty
 # rows are the reader's problem to drop, not evidence that the field is flavour.
@@ -182,7 +182,7 @@ marked = 2
 reason = "one line per trait the rank grants"
 
 [[field]]
-repository = "FlurboShopRepo"
+repository = "DungeonFlurboShopRepo"
 path = "description"
 verdict = "Reward"
 shape = "prose"
@@ -191,7 +191,7 @@ marked = 0
 reason = "what the purchase hands over, which is an item and not a standing bonus"
 
 [[field]]
-repository = "KeychainBonusRepo"
+repository = "DungeonKeychainBonusRepo"
 path = "bonuses[].bonus"
 verdict = "Effect"
 shape = "stat"
@@ -371,7 +371,7 @@ marked = 152
 reason = "what the upgrade grants or unlocks"
 
 [[field]]
-repository = "ConstellationRepo"
+repository = "StarChartConstellationRepo"
 path = "requirement"
 verdict = "Requirement"
 shape = "prose"
@@ -380,7 +380,7 @@ marked = 49
 reason = "what unlocks the star, with its own progress counter"
 
 [[field]]
-repository = "DreamUpgradeRepo"
+repository = "EquinoxUpgradeRepo"
 path = "upgrade"
 verdict = "Effect"
 shape = "prose"
@@ -416,7 +416,7 @@ marked = 22
 reason = "the class's family bonus, `NO FAMILY BONUS` where it has none"
 
 [[field]]
-repository = "GemShopRepo"
+repository = "GemShopItemRepo"
 path = "description"
 verdict = "Mixed"
 shape = "prose"
@@ -461,7 +461,7 @@ marked = 40
 reason = "a hundred unrelated lists; 39 of the 40 marked strings are the row `shiny_bonus`, which is the shiny pet bonus text with underscores for spaces"
 
 [[field]]
-repository = "SkullShopRepo"
+repository = "SkullShopItemRepo"
 path = "description"
 verdict = "Reward"
 shape = "prose"
@@ -470,7 +470,7 @@ marked = 7
 reason = "what the purchase drops on the floor for you"
 
 [[field]]
-repository = "TaskDescriptionRepo"
+repository = "TaskRepo"
 path = "description"
 verdict = "Requirement"
 shape = "prose"
@@ -479,7 +479,7 @@ marked = 89
 reason = "what the task asks for, counted against `{`"
 
 [[field]]
-repository = "TaskDescriptionRepo"
+repository = "TaskRepo"
 path = "secondLine"
 verdict = "Flavour"
 shape = "prose"
@@ -488,7 +488,7 @@ marked = 1
 reason = "two numbers and then a joke, shown when the task completes"
 
 [[field]]
-repository = "TaskShopDescRepo"
+repository = "TaskShopUpgradeRepo"
 path = "description1"
 verdict = "Effect"
 shape = "prose"
@@ -497,7 +497,7 @@ marked = 37
 reason = "what the purchase grants, in the first of two lines"
 
 [[field]]
-repository = "TaskShopDescRepo"
+repository = "TaskShopUpgradeRepo"
 path = "description2"
 verdict = "Continuation"
 shape = "prose"
@@ -515,7 +515,7 @@ marked = 54
 reason = "what the tesseract upgrade grants"
 
 [[field]]
-repository = "TomeRepo"
+repository = "TomeLineRepo"
 path = "description"
 verdict = "Flavour"
 shape = "prose"
@@ -524,7 +524,7 @@ marked = 1
 reason = "explains how the tome scores; `filler` on most rows"
 
 [[field]]
-repository = "UpgradeVaultRepo"
+repository = "VaultUpgradeRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -533,7 +533,7 @@ marked = 85
 reason = "what the vault upgrade grants"
 
 [[field]]
-repository = "UpgradeVaultRepo"
+repository = "VaultUpgradeRepo"
 path = "description2"
 verdict = "Label"
 shape = "prose"
@@ -542,7 +542,7 @@ marked = 12
 reason = "the caption for the running total the game prints; empty on 33 of the 90"
 
 [[field]]
-repository = "WeeklyActionRepo"
+repository = "WeeklyBossActionRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -551,7 +551,7 @@ marked = 17
 reason = "what the action does in the boss fight"
 
 [[field]]
-repository = "WeeklyShopRepo"
+repository = "WeeklyBossShopRepo"
 path = "description"
 verdict = "Flavour"
 shape = "none"
@@ -695,7 +695,7 @@ marked = 0
 reason = "what the bribe grants, with its numbers written out rather than marked"
 
 [[field]]
-repository = "FeatherRepo"
+repository = "OrionFeatherRepo"
 path = "bonus1"
 verdict = "Label"
 shape = "prose"
@@ -704,7 +704,7 @@ marked = 20
 reason = "the upgrade's effect in the short form the button shows -- `{/sec`"
 
 [[field]]
-repository = "FeatherRepo"
+repository = "OrionFeatherRepo"
 path = "bonus2"
 verdict = "Effect"
 shape = "prose"
@@ -713,7 +713,7 @@ marked = 20
 reason = "the upgrade's effect written out"
 
 [[field]]
-repository = "BubbleRepo"
+repository = "AlchemyBubbleRepo"
 path = "bonusKey"
 verdict = "Effect"
 shape = "key"
@@ -722,7 +722,7 @@ marked = 0
 reason = "the game's machine name for the bubble's bonus; `0` and `1` on the two rows that have none"
 
 [[field]]
-repository = "BubbleRepo"
+repository = "AlchemyBubbleRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -731,7 +731,7 @@ marked = 219
 reason = "the bubble's bonus; this repository has no flavour field at all"
 
 [[field]]
-repository = "PostOfficeUpgradesRepo"
+repository = "PostOfficeBoxUpgradeRepo"
 path = "bonuses[].bonus"
 verdict = "Effect"
 shape = "stat"
@@ -740,7 +740,7 @@ marked = 0
 reason = "names the statistic; `x1` and `x2` supply the number"
 
 [[field]]
-repository = "PostOfficeUpgradesRepo"
+repository = "PostOfficeBoxUpgradeRepo"
 path = "bonuses[].bonusKey"
 verdict = "Effect"
 shape = "key"
@@ -749,7 +749,7 @@ marked = 0
 reason = "a machine name on some rows and a slot id -- `12a`, `13b` -- on most; the id says which box, not which bonus"
 
 [[field]]
-repository = "SigilRepo"
+repository = "AlchemySigilRepo"
 path = "desc"
 verdict = "Effect"
 shape = "prose"
@@ -767,7 +767,7 @@ marked = 15
 reason = "what the atom upgrade grants"
 
 [[field]]
-repository = "BuildingRepo"
+repository = "ConstructionBuildingRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -776,7 +776,7 @@ marked = 27
 reason = "what the tower grants at its current level"
 
 [[field]]
-repository = "BuildingRepo"
+repository = "ConstructionBuildingRepo"
 path = "description"
 verdict = "Flavour"
 shape = "prose"
@@ -785,7 +785,7 @@ marked = 0
 reason = "what the tower is for, in the game's own voice"
 
 [[field]]
-repository = "PrayerRepo"
+repository = "WorshipPrayerRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -794,7 +794,7 @@ marked = 17
 reason = "the prayer's bonus"
 
 [[field]]
-repository = "PrayerRepo"
+repository = "WorshipPrayerRepo"
 path = "curse"
 verdict = "Effect"
 shape = "prose"
@@ -812,7 +812,7 @@ marked = 6
 reason = "what the salt lick upgrade grants"
 
 [[field]]
-repository = "ShrineRepo"
+repository = "ConstructionShrineRepo"
 path = "desc"
 verdict = "Effect"
 shape = "prose"
@@ -821,7 +821,7 @@ marked = 9
 reason = "what the shrine boosts, with its AFK line after `@`"
 
 [[field]]
-repository = "ArenaBonusRepo"
+repository = "BreedingArenaBonusRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -830,7 +830,7 @@ marked = 0
 reason = "what the arena rank unlocks or multiplies, in capitals and with literal numbers"
 
 [[field]]
-repository = "ChipRepo"
+repository = "LabChipRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -839,7 +839,7 @@ marked = 16
 reason = "what the chip grants"
 
 [[field]]
-repository = "ChipRepo"
+repository = "LabChipRepo"
 path = "description"
 verdict = "Label"
 shape = "prose"
@@ -848,7 +848,7 @@ marked = 0
 reason = "the same bonus named without its number -- `Boosts total defence`"
 
 [[field]]
-repository = "JewelRepo"
+repository = "LabJewelRepo"
 path = "description"
 verdict = "Label"
 shape = "prose"
@@ -857,7 +857,7 @@ marked = 0
 reason = "the same effect named without its number -- `Boosts Meal Cooking speed`"
 
 [[field]]
-repository = "JewelRepo"
+repository = "LabJewelRepo"
 path = "effect"
 verdict = "Effect"
 shape = "prose"
@@ -875,7 +875,7 @@ marked = 3
 reason = "what the mainframe bonus grants, with its numbers written out"
 
 [[field]]
-repository = "MealRepo"
+repository = "CookingMealRepo"
 path = "bonusKey"
 verdict = "Effect"
 shape = "key"
@@ -884,7 +884,7 @@ marked = 0
 reason = "the game's machine name for the meal's bonus -- `PetDmg` where the text says Mob"
 
 [[field]]
-repository = "MealRepo"
+repository = "CookingMealRepo"
 path = "bonusText"
 verdict = "Effect"
 shape = "prose"
@@ -893,7 +893,7 @@ marked = 74
 reason = "the meal's bonus per level"
 
 [[field]]
-repository = "MealRepo"
+repository = "CookingMealRepo"
 path = "description"
 verdict = "Flavour"
 shape = "prose"
@@ -902,7 +902,7 @@ marked = 0
 reason = "a joke about the food; the effect is in `bonusText` beside it"
 
 [[field]]
-repository = "PetGeneRepo"
+repository = "BreedingGeneRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -911,7 +911,7 @@ marked = 0
 reason = "what the genetic ability does in an arena fight"
 
 [[field]]
-repository = "PetGeneRepo"
+repository = "BreedingGeneRepo"
 path = "upperLetter"
 verdict = "Flavour"
 shape = "none"
@@ -920,7 +920,7 @@ marked = 2
 reason = "the gene's letter, A to Z; an identifier and not text"
 
 [[field]]
-repository = "PetRepo"
+repository = "BreedingPetRepo"
 path = "shinyBonus.description"
 verdict = "Effect"
 shape = "prose"
@@ -929,7 +929,7 @@ marked = 68
 reason = "what the shiny form of this pet grants per level"
 
 [[field]]
-repository = "PetUpgradeRepo"
+repository = "BreedingUpgradeRepo"
 path = "boostEffect"
 verdict = "Effect"
 shape = "prose"
@@ -938,7 +938,7 @@ marked = 12
 reason = "what gene-boosting this upgrade does"
 
 [[field]]
-repository = "PetUpgradeRepo"
+repository = "BreedingUpgradeRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -956,7 +956,7 @@ marked = 15
 reason = "what the rift asks for, with its progress counter"
 
 [[field]]
-repository = "ArtifactRepo"
+repository = "SailingArtifactRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -965,7 +965,7 @@ marked = 23
 reason = "what the artifact grants, at whichever tier it is"
 
 [[field]]
-repository = "CaptainBonusRepo"
+repository = "SailingCaptainBonusRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1001,7 +1001,7 @@ marked = 24
 reason = "what the palette grants; `Nothing yet...` on the rows the game has not filled"
 
 [[field]]
-repository = "GamingSuperbitsRepo"
+repository = "GamingSuperbitRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1019,7 +1019,7 @@ marked = 3
 reason = "what the sprout upgrade changes"
 
 [[field]]
-repository = "GodInfoRepo"
+repository = "DivinityGodRepo"
 path = "blessingBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1028,7 +1028,7 @@ marked = 10
 reason = "what the god grants while blessing"
 
 [[field]]
-repository = "GodInfoRepo"
+repository = "DivinityGodRepo"
 path = "majorBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1037,7 +1037,7 @@ marked = 1
 reason = "what the god grants to the character linked to it"
 
 [[field]]
-repository = "GodInfoRepo"
+repository = "DivinityGodRepo"
 path = "passiveBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1118,7 +1118,7 @@ marked = 12
 reason = "what beating the emperor at this depth grants"
 
 [[field]]
-repository = "ExoticMarketRepo"
+repository = "ExoticMarketUpgradeRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1127,7 +1127,7 @@ marked = 60
 reason = "what the market upgrade grants"
 
 [[field]]
-repository = "JadeUpgradeRepo"
+repository = "JadeEmporiumUpgradeRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1136,7 +1136,7 @@ marked = 0
 reason = "what the jade upgrade grants or unlocks, in prose with literal numbers"
 
 [[field]]
-repository = "MarketInfoRepo"
+repository = "FarmingMarketUpgradeRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1145,7 +1145,7 @@ marked = 15
 reason = "what the farming upgrade grants"
 
 [[field]]
-repository = "NinjaItemRepo"
+repository = "SneakingItemRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1154,7 +1154,7 @@ marked = 48
 reason = "what the ninja item grants while equipped"
 
 [[field]]
-repository = "NinjaItemRepo"
+repository = "SneakingItemRepo"
 path = "description"
 verdict = "Flavour"
 shape = "prose"
@@ -1163,7 +1163,7 @@ marked = 3
 reason = "a joke about the item; the effect is in `bonus` beside it"
 
 [[field]]
-repository = "NinjaUpgradeRepo"
+repository = "SneakingUpgradeRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1172,7 +1172,7 @@ marked = 28
 reason = "what the ninja knowledge upgrade grants"
 
 [[field]]
-repository = "SummonUpgradeRepo"
+repository = "SummoningUpgradeRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1262,7 +1262,7 @@ marked = 28
 reason = "what the minehead upgrade grants"
 
 [[field]]
-repository = "OrbletMarketRepo"
+repository = "OrbletMarketUpgradeRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1286,7 +1286,7 @@ verdict = "Effect"
 shape = "prose"
 rows = 9
 marked = 6
-reason = "the upgrade's effect written out; the same data `FeatherRepo` carries"
+reason = "the upgrade's effect written out; the same data `OrionFeatherRepo` carries"
 
 [[field]]
 repository = "PoppyBonusRepo"
@@ -1343,7 +1343,7 @@ marked = 36
 reason = "what the station upgrade grants"
 
 [[field]]
-repository = "TowerTraitRepo"
+repository = "WorshipTowerTraitRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1352,7 +1352,7 @@ marked = 9
 reason = "what the tower trait grants"
 
 [[field]]
-repository = "TowerTraitRepo"
+repository = "WorshipTowerTraitRepo"
 path = "upgradedBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1361,7 +1361,7 @@ marked = 9
 reason = "what the trait grants once upgraded, which is a different bonus and not a restatement"
 
 [[field]]
-repository = "UpgradeRepo"
+repository = "SpelunkingUpgradeRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1370,7 +1370,7 @@ marked = 59
 reason = "what the spelunking upgrade grants"
 
 [[field]]
-repository = "ZenithMarketRepo"
+repository = "ZenithMarketUpgradeRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1396,7 +1396,7 @@ marked = 4
 reason = "the game's own variable declarations; a declared starting value and never a bonus"
 
 [[field]]
-repository = "DreamChallengeRepo"
+repository = "EquinoxChallengeRepo"
 path = "reward"
 verdict = "Effect"
 shape = "prose"
@@ -1405,7 +1405,7 @@ marked = 0
 reason = "what completing the dream challenge grants"
 
 [[field]]
-repository = "TaskShopDescRepo"
+repository = "TaskShopUpgradeRepo"
 path = "reward"
 verdict = "Reward"
 shape = "none"
@@ -1414,7 +1414,7 @@ marked = 0
 reason = "the item id the purchase hands over"
 
 [[field]]
-repository = "ArtifactRepo"
+repository = "SailingArtifactRepo"
 path = "ancientBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1423,7 +1423,7 @@ marked = 0
 reason = "what the artifact grants at its Ancient tier"
 
 [[field]]
-repository = "ArtifactRepo"
+repository = "SailingArtifactRepo"
 path = "eldritchBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1432,7 +1432,7 @@ marked = 0
 reason = "what the artifact grants at its Eldritch tier"
 
 [[field]]
-repository = "ArtifactRepo"
+repository = "SailingArtifactRepo"
 path = "sovereignBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1441,7 +1441,7 @@ marked = 0
 reason = "what the artifact grants at its Sovereign tier"
 
 [[field]]
-repository = "ArtifactRepo"
+repository = "SailingArtifactRepo"
 path = "omnipotentBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1450,7 +1450,7 @@ marked = 0
 reason = "what the artifact grants at its Omnipotent tier"
 
 [[field]]
-repository = "ArtifactRepo"
+repository = "SailingArtifactRepo"
 path = "transcendentBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1459,7 +1459,7 @@ marked = 0
 reason = "what the artifact grants at its Transcendent tier"
 
 [[field]]
-repository = "PetGeneRepo"
+repository = "BreedingGeneRepo"
 path = "combatDescription"
 verdict = "Effect"
 shape = "prose"
@@ -1495,7 +1495,7 @@ marked = 0
 reason = "names the statistic the class's account-wide bonus raises; `Z` on the row that has none"
 
 [[field]]
-repository = "SkullShopRepo"
+repository = "SkullShopItemRepo"
 path = "rewardId"
 verdict = "Reward"
 shape = "none"
@@ -1504,7 +1504,7 @@ marked = 0
 reason = "the item id the purchase drops on the floor"
 
 [[field]]
-repository = "TunnelRepo"
+repository = "SpelunkingTunnelRepo"
 path = "loreBonus"
 verdict = "Effect"
 shape = "prose"
@@ -1513,7 +1513,7 @@ marked = 0
 reason = "what reaching this depth unlocks for the whole account"
 
 [[field]]
-repository = "PetUpgradeRepo"
+repository = "BreedingUpgradeRepo"
 path = "upgradeName"
 verdict = "Flavour"
 shape = "none"
@@ -1526,7 +1526,7 @@ reason = "the upgrade's own name; one row spells a whole sentence into it"
 # `SpelunkUpg`, does not exist before it.
 
 [[field]]
-repository = "ReadoutRepo"
+repository = "TextMarkReadoutRepo"
 path = "readings[].mark"
 verdict = "Flavour"
 shape = "none"
@@ -1535,7 +1535,7 @@ marked = 16
 reason = "one character: which of the game's substitution marks the reading is about, so every value is a marker and none is a sentence"
 
 [[field]]
-repository = "ReadoutRepo"
+repository = "TextMarkReadoutRepo"
 path = "readings[].says"
 verdict = "Flavour"
 shape = "none"
@@ -1544,7 +1544,7 @@ marked = 6
 reason = "the arithmetic that goes where a mark is -- `(20 + {)` -- and not a bonus; the effect is the sentence it is dropped into, `SpelunkingUpgradeRepo.description`"
 
 [[field]]
-repository = "ReadoutRepo"
+repository = "TextMarkReadoutRepo"
 path = "readings[].unsayable"
 verdict = "Flavour"
 shape = "none"
@@ -1607,7 +1607,7 @@ marked = 6
 reason = "what the Coral Kid upgrade does; the total follows `@`"
 
 [[field]]
-repository = "DancingCoralRepo"
+repository = "DancingCoralUpgradeRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1634,7 +1634,7 @@ marked = 38
 reason = "the room's challenge, with a count or distance at the mark; not a bonus"
 
 [[field]]
-repository = "EventShopRepo"
+repository = "EventShopUpgradeRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1670,7 +1670,7 @@ marked = 0
 reason = "what the mutated plant does, numbers written out"
 
 [[field]]
-repository = "LandRankUpgradeRepo"
+repository = "FarmingLandRankUpgradeRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1697,7 +1697,7 @@ marked = 22
 reason = "what beating the opponent unlocks; ten write the number out"
 
 [[field]]
-repository = "PostyNoteRepo"
+repository = "ResearchPostyNoteRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1715,7 +1715,7 @@ marked = 10
 reason = "what the shape does to the bonuses it highlights"
 
 [[field]]
-repository = "StickerRepo"
+repository = "FarmingStickerRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -1769,7 +1769,7 @@ marked = 156
 reason = "a test in the code that an outcome needs, as the code writes it -- a card's level, the pack's pass"
 
 [[field]]
-repository = "ConstructMasteryRepo"
+repository = "RiftConstructMasteryRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1883,7 +1883,7 @@ verdict = "Label"
 shape = "none"
 rows = 12
 marked = 0
-reason = "the name of the upgrade on sale; its effect is `EventShopRepo.description`"
+reason = "the name of the upgrade on sale; its effect is `EventShopUpgradeRepo.description`"
 
 [[field]]
 repository = "GambitBonusRepo"
@@ -1922,7 +1922,7 @@ marked = 5
 reason = "what strumming the string does, `{` the amount"
 
 [[field]]
-repository = "ItemUseRepo"
+repository = "ItemUseOutcomeRepo"
 path = "itemComputed"
 verdict = "Reward"
 shape = "none"
@@ -1976,7 +1976,7 @@ marked = 54
 reason = "what the petitioner says"
 
 [[field]]
-repository = "MeasurementRepo"
+repository = "HoleMeasurementRepo"
 path = "description"
 verdict = "Effect"
 shape = "prose"
@@ -2012,7 +2012,7 @@ marked = 2
 reason = "the clock test the event's status makes, as the code writes it"
 
 [[field]]
-repository = "SkillMasteryRepo"
+repository = "RiftSkillMasteryRepo"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -2021,7 +2021,7 @@ marked = 0
 reason = "the Skill Mastery line the Rift shows at the skill's total level"
 
 [[field]]
-repository = "SneakMasteryRepo"
+repository = "SneakingMasteryRepo"
 path = "bonus"
 verdict = "Mixed"
 shape = "prose"

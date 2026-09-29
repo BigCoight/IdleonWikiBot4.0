@@ -21,7 +21,7 @@ from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.bonuses.text import MARKERS
 from idleonwikibot.core.wiki.subjects.shared import says
 from idleonwikibot.repos import overrides
-from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
+from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
 from idleonwikibot.repos.version import Version
 
 #: Which column of the stand-in shop holds a row's sentence.
@@ -80,8 +80,8 @@ covers = 2
 
 def _built(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, written: str
-) -> Iterator[ReadoutRepo]:
-    """A `ReadoutRepo` over the stand-in sections and one written override."""
+) -> Iterator[TextMarkReadoutRepo]:
+    """A `TextMarkReadoutRepo` over the stand-in sections and one written override."""
     from conftest import fake_overrides
 
     fake = fake_overrides(
@@ -96,18 +96,18 @@ def _built(
     (directory / "SpelunkChapters.json").write_text(
         json.dumps(CHAPTERS), encoding="utf-8"
     )
-    built = ReadoutRepo.load(Version("1.21", tmp_path / "sections"))
-    assert isinstance(built, ReadoutRepo)
+    built = TextMarkReadoutRepo.load(Version("1.21", tmp_path / "sections"))
+    assert isinstance(built, TextMarkReadoutRepo)
     yield built
     overrides.forget_everything_read()
 
 
 @pytest.fixture
-def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[ReadoutRepo]:
+def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TextMarkReadoutRepo]:
     yield from _built(tmp_path, monkeypatch, READOUTS)
 
 
-def _problems(repo: ReadoutRepo) -> list[str]:
+def _problems(repo: TextMarkReadoutRepo) -> list[str]:
     return list(repo.version.warnings)
 
 
@@ -192,12 +192,12 @@ def test_an_address_survives_a_clause_being_dropped() -> None:
 # ----------------------------------------------------------------------
 
 
-def test_a_reading_is_kept_with_the_row_it_was_written_for(repo: ReadoutRepo) -> None:
+def test_a_reading_is_kept_with_the_row_it_was_written_for(repo: TextMarkReadoutRepo) -> None:
     assert _problems(repo) == []
     assert repo.says("SpelunkUpg", TEXT, "0") == {("$", 1): "(20 + {)"}
 
 
-def test_an_unsayable_reading_fills_nothing(repo: ReadoutRepo) -> None:
+def test_an_unsayable_reading_fills_nothing(repo: TextMarkReadoutRepo) -> None:
     # Recorded, and still not published as a number. The difference between a
     # row somebody has settled as unsayable and a row nobody has read is a fact
     # about the file, not something a page prints differently.
@@ -207,12 +207,12 @@ def test_an_unsayable_reading_fills_nothing(repo: ReadoutRepo) -> None:
     assert held.readings[0].verdict == "unsayable"
 
 
-def test_a_row_with_no_entry_says_nothing(repo: ReadoutRepo) -> None:
+def test_a_row_with_no_entry_says_nothing(repo: TextMarkReadoutRepo) -> None:
     assert repo.says("SpelunkUpg", TEXT, "2") == {}
 
 
 def test_a_column_reading_reaches_every_row_of_that_column(
-    repo: ReadoutRepo,
+    repo: TextMarkReadoutRepo,
 ) -> None:
     # One reading for the column, and the nested address finds the rows. Written
     # once rather than per row: `SummonUPG` would otherwise need the same
@@ -221,7 +221,7 @@ def test_a_column_reading_reaches_every_row_of_that_column(
     assert repo.says("SpelunkChapters", 0, "1:0") == {("}", 1): "}"}
 
 
-def test_a_presentation_mark_is_left_for_the_page(repo: ReadoutRepo) -> None:
+def test_a_presentation_mark_is_left_for_the_page(repo: TextMarkReadoutRepo) -> None:
     # The number is in the row's own columns, so the mark stays exactly where it
     # is and the page writes it -- as `{` always is. Resolving it to a
     # placeholder would take a number the page does have and hide it.
@@ -342,7 +342,7 @@ def test_a_version_without_the_section_builds_nothing(
     monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
     overrides.forget_everything_read()
     (tmp_path / "sections" / "1.00").mkdir(parents=True)
-    built: Any = ReadoutRepo.load(Version("1.00", tmp_path / "sections"))
+    built: Any = TextMarkReadoutRepo.load(Version("1.00", tmp_path / "sections"))
     assert built.as_list == []
     assert _problems(built) == []
     overrides.forget_everything_read()

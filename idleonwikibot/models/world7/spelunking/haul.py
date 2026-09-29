@@ -34,7 +34,7 @@ class SpelunkingHaul(Model):
     #: The three numbers the game draws this drop's text in, comma-separated.
     colour: DisplayText
     #: Position 0 of its own entry, which is a plain list of one value per
-    #: drop rather than a row. `HaulRepo.row_path` names the entry.
+    #: drop rather than a row. `SpelunkingHaulRepo.row_path` names the entry.
     x1: Numeric = at(0)
 
     class Meta:

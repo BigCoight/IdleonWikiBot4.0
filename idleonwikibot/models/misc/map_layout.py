@@ -6,7 +6,7 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Count
 
 
-class PlacedActor(Model):
+class MapPlacedActor(Model):
     """One thing standing on a map.
 
     ``type_id`` is the actor type and ``instance`` the instance's own number
@@ -76,7 +76,7 @@ class PlacedActor(Model):
         return f"{self.name} at {where[0]:g},{where[1]:g} ({drawn}{size}){gone}"
 
 
-class CreatedActor(Model):
+class MapCreatedActor(Model):
     """One actor a map makes as it loads that its file never placed.
 
     Portals are almost all of them -- 2 are placed across every map file and
@@ -173,7 +173,7 @@ class MapLayout(Model):
     #: Keyed by name -- ``Drawing``, ``test2 Copy``.
     layers: dict[str, MapLayer] = {}
     #: Keyed by the file's own name for the instance -- ``NPCs 18``.
-    actors: dict[str, PlacedActor] = {}
+    actors: dict[str, MapPlacedActor] = {}
     #: Keyed by name -- ``Region 0``.
     regions: dict[str, MapRegion] = {}
     #: The parallax picture the map's **code** hangs behind everything --
@@ -182,7 +182,7 @@ class MapLayout(Model):
     backdrop_from_code: str = ""
     #: What the map's **code** makes that its file never placed, keyed by what
     #: it is and where. Nothing in the file mentions any of it.
-    created_from_code: dict[str, CreatedActor] = {}
+    created_from_code: dict[str, MapCreatedActor] = {}
 
     class Meta:
         match_on = "id"

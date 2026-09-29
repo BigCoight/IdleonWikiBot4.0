@@ -2,7 +2,7 @@
 
 Forty-nine of the exported repositories hold an item id somewhere in a row, and
 that is the trap this report exists to disarm. `AssetRepo` holds 2,415 of them
-because every item has a picture; `SlabItemSortRepo` holds 1,927 because every
+because every item has a picture; `SlabItemOrderRepo` holds 1,927 because every
 item has a place in the slab. Sweeping for item ids and calling the result
 "sources" produces a table that looks comprehensive and tells a reader that a
 card drops from its own artwork.
@@ -35,11 +35,11 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.core.extract.grants import GRANTS, SEARCHED
 from idleonwikibot.repos.base import Loader, Repository
-from idleonwikibot.repos.item.code_grant_repo import CodeGrantRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
+from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.item.source_repo import SourceRepo
-from idleonwikibot.repos.item.uses_repo import UsesRepo
+from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
+from idleonwikibot.repos.item.item_usage_repo import ItemUsageRepo
 from idleonwikibot.repos.overrides import ItemRoute, RouteVerdict, item_routes
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
@@ -53,8 +53,8 @@ ITEM_CORE = frozenset(
         "ItemRepo",
         "ItemDetailRepo",
         "SpecificItemRepo",
-        "SourceRepo",
-        "UsesRepo",
+        "ItemSourceRepo",
+        "ItemUsageRepo",
         "DetDropsRepo",
     }
 )
@@ -150,16 +150,16 @@ class Coverage:
 def coverage(version: Version) -> Coverage:
     """How much of the item list the three repositories account for.
 
-    An item counts as sourced if either `SourceRepo` or `DetDropsRepo` reaches
+    An item counts as sourced if either `ItemSourceRepo` or `DetDropsRepo` reaches
     it. They disagree by design -- the shared drop tables reach one and not the
     other -- and counting only the first would report a gap that is a routing
     difference rather than a missing source.
     """
     loader = Loader.for_version(version)
     items = loader.get(ItemRepo)
-    sources = loader.get(SourceRepo)
+    sources = loader.get(ItemSourceRepo)
     drops = loader.get(DetDropsRepo)
-    uses = loader.get(UsesRepo)
+    uses = loader.get(ItemUsageRepo)
 
     every = frozenset(items.by_key)
     sourced: set[str] = set()
@@ -192,7 +192,7 @@ def _code_search(version: Version) -> list[str]:
     pays nothing is a route nobody need try again, and a search reported only by
     its wins reads as though nothing else was tried.
     """
-    grants = Loader.for_version(version).get(CodeGrantRepo)
+    grants = Loader.for_version(version).get(ItemCodeGrantRepo)
     reached: dict[str, set[str]] = {name: set() for name in GRANTS}
     calls: dict[str, int] = dict.fromkeys(GRANTS, 0)
     for row in grants.as_list:

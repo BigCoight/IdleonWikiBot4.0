@@ -15,12 +15,14 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.models.misc.tiered_upgrade import TieredUpgrade, VaultUpgrade
-from idleonwikibot.repos.misc.constellation_repo import ConstellationRepo
-from idleonwikibot.repos.misc.upgrades.upgrade_vault_repo import UpgradeVaultRepo
+from idleonwikibot.repos.misc.star_chart_constellation_repo import (
+    StarChartConstellationRepo,
+)
+from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
-from idleonwikibot.repos.world2.fish_pool_repo import FishPoolRepo
-from idleonwikibot.repos.world5.god_info_repo import GodInfoRepo
+from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
+from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
 
 BuildVersion = Callable[..., Version]
@@ -86,7 +88,7 @@ class TestColumnsAreInherited:
         # export; dropping it silently would lose a fact about the tile.
         row = ["Bigger_Damage_製", "8", "1.0", "0", "500", "1", "0", "0", "0", "d", "_"]
         version = build(UpgradeVault=[row])
-        vault = UpgradeVaultRepo.load(version)
+        vault = VaultUpgradeRepo.load(version)
         assert "Bigger Damage" in vault.by_key
         assert vault.require("Bigger Damage").has_tooltip
 
@@ -153,7 +155,7 @@ class TestFishPools:
         version = build(
             FishPools={"FishEquinox": pool(fish=["F13"] * 4, efficiency=["1", "2", "3"])}
         )
-        pools = FishPoolRepo.load(version)
+        pools = FishingPoolRepo.load(version)
         assert len(pools.by_key) == 4
         assert not version.warnings
 
@@ -165,7 +167,7 @@ class TestFishPools:
         version = build(
             FishPools={"FishSmall": pool(fish=["A", "B", "C"], efficiency=["50", "200"])}
         )
-        entries = FishPoolRepo.load(version).as_list
+        entries = FishingPoolRepo.load(version).as_list
         assert [e.efficiency_required for e in entries] == [0, 50, 200]
 
 
@@ -179,7 +181,7 @@ class TestGods:
         row = ["A", "major", "passive", "1", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "1", "5"]
         other = ["B", "other major", "other passive", "9", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "0", "5"]
         version = build(GodsInfo=[row, other])
-        god = GodInfoRepo.load(version).require("A")
+        god = DivinityGodRepo.load(version).require("A")
         assert str(god.major_bonus) == "major"
         assert god.bonus_index == 1
 
@@ -188,7 +190,7 @@ class TestGods:
     ) -> None:
         row = ["A", "m", "p", "1", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "9", "5"]
         version = build(GodsInfo=[row])
-        GodInfoRepo.load(version)
+        DivinityGodRepo.load(version)
         assert any("has not got" in problem for problem in version.warnings)
 
 
@@ -204,7 +206,7 @@ class TestConstellations:
                 ["61", "1", "2", "3", "4", "5", "6", "and again", "1"],
             ]
         )
-        assert sorted(ConstellationRepo.load(version).by_key) == ["A1", "B1", "B2"]
+        assert sorted(StarChartConstellationRepo.load(version).by_key) == ["A1", "B1", "B2"]
 
     def test_the_blank_rows_stay_ordered_and_leave_the_keys_alone(
         self, build: BuildVersion
@@ -215,7 +217,7 @@ class TestConstellations:
                 ["_"] * 8,
             ]
         )
-        stars = ConstellationRepo.load(version)
+        stars = StarChartConstellationRepo.load(version)
         assert (len(stars.as_list), len(stars.by_key)) == (2, 1)
 
 

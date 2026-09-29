@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.repos.renamed import current_repository
 
 ROOT = paths.REPO_ROOT
 
@@ -242,7 +243,7 @@ def classify(source: Path, version: str) -> tuple[list[Row], list[str]]:
     # A source repository is named two ways -- its file stem here, its class name
     # in every dependency edge -- and eight of the fork's files disagree. Testing
     # only the stem reported `TaskDescriptionsRepo` as outstanding while
-    # `TaskDescriptionRepo` counted as a 4.0 repository with no source at all.
+    # `TaskRepo` counted as a 4.0 repository with no source at all.
     aliases = {c.repo: c.cls_name for c in found}
 
     made, blocked = survey(source, version)
@@ -261,7 +262,8 @@ def classify(source: Path, version: str) -> tuple[list[Row], list[str]]:
         for cand in sorted(found, key=lambda c: (c.area, c.repo))
     ]
     claimed = {entry["to"] for entry in context.renamed.values()}
-    fresh = sorted(set(ported) - set(by_name) - set(aliases.values()) - claimed)
+    sourced = {current_repository(name) for name in [*by_name, *aliases.values()]}
+    fresh = sorted(set(ported) - sourced - claimed)
     return rows, fresh
 
 
@@ -308,7 +310,11 @@ class _Triage:
     def _bucket(
         self, repo: str, section: str, source: Path, version: str
     ) -> tuple[str, str, str]:
-        if repo in self.ported or self.aliases.get(repo, repo) in self.ported:
+        # A name 4.0 later renamed is still ported: the source's class and the
+        # 4.0 one were the same name when it was ported, and a rename recorded
+        # in `renamed.toml` is not a repository going missing.
+        names = {repo, self.aliases.get(repo, repo)}
+        if any(current_repository(name) in self.ported for name in names):
             return PORTED, PORTED, ""
         if repo in self.renamed:
             entry = self.renamed[repo]

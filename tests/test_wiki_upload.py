@@ -783,7 +783,7 @@ class TestAPageIsNotAScreen:
         # the markdown and the app, where those rows are shown.
         page = Page(
             kind="data",
-            slug="SlabItemSortRepo",
+            slug="SlabItemOrderRepo",
             title="Slab Item Sort",
             rows=[RowLine(kind="added", title="Fudd Hat", key="EquipmentHats141")],
             notes=(changelog.PageNote(text="**303 rows** changed only in `Order`.", rows=303),),
@@ -839,7 +839,7 @@ class TestWhichRowsShareAHeading:
         # grouping at all -- it is the row's name said twice.
         page = Page(
             kind="data",
-            slug="BubbleRepo",
+            slug="AlchemyBubbleRepo",
             title="Bubble",
             rows=[_moved("Swift Steppin", "B1")],
         )
@@ -857,12 +857,12 @@ class TestWhichRowsShareAHeading:
 
 class TestWhichRepositoriesPublish:
     def test_a_repository_the_maintainer_excluded_gets_no_page(self) -> None:
-        # `SourceRepo` is carried whole by `ItemRepo.sources`, which publishes,
+        # `ItemSourceRepo` is carried whole by `ItemRepo.sources`, which publishes,
         # so its page says the same change twice. It was the other way round
         # until `ItemRepo` became the item page: an aggregator that publishes
         # is the carrier, and one that does not is a place rows go to die.
         patch = PatchPages(old_version="1.19b", new_version="1.20")
-        for slug in ("SourceRepo", "BubbleRepo"):
+        for slug in ("ItemSourceRepo", "AlchemyBubbleRepo"):
             patch.data.append(
                 Page(
                     kind="data",
@@ -873,7 +873,7 @@ class TestWhichRepositoriesPublish:
                 )
             )
         written = [where for where, _ in changes.pages(patch)]
-        assert written == ["Item/BubbleRepo"]
+        assert written == ["Item/AlchemyBubbleRepo"]
 
     def test_every_excluded_name_is_a_repository_that_exists(self) -> None:
         # A repository renamed in the tree and not in the file would start
@@ -885,8 +885,8 @@ class TestWhatAPageIsCalled:
     """The published name is not the folder the file is filed under."""
 
     def test_a_page_name_splits_the_repository_on_its_capitals(self) -> None:
-        assert changes.page_name("SlabItemSortRepo") == "Slab Item Sort"
-        assert changes.page_name("EventShopRepo") == "Event Shop"
+        assert changes.page_name("SlabItemOrderRepo") == "Slab Item Order"
+        assert changes.page_name("EventShopUpgradeRepo") == "Event Shop Upgrade"
         assert changes.page_name("NpcRepo") == "Npc"
 
     def test_the_one_repository_the_wiki_calls_something_else_keeps_it(self) -> None:
@@ -900,11 +900,11 @@ class TestWhatAPageIsCalled:
         # Upgrade`, and the bare word is one of eleven repositories it could
         # have been. Six disagreed with themselves this way.
         for repository, heading in (
-            ("UpgradeRepo", "Spelunking Upgrade"),
-            ("ChapterRepo", "Spelunking Chapter"),
-            ("DiscoveryRepo", "Spelunking Discovery"),
-            ("TunnelRepo", "Spelunking Tunnel"),
-            ("UsesRepo", "Item Uses"),
+            ("SpelunkingUpgradeRepo", "Spelunking Upgrade"),
+            ("SpelunkingChapterRepo", "Spelunking Chapter"),
+            ("SpelunkingDiscoveryRepo", "Spelunking Discovery"),
+            ("SpelunkingTunnelRepo", "Spelunking Tunnel"),
+            ("ItemUsageRepo", "Item Usage"),
         ):
             assert changes.page_name(repository) == heading
             assert presentation.style_for(repository).title == heading
@@ -915,7 +915,7 @@ class TestWhatAPageIsCalled:
         assert changes.page_name("SomethingGoneRepo") == "Something Gone"
 
     def test_a_page_is_addressed_under_its_version(self) -> None:
-        assert changes.page_title("1.20", "AnvilRepo") == "Changelog/1.20/Anvil"
+        assert changes.page_title("1.20", "AnvilProductionRepo") == "Changelog/1.20/Anvil Production"
 
 
 def _one_field_changed(field: str, before: object, after: object) -> Any:
@@ -1201,20 +1201,20 @@ class TestAClearedTree:
     def test_pages_an_earlier_comparison_left_are_taken(self, tmp_path: Path) -> None:
         root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
         (root / "Worlds" / "2").mkdir(parents=True)
-        (root / "Worlds" / "2" / "BubbleRepo.txt").write_text("b", encoding="utf-8")
+        (root / "Worlds" / "2" / "AlchemyBubbleRepo.txt").write_text("b", encoding="utf-8")
         (root / "Cards").mkdir(parents=True)
         (root / "Cards" / "CardRepo.txt").write_text("c", encoding="utf-8")
 
         taken = changes.empty(root)
 
-        assert taken == ["Cards/CardRepo", "Worlds/2/BubbleRepo"]
+        assert taken == ["Cards/CardRepo", "Worlds/2/AlchemyBubbleRepo"]
         assert list(root.rglob("*.txt")) == []
 
     def test_the_directories_they_sat_in_go_with_them(self, tmp_path: Path) -> None:
         # A category left standing and empty says a page is filed under it.
         root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
         (root / "Worlds" / "7").mkdir(parents=True)
-        (root / "Worlds" / "7" / "UpgradeRepo.txt").write_text("u", encoding="utf-8")
+        (root / "Worlds" / "7" / "SpelunkingUpgradeRepo.txt").write_text("u", encoding="utf-8")
 
         changes.empty(root)
 

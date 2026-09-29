@@ -10,7 +10,7 @@ from __future__ import annotations
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.item.recipe import Recipe
-from idleonwikibot.repos.item.recipe_repo import RecipeRepo
+from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 
 #: How many ingredients a slot's template has room for.
 SLOTS = 4
@@ -44,7 +44,7 @@ def _slot(recipe: Recipe, tab: str, source: Source) -> str:
 def pages(source: Source) -> list[tuple[str, str]]:
     """Every anvil tab's page, by the tab's own name."""
     by_tab: dict[int, list[Recipe]] = {}
-    for recipe in source.repo(RecipeRepo).as_list:
+    for recipe in source.repo(AnvilRecipeRepo).as_list:
         by_tab.setdefault(int(recipe.tab), []).append(recipe)
 
     written = []

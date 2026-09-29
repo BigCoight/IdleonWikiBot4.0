@@ -106,7 +106,7 @@ is our data handed back to us wearing a different hat. Only
 `data/domain/world-*/**.tsx`, where idleon-efficiency reads the save itself,
 counts — and commented-out lines there do not, because several of those files
 carry pasted game source behind `//`. This has already caught one reader:
-`TowerInfo[9..17]` was "confirmed" out of `BuildingRepo.ts` and had to be
+`TowerInfo[9..17]` was "confirmed" out of `ConstructionBuildingRepo.ts` and had to be
 withdrawn. It is `unreachable` and it stays that way until somebody reads a real
 save.
 

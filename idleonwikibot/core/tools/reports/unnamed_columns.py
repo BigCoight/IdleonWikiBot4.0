@@ -23,7 +23,7 @@ its rows are the comma-separated pieces of ``Spelunky[18]``, and calling those
 "columns of ``Spelunky``" would name a column that section has not got.
 
 A row_path with **no delimiter** says the entry is a plain list and a row takes
-one value from it. ``HaulRepo`` is that: the twelve drops are three lists read
+one value from it. ``SpelunkingHaulRepo`` is that: the twelve drops are three lists read
 side by side, so no single entry holds a row and the address names the entry the
 value actually comes from.
 
@@ -257,7 +257,7 @@ def field_sites() -> list[FieldSite]:
 def row_models(declared: type[Model]) -> list[type[Model]]:
     """The model a repository declares, and every subtype of it.
 
-    A repository that builds one row class per kind -- `NinjaItemRepo`'s six,
+    A repository that builds one row class per kind -- `SneakingItemRepo`'s six,
     `SpecificItemRepo`'s twenty -- puts its unnamed columns on the subtypes,
     and asking only the declared base loses every one of them. A column nobody
     asks about is a column nobody names.
@@ -306,7 +306,7 @@ def _rows_of(data: Any, row_path: tuple[int, str] | None) -> list[list[str]] | N
     """The section's rows as the repository reads them, or None if unreadable.
 
     **A row_path with no delimiter means the entry is already the value**, so
-    each entry is a row of one. `HaulRepo` declares that: its twelve drops are
+    each entry is a row of one. `SpelunkingHaulRepo` declares that: its twelve drops are
     three lists read side by side, and no single entry holds a row. Splitting on
     an empty string raises rather than handing the entry back, so the two cases
     are separated here and not left to `str.split`.

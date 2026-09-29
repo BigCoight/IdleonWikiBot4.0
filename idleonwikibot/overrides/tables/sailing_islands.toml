@@ -6,7 +6,7 @@
 #
 # Order is significant: an island is identified by its row's position, so an
 # entry inserted in the middle renames every later island. Append, never insert.
-# `IslandInfoRepo` reports a count that no longer matches the section rather than
+# `SailingIslandRepo` reports a count that no longer matches the section rather than
 # leaving the tail unnamed.
 #
 # The section holds 17 rows and this list 16; the last row is the game's spare.

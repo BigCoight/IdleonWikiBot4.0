@@ -24,7 +24,7 @@ class DetDrop(Model):
     #: Whether the monster's own list names the item or a shared table does. The
     #: chance on a `SharedTable` drop is two rolls multiplied, so a reader
     #: checking it against the game will find that number nowhere and both halves
-    #: in `SubTableRepo` and `DropTableRepo`.
+    #: in `DropTableSourceRepo` and `DropTableRepo`.
     route: DropRoute
     chance: Numeric
     quantity: Numeric

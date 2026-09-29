@@ -14,7 +14,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.source_repo import CUSTOM_ORIGIN, SourceRepo
+from idleonwikibot.repos.item.item_source_repo import CUSTOM_ORIGIN, ItemSourceRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import load, placeholder_names
@@ -72,7 +72,7 @@ def _skilling(source: Source, one: Any) -> tuple[str, str] | None:
 def _source_name(source: Source, one: Any) -> str:
     """A drop's source as the wiki spells it, and every other kind unchanged.
 
-    `SourceRepo` stores what the game calls a monster, which is right for the
+    `ItemSourceRepo` stores what the game calls a monster, which is right for the
     repository and wrong on a page: the game says ``Bronze Chest(W1)`` where
     the wiki has always written ``Dewdrop Bronze Chest``, naming the colosseum
     rather than the world. Applying the wiki's own naming is the renderer's
@@ -149,7 +149,7 @@ def item_source_data(source: Source, version: str) -> DataPage:
     holding both kinds cannot be asked which it is looking at.
     """
     rows: list[dict[str, Any]] = []
-    for item, held in source.repo(SourceRepo).items():
+    for item, held in source.repo(ItemSourceRepo).items():
         # Filtered before numbering: `ordering` is the source's place in the
         # item's list, and skipping mid-count would leave gaps in it.
         from_game = [
@@ -177,7 +177,7 @@ def item_source_data(source: Source, version: str) -> DataPage:
             "by": "IdleonWikiBot",
             "from": version,
             "notice": NOTICE,
-            "items": len(source.repo(SourceRepo).items()),
+            "items": len(source.repo(ItemSourceRepo).items()),
             "sources": len(rows),
         },
         "sources": rows,

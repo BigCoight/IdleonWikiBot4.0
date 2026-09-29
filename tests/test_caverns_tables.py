@@ -25,13 +25,13 @@ from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
 from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
+from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
 from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
 from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
-from idleonwikibot.repos.world5.hole.measurement_repo import MeasurementRepo
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
-from idleonwikibot.repos.world5.hole.sediment_repo import SedimentRepo
+from idleonwikibot.repos.world5.hole.well_sediment_repo import WellSedimentRepo
 
 BuildVersion = Callable[..., Version]
 
@@ -71,7 +71,7 @@ def holes(**at: list[Any]) -> list[list[Any]]:
 
 class TestOnTheGame:
     def test_sediments(self, v122: Version) -> None:
-        sediments = SedimentRepo.load(v122).as_list
+        sediments = WellSedimentRepo.load(v122).as_list
         assert len(sediments) == 10
         # The wiki: Goldust, "Clear 50 Rock Layer".
         assert sediments[1].rocks_to_clear == 50
@@ -111,7 +111,7 @@ class TestOnTheGame:
         assert strings[0].level_bonus_per_level == 10
 
     def test_measurements(self, v122: Version) -> None:
-        first = MeasurementRepo.load(v122).as_list[0]
+        first = HoleMeasurementRepo.load(v122).as_list[0]
         # The wiki: "+% Villager EXP Gain || Tome Score || Mythril".
         assert (raw(first.stat), first.cost_resource) == ("TOME_SCORE", 3)
         assert (first.base_bonus, first.approaches_cap) == (45, True)
@@ -200,7 +200,7 @@ class TestRules:
     def test_a_short_holes_info_is_refused(self, build: BuildVersion) -> None:
         # Reading whatever sits at the index now would publish another table.
         version = build(HolesInfo=[[] for _ in range(20)])
-        assert len(SedimentRepo.load(version)) == 0
+        assert len(WellSedimentRepo.load(version)) == 0
         assert any("layout may have changed" in problem for problem in version.warnings)
 
     def test_monument_blocks_are_eight_and_ten(self, build: BuildVersion) -> None:

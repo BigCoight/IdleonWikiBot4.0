@@ -60,17 +60,17 @@ def test_a_field_is_looked_up_by_its_last_segment() -> None:
     # `Sources > 3 > Chance` and `Sources > 19 > Chance` are one field inside
     # two elements of one list. Keyed whole they would need an entry each, and
     # the list has 24 of them.
-    assert numbers.chosen("SourceRepo", "Sources → 3 → Chance") is Template.Chancedisplay
-    assert numbers.chosen("SourceRepo", "Sources → 19 → Chance") is Template.Chancedisplay
+    assert numbers.chosen("ItemSourceRepo", "Sources → 3 → Chance") is Template.Chancedisplay
+    assert numbers.chosen("ItemSourceRepo", "Sources → 19 → Chance") is Template.Chancedisplay
 
 
 def test_a_field_of_one_name_on_two_pages_is_two_answers() -> None:
-    # The trap the repository is in the key for. ArtifactRepo's `Base find
+    # The trap the repository is in the key for. SailingArtifactRepo's `Base find
     # chance` reaches 1.5e9 and is not a probability at all; through
     # `Chancedisplay` the largest publishes as `1 in 6.7 E-10`.
-    assert numbers.chosen("SourceRepo", "Chance") is Template.Chancedisplay
-    assert numbers.chosen("DiscoveryRepo", "Chance") is Template.Plain
-    assert numbers.chosen("ArtifactRepo", "Base find chance") is Template.Plain
+    assert numbers.chosen("ItemSourceRepo", "Chance") is Template.Chancedisplay
+    assert numbers.chosen("SpelunkingDiscoveryRepo", "Chance") is Template.Plain
+    assert numbers.chosen("SailingArtifactRepo", "Base find chance") is Template.Plain
 
 
 @pytest.mark.parametrize("value", PUBLISHED)
@@ -95,7 +95,7 @@ def test_a_sentence_is_left_alone_even_on_a_wrapped_field() -> None:
     # sentences. Handing the wiki a name where it wants a figure is the failure
     # this refuses by falling through rather than by checking a type.
     said = "1100000x Coins (0.5)"
-    assert numbers.wrapped("SourceRepo", "Chance", said) == said
+    assert numbers.wrapped("ItemSourceRepo", "Chance", said) == said
 
 
 def test_a_wrapped_field_never_prints_two_values_as_one_string() -> None:
@@ -140,7 +140,7 @@ def test_a_price_is_not_abbreviated() -> None:
     # past, wrong for a price you save up for. The changelog reaches it from the
     # collision above, and the two answers have to agree or one page abbreviates
     # a price the other writes out.
-    for repository in ("ItemRepo", "ItemDetailRepo", "SpecificItemRepo", "RecipeRepo"):
+    for repository in ("ItemRepo", "ItemDetailRepo", "SpecificItemRepo", "AnvilRecipeRepo"):
         assert numbers.chosen(repository, "Sell price") is Template.Plain
 
 

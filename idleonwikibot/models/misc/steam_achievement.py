@@ -28,7 +28,7 @@ class SteamAchievement(Model):
         return f"Steam {self.steam_index} -> {self.display_name or self.achievement_index}"
 
 
-class SteamAchieveRow(Model):
+class SteamAchievementReward(Model):
     """One row of `SteamAchieves`.
 
     Sixty-one rows of four numbers, none of them named anywhere and none of them

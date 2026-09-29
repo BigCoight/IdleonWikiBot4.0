@@ -6,7 +6,7 @@ from idleonwikibot.models.misc.map import Map
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
+from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.overrides import maps_per_world, worlds
 
 #: The game's word for a map with no AFK monster. Towns, and the maps that are
@@ -30,7 +30,7 @@ class MapRepo(Repository[Map]):
     index. Every one of those holds at offset zero and at no neighbouring offset.
     The evidence is in `overrides/names/repo_identity.toml`.
 
-    ``MapAFKtarget`` is read here and in `MapDataRepo`, deliberately. That
+    ``MapAFKtarget`` is read here and in `MonsterMapRepo`, deliberately. That
     repository keys by monster and answers *which map is this enemy on*; this one
     keys by map and answers *what is on this map*. One fact, two questions, and
     a reader has one or the other in hand.
@@ -41,7 +41,7 @@ class MapRepo(Repository[Map]):
     ts_keyed = True
 
     maps: MapNameRepo
-    portals: MapPortalsRepo
+    portals: MapPortalRepo
     scenes: MapSceneRepo
 
     def build(self) -> None:

@@ -18,21 +18,25 @@ from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
 from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
-from idleonwikibot.repos.misc.event_shop_repo import EventShopRepo
+from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.forge_upgrade_repo import ForgeUpgradeRepo
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
-from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
+from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
 from idleonwikibot.repos.misc.pen_pals_bonus_repo import PenPalsBonusRepo
 from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
-from idleonwikibot.repos.misc.sneak_mastery_repo import SneakMasteryRepo
+from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
+from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
-from idleonwikibot.repos.misc.vip_book_repo import VipBookRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.vial_level_repo import VialLevelRepo
-from idleonwikibot.repos.world3.cog_boost_area_repo import CogBoostAreaRepo
-from idleonwikibot.repos.world3.flag_requirement_repo import FlagRequirementRepo
+from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
+from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
+    ConstructionCogBoostAreaRepo,
+)
+from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
+    ConstructionFlagRequirementRepo,
+)
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
 
 
@@ -54,14 +58,14 @@ def raw(text: Any) -> str:
 def test_flag_requirements_are_the_stored_value_one_per_board_slot(
     build: Version,
 ) -> None:
-    flags = FlagRequirementRepo.load(build)
+    flags = ConstructionFlagRequirementRepo.load(build)
     assert len(flags) == 96
     # The wiki's first cell reads 250M: the game shows 25 times the stored value.
     assert flags.require("0").requirement * 25 == 250_000_000
 
 
 def test_a_cog_boost_area_is_its_offsets(build: Version) -> None:
-    areas = CogBoostAreaRepo.load(build)
+    areas = ConstructionCogBoostAreaRepo.load(build)
     assert len(areas) == 11
     # Adjay, "adjacent" on the wiki.
     assert areas.require("0").offsets == [[0, 1], [0, -1], [1, 0], [-1, 0]]
@@ -107,7 +111,7 @@ def test_a_random_event_drop_is_one_in_its_odds(build: Version) -> None:
 
 
 def test_the_vip_shelf_is_seven_books_and_not_the_sentinel(build: Version) -> None:
-    books = VipBookRepo.load(build)
+    books = TalentLibraryVipRepo.load(build)
     # `RANDOlist[57]` holds eight values; the eighth, 999999, is no book.
     assert len(books) == 7
     charon = books.require("COINS FOR CHARON")
@@ -140,7 +144,7 @@ def test_meritocracy_bonuses_are_triples(build: Version) -> None:
 
 
 def test_event_shop_upgrades_split_name_from_description(build: Version) -> None:
-    upgrades = EventShopRepo.load(build)
+    upgrades = EventShopUpgradeRepo.load(build)
     assert len(upgrades) == 56
     coins = upgrades.require("Coin Stacking")
     assert coins.index == 9
@@ -185,7 +189,7 @@ def test_a_dungeon_job_is_its_task_and_amount(build: Version) -> None:
 
 
 def test_vial_levels_are_indexed_by_the_current_level(build: Version) -> None:
-    levels = VialLevelRepo.load(build).as_list
+    levels = AlchemyVialLevelRepo.load(build).as_list
     assert len(levels) == 14
     # The wiki's "Level 3 | 1,000": the upgrade from level 2 reaches level 3.
     assert (levels[2].level, levels[2].material_required) == (2, 1000)
@@ -203,7 +207,7 @@ def test_a_pen_pals_reward_is_earned_every_25_points(build: Version) -> None:
 
 
 def test_sneak_mastery_is_every_line_the_list_holds(build: Version) -> None:
-    mastery = SneakMasteryRepo.load(build).as_list
+    mastery = SneakingMasteryRepo.load(build).as_list
     # The screen draws seven; the list holds eight, and the eighth is the game's.
     assert len(mastery) == 8
     assert mastery[0].rank == 1
@@ -223,7 +227,7 @@ def test_the_troll_lines_skip_the_empty_ones(build: Version) -> None:
 
 
 def test_a_map_carries_its_world_map_label_position(build: Version) -> None:
-    maps = MapPortalsRepo.load(build)
+    maps = MapPortalRepo.load(build)
     froggy = maps.require("2")
     assert (froggy.world_map_label_x, froggy.world_map_label_y) == (519, 211)
     # 9999 marks a map the world map does not show; it is no coordinate.

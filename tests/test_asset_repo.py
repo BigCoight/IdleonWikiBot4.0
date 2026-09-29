@@ -224,7 +224,7 @@ def test_item_icons_take_the_item_display_name(assets: AssetRepo) -> None:
 
 
 def test_family_members_take_the_row_name(assets: AssetRepo) -> None:
-    # ConTower is bound to BuildingRepo in overrides/names/asset_families.toml.
+    # ConTower is bound to ConstructionBuildingRepo in overrides/names/asset_families.toml.
     asset = by_name(assets, "ConTower0")
     assert asset.named_by is NamedBy.Family
     assert asset.family == "ConTower"
@@ -297,7 +297,7 @@ def test_row_name_prefers_the_field_the_model_keys_itself_on() -> None:
     class Fake:
         as_list = [Row()]
 
-    binding = FamilyBinding("NjJupg", "JadeUpgradeRepo", 0, "code")
+    binding = FamilyBinding("NjJupg", "JadeEmporiumUpgradeRepo", 0, "code")
     assert _row_name(Fake(), 0, binding) == "Quick Ref Access"  # type: ignore[arg-type]
     assert _row_name(Fake(), 7, binding) is None  # type: ignore[arg-type]
 

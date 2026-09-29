@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.misc.game_attribute import AttributeEntry, GameAttribute
+from idleonwikibot.models.misc.game_attribute import GameAttribute, GameAttributeEntry
 from idleonwikibot.repos.base import Repository
 
 #: How a map's pairs arrive from the container, and the two fields each carries.
@@ -54,7 +54,7 @@ def _listed(row: dict[str, Any], starts: list[Any]) -> GameAttribute:
             kind="map",
             starting_length=len(starts),
             entries=[
-                AttributeEntry(key=str(one["key"]), value=str(one["value"]))
+                GameAttributeEntry(key=str(one["key"]), value=str(one["value"]))
                 for one in pairs
             ],
         )

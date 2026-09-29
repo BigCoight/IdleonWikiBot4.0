@@ -13,8 +13,8 @@ wrong and both look like answers. So the choice is looked up by field, in
 ``overrides/wiki/number_templates.toml``, and the value is never inspected to
 make it.
 
-**A field name is not enough on its own.** `ArtifactRepo`'s `Base find chance`
-runs to 1,500,000,000 and `DiscoveryRepo`'s `Chance` to 60,000,000, so a rule
+**A field name is not enough on its own.** `SailingArtifactRepo`'s `Base find chance`
+runs to 1,500,000,000 and `SpelunkingDiscoveryRepo`'s `Chance` to 60,000,000, so a rule
 reading the word *chance* would publish ``1 in 6.7 E-10``. An entry names the
 repository as well, and a field of the same name on another page is a separate
 entry.

@@ -3,7 +3,7 @@
 `ts_changelog` compares *declarations* -- which interfaces exist and which
 fields they name. That misses the difference a consumer actually gets hurt by:
 a field that keeps its name and changes what it holds. No compiler and no test
-on either side catches one, and `BuildingRepo.bonus` was an empty string in all
+on either side catches one, and `ConstructionBuildingRepo.bonus` was an empty string in all
 27 rows for exactly as long as nobody looked.
 
 So this reads the emitted rows themselves and asks three questions of every

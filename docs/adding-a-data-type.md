@@ -138,7 +138,7 @@ from idleonwikibot.models.world6 import JadeUpgrade
 from idleonwikibot.repos.base import Repository
 
 
-class JadeUpgradeRepo(Repository[JadeUpgrade]):
+class JadeEmporiumUpgradeRepo(Repository[JadeUpgrade]):
     sections = ("JadeUpg",)
     category = "Worlds/6"
 
@@ -166,10 +166,10 @@ That is the whole thing. Use it:
 
 ```python
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world6 import JadeUpgradeRepo
+from idleonwikibot.repos.world6 import JadeEmporiumUpgradeRepo
 
 version = Version("2.35")
-upgrades = JadeUpgradeRepo.load(version)
+upgrades = JadeEmporiumUpgradeRepo.load(version)
 
 upgrades.require("Quick Ref Access").cost   # 500
 upgrades.as_list[0].bonus                   # "Adds the Sneaking skill..."
@@ -280,7 +280,7 @@ Declare it as an annotated attribute. The loader resolves the graph, builds each
 repository once per version in dependency order, and assigns it.
 
 ```python
-class RecipeRepo(Repository[Recipe]):
+class AnvilRecipeRepo(Repository[Recipe]):
     details: ItemDetailRepo          # resolved and assigned before build() runs
     sections = ("ItemToCraftCostTYPE",)
 
@@ -324,7 +324,7 @@ def test_reads_an_upgrade(tmp_path: Path) -> None:
         json.dumps([["Quick_Ref_Access", "500", "1", "0", "f", "f", "Adds_it!"]])
     )
 
-    upgrades = JadeUpgradeRepo.load(Version("1.00", tmp_path))
+    upgrades = JadeEmporiumUpgradeRepo.load(Version("1.00", tmp_path))
 
     assert upgrades.require("Quick Ref Access").cost == 500
 ```

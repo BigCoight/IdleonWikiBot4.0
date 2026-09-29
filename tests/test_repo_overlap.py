@@ -47,7 +47,7 @@ def test_identical_named_keys_are_one_identity() -> None:
 
 
 def test_identical_positional_keys_are_a_coincidence() -> None:
-    # The whole point. `BellBonusRepo` and `TaskUnlocksRepo` both hold seven
+    # The whole point. `BellBonusRepo` and `TaskUnlockRepo` both hold seven
     # rows and have nothing to do with each other; reading equal length as a
     # shared subject is how the wrong answer gets in.
     keys = {"A": {"0", "1", "2"}, "B": {"0", "1", "2"}}
@@ -57,14 +57,14 @@ def test_identical_positional_keys_are_a_coincidence() -> None:
 
 def test_a_positional_pair_is_an_identity_only_when_it_is_written_down() -> None:
     keys = {
-        "MapPortalsRepo": {"0", "1", "2"},
+        "MapPortalRepo": {"0", "1", "2"},
         "MapSceneRepo": {"0", "1", "2"},
     }
     kind, subject = classify(
-        "MapPortalsRepo",
+        "MapPortalRepo",
         "MapSceneRepo",
         keys,
-        {"MapPortalsRepo": set(), "MapSceneRepo": set()},
+        {"MapPortalRepo": set(), "MapSceneRepo": set()},
     )
     assert kind is Kind.IDENTITY
     assert subject == "the map"
@@ -171,15 +171,15 @@ def test_a_pair_keyed_differently_is_reported() -> None:
 
 
 def test_an_embedded_pair_is_not_filed_as_a_subset() -> None:
-    # The label matters more than the count here. On keys alone `RecipeRepo`
+    # The label matters more than the count here. On keys alone `AnvilRecipeRepo`
     # inside `ItemRepo` is a subset, and a subset says cross-reference and do
     # not join -- when the join is already done and the parent is there.
-    keys = {"RecipeRepo": {"Copper"}, "ItemRepo": {"Copper", "Iron"}}
-    sections = {"RecipeRepo": set[str](), "ItemRepo": set[str]()}
-    plain, _ = classify("RecipeRepo", "ItemRepo", keys, sections)
+    keys = {"AnvilRecipeRepo": {"Copper"}, "ItemRepo": {"Copper", "Iron"}}
+    sections = {"AnvilRecipeRepo": set[str](), "ItemRepo": set[str]()}
+    plain, _ = classify("AnvilRecipeRepo", "ItemRepo", keys, sections)
     assert plain is Kind.SUBSET
-    inside = frozenset({frozenset({"RecipeRepo", "ItemRepo"})})
-    kind, _ = classify("RecipeRepo", "ItemRepo", keys, sections, inside)
+    inside = frozenset({frozenset({"AnvilRecipeRepo", "ItemRepo"})})
+    kind, _ = classify("AnvilRecipeRepo", "ItemRepo", keys, sections, inside)
     assert kind is Kind.EMBEDDED
 
 
@@ -205,5 +205,5 @@ def test_what_a_reader_loses_is_counted_from_the_rows_not_reached() -> None:
     assert partial.unreached == 1
     # Never negative: several item rows can carry one trap box, so a field can
     # hold more values than the repository has rows.
-    many = Embedded("SpecificItemRepo", "trapBox", "TrapBoxRepo", carried=11, rows=7)
+    many = Embedded("SpecificItemRepo", "trapBox", "TrappingTrapBoxRepo", carried=11, rows=7)
     assert many.unreached == 0

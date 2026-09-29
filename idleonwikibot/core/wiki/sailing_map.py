@@ -16,7 +16,7 @@ drawn: the screen draws no lines, and a route only moves the boats.
 
 **The island's number goes on its centre, ``IslandInfobox`` columns 3-4**, the
 point the screen tests the mouse against. ``IslandInfo``'s column 7 looks like a
-position and is not one (see :class:`~idleonwikibot.models.world5.island_info.
+position and is not one (see :class:`~idleonwikibot.models.world5.sailing_island.
 IslandInfo`). The number is the island's position in ``IslandInfo`` counted
 from 1, drawn in the game's outlined white digits, ``0_wB`` to ``9_wB``.
 
@@ -37,7 +37,7 @@ from pathlib import Path
 from PIL import Image
 
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.models.world5.island_info import IslandInfo
+from idleonwikibot.models.world5.sailing_island import SailingIsland
 
 #: The wiki's file for the map.
 FILE = "Sailing Map.png"
@@ -75,7 +75,7 @@ class SailingMap:
     assets: tuple[str, ...]
 
 
-def compose(islands: Sequence[IslandInfo], images: ImageIndex) -> SailingMap:
+def compose(islands: Sequence[SailingIsland], images: ImageIndex) -> SailingMap:
     """Draw the fully explored map with every island numbered.
 
     Args:

@@ -194,21 +194,21 @@ def test_a_field_that_kept_its_name_and_changed_carries_its_row_count(
     ours = rows_of(
         tmp_path,
         "ours",
-        "BuildingRepo",
+        "ConstructionBuildingRepo",
         repository(
-            "BuildingRepo",
-            'new BuildingBase("a", <BuildingModel>{"bonus": ""})',
-            'new BuildingBase("b", <BuildingModel>{"bonus": ""})',
+            "ConstructionBuildingRepo",
+            'new BuildingBase("a", <ConstructionBuildingModel>{"bonus": ""})',
+            'new BuildingBase("b", <ConstructionBuildingModel>{"bonus": ""})',
         ),
     )
     theirs = rows_of(
         tmp_path,
         "theirs",
-        "BuildingRepo",
+        "ConstructionBuildingRepo",
         repository(
-            "BuildingRepo",
-            'new BuildingBase("a", <BuildingModel>{"bonus": " $ Slots"})',
-            'new BuildingBase("b", <BuildingModel>{"bonus": " +{% Speed"})',
+            "ConstructionBuildingRepo",
+            'new BuildingBase("a", <ConstructionBuildingModel>{"bonus": " $ Slots"})',
+            'new BuildingBase("b", <ConstructionBuildingModel>{"bonus": " +{% Speed"})',
         ),
     )
     found = verdict(ours, theirs)
@@ -226,20 +226,20 @@ def test_two_repositories_that_hold_different_things_are_not_paired(
     ours = rows_of(
         tmp_path,
         "ours",
-        "BubbleRepo",
+        "AlchemyBubbleRepo",
         repository(
-            "BubbleRepo",
-            'new BubbleBase(0, <BubbleModel>{"name": "ROID RAGIN"})',
-            'new BubbleBase(1, <BubbleModel>{"name": "WARRIORS RAGE"})',
-            'new BubbleBase(2, <BubbleModel>{"name": "HEALTHY BUBBLE"})',
+            "AlchemyBubbleRepo",
+            'new BubbleBase(0, <AlchemyBubbleModel>{"name": "ROID RAGIN"})',
+            'new BubbleBase(1, <AlchemyBubbleModel>{"name": "WARRIORS RAGE"})',
+            'new BubbleBase(2, <AlchemyBubbleModel>{"name": "HEALTHY BUBBLE"})',
         ),
     )
     theirs = rows_of(
         tmp_path,
         "theirs",
-        "BubbleRepo",
+        "AlchemyBubbleRepo",
         repository(
-            "BubbleRepo",
+            "AlchemyBubbleRepo",
             'new BubbleBase("Power Cauldron", <CauldronModel>{"bubbles": []})',
         ),
     )

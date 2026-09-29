@@ -11,8 +11,12 @@ from idleonwikibot.core.wiki.subjects.shared import (
     whole,
 )
 from idleonwikibot.repos.overrides import placeholder_names
-from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
-from idleonwikibot.repos.world7.spelunking.tunnel_repo import TunnelRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
+    SpelunkingDiscoveryRepo,
+)
+from idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo import (
+    SpelunkingTunnelRepo,
+)
 
 
 def spelunking_rows(source: Source) -> list[dict[str, Any]]:
@@ -37,16 +41,16 @@ def spelunking_rows(source: Source) -> list[dict[str, Any]]:
     the player is, which is not a fact about the rock.
     """
     tunnels = {
-        int(one.index): one for _key, one in source.repo(TunnelRepo).items()
+        int(one.index): one for _key, one in source.repo(SpelunkingTunnelRepo).items()
     }
     factor: dict[int, float] = {}
-    for _key, rock in source.repo(DiscoveryRepo).items():
+    for _key, rock in source.repo(SpelunkingDiscoveryRepo).items():
         if rock.tunnel_pow_factor is not None:
             factor.setdefault(int(rock.tunnel), float(rock.tunnel_pow_factor))
 
     rows: list[dict[str, Any]] = []
     order: dict[int, int] = {}
-    for _key, rock in source.repo(DiscoveryRepo).items():
+    for _key, rock in source.repo(SpelunkingDiscoveryRepo).items():
         index = int(rock.tunnel)
         tunnel = tunnels.get(index)
         order[index] = order.get(index, 0) + 1
@@ -98,7 +102,7 @@ def spelunking_tunnel_rows(source: Source) -> list[dict[str, Any]]:
     exactly the ten with rocks.
     """
     counted: dict[int, int] = {}
-    for _key, rock in source.repo(DiscoveryRepo).items():
+    for _key, rock in source.repo(SpelunkingDiscoveryRepo).items():
         counted[int(rock.tunnel)] = counted.get(int(rock.tunnel), 0) + 1
     return [
         {
@@ -109,6 +113,6 @@ def spelunking_tunnel_rows(source: Source) -> list[dict[str, Any]]:
             "loreBonus": str(one.lore_bonus),
             "rocks": counted.get(int(one.index), 0),
         }
-        for _key, one in source.repo(TunnelRepo).items()
+        for _key, one in source.repo(SpelunkingTunnelRepo).items()
         if _named(str(one.name))
     ]

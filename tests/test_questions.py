@@ -316,7 +316,7 @@ def test_a_column_reached_through_a_row_path_is_not_called_a_column() -> None:
 
 
 def test_a_row_taking_one_value_from_a_list_has_no_column_to_number() -> None:
-    # HaulRepo reads three entries of `Spelunky` side by side -- the names, the
+    # SpelunkingHaulRepo reads three entries of `Spelunky` side by side -- the names, the
     # numbers and the colours -- so no entry holds a row. "column 0" of a list
     # of twelve numbers is a number that means nothing to whoever is asked, so
     # the address stops at the entry.

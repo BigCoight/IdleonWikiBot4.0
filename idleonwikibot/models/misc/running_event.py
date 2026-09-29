@@ -16,7 +16,7 @@ class EventEpoch(Model):
     test: str
 
 
-class JackpotPityStart(Model):
+class EventJackpotPityStart(Model):
     """A value the jackpot pity count (``OptionsListAccount[344]``) is set to."""
 
     value: Numeric
@@ -40,7 +40,7 @@ class RunningEvent(Model):
     #: Each ``Event_*`` key and the literal its branch returns; empty in a
     #: build older than the branches.
     names: dict[str, str] = {}
-    pity_starts: list[JackpotPityStart] = []
+    pity_starts: list[EventJackpotPityStart] = []
     #: ``<behaviour>.<method>`` where the pity count is lowered by one.
     pity_counts_down_in: list[str] = []
 

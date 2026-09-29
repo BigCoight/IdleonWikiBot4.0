@@ -18,6 +18,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.repos.renamed import current_keyed
+
 
 class _Missing:
     """A field one side of a comparison does not have at all.
@@ -168,8 +170,8 @@ def _keyed_exports(version: str, exported_root: Path) -> dict[str, Path]:
 
     Keyed on the path relative to ``repo/`` rather than on the bare stem,
     because the stem loses the category and some categories are two deep:
-    ``Misc/Equinox/DreamChallengeRepo`` would otherwise arrive as
-    ``DreamChallengeRepo`` with a category of ``Equinox``. The archive stores
+    ``Misc/Equinox/EquinoxChallengeRepo`` would otherwise arrive as
+    ``EquinoxChallengeRepo`` with a category of ``Equinox``. The archive stores
     the same keys, so a comparison reads the same either side.
     """
     root = exported_root / version / "repo"
@@ -200,7 +202,7 @@ def load_keyed(version: str, exported_root: Path) -> dict[str, Any]:
 
 
 def split_key(key: str) -> tuple[str, str]:
-    """``"Worlds/6/JadeUpgradeRepo"`` into its category and its name."""
+    """``"Worlds/6/JadeEmporiumUpgradeRepo"`` into its category and its name."""
     category, _, name = key.rpartition("/")
     return category, name
 
@@ -260,7 +262,12 @@ def diff_keyed(
     directory and an archived ``data.json`` both reduce to. Rows come out ordered
     by category then name, the order :func:`repos.registry.all_repositories`
     uses, so the report reads down the world tree rather than across it.
+
+    **Both sides are read under today's names first.** A capture stored before a
+    repository or a field was renamed carries the old name, and comparing it as
+    written reports the rename as a whole repository removed and another added.
     """
+    old, new = current_keyed(old), current_keyed(new)
     result = ExportDiff(old_version=old_version, new_version=new_version)
     for key in sorted(set(old) | set(new)):
         category, name = split_key(key)

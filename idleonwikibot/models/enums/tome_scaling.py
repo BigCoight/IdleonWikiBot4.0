@@ -19,7 +19,7 @@ class TomeScaling(StrEnum):
         4  pow(2 min(v, q) / (min(v, q) + v), 0.7)      boundedDecay
 
     A number outside the five is reported and the line is published without a
-    shape rather than dropped; `TomeRepo._scaling` says why.
+    shape rather than dropped; `TomeLineRepo._scaling` says why.
     """
 
     Decay = "decay"

@@ -12,7 +12,7 @@ from PIL import Image
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.wiki import sailing_map
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.models.world5.island_info import IslandInfo
+from idleonwikibot.models.world5.sailing_island import SailingIsland
 
 RED, GREEN, BLUE, WHITE = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255), (255,) * 4
 
@@ -37,14 +37,14 @@ def images(tmp_path: Path) -> ImageIndex:
     return ImageIndex(tmp_path)
 
 
-def _island(name: str, centre: tuple[int, int], dock: tuple[int, int]) -> IslandInfo:
+def _island(name: str, centre: tuple[int, int], dock: tuple[int, int]) -> SailingIsland:
     row = ["Sahara", "25", "0", "-1", "-1", "10", "1.2", "0,0", "2"]
-    return IslandInfo.from_row(
+    return SailingIsland.from_row(
         row, name=name, map_x=centre[0], map_y=centre[1], dock_x=dock[0], dock_y=dock[1]
     )
 
 
-def _islands(count: int = 17) -> list[IslandInfo]:
+def _islands(count: int = 17) -> list[SailingIsland]:
     return [_island(f"I{n}", (100 + 40 * (n % 20), 100 + 10 * n), (60, 60)) for n in range(count)]
 
 
@@ -95,7 +95,7 @@ def test_the_newest_islands_are_drawn_only_when_the_game_has_them(images: ImageI
 def test_an_island_with_no_centre_is_refused(images: ImageIndex) -> None:
     # A number at a guessed place is a wrong map that looks right.
     row = ["Sahara", "25", "0", "-1", "-1", "10", "1.2", "0,0", "2"]
-    lost = IslandInfo.from_row(row, name="Lost")
+    lost = SailingIsland.from_row(row, name="Lost")
     with pytest.raises(sailing_map.MissingPlacement, match="Lost"):
         sailing_map.compose([lost], images)
 

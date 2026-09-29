@@ -13,7 +13,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     item_field,
 )
 from idleonwikibot.models.enums.use_kind import UseKind
-from idleonwikibot.repos.item.uses_repo import UsesRepo
+from idleonwikibot.repos.item.item_usage_repo import ItemUsageRepo
 
 
 def item_uses_data(source: Source, version: str) -> DataPage:
@@ -24,10 +24,10 @@ def item_uses_data(source: Source, version: str) -> DataPage:
     every reader of every item page pays for it. A table is asked once.
 
     `repository` is provenance, as `origin` is on the sources: a row saying
-    `RecipeRepo` is a row whose evidence can be found again.
+    `AnvilRecipeRepo` is a row whose evidence can be found again.
     """
     rows: list[dict[str, Any]] = []
-    for item, held in source.repo(UsesRepo).items():
+    for item, held in source.repo(ItemUsageRepo).items():
         for at, one in enumerate(held.uses, start=1):
             said = one.model_dump(by_alias=True)
             # A quest's key is `NPC: quest`, and the NPC is linked by its page's title.
@@ -43,7 +43,7 @@ def item_uses_data(source: Source, version: str) -> DataPage:
             "by": "IdleonWikiBot",
             "from": version,
             "notice": NOTICE,
-            "items": len(source.repo(UsesRepo).items()),
+            "items": len(source.repo(ItemUsageRepo).items()),
             "uses": len(rows),
         },
         "uses": rows,

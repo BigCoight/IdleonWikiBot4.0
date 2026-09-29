@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.models.world6.sneaking_floor import SneakingFloor
 from idleonwikibot.models.world6.sneaking_loot import SneakingLoot
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.world6.ninja_item_repo import NinjaItemRepo
+from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
 #: The `NinjaInfo` entries holding one value per floor, by position.
 BOSS_Y_OFFSET, DOOR_X_OFFSET, DOOR_HP = 1, 2, 3
@@ -22,7 +22,7 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
 
     The per-floor entries share one index; the door health list fixes how many
     floors there are. A loot table is an alternating run of `NjEQ` id and
-    chance, and its item names come from `NinjaItemRepo`.
+    chance, and its item names come from `SneakingItemRepo`.
 
     **A loot id `NjEQ` does not hold is reported and kept**, with no name: the
     floor still drops it, and leaving it out would publish a shorter loot table
@@ -32,7 +32,7 @@ class SneakingFloorRepo(Repository[SneakingFloor]):
     sections = ("NinjaInfo",)
     category = "Worlds/6"
 
-    gear: NinjaItemRepo
+    gear: SneakingItemRepo
 
     def build(self) -> None:
         section = self.section()

@@ -213,7 +213,7 @@ class Repository[T: Model](ABC):
     def append_named(self, key: str, value: T) -> None:
         """Record an ordered-only model that still has an id worth naming.
 
-        `MapDataRepo` is the case: an enemy appearing on a second map is a real
+        `MonsterMapRepo` is the case: an enemy appearing on a second map is a real
         row with a real monster id, but it must not take the key the first one
         holds. Without this it would be the same monster, named in the keyed
         export and unnamed in the ordered one.
