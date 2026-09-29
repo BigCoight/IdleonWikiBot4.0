@@ -233,8 +233,7 @@ def main() -> None:
             if group:
                 text = sandbox(w, name, notes_page, group, config.MODULE)
             else:
-                text = "
-".join([f"W6 stage 1 sandboxes for {name}:"] + [
+                text = "\n".join([f"W6 stage 1 sandboxes for {name}:"] + [
                     f"* [[User:{account}/sandbox/{other}]]" for other, _ in groups[1:]])
             (out_dir / (re.sub(r"[^\w]+", "_", box) + ".wiki")).write_text(text, encoding="utf-8")
             sandboxes.append(box)
