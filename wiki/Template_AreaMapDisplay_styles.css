@@ -1,0 +1,45 @@
+/* Module:AreaMapDisplay's maps. The box keeps the game's picture's shape and
+   shrinks with the page; everything on it is placed as a share of the picture. */
+.areamap {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+}
+.areamap-picture,
+.areamap-picture img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.areamap-node {
+	position: absolute;
+	z-index: 2;
+	line-height: 0;
+}
+.areamap-node img {
+	width: 100%;
+	height: auto;
+}
+.areamap-label {
+	position: absolute;
+	z-index: 3;
+	transform: translateX(-50%);
+	white-space: nowrap;
+	line-height: 1;
+	padding: 0 2px;
+	border-radius: 3px;
+	font-family: 'Helvetica', sans-serif;
+	font-weight: bold;
+	font-size: 10px;
+}
+/* A world's banner and its content sit beside a floated contents box rather
+   than running under it. */
+.worldheader {
+	display: flow-root;
+	width: auto;
+}
+/* The banner picture is wider than the space beside the contents box; the
+   banner shows what fits. */
+.worldheader > .mw-collapsible-toggle {
+	overflow: hidden;
+}

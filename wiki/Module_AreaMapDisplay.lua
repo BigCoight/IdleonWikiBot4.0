@@ -30,9 +30,52 @@ local COLOURS = {
 }
 local DEFAULT_COLOURS = { '#000000', '#FFFFFF' }
 
+-- The map's stylesheet: how its pictures scale, and the world banners beside a
+-- floated contents box.
+local STYLES = 'Template:AreaMapDisplay/styles.css'
+
 --- The anchor of a world's map on the page, which its jump links use.
 local function mapAnchor(world)
     return world.anchor
+end
+
+--- A length on a world's picture as a share of the picture, so the map scales.
+local function share(value, total)
+    return string.format('%.3f%%', value / total * 100)
+end
+
+--- The map's box: the game's picture at its own size, or narrower when the
+--- page is; everything on it is placed as a share of the picture.
+local function mapBox(frame, world)
+    local root = mw.html.create('div')
+        :attr('id', mapAnchor(world))
+        :addClass('areamap')
+        :css({ ['max-width'] = world.width .. 'px', ['aspect-ratio'] = world.width .. ' / ' .. world.height })
+    root:wikitext(frame:extensionTag('templatestyles', '', { src = STYLES }))
+    root:tag('div')
+        :addClass('areamap-picture')
+        :wikitext('[[File:' .. world.file .. '|' .. world.width .. 'px|link=]]')
+    return root
+end
+
+--- A picture placed on the map: `x`, `y` its top-left corner and `w`, `h` its
+--- size on the world's picture.
+local function place(root, world, x, y, w, h, title, file, link, alt)
+    root:tag('div')
+        :addClass('areamap-node')
+        :attr('title', title)
+        :css({ left = share(x, world.width), top = share(y, world.height),
+               width = share(w, world.width), height = share(h, world.height) })
+        :wikitext('[[File:' .. file .. '|' .. w .. 'px|link=' .. link .. '|' .. alt .. ']]')
+end
+
+--- A label under a point of the map.
+local function label(root, world, x, y, text, link, dark, light)
+    root:tag('div')
+        :addClass('areamap-label')
+        :css({ left = share(x, world.width), top = share(y, world.height),
+               border = '1px solid ' .. light, ['background-color'] = dark })
+        :wikitext('[[' .. link .. '|<span style="color:#FFFFFF">' .. text .. '</span>]]')
 end
 
 --- One world's map: the game's picture, a node and a label per area.
@@ -44,39 +87,19 @@ function p.map(frame)
         return '<span class="error">Module:AreaMapDisplay: World=' ..
             mw.text.nowiki(tostring(frame.args.World)) .. ' is not a world</span>'
     end
-    local colours = COLOURS[number] or DEFAULT_COLOURS
-    local root = mw.html.create('div')
-        :attr('id', mapAnchor(world))
-        :css({ position = 'relative', left = '0px', top = '0px',
-               width = world.width .. 'px', height = world.height .. 'px' })
-    root:tag('span')
-        :css({ position = 'absolute', left = '0px', top = '0px', ['z-index'] = 0,
-               width = world.width .. 'px', height = world.height .. 'px' })
-        :wikitext('[[File:' .. world.file .. '|' .. world.width .. 'x' .. world.height .. 'px|link=]]')
+    local root = mapBox(frame, world)
     if frame.args.constellations == '1' then
         return tostring(p.constellations(root, index, number))
     end
+    local colours = COLOURS[number] or DEFAULT_COLOURS
     for _, area in ipairs(index.byWorld[number]) do
         if area.x then
             local node = index.nodes[area.node]
-            root:tag('div')
-                :attr('title', area.title)
-                :css({ position = 'absolute', left = area.x .. 'px', top = area.y .. 'px',
-                       width = node.width .. 'px', height = node.height .. 'px',
-                       ['line-height'] = '0', ['z-index'] = 2 })
-                :wikitext('[[File:' .. node.file .. '|' .. node.width .. 'x' .. node.height ..
-                    'px|link=#' .. area.title .. '|' .. area.title .. ']]')
+            place(root, world, area.x, area.y, node.width, node.height, area.title, node.file,
+                '#' .. area.title, area.title)
             if area.id then
-                root:tag('div')
-                    :css({ position = 'absolute', left = (area.x + node.width / 2) .. 'px',
-                           top = (area.y + node.height) .. 'px', transform = 'translateX(-50%)',
-                           ['z-index'] = 3, ['white-space'] = 'nowrap', ['line-height'] = '1',
-                           padding = '0 2px', ['border-radius'] = '3px',
-                           border = '1px solid ' .. colours[2], ['background-color'] = colours[1],
-                           ['font-family'] = "'Helvetica', sans-serif", ['font-weight'] = 'bold',
-                           ['font-size'] = '10px' })
-                    :wikitext('[[#' .. area.title .. '|<span style="color:#FFFFFF">' ..
-                        area.id .. '</span>]]')
+                label(root, world, area.x + node.width / 2, area.y + node.height, area.id,
+                    '#' .. area.title, colours[1], colours[2])
             end
         end
     end
@@ -88,27 +111,15 @@ end
 --- place on Constellation Locations.
 function p.constellations(root, index, number)
     local look = index.nodes.constellation
+    local world = index.worlds[number]
     for _, area in ipairs(index.byWorld[number]) do
         local x, y = Area.centre(area)
         if area.constellation and x and not area.wiki then
-            local left, top = x - look.width / 2, y - look.height / 2
-            root:tag('div')
-                :attr('title', area.constellation .. ': ' .. area.title)
-                :css({ position = 'absolute', left = left .. 'px', top = top .. 'px',
-                       width = look.width .. 'px', height = look.height .. 'px',
-                       ['line-height'] = '0', ['z-index'] = 2 })
-                :wikitext('[[File:' .. string.format(look.file, area.constellation) .. '|' ..
-                    look.width .. 'x' .. look.height .. 'px|link=Constellation Locations#' ..
-                    area.constellation .. '|' .. area.constellation .. ']]')
-            root:tag('div')
-                :css({ position = 'absolute', left = x .. 'px', top = (top + look.height) .. 'px',
-                       transform = 'translateX(-50%)', ['z-index'] = 3, ['white-space'] = 'nowrap',
-                       ['line-height'] = '1', padding = '0 2px', ['border-radius'] = '3px',
-                       border = '1px solid #7fb8e0', ['background-color'] = '#0b1c33',
-                       ['font-family'] = "'Helvetica', sans-serif", ['font-weight'] = 'bold',
-                       ['font-size'] = '10px' })
-                :wikitext('[[Constellation Locations#' .. area.constellation ..
-                    '|<span style="color:#ffffff">' .. area.constellation .. '</span>]]')
+            local link = 'Constellation Locations#' .. area.constellation
+            place(root, world, x - look.width / 2, y - look.height / 2, look.width, look.height,
+                area.constellation .. ': ' .. area.title, string.format(look.file, area.constellation),
+                link, area.constellation)
+            label(root, world, x, y + look.height / 2, area.constellation, link, '#0b1c33', '#7fb8e0')
         end
     end
     return root

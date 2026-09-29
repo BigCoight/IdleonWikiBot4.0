@@ -160,6 +160,32 @@ A new sign or constellation needs a data refresh only. Form 1's two files,
 `Chronus Star Chart.png` and `Blunder Hills Constellations Map.png`, are
 unused and the maintainer's to delete.
 
+**424. Stage 2 and Part B are live (the maintainer's go, 2026-09-29).**
+Module:Area, Module:AreaMapDisplay, Template:AreaSection and
+Template:Worldtable/row replaced under revision guards; Module:Area/notes
+created; Worlds migrated (129 to 140 area sections, 352 rows unchanged); 344
+pages purged. Worlds renders with no error: 7 maps, 142 nodes, 138 labels, Lua
+1.02 s. AreaData holds 0 rows, and the maintainer may drop it.
+Category:Error Template Area went from 46 pages to 32; the 32 pass names that
+are not areas (`Unknown` on 19). Part B: 45 more files; Module:StarSigns gains
+`chart`; Star Signs draws its three charts and, per world, its constellations
+(3 charts, 48 constellations, 129 labels, no error, no red link). Its first
+save met a database error on the wiki and was retried once under the same
+guard.
+
+**425. The Worlds contents box sits beside the page (the maintainer's
+request, 2026-09-29).** The contents box of Worlds had 136 entries before W11 and
+147 after. `Template:AreaMapDisplay/styles.css` (TemplateStyles, loaded by every
+map) makes a map scale to the width it has, everything on it placed as a share
+of the picture, and lets a world banner sit beside a floated contents box,
+showing what fits of its picture. Worlds' clearing line is removed. Worlds and
+Star Signs render with no error.
+
+**426. The notes module is `Module:Area/Notes`**, moved from `Module:Area/notes`
+with no redirect (the maintainer's go): new titles are Title Case.
+`Template:Worldtable/row` is the editors' template, edited once, and is not in
+`wiki/_pages.json`.
+
 ## Unused pages
 
 **417. For the maintainer to delete, not the bot**: `Template:Area/tooltipbox`

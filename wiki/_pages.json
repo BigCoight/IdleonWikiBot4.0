@@ -964,8 +964,8 @@
   "title": "Module:Area"
  },
  {
-  "file": "Module_Area_notes.lua",
-  "title": "Module:Area/notes"
+  "file": "Module_Area_Notes.lua",
+  "title": "Module:Area/Notes"
  },
  {
   "file": "Module_AreaMapDisplay.lua",
@@ -976,11 +976,11 @@
   "title": "Template:AreaSection"
  },
  {
-  "file": "Template_Worldtable_row.wiki",
-  "title": "Template:Worldtable/row"
- },
- {
   "file": "Data_Area_Notes.wiki",
   "title": "Data:Area Notes"
+ },
+ {
+  "file": "Template_AreaMapDisplay_styles.css",
+  "title": "Template:AreaMapDisplay/styles.css"
  }
 ]

@@ -32,7 +32,7 @@ def main() -> None:
           f"include size {info['limits'].get('limitreport-postexpandincludesize')}, headings "
           f"{html.count('<h3 style=\"display:inline\">')}, maps {len(re.findall(r'id=\"[^\"]*_World_Map\"', html))}, "
           f"nodes {html.count('World_Map_Area_Node') + html.count('World_Map_Town_Node')}, "
-          f"labels {html.count('translateX')}")
+          f"labels {html.count('class=\"areamap-label')}")
     got = w._call({"action": "cargoquery", "format": "json", "tables": "AreaData",
                    "fields": "_pageName=page", "limit": "500"})
     print(f"AreaData rows: {len(got['cargoquery'])}")

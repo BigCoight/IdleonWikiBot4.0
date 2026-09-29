@@ -51,7 +51,7 @@ function p.index()
     if index then return index end
     -- Data:Area Notes, read once per page: Module:Area/notes returns it parsed,
     -- and mw.loadData keeps what a module returns for the rest of the page.
-    local read = mw.loadData('Module:Area/notes')
+    local read = mw.loadData('Module:Area/Notes')
     local noted = {}
     for _, one in ipairs(read.notes) do
         if one.args[1] == 'areas' and one.args[2] then noted[one.args[2]] = one.args end
