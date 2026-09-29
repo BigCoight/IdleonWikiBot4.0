@@ -10,6 +10,10 @@
 -- p.compass       one tab of Compass upgrades (group=Misc, Elemental, Fighter,
 --                 Survival, Nomadic or Abomination): picture, name, description,
 --                 dust, cost of the first level, growth, cost to max, most levels
+-- p.drops         one world's fighting monsters and what each drops in Tempest
+--                 Form (world=Blunder Hills ...), by coins as the game keys them;
+--                 also= names monsters on no map (bosses) the page shows there
+-- p.medallion     the medallion's chance on one world's maps
 
 local data = mw.loadJsonData('Module:WindWalker/data.json')
 local T = require('Module:GameTable')
@@ -91,6 +95,69 @@ function p.compass(frame)
         class = 'wikitable sortable mw-collapsible mw-collapsed', caption = frame.args.caption or CAPTIONS[wanted],
         columns = { { id = 'name', head = 'Name' }, { id = 'text', head = 'Description' },
             { id = 'cost', head = 'Cost' }, { id = 'max', head = 'Max Lv.' } }, rows = rows })
+end
+
+-- A world's name compared without case, spaces or hyphens (Yum-Yum Desert).
+local function same(a, b)
+    local function flat(s) return (tostring(s or ''):lower():gsub('[^%a]', '')) end
+    return flat(a) == flat(b)
+end
+
+local function monstersOf(world)
+    for _, one in ipairs((data.drops or {}).worlds or {}) do
+        if same(one.world, world) then return one.monsters end
+    end
+    return {}
+end
+
+-- A Tempest weapon or ring as the tile shows it.
+local function gear(one)
+    if not one then return '' end
+    return '[[File:' .. one.name .. '.png|25px|link=]] [[' .. one.name .. ']]'
+end
+
+function p.drops(frame)
+    local monsters = {}
+    for _, one in ipairs(monstersOf(frame.args.world)) do monsters[#monsters + 1] = one end
+    -- The game places a boss on no map: the page names those it shows here.
+    local also = {}
+    for name in mw.text.gsplit(frame.args.also or '', ',', true) do
+        if mw.text.trim(name) ~= '' then also[mw.text.trim(name)] = true end
+    end
+    for _, one in ipairs((data.drops or {}).unplaced or {}) do
+        if also[one.name] then monsters[#monsters + 1] = one end
+    end
+    table.sort(monsters, function(a, b) return a.coins < b.coins end)
+    local out = {}
+    for _, one in ipairs(monsters) do
+        out[#out + 1] = table.concat({
+            '<div style="display: flex; align-items: top; padding-right: 10px;">',
+            '<div class="tile-halves" style="min-width: 32.3%; max-width: 32.3%">',
+            '<div class="tile-top-best tile-image-best">[[File:' .. one.name .. ' Idle.gif|link=' .. one.name .. ']]</div>',
+            '<div class="tile-bottom link-button"><h3>[[' .. one.name .. '|' .. one.name .. ']]</h3></div>',
+            '</div>',
+            '<div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-around; ' ..
+                'height: 100%; white-space: nowrap; margin-top: -7px">',
+            one.area and ('<p style="margin: 0;">' .. T.area(one.area) .. '</p>') or '',
+            '<p style="margin: 0;">[[File:Weakness ' .. one.weakness .. '.png|link=]] <b>' .. one.weakness .. '</b></p>',
+            '<p style="margin: 0;">[[File:' .. one.dust.name .. '.png|25px|link=]] ' .. one.dust.name ..
+                ' (x' .. T.amount(one.dust.quantity) .. ')</p>',
+            '<p style="margin: 0;">{{Icons|HP Icon|25}} Health: ' .. T.amount(one.hp) .. '</p>',
+            '<p style="margin: 0;">{{Icons|Accuracy Icon|25}} ACC Req: ' .. T.amount(one.accuracy[1]) .. '-' ..
+                T.amount(one.accuracy[2]) .. '</p>',
+            '<p style="margin: 0;">' .. gear(one.weapon) .. '</p>',
+            '<p style="margin: 0;">' .. gear(one.ring) .. '</p>',
+            '</div>',
+            '</div>',
+        }, '\n')
+    end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+function p.medallion(frame)
+    local first = monstersOf(frame.args.world)[1]
+    if not first then return '' end
+    return frame:preprocess('[[File:Medallion.png|link=]] Medallion ' .. T.chance(first.medallion))
 end
 
 return p

@@ -66,3 +66,15 @@ def test_build_122_draws_the_abominations_and_compass(extracted: Callable[[str],
     assert len(slayers) == 35
     pathfinder = next(one for one in page["compass"] if one["name"] == "Pathfinder")
     assert (pathfinder["cost"], pathfinder["costToMax"]) == (6.2, 6.2)
+
+
+def test_build_122_reads_the_tempest_drops(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(windwalker.windwalker_data(Source.for_version(extracted("1.22")), "1.22").text)
+    drops = page["drops"]
+    assert drops["chances"] == {"weapon": 0.000625, "ring": 0.0005, "stone": 0.0025, "novadust": 0.0001}
+    worlds = {one["world"]: one["monsters"] for one in drops["worlds"]}
+    mushroom = next(one for one in worlds["Blunder Hills"] if one["name"] == "Green Mushroom")
+    # 5 coins: the first dust, (5 / 2) ** 0.9 of it; one in 5000 for a medallion on World 1.
+    assert (mushroom["dust"]["name"], round(mushroom["dust"]["quantity"], 4)) == ("Stardust", round(2.5 ** 0.9, 4))
+    assert mushroom["medallion"] == 1 / 5000
+    assert "Baba Yaga" in {one["name"] for one in drops["unplaced"]}

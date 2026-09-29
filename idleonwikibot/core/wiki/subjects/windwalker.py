@@ -11,6 +11,13 @@
   it), its growth, its most levels and every level's cost summed
   (``costToMax``, none where the most is unbounded). The Abomination Slayer
   upgrades past the abominations the game has are left out.
+- **Drops** (`EnemyRepo`, `ItemRepo`, `TempestDropsRepo`, `WindwalkerRulesRepo`):
+  each fighting monster on a world's map, by world, with its map, HP and the
+  accuracy it needs (5% and 100% to hit), and what it drops in Tempest Form by
+  its coins (the game's rules): its dust and base quantity, weapon, ring and
+  weakness, and the medallion chance on its map; with the drop chances every
+  monster shares, before the player's own bonuses. A fighting monster on no
+  map (a boss, a miniboss) is under ``unplaced``, with no area or medallion.
 """
 
 from __future__ import annotations
@@ -21,10 +28,12 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS, CompassUpgradeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
 from idleonwikibot.repos.misc.titan_repo import TitanRepo
 from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
 
@@ -92,6 +101,7 @@ def windwalker_data(source: Source, version: str) -> DataPage:
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "abominations": abominations,
         "compass": compass,
+        "drops": _drops(source, rules, items),
     }
     return DataPage(
         title="Module:WindWalker/data.json",
@@ -127,3 +137,48 @@ def _listing(rando: RandoListRepo, number: int) -> list[str]:
     """`RANDOlist` entry ``number``'s elements, as the game reads them by position."""
     rows = rando.as_list
     return [str(one) for one in rows[number].elements] if number < len(rows) else []
+
+
+def _item(items: ItemRepo, key: str) -> dict[str, str]:
+    item = items.get(key)
+    return {"id": key, "name": said(item.display_name) if item is not None else key}
+
+
+def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None:
+    """Each fighting monster's Tempest drops, by world, in the game's order."""
+    tempest = source.repo(TempestDropsRepo).get("tempest")
+    if tempest is None or rules is None:
+        return None
+    worlds: dict[str, list[dict[str, Any]]] = {}
+    unplaced: list[dict[str, Any]] = []
+    for enemy in source.repo(EnemyRepo).as_list:
+        place, details, table = enemy.map_data, enemy.details, enemy.drops
+        if details is None or table is None or not table.drops or details.afk_type != "FIGHTING":
+            continue
+        first = table.drops[0]
+        if first.item != "COIN":
+            continue
+        coins = float(first.quantity)
+        weapon, ring = tempest.weapon(coins), tempest.ring(coins)
+        (worlds.setdefault(str(place.world), []) if place is not None else unplaced).append(
+            {
+                "id": enemy.internal_name,
+                "name": said(enemy.display_name or details.name),
+                "area": said(place.map.name) if place is not None else None,
+                "hp": details.monster_hp_total,
+                "accuracy": [details.defence / tempest.accuracy_low_divide,
+                             details.defence * tempest.accuracy_high_times],
+                "coins": coins,
+                "dust": {**_item(items, f"Dust{tempest.dust_type(coins)}"), "quantity": tempest.dust_quantity(coins)},
+                "weapon": _item(items, f"EquipmentBowsTempest{weapon}") if weapon is not None else None,
+                "ring": _item(items, f"EquipmentRingsTempest{ring}") if ring is not None else None,
+                "weakness": rules.elements[tempest.weakness(coins) % len(rules.elements)],
+                "medallion": tempest.medallion(int(place.map.id)) if place is not None else None,
+            }
+        )
+    return {
+        "chances": {"weapon": tempest.weapon_chance, "ring": tempest.ring_chance, "stone": tempest.stone_chance,
+                    "novadust": tempest.novadust_chance},
+        "worlds": [{"world": world, "monsters": monsters} for world, monsters in worlds.items()],
+        "unplaced": unplaced,
+    }

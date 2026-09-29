@@ -48,6 +48,7 @@ from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LO
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
+from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
@@ -98,6 +99,7 @@ FACTS: tuple[Fact, ...] = (
     ZENITH_MARKET_COST,
     CLAMWORKS_CLASS_EXP,
     WINDWALKER_RULES,
+    TEMPEST_DROPS,
 )
 
 
