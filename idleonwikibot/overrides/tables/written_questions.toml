@@ -346,6 +346,29 @@ the end."""
 underived = "which time the server treats as the start is a server setting, not in the bundle"
 
 [[question]]
+about = "scripts.ActorEvents_481"
+ask = "Does Research have a Skill Mastery in the Rift, and if so, what are its seven lines?"
+known = """The Rift's mastery screen clamps the selected skill with
+`Math.min(18, ...)` on `_GenINFO[92]`, so it selects skills 0 to 18: the
+eighteen words in `_GenINFO[96]` (MINING to SUMMONING) and skill 18, whose
+lines are the screen's own Spelunking list. Entries 19 to 23 of `_GenINFO[96]`
+are FILLER. The same holds in all 53 builds examined. If a twentieth
+skill were selectable, the screen would draw the general lines of
+`_GenINFO[95]` with its word: +25% EXP GAIN, +10% EFFICIENCY, +5% TOTAL DAMAGE,
++10% ALL SKILL EXP, +5% ALL SKILL EFFICIENCY, +1% PRINTER OUTPUT, +25% ALL
+SKILL EXP."""
+underived = "whether a skill the screen cannot select still has a mastery is a design question, not in the bundle"
+
+[[question]]
+about = "RANDOlist[101]"
+ask = "In the Sneak Mastery line +30_Max_LV_for_Sneaking_Items_{_1.10#_DMG_MULTI, is the # drawn as a multiplication sign?"
+known = """The entry holds eight lines, each split in two by `{`: the sneaking
+bonus and the account bonus. This is the only one with `#`. Elsewhere in the
+game's text `#` is replaced by a count the player has, and nothing replaces it
+in this line."""
+underived = "what a character looks like in the game's font is not in the bundle"
+
+[[question]]
 about = "_vars"
 ask = "What are these 13 server variables for, given that the game's code in 1.22 never reads them: A_empoExpon, CompBatch, EventOddz, EventVal1, LetIOSin, PristineCharm, RandomTest, RemoveVials, Test, TestData, WhateverKeyYouWant, tgt_RPid and tgt_req?"
 known = """The `_vars` document held 78 variables on 2026-09-28. The 1.22 code reads

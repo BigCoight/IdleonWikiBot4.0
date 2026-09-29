@@ -57,6 +57,9 @@ class CompanionRepo(Repository[Companion]):
                     f"CompanionDB row {index} repeats the name {row.id!r}; the "
                     f"later row wins and the earlier one's pool is not kept"
                 )
+                # `add` keeps the first row under a repeated key: the earlier
+                # row gives up the key and stays in the ordered view.
+                self._by_key.pop(str(row.id))
             pool = self.pools.of(index)
             sold = self.bundles.get(str(index))
             self.add(

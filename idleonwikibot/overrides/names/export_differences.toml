@@ -637,7 +637,7 @@ reason = "Our `x1`. Nothing in the deciphered logic reads `IslandInfo` column 6,
 reason = "**Not read.** `HoleFountUPG` is one list per water and we read the six the fountain rules name; the fork reads a seventh as a flag. Named in the report."
 
 [gone.TaskShopUpgradeRepo.meritCost]
-reason = "Our `x5`. The column holds the word `cost` on the five rows the game has not written yet, so it is a string here rather than a number the fork turns into `-1`; and nothing in the deciphered logic names it, so the neutral name stands."
+reason = "Our `cost`. The column holds the word `cost` on the five rows the game has not written yet, so it is a string here rather than a number the fork turns into `-1`."
 
 [gone.TaskShopUpgradeRepo.text1]
 reason = "The literal `bonusGiven` on every row. A column holding one constant is not data."

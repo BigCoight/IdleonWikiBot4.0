@@ -1,0 +1,36 @@
+<noinclude>
+An editor's note on The Caverns' Bell, Justice or Gambit tables, kept on
+[[Data:Caverns Notes]].
+
+'''This is the editable half of the arrangement.''' IdleonWikiBot publishes what
+the game says (the Bell's actions, every Justice case and its verdicts) to
+[[Module:Caverns/data.json]]. Anything the game does not say belongs here.
+
+This template stores nothing. [[Module:Caverns]] reads the notes page's text
+through [[Module:Notes]], so saving the notes page updates every table that
+draws the row.
+
+=== Usage ===
+<pre>{{CavernsNote|Justice|48|note=Can approve without the necessary coins}}
+{{CavernsNote|JusticeNpc|1|display=Reanimated Hand}}
+{{CavernsNote|Gambit|King's Gambit|description=Survive as long as you can...|challenge=Survive for as long as you can}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The table: <code>Bell</code>, <code>Justice</code>, <code>JusticeNpc</code> or <code>Gambit</code>. Required.
+|-
+| <code>2</code> || The row: the Bell action's number (0 is Ring), the Justice case's number, the number of the person bringing cases, or the Gambit challenge's name. Required.
+|-
+| <code>display</code> || Bell and JusticeNpc: shown instead of the game's text.
+|-
+| <code>text</code>, <code>approve</code>, <code>reject</code> || Justice: shown instead of that cell.
+|-
+| <code>note</code> || Justice: the Notes cell. Bell: shown after the action's text.
+|-
+| <code>description</code>, <code>challenge</code> || Gambit: the row's cells.
+|}
+</noinclude><includeonly>
+|-
+| {{{1|}}} || {{{2|}}} || {{{display|}}} || {{{text|}}} || {{{approve|}}} || {{{reject|}}} || {{{note|}}} || {{{description|}}} || {{{challenge|}}}</includeonly>

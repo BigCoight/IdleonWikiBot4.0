@@ -26,6 +26,12 @@ class FarmingLandRankUpgrade(Model):
     #: bought.
     rank_required: Count
 
+    #: From the game's code (``core.extract.farming_rules``): ``None`` where the
+    #: bonus is the value per level, else the curve's most, as a multiple of
+    #: the value, and the level at which it is half grown.
+    curve_most: Numeric | None = None
+    curve_half: Numeric | None = None
+
     class Meta:
         match_on = "name"
 

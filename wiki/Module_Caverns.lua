@@ -4,6 +4,9 @@
 -- from the game's own rules. Do not edit that page: the next run replaces it.
 -- This module is safe to edit -- it is presentation.
 --
+-- p.bellActions, p.justiceCases and p.gambitChallenges join the editors' notes
+-- on Data:Caverns Notes (see the block above p.bellActions).
+--
 -- p.villagerExp  one villager's EXP table: villager=<name>, from=<first level>,
 --               to=<last level>. The EXP each level takes to finish, laid
 --               out in three column pairs as the villager pages have them.
@@ -622,7 +625,7 @@ function p.harpStrings(frame)
     for _, one in ipairs(data.harp.strings) do
         local names = STRINGS[one.string] or { '?', '?' }
         rows[#rows + 1] = {
-            picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png]]',
+            picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png|link=]]',
             one.made and said(one.strum) or 'N/A', one.made and said(one.bonus, nil, true) or 'N/A',
             noteAt = 3,
         }
@@ -747,6 +750,174 @@ function p.bellMethods(frame)
         rows[#rows + 1] = { ' ' .. said(one.text, nil, true), (METHOD_COSTS[one.method] and METHOD_COSTS[one.method]() or '') }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Method', 'Cost' }, rows)
+end
+
+-- The wiki's own facts on the Bell, Justice and Gambit tables live on
+-- Data:Caverns Notes, one CavernsNote call per note, read through Module:Notes:
+--   CavernsNote|Bell|<action>        display= replaces the action's text; note= follows it
+--   CavernsNote|JusticeNpc|<npc>     display= replaces the name the game gives
+--   CavernsNote|Justice|<case>       text=, approve=, reject= replace those cells; note= fills Notes
+--   CavernsNote|Gambit|<name>        description=, challenge=: a row of the challenges table
+local Notes = require('Module:Notes')
+local NOTES_PAGE = 'Data:Caverns Notes'
+local NOTE_TEMPLATE = 'CavernsNote'
+
+local notes_cache
+local function notes()
+    if notes_cache then return notes_cache end
+    local read = Notes.read(NOTES_PAGE, NOTE_TEMPLATE)
+    local by, order = {}, {}
+    for _, one in ipairs(read.notes) do
+        local list = (one.args[1] or ''):lower()
+        by[list] = by[list] or {}
+        order[list] = order[list] or {}
+        local key = one.args[2] or ''
+        if by[list][key] == nil then order[list][#order[list] + 1] = key end
+        by[list][key] = one.args
+    end
+    notes_cache = { by = by, order = order, problems = read.problems }
+    return notes_cache
+end
+
+local function note_for(list, key)
+    local by = notes().by[list]
+    return by and by[tostring(key)] or nil
+end
+
+local function given(note, field)
+    return note and note[field] and note[field] ~= '' and note[field] or nil
+end
+
+-- Under a table: the notes page's unreadable calls, and every note on one of
+-- the table's lists whose key matches nothing drawn.
+local function notes_problems(out, lists)
+    for _, problem in ipairs(notes().problems) do
+        out[#out + 1] = '<span class="error">' .. NOTES_PAGE .. ', ' .. problem .. '</span>'
+    end
+    for list, keys in pairs(lists) do
+        local stray = {}
+        for key, _ in pairs(notes().by[list] or {}) do
+            if not keys[key] then stray[#stray + 1] = key end
+        end
+        table.sort(stray)
+        for _, key in ipairs(stray) do
+            out[#out + 1] = '<span class="error">' .. NOTES_PAGE .. ': ' .. NOTE_TEMPLATE .. ' ' ..
+                list .. ' ' .. mw.text.nowiki(key) .. ' matches nothing drawn</span>'
+        end
+    end
+end
+
+-- The Bell's four actions: picture and what each does.
+function p.bellActions(frame)
+    local out = { '{| class=' .. classOf(frame) }
+    local caption = frame.args.caption
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!Action!!Description'
+    local keys = {}
+    for _, one in ipairs(data.bellActions) do
+        keys[tostring(one.action)] = true
+        local note = note_for('bell', one.action)
+        local text = given(note, 'display') or one.text
+        if given(note, 'note') then text = text .. given(note, 'note') end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. picture('HoleBellAction' .. one.action) .. '||' .. text
+    end
+    out[#out + 1] = '|}'
+    notes_problems(out, { bell = keys })
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The Justice monument's currencies, by the letter a case's effects use:
+-- the picture and the name the wiki writes. `c`, `h` and `r` are the
+-- currencies the game checks before approval (coincheck, popcheck,
+-- chestcheck).
+local JUSTICE = {
+    c = { file = 'Justice_CourtCoins', name = 'Court Coins' },
+    h = { file = 'Justice_Popularity', name = 'Popularity' },
+    m = { file = 'Justice_MentalHealth', name = 'Mental Health' },
+    d = { file = 'Justice Dismissal', name = 'Dismissals' },
+    r = { file = 'Monument_Chest', name = 'Chest', size = 32 },
+}
+
+-- One verdict's effects: the amount, x where it grows with the case number,
+-- the currency's picture and name, one per line.
+local function verdict(effects)
+    local lines = {}
+    for _, one in ipairs(effects) do
+        local currency = JUSTICE[one.currency] or { name = one.currency }
+        local amount_text = (one.amount > 0 and '+' or '') .. written(one.amount) .. (one.scaled and 'x' or '')
+        local shown = currency.file
+            and ('[[File:' .. currency.file .. '.png|link=' .. (currency.size and ('|' .. currency.size .. 'px') or '') .. ']] ')
+            or ''
+        lines[#lines + 1] = amount_text .. ' ' .. shown .. currency.name
+    end
+    return table.concat(lines, '<br>')
+end
+
+-- Every case the Justice monument can bring, grouped by who brings it. `{`
+-- and `}` in what they say are amounts the game fills when the case is heard.
+function p.justiceCases(frame)
+    local groups, order = {}, {}
+    for _, case in ipairs(data.justiceCases) do
+        local key = case.npcIndex
+        if groups[key] == nil then
+            groups[key] = {}
+            order[#order + 1] = key
+        end
+        table.insert(groups[key], case)
+    end
+    table.sort(order)
+    local out = { '{| class="' .. classOf(frame, 'wikitable wikitable-sortable mw-collapsible') .. '"' }
+    local caption = frame.args.caption
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!Image!!Name!!Possible Text!![[File:justice_Act0.png|link=]]!![[File:justice_Act1.png|link=]]!!Notes'
+    local case_keys, npc_keys = {}, {}
+    for _, npc in ipairs(order) do
+        local cases = groups[npc]
+        npc_keys[tostring(npc)] = true
+        local name = given(note_for('justicenpc', npc), 'display') or cases[1].npc or ('NPC ' .. npc)
+        for k, case in ipairs(cases) do
+            case_keys[tostring(case.case)] = true
+            local note = note_for('justice', case.case)
+            local text = given(note, 'text') or (case.text:gsub('[{}]', 'X'))
+            local cells = {
+                text,
+                given(note, 'approve') or verdict(case.approve),
+                given(note, 'reject') or verdict(case.reject),
+                given(note, 'note') or '',
+            }
+            out[#out + 1] = '|-'
+            if k == 1 then
+                out[#out + 1] = '|rowspan="' .. #cases .. '"|' .. picture('Justice npc' .. npc) ..
+                    '||rowspan="' .. #cases .. '"|' .. name .. '||' .. table.concat(cells, '||')
+            else
+                out[#out + 1] = '|' .. table.concat(cells, '||')
+            end
+        end
+    end
+    out[#out + 1] = '|}'
+    notes_problems(out, { justice = case_keys, justicenpc = npc_keys })
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The Gambit cavern's challenges. The game writes none of this table; every
+-- row is the editors', from Data:Caverns Notes, in the order they list them.
+function p.gambitChallenges(frame)
+    local out = { '{| class="' .. classOf(frame) .. '"' }
+    local caption = frame.args.caption
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!Name!!Description!!Challenge'
+    local keys = {}
+    for _, name in ipairs(notes().order.gambit or {}) do
+        keys[name] = true
+        local note = note_for('gambit', name)
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. name .. '||' .. (given(note, 'description') or '') ..
+            '||' .. (given(note, 'challenge') or '')
+    end
+    out[#out + 1] = '|}'
+    notes_problems(out, { gambit = keys })
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 return p

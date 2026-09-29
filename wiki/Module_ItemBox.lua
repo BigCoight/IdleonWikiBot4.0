@@ -270,7 +270,7 @@ function p.render(frame)
             -- The set's picture and a link to it, as the card box it replaces
             -- drew them.
             { 'Category', blank(card.Category) and '' or
-                ('[[File:' .. card.Category .. '_Cardset.png|24px]] [[Cards#' ..
+                ('[[File:' .. card.Category .. '_Cardset.png|24px|link=]] [[Cards#' ..
                  card.Category .. '|' .. card.Category .. ']]') },
             { 'Order', card.Ordering },
         }

@@ -1,0 +1,59 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Bonus Ballot tables need that the game does not state. [[Module:BonusBallot]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>bonuses</code>: row = the bonus's number (1 to 34); columns <code>image</code>, <code>buff</code>, <code>type</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|bonuses|1|type=Multiplicative}}
+{{TableNote|bonuses|2|type=Additive}}
+{{TableNote|bonuses|3|type=Additive to [[Poppy the Kangaroo Mouse's Fish Pond|Poppy]]}}
+{{TableNote|bonuses|4|type=Additive}}
+{{TableNote|bonuses|5|type=Multiplicative(But Additive to World Rings)}}
+{{TableNote|bonuses|6|type=Additive}}
+{{TableNote|bonuses|7|type=Additive to Tab 1 Talent}}
+{{TableNote|bonuses|8|type=Additive to Tab 4 talent}}
+{{TableNote|bonuses|9|type=Additive to Tab 1 Talent}}
+{{TableNote|bonuses|10|type=Additive to Equipment+Cards+Vial}}
+{{TableNote|bonuses|11|type=Multiplicative}}
+{{TableNote|bonuses|12|type=Multiplicative}}
+{{TableNote|bonuses|13|type=Speed Multiplicative/Exp Additive}}
+{{TableNote|bonuses|14|type=Multiplicative}}
+{{TableNote|bonuses|15|type=Additive}}
+{{TableNote|bonuses|16|type=Additive}}
+{{TableNote|bonuses|17|type=Multiplicative}}
+{{TableNote|bonuses|18|type=Additive}}
+{{TableNote|bonuses|19|type=Multiplicative}}
+{{TableNote|bonuses|20|type=Multiplicative}}
+{{TableNote|bonuses|21|type=Multiplicative}}
+{{TableNote|bonuses|22|type=Multiplicative}}
+{{TableNote|bonuses|23|type=Points Multiplicative/EXP Additive}}
+{{TableNote|bonuses|24|type=Multiplicative}}
+{{TableNote|bonuses|25|type=Stealth Multiplicative/Exp Additive}}
+{{TableNote|bonuses|26|type=Additive}}
+{{TableNote|bonuses|27|type=Additive}}
+{{TableNote|bonuses|28|type=Essence Multiplicative/EXP Additive}}
+{{TableNote|bonuses|29|type=Additive}}
+{{TableNote|bonuses|30|type=Additive}}
+{{TableNote|bonuses|31|type=Additive}}
+{{TableNote|bonuses|32|type=Multiplicative}}
+{{TableNote|bonuses|33|type=Additive}}
+{{TableNote|bonuses|34|type=Additive to [[Cooking|Meals]],[[File:Maneki Kat.png|32px|link=]][[Sailing|Maneki Kat]] and [[Poppy]]}}
+|}

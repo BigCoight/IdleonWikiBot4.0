@@ -182,7 +182,7 @@ Differences from the brief follow from the definitions here: a table is any `{|`
 | 3 already data | 404 | 3,448 | 51 | 3,397 |
 | 4 not data | 88 | 187 | 187 | 0 |
 
-Kind 1 splits into **326 tables, 4,391 rows** whose repository the bot has, and **382 tables, 3,696 rows** that need one first.
+Kind 1 splits into **337 tables, 4,518 rows** whose repository the bot has, and **371 tables, 3,569 rows** that need one first.
 
 Rules of classification, in order: patch notes and `Changelog/` pages are kind 4; a table whose every row is drawn by a query, module or DPL is kind 3; a judgement naming the table (heading, columns or position) decides it; a table with no data rows is kind 4; rows that call a Cargo store template are kind 3; rows that call a judged row template take that template's kind; a table without the `wikitable` class is layout unless a repository names three of its rows; a column naming the rows of a repository makes it kind 1; a judgement for every other table on the page decides the rest. Judgements are `OVERRIDES`, `TEMPLATE_RULES`, `GLOBAL_RULES` and `PREFIX_RULES` in the script.
 
@@ -197,7 +197,7 @@ Rows kept by hand per family, kinds 1 and 2; *absent* is game rows missing from 
 | World 7 systems | 14 | 708 | 197 | 23 | 0 | 1 | 130,762 | 164 |  |
 | World 6 skills | 4 | 326 | 514 | 0 | 0 | 6 | 149,271 | 132 |  |
 | Tasks and merit shops | 9 | 775 | 0 | 0 | 0 | 2 | 86,422 | 90 |  |
-| Events (W3) | 12 | 0 | 657 | 60 | 405 | 0 | 137,026 | 295 | W3 |
+| Events (W3) | 12 | 121 | 536 | 60 | 405 | 10 | 137,026 | 295 | W3 |
 | Maps and mechanics | 11 | 120 | 561 | 7 | 47 | 0 | 112,406 | 465 |  |
 | Account upgrades and minigame shops | 12 | 390 | 247 | 17 | 60 | 0 | 132,761 | 247 |  |
 | World 4 skills | 4 | 402 | 153 | 2 | 0 | 9 | 155,128 | 231 |  |
@@ -214,7 +214,7 @@ Rows kept by hand per family, kinds 1 and 2; *absent* is game rows missing from 
 | World 1-2 skills | 6 | 20 | 142 | 4 | 55 | 0 | 41,202 | 1,003 |  |
 | Star signs | 2 | 155 | 6 | 0 | 0 | 0 | 18,712 | 48 |  |
 | Sailing (done in W2) | 1 | 98 | 16 | 0 | 0 | 5 | 28,787 | 48 | done in W2 |
-| The Caverns (done in W2) | 3 | 4 | 95 | 0 | 0 | 0 | 57,010 | 18 | done in W2 |
+| The Caverns (done in W2) | 3 | 10 | 89 | 0 | 0 | 0 | 57,028 | 18 | done in W2 |
 | Items, cards and obols | 13 | 50 | 39 | 0 | 244 | 1 | 71,469 | 659 | W1 |
 | Item pages: enemies that drop them | 21 | 65 | 0 | 0 | 0 | 0 | 8,458 | 184 |  |
 | Drop tables on enemy pages | 254 | 0 | 0 | 0 | 1,416 | 0 | 162,015 | 0 |  |
@@ -263,7 +263,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 97 | 10 | 97 | 0 | 0 | 6 | Dungeons | Dungeons | 14,424 | 2025-03-10 | Ye Basteurd | 104 |  |
 | 94 | 4 | 94 | 0 | 0 | 0 | The Rift | World 4 skills | 19,739 | 2026-09-25 | Eleven | 42 |  |
 | 89 | 10 | 89 | 0 | 0 | 0 | Tasks/Hyperion Nebula | Tasks and merit shops | 8,983 | 2025-02-12 | Kiokurashi | 7 |  |
-| 89 | 3 | 89 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels | The Caverns (done in W2) | 35,919 | 2026-09-27 | BigCoight | 6 | done in W2 |
+| 89 | 3 | 89 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels | The Caverns (done in W2) | 35,923 | 2026-09-27 | BigCoight | 6 | done in W2 |
 | 88 | 8 | 78 | 10 | 0 | 2 | Divinity | World 5 skills | 23,905 | 2026-09-26 | Acecow | 42 |  |
 | 88 | 10 | 88 | 0 | 0 | 0 | Tasks/Smolderin' Plateau | Tasks and merit shops | 8,520 | 2025-02-12 | Kiokurashi | 8 |  |
 | 86 | 6 | 59 | 0 | 27 | 1 | Colosseum/Whimsical | Colosseum | 6,273 | 2025-08-28 | Drakedragon | 7 |  |
@@ -365,7 +365,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 6 | 1 | 6 | 0 | 0 | 0 | Forbidden Traps | World 3 skills | 1,758 | 2026-03-06 | Rpgmakeracevx | 13 |  |
 | 6 | 2 | 3 | 0 | 3 | 0 | Grandfrogger | Dungeons | 492 | 2025-02-12 | Kiokurashi | 5 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | Prehistoric Traps | World 3 skills | 2,101 | 2026-03-06 | Rpgmakeracevx | 10 |  |
-| 6 | 1 | 6 | 0 | 0 | 0 | The Caverns/Underground Overgrowth | The Caverns (done in W2) | 12,279 | 2026-09-27 | BigCoight | 7 | done in W2 |
+| 6 | 1 | 6 | 0 | 0 | 0 | The Caverns/Underground Overgrowth | The Caverns (done in W2) | 12,283 | 2026-09-27 | BigCoight | 7 | done in W2 |
 | 6 | 1 | 6 | 0 | 0 | 0 | Valve Patented Circle Thingies | Item pages: enemies that drop them | 526 | 2025-07-07 | Rpgmakeracevx | 12 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | World Crystals | Items, cards and obols | 602 | 2026-03-19 | Crimsonfox | 1 |  |
 | 5 | 1 | 5 | 0 | 0 | 0 | Silkskin Traps | World 3 skills | 660 | 2025-07-07 | Rpgmakeracevx | 9 |  |
@@ -378,7 +378,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 4 | 1 | 4 | 0 | 0 | 0 | RNG Items (Purple) | Dungeons | 1,177 | 2025-03-10 | Kiokurashi | 0 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Steel Traps | World 3 skills | 981 | 2026-03-06 | Rpgmakeracevx | 22 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Storage | Items, cards and obols | 2,443 | 2026-09-20 | BigCoight | 5 |  |
-| 4 | 1 | 4 | 0 | 0 | 0 | The Caverns/Shallow Caverns | The Caverns (done in W2) | 8,812 | 2026-09-27 | BigCoight | 5 | done in W2 |
+| 4 | 1 | 4 | 0 | 0 | 0 | The Caverns/Shallow Caverns | The Caverns (done in W2) | 8,822 | 2026-09-27 | BigCoight | 5 | done in W2 |
 | 4 | 1 | 4 | 0 | 0 | 0 | Valentslime Card | Item pages: enemies that drop them | 318 | 2025-07-07 | Rpgmakeracevx | 6 |  |
 | 4 | 2 | 1 | 0 | 3 | 0 | Vengeful Grandfrogger | Dungeons | 444 | 2025-02-12 | Kiokurashi | 5 |  |
 | 3 | 1 | 3 | 0 | 0 | 0 | Dualhook Prongs | Item pages: enemies that drop them | 457 | 2025-07-07 | Rpgmakeracevx | 9 |  |
@@ -409,19 +409,19 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | `BubbleRepo` | 229 | 141 | 62% | names | 1 | 0 | 0 | 1 | Alchemy/High-IQ Cauldron (33), Alchemy/Kazam Cauldron (33), Alchemy/Power Cauldron (33), Alchemy/Quicc Cauldron (33) |
 | `UpgradeVaultRepo` | 90 | 90 | 100% | names | 0 | 0 | 0 | 0 | Upgrade Vault (90), Glimbo's Swap Meet (22) |
 | `StarSignRepo` | 81 | 81 | 100% | names | 0 | 0 | 0 | 0 | Star Signs (81), Character Creation (4) |
-| `QuestNameRepo` | 348 | 78 | 22% | words | not claimed |  |  | 0 | Quests/dialogue (78) |
 | `DreamChallengeRepo` | 77 | 77 | 100% | words | 0 | 0 | 0 | 0 | Equinox (77) |
+| `QuestNameRepo` | 348 | 77 | 22% | words | not claimed |  |  | 0 | Quests/dialogue (77) |
 | `SummonUpgradeRepo` | 81 | 76 | 94% | names | 4 | 0 | 0 | 0 | Summoning (76) |
 | `NinjaItemRepo` | 86 | 75 | 87% | names | 0 | 0 | 0 | 0 | Sneaking (75) |
 | `TaskDescriptionRepo` | 120 | 72 | 60% | names | 2 | 0 | 0 | 2 | Tasks/Blunder Hills (28), Tasks/Yum Yum Desert (20), Tasks/Frostbite Tundra (17), Tasks/Hyperion Nebula (5) |
 | `MealRepo` | 74 | 71 | 96% | names | 2 | 0 | 0 | 0 | Cooking (71) |
-| `ItemRepo` | 2323 | 64 | 3% | names | not claimed |  |  | 0 | Storage (43), Forging (7), World Crystals (7), Character Creation (4) |
 | `ExoticMarketRepo` | 60 | 60 | 100% | names | 0 | 0 | 0 | 0 | Farming (60) |
 | `TesseractUpgradeRepo` | 60 | 58 | 97% | names | 2 | 0 | 0 | 0 | Arcane Cultist (58) |
 | `ButtonTaskRepo` | 57 | 57 | 100% | words | 0 | 0 | 0 | 0 | The Button (57) |
 | `RiftMonsterRepo` | 60 | 57 | 95% | names | 3 | 0 | 0 | 0 | The Rift (57) |
 | `GrimoireUpgradeRepo` | 53 | 52 | 98% | names | 1 | 0 | 0 | 0 | Death Bringer (52) |
 | `ConstellationRepo` | 49 | 46 | 94% | words | 0 | 0 | 3 | 0 | Star Signs (46) |
+| `EventShopRepo` | 56 | 46 | 82% | names | 10 | 0 | 0 | 0 | Events/Shop (44), Events/Giftmas (15), Events/Valenslimes Day (15), Events/Anniversary (13) |
 | `JadeUpgradeRepo` | 47 | 45 | 96% | names | 2 | 0 | 0 | 0 | Sneaking (45), Farming (9) |
 | `DungeonItemRepo` | 48 | 43 | 90% | names | 0 | 0 | 0 | 0 | RNG Items (Grey) (19), RNG Items (Green) (11), RNG Items (Blue) (7), RNG Items (Purple) (4) |
 | `OccurrenceRepo` | 43 | 43 | 100% | names | 0 | 0 | 0 | 0 | Research (43) |
@@ -440,6 +440,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | `SigilRepo` | 24 | 24 | 100% | names | 0 | 0 | 0 | 0 | Alchemy (24) |
 | `ChipRepo` | 22 | 22 | 100% | names | 0 | 0 | 0 | 0 | Laboratory (22) |
 | `WeeklyActionRepo` | 22 | 22 | 100% | words | 0 | 0 | 0 | 0 | Weekly Battles (22) |
+| `ItemRepo` | 2323 | 21 | 1% | names | not claimed |  |  | 0 | Forging (7), World Crystals (7), Character Creation (4), Experience pearls (3) |
 | `WeeklyShopRepo` | 21 | 21 | 100% | names | 0 | 0 | 0 | 0 | Weekly Battles (21) |
 | `GuildTaskRepo` | 20 | 19 | 95% | names | 0 | 0 | 0 | 1 | Guilds (19) |
 | `PoppyUpgradeRepo` | 20 | 19 | 95% | names | 0 | 0 | 0 | 0 | Poppy the Kangaroo Mouse's Fish Pond (19) |
@@ -470,6 +471,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | `SeedInfoRepo` | 7 | 7 | 100% | names | 0 | 0 | 0 | 0 | Farming (7) |
 | `TrapBoxRepo` | 7 | 7 | 100% | words | 0 | 0 | 0 | 0 | Trapping (7) |
 | `AchievementRepo` | 268 | 6 | 2% | names | not claimed |  |  | 0 | Vendors (6) |
+| `SummoningBattleRepo` | 128 | 6 | 5% | names | not claimed |  |  | 0 | The Caverns/Underground Overgrowth (6) |
 | `CaptainBonusRepo` | 5 | 5 | 100% | words | 0 | 0 | 0 | 0 | Sailing (5) |
 | `GamingPaletteRepo` | 37 | 5 | 14% | names | not claimed |  |  | 0 | Gaming (5) |
 | `MarketInfoRepo` | 16 | 5 | 31% | names | not claimed |  |  | 0 | Farming (5), Farming/Market (5) |
@@ -478,7 +480,6 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | `CoralReefUpgradeRepo` | 6 | 4 | 67% | words | 0 | 0 | 2 | 0 | Coral Reef (4) |
 | `KeychainBonusRepo` | 25 | 3 | 12% | names | not claimed |  |  | 0 | Dungeons (3) |
 | `DetDropsRepo` | 826 | 2 | 0% | words | not claimed |  |  | 0 | Its a Girl Celebration (1), Valentslime Card (1) |
-| `GameClassRepo` | 29 | 1 | 3% | words | not claimed |  |  | 0 | Classes (1) |
 
 ### Absent from the page, per repository
 
@@ -488,6 +489,7 @@ Game rows named nowhere in the text of the articles holding the repository, each
 - `BubbleRepo` (1, by names): ROYAL RICHES (closest *of all kitchen*, 0.615)
 - `CompassUpgradeRepo` (2, by names): Stop Drop and Roll (closest *stone drop all*, 0.75); Grumblo's Guarantee (closest *be granted*, 0.571)
 - `EquipmentSetRepo` (1, by names): PREHISTORIC SET (closest *emperor geta*, 0.519)
+- `EventShopRepo` (10, by names): Coolral (closest *cooler*, 0.769); Legend Scroll (closest *legend*, 0.632); Noble Sluggo (closest *more slot*, 0.571); Doggie Sticker (closest *guy sticker*, 0.72); 6 Star Cardifiers (closest *6 star talent reset*, 0.611); Elegant Ribbons (closest *more ribbons*, 0.667); Fishmaxxing (closest *faster meaning*, 0.56); Dough Roller (closest *through other*, 0.64); Bejeweled Ladle (closest *related village*, 0.533); Boat Discount (closest *account*, 0.6)
 - `FlurboShopRepo` (4, by names): Mini Keychain (closest *animal keychain*, 0.786); Average Keychain (closest *animal keychain*, 0.71); Deluxe Keychain (closest *1 keychain*, 0.72); The Emperor King's Black Opal (closest *the emperors opal this*, 0.68)
 - `GrimoireUpgradeRepo` (1, by names): Ripped Page (closest *wiki page*, 0.6)
 - `IslandInfoRepo` (1, by names): Island 16 (closest *end 16*, 0.667)
@@ -730,11 +732,11 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 14 | Ticket Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 34 | Giftmas Shop | 1 | event data | events (W3) | 14 | 14 / 0 |  |  |
+| 1 | 34 | Giftmas Shop | 1 | Giftmas Shop | `EventShopRepo` | 14 | 14 / 0 | 12 | 2 |
 | 2 | 69 |  | 1 | event data | events (W3) | 23 | 23 / 0 |  |  |
 | 3 | 122 | Dig Locations | 2 | dig locations by date |  | 20 | 20 / 0 |  |  |
 | 4 | 180 | Dig Locations | 1 | event data | events (W3) | 6 | 6 / 0 |  |  |
-| 5 | 198 | Dig Locations | 1 | event data | events (W3) | 4 | 4 / 0 |  |  |
+| 5 | 198 | Dig Locations | 1 | Dig Locations | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
 | 6 | 213 | Dig Locations | 1 | event data | events (W3) | 33 | 33 / 0 |  |  |
 | 7 | 295 | Dig Locations | 1 | event data | events (W3) | 17 | 17 / 0 |  |  |
 | 8 | 352 | Dig Locations | 1 | event data | events (W3) | 6 | 6 / 0 |  |  |
@@ -795,7 +797,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 11 | 5th Year Ticket Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 31 |  | 1 | event data | events (W3) | 14 | 14 / 0 |  |  |
+| 1 | 31 |  | 1 |  | `EventShopRepo` | 14 | 14 / 0 | 13 | 2 |
 | 2 | 67 | Dig Locations | 2 | dig locations by date |  | 18 | 18 / 0 |  |  |
 | 3 | 128 | Dig Locations | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
 | 4 | 150 | Dig Locations | 1 | event data | events (W3) | 42 | 42 / 0 |  |  |
@@ -808,11 +810,11 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 9 |  | 1 | event data | events (W3) | 4 | 4 / 0 |  |  |
-| 1 | 23 |  | 1 | event data | events (W3) | 4 | 4 / 0 |  |  |
+| 0 | 9 |  | 1 |  | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
+| 1 | 23 |  | 1 |  | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
 | 2 | 39 |  | 1 | event data | events (W3) | 35 | 35 / 0 |  |  |
 | 3 | 123 |  | 1 | event data | events (W3) | 19 | 19 / 0 |  |  |
-| 4 | 181 |  | 1 | event data | events (W3) | 4 | 4 / 0 |  |  |
+| 4 | 181 |  | 1 |  | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
 | 5 | 196 |  | 1 | event data | events (W3) | 30 | 30 / 0 |  |  |
 | 6 | 278 |  | 1 | event data | events (W3) | 19 | 19 / 0 |  |  |
 | 7 | 337 |  | 1 | event data | events (W3) | 29 | 29 / 0 |  |  |
@@ -945,10 +947,10 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 15 | Bittersweet Bites Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 34 |  | 1 | event data | events (W3) | 14 | 14 / 0 |  |  |
+| 1 | 34 |  | 1 |  | `EventShopRepo` | 14 | 14 / 0 | 12 | 2 |
 | 2 | 70 | Dig Locations | 2 | dig locations by date |  | 11 | 11 / 0 |  |  |
 | 3 | 108 | Dig Locations | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 4 | 128 | Dig Locations | 1 | event data | events (W3) | 4 | 4 / 0 |  |  |
+| 4 | 128 | Dig Locations | 1 | Dig Locations | `EventShopRepo` | 4 | 4 / 0 | 3 | 1 |
 | 5 | 143 | Dig Locations | 1 | event data | events (W3) | 25 | 25 / 0 |  |  |
 | 6 | 218 | Dig Locations | 1 | event quests | event quests | 2 | 0 / Quest/row 2 |  |  |
 | 7 | 224 | Dig Locations | 1 | event data | events (W3) | 11 | 11 / 0 |  |  |
@@ -1234,7 +1236,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### The Caverns/Glowshroom Tunnels
 
-35,919 bytes; last edited 2026-09-27 by BigCoight; linked from 6 articles; in done in W2's scope.
+35,923 bytes; last edited 2026-09-27 by BigCoight; linked from 6 articles; in done in W2's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1301,7 +1303,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 5 | 294 | Mr Pigibank | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 2 | 0 |
 | 6 | 329 | Town Marble | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 1 | 0 |
 | 7 | 347 | Hamish | 1 | quest dialogue | `QuestNameRepo` | 3 | 3 / 0 | 3 | 0 |
-| 8 | 380 | Promotheus | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 5 | 0 |
+| 8 | 380 | Promotheus | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 4 | 0 |
 | 9 | 436 | Krunk | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 3 | 1 |
 | 10 | 474 | Mutton | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 4 | 0 |
 | 11 | 513 | Builder Bird | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 1 | 0 |
@@ -1693,7 +1695,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 |  | 1 | event data | events (W3) | 45 | 45 / 0 |  |  |
+| 0 | 3 |  | 1 |  | `EventShopRepo` | 45 | 45 / 0 | 44 | 1 |
 
 ### Coral Reef
 
@@ -1876,7 +1878,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 15 | Pots o' Gold Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 34 |  | 1 | event data | events (W3) | 14 | 14 / 0 |  |  |
+| 1 | 34 |  | 1 |  | `EventShopRepo` | 14 | 14 / 0 | 12 | 2 |
 | 2 | 70 | Dig Locations | 2 | dig locations by date |  | 11 | 11 / 0 |  |  |
 
 ### Keychains
@@ -1904,7 +1906,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 5 | 153 | Archer | 4 | class descriptions laid out by stage |  | 6 | 6 / 0 |  |  |
 | 6 | 205 | Mage | 4 | class descriptions laid out by stage |  | 6 | 6 / 0 |  |  |
 | 7 | 259 | Secret Class | 4 | class descriptions laid out by stage |  | 3 | 3 / 0 |  |  |
-| 8 | 301 | Class Paths | 1 | class paths | `GameClassRepo` | 7 | 7 / 0 | 1 | 6 |
+| 8 | 301 | Class Paths | 1 | class paths | `GameClassRepo` | 7 | 7 / 0 |  |  |
 | 9 | 329 | Datamined Classes (Spoilers!) | 1 | class paths | `GameClassRepo` | 1 | 1 / 0 |  |  |
 
 ### King Doot
@@ -2361,11 +2363,11 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### The Caverns/Underground Overgrowth
 
-12,279 bytes; last edited 2026-09-27 by BigCoight; linked from 7 articles; in done in W2's scope.
+12,283 bytes; last edited 2026-09-27 by BigCoight; linked from 7 articles; in done in W2's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 124 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 6 | 6 / 0 |  |  |
+| 0 | 124 | Underground Overgrowth | 1 | Underground Overgrowth | `SummoningBattleRepo` | 6 | 6 / 0 | 6 | 0 |
 
 ### Valve Patented Circle Thingies
 
@@ -2462,11 +2464,11 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 24 | Storage Chests | 1 | storage chests | `ItemRepo` | 4 | 4 / 0 | 43 | 3 |
+| 0 | 24 | Storage Chests | 1 | Storage Chests | `EventShopRepo` | 4 | 4 / 0 | 2 | 2 |
 
 ### The Caverns/Shallow Caverns
 
-8,812 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles; in done in W2's scope.
+8,822 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles; in done in W2's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |

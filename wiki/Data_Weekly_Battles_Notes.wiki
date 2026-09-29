@@ -1,0 +1,31 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Weekly Battles tables need that the game does not state. [[Module:WeeklyBattles]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>tasks</code>: row = the task's number (1 to 25); columns <code>task</code>, <code>description</code>
+* <code>attackActions</code>, <code>buffActions</code>, <code>miscActions</code>: row = the action's number in the game's list of all actions; column <code>action</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|tasks|18|description=Requires {{Numdisplay|100000}} [[Crabcake|Crabcakes]] Kills}}
+{{TableNote|tasks|20|description=Requires {{Numdisplay|100000}} [[Green Mushroom|Green Mushrooms]] Kills}}
+{{TableNote|tasks|21|description=Requires {{Numdisplay|100000}} [[Dedotated Ram|Rams]] Kills}}
+{{TableNote|tasks|22|description=Requires {{Numdisplay|100000}} [[Stiltmole|Stiltmoles]] Kills}}
+{{TableNote|tasks|24|description=Requires {{Numdisplay|100000}} [[Choccie|Choccies]] Kills}}
+|}

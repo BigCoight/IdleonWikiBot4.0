@@ -4,11 +4,15 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.research_posty_note import ResearchPostyNote
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
 
 #: The entry of `Research` holding each note's positions, one string per note
 #: split on `DELIMITER`, and the entry holding its text.
 POSITIONS, DELIMITER = 2, ","
 TEXTS = 6
+
+#: The record the facts pass writes the notes' Research levels under.
+FACT = "posty_notes"
 
 
 class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
@@ -39,12 +43,17 @@ class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
                 f"note where another is drawn"
             )
 
+        rule = code_fact(self, FACT)
         for index in range(min(len(texts), len(positions))):
+            level = None
+            if rule is not None and index < rule["most"]:
+                level = rule["levels_per_note"] * (index + 1)
             try:
                 note = ResearchPostyNote.from_row(
                     str(positions[index]).split(DELIMITER),
                     index=index,
                     description=texts[index],
+                    research_level=level,
                 )
             except ValueError as error:
                 self.version.problem(f"Research[{POSITIONS}][{index}]: {error}")

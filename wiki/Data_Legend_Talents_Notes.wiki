@@ -1,0 +1,34 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Legend Talents tables need that the game does not state. [[Module:LegendTalents]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>talents</code>: row = the talent's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>max</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|talents|Double Aint Enough|description="2x [[Statues|Statue]] and [[Food#Golden Food|Gold Food]] drops" now drop in bundles of (+1x per level)x instead!}}
+{{TableNote|talents|6 O'Clock Crystals|description=You know how you're guaranteed to spawn X [[Crystal Mobs]] every day? Well that'll be 21x higher with this talent!}}
+{{TableNote|talents|Big Sig Fig|description=All your [[Sigils]] in Alchemy level up (+1.50x per level)x faster than normal}}
+{{TableNote|talents|Reduced Jail Sentence|description=(+1.50x per level)x higher EXP gain for both [[Laboratory]] and [[Divinity]]}}
+{{TableNote|talents|Purebred Eggs|description=The [[Breeding#Egg Rarity|chance for eggs in Breeding to rank up]], which remember gives higher pet power, is 10x higher than normal!}}
+{{TableNote|talents|Opa Opal Style|description=[[The Caverns#Camp|Villagers at the Hole]] in World 5 gain (+100 per level)x more EXP}}
+{{TableNote|talents|Best Story Ever Told|description=(+0.50x per level)x higher Reward Multi for all [[The Caverns#The Caverns|Monument Stories]] in the W5 caverns. Also, reward multi's build up for an extra +(50 per level) hours!}}
+{{TableNote|talents|The Charms got Rizz|description=All of your [[Sneaking#Charms|Gold Charms]] in Sneaking give (+25 per level)x higher bonuses}}
+{{TableNote|talents|Whats in your Jar?|description=(+0.20x per level)x higher bonuses from all of your [[The Caverns/Underground Overgrowth#Underground Overgrowth|Jar Collectibles]] in Cavern 11}}
+|}

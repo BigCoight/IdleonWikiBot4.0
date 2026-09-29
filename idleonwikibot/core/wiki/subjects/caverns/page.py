@@ -26,7 +26,9 @@ def caverns_data(source: Source, version: str) -> DataPage:
     - ``measurements``, ``studies``, ``sediments``: the villagers' own tables;
     - ``schematics``, ``majiks``, ``fountain``, ``cove``: the shops;
     - ``monuments``, ``braveryLines``, ``amplifiers``;
-    - ``harp``, ``lamp``, ``jars``, ``gambit``, ``bellMethods``: the buff caverns.
+    - ``justiceCases``: every case the Justice monument can bring;
+    - ``harp``, ``lamp``, ``jars``, ``gambit``, ``bellActions``, ``bellMethods``:
+      the buff caverns.
     """
     villagers, layers = villager_rows(), layer_rows()
     payload = {
@@ -52,10 +54,12 @@ def caverns_data(source: Source, version: str) -> DataPage:
         "monuments": monuments.monument_rows(source),
         "braveryLines": monuments.bravery_lines(source),
         "amplifiers": monuments.amplifier_rows(source),
+        "justiceCases": monuments.justice_case_rows(source),
         "harp": buff_caverns.harp_rows(source),
         "lamp": buff_caverns.lamp_rows(source),
         "jars": buff_caverns.jar_rows(source),
         "gambit": buff_caverns.gambit_rows(source),
+        "bellActions": buff_caverns.bell_action_rows(source),
         "bellMethods": buff_caverns.bell_method_rows(source),
     }
     return DataPage(

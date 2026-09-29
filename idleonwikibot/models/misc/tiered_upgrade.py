@@ -98,13 +98,13 @@ class ArmoryUpgrade(TieredUpgrade):
 
 
 class GrimoireUpgrade(TieredUpgrade):
-    """`GrimoireUpg`'s rows, whose three spare columns nobody has answered.
+    """`GrimoireUpg`'s rows, whose column 3 is the bone each upgrade costs.
 
-    **The developer's notes do not cover this table.** Its columns 3, 7 and 8
-    hold what `ArcaneUpg`'s do -- four values, then `0` throughout -- and that
-    is a shape, not an answer: the same three columns are a cost type in one
-    table and filler in another, so reading this one off its neighbour is the
-    invented name the whole exercise refuses. They stay on the developer list.
+    **The developer's notes do not cover this table.** Column 3 is answered by
+    the game's code: buying an upgrade takes its cost from the account slot
+    ``330 + GrimoireUpg[t][3]``, the count of one of the four bones (items
+    ``Bone0`` to ``Bone3``). Columns 7 and 8 are `0` throughout and stay on the
+    developer list.
     """
 
     #: Which bone the upgrade is paid in: the cost comes out of `OptionsListAccount[330
@@ -133,6 +133,18 @@ class VaultUpgrade(TieredUpgrade):
     filler_3: Numeric = at(8)
     #: `_` where the game has nothing to say, which becomes empty.
     description_2: DisplayText = at(10)
+    #: The Vault Mastery upgrade (its position) whose bonus multiplies this
+    #: one's; ``None`` for an upgrade no Mastery boosts. From the game's code
+    #: (``core.extract.upgrade_vault_rules``), as are the fields below.
+    mastery: Count | None = None
+    #: ``[per level, past level]`` pairs: the bonus gains ``per level`` more for
+    #: each level past ``past level``.
+    extra_levels: list[list[float]] | None = None
+    #: ``[levels, divisor]``: the bonus is also multiplied by
+    #: ``1 + floor(level / levels) / divisor``.
+    every_levels: list[float] | None = None
+    #: What the game multiplies this upgrade's cost by for its position.
+    cost_multiplier: Numeric | None = None
 
     class Meta:
         width = 11

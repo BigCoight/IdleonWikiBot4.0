@@ -1,0 +1,28 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Multi Meritocracy tables need that the game does not state. [[Module:MultiMeritocracy]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>bonuses</code>: row = the bonus's number (1 to 27); columns <code>image</code>, <code>buff</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|bonuses|14|buff=All material costs for upgrading [[Stamps]] Max LV are 2x lower}}
+{{TableNote|bonuses|15|buff=You're guaranteed 2x more [[Crystal Monster|Crystal Mobs]] than normal to start each day}}
+{{TableNote|bonuses|26|buff=All of your [[Statues|Statue]] give 1.5x higher bonuses than normal}}
+|}

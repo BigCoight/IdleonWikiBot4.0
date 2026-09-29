@@ -1,0 +1,100 @@
+"""Summoning's stones: their opponents and bosses."""
+
+from __future__ import annotations
+
+import re
+
+from idleonwikibot.models.world6.summoning_stone import SummoningStone
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
+from idleonwikibot.repos.world6.summoning_battle_repo import NAME, NO_OPPONENT
+
+#: The record the facts pass writes the stones' choice of opponent under.
+FACT = "summoning_stones"
+
+#: `SummonEnemies`: the opponent ids, and each boss's base damage and HP.
+ENEMY_ID, BOSS_DAMAGE, BOSS_HP = 0, 13, 14
+
+#: The stone walking on from its first opponent (the White stone), and the boss mode.
+FIRST_STONE, BOSS_MODE = "0", "11"
+
+
+class SummoningStoneRepo(Repository[SummoningStone]):
+    """One row per boss in ``SummonEnemies[14]``, keyed by the stone.
+
+    Stone 0's opponents are its first one and the ids after it that share its
+    stem; stone ``k``'s are ``DeathNoteMobs[k - offset]`` found in
+    ``SummonEnemies[0]``. A position named ``_`` holds no opponent (as
+    `SummoningBattleRepo` reads it); a Deathnote monster with no opponent is
+    reported and left out. Without the code fact the stones have no opponents and no boss
+    position, and keep their boss figures.
+    """
+
+    sections = ("SummonEnemies", "DeathNoteMobs")
+    category = "Worlds/6"
+
+    #: The `SummonEnemies` positions that hold an opponent.
+    _fields: set[int]
+
+    def build(self) -> None:
+        enemies = self.section("SummonEnemies")
+        deathnote = self.section("DeathNoteMobs")
+        if len(enemies) <= BOSS_HP:
+            self.version.problem(
+                f"SummonEnemies has {len(enemies)} sub-lists; the bosses need {BOSS_HP + 1}"
+            )
+            return
+        ids = list(enemies[ENEMY_ID])
+        names = list(enemies[NAME])
+        self._fields = {at for at, name in enumerate(names) if name != NO_OPPONENT}
+        found = code_fact(self, FACT)
+        first = dict(found.get("first_opponent") or {}) if found is not None else {}
+        offset = found.get("deathnote_offset") if found is not None else None
+        boss_first = ids.index(first[BOSS_MODE]) if first.get(BOSS_MODE) in ids else None
+        for stone in range(len(enemies[BOSS_HP])):
+            try:
+                row = SummoningStone(
+                    stone=stone,
+                    opponents=self._opponents(stone, ids, first, offset, deathnote),
+                    boss=boss_first + stone if boss_first is not None else None,
+                    boss_damage=enemies[BOSS_DAMAGE][stone]
+                    if stone < len(enemies[BOSS_DAMAGE])
+                    else None,
+                    boss_hp=enemies[BOSS_HP][stone],
+                )
+            except ValueError as error:
+                self.version.problem(f"Summoning stone {stone}: {error}")
+                continue
+            self.add(str(stone), row)
+
+    def _opponents(
+        self,
+        stone: int,
+        ids: list[str],
+        first: dict[str, str],
+        offset: object,
+        deathnote: list[list[str]],
+    ) -> list[int]:
+        if stone == int(FIRST_STONE):
+            start = first.get(FIRST_STONE)
+            if start not in ids:
+                return []
+            stem = re.sub(r"\d+$", "", start)
+            at = ids.index(start)
+            out = []
+            while at < len(ids) and re.sub(r"\d+$", "", ids[at]) == stem:
+                if at in self._fields:
+                    out.append(at)
+                at += 1
+            return out
+        if not isinstance(offset, int) or not 0 <= stone - offset < len(deathnote):
+            return []
+        out = []
+        for monster in deathnote[stone - offset]:
+            if monster in ids and ids.index(monster) in self._fields:
+                out.append(ids.index(monster))
+            else:
+                self.version.problem(
+                    f"Summoning stone {stone}: {monster} is in DeathNoteMobs and fields no opponent"
+                )
+        return out

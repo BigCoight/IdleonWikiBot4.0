@@ -1,0 +1,32 @@
+"""The rules the Tesseract screen fills five upgrade texts from."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count, Numeric
+
+
+class TesseractRules(Model):
+    """Constants of ``_customBlock_ArcaneType`` and the Tesseract screen (``core.extract.tesseract_rules``).
+
+    The Prisma Bubble drops 1 in ``prisma_base``, each bubble found
+    ``prisma_growth`` times rarer; Prisma Bubbles multiply by
+    ``prisma_mult_base`` plus the upgrade's bonus, at most ``prisma_mult_cap``;
+    an Arcane Crystal charges in ``charge_start`` kills less the bonus (counted
+    to ``charge_bonus_cap``), never fewer than ``charge_floor``; Tenteyecle's
+    chance is capped by talent ``tenteyecle_talent``; Seraph Cosmos multiplies
+    by ``cosmos_base`` plus the bonus.
+    """
+
+    prisma_base: Numeric
+    prisma_growth: Numeric
+    prisma_mult_base: Numeric
+    prisma_mult_cap: Numeric
+    charge_start: Numeric
+    charge_floor: Numeric
+    charge_bonus_cap: Numeric
+    tenteyecle_talent: Count
+    cosmos_base: Numeric
+
+    def render(self) -> str:
+        return f"prisma 1 in {self.prisma_base}"

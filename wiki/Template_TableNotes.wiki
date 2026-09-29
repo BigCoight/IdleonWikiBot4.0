@@ -1,0 +1,32 @@
+<includeonly>{{MessageBox
+| class = info
+| label = DATA
+| title = The tables on this {{PageType}} are drawn from game data.
+| content = IdleonWikiBot writes them from the game's own files, so an edit to a table here does not stay. Links, notes and wording the game does not give are kept on {{#invoke:TableNotes|pages}} how to add a note.
+}}</includeonly><noinclude>
+Says, at the top of an article, that its tables are drawn from game data and
+which notes page holds the wiki's own facts about them.
+
+IdleonWikiBot publishes the game's data to a `Module:X/data.json` page and a
+module draws the article's tables from it. Anything the game does not say (a
+link, a remark, a tidier wording) is kept by editors on a `Data:X Notes` page,
+which the module reads. This box points editors there.
+
+=== Usage ===
+At the very top of the article:
+<pre>{{TableNotes|Skill Mastery}}
+{{TableNotes|Skill Mastery|Sailing}}
+{{TableNotes|Skill Mastery|Sailing|Caverns|Spelunking}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The notes page's name without <code>Data:</code> and <code>Notes</code>: <code>Skill Mastery</code> for [[Data:Skill Mastery Notes]]. Required.
+|-
+| <code>2</code>, <code>3</code>, … || Further notes pages, one name each, as many as the article's tables read. [[Module:TableNotes]] joins them.
+|}
+
+=== Example ===
+{{TableNotes|Skill Mastery|Sailing}}
+</noinclude>

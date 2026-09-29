@@ -1,0 +1,53 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Sneaking tables need that the game does not state. [[Module:Sneaking]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>floors</code>: row = the floor's number (1 to 12); columns <code>floor</code>, <code>boss</code>, <code>loot</code>, <code>stealth</code>, <code>door</code>, <code>coins</code>, <code>exp</code>
+* <code>untie</code>: row = the character's number (2 to 12); columns <code>character</code>, <code>floor</code>
+* <code>upgrades</code>: row = the upgrade's name; columns <code>upgrade</code>, <code>bonus</code>, <code>cost</code>
+* <code>emporium</code>: row = the Jade Emporium upgrade's name; columns <code>bonus</code>, <code>description</code>, <code>price</code>, <code>note</code>
+* <code>scientist</code> (on [[Farming]]): row = the Science upgrade's name; columns <code>image</code>, <code>name</code>, <code>bonus</code>
+* <code>helmets</code>: row = the helmet's name; columns <code>name</code>, <code>drop</code>, <code>source</code>
+* <code>weapons</code>: row = the weapon's or glove's name; columns <code>item</code>, <code>base</code>, <code>drop</code>, <code>source</code>
+* <code>gems</code>: row = the gemstone's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>
+* <code>symbols</code>: row = the symbol's name; columns <code>item</code>, <code>bonus</code>
+* <code>pristine</code>: row = the pristine charm's name; columns <code>charm</code>, <code>bonus</code>
+* <code>charms</code>: row = the charm's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|emporium|MSA Expander I|note=[[Automation Arm|MSA]] now gives +1% [[Farming]] EXP bonus per 10 total Waves.}}
+{{TableNote|emporium|Level Exemption|note=Under-Leveled Bonus Reduction can be found in Stamps, when your character's skill level lower than stamp's and their bonus will be reduced to match it. This upgrade removes it.}}
+{{TableNote|emporium|The Artifact Matrix|note=Adds {{Icons|Artifact Attraction Lab Bonus|text=Artifact Attraction Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|Crop Depot Scientist|note=Adds new NPC near [[Farming|Farming Shop]], where you can see all found Crops and Bonuses per each of them.}}
+{{TableNote|emporium|Gold Food Beanstalk|note=Bonuses are passive. Game calculates 10,000x Amount of [[Food#Golden_Food|Golden Food]]'s Bonus with all your upgardes and etc. Once they've been added to Beanstalk you can still equip them and get additional bonus.}}
+{{TableNote|emporium|MSA Expander II|note=[[Automation Arm|MSA]] now gives +1% Jade Coin Gain bonus per 10 total Waves.}}
+{{TableNote|emporium|Revenge of the Pickle|description=Adds a new boss page to the left of World 1 in [[Death Note]]. Each {{ItemDisplay|BoneJoePickle}} in your inventory counts as +1 Boss Deathnote Kill!|note=Each BoneJoePickle in your inventory ('''not in storage''') multiplies Miniboss HP by 1.10x and adds additional kill to Deathnote. For example, you have 23 {{ItemDisplay|BoneJoePickle}}, that way Miniboss HP gonna be ~9x and 24 Kills to Deathnote for this Miniboss.}}
+{{TableNote|emporium|The Slab Matrix|note=Adds {{Icons|Slab_Sovereignty_Lab_Bonus|text=Slab Sovereignty Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|MSA Expander III|note=[[Automation Arm|MSA]] now gives +1% All [[Summoning|Essence]] Gain bonus per 10 total Waves.}}
+{{TableNote|emporium|Supersized Gold Beanstacking|note=Must add the 10,000 stack of gold food to the beanstalk before it can be supersized.}}
+{{TableNote|emporium|Deal Sweetening|description=Earn +25% more [[File:FarmCropBean.png|20px|link=]] Magic Beans from the mysterious [[Legumulyte]] bean merchant found in the [[Worlds#Troll Broodnest|Troll Broodnest]] map.}}
+{{TableNote|emporium|The Spirit Matrix|note=Adds {{Icons|Spiritual Growth_Lab_Bonus|text=Spiritual Growth Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|The Crop Matrix|note=Adds {{Icons|Depot Studies PhD_Lab_Bonus|text=Depot Studies PhD Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|Sovereign Artifacts|note=Sovereign Form quadruples Artifacts' Bonuses.}}
+{{TableNote|emporium|New Critter|note=Unlocks {{ItemDisplay|Tottoise}} and {{ItemDisplay|Tuttle}} to trap; located in [[Worlds#Bamboo Laboredge|Bamboo Laboredge]] map.}}
+{{TableNote|emporium|Brighter Lighthouse Bulb|note=Adds {{Icons|The Onyx Lantern|text=The Onyx Lantern}}, {{Icons|The Shim Lantern|text=The Shim Lantern}} and {{Icons|The Winz Lantern|text=The Winz Lantern}} to last, The Edge, island in [[Sailing]].}}
+{{TableNote|emporium|Laboratory Bling|note=Adds {{Icons|Console Jewel Pure Opal Rhinestone|text=Pure Opal Rhinestone}}, {{Icons|Console Jewel Pure Opal Navette|text=Pure Opal Navette}} and {{Icons|Console Jewel Pure Opal Rhombol|text=Pure Opal Rhombol Jewels}} to [[Laboratory#Jewels|Jewel Spinner]].}}
+{{TableNote|emporium|New Bribes|note=Unlocks new set of [[Stamps#Bribes|Bribes]].}}
+|}

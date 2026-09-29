@@ -12,6 +12,7 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
+from idleonwikibot.repos.world5.hole.bell_action_repo import BellActionRepo
 from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
@@ -144,6 +145,14 @@ def gambit_rows(source: Source) -> list[dict[str, Any]]:
             "note": "" if one.note is None else said(game(one.note)),
         }
         for one in source.repo(GambitBonusRepo).as_list
+    ]
+
+
+def bell_action_rows(source: Source) -> list[dict[str, Any]]:
+    """The Bell's four actions, in the game's order: name and what it does."""
+    return [
+        {"action": one.index, "name": said(game(one.name)), "text": said(game(one.description))}
+        for _key, one in sorted(source.repo(BellActionRepo).items(), key=lambda item: item[1].index)
     ]
 
 

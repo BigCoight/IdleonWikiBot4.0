@@ -1,0 +1,107 @@
+"""World 6's data pages (batch 5 of W6): each built from its repositories on build 1.22."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import farming, sneaking, summoning
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
+
+BUILDERS = [
+    farming.farming_data,
+    sneaking.sneaking_data,
+    summoning.summoning_data,
+]
+
+
+@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
+def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
+    assert data_pages.BUILDERS.count(builder) == 1
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    payload: dict[str, Any] = json.loads(
+        builder(Source.for_version(version), "1.22").text
+    )
+    return payload
+
+
+def test_build_122_holds_the_rows_the_wiki_tables_draw(
+    extracted: Callable[[str], Version],
+) -> None:
+    version = extracted("1.22")
+    farm = _page(farming.farming_data, version)
+    assert [len(farm[k]) for k in ("seeds", "landRanks", "stickers")] == [7, 20, 7]
+    # The Medal Seed grows crops 230 to 329.
+    assert farm["seeds"][-1]["crops"] == 100
+    assert farm["seeds"][0]["evolve"] == pytest.approx(0.3)
+
+
+def test_sneaking_on_build_122(extracted: Callable[[str], Version]) -> None:
+    version = extracted("1.22")
+    page = _page(sneaking.sneaking_data, version)
+    # A charm runs from its base to twice its growth (the game's ItemStat); a
+    # gemstone's label is the collection's own.
+    log = next(one for one in page["charms"] if one["name"] == "Ninja Log")
+    assert (log["low"], log["high"]) == (8, 26)
+    assert page["gems"][0]["text"] == "{}% Stealth @ for all Ninjas"
+    assert [
+        len(page[k]) for k in ("twins", "upgrades", "emporium", "hats", "hands", "charms")
+    ] == [12, 28, 47, 15, 12, 25]
+    # The Emporium's order, not JadeUpg's: Quick Ref Access, then MSA Expander I.
+    assert [one["name"] for one in page["emporium"][:2]] == [
+        "Quick Ref Access",
+        "MSA Expander I",
+    ]
+    straw = next(one for one in page["hats"] if one["name"] == "Straw Hat")
+    assert straw["drops"] == [{"floor": 1, "chance": 0.1}, {"floor": 2, "chance": 0.05}]
+    # A symbol's column 3 multiplies the slot's base chance: 1x, 5x, 20x.
+    assert [one["chance"] for one in page["symbols"]] == [1, 5, 20]
+    # hand_kind: 1 the nunchaku, 2 the kunai, 0 the gloves.
+    assert sorted(one["hand"] for one in page["hands"]) == [0] * 3 + [1] * 5 + [2] * 4
+
+
+def test_the_emporium_order_names_every_place(
+    extracted: Callable[[str], Version],
+) -> None:
+    slots = JadeEmporiumOrderRepo.load(extracted("1.22")).as_list
+    assert len(slots) == 50
+    # The three UNDER_CONSTRUCTION rows keep their places, unnamed.
+    assert [slot.upgrade_index for slot in slots if slot.upgrade is None] == [47, 48, 49]
+
+
+def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
+    upgrades = _page(summoning.summoning_data, extracted("1.22"))["upgrades"]
+    # The board draws three cost cuts as discounts (the game's code says which).
+    assert sorted(one["name"] for one in upgrades if one["discount"]) == [
+        "Cost Crashing", "Cost Deflation", "Sell Sell Sell"]
+    # 82: the keyed view holds 81, the second Another Slot sharing its key.
+    assert len(upgrades) == 82
+    # Two colours each have an upgrade named Another Slot; both are kept.
+    assert sorted(one["colour"] for one in upgrades if one["name"] == "Another Slot") == [
+        2,
+        3,
+    ]
+    # 9999 is the game's "no highest level".
+    champ = next(one for one in upgrades if one["name"] == "White Essence Champ")
+    assert champ["maxLevel"] is None
+
+
+def test_summoning_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
+    page = _page(summoning.summoning_data, extracted("1.22"))
+    at = {one["at"]: one for one in page["battles"]}
+    white = next(one for one in page["stones"] if one["stone"] == 0)
+    first = at[white["opponents"][0]]
+    assert (first["name"], first["enemy"], first["bonus"], first["bonusQty"]) == (
+        "Pablo and his Plump Piggies",
+        "Mr Pig",
+        1,
+        8.0,
+    )

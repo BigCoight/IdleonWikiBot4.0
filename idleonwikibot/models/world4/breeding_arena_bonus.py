@@ -20,6 +20,9 @@ class BreedingArenaBonus(Model):
 
     rank: Count
     description: DisplayText
+    #: The Arena round that unlocks it: entry ``rank`` of the ``RANDOlist``
+    #: list ``round_for_pet_unlock_bonus``, which the screen draws as "ROUND n".
+    round: Count | None = None
 
     class Meta:
         match_on = "rank"

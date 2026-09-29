@@ -1,0 +1,34 @@
+<noinclude>
+An editor's note on a row of the task board's tables, kept on
+[[Data:Tasks Notes]].
+
+'''This is the editable half of the arrangement.''' IdleonWikiBot publishes what
+the game says (every task's tiers, rewards and thresholds, the daily tasks, the
+merit shops) to [[Module:Tasks/data.json]]. Anything the game does not say
+belongs here.
+
+This template stores nothing. [[Module:Tasks]] reads the notes page's text
+through [[Module:Notes]], so saving the notes page updates every table that
+draws the row.
+
+=== Usage ===
+<pre>{{TasksNote|Blunder Hills|Faceless Deathmachine|1|note=Kill 2,000 Monsters}}
+{{TasksNote|Blunder Hills|Merit Shop|2|image=Blunder Hills Merit Shop 2|note=+2% Respawn Per Purchase}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The world, as its Tasks page is named. Required.
+|-
+| <code>2</code> || The task's name as the game spells it, a daily task's name, or <code>Merit Shop</code>. Required.
+|-
+| <code>3</code> || The tier (1 to 10); <code>1</code> for a daily task; the purchase's place in the shop. Required.
+|-
+| <code>note</code> || The Notes cell.
+|-
+| <code>image</code> || Merit Shop only: the purchase's picture, its file name without <code>.png</code>.
+|}
+</noinclude><includeonly>
+|-
+| {{{1|}}} || {{{2|}}} || {{{3|}}} || {{{note|}}} || {{{image|}}}</includeonly>

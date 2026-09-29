@@ -1,0 +1,83 @@
+"""World 7's data pages (batch 4 of W6): each built from its repositories on build 1.22."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import (
+    bubba,
+    clamworks,
+    coral_reef,
+    legend_talents,
+    minehead,
+    orion,
+    poppy,
+    research,
+    zenith_market,
+)
+from idleonwikibot.repos.version import Version
+
+BUILDERS = [
+    bubba.bubba_data,
+    poppy.poppy_data,
+    orion.orion_data,
+    minehead.minehead_data,
+    coral_reef.coral_reef_data,
+    legend_talents.legend_talents_data,
+    zenith_market.zenith_market_data,
+    clamworks.clamworks_data,
+    research.research_data,
+]
+
+
+@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
+def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
+    assert data_pages.BUILDERS.count(builder) == 1
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    payload: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    return payload
+
+
+def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str], Version]) -> None:
+    version = extracted("1.22")
+    seal = _page(bubba.bubba_data, version)
+    assert [len(seal[k]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
+    # The upgrades the screen draws a discount for, from the game's code.
+    assert seal["fills"]["discounts"] == [4, 18, 26]
+    pond = _page(poppy.poppy_data, version)
+    assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
+    owl = _page(orion.orion_data, version)
+    assert len(owl["upgrades"]) == 9
+    # The screen's own per-level fills, and its restart base.
+    assert [one["fillPerLevel"] for one in owl["upgrades"][:4]] == [1, 0, 5, 10]
+    assert (owl["discountPerLevel"], owl["restartBase"]) == (10, 3)
+    # The bonuses and the rewards are the code's: the live tables' figures.
+    assert [(one["text"], one["amount"]) for one in owl["bonuses"]][:2] == [("+{% Class XP", 5), ("+{ Base DMG", 10)]
+    assert [one["amount"] for one in pond["bonuses"]] == [3, 3, 5, 2, 2, 0.5, 3]
+    assert (len(owl["megas"]), len(pond["megas"])) == (10, 12)
+    assert owl["megas"][0]["name"] == "Maple Megafeather"
+    assert (owl["megas"][-1]["repeatFirst"], owl["megas"][-1]["repeatStep"]) == (6, 0.5)
+    assert (pond["megas"][-1]["repeatFirst"], pond["megas"][-1]["repeatStep"]) == (3.5, 0.25)
+    mine = _page(minehead.minehead_data, version)["upgrades"]
+    assert len(mine) == 30
+    # The Research level each upgrade needs is the game's UpgLvREQ.
+    assert [one["research"] for one in mine[:4]] == [1, 4, 7, 11]
+    reef = _page(coral_reef.coral_reef_data, version)
+    # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
+    assert reef["fish"][0]["pow"] == 5000
+    talents = _page(legend_talents.legend_talents_data, version)["talents"]
+    assert len(talents) == 40
+    # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
+    assert [one["name"] for one in talents[:2]] == ["Super Talent Points", "Super Duper Talents"]
+    assert len(_page(zenith_market.zenith_market_data, version)["purchases"]) == 11
+    assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
+    lab = _page(research.research_data, version)
+    assert [len(lab[k]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]

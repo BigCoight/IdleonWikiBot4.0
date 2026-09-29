@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.orion_bonus import OrionBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
 
 #: The `Owlz` column the side panels draw from.
 PANEL = 4
@@ -13,6 +14,9 @@ PANEL = 4
 #: the game's `OwlBonuses` rule computes, in order.
 ORION_BONUS_ROWS = range(1, 7)
 
+
+#: The record the facts pass writes the bonuses' amounts under.
+AMOUNTS = "orion_poppy_bonuses"
 
 class OrionBonusRepo(Repository[OrionBonus]):
     """`Owlz` column 4 at rows 1 to 6, keyed by the bonus's position from 0.
@@ -27,9 +31,15 @@ class OrionBonusRepo(Repository[OrionBonus]):
 
     def build(self) -> None:
         rows = self.section()
+        found = code_fact(self, AMOUNTS)
+        amounts = list((found or {}).get("orion", {}).get("bases") or [])
         for index, row_at in enumerate(ORION_BONUS_ROWS):
             try:
-                bonus = OrionBonus(index=index, bonus=rows[row_at][PANEL])
+                bonus = OrionBonus(
+                    index=index,
+                    bonus=rows[row_at][PANEL],
+                    amount=amounts[index] if index < len(amounts) else None,
+                )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Owlz row {row_at}: {error}")
                 continue

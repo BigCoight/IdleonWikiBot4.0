@@ -1,0 +1,433 @@
+-- Draws the cauldrons' bubbles from the data IdleonWikiBot publishes.
+--
+-- The data lives at Module:Alchemy/data.json and is written by the bot from the
+-- game's own lists. Do not edit that page: the next run replaces it. This
+-- module is safe to edit -- it is presentation. The wiki's own facts live on
+-- Data:Alchemy Notes (see Template:TableNote).
+--
+-- p.bubbles     one cauldron's bubbles (cauldron=Power Cauldron ... Kazam Cauldron)
+--               as {{Bubble}} cards, which calculate a bubble's bonus and cost;
+--               raw=1 returns the calls unexpanded
+-- p.quickLook   one cauldron's bubbles at a glance: picture, name, materials, bonus
+-- p.charge      what a cauldron's next bubble needs, by bubbles unlocked
+-- p.shop        one Liquid Shop's purchases (shop=1 or 2)
+-- p.shopCosts   one purchase's price as it is bought again (item=<name>,
+--               count=<purchases>; group=1 joins purchases of one price)
+-- p.shopOdds    what a random purchase gives, and the chance of each (item=<name>)
+-- p.vials       the vials: the item that finds each, the roll it needs, its
+--               liquid and bonus (an item's use in a vial is on the item's page)
+-- p.vialLevels  what each vial level takes
+-- p.sigils      the sigils: charge needed and bonus at each level
+-- p.gift        the Level Up Gift's drops
+
+local data = mw.loadJsonData('Module:Alchemy/data.json')
+local T = require('Module:GameTable')
+
+local p = {}
+local notes
+
+local function reader()
+    notes = notes or T.notes('Data:Alchemy Notes')
+    return notes
+end
+
+-- The liquids by the game's number.
+local LIQUIDS = { 'Water Droplets', 'Liquid Nitrogen', 'Trench Seawater', 'Toxic Mercury' }
+
+-- The card's parameters, in the order the calls write them. A TableNote argument
+-- named after one replaces it.
+local PARAMS = { 'number', 'name', 'bonus', 'material1', 'icon1', 'spice1', 'material2', 'matType', 'baseCost',
+    'x1', 'x2', 'func', 'notes' }
+
+local function figure(value)
+    return value and string.format('%.10g', value) or ''
+end
+
+-- The territory a spice is foraged from, by the spice's number (territory i
+-- forages spice i): its name is the wiki's, on Breeding's notes page.
+local function territory(id)
+    local breeding = mw.loadJsonData('Module:Breeding/data.json')
+    local one = breeding.territories[(tonumber(id) or -1) + 1]
+    if not one then return nil end
+    return (T.notes('Data:Breeding Notes').get('territories', one.group) or {}).territory
+end
+
+-- The card's first material and its matType: an item by name, bits (2), a
+-- crop by the game's picture (FarmCrop<id>), a spice by its territory, a
+-- sailing treasure, Jade or a summoning essence by the wiki's icon.
+local function first(need, values)
+    if need.kind == 'Liquid' then
+        values.material1 = LIQUIDS[tonumber(need.id)]
+        return '1'
+    elseif need.kind == 'Item' and need.id == 'Bits' then
+        values.material1 = need.name
+        return '2'
+    elseif need.kind == 'Item' and need.name == 'Not Yet' then
+        -- The game's name for a material it has not chosen: shown by its id.
+        values.icon1 = need.id
+    elseif need.kind == 'Item' then
+        values.material1 = need.name or need.id
+    elseif need.kind == 'Crop' then
+        values.icon1 = 'FarmCrop' .. string.format('%.0f', tonumber(need.id))
+    elseif need.kind == 'Spice' then
+        values.spice1 = territory(need.id)
+    elseif need.kind == 'SailTreasure' then
+        values.icon1 = 'Sailing Treasure ' .. need.id
+    elseif need.kind == 'Jade' then
+        values.icon1 = 'Jade Coin'
+    elseif need.kind == 'Summon' then
+        values.icon1 = 'Summoning Item ' .. string.format('%.0f', tonumber(need.id) + 1)
+    end
+    return '0'
+end
+
+-- A liquid amount as the wiki's {{Liquid}} draws it.
+local function liquid(amount, which)
+    return T.amount(amount) .. ' {{Liquid|' .. string.format('%.0f', which) .. '}}'
+end
+
+function p.charge(frame)
+    local rows = {}
+    for at, need in ipairs(data.charge) do
+        rows[#rows + 1] = { key = tostring(at - 1), cells = { unlocked = tostring(at - 1), need = T.amount(need) } }
+    end
+    return T.draw(frame, { name = 'charge', class = 'wikitable mw-collapsible', caption = frame.args.caption,
+        perRow = tonumber(frame.args.perRow) or 5,
+        columns = { { id = 'unlocked', head = 'Unlocked' }, { id = 'need', head = 'Charge needed' } }, rows = rows })
+end
+
+-- The shop's purchases are nine to a shop, in the game's order.
+local PER_SHOP = 9
+
+-- Purchase n (from 1) is drawn by the game as aShopItems<n - 1>: the wiki's
+-- file of that picture, by n. The game leaves the Empty Space purchases blank.
+local SHOP_FILES = { 'Mediocre Obols', 'Weak Upg Stone', 'Distilled Water (shop)', 'One Measly Gem', 'Star Book',
+    'Exp Balloon', 'Small Donation', 'Decent Obols', 'Talent Point', 'Grand Obols', 'Bargain Tag',
+    'Dense Water (shop)', 'A Pair of Gems', false, false, false, false, 'Talent Point 2' }
+
+function p.shop(frame)
+    local which = tonumber(frame.args.shop) or 1
+    local rows = {}
+    for _, one in ipairs(data.shop) do
+        if math.floor(one.index / PER_SHOP) + 1 == which then
+            local costs = {}
+            for _, cost in ipairs(one.costs) do costs[#costs + 1] = liquid(cost.base, cost.liquid) end
+            local key = tostring(one.index + 1)
+            rows[#rows + 1] = { key = key, cells = {
+                image = SHOP_FILES[one.index + 1] and ('[[File:' .. SHOP_FILES[one.index + 1] .. '.png|link=]]') or '',
+                name = T.name(one.name), text = T.text(one.text),
+                cost = table.concat(costs, '<br>') .. '<br>×' .. string.format('%.10g', one.growth) .. ' each purchase',
+            } }
+        end
+    end
+    return T.draw(frame, { name = 'shop' .. which, notes = reader(),
+        class = 'wikitable sortable mw-collapsible', caption = frame.args.caption,
+        columns = { { id = 'image', head = ' ' }, { id = 'name', head = 'Name' }, { id = 'text', head = 'Description' },
+            { id = 'cost', head = 'Base Cost' }, { id = 'note', head = 'Notes' } }, rows = rows })
+end
+
+-- A purchase by its name, as the game writes it or as the table shows it.
+local function purchase(name)
+    local wanted = mw.ustring.lower(mw.text.trim(name or ''))
+    for _, one in ipairs(data.shop) do
+        if mw.ustring.lower(one.name) == wanted then return one end
+    end
+    return nil
+end
+
+local function round(value)
+    return math.floor(value + 0.5)
+end
+
+-- The game prices purchase n (from 0) at round(base × growth^n) of each liquid.
+function p.shopCosts(frame)
+    local one = purchase(frame.args.item)
+    if not one then return '<span class="error">No Liquid Shop purchase named ' .. (frame.args.item or '') .. '</span>' end
+    local count = tonumber(frame.args.count) or 4
+    local prices, totals = {}, {}
+    for n = 0, count - 1 do
+        local price, total = {}, {}
+        for at, cost in ipairs(one.costs) do
+            price[at] = round(cost.base * one.growth ^ n)
+            total[at] = (n > 0 and totals[n][at] or 0) + price[at]
+        end
+        prices[n + 1], totals[n + 1] = price, total
+    end
+    local function written(amounts, divide)
+        local out = {}
+        for at, cost in ipairs(one.costs) do
+            local value = amounts[at] / (divide or 1)
+            out[#out + 1] = liquid(math.floor(value * 100 + 0.5) / 100, cost.liquid)
+        end
+        return table.concat(out, '<br>')
+    end
+    local rows = {}
+    if frame.args.group == '1' then
+        local first = 1
+        for n = 1, count do
+            local last = n == count or table.concat(prices[n + 1], ',') ~= table.concat(prices[n], ',')
+            if last then
+                rows[#rows + 1] = { key = tostring(first), cells = {
+                    number = first == n and tostring(n) or (first .. ' – ' .. n), cost = written(prices[n]) } }
+                first = n + 1
+            end
+        end
+        return T.draw(frame, { name = 'costs', class = 'wikitable', caption = frame.args.caption,
+            columns = { { id = 'number', head = 'Purchase' }, { id = 'cost', head = 'Cost' } }, rows = rows })
+    end
+    for n = 1, count do
+        rows[#rows + 1] = { key = tostring(n), cells = { number = tostring(n), cost = written(prices[n]),
+            total = written(totals[n]), average = written(totals[n], n) } }
+    end
+    return T.draw(frame, { name = 'costs', class = 'wikitable', caption = frame.args.caption,
+        columns = { { id = 'number', head = 'Purchase' }, { id = 'cost', head = 'Cost' },
+            { id = 'total', head = 'Cumulative Cost' }, { id = 'average', head = 'Average Cost' } }, rows = rows })
+end
+
+function p.shopOdds(frame)
+    local one = purchase(frame.args.item)
+    if not one or not one.odds then
+        return '<span class="error">No random Liquid Shop purchase named ' .. (frame.args.item or '') .. '</span>'
+    end
+    local rows = {}
+    for _, odd in ipairs(one.odds) do
+        rows[#rows + 1] = { key = odd.id, cells = {
+            image = '[[File:' .. odd.name .. '.png|50px|link=]]', name = '[[' .. odd.name .. ']]',
+            chance = T.chance(odd.chance) } }
+    end
+    return T.draw(frame, { name = 'odds', class = 'wikitable sortable mw-collapsible', caption = frame.args.caption,
+        columns = { { id = 'image', head = ' ' }, { id = 'name', head = 'Name' }, { id = 'chance', head = 'Chance' } },
+        rows = rows })
+end
+
+-- A vial's growth as the game computes it: `add` is x1 per level, `decay`
+-- x1 × level ÷ (x2 + level), approaching x1.
+local function growth(func, x1, x2)
+    if func == 'decay' then
+        return '{' .. string.format('%.10g', x1) .. ' × level ÷ (' .. string.format('%.10g', x2) .. ' + level)}'
+    end
+    return T.perLevel(x1)
+end
+
+function p.vials(frame)
+    local rows = {}
+    for _, one in ipairs(data.vials) do
+        local name = T.name(one.name)
+        local text = T.text(one.text, { ['{'] = growth(one.func, one.x1, one.x2) })
+        -- The editors' note on a vial follows the game's text.
+        local note = (reader().get('vials', name) or {}).note
+        rows[#rows + 1] = { key = name, attrs = { name = 'id="' .. mw.uri.anchorEncode(name) .. '"' }, cells = {
+            name = "'''" .. name .. "'''",
+            item = one.itemName and ('{{ItemDisplay|' .. one.itemName .. '}}') or '',
+            score = one.score and tostring(one.score) or '',
+            liquid = one.liquid and ('{{ItemDisplay|' .. LIQUIDS[one.liquid] .. '}}') or '',
+            text = text .. ((note and note ~= '') and ('<br>' .. note) or ''),
+        } }
+    end
+    return T.draw(frame, { name = 'vials', notes = reader(), caption = frame.args.caption,
+        columns = { { id = 'name', head = 'Name' }, { id = 'item', head = 'Item' }, { id = 'score', head = 'Score+' },
+            { id = 'liquid', head = 'Liquid' }, { id = 'text', head = 'Description' } }, rows = rows })
+end
+
+function p.vialLevels(frame)
+    local rows = {}
+    for _, one in ipairs(data.vialLevels) do
+        local key = tostring(one.level)
+        local first = one.level == 1
+        rows[#rows + 1] = { key = key, cells = {
+            level = 'Level ' .. key,
+            -- The colour's name is the wiki's (colorName on the notes page).
+            color = '[[File:Vial-level-' .. key .. '.png|center|52px|link=]]' ..
+                (((reader().get('vialLevels', key) or {}).colorName or '') ~= '' and
+                    (' ' .. reader().get('vialLevels', key).colorName) or ''),
+            material = first and '&mdash;' or T.amount(one.material),
+            liquid = first and '&mdash;' or T.amount(one.liquid),
+            totalMaterial = T.amount(one.totalMaterial), totalLiquid = T.amount(one.totalLiquid),
+        } }
+    end
+    return T.draw(frame, { name = 'vialLevels', notes = reader(), caption = frame.args.caption,
+        columns = { { id = 'level', head = 'Vial Level' }, { id = 'color', head = 'Vial Color', align = 'center' },
+            { id = 'material', head = 'Required Material', align = 'right' },
+            { id = 'liquid', head = 'Required Liquid', align = 'right' },
+            { id = 'totalMaterial', head = 'Total Materials', align = 'right' },
+            { id = 'totalLiquid', head = 'Total Liquid', align = 'right' } }, rows = rows })
+end
+
+-- A sigil's five levels, as the wiki names them.
+local SIGIL_LEVELS = { 'Unlock', 'Boost', 'Ionized', 'Ethereal', 'Eclectic' }
+
+function p.sigils(frame)
+    local rows = {}
+    for _, one in ipairs(data.sigils) do
+        local name = T.name(one.name)
+        local costs, bonuses = {}, {}
+        for at, cost in ipairs(one.costs) do
+            costs[#costs + 1] = SIGIL_LEVELS[at] .. ': ' .. T.amount(cost)
+            bonuses[#bonuses + 1] = string.format('%.10g', one.bonuses[at])
+        end
+        rows[#rows + 1] = { key = name, cells = {
+            name = '{{Icons|' .. name .. ' Alchemy Sigil|text=' .. name .. '}}',
+            costs = table.concat(costs, '<br>'),
+            effect = T.text(one.text, { ['{'] = '(' .. table.concat(bonuses, '/') .. ')' }),
+        } }
+    end
+    return T.draw(frame, { name = 'sigils', notes = reader(), caption = frame.args.caption,
+        columns = { { id = 'name', head = 'Sigil Name' }, { id = 'costs', head = 'Points to Unlock<br>Points to Boost' },
+            { id = 'effect', head = 'Effect (Unlocked/Boosted/Ionized/Ethereal/Eclectic)' } }, rows = rows })
+end
+
+-- What a gift band's named conditions say.
+local function conditions(band, floor)
+    local out = {}
+    local when = band.when or {}
+    if when.class_level_above then out[#out + 1] = 'Class level above ' .. string.format('%.0f', when.class_level_above) end
+    if when.skill then out[#out + 1] = 'When ' .. when.skill .. ' levels up' end
+    if when.skill_level_below then
+        out[#out + 1] = T.chance(band.below_then - floor) .. ' while the levelled skill is below level ' ..
+            string.format('%.0f', when.skill_level_below)
+    end
+    if when.stamp_unowned then out[#out + 1] = 'Until the stamp is found' end
+    if when.gifts_below then
+        local instead = {}
+        for _, one in ipairs(band.otherwise or {}) do instead[#instead + 1] = '{{ItemDisplay|' .. one.name .. '}}' end
+        out[#out + 1] = 'The first ' .. string.format('%.0f', when.gifts_below) .. ' gifts of the day' ..
+            (#instead > 0 and ('; after that ' .. table.concat(instead, ' or ')) or '')
+    end
+    if band.pick == 'random' then out[#out + 1] = 'One of them, alike' end
+    if band.pick == 'class_level' then
+        out[#out + 1] = 'One tier per ' .. string.format('%.0f', band.per) .. ' class levels'
+    end
+    return table.concat(out, '<br>')
+end
+
+-- Each band gives its items on a roll below its threshold and above the band
+-- before; a band split into bands passes its conditions to each.
+function p.gift(frame)
+    local rows = {}
+    local function add(bands, floor, top, inherited)
+        local wider
+        for _, band in ipairs(bands) do
+            local upper = band.below or top
+            local own = conditions(band, floor)
+            -- The band before reached further while its condition held: this
+            -- one starts there then.
+            if wider then
+                local narrower = T.chance(math.max(0, upper - wider.below_then)) ..
+                    ' while the levelled skill is below level ' .. string.format('%.0f', wider.when.skill_level_below)
+                own = own ~= '' and (own .. '<br>' .. narrower) or narrower
+            end
+            wider = (band.when or {}).skill_level_below and band or nil
+            if inherited ~= '' then own = own ~= '' and (own .. '<br>' .. inherited) or inherited end
+            if band.bands then
+                add(band.bands, floor, upper, own)
+            else
+                local names = {}
+                for _, item in ipairs(band.items) do names[#names + 1] = '{{ItemDisplay|' .. item.name .. '}}' end
+                local first = band.items[1] or {}
+                rows[#rows + 1] = { key = first.id or '', cells = {
+                    type = first.type or '', name = table.concat(names, ' or '),
+                    chance = T.chance(upper - floor), condition = own } }
+            end
+            floor = upper
+        end
+    end
+    add(data.gift.bands, 0, 1, '')
+    rows[#rows + 1] = { key = data.gift.also.id, cells = { type = '', name = '{{ItemDisplay|' .. data.gift.also.name .. '}}',
+        chance = 'Every gift', condition = 'While ' .. data.gift.quest .. ' is unfinished' } }
+    return T.draw(frame, { name = 'gift', notes = reader(),
+        class = 'wikitable sortable mw-collapsible', caption = frame.args.caption,
+        columns = { { id = 'type', head = 'Type' }, { id = 'name', head = 'Name' }, { id = 'chance', head = 'Chance' },
+            { id = 'condition', head = 'Condition' }, { id = 'note', head = 'Notes' } }, rows = rows })
+end
+
+-- Each bubble of one cauldron as its card's arguments, the editors' notes
+-- standing in for the drawn values they name.
+local function cards(wanted)
+    local notes = reader()
+    local out = {}
+    for _, one in ipairs(data.cauldrons[wanted] or {}) do
+        -- The card fills { with its bonus; the game writes some values as } or $.
+        local bonus = one.text
+        if not bonus:find('{', 1, true) then bonus = bonus:gsub('[}%$]', '{', 1) end
+        bonus = bonus:gsub('%s*@%s*', ' ')
+        -- The game's font draws ] as a superscript 2 (BUG] is Bug²).
+        local values = { number = figure(one.number), name = (T.name(one.name):gsub('%]', '²')), bonus = bonus,
+            x1 = figure(one.x1), x2 = figure(one.x2), func = one.func or '' }
+        local types, costs = {}, {}
+        for at, need in ipairs(one.materials) do
+            if at == 1 then
+                types[#types + 1] = first(need, values)
+            else
+                values['material' .. at] = need.kind == 'Liquid' and LIQUIDS[tonumber(need.id)] or need.name or need.id
+                types[#types + 1] = need.kind == 'Liquid' and '1' or '0'
+            end
+            costs[#costs + 1] = figure(need.quantity)
+        end
+        values.matType = table.concat(types, ',')
+        values.baseCost = table.concat(costs, ',')
+        -- Notes name a bubble as the game does, with ] as ² (BUG² for BUG]).
+        local note = notes.get(wanted, (one.name:gsub('%]', '²'))) or {}
+        -- A note naming the first material another way stands in for the drawn one.
+        if (note.icon1 and note.icon1 ~= '') or (note.spice1 and note.spice1 ~= '') then
+            values.material1, values.icon1 = nil, nil
+        end
+        local card = {}
+        for _, param in ipairs(PARAMS) do
+            local value = (note[param] and note[param] ~= '') and note[param] or values[param]
+            if value and value ~= '' then card[param] = value end
+        end
+        out[#out + 1] = card
+    end
+    return out
+end
+
+function p.bubbles(frame)
+    local wanted = frame.args.cauldron
+    local out = {}
+    for _, card in ipairs(cards(wanted)) do
+        local call = { '{{Bubble' }
+        for _, param in ipairs(PARAMS) do
+            if card[param] then call[#call + 1] = param .. '=' .. card[param] end
+        end
+        out[#out + 1] = table.concat(call, '\n|') .. '}}'
+    end
+    for _, line in ipairs(reader().problems(wanted or '')) do out[#out + 1] = line end
+    local text = table.concat(out, '\n')
+    if frame.args.raw == '1' then return text end
+    return frame:preprocess(text)
+end
+
+-- The cauldron's colour: its CSS class (<colour>-cauldron) and its bubbles'
+-- pictures (<Colour>Bubble<number>.png) are named after it.
+local COLOURS = { ['Power Cauldron'] = 'Orange', ['Quicc Cauldron'] = 'Green', ['High-IQ Cauldron'] = 'Purple',
+    ['Kazam Cauldron'] = 'Yellow' }
+
+-- One row a bubble, at a glance: its picture, name, materials and bonus. The
+-- game's placeholder bubbles (named Bubble) are left out.
+function p.quickLook(frame)
+    local wanted = frame.args.cauldron
+    local colour = COLOURS[wanted] or 'Orange'
+    local out = { '==Quick Look==', '<table class="wikitable bubble-table ' .. colour:lower() .. '-cauldron">',
+        '<tr><th>Icon</th><th>Name</th><th>Materials</th><th>Description</th></tr>' }
+    for _, card in ipairs(cards(wanted)) do
+        if card.name ~= 'Bubble' then
+            -- The bonus with its value mark written x: +{ and { as x, {x and {% as
+            -- the x or % after them.
+            local effect = (card.bonus or ''):gsub('%+{', '+x'):gsub('{x', 'x'):gsub('{%%', '%%'):gsub('{', 'x')
+                :gsub('}', '')
+            local materials = {}
+            if card.material1 then materials[#materials + 1] = '{{ItemDisplay|' .. card.material1 .. '}}' end
+            if card.icon1 then materials[#materials + 1] = '{{Icons|' .. card.icon1 .. '|text=' .. card.icon1 .. '}}' end
+            if card.spice1 then materials[#materials + 1] = '{{Spice|' .. card.spice1 .. '}}' end
+            if card.material2 then materials[#materials + 1] = '{{ItemDisplay|' .. card.material2 .. '}}' end
+            out[#out + 1] = '<tr><td class="icon">[[File:' .. colour .. 'Bubble' .. card.number .. '.png|48px|link=]]</td>' ..
+                '<td class="name" id="' .. card.name .. '">' .. card.name .. '</td>' ..
+                '<td><ul style="list-style-type:none; margin: 0 5px 0 0;"><li>' .. table.concat(materials, '</li><li>') ..
+                '</li></ul></td><td>' .. effect .. '</td></tr>'
+        end
+    end
+    out[#out + 1] = '</table>'
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+return p

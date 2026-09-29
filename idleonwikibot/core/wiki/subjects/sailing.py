@@ -1,4 +1,10 @@
-"""Sailing's ship upgrade tables: what each upgrade costs and what it gives.
+"""``Module:SailingShips/data.json``: Sailing's islands, artifacts, captains and ships.
+
+The islands, artifacts and captain bonuses are read from their repositories
+(`SailingIslandRepo`, `SailingArtifactRepo`, `SailingCaptainBonusRepo`); where an artifact sits
+and what a captain can roll follow the game's own rules, below.
+
+The ship upgrade tables: what each upgrade costs and what it gives.
 
 Neither number is stored in a game table. Both come from branches of the
 game's ``_customBlock_Sailing``, ported here and checked against the rules'
@@ -27,6 +33,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
+from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = 20
@@ -102,13 +111,100 @@ def upgrade_table(kind: int) -> dict[str, Any]:
     return {"costTypes": [cost_type(ship, kind) for ship in range(SHIPS)], "rows": rows}
 
 
-def sailing_ships_data(source: Source, version: str) -> DataPage:
-    """The loot and speed upgrade tables for every ship slot.
+#: The Edge's position among the islands, and how many artifacts it holds once
+#: the Jade Emporium's Brighter Lighthouse Bulb is owned: the game sets
+#: `IslandInfobox[14][2]` to 4 when `EmporiumBonus` 34 is 1.
+THE_EDGE, THE_EDGE_WITH_BULB = 14, 4
 
-    ``source`` is not read: nothing here is in a game table. It is taken so
-    every data page is built the same way, and the build still labels the page.
+#: The five forms an artifact takes after its base, in the order the game lists them.
+FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent")
+
+#: The captain tiers the game rolls for, and its roll's constants
+#: (`CaptainPedastalBonusQTYGen`).
+CAPTAIN_TIERS = 7
+CAPTAIN_SCALE, TIER_BASE, TIER_STEP, TOP_TIER_FLOOR = 0.15, 0.5, 0.8, 0.65
+
+
+def islands(source: Source) -> list[dict[str, Any]]:
+    """Every island in the game's order, with its treasures and its artifacts.
+
+    Island *i* (from 0) pays treasures ``2i+1`` and ``2i+2``: the chest draws
+    ``SailT(1+2*island)``, and `TreasureGoldBarConvert` pairs treasure *t* with
+    island ``floor(t/2)``. Its artifacts are the next ``count`` rows of
+    `SailingArtifactRepo` after every earlier island's, as every Sailing screen counts
+    them, with The Edge's count as the Brighter Lighthouse Bulb raises it.
     """
-    del source
+    names = [name for name, _ in source.repo(SailingArtifactRepo).items()]
+    out: list[dict[str, Any]] = []
+    at = 0
+    for index, (name, island) in enumerate(source.repo(SailingIslandRepo).items()):
+        count = THE_EDGE_WITH_BULB if index == THE_EDGE else int(island.artifacts)
+        out.append(
+            {
+                "index": index,
+                "name": name,
+                "distance": island.distance,
+                "cloudUnlock": island.unlock_quantity,
+                "captainExp": island.exp_per_trip,
+                "treasures": [2 * index + 1, 2 * index + 2],
+                "artifacts": names[at : at + count],
+            }
+        )
+        at += count
+    return out
+
+
+def artifacts(source: Source) -> list[dict[str, Any]]:
+    """Every artifact: its text, the amount its ``{`` stands for, and each form's text.
+
+    The amount is `ArtifactInfo`'s column 3 (``qty_bonus``), which the live
+    table writes in place of ``{`` on every artifact that has one.
+    """
+    out: list[dict[str, Any]] = []
+    for name, one in source.repo(SailingArtifactRepo).items():
+        forms = [str(getattr(one, f"{form}_bonus") or "") for form in FORMS]
+        out.append(
+            {
+                "name": name,
+                "bonusQty": one.qty_bonus,
+                "bonus": str(one.bonus),
+                "forms": forms,
+            }
+        )
+    return out
+
+
+def captain_effect(value: float) -> int:
+    """A rolled amount as the game keeps it: `floor(0.15 * roll)`."""
+    return math.floor(CAPTAIN_SCALE * value)
+
+
+def captains(source: Source) -> list[dict[str, Any]]:
+    """Each captain bonus, the least it can roll, and the most per tier.
+
+    Tiers 0 to 5 roll between the bonus's minimum and
+    ``trunc((0.5 + 0.8*tier) * max)``; tier 6 rolls from
+    ``trunc(5.3 * max * 0.65)`` to ``trunc(5.3 * max)``. Both ends are then
+    kept as ``floor(0.15 * roll)``.
+    """
+    out: list[dict[str, Any]] = []
+    for key, one in source.repo(SailingCaptainBonusRepo).items():
+        tops = [math.trunc((TIER_BASE + TIER_STEP * tier) * one.max) for tier in range(CAPTAIN_TIERS)]
+        top_tier_floor = math.trunc(tops[-1] * TOP_TIER_FLOOR)
+        out.append(
+            {
+                "index": int(key),
+                "bonus": str(one.bonus),
+                "least": captain_effect(one.min),
+                "leastTopTier": captain_effect(top_tier_floor),
+                "most": [captain_effect(top) for top in tops],
+            }
+        )
+    return out
+
+
+def sailing_ships_data(source: Source, version: str) -> DataPage:
+    """The islands, artifacts and captains, and the loot and speed upgrade tables."""
     payload = {
         "_generated": {
             "by": "IdleonWikiBot",
@@ -117,6 +213,9 @@ def sailing_ships_data(source: Source, version: str) -> DataPage:
             "ships": SHIPS,
             "upgrades": UPGRADES,
         },
+        "islands": islands(source),
+        "artifacts": artifacts(source),
+        "captains": captains(source),
         "loot": upgrade_table(LOOT),
         "speed": upgrade_table(SPEED),
     }

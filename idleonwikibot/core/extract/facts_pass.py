@@ -13,11 +13,16 @@ from pathlib import Path
 
 from tree_sitter import Tree
 
+from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
+from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
+from idleonwikibot.core.extract.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+from idleonwikibot.core.extract.coral_rules import CORAL_RULES
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
@@ -27,9 +32,27 @@ from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
 from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.farming_rules import FARMING_RULES
 from idleonwikibot.core.extract.item_uses import ITEM_USES
+from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
+from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
+from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
+from idleonwikibot.core.extract.minehead_rules import MINEHEAD_RULES
+from idleonwikibot.core.extract.orion_fills import ORION_FILLS
+from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
+from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
+from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
+from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
+from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
+from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
+from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
+from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
+from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
+from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
+from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
+from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
 
 #: Where the records go, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -54,6 +77,29 @@ FACTS: tuple[Fact, ...] = (
     ITEM_USES,
     CROSSOVER_REWARDS,
     DAILY_DIG,
+    SNEAKING_MASTERY_LOOT,
+    SNEAKING_MASTERY_SCALING,
+    JADE_EMPORIUM_PRICES,
+    SUMMONING_STONES,
+    MEGA_REWARDS,
+    ORION_POPPY_BONUSES,
+    UPGRADE_VAULT_RULES,
+    TESSERACT_RULES,
+    CORAL_RULES,
+    POSTY_NOTES,
+    SNEAKING_CHARM_RULE,
+    FARMING_RULES,
+    MINEHEAD_RULES,
+    ORION_FILLS,
+    BUBBA_FILLS,
+    SUMMONING_DISCOUNTS,
+    ALCHEMY_RULES,
+    ALCHEMY_SHOP_REWARDS,
+    LEVEL_UP_GIFT,
+    ZENITH_MARKET_COST,
+    CLAMWORKS_CLASS_EXP,
+    WINDWALKER_RULES,
+    TEMPEST_DROPS,
 )
 
 

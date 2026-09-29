@@ -16,6 +16,9 @@ class LegendTalent(Model):
     unread_column_3: DisplayText = column(3, asked=True)
     bonus: DisplayText = column(4)
     description: DisplayText = column(5)
+    #: The talent's place in the Legend Talents screen, ``Spelunky[26]``: the
+    #: screen lists them in that order, ten to a tier.
+    position: Count | None = None
 
     class Meta:
         width = 6

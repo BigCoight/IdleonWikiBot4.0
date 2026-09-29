@@ -1,0 +1,192 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the task board's tables need that the game does not state. [[Module:Tasks]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TasksNote}}</code> per line. The first argument is the Tasks
+page's world (<code>Blunder Hills</code>, <code>Yum Yum Desert</code>, ...);
+the second is the task's name as the game spells it, or <code>Merit Shop</code>;
+the third is the tier, <code>1</code> for a daily task, or the purchase's place
+in the shop. Those three are what the tables join on. See
+[[Template:TasksNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>:
+#* the world, as the Tasks page is named;
+#* the task's name as the game spells it, or <code>Merit Shop</code>;
+#* the tier (1 to 10), <code>1</code> for a daily task, or the purchase's place in the shop (1 is the first);
+#* <code>note=</code> for the Notes cell. A merit shop purchase's picture is the game's own and needs no note.
+# Save. Every table that draws that row shows the note.
+
+Example from this page:
+<pre>{{TasksNote|Blunder Hills|Faceless Deathmachine|1|note=Kill 2,000 Monsters}}</pre>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! World !! Task !! Row !! Note !! Picture
+{{TasksNote|Blunder Hills|Faceless Deathmachine|1|note=Kill 2,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|2|note=Kill 10,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|3|note=Kill 20,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|4|note=Kill 100,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|5|note=Kill 500,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|6|note=Kill 2,000,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|7|note=Kill 6,000,,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|8|note=Kill 12,000,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|9|note=Kill 25,000,000 Monsters}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|10|note=Kill 50,000,000 Monsters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|1|note=Level up 30 times between all characters. Both Class levels and Skill levels (Mining, Choppin, etc) count}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|2|note=Level up 70 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|3|note=Level up 150 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|4|note=Level up 300 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|5|note=Level up 600 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|6|note=Level up 1,200 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|7|note=Level up 2,500 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|8|note=Level up 8,000 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|9|note=Level up 15,000 times between all characters}}
+{{TasksNote|Blunder Hills|Just One More Before Bed|10|note=Level up 25,000 times between all characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|1|note=10 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|2|note=70 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|3|note=300 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|4|note=1,000 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|5|note=2,500 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|6|note=8,000 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|7|note=20,000 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|8|note=60,000 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|9|note=140,000 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Super Explosive Gameplay|10|note=250,000 Hours total across all of your characters}}
+{{TasksNote|Blunder Hills|Nakedknuckle Boxing|5|note=Poops are located in the Sewers, accessible from the sewer grate in Blunder Hills town}}
+{{TasksNote|Blunder Hills|Nakedknuckle Boxing|7|note=Nuttos are located in the 2nd area within the giant tree at Slimes}}
+{{TasksNote|Blunder Hills|Nakedknuckle Boxing|9|note=You can still use actives (attacks that use mana) to take out bosses at a distance, or unequip your weapon for the killing blow.}}
+{{TasksNote|Blunder Hills|Pack Mule Crafter|1|note=The objective here is to load up your inventory with enough materials before accepting the task (by checking the taskboard), then crafting the required items without opening up your chest in between. Craft from Storage only counts for 1 item, no matter how many different items you make with it.}}
+{{TasksNote|Blunder Hills|Such Rock Very Dog Wow|1|note=The door to Amarok's boss room is located in the [[Wode Board]] area}}
+{{TasksNote|Blunder Hills|Such Rock Very Dog Wow|3|note=Reclaim the [[Crimson String]] from completed quests in your Codex to craft a new pair of Boxing Gloves}}
+{{TasksNote|Blunder Hills|Such Rock Very Dog Wow|4|note=Take 0 damage, either by dodging all attacks or having enough defense that all attacks do 0 damage to you.}}
+{{TasksNote|Blunder Hills|Such Rock Very Dog Wow|7|note=Unequip your weapon AND your helmet before entering the boss room, keep them both unequipped for the entire fight.}}
+{{TasksNote|Blunder Hills|Achievement Hunter|1|note=See [[Blunder Hills Achievements]] for more details.}}
+{{TasksNote|Blunder Hills|Achievement Hunter|9|note=There are currently 63 Blunder Hills achievements.}}
+{{TasksNote|Blunder Hills|It's a me, Regularigi!|1|note=Poops are located in the Sewers, accessible from the sewer grate in Blunder Hills town}}
+{{TasksNote|Blunder Hills|Sayin' yo to your bro|1|note=Go to Funguy in the [[Baby Boa]] area and type 'hi' into chat.}}
+{{TasksNote|Blunder Hills|Cant stop my Chop A|1|note=The Oak tree is in the [[Green Mushroom]] area}}
+{{TasksNote|Blunder Hills|Cant stop my Chop B|1|note=The Birch tree is in the [[Bored Bean]] area}}
+{{TasksNote|Blunder Hills|Cant stop my Chop C|1|note=The Jungle tree is in the [[Carrotman]] area}}
+{{TasksNote|Blunder Hills|Cant stop my Chop D|1|note=The Forest tree is in the [[Gigafrog]] area}}
+{{TasksNote|Blunder Hills|Cant stop my Chop E|1|note=The Toilet tree is in the [[Poop]] area}}
+{{TasksNote|Blunder Hills|Cant stop my Chop F|1|note=The Stump tree is in the [[Nutto]] area}}
+{{TasksNote|Blunder Hills|... so I started swingin A|1|note=Copper Ore is in the first mining area, or you can loot it in [[Colosseum#Dewdrop_Colosseum|Dewdrop Colosseum]] Bronze Chest}}
+{{TasksNote|Blunder Hills|... so I started swingin B|1|note=Iron Ore is in the second mining area, or you can loot it in [[Colosseum#Dewdrop_Colosseum|Dewdrop Colosseum]] Silver Chest}}
+{{TasksNote|Blunder Hills|... so I started swingin C|1|note=Gold Ore is in the second mining area, or you can loot it in [[Colosseum#Dewdrop_Colosseum|Dewdrop Colosseum]] Gold  Chest/[[Colosseum#Sandstone_Colosseum|Sandstone Colosseum]] Bronze Chest}}
+{{TasksNote|Blunder Hills|... so I started swingin D|1|note=Platinum Ore is in the third mining area, or you can loot it in [[Colosseum#Sandstone_Colosseum|Sandstone Colosseum]] Silver Chest}}
+{{TasksNote|Blunder Hills|Escapin' the 'laws|1|note=Requires completion of the third Picnic daily quest, "Luncheon with the Inlaws"}}
+{{TasksNote|Blunder Hills|Spiketrap Strikeout|1|note=Spiketrap Surprise happens at the start of every hour. Type 'If u love me let me go' into chat to teleport to the game before it begins.}}
+{{TasksNote|Blunder Hills|Lol get rekt rocco doggo|1|note=Type 'sit noob' in chat after killing Amarok.}}
+{{TasksNote|Blunder Hills|Oh no, not mikey!|1|note=If you have a stack of Forest Villa keys, you must go to town to split them at storage, or get Amarok to drop one if you have the appropriate merit. Only Amarok boss keys count, not other bosses}}
+{{TasksNote|Blunder Hills|Baboon Yoda|1|note=Baba Yaga spawns in the Birch Grove around the start of every hour. Get there early and wait at least 5 minutes past for the spawn}}
+{{TasksNote|Blunder Hills|Pranking the prankster|1|note=Drop a [[Grass Leaf]] on Stiltzcho, the NPC at Slimes}}
+{{TasksNote|Blunder Hills|No Purchase Necessary|1|note=Say the phrase in chat to bypass, note it is case-sensitive and must be spelled correctly.}}
+{{TasksNote|Blunder Hills|Here Friend!|1|note=Select a player in your Friends List to send a private message. If you don't have any friends, add someone.}}
+{{TasksNote|Blunder Hills|Best Friend Forever!|1|note=Turn on 2x tap player in Options, then tap on a player and "Add friend". You can remove them from your Friends List afterwards.}}
+{{TasksNote|Blunder Hills|Look son, a legend!|1|note=Turn on 2x tap player in Options, then tap on a player}}
+{{TasksNote|Blunder Hills|Statue Simp|1|note=Deposit a statue into the [[Town Marble|Statue Man]]}}
+{{TasksNote|Blunder Hills|Forge Foreman Grillin|1|note=Smelt Iron Ore into Iron Bars}}
+{{TasksNote|Blunder Hills|Merit Shop|1|note=This merit will ONLY unlock bags for your account if your first character has already used them, by earning them as quest rewards. The applicable bags are:
+<ul>
+ <li>Level 1 {{ItemDisplay|Inventory Bag B}} (and {{ItemDisplay|Inventory Bag A}})</li>
+ <li>Level 2 {{ItemDisplay|Inventory Bag C}}</li>
+ <li>Level 3 {{ItemDisplay|Inventory Bag E}}</li>
+ <li>Level 4 {{ItemDisplay|Inventory Bag F}}</li>
+ <li>Level 5 {{ItemDisplay|Inventory Bag H}}</li>
+</ul>}}
+{{TasksNote|Blunder Hills|Merit Shop|2|note=+2% Respawn Per Purchase}}
+{{TasksNote|Blunder Hills|Merit Shop|3|note=+4% Each Purchase}}
+{{TasksNote|Blunder Hills|Merit Shop|4|note=First Purchase unlocks the Talent, +5 Levels Max per Purchase LVL}}
+{{TasksNote|Blunder Hills|Merit Shop|5|note=4-40% To drop 1 Key, depending on Purchase LVL}}
+{{TasksNote|Blunder Hills|Merit Shop|6|note=Requires completing '''Such Rock Very Dog Wow''' 2-6
+<ul>
+ <li>Level 1 {{ItemDisplay|Amarok Paws}}</li>
+ <li>Level 2 {{ItemDisplay|Amarok Hinds}}</li>
+ <li>Level 3 {{ItemDisplay|Amarok Bodyplate}}</li>
+ <li>Level 4 {{ItemDisplay|Amarok Helmet}}</li>
+ <li>Level 5 {{ItemDisplay|Chaotic Amarok Pendant}}</li>
+</ul>}}
+{{TasksNote|Blunder Hills|Merit Shop|7|note=+30% chance per purchase. Although it says "higher," [[Baba Yaga]] & [[Dr Defecaus]] will not drop the books without this merit.}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|1|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|2|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 20}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 25}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|3|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 75}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 100}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|4|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 200}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 300}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|5|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 700}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 1000}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|6|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 2200}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 3200}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|7|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 6000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 9200}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|8|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 10000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 19200}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|9|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 25000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 44200}}}}}}
+{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|10|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 100000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 144200}}}}}}
+{{TasksNote|Yum Yum Desert|Maximum Efficiency|1|note="Different skills" means that having two characters with high enough efficiency in the same skill will not count.}}
+{{TasksNote|Yum Yum Desert|Maximum Efficiency|8|note=As there are only 6 [[Skills]] with efficiency, this task is not completable.}}
+{{TasksNote|Yum Yum Desert|Achievement Cowboy|1|note=See [[Yum Yum Desert Achievements]] for more details.}}
+{{TasksNote|Yum Yum Desert|Achievement Cowboy|9|note=There are currently 55 Yum-Yum Desert achievements.}}
+{{TasksNote|Yum Yum Desert|Obol, More like Garbo!|1|note=They must be two different obols.}}
+{{TasksNote|Yum Yum Desert|Well Yes, but Actually No|1|note=Type the phrase in the [[Sand Giant]] map.}}
+{{TasksNote|Yum Yum Desert|Lol Gottem!|1|note=Get hit by Efaunt's Lower Left Arm (Finger Gun)}}
+{{TasksNote|Yum Yum Desert|Into the Mix You Go!|1|note=You do not need to unlock the vial nor do you need any vial chances left, you just need to drop the pickle.}}
+{{TasksNote|Yum Yum Desert|Take a Breather|1|note=This was a joke about mining in w2, but the mines got removed. Now you have to fight in the w2 colloseum and get some platinum ore.}}
+{{TasksNote|Yum Yum Desert|Merit Shop|1|note=+5% per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|2|note=+2% per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|3|note=1 character per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|4|note=+5 per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|5|note=+7% per purchase?}}
+{{TasksNote|Yum Yum Desert|Merit Shop|6|note=Requires completing '''Twilight Tombstone''' 2-6
+<ul><li>Level 2 {{ItemDisplay|Efaunts Broken Ankles}}</li>
+<li>Level 3 {{ItemDisplay|Efaunt Hipilium}}</li>
+<li>Level 4 {{ItemDisplay|Efaunt Ribcage}}</li>
+<li>Level 5 {{ItemDisplay|Efaunt Helmet}}</li>
+<li>Level 6 {{ItemDisplay|Efaunt Trunculus}}</li></ul>}}
+{{TasksNote|Yum Yum Desert|Merit Shop|7|note=+30% chance per purchase}}
+{{TasksNote|Yum Yum Desert|Merit Shop|8|note=+5% increased rate per purchase}}
+{{TasksNote|Frostbite Tundra|Chill Out Big Boy!|3|note=Unequip your helmet AND your shirt AND your pants before entering the boss room, keep them unequipped for the entire fight.}}
+{{TasksNote|Frostbite Tundra|Achievement Inuit|1|note=See [[Frostbite Tundra Achievements]] for more details.}}
+{{TasksNote|Frostbite Tundra|Achievement Inuit|8|note=There are currently 49 Frostbite Tundra achievements.}}
+{{TasksNote|Frostbite Tundra|Critter Collector A|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
+{{TasksNote|Frostbite Tundra|Critter Collector B|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
+{{TasksNote|Frostbite Tundra|Critter Collector C|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
+{{TasksNote|Frostbite Tundra|Critter Collector D|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
+{{TasksNote|Frostbite Tundra|Star Spangled Bookworm|1|note=Check out the talent from the [[Construction#Talent Book Library|Talent Book Library]]}}
+{{TasksNote|Frostbite Tundra|Merit Shop|4|note=+5 per level}}
+{{TasksNote|Hyperion Nebula|Merit Shop|4|note=Max Lvl +20 per purchase}}
+{{TasksNote|Hyperion Nebula|Merit Shop|6|note=Requires completing '''Begone Troll!''' 2-5
+<ul>
+ <li>Level 2 {{ItemDisplay|Soles of the Troll}}</li>
+ <li>Level 3 {{ItemDisplay|Twisted Scales}}</li>
+ <li>Level 4 {{ItemDisplay|Trollish Garb}}</li>
+ <li>Level 5 {{ItemDisplay|Thin Veil of The Troll}}</li>
+</ul>}}
+{{TasksNote|Smolderin' Plateau|Merit Shop|6|note=Requires completing '''Cracking the Kruk!''' 2-10
+<ul>
+ <li>Level 2 {{ItemDisplay|Devious Slippers of the Divine}}</li>
+ <li>Level 3 {{ItemDisplay|Spiked Leggings of the Divine}}</li>
+ <li>Level 4 {{ItemDisplay|Serrated Chest of the Divine}}</li>
+ <li>Level 5 {{ItemDisplay|Skulled Helmet of the Divine}}</li>
+<li>Level 6 {{ItemDisplay|Skull Lance}}</li>
+<li>Level 7 {{ItemDisplay|Spine Tingler Sniper}}</li>
+<li>Level 8 {{ItemDisplay|Staff of the Undead Plague}}</li>
+<li>Level 9 {{ItemDisplay|Crackled Skull Destroyer}}</li>
+<li>Level 10 {{ItemDisplay|The Divine Scarf}}</li>
+</ul>}}
+{{TasksNote|Spirited Valley|Merit Shop|6|note=Requires completing '''Pillaging The Emperor!''' 2-5
+<ul><!-- ItemDisplay templates can be added when the items themselves are added. -->
+ <li>Level 2 {{ItemDisplay|Emperor Geta}} </li>
+ <li>Level 3 {{ItemDisplay|Emperor Zubon}}</li>
+ <li>Level 4 {{ItemDisplay|Emperor Sokutai Ho}}</li>
+ <li>Level 5 {{ItemDisplay|Emperor Kabuto}}</li>
+</ul>}}
+{{TasksNote|Shimmerfin Deep|Merit Shop|6|note=Requires completing '''Sinking the Nautilus!''' 2-5
+<ul><!-- ItemDisplay templates can be added when the items themselves are added. -->
+
+</ul>}}
+<!-- Yum Yum Desert: the daily task "I'll Get to Fighting Later" is not in the game's list; its note, kept word for word:
+A Platinum Ore node spawns in one of the [[Colosseum#Sandstone Colosseum|Sandstone Colosseum]] waves. Winning Platinum Ore in the rewards chest also completes this task.
+-->
+|}

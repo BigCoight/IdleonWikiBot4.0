@@ -47,10 +47,10 @@
    "4": 0,
    "None": 0
   },
-  "kind_1_tables_with_repository": 326,
-  "kind_1_tables_needing_repository": 382,
-  "kind_1_rows_with_repository": 4391,
-  "kind_1_rows_needing_repository": 3696,
+  "kind_1_tables_with_repository": 337,
+  "kind_1_tables_needing_repository": 371,
+  "kind_1_rows_with_repository": 4518,
+  "kind_1_rows_needing_repository": 3569,
   "unclassified_tables": 0,
   "wikitables_typed": 426,
   "rows_in_typed_wikitables": 4882,
@@ -7810,10 +7810,10 @@
   "The Caverns/Glowshroom Tunnels": {
    "family": "The Caverns (done in W2)",
    "scope": "done in W2",
-   "size": 35919,
+   "size": 35923,
    "last_editor": "BigCoight",
    "last_edited": "2026-09-27",
-   "revid": 98036,
+   "revid": 98154,
    "tables": 3,
    "tables_by_kind": {
     "1": 3
@@ -7830,10 +7830,10 @@
   "The Caverns/Shallow Caverns": {
    "family": "The Caverns (done in W2)",
    "scope": "done in W2",
-   "size": 8812,
+   "size": 8822,
    "last_editor": "BigCoight",
    "last_edited": "2026-09-27",
-   "revid": 98035,
+   "revid": 98153,
    "tables": 1,
    "tables_by_kind": {
     "1": 1
@@ -7850,10 +7850,10 @@
   "The Caverns/Underground Overgrowth": {
    "family": "The Caverns (done in W2)",
    "scope": "done in W2",
-   "size": 12279,
+   "size": 12283,
    "last_editor": "BigCoight",
    "last_edited": "2026-09-27",
-   "revid": 98041,
+   "revid": 98155,
    "tables": 1,
    "tables_by_kind": {
     "1": 1
@@ -20170,6 +20170,87 @@
    "in_comments_only": [],
    "unpaired_by_words": []
   },
+  "EventShopRepo": {
+   "game_rows": 56,
+   "articles": {
+    "Events/Shop": 44,
+    "Events/Giftmas": 15,
+    "Events/Valenslimes Day": 15,
+    "Events/Anniversary": 13,
+    "Events/Goldrush": 12,
+    "Events/Summer Break": 10,
+    "Storage": 2
+   },
+   "articles_checked": [
+    "Events/Anniversary",
+    "Events/Giftmas",
+    "Events/Goldrush",
+    "Events/Shop",
+    "Events/Summer Break",
+    "Events/Valenslimes Day",
+    "Storage"
+   ],
+   "held_in_tables": 46,
+   "coverage": 0.821,
+   "method": "names",
+   "groups": null,
+   "outside_tables": [],
+   "spelt_otherwise": [],
+   "absent": [
+    {
+     "game": "Coolral",
+     "closest": "cooler",
+     "similarity": 0.769
+    },
+    {
+     "game": "Legend Scroll",
+     "closest": "legend",
+     "similarity": 0.632
+    },
+    {
+     "game": "Noble Sluggo",
+     "closest": "more slot",
+     "similarity": 0.571
+    },
+    {
+     "game": "Doggie Sticker",
+     "closest": "guy sticker",
+     "similarity": 0.72
+    },
+    {
+     "game": "6 Star Cardifiers",
+     "closest": "6 star talent reset",
+     "similarity": 0.611
+    },
+    {
+     "game": "Elegant Ribbons",
+     "closest": "more ribbons",
+     "similarity": 0.667
+    },
+    {
+     "game": "Fishmaxxing",
+     "closest": "faster meaning",
+     "similarity": 0.56
+    },
+    {
+     "game": "Dough Roller",
+     "closest": "through other",
+     "similarity": 0.64
+    },
+    {
+     "game": "Bejeweled Ladle",
+     "closest": "related village",
+     "similarity": 0.533
+    },
+    {
+     "game": "Boat Discount",
+     "closest": "account",
+     "similarity": 0.6
+    }
+   ],
+   "in_comments_only": [],
+   "unpaired_by_words": []
+  },
   "ExoticMarketRepo": {
    "game_rows": 60,
    "articles": {
@@ -20228,21 +20309,6 @@
    ],
    "in_comments_only": [],
    "unpaired_by_words": []
-  },
-  "GameClassRepo": {
-   "game_rows": 29,
-   "articles": {
-    "Classes": 1
-   },
-   "articles_checked": [
-    "Classes"
-   ],
-   "held_in_tables": 1,
-   "coverage": 0.034,
-   "method": "words",
-   "groups": null,
-   "absent": null,
-   "note": "the tables hold under half of every group; gaps not claimed"
   },
   "GamingPaletteRepo": {
    "game_rows": 37,
@@ -20401,7 +20467,6 @@
   "ItemRepo": {
    "game_rows": 2323,
    "articles": {
-    "Storage": 43,
     "Forging": 7,
     "World Crystals": 7,
     "Character Creation": 4,
@@ -20411,11 +20476,10 @@
     "Character Creation",
     "Experience pearls",
     "Forging",
-    "Storage",
     "World Crystals"
    ],
-   "held_in_tables": 64,
-   "coverage": 0.028,
+   "held_in_tables": 21,
+   "coverage": 0.009,
    "method": "names",
    "groups": null,
    "absent": null,
@@ -20782,13 +20846,13 @@
   "QuestNameRepo": {
    "game_rows": 348,
    "articles": {
-    "Quests/dialogue": 78
+    "Quests/dialogue": 77
    },
    "articles_checked": [
     "Quests/dialogue"
    ],
-   "held_in_tables": 78,
-   "coverage": 0.224,
+   "held_in_tables": 77,
+   "coverage": 0.221,
    "method": "words",
    "groups": null,
    "absent": null,
@@ -21008,6 +21072,21 @@
    ],
    "in_comments_only": [],
    "unpaired_by_words": []
+  },
+  "SummoningBattleRepo": {
+   "game_rows": 128,
+   "articles": {
+    "The Caverns/Underground Overgrowth": 6
+   },
+   "articles_checked": [
+    "The Caverns/Underground Overgrowth"
+   ],
+   "held_in_tables": 6,
+   "coverage": 0.047,
+   "method": "names",
+   "groups": null,
+   "absent": null,
+   "note": "the tables hold under half of every group; gaps not claimed"
   },
   "TaskDescriptionRepo": {
    "game_rows": 120,
@@ -24878,7 +24957,13 @@
    "subject": "automation arm upgrades",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 1,
+    "rows_named": 3,
+    "reference": false,
+    "game_rows_named": 1
+   },
    "needs": "automation arm",
    "scope": null,
    "family": "World 3 skills",
@@ -28244,7 +28329,13 @@
    "subject": "Bubba gifts",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "BubbaGiftRepo",
+    "column": 1,
+    "rows_named": 6,
+    "reference": false,
+    "game_rows_named": 6
+   },
    "needs": "Bubba gifts",
    "scope": null,
    "family": "World 7 systems",
@@ -30811,20 +30902,13 @@
     "game_rows_named": 7
    },
    "needs": null,
-   "method": "words",
+   "method": "unpaired",
    "rows_spelt_otherwise": [],
-   "rows_not_in_game": [
-    "Beginner 38 Beginner 38 y Journeyman 38 y Maestro 38 y Voidwalker 38 y",
-    "Rage 38 Beginner 38 y Warrior 38 y Barbarian 38 y Blood Berserker 38 y Death Bri",
-    "| Squire 38 y Divine Knight 38 y Royal Guardian 38 y",
-    "Calm 38 Beginner 38 y Archer 38 y Bowman 38 y Siege Breaker 38 y",
-    "Savvy 38 Beginner 38 y Mage 38 y Wizard 38 y Elemental Sorcerer 38 y",
-    "| Shaman 38 y Bubonic Conjuror 38 y Arcane Cultist 38 y"
-   ],
-   "repository_rows": 29,
+   "rows_not_in_game": [],
+   "repository_rows": 28,
    "scope": null,
    "family": "Classes and class systems",
-   "game_rows_on_table": 1
+   "game_rows_on_table": null
   },
   {
    "article": "Classes",
@@ -30851,7 +30935,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 29,
+   "repository_rows": 28,
    "scope": null,
    "family": "Classes and class systems",
    "game_rows_on_table": null
@@ -43515,15 +43599,27 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 12,
+    "reference": false,
+    "game_rows_named": 13
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [
+    "Obtaining all bonuses from regular shop unlocks Blackmarket",
+    "Obtaining all bonuses from Blackmarket unlocks Forbidden Aisle"
+   ],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 13
   },
   {
    "article": "Events/Anniversary",
@@ -44075,15 +44171,27 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "Giftmas Shop",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 12,
+    "reference": false,
+    "game_rows_named": 12
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [
+    "Obtaining all bonuses from regular shop unlocks Blackmarket",
+    "Obtaining all bonuses from Blackmarket unlocks Forbidden Aisle"
+   ],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 12
   },
   {
    "article": "Events/Giftmas",
@@ -44203,15 +44311,24 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "Dig Locations",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 4,
+    "reference": false,
+    "game_rows_named": 4
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 4
   },
   {
    "article": "Events/Giftmas",
@@ -44471,15 +44588,27 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 12,
+    "reference": false,
+    "game_rows_named": 12
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [
+    "Obtaining all bonuses from regular shop unlocks Blackmarket",
+    "Obtaining all bonuses from Blackmarket unlocks Forbidden Aisle"
+   ],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 12
   },
   {
    "article": "Events/Goldrush",
@@ -44610,15 +44739,26 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 44,
+    "reference": false,
+    "game_rows_named": 44
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [
+    "More Storage More Storage"
+   ],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 44
   },
   {
    "article": "Events/Spring Splendor",
@@ -44717,15 +44857,24 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 4,
+    "reference": false,
+    "game_rows_named": 4
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 4
   },
   {
    "article": "Events/Summer Break",
@@ -44745,15 +44894,24 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 4,
+    "reference": false,
+    "game_rows_named": 4
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 4
   },
   {
    "article": "Events/Summer Break",
@@ -44841,21 +44999,24 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "",
+   "repository": "EventShopRepo",
    "store": null,
    "match": {
-    "repository": "ItemRepo",
-    "column": 2,
-    "rows_named": 2,
-    "reference": true,
-    "game_rows_named": 1
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 4,
+    "reference": false,
+    "game_rows_named": 4
    },
-   "needs": "events (W3)",
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 4
   },
   {
    "article": "Events/Summer Break",
@@ -45191,15 +45352,27 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 12,
+    "reference": false,
+    "game_rows_named": 12
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [
+    "Obtaining all bonuses from regular shop unlocks Blackmarket",
+    "Obtaining all bonuses from Blackmarket unlocks Forbidden Aisle"
+   ],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 12
   },
   {
    "article": "Events/Valenslimes Day",
@@ -45285,15 +45458,26 @@
    "inside_template": null,
    "class": "class='wikitable'",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "event data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "Dig Locations",
+   "repository": "EventShopRepo",
    "store": null,
-   "match": null,
-   "needs": "events (W3)",
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 0,
+    "rows_named": 3,
+    "reference": false,
+    "game_rows_named": 3
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [
+    "More Storage More Storage"
+   ],
+   "repository_rows": 56,
    "scope": "W3",
    "family": "Events (W3)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 3
   },
   {
    "article": "Events/Valenslimes Day",
@@ -45958,7 +46142,13 @@
    "subject": "land ranks",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "LandRankUpgradeRepo",
+    "column": 2,
+    "rows_named": 20,
+    "reference": false,
+    "game_rows_named": 20
+   },
    "needs": "land ranks",
    "scope": null,
    "family": "World 6 skills",
@@ -46134,11 +46324,11 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "SeedInfoRepo",
-    "column": 1,
-    "rows_named": 6,
-    "reference": true,
-    "game_rows_named": 6
+    "repository": "StickerRepo",
+    "column": 0,
+    "rows_named": 7,
+    "reference": false,
+    "game_rows_named": 7
    },
    "needs": "stickers",
    "scope": null,
@@ -48099,7 +48289,13 @@
    "subject": "gaming imports",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "GamingImportRepo",
+    "column": 1,
+    "rows_named": 8,
+    "reference": false,
+    "game_rows_named": 8
+   },
    "needs": "gaming imports",
    "scope": null,
    "family": "World 5 skills",
@@ -48805,7 +49001,13 @@
    "subject": "real-money packs and prices",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "EventShopRepo",
+    "column": 3,
+    "rows_named": 2,
+    "reference": false,
+    "game_rows_named": 1
+   },
    "scope": null,
    "family": "Gem Shop",
    "game_rows_on_table": null
@@ -57565,7 +57767,13 @@
    "subject": "Minehead opponents",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "MineheadOpponentRepo",
+    "column": 3,
+    "rows_named": 32,
+    "reference": false,
+    "game_rows_named": 31
+   },
    "needs": "Minehead opponents",
    "scope": null,
    "family": "World 7 systems",
@@ -62617,20 +62825,20 @@
    "repository": "QuestNameRepo",
    "store": null,
    "match": {
-    "repository": "GameClassRepo",
-    "column": 1,
-    "rows_named": 2,
+    "repository": "QuestNameRepo",
+    "column": 0,
+    "rows_named": 4,
     "reference": true,
-    "game_rows_named": 5
+    "game_rows_named": 4
    },
    "needs": null,
-   "method": "words",
+   "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
    "repository_rows": 348,
    "scope": null,
    "family": "Boss and NPC dialogue",
-   "game_rows_on_table": 5
+   "game_rows_on_table": 4
   },
   {
    "article": "Quests/dialogue",
@@ -63962,7 +64170,13 @@
    "subject": "research shapes",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "ResearchShapeRepo",
+    "column": 0,
+    "rows_named": 10,
+    "reference": false,
+    "game_rows_named": 10
+   },
    "needs": "research shapes",
    "scope": null,
    "family": "World 7 systems",
@@ -69382,29 +69596,27 @@
    "inside_template": null,
    "class": "class=\"wikitable sortable\"",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "storage chests",
-   "repository": "ItemRepo",
+   "reason": "a column names the repository's rows",
+   "subject": "Storage Chests",
+   "repository": "EventShopRepo",
    "store": null,
    "match": {
-    "repository": "CardSetRepo",
-    "column": 0,
+    "repository": "EventShopRepo",
+    "column": 1,
     "rows_named": 2,
-    "reference": true,
-    "game_rows_named": 1
+    "reference": false,
+    "game_rows_named": 2
    },
-   "needs": null,
-   "method": "words",
+   "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [
-    "Event Shop Storage Vault 16",
-    "Upgrade Vault Storage Slots 24",
-    "Construction Chest Space 48"
+    "Storage Slots",
+    "Chest Space"
    ],
-   "repository_rows": 2323,
+   "repository_rows": 56,
    "scope": null,
    "family": "Items, cards and obols",
-   "game_rows_on_table": 43
+   "game_rows_on_table": 2
   },
   {
    "article": "Stump Tree",
@@ -69634,10 +69846,10 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "PetRepo",
-    "column": 1,
+    "repository": "SummoningBattleRepo",
+    "column": 0,
     "rows_named": 8,
-    "reference": true,
+    "reference": false,
     "game_rows_named": 8
    },
    "needs": "summoning battles",
@@ -69673,10 +69885,10 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "MapDataRepo",
-    "column": 1,
+    "repository": "SummoningBattleRepo",
+    "column": 0,
     "rows_named": 15,
-    "reference": true,
+    "reference": false,
     "game_rows_named": 15
    },
    "needs": "summoning battles",
@@ -69712,10 +69924,10 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "PetRepo",
-    "column": 1,
+    "repository": "SummoningBattleRepo",
+    "column": 0,
     "rows_named": 11,
-    "reference": true,
+    "reference": false,
     "game_rows_named": 11
    },
    "needs": "summoning battles",
@@ -69751,10 +69963,10 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "PetRepo",
-    "column": 1,
+    "repository": "SummoningBattleRepo",
+    "column": 0,
     "rows_named": 14,
-    "reference": true,
+    "reference": false,
     "game_rows_named": 14
    },
    "needs": "summoning battles",
@@ -69790,11 +70002,11 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "PetRepo",
-    "column": 1,
-    "rows_named": 12,
-    "reference": true,
-    "game_rows_named": 12
+    "repository": "SummoningBattleRepo",
+    "column": 0,
+    "rows_named": 13,
+    "reference": false,
+    "game_rows_named": 13
    },
    "needs": "summoning battles",
    "scope": null,
@@ -69829,10 +70041,10 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "MapDataRepo",
-    "column": 1,
+    "repository": "SummoningBattleRepo",
+    "column": 0,
     "rows_named": 13,
-    "reference": true,
+    "reference": false,
     "game_rows_named": 13
    },
    "needs": "summoning battles",
@@ -69868,11 +70080,11 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "EnemyRepo",
-    "column": 1,
+    "repository": "SummoningBattleRepo",
+    "column": 0,
     "rows_named": 14,
-    "reference": true,
-    "game_rows_named": 15
+    "reference": false,
+    "game_rows_named": 14
    },
    "needs": "summoning battles",
    "scope": null,
@@ -69907,11 +70119,11 @@
    "repository": null,
    "store": null,
    "match": {
-    "repository": "MapDataRepo",
-    "column": 1,
-    "rows_named": 16,
-    "reference": true,
-    "game_rows_named": 16
+    "repository": "SummoningBattleRepo",
+    "column": 0,
+    "rows_named": 17,
+    "reference": false,
+    "game_rows_named": 17
    },
    "needs": "summoning battles",
    "scope": null,
@@ -74151,15 +74363,24 @@
    "inside_template": null,
    "class": "class= \"wikitable\"",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
+   "reason": "a column names the repository's rows",
+   "subject": "Underground Overgrowth",
+   "repository": "SummoningBattleRepo",
    "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
+   "match": {
+    "repository": "SummoningBattleRepo",
+    "column": 0,
+    "rows_named": 6,
+    "reference": false,
+    "game_rows_named": 6
+   },
+   "method": "names",
+   "rows_spelt_otherwise": [],
+   "rows_not_in_game": [],
+   "repository_rows": 128,
    "scope": "done in W2",
    "family": "The Caverns (done in W2)",
-   "game_rows_on_table": null
+   "game_rows_on_table": 6
   },
   {
    "article": "The Clamworks",

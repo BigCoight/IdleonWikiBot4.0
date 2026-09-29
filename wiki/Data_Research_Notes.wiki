@@ -1,0 +1,28 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Research tables need that the game does not state. [[Module:Research]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>observations</code>: row = the observation's name; columns <code>name</code>, <code>level</code>, <code>roll</code>, <code>hint</code>, <code>found</code>
+* <code>postyNotes</code>: row = the note's number (1 to 14); columns <code>image</code>, <code>description</code>, <code>level</code>
+* <code>shapes</code>: row = the shape's name; columns <code>image</code>, <code>name</code>, <code>effect</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+
+|}

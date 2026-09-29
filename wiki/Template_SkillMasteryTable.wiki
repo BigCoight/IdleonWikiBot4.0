@@ -1,0 +1,22 @@
+<includeonly>{{#invoke:SkillMastery|draw|{{{1|}}}|caption={{{caption|}}}|collapsed={{{collapsed|}}}}}</includeonly><noinclude>
+Draws one of the Rift's mastery tables from [[Module:SkillMastery/data.json]],
+which IdleonWikiBot writes from the game's own lists. Editors' notes on a line
+are kept on [[Data:Skill Mastery Notes]].
+
+=== Usage ===
+<pre>{{SkillMasteryTable|Mining}}
+{{SkillMasteryTable|Construct}}
+{{SkillMasteryTable|Sneak|collapsed=yes}}
+{{SkillMasteryTable|all}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || A skill's name (Mining, Chopping, Spelunking, …), <code>Construct</code>, <code>Sneak</code>, or <code>all</code> for every skill as [[The Rift]] shows them.
+|-
+| <code>caption</code> || Replaces the table's caption.
+|-
+| <code>collapsed</code> || Anything non-empty starts the table collapsed.
+|}
+</noinclude>

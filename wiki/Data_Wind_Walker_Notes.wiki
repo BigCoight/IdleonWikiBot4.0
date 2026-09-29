@@ -1,0 +1,32 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Wind Walker tables need that the game does not state. [[Module:WindWalker]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>abominations</code>: row = the abomination's name as the game writes it; columns <code>area</code>, <code>name</code>, <code>hp</code>, <code>weakness</code>, <code>bonus</code>, <code>dust</code>
+* <code>compassMisc</code>: row = the upgrade's name; columns <code>name</code>, <code>text</code>, <code>cost</code>, <code>max</code>
+* <code>compassElemental</code>: row = the upgrade's name; columns <code>name</code>, <code>text</code>, <code>cost</code>, <code>max</code>
+* <code>compassFighter</code>: row = the upgrade's name; columns <code>name</code>, <code>text</code>, <code>cost</code>, <code>max</code>
+* <code>compassSurvival</code>: row = the upgrade's name; columns <code>name</code>, <code>text</code>, <code>cost</code>, <code>max</code>
+* <code>compassNomadic</code>: row = the upgrade's name; columns <code>name</code>, <code>text</code>, <code>cost</code>, <code>max</code>
+* <code>compassAbomination</code>: row = the upgrade's name; columns <code>name</code>, <code>text</code>, <code>cost</code>, <code>max</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+
+|}

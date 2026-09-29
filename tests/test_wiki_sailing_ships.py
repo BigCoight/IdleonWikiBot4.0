@@ -1,22 +1,58 @@
-"""Sailing's ship upgrade tables, and the game rules they are ported from."""
+"""Sailing's data page: the ship upgrade tables, the islands, artifacts and captains,
+and the game rules they are ported from."""
 
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.subjects import sailing
+from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
+from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 
 #: The treasure each ship slot pays in, as the article's table headers show them.
 LOOT_TYPES = [0, 0, 0, 0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 30]
 SPEED_TYPES = [0, 1, 1, 3, 5, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
 
 
+class _Repo:
+    def __init__(self, rows: list[tuple[str, Any]]) -> None:
+        self.rows = rows
+
+    def items(self) -> list[tuple[str, Any]]:
+        return self.rows
+
+
+class _Source:
+    """A source holding the three Sailing repositories, as given; empty by default."""
+
+    def __init__(self, by_class: dict[type, list[tuple[str, Any]]] | None = None) -> None:
+        self.by_class = by_class or {}
+
+    def repo(self, repo_class: type) -> _Repo:
+        return _Repo(self.by_class.get(repo_class, []))
+
+
+EMPTY: Any = _Source()
+
+
+def _island(artifacts: int) -> SimpleNamespace:
+    return SimpleNamespace(distance=25, unlock_quantity=10, exp_per_trip=2, artifacts=artifacts)
+
+
+def _artifact(name: str, qty: int = 1) -> tuple[str, SimpleNamespace]:
+    forms = {f"{form}_bonus": f"{name} {form}" for form in sailing.FORMS}
+    return name, SimpleNamespace(qty_bonus=qty, bonus=f"+{{% {name}", **forms)
+
+
 def _table(kind: str) -> dict[str, object]:
-    page = sailing.sailing_ships_data(None, "1.22")  # type: ignore[arg-type]
+    page = sailing.sailing_ships_data(EMPTY, "1.22")
     table: dict[str, object] = json.loads(page.text)[kind]
     return table
 
@@ -60,10 +96,44 @@ def test_values_follow_the_base_of_boat_value_and_boat_speed() -> None:
 
 
 def test_the_page_is_json_data_the_bot_may_send() -> None:
-    page = sailing.sailing_ships_data(None, "1.22")  # type: ignore[arg-type]
+    page = sailing.sailing_ships_data(EMPTY, "1.22")
     assert data_pages.only_data([page]) == [page]
     assert page.title == "Module:SailingShips/data.json"
     assert json.loads(page.text)["_generated"]["from"] == "1.22"
+
+
+def test_an_island_takes_the_next_artifacts_and_the_edge_holds_four() -> None:
+    names = [f"A{n}" for n in range(24)]
+    islands = [(f"I{n}", _island(1)) for n in range(15)] + [("World's End", _island(2))]
+    source: Any = _Source({
+        SailingIslandRepo: islands,
+        SailingArtifactRepo: [_artifact(name) for name in names],
+    })
+    drawn = sailing.islands(source)
+    assert drawn[0]["artifacts"] == ["A0"]
+    assert drawn[0]["treasures"] == [1, 2]
+    assert drawn[sailing.THE_EDGE]["artifacts"] == ["A14", "A15", "A16", "A17"]
+    assert drawn[-1]["artifacts"] == ["A18", "A19"]
+    assert drawn[-1]["treasures"] == [31, 32]
+
+
+def test_an_artifact_publishes_the_amount_its_brace_stands_for() -> None:
+    source: Any = _Source({SailingArtifactRepo: [_artifact("Genie Lamp", qty=2)]})
+    one = sailing.artifacts(source)[0]
+    assert one["bonusQty"] == 2
+    assert one["bonus"] == "+{% Genie Lamp"
+    assert one["forms"][-1] == "Genie Lamp transcendent"
+
+
+def test_a_captain_bonus_rolls_as_the_game_rolls_it() -> None:
+    # The live table's Boat Speed row: min 10, max 60.
+    source: Any = _Source({
+        SailingCaptainBonusRepo: [("0", SimpleNamespace(min=10, max=60, bonus="+{% Boat Speed"))],
+    })
+    speed = sailing.captains(source)[0]
+    assert speed["least"] == 1
+    assert speed["most"] == [4, 11, 18, 26, 33, 40, 47]
+    assert speed["leastTopTier"] == 30
 
 
 class TestTheRulesThePortCopies:

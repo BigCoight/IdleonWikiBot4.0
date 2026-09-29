@@ -1,0 +1,54 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Breeding tables need that the game does not state. [[Module:Breeding]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>genetics</code>: row = the gene's name; columns <code>genetic</code>, <code>type</code>, <code>cooldown</code>, <code>effects</code>
+* <code>territories</code>: row = the fight's group name; columns <code>territory</code>, <code>group</code>, <code>health</code>, <code>enemies</code>
+* <code>spices</code>: row = the fight's group name; columns <code>territory</code>, <code>forage</code>, <code>spice</code>
+* <code>arena</code>: row = the reward's number (1 to 16); columns <code>rounds</code>, <code>reward</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|territories|The Grass Gang|territory=Grasslands}}
+{{TableNote|territories|The Carrot Crew|territory=Jungle}}
+{{TableNote|territories|Big Boy Plank and the Gs|territory=Encroaching Forest}}
+{{TableNote|territories|Branchial Heirarchy|territory=Tree Interior}}
+{{TableNote|territories|Dr. Def, phD MD|territory=Stinky Sewers}}
+{{TableNote|territories|Confetti Cake Brigade|territory=Desert Oasis}}
+{{TableNote|territories|The Giant Grumblo|territory=Beach Docks}}
+{{TableNote|territories|The Beach Boys|territory=Coarse Mountains}}
+{{TableNote|territories|The Sands of Time|territory=Twilight Desert}}
+{{TableNote|territories|The Dungeoneering Duo|territory=The Crypt}}
+{{TableNote|territories|The Stray Flock|territory=Frosty Peaks}}
+{{TableNote|territories|The Permafrost Brothers|territory=Tundra Outback}}
+{{TableNote|territories|The Coolest Beats|territory=Crystal Caverns}}
+{{TableNote|territories|The Cursed Shepherd Boy|territory=Pristalle Lake}}
+{{TableNote|territories|The Blue Jeans Group|territory=Nebulon Mantle}}
+{{TableNote|territories|The Big Fissure Wurm|territory=Starfield Skies}}
+{{TableNote|territories|Calamity Clammies|territory=Shores of Eternity}}
+{{TableNote|territories|The Suggma Ballers|territory=Molten Bay}}
+{{TableNote|territories|The Juicer Gang|territory=Smokey Lake}}
+{{TableNote|territories|The Ultrawurm et All|territory=Wurm Catacombs}}
+{{TableNote|territories|The Dihydrogen Monoxiders|territory=Spirit Fields}}
+{{TableNote|territories|Mama Mia and the Babbies|territory=Bamboo Forest}}
+{{TableNote|territories|Mr Johnson's Pottery Class|territory=Lullaby Airways}}
+{{TableNote|territories|Green Eggs and BLAM|territory=Dharma Mesa}}
+{{TableNote|territories|The Doodling School|territory=Shallow Shoals}}
+{{TableNote|territories|The Koi Gee Biv Crew|territory=Murky Trenches}}
+|}

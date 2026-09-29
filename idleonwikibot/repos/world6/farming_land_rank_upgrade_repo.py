@@ -4,9 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models.world6.farming_land_rank_upgrade import FarmingLandRankUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
 
 #: The `NinjaInfo` entries holding the upgrades, one field each, by position.
 NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED = 34, 35, 36, 37
+
+#: The record the facts pass writes the upgrades' growth under.
+FACT = "farming_rules"
 
 
 class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
@@ -30,7 +34,9 @@ class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
         names, descriptions, values, ranks = (
             section[entry] for entry in (NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED)
         )
+        rules = code_fact(self, FACT)
         for index, name in enumerate(names):
+            curved = rules is not None and index not in rules["linear"]
             try:
                 upgrade = FarmingLandRankUpgrade(
                     index=index,
@@ -38,6 +44,8 @@ class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
                     description=descriptions[index],
                     value=values[index],
                     rank_required=ranks[index],
+                    curve_most=rules["curve_most"] if curved and rules else None,
+                    curve_half=rules["curve_half"] if curved and rules else None,
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(

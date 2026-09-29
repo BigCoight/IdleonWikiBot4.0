@@ -8,12 +8,17 @@ one name is used twice -- which is the whole reason these tests exist.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import pytest
 
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import companion
 from idleonwikibot.core.wiki.subjects.shared import DataPage
 from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
 from idleonwikibot.models.misc.companion_odds import CompanionOdds
 from idleonwikibot.models.misc.companion_pool import CompanionPool
+from idleonwikibot.repos.version import Version
 
 
 class TestAPoolKnowsItsBands:
@@ -242,3 +247,10 @@ class TestOnlyDataIsSent:
             only_data(
                 [self.page("Module:Talent/data.json"), self.page("Module:Talent", "")]
             )
+
+
+def test_a_repeated_name_publishes_the_later_row(extracted: Callable[[str], Version]) -> None:
+    """`slimeB` is row 96, shelved, and row 160, Glunko The Massive: the later one is published."""
+    rows = companion.companion_rows(Source.for_version(extracted("1.22")))
+    glunko = [row for row in rows if row["internalName"] == "slimeB"]
+    assert [(row["name"], row["order"]) for row in glunko] == [("Glunko The Massive", 160)]
