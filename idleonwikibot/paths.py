@@ -63,6 +63,12 @@ RUN_LOG = GENERATED_ROOT / "runs.jsonl"
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"
 
+#: What the game's server said, dated, and the host's ``firebase.js`` that
+#: reads it. A sibling of :data:`ARCHIVE_ROOT` and not a child: it is game
+#: information that cannot be read again once the server has moved on, but it is
+#: not a build, and everything that lists the archive lists builds.
+SERVER_ARCHIVE_ROOT = REPO_ROOT / "archive-server"
+
 #: Hand-maintained TOML: anything a human worked out and confirmed. Inside the
 #: package, not beside it: being hand-edited is an argument for keeping it at
 #: the root, and it loses to these being data the package needs in order to run

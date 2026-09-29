@@ -5,13 +5,14 @@ data, and write the results to ``sections/<version>/``. Nothing downstream ever
 sees JavaScript again -- repositories read plain JSON, which makes them testable
 against a fixture instead of against a 36 MB bundle.
 
-Six passes run in turn -- the game's own data functions
+Seven passes run in turn -- the game's own data functions
 (:mod:`extract.sections`), the packaged-asset manifest
 (:mod:`extract.assets_pass`), Stencyl's scene table
 (:mod:`extract.scene_pass`), Stencyl's resource table, the map files and the
 behaviour catalogue (:mod:`extract.mbs_pass`), the cloud save's key table
-(:mod:`extract.save_key_pass`), and the items the code hands out
-(:mod:`extract.grant_pass`) -- and this module only runs them and assembles
+(:mod:`extract.save_key_pass`), the items the code hands out
+(:mod:`extract.grant_pass`), and the game server's values read against this
+bundle (:mod:`extract.server_pass`) -- and this module only runs them and assembles
 what they report into ``_manifest.json``, an inventory of *every* candidate
 found, including the ones that could not be evaluated and why. That inventory is
 what powers the patch-day report: comparing two manifests shows which sections
@@ -44,8 +45,10 @@ from idleonwikibot.core.extract.report import ExtractionReport, SectionResult
 from idleonwikibot.core.extract.save_key_pass import SAVE_KEYS_SECTION, save_key_pass
 from idleonwikibot.core.extract.scene_pass import SCENES_SECTION, scene_pass
 from idleonwikibot.core.extract.sections import Extractor, safe_filename, section_pass
+from idleonwikibot.core.extract.server_pass import server_pass
 from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.core.store.release import format_version
+from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 
 #: Re-exported so callers reach the six passes' section names and the digest
 #: length through the one module they already import -- `store/capture.py` names
@@ -80,6 +83,7 @@ def extract_bundle(
     output_root: Path,
     indent: int = 1,
     pak: Pak | None = None,
+    server_root: Path = SERVER_ARCHIVE_ROOT,
 ) -> ExtractionReport:
     """Extract every data section from ``bundle`` into ``output_root/<version>``.
 
@@ -96,6 +100,8 @@ def extract_bundle(
         pak: The packed asset blob beside the bundle. Without it the numbered
             sprites, backgrounds and sounds keep their internal names, because
             the table that names them lives inside it.
+        server_root: The server archive, whose newest snapshot taken against
+            this bundle is written as sections of its own.
 
     Returns:
         A report naming every section found and what happened to it.
@@ -115,6 +121,7 @@ def extract_bundle(
     results += save_key_pass(extractor.tree, destination, indent)
     results += facts_pass(extractor.tree, bundle.data, destination, indent)
     results += grant_pass(extractor.tree, destination, indent)
+    results += server_pass(bundle.sha256, destination, indent, server_root)
 
     report = ExtractionReport(
         extracted_as=version,

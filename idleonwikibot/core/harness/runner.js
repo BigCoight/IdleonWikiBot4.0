@@ -15,6 +15,11 @@
 // Every attribute the stub could not answer from the save is recorded and
 // returned with the answers. A call that had to invent a read is not a check,
 // and the caller throws those away rather than counting them as agreement.
+//
+// With `job.bridge`, the host app's `firebase.js` is loaded beside the game and
+// answers `window.React.createElement` -- the call through which `N.js` asks its
+// host for server values -- from a snapshot. A call that used a bridge name the
+// snapshot cannot answer is counted as invented, like an attribute.
 
 "use strict";
 
@@ -92,6 +97,32 @@ vm.createContext(context);
 new vm.Script(spliced, { filename: "N.js" }).runInContext(context, {
   timeout: job.timeout || 120000,
 });
+
+// -- the host's bridge, answered from a snapshot ---------------------------
+// Loaded as shipped, with the SDK beneath it stubbed (see firebase_stub.js).
+// `init` signs the stub's user in, which subscribes to every document the
+// client reads; `startServerVarLoad` is the one read the game asks for itself.
+// Both answer through promises, so the calls are made once they have settled.
+let bridged = null; // bridge names used during the call in hand
+let bridge = null;
+if (job.bridge) {
+  const { build, HOST } = require("./firebase_stub.js");
+  bridge = build(job.bridge.documents || {});
+  context.firebase = bridge.firebase;
+  context.btoa = btoa;
+  for (const name of HOST) context[name] = function () {};
+  new vm.Script(fs.readFileSync(job.bridge.firebase, "utf8"), {
+    filename: "firebase.js",
+  }).runInContext(context);
+  const dispatch = context.React.createElement;
+  context.React.createElement = function (name, args) {
+    if (bridged) bridged.add(String(name));
+    return dispatch(name, args);
+  };
+  dispatch("init", []);
+  dispatch("startServerVarLoad", []);
+}
+const answered = new Set((job.bridge && job.bridge.answered) || []);
 
 const entry = Object.values(scripts)[0];
 if (typeof entry !== "function") {
@@ -241,72 +272,83 @@ for (const name of job.receivers || []) {
 }
 
 // -- answer ---------------------------------------------------------------
-// Optionally twice. A rule that memoises fills the developer's cache on its
-// first call, and a later rule that only *reads* that cache then finds it warm
-// -- filled by the game's own code from the save, which is the only way it may
-// be filled at all. Populating it ourselves would make the harness agree with
-// whatever we put in, which is not a check of anything.
-//
-// The first pass is discarded. Its answers are the cold-cache ones.
-if (job.warmUp) {
+// After the bridge's reads have settled, when there is a bridge.
+if (bridge) setImmediate(answerAll);
+else answerAll();
+
+function answerAll() {
+  // Optionally twice. A rule that memoises fills the developer's cache on its
+  // first call, and a later rule that only *reads* that cache then finds it warm
+  // -- filled by the game's own code from the save, which is the only way it may
+  // be filled at all. Populating it ourselves would make the harness agree with
+  // whatever we put in, which is not a check of anything.
+  //
+  // The first pass is discarded. Its answers are the cold-cache ones.
+  if (job.warmUp) {
+    for (const call of job.calls || []) {
+      const owner = owners.get(call.function);
+      if (!owner) continue;
+      try {
+        owner[job.prefix + call.function].apply(owner, call.args);
+      } catch (error) {
+        // A rule that cannot run cold cannot warm anything either.
+      }
+    }
+  }
+
+  const answers = [];
   for (const call of job.calls || []) {
+    // Per call, not a running total. An attribute invented for an earlier call is
+    // cached on `attributes` and answers instantly for every later one, so a
+    // difference of totals would report the later calls as resting on nothing.
+    touched = new Set();
+    missed = new Set();
+    bridged = new Set();
+    if (!job.warmUp) {
+      // Each call from the same cold start. Without this an earlier call in the
+      // batch fills a cache and a later one reads it warm, so the same rule
+      // answers differently depending on what was asked before it -- which is an
+      // ordering artefact and not something either side did.
+      for (const name of Object.keys(coldCaches)) {
+        attributes[name] = cache(name, coldCaches[name]);
+      }
+    }
     const owner = owners.get(call.function);
-    if (!owner) continue;
+    if (!owner) {
+      answers.push({ name: call.name, missing: true });
+      continue;
+    }
+    let answer;
     try {
-      owner[job.prefix + call.function].apply(owner, call.args);
+      const value = owner[job.prefix + call.function].apply(owner, call.args);
+      answer = { name: call.name, value: normalise(value) };
     } catch (error) {
-      // A rule that cannot run cold cannot warm anything either.
+      answer = { name: call.name, threw: String(error && error.message).slice(0, 200) };
     }
+    const unanswered = [...bridged].filter((n) => !answered.has(n)).sort();
+    answer.invented = [...touched].filter((n) => invented.has(n)).length + unanswered.length;
+    if (bridged.size) answer.bridge = [...bridged].sort();
+    if (unanswered.length) answer.unanswered = unanswered;
+    answer.reads = touched.size;
+    answer.coldCache = missed.size;
+    answers.push(answer);
   }
-}
 
-const answers = [];
-for (const call of job.calls || []) {
-  // Per call, not a running total. An attribute invented for an earlier call is
-  // cached on `attributes` and answers instantly for every later one, so a
-  // difference of totals would report the later calls as resting on nothing.
-  touched = new Set();
-  missed = new Set();
-  if (!job.warmUp) {
-    // Each call from the same cold start. Without this an earlier call in the
-    // batch fills a cache and a later one reads it warm, so the same rule
-    // answers differently depending on what was asked before it -- which is an
-    // ordering artefact and not something either side did.
-    for (const name of Object.keys(coldCaches)) {
-      attributes[name] = cache(name, coldCaches[name]);
-    }
+  function normalise(value) {
+    const kind = typeof value;
+    if (kind === "number") return Number.isFinite(value) ? value : String(value);
+    if (kind === "string" || kind === "boolean" || value === null) return value;
+    if (kind === "undefined") return null;
+    return { unrepresentable: kind };
   }
-  const owner = owners.get(call.function);
-  if (!owner) {
-    answers.push({ name: call.name, missing: true });
-    continue;
-  }
-  let answer;
-  try {
-    const value = owner[job.prefix + call.function].apply(owner, call.args);
-    answer = { name: call.name, value: normalise(value) };
-  } catch (error) {
-    answer = { name: call.name, threw: String(error && error.message).slice(0, 200) };
-  }
-  answer.invented = [...touched].filter((n) => invented.has(n)).length;
-  answer.reads = touched.size;
-  answer.coldCache = missed.size;
-  answers.push(answer);
-}
 
-function normalise(value) {
-  const kind = typeof value;
-  if (kind === "number") return Number.isFinite(value) ? value : String(value);
-  if (kind === "string" || kind === "boolean" || value === null) return value;
-  if (kind === "undefined") return null;
-  return { unrepresentable: kind };
+  process.stdout.write(
+    JSON.stringify({
+      functions: [...owners.keys()].sort(),
+      holders: holders,
+      invented: [...invented].sort(),
+      reached: bridge ? [...bridge.reached].sort() : [],
+      answers,
+    })
+  );
 }
-
-process.stdout.write(
-  JSON.stringify({
-    functions: [...owners.keys()].sort(),
-    holders: holders,
-    invented: [...invented].sort(),
-    answers,
-  })
-);
