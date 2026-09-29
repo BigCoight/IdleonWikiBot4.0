@@ -93,10 +93,10 @@ proposal `?`; default output unchanged.
 
 ---
 
-## Part 5 — Classify the 19 text fields the bonus sweep refuses
+## Part 5 — Classify the 21 text fields the bonus sweep refuses
 
-`overrides/names/bonus_fields.toml` has no entry for **19 fields**, measured on
-1.22 (the residue lists them), so the bonus sweep reads none and its report
+`overrides/names/bonus_fields.toml` has no entry for **21 fields**, measured on
+1.22 after W6's merge (`65325f1`; the residue lists 19, W6 added two), so the bonus sweep reads none and its report
 exits non-zero. Several are not bonus text — `sources[].page` is a page title,
 `ReadoutRepo.at` a save address. **Acceptance:** an entry per field as the file's
 header specifies; `gather(Version("1.22")).unclassified` empty.
