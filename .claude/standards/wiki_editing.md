@@ -211,7 +211,7 @@ them.
   `raretip=1` adds the rare-table marker.
 - **Which one is a property of the field, never of the value.** A `0.5` that
   means half a level sent to `Chancedisplay` publishes as `1 in 2`. A field that
-  says *chance* may not be a probability: `ArtifactRepo`'s `Base find chance`
+  says *chance* may not be a probability: `SailingArtifactRepo`'s `Base find chance`
   runs to 1,500,000,000. Decide per field, from what the game does with it. The
   changelog's choices are in `overrides/wiki/number_templates.toml`
   (`core/wiki/numbers.py` applies them).

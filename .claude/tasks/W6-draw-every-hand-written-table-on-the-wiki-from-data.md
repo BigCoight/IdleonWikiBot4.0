@@ -110,18 +110,18 @@ Tasks 5 and 6 added **67 repositories** (merged at `258791b`), read from the lis
 and the code the wiki's hand-written tables are typed from. The wiki uses **14**
 (the Caverns, through W9). Of the other 53, the **8 event repositories** are W3
 part 2's (`EventBoxRepo`, `EventBoxDropRepo`, `EventMinigamePrizeRepo`,
-`EventShopRepo`, `EventShopLineupRepo`, `RunningEventRepo`, `DailyDigRepo`,
+`EventShopUpgradeRepo`, `EventShopLineupRepo`, `RunningEventRepo`, `DailyDigRepo`,
 `CrossoverRewardRepo`). **The remaining 45 are part 2's**, measured on `main`
 (`6a97431`):
 
 | Area | Repositories |
 | --- | --- |
-| Account and misc | `BallotBonusRepo`, `CardPackRepo`, `CharacterSlotRepo`, `DialogueLineRepo`, `ForgeUpgradeRepo`, `ItemUseRepo`, `MeritocracyBonusRepo`, `ObolSlotRepo`, `PenPalsBonusRepo`, `RandomEventRewardRepo`, `SneakMasteryRepo`, `TomeBonusRepo`, `VipBookRepo` |
+| Account and misc | `BallotBonusRepo`, `CardPackRepo`, `CharacterSlotRepo`, `DialogueLineRepo`, `ForgeUpgradeRepo`, `ItemUseOutcomeRepo`, `MeritocracyBonusRepo`, `ObolSlotRepo`, `PenPalsBonusRepo`, `RandomEventRewardRepo`, `SneakingMasteryRepo`, `TomeBonusRepo`, `TalentLibraryVipRepo` |
 | Dungeons | `DungeonJobRepo`, `DungeonRoomRepo` |
-| World 1–3 | `AnvilPointCostRepo`, `VialLevelRepo`, `CogBoostAreaRepo`, `FlagRequirementRepo`, `WorshipWaveRepo` |
-| World 4–5 | `ConstructMasteryRepo`, `SkillMasteryRepo`, `BogLogGuessRepo`, `GamingImportRepo`, `GamingMutationRepo`, `PaletteTipRepo`, `JusticeCaseRepo` |
-| World 6 | `LandRankUpgradeRepo`, `NinjaTwinRepo`, `SneakingFloorRepo`, `StickerRepo`, `SummoningBattleRepo` |
-| World 7 | `BubbaBonusRepo`, `BubbaGiftRepo`, `ClamworksPromotionRepo`, `ClamworksUpgradeRepo`, `CoralKidUpgradeRepo`, `CoralReefFishRepo`, `DancingCoralRepo`, `MineheadOpponentRepo`, `OrionBonusRepo`, `PoppyBonusRepo`, `PostyNoteRepo`, `ResearchShapeRepo`, `TomeEpilogueBonusRepo` |
+| World 1–3 | `AnvilPointCostRepo`, `AlchemyVialLevelRepo`, `ConstructionCogBoostAreaRepo`, `ConstructionFlagRequirementRepo`, `WorshipWaveRepo` |
+| World 4–5 | `RiftConstructMasteryRepo`, `RiftSkillMasteryRepo`, `BogLogGuessRepo`, `GamingImportRepo`, `GamingMutationRepo`, `GamingPaletteTipRepo`, `JusticeCaseRepo` |
+| World 6 | `FarmingLandRankUpgradeRepo`, `SneakingTwinRepo`, `SneakingFloorRepo`, `FarmingStickerRepo`, `SummoningBattleRepo` |
+| World 7 | `BubbaBonusRepo`, `BubbaGiftRepo`, `ClamworksPromotionRepo`, `ClamworksUpgradeRepo`, `CoralKidUpgradeRepo`, `CoralReefFishRepo`, `DancingCoralUpgradeRepo`, `MineheadOpponentRepo`, `OrionBonusRepo`, `PoppyBonusRepo`, `ResearchPostyNoteRepo`, `ResearchShapeRepo`, `TomeEpilogueBonusRepo` |
 
 Each gets the data layer before its article is touched: a `Module:X/data.json`
 from its own subject module, a `Module:X` drawing it, and a table template,
@@ -138,8 +138,8 @@ left typed are **part 2's**, although part 1's inventory marks them "done in
 W2". On 2026-09-28:
 
 - **Sailing, 9 typed tables** that no module draws: Artifacts (74 rows,
-  `ArtifactRepo`, 4 game rows absent), islands (16, `IslandInfoRepo`), captains
-  (2 + 6, `CaptainBonusRepo`), chests (6), slot costs (2), ships (1), skill
+  `SailingArtifactRepo`, 4 game rows absent), islands (16, `SailingIslandRepo`), captains
+  (2 + 6, `SailingCaptainBonusRepo`), chests (6), slot costs (2), ships (1), skill
   mastery (7), and one empty table. Build on `Module:SailingShips` and
   `core/wiki/subjects/sailing.py`, which W2 wrote.
 - **The Caverns, 5 hand-kept tables** across its subpages. The first table on

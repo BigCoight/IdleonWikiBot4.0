@@ -54,7 +54,7 @@ Valentslimes Day (a second spelling), iOS Release.
 The event minigame prizes and odds, the event box loot
 (`_customEvent_OpenEventBox`) and the event shop lineup (`scripts.ActorEvents_670`)
 are read by the bot-side **Task 6**, which starts after Task 5 merges; Task 5
-adds `EventShopRepo` (`NinjaInfo[39]`, 56 upgrades). W3's research finding
+adds `EventShopUpgradeRepo` (`NinjaInfo[39]`, 56 upgrades). W3's research finding
 builds on both and does not re-read those sources. The pages and editions are
 W3's.
 
