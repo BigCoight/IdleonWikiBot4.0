@@ -87,6 +87,9 @@ def collect(subject: str, data_path: pathlib.Path) -> tuple[str, str, list[Table
 
 def where(text: str, table: Table) -> tuple[int, int, int, int] | None:
     """(context start, replaced start, replaced end, context end) of a table on its page."""
+    if table.literal:
+        at = text.find(table.marker)
+        return None if at < 0 else (at, at, at + len(table.marker), at + len(table.marker))
     if table.region and table.template:
         at = text.find(table.marker)
         if at < 0:
@@ -100,6 +103,10 @@ def where(text: str, table: Table) -> tuple[int, int, int, int] | None:
         if close >= 0 and close < len(text):
             # The run sits in a table opened before it (a tab's head template).
             return min(at, s), s, e, close + 3
+        if table.marker.startswith("<div"):
+            # The run sits in the div the marker opens (a cauldron's colour).
+            end = text.find("</div>", e)
+            return at, s, e, (end + len("</div>") if end >= 0 else e)
         return s, s, e, e
     found = [(s, e) for s, e in table_spans(text, table) if table.marker in text[s:e]]
     inner = [(s, e) for s, e in found if not any(o != (s, e) and s <= o[0] and o[1] <= e for o in found)]
@@ -124,10 +131,20 @@ def vials_row(args: list[str]) -> str:
 #: Row templates that store as they draw: the sandbox's live side writes their rows plainly.
 STORING_ROWS = {"Alchemy/vialsrow": vials_row}
 
+#: Calls that store as they draw (through a row template): the sandbox's live
+#: side names them instead of running them.
+STORING_CALLS = {
+    "{{#invoke:BubbleQuickLook|generateQuickLook}}": "''The live Quick Look, <code><nowiki>"
+    "{{#invoke:BubbleQuickLook|generateQuickLook}}</nowiki></code>, reads the article's {{tl|Bubble}} cards and "
+    "stores a {{tl|Usedin/datarow}} row per material; it is not run here, so the sandbox stores nothing.''",
+}
+
 
 def without_stores(text: str) -> str:
     for store in reversed(list(STORES.finditer(text))):
         text = text[:store.start()] + text[call_end(text, store.start()):]
+    for call, said in STORING_CALLS.items():
+        text = text.replace(call, said)
     for template, row in STORING_ROWS.items():
         for call in reversed(template_calls(text, template)):
             end = call_end(text, call.start())
@@ -203,15 +220,22 @@ def main() -> None:
         if not any(t == notes_page for t, _, _ in pages):
             pages.append((notes_page, local_file(notes_page).read_text(encoding="utf-8"), ""))
         # A config's SANDBOXES splits its tables over more than one sandbox, by
-        # page, where one would pass the wiki's include size: {suffix: pages}.
+        # page, where one would pass the wiki's include size or a template reads
+        # the page's name (a cauldron's colour): {title suffix: pages}. A
+        # sandbox left with no tables lists the others.
         split = getattr(config, "SANDBOXES", {})
         placed = {page for pages_ in split.values() for page in pages_}
         groups = [(f"W6 {name}", [one for one in tables if one.page not in placed])]
-        groups += [(f"W6 {name} {suffix}", [one for one in tables if one.page in pages_])
+        groups += [(f"W6 {name}{suffix}", [one for one in tables if one.page in pages_])
                    for suffix, pages_ in split.items()]
         for title, group in groups:
             box = f"User:{account}/sandbox/{title}"
-            text = sandbox(w, name, notes_page, group, config.MODULE)
+            if group:
+                text = sandbox(w, name, notes_page, group, config.MODULE)
+            else:
+                text = "
+".join([f"W6 stage 1 sandboxes for {name}:"] + [
+                    f"* [[User:{account}/sandbox/{other}]]" for other, _ in groups[1:]])
             (out_dir / (re.sub(r"[^\w]+", "_", box) + ".wiki")).write_text(text, encoding="utf-8")
             sandboxes.append(box)
             pages.append((box, text, ""))

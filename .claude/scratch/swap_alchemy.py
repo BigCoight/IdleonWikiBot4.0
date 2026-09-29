@@ -1,7 +1,8 @@
 """The Alchemy pages' tables onto Module:Alchemy (table_swap.py does the work).
 
 - The four cauldron pages: each holds its cauldron's {{Bubble}} cards in a run;
-  the call replaces the run. A card's notes are the editors'.
+  the call replaces the run. A card's notes are the editors'. The Quick Look,
+  which BubbleQuickLook read from those cards, is drawn by the module too.
 - Alchemy: the Liquid Shops and the Sigils are compared row by row; the charge
   requirements, the purchase costs and chances and the Level Up Gift are figures
   the module computes from the game, replaced whole. The gift's notes that the
@@ -51,12 +52,16 @@ def whole(page: str, marker: str, call: str, name: str, opener: str | None = Non
                  whole=True, carried=carried)
 
 
-tables = [
-    Table(f"Alchemy/{cauldron}", "{{Bubble", f"{{{{#invoke:Alchemy|bubbles|cauldron={cauldron}}}}}",
-          cauldron, "name", PARAMS, GAME, f"bubbles|cauldron={cauldron}|raw=1", template="Bubble", region=True,
-          strict=("icon1", "spice1"))
-    for cauldron in CAULDRONS
-]
+tables = []
+for cauldron in CAULDRONS:
+    # The cards sit in the div that gives the cauldron its colour; it stays.
+    tables.append(Table(f"Alchemy/{cauldron}", '<div class="BubbleFlex', f"{{{{#invoke:Alchemy|bubbles|cauldron={cauldron}}}}}",
+                        cauldron, "name", PARAMS, GAME, f"bubbles|cauldron={cauldron}|raw=1", template="Bubble",
+                        region=True, strict=("icon1", "spice1")))
+    # BubbleQuickLook reads the page's own {{Bubble}} cards, which the call replaces.
+    tables.append(Table(f"Alchemy/{cauldron}", "{{#invoke:BubbleQuickLook|generateQuickLook}}",
+                        f"{{{{#invoke:Alchemy|quickLook|cauldron={cauldron}}}}}", f"{cauldron} quick look", "", [], [],
+                        f"quickLook|cauldron={cauldron}", literal=True))
 SHOP = ["image", "name", "text", "cost", "note"]
 for shop in (1, 2):
     tables.append(Table("Alchemy", f"Liquidshophead|Liquid Shop {shop}}}}}",

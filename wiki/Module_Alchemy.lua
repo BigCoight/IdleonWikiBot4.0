@@ -8,6 +8,7 @@
 -- p.bubbles     one cauldron's bubbles (cauldron=Power Cauldron ... Kazam Cauldron)
 --               as {{Bubble}} cards, which calculate a bubble's bonus and cost;
 --               raw=1 returns the calls unexpanded
+-- p.quickLook   one cauldron's bubbles at a glance: picture, name, materials, bonus
 -- p.charge      what a cauldron's next bubble needs, by bubbles unlocked
 -- p.shop        one Liquid Shop's purchases (shop=1 or 2)
 -- p.shopCosts   one purchase's price as it is bought again (item=<name>,
@@ -339,8 +340,9 @@ function p.gift(frame)
             { id = 'condition', head = 'Condition' }, { id = 'note', head = 'Notes' } }, rows = rows })
 end
 
-function p.bubbles(frame)
-    local wanted = frame.args.cauldron
+-- Each bubble of one cauldron as its card's arguments, the editors' notes
+-- standing in for the drawn values they name.
+local function cards(wanted)
     local notes = reader()
     local out = {}
     for _, one in ipairs(data.cauldrons[wanted] or {}) do
@@ -369,17 +371,63 @@ function p.bubbles(frame)
         if (note.icon1 and note.icon1 ~= '') or (note.spice1 and note.spice1 ~= '') then
             values.material1, values.icon1 = nil, nil
         end
-        local call = { '{{Bubble' }
+        local card = {}
         for _, param in ipairs(PARAMS) do
             local value = (note[param] and note[param] ~= '') and note[param] or values[param]
-            if value and value ~= '' then call[#call + 1] = param .. '=' .. value end
+            if value and value ~= '' then card[param] = value end
+        end
+        out[#out + 1] = card
+    end
+    return out
+end
+
+function p.bubbles(frame)
+    local wanted = frame.args.cauldron
+    local out = {}
+    for _, card in ipairs(cards(wanted)) do
+        local call = { '{{Bubble' }
+        for _, param in ipairs(PARAMS) do
+            if card[param] then call[#call + 1] = param .. '=' .. card[param] end
         end
         out[#out + 1] = table.concat(call, '\n|') .. '}}'
     end
-    for _, line in ipairs(notes.problems(wanted or '')) do out[#out + 1] = line end
+    for _, line in ipairs(reader().problems(wanted or '')) do out[#out + 1] = line end
     local text = table.concat(out, '\n')
     if frame.args.raw == '1' then return text end
     return frame:preprocess(text)
+end
+
+-- The cauldron's colour: its CSS class (<colour>-cauldron) and its bubbles'
+-- pictures (<Colour>Bubble<number>.png) are named after it.
+local COLOURS = { ['Power Cauldron'] = 'Orange', ['Quicc Cauldron'] = 'Green', ['High-IQ Cauldron'] = 'Purple',
+    ['Kazam Cauldron'] = 'Yellow' }
+
+-- One row a bubble, at a glance: its picture, name, materials and bonus. The
+-- game's placeholder bubbles (named Bubble) are left out.
+function p.quickLook(frame)
+    local wanted = frame.args.cauldron
+    local colour = COLOURS[wanted] or 'Orange'
+    local out = { '==Quick Look==', '<table class="wikitable bubble-table ' .. colour:lower() .. '-cauldron">',
+        '<tr><th>Icon</th><th>Name</th><th>Materials</th><th>Description</th></tr>' }
+    for _, card in ipairs(cards(wanted)) do
+        if card.name ~= 'Bubble' then
+            -- The bonus with its value mark written x: +{ and { as x, {x and {% as
+            -- the x or % after them.
+            local effect = (card.bonus or ''):gsub('%+{', '+x'):gsub('{x', 'x'):gsub('{%%', '%%'):gsub('{', 'x')
+                :gsub('}', '')
+            local materials = {}
+            if card.material1 then materials[#materials + 1] = '{{ItemDisplay|' .. card.material1 .. '}}' end
+            if card.icon1 then materials[#materials + 1] = '{{Icons|' .. card.icon1 .. '|text=' .. card.icon1 .. '}}' end
+            if card.spice1 then materials[#materials + 1] = '{{Spice|' .. card.spice1 .. '}}' end
+            if card.material2 then materials[#materials + 1] = '{{ItemDisplay|' .. card.material2 .. '}}' end
+            out[#out + 1] = '<tr><td class="icon">[[File:' .. colour .. 'Bubble' .. card.number .. '.png|48px|link=]]</td>' ..
+                '<td class="name" id="' .. card.name .. '">' .. card.name .. '</td>' ..
+                '<td><ul style="list-style-type:none; margin: 0 5px 0 0;"><li>' .. table.concat(materials, '</li><li>') ..
+                '</li></ul></td><td>' .. effect .. '</td></tr>'
+        end
+    end
+    out[#out + 1] = '</table>'
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 return p

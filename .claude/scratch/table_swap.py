@@ -96,6 +96,9 @@ class Table:
     #: editors' notes on it, each a whole TableNote line, chosen by the config.
     whole: bool = False
     carried: tuple[str, ...] = ()
+    #: The marker is a call standing alone (another module's
+    #: {{#invoke:BubbleQuickLook|...}}): it is replaced by the table's call.
+    literal: bool = False
 
 
 @dataclass
@@ -359,6 +362,14 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
     out = text
     edits = []
     for table in tables:
+        if table.literal:
+            if text.count(table.marker) != 1:
+                result.refused.append(f"{table.name}: {text.count(table.marker)} copies of {table.marker!r}")
+                continue
+            at = text.find(table.marker)
+            result.changed.append(f"{table.name}: {table.marker} -> {table.call}")
+            edits.append((at, at + len(table.marker), table.call))
+            continue
         if table.region and table.template:
             # The run of calls after the marker, up to the table's close (|}) or the
             # page's end: a page with several runs (one a tab) marks each.

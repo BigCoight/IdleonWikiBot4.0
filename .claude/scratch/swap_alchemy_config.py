@@ -12,6 +12,10 @@ CALLS = [f"bubbles|cauldron={c}|raw=1" for c in ("Power Cauldron", "Quicc Cauldr
     "shopOdds|item=Mediocre Obols|caption=Mediocre Obols", "shopOdds|item=Decent Obols|caption=Decent Obols",
     "shopOdds|item=Grand Obols|caption=Grand Obols", "shopOdds|item=Weak UPG Stone|caption=Weak UPG Stones",
     "sigils", "gift|caption=Level up Gift drops", "vials|caption=Vials", "vialLevels|caption=Vials by Level",
-]
+] + [f"quickLook|cauldron={c}" for c in ("Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron", "Kazam Cauldron")]
 #: The cauldron pages' comparison alone fills most of the wiki's include size.
-SANDBOXES = {"Pages": ["Alchemy", "Alchemy/Vials"]}
+#: Each cauldron's own, named after it: {{Bubble}} and the cauldron's colours
+#: read the page's name.
+SANDBOXES = {" Pages": ["Alchemy", "Alchemy/Vials"],
+             **{f"/{c}": [f"Alchemy/{c}"] for c in ("Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron",
+                                                    "Kazam Cauldron")}}
