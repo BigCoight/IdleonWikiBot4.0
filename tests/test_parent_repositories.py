@@ -13,6 +13,7 @@ import pytest
 
 from idleonwikibot.repos.dungeons.dungeon_item_repo import DungeonItemRepo
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
+from idleonwikibot.repos.registry import by_name
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world3.worship_trial_repo import WorshipTrialRepo
@@ -121,3 +122,55 @@ class TestCodeJoins:
     def test_bubba_discounts(self, v122: Version) -> None:
         discounted = [u.name for u in BubbaUpgradeRepo.load(v122).as_list if u.discount]
         assert discounted == ["Bargain", "Cost Saver", "Perma Sale"]
+
+
+class TestEntriesReadInStep:
+    def test_a_jelly_obstruction_fills_its_text_with_its_bonus(
+        self, v122: Version
+    ) -> None:
+        # Paired by `JellyOperation("RoG_BonusQTY", t)`, which returns
+        # `Research[47][t]` for the `{` of `Research[46][t]` -- a rule, not a width.
+        first = by_name("JellyObstructionRepo").load(v122).require("0")
+        assert first.name == "Longbone"
+        assert first.bonus == 50
+        assert len(by_name("JellyObstructionRepo").load(v122)) == 72
+
+    def test_a_royal_statue_grows_from_its_base(self, v122: Version) -> None:
+        first = by_name("RoyalStatueRepo").load(v122).require("0")
+        assert (first.base_bonus, first.bonus_per_level) == (200, 15)
+
+    def test_bubba_charisma_is_entries_35_to_37_not_34(self, v122: Version) -> None:
+        # `Spelunky[34]` is `SmokeMeat_Multi`: five values against six attributes.
+        hustle = by_name("BubbaCharismaRepo").load(v122).require("0")
+        assert (hustle.name, hustle.bonus) == ("Hustle", 10)
+
+    def test_a_megaflesh_is_named_by_entry_42(self, v122: Version) -> None:
+        ham = by_name("BubbaMegafleshRepo").load(v122).require("0")
+        assert ham.name == "GLAZED HAM"
+        assert str(ham.description).startswith("+1% Meat Slices produced")
+
+    def test_the_first_endless_round(self, v122: Version) -> None:
+        first = by_name("SummoningEndlessRoundRepo").load(v122).require("0")
+        assert (first.win_bonus, first.amount, first.modifier) == (20, 1, "Extra Time")
+        assert len(by_name("SummoningEndlessRoundRepo").load(v122)) == 40
+
+    def test_the_first_spelunking_tool(self, v122: Version) -> None:
+        hammer = by_name("SpelunkingToolRepo").load(v122).require("0")
+        assert (hammer.name, hammer.reach, hammer.stamina_cost) == ("Hammer", 23, 1)
+
+    def test_the_other_new_tables(self, v122: Version) -> None:
+        counts = {
+            name: len(by_name(name).load(v122))
+            for name in (
+                "ResearchMagnifierRepo",
+                "MineheadGlimboTradeRepo",
+                "SummoningWinBonusRepo",
+                "FarmingCropScientistRepo",
+            )
+        }
+        assert counts == {
+            "ResearchMagnifierRepo": 3,
+            "MineheadGlimboTradeRepo": 22,
+            "SummoningWinBonusRepo": 32,
+            "FarmingCropScientistRepo": 10,
+        }

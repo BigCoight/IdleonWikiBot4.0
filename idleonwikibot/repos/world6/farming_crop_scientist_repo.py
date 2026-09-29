@@ -1,0 +1,36 @@
+"""One of the Crop Scientist's bonuses."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world6.farming_crop_scientist import FarmingCropScientist
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.entries import in_step
+
+#: The entries of `NinjaInfo` read in step.
+DESCRIPTION = 31
+
+
+class FarmingCropScientistRepo(Repository[FarmingCropScientist]):
+    """`NinjaInfo[31]`, keyed by the bonus's number.
+
+    The screen fills the `{` of entry `s` with `FarmingStuffs("CropSCbonus", s)`.
+    The amount is computed from the crops found, so only the text is data.
+    """
+
+    sections = ("NinjaInfo",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        found = in_step(self, "NinjaInfo", DESCRIPTION)
+        if found is None:
+            return
+        for index, (description,) in enumerate(zip(*found, strict=True)):
+            try:
+                row = FarmingCropScientist(
+                    index=index,
+                    description=description,
+                )
+            except ValueError as error:
+                self.version.problem(f"NinjaInfo[{DESCRIPTION}][{index}]: {error}")
+                continue
+            self.add(str(index), row)
