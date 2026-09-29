@@ -85,6 +85,8 @@ from idleonwikibot.core.cli import (
     wiki_prose,
     wiki_sailing_map,
     wiki_sandbox,
+    wiki_star_maps,
+    wiki_world_maps,
 )
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 
@@ -103,6 +105,8 @@ COMMAND_MODULES = (
     wiki_item_migrate,
     wiki_files,
     wiki_sailing_map,
+    wiki_world_maps,
+    wiki_star_maps,
     wiki_sandbox,
     logic,
     sections,

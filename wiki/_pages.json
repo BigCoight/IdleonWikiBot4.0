@@ -958,5 +958,29 @@
  {
   "file": "Template_TrapBoxTierStore.wiki",
   "title": "Template:TrapBoxTierStore"
+ },
+ {
+  "file": "Module_Area.lua",
+  "title": "Module:Area"
+ },
+ {
+  "file": "Module_Area_Notes.lua",
+  "title": "Module:Area/Notes"
+ },
+ {
+  "file": "Module_AreaMapDisplay.lua",
+  "title": "Module:AreaMapDisplay"
+ },
+ {
+  "file": "Template_AreaSection.wiki",
+  "title": "Template:AreaSection"
+ },
+ {
+  "file": "Data_Area_Notes.wiki",
+  "title": "Data:Area Notes"
+ },
+ {
+  "file": "Template_AreaMapDisplay_styles.css",
+  "title": "Template:AreaMapDisplay/styles.css"
  }
 ]

@@ -25,6 +25,7 @@ class StarSignRepo(Repository[StarSign]):
 
     def build(self) -> None:
         placement = self._placement()
+        rows = self._rows()
         for index, row in enumerate(self.section("StarSigns")):
             ui = placement.get(str(index))
             if ui is None:
@@ -42,10 +43,18 @@ class StarSignRepo(Repository[StarSign]):
                     bonuses=[str(v) for v in row[1:] if str(v) != "_"],
                     x=ui[UI_X] if ui else 0,
                     y=ui[UI_Y] if ui else 0,
+                    interface_row=rows.get(str(index)),
                     previous_required=ui[UI_PREVIOUS] if ui else 0,
                     cost=ui[UI_COST] if ui else 0,
                 ),
             )
+
+    def _rows(self) -> dict[str, int]:
+        """Each sign's row in the interface, by the index the row names."""
+        found: dict[str, int] = {}
+        for row, entry in enumerate(self.section("SSignInfoUI")):
+            found.setdefault(str(entry[UI_INDEX]), row)
+        return found
 
     def _placement(self) -> dict[str, Any]:
         """Interface rows by the index they name, not by their position."""

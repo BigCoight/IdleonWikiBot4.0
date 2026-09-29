@@ -9,6 +9,8 @@
 -- p.signs   one chart's signs (chart=Chronus, Hydron or Seraph) as
 --           {{Starsigns/row}} calls, in the game's order; raw=1 returns the calls
 --           unexpanded. The table itself is opened by {{Starsigns/head}}.
+-- p.chart   one chart as the game draws it (chart=Chronus, Hydron or Seraph),
+--           each sign's icon at its place and its number from the notes under it.
 
 local data = mw.loadJsonData('Module:StarSigns/data.json')
 local T = require('Module:GameTable')
@@ -44,6 +46,53 @@ function p.signs(frame)
     local text = table.concat(out, '\n')
     if frame.args.raw == '1' then return text end
     return frame:preprocess(text)
+end
+
+--- One chart as the game's star chart draws it with every sign unlocked: the
+--- chart's picture, each sign's icon where the game places it, and the sign's
+--- number on the chart (the # column of Data:Star Signs Notes) under it.
+function p.chart(frame)
+    local chart
+    for _, one in ipairs(data.charts) do
+        if one.chart == frame.args.chart then chart = one end
+    end
+    if not chart then
+        return '<span class="error">Module:StarSigns: chart=' .. mw.text.nowiki(tostring(frame.args.chart)) ..
+            ' is not a star chart</span>'
+    end
+    local notes = T.notes('Data:Star Signs Notes')
+    local root = mw.html.create('div')
+        :css({ position = 'relative', width = chart.width .. 'px', height = chart.height .. 'px' })
+    root:tag('span')
+        :css({ position = 'absolute', left = '0px', top = '0px', ['z-index'] = 0 })
+        :wikitext('[[File:' .. chart.file .. '|' .. chart.width .. 'x' .. chart.height .. 'px|link=]]')
+    for _, one in ipairs(data.signs) do
+        if one.row and one.row >= chart.first and one.row <= chart.last then
+            local icon = one.row == chart.cosmos and chart.cosmosIcon or chart.icon
+            local size = one.row == chart.cosmos and { chart.cosmosWidth, chart.cosmosHeight }
+                or { chart.iconWidth, chart.iconHeight }
+            root:tag('div')
+                :attr('title', one.name)
+                :css({ position = 'absolute', left = one.x .. 'px', top = one.y .. 'px',
+                       ['line-height'] = '0', ['z-index'] = 2 })
+                :wikitext('[[File:' .. icon .. '|' .. size[1] .. 'x' .. size[2] .. 'px|link=|' .. one.name .. ']]')
+            local note = notes.get('signs', one.name) or {}
+            local label = note['1']
+            if label and label ~= '' then
+                root:tag('div')
+                    :attr('title', one.name)
+                    :css({ position = 'absolute', left = (one.x + size[1] / 2) .. 'px',
+                           top = (one.y + size[2]) .. 'px', transform = 'translateX(-50%)',
+                           ['z-index'] = 3, ['white-space'] = 'nowrap', ['line-height'] = '1',
+                           padding = '0 2px', ['border-radius'] = '3px', color = '#ffffff',
+                           border = '1px solid #7fb8e0', ['background-color'] = '#0b1c33',
+                           ['font-family'] = "'Helvetica', sans-serif", ['font-weight'] = 'bold',
+                           ['font-size'] = '10px' })
+                    :wikitext(label)
+            end
+        end
+    end
+    return tostring(root)
 end
 
 return p

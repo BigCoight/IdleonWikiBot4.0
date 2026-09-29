@@ -379,3 +379,14 @@ none of these 13. `tgt_req` is `[0, 150, 300, 400, 500, 600, 700, 99999]` and
 sit beside them. Whether the others are retired, reserved for a coming update,
 or read by something other than the game is not in the data."""
 underived = "the variables live on the server, not in the bundle, and the bundle only shows which of them it reads"
+
+[[question]]
+about = "MapName"
+ask = "Is the World 7 map uAquaB10, named fillername, a map still to come, and what will it be called?"
+known = """Map 324 is `uAquaB10`, and `MapName` gives it the name `fillername`. Its
+`MapDetails` row places a world-map node at (729, 213), between Ancient Fissure
+and Pirate Mess Hall, with the third label value 0, so the world map draws it
+even while it is locked. The other 23 World 7 maps have real names; `uAquaA13`
+and `uAquaA14` are named `Unused` and have no node. The wiki leaves map 324 off
+its map until it has a name."""
+underived = "the name is a placeholder in the data, and whether a map is planned for the slot is not in the bundle"

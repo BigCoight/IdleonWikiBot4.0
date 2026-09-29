@@ -459,6 +459,28 @@ Sends nothing; `wiki-files --generated` uploads what it writes.
 python -m idleonwikibot wiki-sailing-map --version 1.22
 ```
 
+### `wiki-world-maps`
+
+Writes the seven world maps (the game's own pictures, World 4 with The Rift's
+island on) and the two node glyphs the world map writes its areas in, into the
+export. Sends nothing; `wiki-files --generated` uploads what it writes.
+
+```bash
+python -m idleonwikibot wiki-world-maps --version 1.22
+```
+
+### `wiki-star-maps`
+
+Writes the star charts and the constellation maps into the export, in either
+form: `generated` draws each chart with every sign labelled with the wiki's
+number (read from `Data:Star Signs Notes`) and each world's map with its
+constellations; `overlay` writes each chart's background, the sign icons and
+each constellation's own picture, for the modules to place. Sends nothing.
+
+```bash
+python -m idleonwikibot wiki-star-maps --version 1.22 --form overlay --chart Chronus --world 1
+```
+
 ### `wiki-sandbox`
 
 Lists the bot account's sandbox pages, and with `--delete` deletes the ones

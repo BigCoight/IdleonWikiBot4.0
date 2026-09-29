@@ -36,6 +36,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     alchemy,
     arcade,
+    area,
     bonus_ballot,
     breeding,
     bubba,
@@ -170,6 +171,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     worship.worship_data,
     alchemy.alchemy_data,
     windwalker.windwalker_data,
+    area.area_data,
 )
 
 
