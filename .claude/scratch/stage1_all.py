@@ -18,6 +18,7 @@ out, so the sandbox stores nothing.
 
 from __future__ import annotations
 
+import dataclasses
 import difflib
 import importlib
 import json
@@ -90,6 +91,13 @@ def where(text: str, table: Table) -> tuple[int, int, int, int] | None:
     if table.literal:
         at = text.find(table.marker)
         return None if at < 0 else (at, at, at + len(table.marker), at + len(table.marker))
+    if table.sandbox_context:
+        found = where(text, dataclasses.replace(table, sandbox_context=None))
+        opener, closer = table.sandbox_context
+        at = text.find(opener)
+        if found is None or at < 0 or text.find(closer, found[2]) < 0:
+            return found
+        return at, found[1], found[2], text.find(closer, found[2]) + len(closer)
     if table.region and table.template:
         at = text.find(table.marker)
         if at < 0:

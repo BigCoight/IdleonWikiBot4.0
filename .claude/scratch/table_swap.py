@@ -99,6 +99,9 @@ class Table:
     #: The marker is a call standing alone (another module's
     #: {{#invoke:BubbleQuickLook|...}}): it is replaced by the table's call.
     literal: bool = False
+    #: The sandbox shows the table inside the page from the first string to the
+    #: second after it (a cauldron's input panel, which the level calculators need).
+    sandbox_context: tuple[str, str] | None = None
 
 
 @dataclass

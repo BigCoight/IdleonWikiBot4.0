@@ -57,7 +57,8 @@ for cauldron in CAULDRONS:
     # The cards sit in the div that gives the cauldron its colour; it stays.
     tables.append(Table(f"Alchemy/{cauldron}", '<div class="BubbleFlex', f"{{{{#invoke:Alchemy|bubbles|cauldron={cauldron}}}}}",
                         cauldron, "name", PARAMS, GAME, f"bubbles|cauldron={cauldron}|raw=1", template="Bubble",
-                        region=True, strict=("icon1", "spice1")))
+                        region=True, strict=("icon1", "spice1"),
+                        sandbox_context=('<div class="cauldDiv">', "</div></div>")))
     # BubbleQuickLook reads the page's own {{Bubble}} cards, which the call replaces.
     tables.append(Table(f"Alchemy/{cauldron}", "{{#invoke:BubbleQuickLook|generateQuickLook}}",
                         f"{{{{#invoke:Alchemy|quickLook|cauldron={cauldron}}}}}", f"{cauldron} quick look", "", [], [],
