@@ -32,6 +32,9 @@ pattern:
    `BubbaFillsRepo`, `OrionFillsRepo` and others) — candidates for a system's
    metadata repository. Worship is split across several of ours; the fork
    joins it.
+   `TempestDropsRepo`, `ClamworksClassExpRepo` and `ZenithMarketCostRepo` still
+   say only "one row": whatever they become, their docstrings say what the
+   values are and what the game does with them.
 3. **Give loose entries a home.** Several sections are grab-bags of unrelated
    tables under one name. On 1.22: **`RANDOlist` 115 entries, `HolesInfo` 77,
    `Research` 52, `NinjaInfo` 42, `RandoListo2` 15**, and smaller ones
