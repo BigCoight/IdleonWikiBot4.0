@@ -607,9 +607,20 @@ def run(subject: str, notes_page: str, tables: list[Table], drafts_path: str,
     saved = set(saved_text.split("\n")) | {m.group(0) for m in key.finditer(saved_text)}
     missing = [line for line in all_notes
                if line not in saved and not (key.match(line) and key.match(line).group(0) in saved)]
+    # A note the page held once and an editor has since removed is the editors'
+    # decision: the game's text stands.
+    history = w._call({"action": "query", "format": "json", "prop": "revisions", "titles": notes_page,
+                       "rvprop": "user|content", "rvslots": "main", "rvlimit": "20"})
+    revisions = next(iter(history["query"]["pages"].values())).get("revisions", [])
+    earlier = "\n".join(one["slots"]["main"]["*"] for one in revisions[1:])
+    w.log_in(*upload.credentials(None, None))
+    account = w._call({"action": "query", "format": "json", "meta": "userinfo"})["query"]["userinfo"]["name"]
+    removed = [line for line in missing if line in earlier and revisions and revisions[0]["user"] != account]
+    for line in removed:
+        print(f"  removed from {notes_page} by {revisions[0]['user']}, not carried: {line[:90]}")
+    missing = [line for line in missing if line not in removed]
     for line in missing:
         print(f"  note not on {notes_page}: {line[:100]}")
-    w.log_in(*upload.credentials(None, None))
     for page, base, new, live, result in plans:
         if result.refused or missing or new == live:
             print(f"  not written: {page}" + (" (notes not carried)" if missing else ""))
