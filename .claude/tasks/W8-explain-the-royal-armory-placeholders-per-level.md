@@ -1,6 +1,6 @@
 # Task W8 — Explain each Royal Armory placeholder, per level
 
-**Model:** Opus · **Size:** M · **Touches:** `repos/misc/upgrades/armory_upgrade_repo.py`, `core/wiki/data_pages.py`, `wiki/Module_RoyalArmory.lua`
+**Model:** Opus · **Size:** M · **Touches:** `repos/misc/upgrades/armory_upgrade_repo.py`, `core/wiki/subjects/royal_armory.py` (the Armory's data page since W9), `wiki/Module_RoyalArmory.lua`
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** It
 follows W1, which published the table: build on its module and data page.
