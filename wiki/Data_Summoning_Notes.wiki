@@ -37,7 +37,5 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|red|Sparkie|description=5% chance to draw a Sparkie during competition. They have 3.0X DMG and explode on death. Your upgrades here boost it's DMG by a further '''+(5%/Lvl)'''.}}
 {{TableNote|whiteBattles|Pablo and his Plump Piggies|Enemy=Piggo}}
-{{TableNote|tealBattles|Penny and her Lane of Puffers|Enemy=Pufferfish}}
 |}
