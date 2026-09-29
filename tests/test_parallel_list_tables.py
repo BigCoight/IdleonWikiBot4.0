@@ -249,13 +249,17 @@ def test_a_fountain_upgrade_with_no_prerequisite_reads_minus_one(
                         "Unlock",
                     ],
                 ]
-            ]
+            ],
+            # Entry 76 lists the upgrades that cannot be marbleized.
+            HolesInfo=[[] for _ in range(76)] + [["0_1"]],
         )
     )
 
     assert upgrades.require("0:0").unlocked_by == -1
     assert upgrades.require("0:1").unlocked_by == 6
     assert upgrades.require("0:1").base_cost == 100000
+    assert upgrades.require("0:0").can_marbleize
+    assert not upgrades.require("0:1").can_marbleize
 
 
 def test_a_cosmo_upgrade_does_not_carry_its_constant_column(

@@ -1,0 +1,592 @@
+# Parent repositories -- measurements
+
+Task 9. Build 1.22 (bundle `49a106e5ea60`), `main` at `b6eb0d9`. 2026-09-29.
+The proposal in this file is awaiting the maintainer's approval; nothing in it
+is built yet.
+
+## Counts
+
+| | Count |
+| --- | ---: |
+| Our repositories (registered, concrete) | 271 |
+| The fork's repository files (`IdleonWikiBot3.0-work-20260904/repositories/`, `__init__` excluded) | 189 |
+| The fork's repositories that join two or more sources, or two or more entries of one section | 56 |
+| Of those, joined the same way in ours already | 39 |
+| Of those, split or missing in ours, where the code proves the join (proposed below) | 6 |
+| Of those, whose pairing the game's code contradicts | 5 |
+| Of those, reading data ours does not read at all (new extraction, not a merge) | 4 |
+| Of those, joining interface data only, or tables with no shared index | 2 |
+
+## Re-taken reports, 1.22
+
+Both reports were last measured on 1.20c.
+
+| Report | 1.20c | 1.22 |
+| --- | ---: | ---: |
+| `unread-sections.md`: tables read / shipped | 174 / 310 | 189 / 311 |
+| `unread-sections.md`: tables nothing reads | 136 | 122 |
+| `unknown-indexes.md`: section indexes referenced anywhere | -- | 510 (124 by a rule, 386 by function only) |
+| `unknown-indexes.md`: indexes a 3.0 repository reads, still unidentified | -- | 55 of 83 |
+
+The index-atlas run also merges four new rule-named entries into
+`overrides/names/section_indexes/`: `DeathNoteMobs[3]` and `TaskShopDesc[0]`
+(`MonsterRespawnTimeReset`), `NinjaInfo[38]` (`VotingBonusz`), `RiftStuff[2]`
+(`WormholeMob`), `TaskShopDesc[2]` (`maxBookLv`).
+
+## How an entry's reader was measured
+
+Every repository was built for 1.22 with each grab-bag section wrapped so that
+each top-level index read was recorded against the repository being built.
+Reads made through `RandoListRepo` / `RandoListo2Repo` (`elements`, `require`,
+`at`) were traced to the repository that asked. Three readers are excluded as
+evidence of a home, because they read every entry without giving any a meaning:
+`RandoListRepo`, `RandoListo2Repo` (the named dumps) and `TextMarkReadoutRepo`
+(scans every section for text marks). `LabBonusRepo` scans `NinjaInfo` by shape
+and is counted only on the eight rows it keeps.
+
+Where no repository reads an entry, the game's code was read at every literal
+index (`\.<Section>\[<n>\]`) and at the computed ones (`HolesInfo[2+n]`,
+`RANDOlist[68+s]`, `HolesInfo[56+t]`).
+
+## The fork's parents, joins and metadata, mapped to ours
+
+Every fork repository that reads two or more sources, or two or more entries of
+one ragged section. Status: **same** -- ours joins the same data the same way;
+**split** -- ours holds part, or holds it in several repositories, and a join
+is proposed below; **absent** -- ours reads none of it, so it is new extraction
+rather than a merge; **contradicted** -- the game's code pairs the entries
+differently from the fork.
+
+| Fork repository | Pattern | What it joins | Why, from the code | Ours | Status |
+| --- | --- | --- | --- | --- | --- |
+| `WorshipRepo` | parent over sections | `WorshipInfo` waves, `WorshipBASEinfos`, `WorshipNODESnETC`, per trial | all three indexed by `WorshipStuff("TrialType", CurrentMap)`, itself read from `WorshipMapType` | `WorshipTotemRepo` (`WorshipBASEinfos`, `WorshipMapType`), `WorshipWaveRepo` (`WorshipInfo`); `WorshipNODESnETC` unread | split |
+| `JellyObstructionRepo` | parent over one section's entries | `Research[45]`, `[46]`, `[47]` | `JellyOperation("RoG_BonusQTY", t)` returns `Research[47][t]` and fills the `{` of `Research[46][t]`; `Research[45][t]` is drawn as obstruction `t`'s name | none | split (proposed new) |
+| `AchievementMetadataRepo` | metadata | `AchieveOrderingz`, `AchSteam2Reg`, `AchBallzBonuses` | each is keyed by achievement: display order per world tab, the Steam achievement's in-game index, the arcade-ball bonus an achievement grants (`AchieveStatus(AchBallzBonuses[i][0])` adds `[i][1]`) | `SteamAchievementRepo` (`AchSteam2Reg`); the other two unread | split |
+| `DungItemRepo` | parent over sections | `DungItems`, `UnlockinRNGitems` | `UnlockinRNGitems[item]` is the achievement that unlocks dungeon item `item` ("Unlock this item by completing the '...' Achievement") | `DungeonItemRepo` (`DungItems` only) | split |
+| `FountainUpgradeRepo` | parent over sections | `HoleFountUPG`, `HolesInfo[76]` | `Holes2("CanWeBUY_Marbleize", t, i)` is 0 when `t_i` is in `HolesInfo[76]` | `FountainUpgradeRepo` (`HoleFountUPG` only) | split |
+| `FountainCurrencyRepo` | parent over sections | `HoleFountUPG`, `HolesInfo[29]` | `HolesInfo[29]` is a glyph string drawn with a font; the currency icons are characters | `FountainUpgradeRepo` | interface; not proposed |
+| `MonumentRepo` | parent over one section's entries | `HolesInfo[30]`, `[31]`, `[32]`, `[37]` per monument | unlock hours, unlock texts, bonus texts and bonus values, all per monument | `MonumentUnlockRepo` (`[30]`, `[31]`, `[41]`), `MonumentRewardRepo` (`[32]`, `[37]`, `[41]`) | split |
+| `QuestMetadataRepo` | metadata | `MainQuests`, `AccountWideQuests` | two quest tables; no shared row index | `MainQuestRepo`, `AccountWideQuestRepo`, both read by `NpcRepo` | same in effect; no merge proposed |
+| `BubbaCharismaBonusRepo` | parent over one section's entries | `Spelunky[34]`, `[35]`, `[36]` | `Bubbastuff("CharismaBonus", n)` reads `Spelunky[37][n]` and fills `[35][n]`; `[36]` names the attribute. `[34]` (five entries) is `SmokeMeat_Multi`, not charisma | none | contradicted |
+| `BubbaGiftRepo` | parent over one section's entries | `Spelunky[38]`, `[39]`, `[40]` | `GiftPassiveBonus` reads `[41]`; `[38]` is drawn with `[42]` by the selected megaflesh | `BubbaGiftRepo` (`[39]`, `[40]`, `[41]`) | contradicted; ours is right |
+| `BubbaMegafleshRepo` | parent over one section's entries | `Spelunky[37]`, `[41]` | `[37]` is the charisma bonus and `[41]` the gift bonus; the megaflesh name and description are `[42]` and `[38]` | none | contradicted |
+| `HoleJarRepo`, `HoleJarBonusRepo` | one section's entries | `HolesInfo[52]`, `[54]` | on 1.22 `[52]` is `MeasurementBonusTOTAL` and `[54]` the measurement descriptions; the jars are `[65]`-`[67]` | `JarTypeRepo` (`[65]`, `[66]`), `JarCollectibleRepo` (`[67]`) | contradicted on 1.22; ours reads the jar entries |
+| `FriendBonusRepo` | pairs from code | friend-bonus labels and values in code | code literals | none | absent |
+| `ShimmerBonusRepo`, `ShimmerChallengeRepo` | pairs from code | shimmer labels, divisors, challenges, thresholds in code | code literals | none | absent |
+| `TournamentRaidRepo` | parent over sections | `TournyStuff`, `TournyRewards` | -- | both sections unread; `TournamentLevelUpRepo` and `TournamentShopItemRepo` read the server's tournament data | absent |
+| `OrionMegafeatherRepo`, `PoppyMegafishRepo` | pairs from code | names and descriptions held as literals in the fork | -- | `MegaRewardRepo`, one repository over both, from the game's code | same (ours already one parent) |
+| `DungPassivesRepo` | sections | `DungPassiveStats`, `DungPassiveStats2` | -- | `DungeonPassiveRepo` | same |
+| `SubTableRepo` | sections | `DropTables`, `MonsterDrops` | -- | `DropTableSourceRepo` (through `DropTableRepo`, `MonsterDropRepo`) | same |
+| `CardDropChanceRepo` | sections | monster drops, fishing pools, dungeon monsters | -- | `CardDropChanceRepo` | same |
+| `RecipeRepo` | sections | three anvil tables | -- | `AnvilRecipeRepo` | same |
+| `VendorRepo` | sections | three shop tables | -- | `VendorRepo` | same |
+| `ColosseumRepo` | sections | colosseum info and waves | -- | `ColosseumRepo` | same |
+| `MapNameRepo` | sections | internal and display map names | -- | `MapNameRepo` | same |
+| `StarSignsRepo` | sections | `StarSigns`, `SSignInfoUI` | -- | `StarSignRepo` | same |
+| `TomeRepo` | sections | `Tome`, `NinjaInfo[32]` | -- | `TomeLineRepo` | same |
+| `AlchemyVialRepo` | sections | three vial tables | -- | `AlchemyVialRepo` (four) | same |
+| `LabBonusRepo` | sections | `LabMainBonus`, `NinjaInfo` lab rows | -- | `LabBonusRepo` | same |
+| `IslandInfoRepo` | sections | `IslandInfo`, `IslandInfobox` | -- | `SailingIslandRepo` (plus `SailingMapPaths`) | same |
+| `CosmoUpgradeRepo` | sections | `CosmoUpgrades`, `HolesInfo[56..58]` | -- | `CosmoUpgradeRepo` | same |
+| `HoleBuildingRepo` | sections | `HolesBuildings`, `HolesInfo[40]` | -- | `HoleBuildingRepo` | same |
+| `ButtonTaskRepo`, `JellyOperatorUpgradeRepo`, `RoyalArmoryUpgradeRepo`, `SushiStationUpgradeRepo` | sections | an upgrade table and its buying order in `Research` | -- | `ButtonTaskRepo`, `JellyUpgradeRepo`, `ArmoryUpgradeRepo`, `SushiStationUpgradeRepo` | same |
+| `SushiRepo` | one section's entries | `Research[30]`, `[33]`-`[37]` | -- | `SushiRepo` | same |
+| `MineheadOpponentRepo` | one section's entries | `Research[10]`, `[11]`, `[15]`, `[16]`, `[19]`, `[20]` | -- | `MineheadOpponentRepo` | same |
+| `BigFishBonusRepo`, `ClamworksBonusRepo`, `DancingCoralBonusRepo`, `TomeEpilogueBonusRepo`, `TunnelRepo` | one section's entries | `Spelunky` entries | -- | `BigFishBonusRepo`, `ClamworksUpgradeRepo`, `DancingCoralUpgradeRepo`, `TomeEpilogueBonusRepo`, `SpelunkingTunnelRepo` | same |
+| `AmplifierStoneRepo`, `BellImprovementRepo`, `CourtCaseRepo`, `HarpStringsRepo`, `MeasurementRepo`, `StudyRepo`, `SedimentRepo`, `GambitBonusRepo` | one section's entries | `HolesInfo` entries | -- | `DenAmplifierRepo`, `BellMethodRepo`, `JusticeCaseRepo`, `HarpStringRepo`, `HoleMeasurementRepo`, `BolaiaStudyRepo`, `WellSedimentRepo`, `GambitBonusRepo` | same |
+| `NpcRepo`, `NpcHeadRepo`, `NPCNoteRepo` | sections | `Quests`, `Quests2` (one table in two modules) | -- | `NpcRepo` (`scripts.DialogueDefinitions`, `...2`) | same |
+| `TalentTreeRepo` | sections | four talent tables | -- | `TalentTreeRepo` over `TalentRepo` | same |
+| `JellyOperator.py`, `Minehead.py`, `Spelunking.py` | registration lists | -- | groups repositories for the fork's hand-kept list; no export effect | ours discovers repositories; `repos/world7/spelunking/` is already a package | no counterpart needed |
+
+## Our own audit
+
+### Joins the data proves, not in the fork
+
+| Ours | What joins | Why, from the code |
+| --- | --- | --- |
+| `CoralKidUpgradeRepo` (6 rows: index, description) + `CoralRulesRepo.kidBonuses`, `kidLevelGrowth`, `kidUnlockLevels` (6 each) | each kid upgrade's bonus curve, level growth and unlock level onto its row | the code fact is per kid upgrade, in the same order |
+| `OrionUpgradeRepo` (9 rows) + `OrionFillsRepo.perLevel` (9) | each upgrade's `}` per level onto its row | `perLevel[t]` fills upgrade `t`'s text |
+| `BubbaUpgradeRepo` (28 rows) + `BubbaFillsRepo.discounts` (`[4, 18, 26]`) | a `discount` flag on those three rows | the screen shows those upgrades' `$` as a discount |
+
+### W6's one-row code-fact repositories
+
+`AlchemyRulesRepo`, `CoralRulesRepo`, `MineheadRulesRepo`, `SneakingRulesRepo`,
+`TesseractRulesRepo`, `WindwalkerRulesRepo`, `ZenithMarketCostRepo`,
+`BubbaFillsRepo`, `OrionFillsRepo`: one row each, a system's constants. They are
+where a system's loose section entries would also go (a metadata row), and
+`BubbaFillsRepo` / `OrionFillsRepo` are partly per-upgrade (above).
+
+## The grab-bag sections, entry by entry (1.22)
+
+Verdicts: **read** -- a repository reads the entry and gives it a meaning;
+**home** -- the entry belongs to the system named, and the home is proposed;
+**ui** -- interface layout (positions, sprite frames, glyph strings, screen
+headings), system named where the code shows it; **engine** -- engine plumbing
+or test data; **core** -- read by code outside `repos/`; **dev** -- the code
+never reads the entry, or reads it without showing its system: developer list.
+
+| section | entries | read | home proposed | interface | engine | core | developer list |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `RANDOlist` | 115 | 31 | 44 | 20 | 12 | 1 | 7 |
+| `HolesInfo` | 77 | 35 | 6 | 19 | 0 | 0 | 17 |
+| `Research` | 52 | 26 | 14 | 11 | 0 | 0 | 1 |
+| `NinjaInfo` | 42 | 35 | 3 | 2 | 0 | 0 | 2 |
+| `Spelunky` | 43 | 27 | 12 | 3 | 0 | 0 | 1 |
+| `RandoListo2` | 15 | 12 | 3 | 0 | 0 | 0 | 0 |
+| `SummonEnemies` | 15 | 9 | 5 | 0 | 1 | 0 | 0 |
+| `CogMatrices` | 11 | 11 | 0 | 0 | 0 | 0 | 0 |
+| `SkillDescriptions` | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
+| `PetStats` | 9 | 9 | 0 | 0 | 0 | 0 | 0 |
+
+### `RANDOlist` -- 115 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | home | Tasks (merit shop) | TaskShopUpgradeRepo: monsters the W1/W2/W3 respawn merit covers | code: performETCaction.MonsterRespawnTimeReset scales RespawnTime of listed monsters by TaskShopDesc[w][1][11] |
+| 1 | home | Tasks (merit shop) | TaskShopUpgradeRepo: monsters the W1/W2/W3 respawn merit covers | code: performETCaction.MonsterRespawnTimeReset scales RespawnTime of listed monsters by TaskShopDesc[w][1][11] |
+| 2 | home | Smithing (anvil) | AnvilRecipeRepo: recipes the game retires | code: AnvilCraftStatus[tab][entry] = -1 on load |
+| 3 | home | Smithing (anvil) | AnvilRecipeRepo: recipes the game retires | code: AnvilCraftStatus[tab][entry] = -1 on load |
+| 4 | engine | Items | -- | code: the stat keys an equipment ItemMap is built with |
+| 5 | engine | -- | -- | code: ArbitraryCode chat test |
+| 6 | ui | Trapping | -- | code: sprite frame of a placed trap |
+| 7 | ui | Trapping | -- | code: a trap screen heading, indexed by the screen's tab |
+| 8 | ui | not shown | -- | code: 25 mouse-hit positions |
+| 9 | home | Worship | Worship metadata: wizard level each prayer slot needs | code: 'Reach Lv X on a Wizard to activate more' |
+| 10 | home | Worship | WorshipTotemRepo: name (7 names, 8 totems) | code: 'Reach Wave N at the <name> Worship Totem' in the prayer requirement |
+| 11 | home | Construction (cogs) | Construction metadata: cog level each cog shelf needs | code: cog Lv0[8] compared per shelf |
+| 12 | home | Construction (cogs) | Construction metadata: cog build cost base per tier | rule WorkbenchStuff.CogBuildReq |
+| 13 | home | Construction | ConstructionBuildingRepo: build cost base | rule WorkbenchStuff.TowerBuildReq, indexed by building |
+| 14 | home | Construction | ConstructionBuildingRepo: description while unbuilt | code: drawn when TowerInfo[t] is 0 |
+| 15 | home | Tasks (merit shop) | TaskShopUpgradeRepo: monsters the W1/W2/W3 respawn merit covers | code: performETCaction.MonsterRespawnTimeReset scales RespawnTime of listed monsters by TaskShopDesc[w][1][11] |
+| 16 | home | Talent library | TalentLibraryVipRepo: talents the library leaves out | code: TalentOrder entry tested against the list |
+| 17 | home | The Slab | SlabItemOrderRepo metadata: items the Slab does not count | code: Cards[1] loops skip or remove them |
+| 18 | home | Refinery | Refinery metadata: power cap per rank | rule Refinery.PowerCAP |
+| 19 | read | NpcHeadRepo | | |
+| 20 | read | NpcHeadRepo | | |
+| 21 | read | NpcHeadRepo | | |
+| 22 | dev | Obols | -- | code: an obol roll table (obol, threshold pairs); the source that rolls it is not shown |
+| 23 | dev | Obols | -- | code: an obol roll table (obol, threshold pairs); the source that rolls it is not shown |
+| 24 | engine | -- | -- | code: numbers 0-60 tested against another player's info |
+| 25 | ui | Storage | -- | code: key and NPC-token icons of the currency tab |
+| 26 | ui | Storage | -- | code: key and NPC-token icons of the currency tab |
+| 27 | ui | Dungeons | -- | code: screen positions |
+| 28 | engine | Dungeons | -- | code: items used whole on click |
+| 29 | home | Dungeons | Dungeon metadata: credits per rank | code: rank progress drawn as credits against RANDOlist[29][rank] |
+| 30 | ui | Dungeons | -- | code: screen positions |
+| 31 | engine | -- | -- | code: letters a-z for MiscText keys |
+| 32 | engine | Dungeons | -- | code: boss movement, gap order, spawn counting |
+| 33 | engine | Dungeons | -- | code: boss movement, gap order, spawn counting |
+| 34 | ui | Arcade | -- | code: light and spinner positions |
+| 35 | ui | Arcade | -- | code: light and spinner positions |
+| 36 | engine | Dungeons | -- | code: boss movement, gap order, spawn counting |
+| 37 | home | Dungeons | Dungeon metadata: weapon item family per class type | code: DungWeapon* chosen by class |
+| 38 | engine | -- | -- | code: attacks other players see |
+| 39 | dev | Dungeons | -- | never read by the code |
+| 40 | home | Items | item-use outcome: resource bag contents (item, quantity) | code: a random pair given on use |
+| 41 | home | Items | item-use outcome: resource bag contents (item, quantity) | code: a random pair given on use |
+| 42 | read | ForgeUpgradeRepo | | |
+| 43 | home | Dungeons | ActiveTalentRepo: usable in a dungeon | code: attacks outside the list greyed out in a dungeon |
+| 44 | home | Dungeons (Flurbo) | DungeonFlurboShopRepo metadata: talent books sold | code: skill level gates per book |
+| 45 | home | Dungeons (keychains) | DungeonKeychainBonusRepo: tier | code: keychainn draws tier N from list N |
+| 46 | home | Dungeons (keychains) | DungeonKeychainBonusRepo: tier | code: keychainn draws tier N from list N |
+| 47 | home | Dungeons (keychains) | DungeonKeychainBonusRepo: tier | code: keychainn draws tier N from list N |
+| 48 | home | Arcade | ArcadeRewardRepo metadata: reward image per slot | code: PaRew<id>.png |
+| 49 | home | Cooking | Cooking metadata: recipe spices, new-recipe odds | rules CookingR.PossibleRecipes2, CookingR.CookingNewRecipeOdds |
+| 50 | home | Cooking | Cooking metadata: recipe spices, new-recipe odds | rules CookingR.PossibleRecipes2, CookingR.CookingNewRecipeOdds |
+| 51 | ui | -- | -- | code: exp bar image per exp type |
+| 52 | dev | not shown | -- | never read by the code |
+| 53 | read | BreedingArenaBonusRepo | | |
+| 54 | home | Breeding | BreedingPetStatRepo: base breed chance (by PetStats column 5) | rule Breeding.BaseBreedChance |
+| 55 | read | BreedingPetRepo | | |
+| 56 | dev | not shown | -- | never read by the code |
+| 57 | read | TalentLibraryVipRepo | | |
+| 58 | read | NpcHeadRepo | | |
+| 59 | read | PenPalsBonusRepo | | |
+| 60 | ui | -- | -- | code: popup animation ids |
+| 61 | core | release banner | core.store.stated_version | volatile; names the build's version |
+| 62 | home | Tasks | TaskRepo: W4 task targets (pets, meals) | code: TaskProgress(3,2) and (3,1) compare against the list |
+| 63 | home | Tasks | TaskRepo: W4 task targets (pets, meals) | code: TaskProgress(3,2) and (3,1) compare against the list |
+| 64 | engine | -- | -- | code: ArbitraryCode test objects |
+| 65 | home | Monsters | MonsterRepo: shows a boss HP bar | code: monster type tested against the list |
+| 66 | home | Classes | GameClassRepo: not yet released | code: class list skipped; 67 restores 66 at a gate |
+| 67 | home | Classes | GameClassRepo: not yet released | code: class list skipped; 67 restores 66 at a gate |
+| 68 | home | Random events | Random-event metadata: maps per world | rule RandomEvent.MapOfEvent; RANDOlist[68+s] by world |
+| 69 | home | Random events | Random-event metadata: maps per world | rule RandomEvent.MapOfEvent; RANDOlist[68+s] by world |
+| 70 | home | Random events | Random-event metadata: maps per world | rule RandomEvent.MapOfEvent; RANDOlist[68+s] by world |
+| 71 | home | Random events | Random-event metadata: maps per world | rule RandomEvent.MapOfEvent; RANDOlist[68+s] by world |
+| 72 | home | Random events | Random-event metadata: maps per world | rule RandomEvent.MapOfEvent; RANDOlist[68+s] by world |
+| 73 | read | DialogueLineRepo | | |
+| 74 | read | DialogueLineRepo | | |
+| 75 | read | DialogueLineRepo | | |
+| 76 | home | Breeding | BreedingGeneRepo: triggers with a friendly effect | code: stored pet's gene tested against the list |
+| 77 | home | Items | item-use outcome: boss obols a GemP19 gives | code: random pick on use |
+| 78 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 79 | read | NpcHeadRepo | | |
+| 80 | read | NpcHeadRepo | | |
+| 81 | read | RandomEventRewardRepo | | |
+| 82 | read | RandomEventRewardRepo | | |
+| 83 | read | RandomEventRewardRepo | | |
+| 84 | read | RandomEventRewardRepo | | |
+| 85 | read | RandomEventRewardRepo | | |
+| 86 | read | RandomEventRewardRepo | | |
+| 87 | engine | -- | -- | code: animation and layer names |
+| 88 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 89 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 90 | read | BreedingPetRepo | | |
+| 91 | read | BreedingPetRepo | | |
+| 92 | read | BreedingPetRepo | | |
+| 93 | engine | -- | -- | code: animation and layer names |
+| 94 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 95 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 96 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 97 | dev | not shown | -- | never read by the code |
+| 98 | home | Monster drops | ItemSourceRepo: premium hats added to W6 maps' drops | code: AddLewtz pushes EquipmentHats(90+e) onto MonsterDrops of RANDOlist[98][e] |
+| 99 | home | Random events | Random-event metadata: maps per world | rule RandomEvent.MapOfEvent; RANDOlist[68+s] by world |
+| 100 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 101 | read | SneakingMasteryRepo | | |
+| 102 | home | Sneaking | SneakingItemRepo (gemstones): bonus description | code: drawn with Ninja('GemstoneBonus', r) |
+| 103 | home | The Slab | SlabItemOrderRepo metadata: items the Slab does not count | code: Cards[1] loops skip or remove them |
+| 104 | dev | not shown | -- | code: a kill sequence tracked in OptionsListAccount[336] beside achievement 239 |
+| 105 | read | CompassUpgradeRepo | | |
+| 106 | read | CompassUpgradeRepo | | |
+| 107 | read | CompassUpgradeRepo | | |
+| 108 | read | CompassUpgradeRepo | | |
+| 109 | read | CompassUpgradeRepo | | |
+| 110 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 111 | ui | -- | -- | code: positions, icon order, glyph strings |
+| 112 | home | Compass | Compass metadata: monsters that drop coins with Compass bonus 5 | code: CompassBonus(5) and monster type in the list |
+| 113 | read | EquipmentSetRepo | | |
+| 114 | read | NpcHeadRepo | | |
+
+### `HolesInfo` -- 77 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | ui | Caverns | -- | code: positions and widths |
+| 1 | ui | Caverns | -- | code: positions and widths |
+| 2 | ui | Caverns | -- | code: positions and widths |
+| 3 | ui | Caverns | -- | code: positions and widths |
+| 4 | ui | Caverns | -- | code: positions and widths |
+| 5 | dev | not shown | -- | never read by the code |
+| 6 | dev | not shown | -- | never read by the code |
+| 7 | dev | not shown | -- | never read by the code |
+| 8 | dev | not shown | -- | never read by the code |
+| 9 | dev | not shown | -- | never read by the code |
+| 10 | dev | not shown | -- | never read by the code |
+| 11 | dev | not shown | -- | never read by the code |
+| 12 | dev | not shown | -- | never read by the code |
+| 13 | dev | not shown | -- | never read by the code |
+| 14 | dev | not shown | -- | never read by the code |
+| 15 | dev | not shown | -- | never read by the code |
+| 16 | dev | not shown | -- | never read by the code |
+| 17 | dev | not shown | -- | never read by the code |
+| 18 | dev | not shown | -- | never read by the code |
+| 19 | dev | not shown | -- | never read by the code |
+| 20 | home | Caverns (villagers) | Caverns metadata: villager descriptions | code: drawn per villager |
+| 21 | read | WellSedimentRepo | | |
+| 22 | ui | Caverns | -- | code: glyph strings |
+| 23 | ui | Caverns | -- | code: positions and widths |
+| 24 | home | Caverns | Caverns metadata: cavern titles | code: cavern heading |
+| 25 | home | Caverns (Motherlode) | Caverns metadata: Motherlode variants | code: indexed by the variant (rule MotherlodeEffBase) |
+| 26 | home | Caverns (Motherlode) | Caverns metadata: Motherlode variants | code: indexed by the variant (rule MotherlodeEffBase) |
+| 27 | home | Caverns (Motherlode) | Caverns metadata: Motherlode variants | code: indexed by the variant (rule MotherlodeEffBase) |
+| 28 | read | DenAmplifierRepo | | |
+| 29 | ui | Caverns | -- | code: glyph strings |
+| 30 | read | MonumentUnlockRepo | | |
+| 31 | read | MonumentUnlockRepo | | |
+| 32 | read | MonumentRewardRepo | | |
+| 33 | read | BraveryEnemyRepo | | |
+| 34 | read | BraveryEnemyRepo | | |
+| 35 | read | BraveryLineRepo | | |
+| 36 | read | BraveryLineRepo | | |
+| 37 | read | MonumentRewardRepo | | |
+| 38 | ui | Caverns | -- | code: sprite frames, animation thresholds |
+| 39 | ui | Caverns | -- | code: sprite frames, animation thresholds |
+| 40 | read | HoleBuildingRepo | | |
+| 41 | read | MonumentRewardRepo, MonumentUnlockRepo | | |
+| 42 | read | BellMethodRepo | | |
+| 43 | dev | not shown | -- | never read by the code |
+| 44 | ui | Caverns | -- | code: glyph strings |
+| 45 | read | HarpStringRepo | | |
+| 46 | ui | Caverns | -- | code: glyph strings |
+| 47 | read | HarpStringRepo | | |
+| 48 | ui | Caverns | -- | code: positions and widths |
+| 49 | ui | Caverns | -- | code: glyph strings |
+| 50 | read | HoleMeasurementRepo | | |
+| 51 | ui | Caverns | -- | code: glyph strings |
+| 52 | read | HoleMeasurementRepo | | |
+| 53 | read | HoleMeasurementRepo | | |
+| 54 | read | HoleMeasurementRepo | | |
+| 55 | read | HoleMeasurementRepo | | |
+| 56 | read | CosmoUpgradeRepo | | |
+| 57 | read | CosmoUpgradeRepo | | |
+| 58 | read | CosmoUpgradeRepo | | |
+| 59 | read | BellBonusRepo | | |
+| 60 | read | BellMethodRepo | | |
+| 61 | read | BellMethodRepo | | |
+| 62 | read | JusticeCaseRepo | | |
+| 63 | read | JusticeCaseRepo | | |
+| 64 | ui | Caverns | -- | code: sprite frames, animation thresholds |
+| 65 | read | JarTypeRepo | | |
+| 66 | read | JarTypeRepo | | |
+| 67 | read | JarCollectibleRepo | | |
+| 68 | read | BolaiaStudyRepo | | |
+| 69 | read | BolaiaStudyRepo | | |
+| 70 | read | BolaiaStudyRepo | | |
+| 71 | read | GambitBonusRepo | | |
+| 72 | ui | Caverns | -- | code: a shuffled deck of 44 for a minigame screen |
+| 73 | ui | Caverns | -- | code: a shuffled deck of 44 for a minigame screen |
+| 74 | dev | not shown | -- | never read by the code |
+| 75 | ui | Caverns | -- | code: glyph strings |
+| 76 | home | Caverns (fountain) | FountainUpgradeRepo: can be marbleized | rule Holes2.CanWeBUY_Marbleize |
+
+### `Research` -- 52 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | read | ResearchShapeRepo | | |
+| 1 | read | ResearchShapeRepo | | |
+| 2 | read | ResearchPostyNoteRepo | | |
+| 3 | read | ResearchShapeRepo | | |
+| 4 | read | ResearchShapeRepo | | |
+| 5 | read | ResearchShapeRepo | | |
+| 6 | read | ResearchPostyNoteRepo | | |
+| 7 | home | Research | new ResearchMagnifierRepo: name, description | code: both indexed by the placed tool's type |
+| 8 | home | Research | new ResearchMagnifierRepo: name, description | code: both indexed by the placed tool's type |
+| 9 | home | Minehead | Minehead metadata: board size per floor | rule Minehead.Tiles_RowCol, Minehead.TotalTiles |
+| 10 | read | MineheadOpponentRepo | | |
+| 11 | read | MineheadOpponentRepo | | |
+| 12 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 13 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 14 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 15 | read | MineheadOpponentRepo | | |
+| 16 | read | MineheadOpponentRepo | | |
+| 17 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 18 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 19 | read | MineheadOpponentRepo | | |
+| 20 | read | MineheadOpponentRepo | | |
+| 21 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 22 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 23 | read | FarmingStickerRepo | | |
+| 24 | read | FarmingStickerRepo | | |
+| 25 | read | FarmingStickerRepo | | |
+| 26 | home | Vault | VaultUpgradeRepo: max-level raise | rule Summoning.VaultUpgMaxLV |
+| 27 | home | Minehead (Glimbo) | new MineheadGlimboTradeRepo: item, cost growth | rules Minehead.Glimbo_CanAfford, Minehead.Glimbo_Cost, both by trade t |
+| 28 | home | Minehead (Glimbo) | new MineheadGlimboTradeRepo: item, cost growth | rules Minehead.Glimbo_CanAfford, Minehead.Glimbo_Cost, both by trade t |
+| 29 | home | Vault | VaultUpgradeRepo: max-level raise | rule Summoning.VaultUpgMaxLV |
+| 30 | read | SushiRepo | | |
+| 31 | dev | not shown | -- | 'lol'; never read by the code |
+| 32 | read | SushiStationUpgradeRepo | | |
+| 33 | read | SushiRepo | | |
+| 34 | read | SushiRepo | | |
+| 35 | read | SushiRepo | | |
+| 36 | read | SushiRepo | | |
+| 37 | read | SushiRepo | | |
+| 38 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 39 | read | ButtonTaskRepo | | |
+| 40 | home | Royal Guardian statues | new RoyalGuardianStatueRepo: description, base, per level | rule RoyalG.StatueBon = [41][t] + [42][t] x (level-1), filling [40][t] |
+| 41 | home | Royal Guardian statues | new RoyalGuardianStatueRepo: description, base, per level | rule RoyalG.StatueBon = [41][t] + [42][t] x (level-1), filling [40][t] |
+| 42 | home | Royal Guardian statues | new RoyalGuardianStatueRepo: description, base, per level | rule RoyalG.StatueBon = [41][t] + [42][t] x (level-1), filling [40][t] |
+| 43 | read | ArmoryUpgradeRepo | | |
+| 44 | read | JellyUpgradeRepo | | |
+| 45 | home | Jelly operation | new JellyObstructionRepo: name, bonus description, bonus | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t]; [45][t] names obstruction t |
+| 46 | home | Jelly operation | new JellyObstructionRepo: name, bonus description, bonus | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t]; [45][t] names obstruction t |
+| 47 | home | Jelly operation | new JellyObstructionRepo: name, bonus description, bonus | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t]; [45][t] names obstruction t |
+| 48 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 49 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+| 50 | home | Jelly operation | Jelly metadata: slot unlocks | rule JellyOperation.SlotUnlocked |
+| 51 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
+
+### `NinjaInfo` -- 42 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | dev | not shown | -- | never read by the code |
+| 1 | read | SneakingFloorRepo | | |
+| 2 | read | SneakingFloorRepo | | |
+| 3 | read | SneakingFloorRepo | | |
+| 4 | ui | Sneaking | -- | code: sprite offsets per frame |
+| 5 | ui | Sneaking | -- | code: sprite offsets per frame |
+| 6 | read | SneakingTwinRepo | | |
+| 7 | read | SneakingTwinRepo | | |
+| 8 | read | SneakingTwinRepo | | |
+| 9 | read | SneakingFloorRepo | | |
+| 10 | read | SneakingFloorRepo | | |
+| 11 | read | SneakingFloorRepo | | |
+| 12 | read | SneakingFloorRepo | | |
+| 13 | read | SneakingFloorRepo | | |
+| 14 | read | SneakingFloorRepo | | |
+| 15 | read | SneakingFloorRepo | | |
+| 16 | read | SneakingFloorRepo | | |
+| 17 | read | LabBonusRepo, SneakingFloorRepo | | |
+| 18 | read | LabBonusRepo, SneakingFloorRepo | | |
+| 19 | read | SneakingFloorRepo | | |
+| 20 | read | LabBonusRepo, SneakingFloorRepo | | |
+| 21 | read | LabBonusRepo, SneakingFloorRepo | | |
+| 22 | read | SneakingFloorRepo | | |
+| 23 | read | SneakingFloorRepo | | |
+| 24 | read | JadeEmporiumOrderRepo | | |
+| 25 | read | LabBonusRepo | | |
+| 26 | read | LabBonusRepo | | |
+| 27 | read | LabBonusRepo | | |
+| 28 | read | LabBonusRepo | | |
+| 29 | home | Jade Emporium | Jade Emporium metadata: golden foods the emporium bonus covers | code: Ninja('EmporiumBonus', 1) loops the triples |
+| 30 | dev | not shown | -- | rule WorkbenchStuff.OverkillQTY tests a monster list; what it grants is not shown |
+| 31 | home | Farming (crop scientist) | new FarmingCropScientistRepo: bonus description | code: filled with FarmingStuffs('CropSCbonus', s) |
+| 32 | read | TomeLineRepo | | |
+| 33 | read | TomeBonusRepo | | |
+| 34 | read | FarmingLandRankUpgradeRepo | | |
+| 35 | read | FarmingLandRankUpgradeRepo | | |
+| 36 | read | FarmingLandRankUpgradeRepo | | |
+| 37 | read | FarmingLandRankUpgradeRepo | | |
+| 38 | read | BallotBonusRepo | | |
+| 39 | read | EventShopUpgradeRepo | | |
+| 40 | home | Tesseract (arcane energy) | TesseractRulesRepo: maps with no arcane energy | code: scene in the list shows 'no_arcane_energy_here' |
+| 41 | read | MeritocracyBonusRepo | | |
+
+### `Spelunky` -- 43 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | home | Spelunking | Spelunking metadata: character slots | rule Spelunk.PlayerSelectSlots |
+| 1 | dev | not shown | -- | never read by the code |
+| 2 | home | Spelunking | Spelunking metadata: run bonus texts | code: drawn per owned bonus |
+| 3 | read | SpelunkingHaulRepo | | |
+| 4 | read | SpelunkingHaulRepo | | |
+| 5 | read | SpelunkingHaulRepo | | |
+| 6 | read | SpelunkingTunnelRepo | | |
+| 7 | read | SpelunkingTunnelRepo | | |
+| 8 | ui | Spelunking | -- | code: offsets, tutorial lines |
+| 9 | ui | Spelunking | -- | code: offsets, tutorial lines |
+| 10 | home | Spelunking (tools) | new SpelunkingToolRepo: name and three columns | code: BestToolUnlocked indexes [13]; columns named at build |
+| 11 | home | Spelunking (tools) | new SpelunkingToolRepo: name and three columns | code: BestToolUnlocked indexes [13]; columns named at build |
+| 12 | home | Spelunking (tools) | new SpelunkingToolRepo: name and three columns | code: BestToolUnlocked indexes [13]; columns named at build |
+| 13 | home | Spelunking (tools) | new SpelunkingToolRepo: name and three columns | code: BestToolUnlocked indexes [13]; columns named at build |
+| 14 | read | SpelunkingTunnelRepo | | |
+| 15 | read | GamingPaletteTipRepo | | |
+| 16 | read | SpelunkingElixirRepo | | |
+| 17 | read | SpelunkingElixirRepo | | |
+| 18 | read | BigFishBonusRepo | | |
+| 19 | read | CoralReefFishRepo | | |
+| 20 | read | TomeEpilogueBonusRepo | | |
+| 21 | read | TomeEpilogueBonusRepo | | |
+| 22 | read | DancingCoralUpgradeRepo | | |
+| 23 | read | DancingCoralUpgradeRepo | | |
+| 24 | read | DancingCoralUpgradeRepo | | |
+| 25 | read | CoralKidUpgradeRepo | | |
+| 26 | read | LegendTalentRepo | | |
+| 27 | read | ClamworksUpgradeRepo | | |
+| 28 | read | ClamworksUpgradeRepo | | |
+| 29 | read | ClamworksUpgradeRepo | | |
+| 30 | read | ClamworksPromotionRepo | | |
+| 31 | ui | Spelunking | -- | code: offsets, tutorial lines |
+| 32 | read | BubbaBonusRepo | | |
+| 33 | read | BubbaBonusRepo | | |
+| 34 | home | Bubba | Bubba metadata: smoke-meat multipliers | rule Bubbastuff.SmokeMeat_Multi |
+| 35 | home | Bubba (charisma) | new BubbaCharismaRepo: name, description, bonus | rule Bubbastuff.CharismaBonus(n) = [37][n] fills [35][n]; [36] names the attribute |
+| 36 | home | Bubba (charisma) | new BubbaCharismaRepo: name, description, bonus | rule Bubbastuff.CharismaBonus(n) = [37][n] fills [35][n]; [36] names the attribute |
+| 37 | home | Bubba (charisma) | new BubbaCharismaRepo: name, description, bonus | rule Bubbastuff.CharismaBonus(n) = [37][n] fills [35][n]; [36] names the attribute |
+| 38 | home | Bubba (megaflesh) | new BubbaMegafleshRepo: name, description | code: both indexed by the selected megaflesh |
+| 39 | read | BubbaGiftRepo | | |
+| 40 | read | BubbaGiftRepo | | |
+| 41 | read | BubbaGiftRepo | | |
+| 42 | home | Bubba (megaflesh) | new BubbaMegafleshRepo: name, description | code: both indexed by the selected megaflesh |
+
+### `RandoListo2` -- 15 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | read | GamingMutationRepo | | |
+| 1 | read | GamingImportRepo | | |
+| 2 | read | GamingImportRepo | | |
+| 3 | read | GamingMutationRepo | | |
+| 4 | read | GamingImportRepo | | |
+| 5 | read | GamingImportRepo | | |
+| 6 | read | BogLogGuessRepo | | |
+| 7 | read | BogLogGuessRepo | | |
+| 8 | home | CookMaster (player name not established) | one repository: bonus per flavour, flavour name | rule Summoning2.BonusAmountcook = [8][t] x CookMaster[2][t]; [9][i] drawn beside CookMaster[2][i] |
+| 9 | home | CookMaster (player name not established) | one repository: bonus per flavour, flavour name | rule Summoning2.BonusAmountcook = [8][t] x CookMaster[2][t]; [9][i] drawn beside CookMaster[2][i] |
+| 10 | home | CookMaster (player name not established) | one repository: bonus per flavour, flavour name | rule Summoning2.BonusAmountcook = [8][t] x CookMaster[2][t]; [9][i] drawn beside CookMaster[2][i] |
+| 11 | read | CoveUpgradeRepo | | |
+| 12 | read | CoveUpgradeRepo | | |
+| 13 | read | CoveUpgradeRepo | | |
+| 14 | read | CoveUpgradeRepo | | |
+
+### `SummonEnemies` -- 15 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | read | SummoningBattleRepo, SummoningStoneRepo | | |
+| 1 | read | SummoningBattleRepo | | |
+| 2 | read | SummoningBattleRepo | | |
+| 3 | engine | Summoning | -- | code: pushed onto a spawned unit |
+| 4 | read | SummoningBattleRepo, SummoningStoneRepo | | |
+| 5 | read | SummoningBattleRepo | | |
+| 6 | home | Summoning | new SummoningWinBonusRepo: description | code: filled with Summoning('WinBonus', s) |
+| 7 | read | SummoningBattleRepo | | |
+| 8 | read | SummoningBattleRepo | | |
+| 9 | home | Summoning (endless) | new SummoningEndlessRoundRepo: bonus, amount, modifier | rules Summoning.WinBonus, Summoning.EndlessModifierID, by round mod 40 |
+| 10 | home | Summoning (endless) | new SummoningEndlessRoundRepo: bonus, amount, modifier | rules Summoning.WinBonus, Summoning.EndlessModifierID, by round mod 40 |
+| 11 | home | Summoning (endless) | new SummoningEndlessRoundRepo: bonus, amount, modifier | rules Summoning.WinBonus, Summoning.EndlessModifierID, by round mod 40 |
+| 12 | home | Summoning (endless) | SummoningEndlessRoundRepo child: modifier name, description | code: indexed by EndlessModifierID |
+| 13 | read | SummoningStoneRepo | | |
+| 14 | read | SummoningStoneRepo | | |
+
+### `CogMatrices` -- 11 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | read | ConstructionCogBoostAreaRepo | | |
+| 1 | read | ConstructionCogBoostAreaRepo | | |
+| 2 | read | ConstructionCogBoostAreaRepo | | |
+| 3 | read | ConstructionCogBoostAreaRepo | | |
+| 4 | read | ConstructionCogBoostAreaRepo | | |
+| 5 | read | ConstructionCogBoostAreaRepo | | |
+| 6 | read | ConstructionCogBoostAreaRepo | | |
+| 7 | read | ConstructionCogBoostAreaRepo | | |
+| 8 | read | ConstructionCogBoostAreaRepo | | |
+| 9 | read | ConstructionCogBoostAreaRepo | | |
+| 10 | read | ConstructionCogBoostAreaRepo | | |
+
+### `SkillDescriptions` -- 24 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | read | SkillRepo | | |
+| 1 | read | SkillRepo | | |
+| 2 | read | SkillRepo | | |
+| 3 | read | SkillRepo | | |
+| 4 | read | SkillRepo | | |
+| 5 | read | SkillRepo | | |
+| 6 | read | SkillRepo | | |
+| 7 | read | SkillRepo | | |
+| 8 | read | SkillRepo | | |
+| 9 | read | SkillRepo | | |
+| 10 | read | SkillRepo | | |
+| 11 | read | SkillRepo | | |
+| 12 | read | SkillRepo | | |
+| 13 | read | SkillRepo | | |
+| 14 | read | SkillRepo | | |
+| 15 | read | SkillRepo | | |
+| 16 | read | SkillRepo | | |
+| 17 | read | SkillRepo | | |
+| 18 | read | SkillRepo | | |
+| 19 | read | SkillRepo | | |
+| 20 | read | SkillRepo | | |
+| 21 | read | SkillRepo | | |
+| 22 | read | SkillRepo | | |
+| 23 | read | SkillRepo | | |
+
+### `PetStats` -- 9 entries
+
+| # | verdict | reader / system | proposed home | evidence |
+| ---: | --- | --- | --- | --- |
+| 0 | read | BreedingPetStatRepo | | |
+| 1 | read | BreedingPetStatRepo | | |
+| 2 | read | BreedingPetStatRepo | | |
+| 3 | read | BreedingPetStatRepo | | |
+| 4 | read | BreedingPetStatRepo | | |
+| 5 | read | BreedingPetStatRepo | | |
+| 6 | read | BreedingPetStatRepo | | |
+| 7 | read | BreedingPetStatRepo | | |
+| 8 | read | BreedingPetStatRepo | | |

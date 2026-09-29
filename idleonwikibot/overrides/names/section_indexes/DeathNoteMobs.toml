@@ -11,6 +11,12 @@
 
 [[entry]]
 section = "DeathNoteMobs"
+index = 3
+name = "MonsterRespawnTimeReset"
+evidence = "rule"
+
+[[entry]]
+section = "DeathNoteMobs"
 index = 4
 name = "performETCaction"
 evidence = "function"

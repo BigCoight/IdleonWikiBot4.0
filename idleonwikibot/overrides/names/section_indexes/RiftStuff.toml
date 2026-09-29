@@ -11,6 +11,12 @@
 
 [[entry]]
 section = "RiftStuff"
+index = 2
+name = "WormholeMob"
+evidence = "rule"
+
+[[entry]]
+section = "RiftStuff"
 index = 4
 name = "Task"
 evidence = "rule"

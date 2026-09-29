@@ -107,6 +107,12 @@ evidence = "rule"
 
 [[entry]]
 section = "NinjaInfo"
+index = 38
+name = "VotingBonusz"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
 index = 41
 name = "MeritocBonusz"
 evidence = "rule"

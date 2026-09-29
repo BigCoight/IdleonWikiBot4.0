@@ -17,6 +17,10 @@ class DungeonItem(Model):
     level_text: DisplayText
     base_value: Numeric
     max_level: Count
+    #: The achievement whose completion unlocks the item (`UnlockinRNGitems`).
+    #: `None` for an item no achievement unlocks: the table holds 0 there, and
+    #: the game then says only "How TF should I know".
+    unlock_achievement: DisplayText | None = None
 
     class Meta:
         match_on = "name"

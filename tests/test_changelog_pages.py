@@ -630,12 +630,16 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     #
     # `MineheadOpponentRepo` is keyed by position because a name is not
     # unique: `Brainhead` is opponents 20 and 21.
+    #
+    # `MonumentRepo` and `WorshipTrialRepo` are keyed by the index the game
+    # reads their tables at, and each carries the name a player knows it by.
     assert declared == [
         "AlchemyBubbleRepo",
         "EquinoxUpgradeRepo",
         "HarpNoteRepo",
         "MapRepo",
         "MineheadOpponentRepo",
+        "MonumentRepo",
         "OrionUpgradeRepo",
         "PoppyUpgradeRepo",
         "ResearchGridBonusRepo",
@@ -643,6 +647,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "StatueRepo",
         "TalentDetailRepo",
         "TalentRepo",
+        "WorshipTrialRepo",
     ]
     assert all(style.title_field == "name" for name, style in styles().items()
                if name in declared)

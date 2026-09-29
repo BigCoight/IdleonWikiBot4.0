@@ -27,6 +27,9 @@ class FountainUpgrade(Model):
     group: Count
     #: Position within the group, and the number every rule above indexes by.
     index: Count
+    #: Whether the upgrade can be marbleized. ``CanWeBUY_Marbleize(g, i)`` is 0
+    #: exactly where ``"g_i"`` is in `HolesInfo[76]`.
+    can_marbleize: bool = True
 
     name: DisplayText = column(0)
 
