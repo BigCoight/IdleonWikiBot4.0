@@ -8,17 +8,14 @@
 -- area's label on the map (BT, B1), the page its heading links to, the wiki's
 -- spelling of its name, and a marker for a map the game does not draw.
 --
--- p.run                 {{Area|name}}: the link, with the map on hover
+-- p.run                 Template:Area (name): the link, with the map on hover
 -- p.getAreaTooltipHtml  the hover map alone, for names separated by ;
 -- p.problems            the notes that match no area, for Data:Area Notes
 -- p.index               every area by name and by world, for Module:AreaMapDisplay
 
 local data = mw.loadJsonData('Module:Area/data.json')
-local T = require('Module:GameTable')
 
 local p = {}
-
-local NOTES = 'Data:Area Notes'
 
 local TEMPLATE_OUTER = [=[[[Worlds#%s|<span class="simple-tooltip simple-tooltip-inline tooltipstered" data-simple-tooltip="%s">%s</span>]]]=]
 local TEMPLATE_ROOT = [=[&lt;div class='Infobox Detailbox'&gt;%s%s&lt;/div&gt;]=]
@@ -52,14 +49,21 @@ local index
 --- wiki's notes on it.
 function p.index()
     if index then return index end
-    local notes = T.notes(NOTES)
+    -- Data:Area Notes, read once per page: Module:Area/notes returns it parsed,
+    -- and mw.loadData keeps what a module returns for the rest of the page.
+    local read = mw.loadData('Module:Area/notes')
+    local noted = {}
+    for _, one in ipairs(read.notes) do
+        if one.args[1] == 'areas' and one.args[2] then noted[one.args[2]] = one.args end
+    end
     local byName, byWorld, worlds = {}, {}, {}
     for _, world in ipairs(data.worlds) do
         worlds[world.world] = world
         byWorld[world.world] = {}
     end
     for _, area in ipairs(data.areas) do
-        local note = notes.get('areas', area.name) or {}
+        local note = noted[area.name] or {}
+        noted[area.name] = nil
         local one = {
             name = area.name,
             title = given(note.name) or area.name,
@@ -80,7 +84,17 @@ function p.index()
         if given(note.name) then byName[key(note.name)] = one end
         if byWorld[area.world] then table.insert(byWorld[area.world], one) end
     end
-    index = { byName = byName, byWorld = byWorld, worlds = worlds, notes = notes, nodes = data.nodes }
+    local problems = {}
+    for _, line in ipairs(read.problems) do
+        problems[#problems + 1] = 'Data:Area Notes, ' .. line
+    end
+    local stray = {}
+    for name, _ in pairs(noted) do stray[#stray + 1] = name end
+    table.sort(stray)
+    for _, name in ipairs(stray) do
+        problems[#problems + 1] = 'Data:Area Notes: TableNote areas|' .. name .. ' matches no area'
+    end
+    index = { byName = byName, byWorld = byWorld, worlds = worlds, problems = problems, nodes = data.nodes }
     return index
 end
 
@@ -126,7 +140,7 @@ local function enemyHtml(area)
     return table.concat(out)
 end
 
---- {{Area|name}}: the link to the area's place on the Worlds page, with its
+--- Template:Area: the link to the area's place on the Worlds page, with its
 --- world's map and its enemies on hover.
 function p.run(frame)
     local shown = mw.text.decode(frame.args.Area or '')
@@ -153,8 +167,11 @@ end
 
 --- The notes on Data:Area Notes that match no area, as error lines.
 function p.problems(frame)
-    local notes = p.index().notes
-    return table.concat(notes.problems('areas'), '\n')
+    local out = {}
+    for _, line in ipairs(p.index().problems) do
+        out[#out + 1] = '<span class="error">' .. mw.text.nowiki(line) .. '</span>'
+    end
+    return table.concat(out, '\n')
 end
 
 return p

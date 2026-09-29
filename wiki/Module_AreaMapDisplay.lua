@@ -1,21 +1,24 @@
 -- A world's map, as the game's world map screen draws it, with the wiki's label
 -- on each area; and the heading of an area's section on the Worlds page.
 --
--- The picture is the game's own (File:<World> World Map.png). Each area's node
+-- The picture is the game's own (File:<World> Area Map.png). Each area's node
 -- is the game's glyph, placed where the game draws it, from
 -- Module:Area/data.json; the labels, links and the wiki's spellings come from
 -- Data:Area Notes (see Module:Area). An area a new build adds appears here when
 -- the data page is refreshed.
 --
--- p.map       {{#invoke:AreaMapDisplay|map|World=1}}: one world's map;
+-- p.map       #invoke:AreaMapDisplay|map|World=1: one world's map;
 --             constellations=1 draws its constellations instead of its areas
--- p.section   {{AreaSection|Area=...}}: an area's heading on the Worlds page
+-- p.section   Template:AreaSection (Area=...): an area's heading on the Worlds
+--             page. Store templates are named here without braces: Cargo
+--             re-parses a module page, and a call written in a comment stores.
 
 local Area = require('Module:Area')
 
 local p = {}
 
--- The label colours per world, text then fill: the wiki's, not the game's.
+-- Each world's colours, dark then light: the wiki's, not the game's. A label is
+-- white on the dark, bordered in the light (10.2:1 to 17.1:1 contrast).
 local COLOURS = {
     [1] = { '#392927', '#C0985C' },
     [2] = { '#392827', '#C68D5C' },
@@ -27,9 +30,9 @@ local COLOURS = {
 }
 local DEFAULT_COLOURS = { '#000000', '#FFFFFF' }
 
---- The anchor of a world's map on the page: its file's name, less `.png`.
+--- The anchor of a world's map on the page, which its jump links use.
 local function mapAnchor(world)
-    return (world.file:gsub('%.png$', ''))
+    return world.anchor
 end
 
 --- One world's map: the game's picture, a node and a label per area.
@@ -69,10 +72,10 @@ function p.map(frame)
                            top = (area.y + node.height) .. 'px', transform = 'translateX(-50%)',
                            ['z-index'] = 3, ['white-space'] = 'nowrap', ['line-height'] = '1',
                            padding = '0 2px', ['border-radius'] = '3px',
-                           border = '1px solid ' .. colours[1], ['background-color'] = colours[2],
+                           border = '1px solid ' .. colours[2], ['background-color'] = colours[1],
                            ['font-family'] = "'Helvetica', sans-serif", ['font-weight'] = 'bold',
                            ['font-size'] = '10px' })
-                    :wikitext('[[#' .. area.title .. '|<span style="color:' .. colours[1] .. '">' ..
+                    :wikitext('[[#' .. area.title .. '|<span style="color:#FFFFFF">' ..
                         area.id .. '</span>]]')
             end
         end

@@ -62,14 +62,16 @@ the nodes in game order.
 End of the Koipond is D13 and `uAquaB12` Dreadnaught Chamber is D23, skipping
 `uAquaB10`. The wiki's D1 to D12 are `uAquaA1` to `uAquaA12` in order.
 
-**408. The label colours are the wiki's.** The game has no colour per world; its
+**408. The label colours are the wiki's, used for contrast** (amended by 420). The game has no colour per world; its
 nodes are the gold glyphs. The per-world text and fill colours of
 `Module:AreaMapDisplay`'s `WorldImageData` stay, as presentation in the module.
 
-**409. The pictures are new versions of the existing files**, `<World> World
-Map.png`, seven files uploaded by Jasaj, Kiokurashi and Rpgmakeracevx; the old
-art stays in each file's history. The world articles' infoboxes show the
-current art. The size becomes the game's 811 × 433.
+**409. The pictures are new files, `<World> Area Map.png`; nothing is
+overwritten** (the maintainer's choice, which replaced new versions of the
+existing files). The wiki's `<World> World Map.png`, which the world articles'
+infoboxes show, are left as they are. Each map keeps its anchor on Worlds, the
+older file's name (`Blunder Hills World Map`), which the jump links use. The
+size is the game's 811 × 433.
 
 ## The Worlds page
 
@@ -131,6 +133,19 @@ Chart Background.png`, the raw `SignStar2a.png` and `SignStarA2.png`, and
 2i + 1 (done) of the `StarSign` animation, 36 × 36 cells of
 `sprite-54-41.png`. The rest is built once a form is chosen; the unchosen
 form's files are the maintainer's to delete.
+
+**420. A label is white text on its world's dark colour, bordered in the
+world's light colour** (the maintainer's choice, for readability): contrast
+10.2:1 to 17.1:1, against 3.2:1 to 6.4:1 for the old dark-on-light.
+
+**421. Stage 1 is live (the maintainer's go, 2026-09-29), with the world maps
+under new names.** 23 files uploaded, none overwritten; Module:StarSigns/data.json
+rewritten with its new fields only; ten pages created (the two data and notes
+pages, five /sandbox copies, three user sandboxes). Each read back as sent and
+renders with no error. One stray AreaData row (`Area='...'`) is stored from
+Module:AreaMapDisplay/sandbox, whose comment named a store template with
+braces; its fix, and reading the notes once per page (Module:Area/notes), are
+built locally and were not given a go.
 
 ## Unused pages
 
