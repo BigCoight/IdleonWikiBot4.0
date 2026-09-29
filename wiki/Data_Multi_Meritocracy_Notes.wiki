@@ -23,6 +23,6 @@ A line that matches no row, or a call missing its closing
 {| class="wikitable sortable"
 ! Table !! Row !! Note
 {{TableNote|bonuses|14|buff=All material costs for upgrading [[Stamps]] Max LV are 2x lower}}
-{{TableNote|bonuses|15|buff=You're guaranteed 10x more [[Crystal Monster|Crystal Mobs]] than normal to start each day}}
+{{TableNote|bonuses|15|buff=You're guaranteed 2x more [[Crystal Monster|Crystal Mobs]] than normal to start each day}}
 {{TableNote|bonuses|26|buff=All of your [[Statues|Statue]] give 1.5x higher bonuses than normal}}
 |}
