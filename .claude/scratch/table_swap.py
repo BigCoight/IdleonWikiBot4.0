@@ -594,12 +594,21 @@ def run(subject: str, notes_page: str, tables: list[Table], drafts_path: str,
         for one in result.refused:
             print("    REFUSED  " + one)
         plans.append((page, base, new, live, result))
-    pathlib.Path(notes_out).write_text(notes_head + "\n".join(all_notes) + "\n|}\n", encoding="utf-8")
-    print(f"{notes_page}: {len(all_notes)} note lines -> {notes_out}")
     if not go:
+        # The notes page the swap needs. With --go the live notes page is the
+        # editors' by then, and the local copy is synced from it instead.
+        pathlib.Path(notes_out).write_text(notes_head + "\n".join(all_notes) + "\n|}\n", encoding="utf-8")
+        print(f"{notes_page}: {len(all_notes)} note lines -> {notes_out}")
         return
-    saved = set((w.read(notes_page) or "").split("\n"))
-    missing = [line for line in all_notes if line not in saved]
+    # A note is carried when the live notes page holds a note on its table and
+    # row: an editor may have reworded it since, and their wording stands.
+    saved_text = w.read(notes_page) or ""
+    key = re.compile(r"\{\{TableNote\|[^|}]*\|[^|}]*")
+    saved = set(saved_text.split("\n")) | {m.group(0) for m in key.finditer(saved_text)}
+    missing = [line for line in all_notes
+               if line not in saved and not (key.match(line) and key.match(line).group(0) in saved)]
+    for line in missing:
+        print(f"  note not on {notes_page}: {line[:100]}")
     w.log_in(*upload.credentials(None, None))
     for page, base, new, live, result in plans:
         if result.refused or missing or new == live:

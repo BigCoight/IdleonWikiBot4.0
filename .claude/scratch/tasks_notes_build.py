@@ -201,8 +201,11 @@ def main() -> None:
             if args[2].strip() != f"{game['cost']:g}" or args[3].strip() != f"{game['maxPurchases']:g}":
                 differences.append(f"{title}: merit shop {position}: cost/tiers {args[2].strip()}/{args[3].strip()} -> "
                                    f"{game['cost']:g}/{game['maxPurchases']:g}")
-            extra = f"|image={image}" if image else ""
-            lines.append(f"{{{{TasksNote|{title}|Merit Shop|{game['position'] + 1}{extra}" + (f"|note={note}" if note else "") + "}}")
+            # The picture is drawn from the game (Module:Tasks' SHOP_FILES), so
+            # only the Notes cell is the editors'.
+            del image
+            if note:
+                lines.append(f"{{{{TasksNote|{title}|Merit Shop|{game['position'] + 1}|note={note}}}}}")
     print(f"{len(lines)} note lines")
     for one in paired:
         print("  paired " + one)

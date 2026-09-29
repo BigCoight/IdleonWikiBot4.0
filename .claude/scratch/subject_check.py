@@ -39,7 +39,9 @@ def main() -> None:
     lua = ROOT / "wiki" / (config.MODULE.replace(":", "_") + ".lua")
     subprocess.run([sys.executable, str(scratch / "draft_any.py"), config.MODULE, str(lua), str(data),
                     str(empty), str(drafts), *config.CALLS], check=True)
-    subprocess.run([sys.executable, str(HERE / f"swap_{subject}.py"), str(data), str(drafts)], check=True)
+    # Further arguments (--go) pass to the swap.
+    subprocess.run([sys.executable, str(HERE / f"swap_{subject}.py"), str(data), str(drafts), *sys.argv[3:]],
+                   check=True)
 
 
 if __name__ == "__main__":
