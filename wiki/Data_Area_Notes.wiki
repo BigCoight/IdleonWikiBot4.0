@@ -1,0 +1,168 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the area links and world maps need that the game does not state. [[Module:Area]] reads this page's text: saving it updates every {{tl|Area}} link and every world map.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the map's name as
+the game spells it), and each field to give it. See [[Template:TableNote]] for
+the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|areas|name|field=text}}</nowiki></code>.
+# Save. Every link and map that draws that area shows it.
+
+The table and its fields:
+* <code>areas</code>: row = the map's name as the game spells it.
+** <code>id</code>: the area's label on its world's map and in its heading on [[Worlds]] (<code>B2</code>).
+** <code>link</code>: the page the heading on [[Worlds]] links to.
+** <code>name</code>: the wiki's own spelling of the name, where it is not the game's. The heading, the anchor on [[Worlds]] and <code>{{tl|Area}}</code> use it; <code>{{tl|Area}}</code> finds the area by either name.
+** <code>x</code>, <code>y</code>: a marker on the world map for a map the game does not draw, as the top-left corner of the area node on the picture.
+
+{{#invoke:Area|problems}}
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|areas|Blunder Hills|id=BT}}
+{{TableNote|areas|Pet Park|id=BCP|link=Companions}}
+{{TableNote|areas|Spore Meadows|id=B1}}
+{{TableNote|areas|Froggy Fields|id=B2}}
+{{TableNote|areas|Grandfrog's Backyard|id=BP}}
+{{TableNote|areas|Valley Of The Beans|id=B3}}
+{{TableNote|areas|Birch Enclave|id=B10}}
+{{TableNote|areas|Grand Owl Perch|id=BG2}}
+{{TableNote|areas|Jungle Perimeter|id=B4}}
+{{TableNote|areas|Winding Willows|id=B5}}
+{{TableNote|areas|Vegetable Patch|id=B6}}
+{{TableNote|areas|Spike Surprise|id=BG1|link=Secrets#Spikes Minigame|x=576|y=223}}
+{{TableNote|areas|Forest Outskirts|id=B7}}
+{{TableNote|areas|Encroaching Forest Villas|id=B8}}
+{{TableNote|areas|End Of The Road|id=FB|name=Amarok Arena}}
+{{TableNote|areas|Tucked Away|id=B9}}
+{{TableNote|areas|The Base Of The Bark|id=B11}}
+{{TableNote|areas|Hollowed Trunk|id=B12}}
+{{TableNote|areas|Where the Branches End|id=B13}}
+{{TableNote|areas|The Roots|id=B14}}
+{{TableNote|areas|Tunnels Entrance|id=KM1}}
+{{TableNote|areas|Freefall Caverns|id=KM2}}
+{{TableNote|areas|The Ol' Straightaway|id=KM3|name=The Ol Straightaway}}
+{{TableNote|areas|Echoing Egress|id=KM4}}
+{{TableNote|areas|Slip Slidy Ledges|id=KM5}}
+{{TableNote|areas|Motherlode Pit|id=KM6}}
+{{TableNote|areas|Poopy Sewers|id=BS1}}
+{{TableNote|areas|Rats Nest|id=BS2}}
+{{TableNote|areas|The Office|id=BS3}}
+{{TableNote|areas|Meel's Crypt|id=BS4|link=Secrets#The Crypt}}
+{{TableNote|areas|YumYum Grotto|id=DT}}
+{{TableNote|areas|Salty Shores|id=KF1}}
+{{TableNote|areas|Faraway Piers|id=KF2}}
+{{TableNote|areas|Deepwater Docks|id=KF3}}
+{{TableNote|areas|Jar Bridge|id=D1}}
+{{TableNote|areas|The Mimic Hole|id=D2}}
+{{TableNote|areas|Bandit Bob's Hideout|id=D3}}
+{{TableNote|areas|Heaty Hole|id=DP|x=427|y=314}}
+{{TableNote|areas|Dessert Dunes|id=D4}}
+{{TableNote|areas|The Oasis|id=DG1}}
+{{TableNote|areas|The Grandioso Canyon|id=D5}}
+{{TableNote|areas|Shifty Sandbox|id=D6}}
+{{TableNote|areas|Pincer Plateau|id=D7}}
+{{TableNote|areas|Slamabam Straightaway|id=D8}}
+{{TableNote|areas|The Ring|id=D9}}
+{{TableNote|areas|Up Up Down Down|id=D10}}
+{{TableNote|areas|Sands of Time|id=D11}}
+{{TableNote|areas|Djonnuttown|id=D12}}
+{{TableNote|areas|Efaunt's Tomb|id=DB|name=Efaunts Tomb}}
+{{TableNote|areas|Trappers Folley|id=KT}}
+{{TableNote|areas|Frostbite Towndra|id=FT}}
+{{TableNote|areas|Inside the Igloo|id=FP}}
+{{TableNote|areas|Steep Sheep Ledge|id=F1}}
+{{TableNote|areas|Snowfield Outskirts|id=F2}}
+{{TableNote|areas|The Stache Split|id=F3}}
+{{TableNote|areas|Refrigeration Station|id=F4}}
+{{TableNote|areas|Mamooooth Mountain|id=F5}}
+{{TableNote|areas|Rollin' Tundra|id=F6}}
+{{TableNote|areas|Signature Slopes|id=F7}}
+{{TableNote|areas|Thermonuclear Climb|id=F8}}
+{{TableNote|areas|Waterlogged Entrance|id=F9}}
+{{TableNote|areas|Cryo Catacombs|id=F10}}
+{{TableNote|areas|Overpass of Sound|id=F11}}
+{{TableNote|areas|Crystal Basecamp|id=F12}}
+{{TableNote|areas|Chizoar's Cavern|id=FB}}
+{{TableNote|areas|Wam Wonderland|id=F13}}
+{{TableNote|areas|Hell Hath Frozen Over|id=F14}}
+{{TableNote|areas|Equinox Valley|id=FE|link=Equinox}}
+{{TableNote|areas|Outer World Town|id=HT}}
+{{TableNote|areas|Spaceway Raceway|id=H1}}
+{{TableNote|areas|TV Outpost|id=H2}}
+{{TableNote|areas|Donut Drive-In|id=H3}}
+{{TableNote|areas|Outskirts of Fallstar Isle|id=H4}}
+{{TableNote|areas|Mountainous Deugh|id=H5}}
+{{TableNote|areas|Wurm Highway|id=H6}}
+{{TableNote|areas|Jelly Cube Bridge|id=H7}}
+{{TableNote|areas|Cocoa Tunnel|id=H8}}
+{{TableNote|areas|Standstill Plains|id=H9}}
+{{TableNote|areas|Shelled Shores|id=H10}}
+{{TableNote|areas|The Untraveled Octopath|id=H11}}
+{{TableNote|areas|Flamboyant Bayou|id=H12}}
+{{TableNote|areas|Enclave of Eyes|id=H13}}
+{{TableNote|areas|Enclave a la Troll|id=HB}}
+{{TableNote|areas|The Rift|id=∞|link=The Rift}}
+{{TableNote|areas|Magma Rivertown|id=ST}}
+{{TableNote|areas|Naut Sake Perimeter|id=S1}}
+{{TableNote|areas|Niagrilled Falls|id=S2}}
+{{TableNote|areas|The Killer Roundabout|id=S3}}
+{{TableNote|areas|The Hole|id=SH}}
+{{TableNote|areas|Cracker Jack Lake|id=S4}}
+{{TableNote|areas|The Great Molehill|id=S5}}
+{{TableNote|areas|Erruption River|id=S6}}
+{{TableNote|areas|Mount Doomish|id=S7}}
+{{TableNote|areas|OJ Bay|id=S8}}
+{{TableNote|areas|Lampar Lake|id=S9}}
+{{TableNote|areas|Spitfire River|id=S10}}
+{{TableNote|areas|Miner Mole Outskirts|id=S11}}
+{{TableNote|areas|Crawly Catacombs|id=S12}}
+{{TableNote|areas|The Worm Nest|id=S13}}
+{{TableNote|areas|KattleKruk's Volcano|id=SB|name=Kattlekruk's Volcano}}
+{{TableNote|areas|Spirit Village|id=VT}}
+{{TableNote|areas|Gooble Goop Creek|id=V1}}
+{{TableNote|areas|Picnic Bridgeways|id=V2}}
+{{TableNote|areas|Irrigation Station|id=V3}}
+{{TableNote|areas|Troll Playground|id=V4}}
+{{TableNote|areas|Edge of the Valley|id=V5}}
+{{TableNote|areas|Bamboo Laboredge|id=V6}}
+{{TableNote|areas|Lightway Path|id=V7}}
+{{TableNote|areas|Troll Broodnest|id=V8}}
+{{TableNote|areas|Above the Clouds|id=V9}}
+{{TableNote|areas|Sleepy Skyline|id=V10}}
+{{TableNote|areas|Dozey Dogpark|id=V11}}
+{{TableNote|areas|Yolkrock Basin|id=V12}}
+{{TableNote|areas|Chieftain Stairway|id=V13}}
+{{TableNote|areas|Emperor's Castle Doorstep|id=V14}}
+{{TableNote|areas|Emperor's Castle|id=VB|name=Castle Interior}}
+{{TableNote|areas|Shimmerfin Grove|id=DT}}
+{{TableNote|areas|Refraction Bend|id=D1}}
+{{TableNote|areas|Doodle Reef|id=D2}}
+{{TableNote|areas|Seaweed Street|id=D3}}
+{{TableNote|areas|Barnacle Curb|id=D4}}
+{{TableNote|areas|Balloon Bay|id=D5}}
+{{TableNote|areas|The Clamworks|id=D6}}
+{{TableNote|areas|Plastic Basin|id=D7}}
+{{TableNote|areas|Puffpuff Overpass|id=D8}}
+{{TableNote|areas|Pinpoint Summit|id=D9}}
+{{TableNote|areas|Middle of Nowhere|id=D10}}
+{{TableNote|areas|Coralcave Outskirts|id=D11}}
+{{TableNote|areas|Coralcave Perimeter|id=D12}}
+{{TableNote|areas|Coldsnap Colosseum|name=Chillsnap Colosseum}}
+{{TableNote|areas|Deep End of the Koipond|id=D13}}
+{{TableNote|areas|Minefield|id=D14}}
+{{TableNote|areas|Pirate Upper Deck|id=D15}}
+{{TableNote|areas|Sushi Perimeter|id=D16}}
+{{TableNote|areas|Jellofish Fields|id=D17}}
+{{TableNote|areas|Where the Kelp Meets Trench|id=D18}}
+{{TableNote|areas|Trench Precipice|id=D19}}
+{{TableNote|areas|The Glowing Underbelly|id=D20}}
+{{TableNote|areas|Ancient Fissure|id=D21}}
+{{TableNote|areas|Pirate Mess Hall|id=D22}}
+{{TableNote|areas|Dreadnaught Chamber|id=D23}}
+|}

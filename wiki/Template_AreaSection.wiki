@@ -1,0 +1,25 @@
+<includeonly>{{#invoke:AreaMapDisplay|section|Area={{{Area|}}}}}
+{|class="wikitable mw-collapsible worldtable"
+!Img
+!Name
+!Info</includeonly><noinclude>
+An area's heading on [[Worlds]], and the start of its table of what is there.
+
+The heading is drawn by [[Module:AreaMapDisplay]]: a jump to the world's map when
+the map shows the area, the area's label and its name, linked to its page. Where
+the area sits on the map and which world it is in come from the game
+(Module:Area/data.json, written by IdleonWikiBot). The label (<code>B2</code>), the
+page the name links to and the wiki's own spelling of the name are on
+[[Data:Area Notes]]: edit them there.
+
+Usage:
+<pre>
+{{AreaSection|Area=Froggy Fields}}
+{{Worldtable/row|<img>|<name>|<info>}}
+|}
+</pre>
+<code>Area</code> is the map's name as the game spells it, or the wiki's spelling
+from [[Data:Area Notes]].
+
+[[Category:Table templates]]
+</noinclude>

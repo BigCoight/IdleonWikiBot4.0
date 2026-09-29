@@ -1,0 +1,160 @@
+-- An area (a map): a link to its place on the Worlds page, with its world's map
+-- on hover.
+--
+-- The data lives at Module:Area/data.json and is written by IdleonWikiBot from
+-- the game's own lists: every map, its world, and where the world map draws its
+-- node. Do not edit that page: the next run replaces it. This module is safe to
+-- edit -- it is presentation. The wiki's own facts live on Data:Area Notes: an
+-- area's label on the map (BT, B1), the page its heading links to, the wiki's
+-- spelling of its name, and a marker for a map the game does not draw.
+--
+-- p.run                 {{Area|name}}: the link, with the map on hover
+-- p.getAreaTooltipHtml  the hover map alone, for names separated by ;
+-- p.problems            the notes that match no area, for Data:Area Notes
+-- p.index               every area by name and by world, for Module:AreaMapDisplay
+
+local data = mw.loadJsonData('Module:Area/data.json')
+local T = require('Module:GameTable')
+
+local p = {}
+
+local NOTES = 'Data:Area Notes'
+
+local TEMPLATE_OUTER = [=[[[Worlds#%s|<span class="simple-tooltip simple-tooltip-inline tooltipstered" data-simple-tooltip="%s">%s</span>]]]=]
+local TEMPLATE_ROOT = [=[&lt;div class='Infobox Detailbox'&gt;%s%s&lt;/div&gt;]=]
+local TEMPLATE_TOOLTIP_ROOT = [=[&lt;div class='Infobox Detailbox'&gt;%s&lt;/div&gt;]=]
+local TEMPLATE_MAP = [=[&lt;b class='Header'&gt;%s&lt;/b&gt;%s]=]
+local TEMPLATE_SVG = [=[&lt;svg width=&quot;100%%&quot; height=&quot;100%%&quot; viewBox=&quot;0 0 %d %d&quot; version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot;&gt;
+&lt;use id=&quot;MapIMG&quot; xlink:href=&quot;#_MapIMG&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;%dpx&quot; height=&quot;%dpx&quot; /&gt;
+%s
+%s
+&lt;defs&gt;&lt;image id=&quot;_MapIMG&quot; width=&quot;%dpx&quot; height=&quot;%dpx&quot; xlink:href=&quot;{{filepath:%s}}&quot; /&gt;&lt;/defs&gt;
+&lt;/svg&gt;]=]
+local TEMPLATE_HERE = [=[&lt;circle cx=&quot;%s&quot; cy=&quot;%s&quot; r=&quot;15&quot; style=&quot;fill:#f0f;stroke:#000;stroke-width:2px;&quot; /&gt;]=]
+local TEMPLATE_OTHER = [=[&lt;circle cx=&quot;%s&quot; cy=&quot;%s&quot; r=&quot;7.5&quot; style=&quot;fill:#ff0;stroke:#000;stroke-width:1px;&quot; /&gt;]=]
+local TEMPLATE_ENEMY = [=[&lt;b class='SubHeader'&gt;The %s map&lt;/b&gt;&lt;i class='HeaderImage'&gt;&lt;img src='{{filepath:%s}}'&gt;&lt;/i&gt;]=]
+local TEMPLATE_MISSING = [=[&lt;span style=&quot;color: red; font-weight: bold; font-size: larger;&quot;&gt;No area is named `%s`. Check for typo.&lt;/span&gt;]=]
+
+local function given(value)
+    if value == nil or value == '' then return nil end
+    return value
+end
+
+--- A name as a key: the case and the apostrophe's spelling do not matter.
+local function key(name)
+    name = mw.text.decode(mw.text.trim(name or ''))
+    return mw.ustring.lower(name)
+end
+
+local index
+
+--- Every area, by name (the game's and the wiki's) and by world, with the
+--- wiki's notes on it.
+function p.index()
+    if index then return index end
+    local notes = T.notes(NOTES)
+    local byName, byWorld, worlds = {}, {}, {}
+    for _, world in ipairs(data.worlds) do
+        worlds[world.world] = world
+        byWorld[world.world] = {}
+    end
+    for _, area in ipairs(data.areas) do
+        local note = notes.get('areas', area.name) or {}
+        local one = {
+            name = area.name,
+            title = given(note.name) or area.name,
+            world = area.world,
+            id = given(note.id),
+            link = given(note.link),
+            node = area.node,
+            x = area.x,
+            y = area.y,
+            unlockOnly = area.unlockOnly,
+            constellation = area.constellation,
+            wiki = false,
+        }
+        if not one.x and given(note.x) and given(note.y) then
+            one.node, one.x, one.y, one.wiki = given(note.node) or 'area', tonumber(note.x), tonumber(note.y), true
+        end
+        byName[key(area.name)] = one
+        if given(note.name) then byName[key(note.name)] = one end
+        if byWorld[area.world] then table.insert(byWorld[area.world], one) end
+    end
+    index = { byName = byName, byWorld = byWorld, worlds = worlds, notes = notes, nodes = data.nodes }
+    return index
+end
+
+--- One area by any of its names, or nil.
+function p.find(name)
+    return p.index().byName[key(name)]
+end
+
+--- The centre of an area's node on its world's picture, or nil.
+function p.centre(area)
+    if not area.x then return nil end
+    local node = data.nodes[area.node]
+    return area.x + node.width / 2, area.y + node.height / 2
+end
+
+local function mapHtml(area)
+    local world = p.index().worlds[area.world]
+    local svg = ''
+    local x, y = p.centre(area)
+    if world and x then
+        local others = {}
+        for _, one in ipairs(p.index().byWorld[area.world]) do
+            local ox, oy = p.centre(one)
+            if ox then others[#others + 1] = string.format(TEMPLATE_OTHER, ox, oy) end
+        end
+        svg = string.format(TEMPLATE_SVG, world.width, world.height, world.width, world.height,
+            table.concat(others, '\n'), string.format(TEMPLATE_HERE, x, y),
+            world.width, world.height, world.file)
+    end
+    return string.format(TEMPLATE_MAP, area.title, svg)
+end
+
+local function enemyHtml(area)
+    local out = {}
+    local results = mw.ext.cargo.query(
+        'Enemies',
+        '_pageName=Enemy, Image=EnemyImage',
+        { where = 'Areas HOLDS LIKE "' .. mw.text.nowiki(area.title) .. '"' }
+    )
+    for _, record in ipairs(results) do
+        out[#out + 1] = string.format(TEMPLATE_ENEMY, record.Enemy, record.EnemyImage)
+    end
+    return table.concat(out)
+end
+
+--- {{Area|name}}: the link to the area's place on the Worlds page, with its
+--- world's map and its enemies on hover.
+function p.run(frame)
+    local shown = mw.text.decode(frame.args.Area or '')
+    local area = p.find(shown)
+    if not area then
+        local root = string.format(TEMPLATE_MISSING, mw.text.nowiki(shown))
+        return string.format(TEMPLATE_OUTER, shown, root, shown) .. '[[Category:Error Template Area]]'
+    end
+    local root = string.format(TEMPLATE_ROOT, mapHtml(area), enemyHtml(area))
+    return string.format(TEMPLATE_OUTER, area.title, root, shown)
+end
+
+--- The hover maps alone, for a list of names separated by `;`.
+function p.getAreaTooltipHtml(frame)
+    local out = {}
+    for _, name in ipairs(mw.text.split(mw.text.decode(frame.args[1] or ''), ';')) do
+        local area = p.find(name)
+        if area then
+            out[#out + 1] = string.format(TEMPLATE_TOOLTIP_ROOT, mapHtml(area))
+        end
+    end
+    return table.concat(out, '<hr>')
+end
+
+--- The notes on Data:Area Notes that match no area, as error lines.
+function p.problems(frame)
+    local notes = p.index().notes
+    return table.concat(notes.problems('areas'), '\n')
+end
+
+return p

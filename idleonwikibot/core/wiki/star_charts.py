@@ -96,6 +96,9 @@ FRAMES = "assets/graphics/1x/sprite-54-41.png"
 FRAME = 36
 ACROSS = 12
 
+#: The upload summary's source for a chart picture.
+CHART_SOURCE = "generated from the star chart screen's pictures"
+
 #: A label's text and outline, and the gap between a picture and its label.
 INK, OUTLINE = (255, 255, 255, 255), (0, 0, 0, 255)
 GAP = 1
@@ -136,6 +139,7 @@ def background(chart: Chart, images: ImageIndex) -> Picture:
     return Picture(
         f"{chart.name} Star Chart Background.png", _png(picture),
         (chart.background, chart.title), "as the star chart screen draws the tab before its signs",
+        CHART_SOURCE,
     )
 
 
@@ -158,6 +162,7 @@ def chart_picture(chart: Chart, signs: Sequence[Sign], images: ImageIndex) -> Pi
     return Picture(
         f"{chart.name} Star Chart.png", _png(picture), tuple(used),
         "as the star chart screen draws the tab with every sign unlocked, each labelled with the wiki's number",
+        CHART_SOURCE,
     )
 
 
@@ -166,7 +171,8 @@ def icons(images: ImageIndex) -> list[Picture]:
     out = []
     for chart in CHARTS:
         for key in (chart.icon(chart.first + 1), chart.icon(chart.first + chart.cosmos)):
-            out.append(Picture(key.rsplit("/", 1)[-1], _bytes(images, key), (key,), "the game's own picture"))
+            out.append(Picture(key.rsplit("/", 1)[-1], _bytes(images, key), (key,), "the game's own picture",
+                               "the star chart screen's own picture"))
     return out
 
 
@@ -184,6 +190,7 @@ def frames(constellations: Sequence[Constellation], images: ImageIndex) -> list[
         Picture(
             f"Constellation {one.label}.png", _png(frame(one.row, images)), (FRAMES,),
             f"frame {2 * one.row + 1} of the StarSign animation, the constellation once done",
+            "cut from the StarSign animation's frames",
         )
         for one in constellations
     ]
@@ -204,6 +211,7 @@ def world_picture(
     return Picture(
         name, _png(picture), (background, FRAMES),
         "the world map with each constellation's picture at its map's node, named as the game names it",
+        "generated from the world map's picture and the StarSign animation's frames",
     )
 
 
