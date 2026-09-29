@@ -383,3 +383,14 @@ end at w7b6: w7b7 and w7b8 have an id and no opponent. The opponents
 SummonEnemies names for World 7 are w7a1 to w7a12 and w7b1 to w7b6, eighteen
 in all, of which w7b5 and w7b6 fall after the 18th fight."""
 underived = "which opponent the game means where its list names one it has not written is a design question, not in the bundle"
+
+[[question]]
+about = "JellyUPG"
+ask = "Should Cell Metabolism boost Cell DMG for every 10 combined Cell LVs, as its text and its total say, or for every 100, as the damage rule applies it?"
+known = """Row 32 of `JellyUPG`, Cell_Metabolism, reads
+`Boost_the_DMG_of_all_cells_by_+{%_for_every_10_combined_LVs_of_all_Cells!_@_Total_bonus:_+$%_all_Cell_DMG`,
+and the upgrade screen fills its `$` with `UpgradeQTY(32) * floor(CellLV_tot / 10)`.
+`CellDMG`, which the cells' damage is multiplied by, applies it as
+`1 + UpgradeQTY(32) * floor(CellLV_tot / 100) / 100`: one step per 100 combined
+levels, so the damage is a tenth of what the screen's total shows."""
+underived = "the text and the rule disagree, and which one is meant is a design question the bundle cannot settle"
