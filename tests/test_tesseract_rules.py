@@ -10,6 +10,7 @@ import json
 from collections.abc import Callable
 
 import pytest
+from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
@@ -32,11 +33,16 @@ def arcane(charge: str) -> bytes:
     return f"function _customBlock_ArcaneType(e,t,i){{return {branches}}}function draw(){{{screen}}}".encode()
 
 
+def body(source: bytes) -> Node:
+    """The body of the snippet's `_customBlock_ArcaneType`, which the reader is given."""
+    found = parse(source).root_node.children[0].child_by_field_name("body")
+    assert found is not None
+    return found
+
+
 def test_the_rules_are_read() -> None:
     source = arcane(f"Math.ceil(Math.max(50,200-(Math.min(100,{AT},13,0))+1)))")
-    tree = parse(source)
-    body = tree.root_node.children[0].child_by_field_name("body")
-    assert read_tesseract_rules(body, source) == {
+    assert read_tesseract_rules(body(source), source) == {
         "prisma_base": 1000.0,
         "prisma_growth": 1.27,
         "prisma_mult_cap": 4.0,
@@ -51,9 +57,8 @@ def test_the_rules_are_read() -> None:
 
 def test_a_charge_rule_of_another_shape_is_refused() -> None:
     source = arcane(f"200-{AT},13,0)")
-    tree = parse(source)
     with pytest.raises(FactNotFound):
-        read_tesseract_rules(tree.root_node.children[0].child_by_field_name("body"), source)
+        read_tesseract_rules(body(source), source)
 
 
 def test_build_122_names_each_upgrades_currency(extracted: Callable[[str], Version]) -> None:

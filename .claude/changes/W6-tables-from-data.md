@@ -33,8 +33,9 @@ renderer: false
   `w7b12`, which `SummonEnemies` has no opponent for; those two stay reported,
   and are on the developer's question list. 1.22 exports 57 problems, against
   61 before.
-- **Two repositories renamed for their game system** (TypeScript interfaces
-  follow, and comparisons read them as unchanged):
+- **Two repositories renamed for their game system** before any capture
+  exported them, so `renamed.toml` carries neither (TypeScript interfaces
+  follow):
   `ShopRewardRepo.json` -> `AlchemyShopRewardRepo.json` and
   `LevelUpGiftRepo.json` -> `AlchemyLevelUpGiftRepo.json`, under `list/` and
   `repo/` `Worlds/2`; models `ShopReward` -> `AlchemyShopReward`, `ShopStep` ->
