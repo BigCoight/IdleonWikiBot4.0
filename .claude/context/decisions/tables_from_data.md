@@ -609,3 +609,10 @@ sixth tab, Abomination, as the game groups them (compass_abomination_upgrades).
 The eleven commented-out "Titan doesnt exist" Abomination Slayer rows are left
 out: the game has no titan for them. Wind Walker/Enemies Drops is converted in
 the same pass as the Wind Walker page.
+
+**353. Wind Walker stage 2 written (the maintainer's go, 2026-09-29).** Wind
+Walker and Wind Walker/Enemies Drops call Module:WindWalker and render with no
+error, <BAD NUMBER> or 1 in INF. The drops page keeps the bosses each box
+showed (also=, the editors' world for monsters the game places on no map); The
+Rift's own monster is drawn as the game lists it, with no picture on the wiki;
+World 7 has no box, as before.
