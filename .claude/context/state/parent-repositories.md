@@ -29,10 +29,30 @@ Both reports were last measured on 1.20c.
 | `unknown-indexes.md`: section indexes referenced anywhere | -- | 510 (124 by a rule, 386 by function only) |
 | `unknown-indexes.md`: indexes a 3.0 repository reads, still unidentified | -- | 55 of 83 |
 
-The index-atlas run also merges four new rule-named entries into
-`overrides/names/section_indexes/`: `DeathNoteMobs[3]` and `TaskShopDesc[0]`
-(`MonsterRespawnTimeReset`), `NinjaInfo[38]` (`VotingBonusz`), `RiftStuff[2]`
-(`WormholeMob`), `TaskShopDesc[2]` (`maxBookLv`).
+The index-atlas run merged five rule-named entries into
+`overrides/names/section_indexes/`. Two are kept: `NinjaInfo[38]`
+(`VotingBonusz`) and `RiftStuff[2]` (`WormholeMob`). Three name a world group
+after a rule reading one of its rows -- `TaskShopDesc[0]`, `TaskShopDesc[2]`,
+`DeathNoteMobs[3]` -- and were reverted by path; brief
+`index-atlas-names-world-groups-after-a-rule.md`.
+
+## The export, `main` against this branch (1.22)
+
+| | Count |
+| --- | ---: |
+| Export files, `main` / branch | 1,171 / 1,268 |
+| Identical | 1,088 |
+| Only on the branch (JSON of the 24 new repositories, their lists and TypeScript) | 97 |
+| Only on `main` | 0 |
+| Changed | 83 (22 repositories' JSON, with their lists and TypeScript) |
+
+Every changed repository file only gains: new keys on existing rows (21
+files), ten newly named `RandoListRepo` entries, and 23 grants on eight
+`StatBonusRepo` bonuses from the 13 newly classified text fields. No value on
+`main` changes and no key disappears.
+
+Rendered logic, 1.22: 191 files either side; `ActionBlock.md`,
+`Summoning2.md` and `_rules.json` differ, only by the two kept index names.
 
 ## How an entry's reader was measured
 

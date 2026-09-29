@@ -11,21 +11,9 @@
 
 [[entry]]
 section = "TaskShopDesc"
-index = 0
-name = "MonsterRespawnTimeReset"
-evidence = "rule"
-
-[[entry]]
-section = "TaskShopDesc"
 index = 1
 name = "performETCaction"
 evidence = "function"
-
-[[entry]]
-section = "TaskShopDesc"
-index = 2
-name = "maxBookLv"
-evidence = "rule"
 
 [[entry]]
 section = "TaskShopDesc"
@@ -43,10 +31,4 @@ evidence = "function"
 section = "TaskShopDesc"
 index = 5
 name = "coin"
-evidence = "rule"
-
-[[entry]]
-section = "TaskShopDesc"
-index = 6
-name = "MonsterRespawnTimeReset"
 evidence = "rule"
