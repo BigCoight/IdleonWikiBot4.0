@@ -616,3 +616,9 @@ error, <BAD NUMBER> or 1 in INF. The drops page keeps the bosses each box
 showed (also=, the editors' world for monsters the game places on no map); The
 Rift's own monster is drawn as the game lists it, with no picture on the wiki;
 World 7 has no box, as before.
+
+**354. World 7 is not released for the Wind Walker (the maintainer,
+2026-09-29).** Wind Walker/Enemies Drops shows no Shimmerfin Deep box, although
+the game data lists World 7 monsters with Tempest drops. The Rift's own monster
+is left out of Hyperion Nebula on the sandbox (except=The Rift), not yet on the
+article.
