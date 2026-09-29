@@ -78,8 +78,10 @@ with a space.
 - **Data first.** One subject module per data page; game data only through
   repositories. Cooking's ribbons and recipe unlocks, the 90 dungeon ranks,
   and the emperor-set and equinox multipliers may need repositories or code
-  facts. They go to the Master Architect, unless the maintainer gives this task
-  W6's allowance to build them itself (question 4).
+  facts. **This task builds them itself**: the maintainer gave it W6's allowance
+  on 2026-09-29. Each new or changed repository and code fact is named in the
+  report and in the change fragment, with its docstring saying what the values
+  are and what the game does with them.
 - **Formulas and numbers.** Every amount through `{{Numdisplay}}`, every chance
   through `{{Chancedisplay}}`. A formula comes from the game's code, not from
   a note.
@@ -95,8 +97,6 @@ with a space.
    notes, if any, stay the wiki's?
 3. **Cooking's ribbon multipliers**: where the emperor-set and equinox bonuses
    come from in the game's code, shown before the columns are built.
-4. **Missing repositories**: sent to the Master Architect, or built here as W6
-   was allowed to?
 
 ## Acceptance
 

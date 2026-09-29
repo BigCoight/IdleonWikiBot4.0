@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **M** |
-| **Status** | **Ready.** The brief's three questions (the title, which upgrades get tier sub-tables, missing repositories) are asked in the worker's question round. |
+| **Status** | **Ready.** The brief's two questions (the title, which upgrades get tier sub-tables) are asked in the worker's question round. |
 
 **Why this model.** Opus: a new article built from a 1.22 system whose opponents, cells and EXP scaling may not yet be in a repository, read from the deciphered `JellyOperation` rules.
 
@@ -73,8 +73,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      counts.
    - **A new article**, shown on the sandbox first and created with the
      maintainer's go.
-   - **Missing repositories go to the Master Architect** unless the maintainer
-     gives this task W6's allowance (the brief's question 3).
+   - **This task builds the repositories and code facts it needs** (the
+     maintainer's allowance, 2026-09-29), named in the report and the change
+     fragment, each with a docstring on what its values mean and what the
+     game does with them. Names follow Task 8's rule: the system and the thing.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 

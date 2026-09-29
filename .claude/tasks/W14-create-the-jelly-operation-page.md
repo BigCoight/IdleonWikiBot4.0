@@ -36,9 +36,10 @@
    - the cell types: stats, and level EXP scaling;
    - anything else the game's Jelly code holds that a player uses.
 2. **Data**: one subject module per data page, and game data only through
-   repositories. What no repository holds goes to the Master Architect, unless
-   the maintainer gives this task W6's allowance to build it (question 3). Say
-   which, per table.
+   repositories. **This task builds what no repository holds**, as the
+   maintainer allowed on 2026-09-29: each new repository and code fact is named
+   in the report and the change fragment, with a docstring saying what the
+   values are and what the game does with them.
 3. The page links from where Research's other systems are listed.
 
 ## Open questions
@@ -46,8 +47,6 @@
 1. **The title**: `Jelly Operation`, the game's name, or `Jelly Operator` as
    asked? A redirect can carry the other.
 2. **Which upgrades get tier sub-tables**, beyond Feverizer, found in the code.
-3. **Missing repositories** (opponents, cells, EXP scaling): sent to the Master
-   Architect, or built here as W6 was allowed to?
 
 ## Acceptance
 

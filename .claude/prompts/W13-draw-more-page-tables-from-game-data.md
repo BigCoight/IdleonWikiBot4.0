@@ -73,8 +73,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      counts.
    - **Keep each table's live design**: columns, tabs, images, colours, shown on
      the sandbox beside the live table before the article is touched.
-   - **Missing repositories go to the Master Architect** unless the maintainer
-     gives this task W6's allowance (the brief's question 4).
+   - **This task builds the repositories and code facts it needs** (the
+     maintainer's allowance, 2026-09-29), named in the report and the change
+     fragment, each with a docstring on what its values mean and what the
+     game does with them. Names follow Task 8's rule: the system and the thing.
    - **Each table stands with its notes page emptied**: game facts drawn from
      data, notes only for what the game does not hold.
    - **The Item fix**: a part beginning `_` begins with a space when strings
