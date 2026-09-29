@@ -83,3 +83,18 @@ saved.
 the module, the data page, and the Cropfall hub with its two subpages; then
 Giftmas migrated in the sandbox; then the articles, one event at a time, each
 with its own go.
+
+## Written
+
+**465. Stage 1 is live (the maintainer's go, 2026-09-30).** Five new pages:
+`Module:Events/data.json` (revision 98646, 71,262 bytes, 8 editions),
+`Module:Events` (98647), and the sandbox pages
+`User:BigCoight/sandbox/Events/Cropfall` (98648), `/Cropfall/2025` (98649)
+and `/Cropfall/2026` (98650). Each read back equal to what was sent. The three
+sandbox pages render with no error, `<BAD NUMBER>` or `1 in INF`; include size
+at most 209,019 of 2,097,152. Red links left, none from the module: the two
+edition subpages (not created yet), the item page and picture of "Funny 2hr
+Feather", `File:Valenslime Card.png` (the wiki's picture is
+`Valentslime_Card.png`), and eight missing pictures (Bejeweled Ladle, Boat
+Discount, Dough Roller, Elegant Ribbons, Fishmaxxing, Fudd Hat, Singed Nametag,
+Skeleton Key) plus `File:Storage Chest.png`. No article was edited.
