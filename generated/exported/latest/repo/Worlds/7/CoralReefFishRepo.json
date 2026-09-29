@@ -1,0 +1,42 @@
+{
+  "0": {
+    "index": 0,
+    "cageX": 241,
+    "cageY": 614,
+    "mapId": 301,
+    "powMantissa": 5,
+    "powExponent": 3,
+    "fishOffsetX": 4,
+    "fishOffsetY": 0
+  },
+  "2": {
+    "index": 2,
+    "cageX": 826,
+    "cageY": 732,
+    "mapId": 305,
+    "powMantissa": 4,
+    "powExponent": 7,
+    "fishOffsetX": 0,
+    "fishOffsetY": 0
+  },
+  "3": {
+    "index": 3,
+    "cageX": 1147,
+    "cageY": 454,
+    "mapId": 303,
+    "powMantissa": 9,
+    "powExponent": 5,
+    "fishOffsetX": 3,
+    "fishOffsetY": 7
+  },
+  "4": {
+    "index": 4,
+    "cageX": 450,
+    "cageY": 318,
+    "mapId": 311,
+    "powMantissa": 8,
+    "powExponent": 11,
+    "fishOffsetX": 3,
+    "fishOffsetY": 0
+  }
+}

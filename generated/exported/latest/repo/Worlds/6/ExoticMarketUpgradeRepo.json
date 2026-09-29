@@ -1,0 +1,482 @@
+{
+  "SPROUTLUCK I": {
+    "name": "SPROUTLUCK I",
+    "bonus": "}x crop evolution chance",
+    "costType": 3,
+    "bonusValue": 500,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "SPROUTLUCK II": {
+    "name": "SPROUTLUCK II",
+    "bonus": "}x crop evolution chance",
+    "costType": 5,
+    "bonusValue": 600,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "SPROUTLUCK III": {
+    "name": "SPROUTLUCK III",
+    "bonus": "}x crop evolution chance",
+    "costType": 6,
+    "bonusValue": 700,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "SPROUTLUCK IV": {
+    "name": "SPROUTLUCK IV",
+    "bonus": "}x crop evolution chance",
+    "costType": 7,
+    "bonusValue": 800,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GENEOLOGY I": {
+    "name": "GENEOLOGY I",
+    "bonus": "+{% crop evolution chance per Farming LV above 50",
+    "costType": 9,
+    "bonusValue": 6,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GENEOLOGY II": {
+    "name": "GENEOLOGY II",
+    "bonus": "+{% crop evolution chance per Farming LV above 100",
+    "costType": 11,
+    "bonusValue": 12,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GENEOLOGY III": {
+    "name": "GENEOLOGY III",
+    "bonus": "+{% crop evolution chance per Farming LV above 150",
+    "costType": 13,
+    "bonusValue": 20,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GENEOLOGY IV": {
+    "name": "GENEOLOGY IV",
+    "bonus": "+{% crop evolution chance per Farming LV above 200",
+    "costType": 15,
+    "bonusValue": 28,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GENEOLOGY V": {
+    "name": "GENEOLOGY V",
+    "bonus": "+{% crop evolution chance per Farming LV above 250",
+    "costType": 16,
+    "bonusValue": 50,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "STABLEROOT I": {
+    "name": "STABLEROOT I",
+    "bonus": "+{% Land Rank EXP gain for all plots",
+    "costType": 17,
+    "bonusValue": 350,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "STABLEROOT II": {
+    "name": "STABLEROOT II",
+    "bonus": "+{% Land Rank EXP gain for all plots",
+    "costType": 18,
+    "bonusValue": 250,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "STABLEROOT III": {
+    "name": "STABLEROOT III",
+    "bonus": "+{% Land Rank EXP gain for all plots",
+    "costType": 20,
+    "bonusValue": 400,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "VIGOUROOT I": {
+    "name": "VIGOUROOT I",
+    "bonus": "}x Land Rank EXP gain for all plots",
+    "costType": 21,
+    "bonusValue": 100,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "VIGOUROOT II": {
+    "name": "VIGOUROOT II",
+    "bonus": "}x Land Rank EXP gain for all plots",
+    "costType": 23,
+    "bonusValue": 130,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "PLUMP DATABASE": {
+    "name": "PLUMP DATABASE",
+    "bonus": "+{% higher bonuses from the Land Rank Database",
+    "costType": 24,
+    "bonusValue": 60,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "DATADIGGING": {
+    "name": "DATADIGGING",
+    "bonus": "+$ higher max LV for 5th column of Land Rank Database",
+    "costType": 25,
+    "bonusValue": 5,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "LEGUMIOSO I": {
+    "name": "LEGUMIOSO I",
+    "bonus": "+{% Extra Beans from Legumulyte",
+    "costType": 27,
+    "bonusValue": 250,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "LEGUMIOSO II": {
+    "name": "LEGUMIOSO II",
+    "bonus": "+{% Extra Beans from Legumulyte",
+    "costType": 29,
+    "bonusValue": 350,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "LEGUMIOSO III": {
+    "name": "LEGUMIOSO III",
+    "bonus": "+{% Extra Beans from Legumulyte",
+    "costType": 30,
+    "bonusValue": 420,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "LARGUMES I": {
+    "name": "LARGUMES I",
+    "bonus": "}x more Beans from Lugumulyte",
+    "costType": 31,
+    "bonusValue": 90,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "LARGUMES II": {
+    "name": "LARGUMES II",
+    "bonus": "}x more Beans from Lugumulyte",
+    "costType": 32,
+    "bonusValue": 130,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "FARMER BRAIN": {
+    "name": "FARMER BRAIN",
+    "bonus": "+{% Farming EXP gain on all characters",
+    "costType": 33,
+    "bonusValue": 300,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "FARMER KNOWHOW": {
+    "name": "FARMER KNOWHOW",
+    "bonus": "}x Farming EXP gain on all characters",
+    "costType": 34,
+    "bonusValue": 120,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "STALK VALUE I": {
+    "name": "STALK VALUE I",
+    "bonus": "+{% higher Crop Value max cap",
+    "costType": 36,
+    "bonusValue": 50,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "STALK VALUE II": {
+    "name": "STALK VALUE II",
+    "bonus": "+{% higher Crop Value max cap",
+    "costType": 37,
+    "bonusValue": 70,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "STALK VALUE III": {
+    "name": "STALK VALUE III",
+    "bonus": "+{% higher Crop Value max cap",
+    "costType": 38,
+    "bonusValue": 120,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "EVERGROW I": {
+    "name": "EVERGROW I",
+    "bonus": "}x Overgrowth Chance for all crops",
+    "costType": 40,
+    "bonusValue": 100,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "EVERGROW II": {
+    "name": "EVERGROW II",
+    "bonus": "}x Overgrowth Chance for all crops",
+    "costType": 41,
+    "bonusValue": 150,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "DOUBLE PETAL I": {
+    "name": "DOUBLE PETAL I",
+    "bonus": "+{% chance for crops to be worth 2x when harvested",
+    "costType": 42,
+    "bonusValue": 50,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "DOUBLE PETAL II": {
+    "name": "DOUBLE PETAL II",
+    "bonus": "+{% chance for crops to be worth 2x when harvested",
+    "costType": 44,
+    "bonusValue": 70,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GOGOGROW": {
+    "name": "GOGOGROW",
+    "bonus": "+{% Growth Speed for all land plots",
+    "costType": 45,
+    "bonusValue": 50,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BOUNTIFUL I": {
+    "name": "BOUNTIFUL I",
+    "bonus": "+{% chance for +1 crop when fully grown",
+    "costType": 46,
+    "bonusValue": 50,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BOUNTIFUL II": {
+    "name": "BOUNTIFUL II",
+    "bonus": "+{% chance for +1 crop when fully grown",
+    "costType": 48,
+    "bonusValue": 60,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BOUNTIFUL III": {
+    "name": "BOUNTIFUL III",
+    "bonus": "+{% chance for +1 crop when fully grown",
+    "costType": 50,
+    "bonusValue": 70,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BETTER DAY I": {
+    "name": "BETTER DAY I",
+    "bonus": "+{% cheaper Day Market upgrades",
+    "costType": 51,
+    "bonusValue": 40,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BETTER DAY II": {
+    "name": "BETTER DAY II",
+    "bonus": "+{% cheaper Day Market upgrades",
+    "costType": 53,
+    "bonusValue": 55,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BETTER NIGHT I": {
+    "name": "BETTER NIGHT I",
+    "bonus": "+{% cheaper Night Market upgrades",
+    "costType": 54,
+    "bonusValue": 40,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BETTER NIGHT II": {
+    "name": "BETTER NIGHT II",
+    "bonus": "+{% cheaper Night Market upgrades",
+    "costType": 56,
+    "bonusValue": 55,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BETTER EXOTIC": {
+    "name": "BETTER EXOTIC",
+    "bonus": "+{% extra LVs when buying Exotic Upgrades",
+    "costType": 58,
+    "bonusValue": 70,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "FREEXOTIC": {
+    "name": "FREEXOTIC",
+    "bonus": "+{% chance to save a purchase when buying Exotic",
+    "costType": 60,
+    "bonusValue": 30,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "SCIENTERRIFIC": {
+    "name": "SCIENTERRIFIC",
+    "bonus": "+{% higher bonuses from Crop Scientist",
+    "costType": 62,
+    "bonusValue": 20,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BRIAR PATCH": {
+    "name": "BRIAR PATCH",
+    "bonus": "+{% Total Damage @ (Not Farming Related)",
+    "costType": 64,
+    "bonusValue": 1,
+    "diminishing": 0,
+    "unreadColumn5": 2
+  },
+  "GRAVEL POUND": {
+    "name": "GRAVEL POUND",
+    "bonus": "}x Total Spelunking POW @ (Not Farming Related)",
+    "costType": 66,
+    "bonusValue": 300,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "SAP SURGE": {
+    "name": "SAP SURGE",
+    "bonus": "}x Amber found in Spelunking @ (Not Farming Related)",
+    "costType": 67,
+    "bonusValue": 500,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "4 LEAF CLOVER": {
+    "name": "4 LEAF CLOVER",
+    "bonus": "+{% Palette Luck in Gaming @ (Not Farming Related)",
+    "costType": 69,
+    "bonusValue": 150,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "5 LEAF CLOVER": {
+    "name": "5 LEAF CLOVER",
+    "bonus": "}x Artifact Find Chance @ (Not Farming Related)",
+    "costType": 79,
+    "bonusValue": 30,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BUD COURIER": {
+    "name": "BUD COURIER",
+    "bonus": "+{% chance for 2x Snail Mail @ (Not Farming Related)",
+    "costType": 71,
+    "bonusValue": 35,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "STUDIOUS SPORE": {
+    "name": "STUDIOUS SPORE",
+    "bonus": "+{% Spelunking EXP Gain @ (Not Farming Related)",
+    "costType": 73,
+    "bonusValue": 200,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "PRISMA PETAL": {
+    "name": "PRISMA PETAL",
+    "bonus": "+{% Prisma Bubble Bonus @ (Not Farming Related)",
+    "costType": 75,
+    "bonusValue": 2,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "EXALTED ELDOU": {
+    "name": "EXALTED ELDOU",
+    "bonus": "+{% Exalted Stamp Bonus @ (Not Farming Related)",
+    "costType": 77,
+    "bonusValue": 2,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "INTELLEAF": {
+    "name": "INTELLEAF",
+    "bonus": "+{% Class EXP @ (Not Farming Related)",
+    "costType": 78,
+    "bonusValue": 300,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GRAPEVINE": {
+    "name": "GRAPEVINE",
+    "bonus": "}x Villager EXP gain @ (Not Farming Related)",
+    "costType": 81,
+    "bonusValue": 70,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "HOLLOW TRUNK": {
+    "name": "HOLLOW TRUNK",
+    "bonus": "}x Jar Collectibles Chance @ (Not Farming Related)",
+    "costType": 83,
+    "bonusValue": 200,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "BONEMEAL SOIL": {
+    "name": "BONEMEAL SOIL",
+    "bonus": "+{% Deathbringer Bones @ (Not Farming Related)",
+    "costType": 85,
+    "bonusValue": 160,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "FORCE OF NAUTRE": {
+    "name": "FORCE OF NAUTRE",
+    "bonus": "+{% Windwalker Dust @ (Not Farming Related)",
+    "costType": 86,
+    "bonusValue": 160,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "PURPLE GRASS": {
+    "name": "PURPLE GRASS",
+    "bonus": "+{% Arcane Cultist Tachyons @ (Not Farming Related)",
+    "costType": 87,
+    "bonusValue": 160,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "POTENT HEMLOCK": {
+    "name": "POTENT HEMLOCK",
+    "bonus": "+{% Kill per Kill @ (Not Farming Related)",
+    "costType": 88,
+    "bonusValue": 35,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "GOLD FIGLEAF": {
+    "name": "GOLD FIGLEAF",
+    "bonus": "+{% Gold Balls gained in Arcade @ (Not Farming Related)",
+    "costType": 89,
+    "bonusValue": 10,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "SNAPEGRASS": {
+    "name": "SNAPEGRASS",
+    "bonus": "}x Jade Gain in Sneaking @ (Not Farming Related)",
+    "costType": 91,
+    "bonusValue": 1500,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  },
+  "POMMELION SEED": {
+    "name": "POMMELION SEED",
+    "bonus": "+{% Drop Rate @ (Not Farming Related)",
+    "costType": 92,
+    "bonusValue": 25,
+    "diminishing": 1,
+    "unreadColumn5": 2
+  }
+}

@@ -1,8 +1,8 @@
-import { CreatedActorModel } from '../model/createdActorModel';
+import { MapCreatedActorModel } from '../model/mapCreatedActorModel';
 import { MapLayerModel } from '../model/mapLayerModel';
 import { MapLayoutModel } from '../model/mapLayoutModel';
+import { MapPlacedActorModel } from '../model/mapPlacedActorModel';
 import { MapRegionModel } from '../model/mapRegionModel';
-import { PlacedActorModel } from '../model/placedActorModel';
 
 export class MapLayoutBase { constructor(public index: number, public data: MapLayoutModel) { } }
 

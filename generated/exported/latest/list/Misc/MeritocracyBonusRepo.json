@@ -1,0 +1,110 @@
+[
+  {"index": 0, "description": "Multiplies everything in the game by 1.00x", "bonus": 0},
+  {"index": 1, "description": "Multiplies all Gaming Bits gained by }x", "bonus": 700},
+  {
+    "index": 2,
+    "description": "Multiplies your chance to get Double Snail Mail each day by }x",
+    "bonus": 150
+  },
+  {
+    "index": 3,
+    "description": "Kattlekruk gives }x more Bubble LVs than normal each day",
+    "bonus": 200
+  },
+  {
+    "index": 4,
+    "description": "Multiplies how many Shiny Critters you get from Trapping by }x",
+    "bonus": 400
+  },
+  {
+    "index": 5,
+    "description": "Multiplies your Total Damage dealt to monsters by }x",
+    "bonus": 200
+  },
+  {"index": 6, "description": "Multiplies all the Jade your ninja twins find by }x", "bonus": 900},
+  {"index": 7, "description": "Multiplies your Monument Reward Multi by }x", "bonus": 200},
+  {"index": 8, "description": "Multiplies your total Palette Luck in Gaming by }x", "bonus": 200},
+  {
+    "index": 9,
+    "description": "The Bonus Ballo... ugh, THAT guy... the Bonus Ballot's stuff is like }x more or whatever...",
+    "bonus": 100
+  },
+  {"index": 10, "description": "Multiplies Skill EXP gain by }x", "bonus": 125},
+  {
+    "index": 11,
+    "description": "You get }x more Ribbons added to your Ribbon Shelf every day",
+    "bonus": 100
+  },
+  {
+    "index": 12,
+    "description": "Multiplies Feather and Fish production Rate by }x for your friends Orion and Poppy",
+    "bonus": 9900
+  },
+  {
+    "index": 13,
+    "description": "Your Beryllium atom creates }x more PO Boxes each day while still using up just 1 Silver Pen",
+    "bonus": 200
+  },
+  {
+    "index": 14,
+    "description": "All material costs for upgrading Stamp Max LV are }x lower",
+    "bonus": 100
+  },
+  {
+    "index": 15,
+    "description": "You're guaranteed }x more Crystal Mobs than normal to start each day",
+    "bonus": 100
+  },
+  {
+    "index": 16,
+    "description": "Get }x more Worship PTS while playing Tower Defence",
+    "bonus": 100
+  },
+  {
+    "index": 17,
+    "description": "Stamina Regeneration Rate in Spelunking is }x faster",
+    "bonus": 200
+  },
+  {
+    "index": 18,
+    "description": "Multiplies the chance for Killroy Skulls to drop by }x",
+    "bonus": 200
+  },
+  {
+    "index": 19,
+    "description": "When you claim 48hrs or less of AFK gains on a Masterclass, you get }x more AFK items",
+    "bonus": 200
+  },
+  {
+    "index": 20,
+    "description": "All of your Vials give }x higher bonuses than normal",
+    "bonus": 50
+  },
+  {
+    "index": 21,
+    "description": "All of your Sigils give }x higher bonuses than normal",
+    "bonus": 40
+  },
+  {
+    "index": 22,
+    "description": "All of your Starsigns give }x higher bonuses than normal",
+    "bonus": 60
+  },
+  {"index": 23, "description": "All of your Slab give }x higher bonuses than normal", "bonus": 30},
+  {
+    "index": 24,
+    "description": "Your Brain Coral gives }x more daily LVs for your Grind Time bubble",
+    "bonus": 200
+  },
+  {
+    "index": 25,
+    "description": "All masterclasses find }x more Bones, Dust, and Tachyons",
+    "bonus": 200
+  },
+  {
+    "index": 26,
+    "description": "All of your Statues give }x higher bonuses than normal",
+    "bonus": 50
+  },
+  {"index": 27, "description": "Multiplies Class EXP gain by }x", "bonus": 150}
+]

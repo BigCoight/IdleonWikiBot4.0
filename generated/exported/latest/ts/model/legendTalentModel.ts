@@ -4,7 +4,7 @@ export interface LegendTalentModel {
     name: GameText,
     maxLevel: number,
     bonusValue?: number,
-    x3: GameText,
+    unreadColumn3: GameText,
     bonus: GameText,
     description: GameText
 }

@@ -111,7 +111,7 @@ export const initRandoListo2Repo = () => {
         }),
         new RandoListBase(6, <RandoListModel>{
             "index": 6,
-            "name": "",
+            "name": "bog_log_death_cards",
             "elements": [
                 "1",
                 "1",
@@ -140,7 +140,7 @@ export const initRandoListo2Repo = () => {
         }),
         new RandoListBase(7, <RandoListModel>{
             "index": 7,
-            "name": "",
+            "name": "bog_log_hours_won",
             "elements": [
                 "1",
                 "1",
@@ -273,7 +273,7 @@ export const initRandoListo2Repo = () => {
         }),
         new RandoListBase(13, <RandoListModel>{
             "index": 13,
-            "name": "cove_upgrade_x1",
+            "name": "cove_upgrade_bonus",
             "elements": [
                 "1",
                 "15",
@@ -303,7 +303,7 @@ export const initRandoListo2Repo = () => {
         }),
         new RandoListBase(14, <RandoListModel>{
             "index": 14,
-            "name": "cove_upgrade_x2",
+            "name": "cove_upgrade_cost_base",
             "elements": [
                 "7.5",
                 "1.35",

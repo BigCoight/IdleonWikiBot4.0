@@ -1,0 +1,9 @@
+{
+  "0": {"index": 0, "bonus": "+{% Fish Efficiency"},
+  "1": {"index": 1, "bonus": "+{ Defence"},
+  "2": {"index": 2, "bonus": "+{% Fishing XP"},
+  "3": {"index": 3, "bonus": "+{% Accuracy"},
+  "4": {"index": 4, "bonus": "+{% Total DMG"},
+  "5": {"index": 5, "bonus": "+{% AFK Gains"},
+  "6": {"index": 6, "bonus": "+{% Cash"}
+}

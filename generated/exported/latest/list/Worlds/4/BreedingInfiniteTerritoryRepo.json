@@ -1,0 +1,320 @@
+[
+  {
+    "enemies": [
+      {"id": "shovelR", "health": 50, "colour": 0, "size": 200},
+      {"id": "shovelR", "health": 50, "colour": 0, "size": 200},
+      {"id": "shovelR", "health": 125, "colour": 0, "size": 300}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "mushG", "health": 500, "colour": 0, "size": 200},
+      {"id": "beanG", "health": 10, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "carrotO", "health": 700, "colour": 0, "size": 200},
+      {"id": "snakeG", "health": 10, "colour": 0, "size": 200},
+      {"id": "frogBIG", "health": 25, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "goblinG", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "acorn", "health": 900, "colour": 0, "size": 200},
+      {"id": "frogD", "health": 210, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "frogBIG", "health": 2500, "colour": 70, "size": 200},
+      {"id": "frogBIG", "health": 10, "colour": 0, "size": 100}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "ratB", "health": 1500, "colour": 0, "size": 200},
+      {"id": "ratB", "health": 1500, "colour": 0, "size": 200},
+      {"id": "ratB", "health": 1500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "poopSmall", "health": 2000, "colour": 0, "size": 200},
+      {"id": "poopSmall", "health": 2000, "colour": 0, "size": 200},
+      {"id": "poopSmall", "health": 2000, "colour": 0, "size": 200},
+      {"id": "poopSmall", "health": 2000, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "mushG", "health": 800, "colour": 0, "size": 200},
+      {"id": "mushR", "health": 100, "colour": 0, "size": 300},
+      {"id": "mushW", "health": 25, "colour": 0, "size": 400}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "ghost", "health": 900, "colour": 0, "size": 200},
+      {"id": "ghost", "health": 210, "colour": 0, "size": 200},
+      {"id": "ghost", "health": 25, "colour": 0, "size": 200},
+      {"id": "moonman", "health": 1000, "colour": 0, "size": 400}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "jarSand", "health": 50, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "mimicA", "health": 500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "jarSand", "health": 700, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "jarSand", "health": 800, "colour": 0, "size": 200},
+      {"id": "mimicA", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "crabcake", "health": 900, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "coconut", "health": 50, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "sandcastle", "health": 500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "pincermin", "health": 7000, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "potato", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "babaHour", "health": 900, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "moonman", "health": 50, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "sandgiant", "health": 500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "rocky", "health": 700, "colour": 100, "size": 300}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "snailZ", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "babaMummy", "health": 900, "colour": 0, "size": 300}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "snailZ", "health": 50, "colour": 150, "size": 300}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "sheep", "health": 500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "flake", "health": 7000, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "stache", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "flake", "health": 900, "colour": 0, "size": 300}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "bloque", "health": 50, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "bloque", "health": 500, "colour": 0, "size": 300}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "stache", "health": 700, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "mamoth", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "snowball", "health": 900, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "mamoth", "health": 50, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "glass", "health": 500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "penguin", "health": 7000, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "snowball", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "thermostat", "health": 900, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "snakeB", "health": 50, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "speaker", "health": 500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "eye", "health": 700, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "eye", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "ram", "health": 900, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "sheep", "health": 50, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "skele2", "health": 500, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "skele", "health": 7000, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "skele2", "health": 800, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  },
+  {
+    "enemies": [
+      {"id": "Crystal2", "health": 900, "colour": 0, "size": 200}
+    ],
+    "unreadColumn20": 0
+  }
+]

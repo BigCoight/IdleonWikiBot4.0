@@ -1,0 +1,1918 @@
+{
+  "Massive_Troll:troll_boss_openers:0": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 0,
+    "text": "Oh hi again cutie... how you doing?"
+  },
+  "Massive_Troll:troll_boss_openers:1": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 1,
+    "text": "Heyyyyy... so uhm, yea... about that..."
+  },
+  "Massive_Troll:troll_boss_openers:2": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 2,
+    "text": "Oh, it's you... huh...."
+  },
+  "Massive_Troll:troll_boss_openers:3": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 3,
+    "text": "Well well well look who came back! I knew you couldn't resist me!"
+  },
+  "Massive_Troll:troll_boss_openers:4": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 4,
+    "text": "Great timing! I just finished work, I dropped 351 new players off at world 1 #"
+  },
+  "Massive_Troll:troll_boss_openers:5": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 5,
+    "text": "My my... you look just as handsome as the day we first met!"
+  },
+  "Massive_Troll:troll_boss_openers:6": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 6,
+    "text": "Ew, the noob is back   @ Haha just kidding you're still a cutie."
+  },
+  "Massive_Troll:troll_boss_openers:7": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 7,
+    "text": "Oh how long I've been waiting for you to return..."
+  },
+  "Massive_Troll:troll_boss_openers:8": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 8,
+    "text": "Aha! I knew you wouldn't forget about me!"
+  },
+  "Massive_Troll:troll_boss_openers:9": {
+    "speaker": "Massive_Troll",
+    "group": "troll_boss_openers",
+    "index": 9,
+    "text": "I knew what we had between us was special, I'm glad you felt the same way..."
+  },
+  "Massive_Troll:troll_minigames:0": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 0,
+    "text": "Kill all monsters in under 25 seconds! Tick tock, times running out!!"
+  },
+  "Massive_Troll:troll_minigames:1": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 1,
+    "text": "Defeat 10 monsters without hurting a green mushroom!"
+  },
+  "Massive_Troll:troll_minigames:2": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 2,
+    "text": "Yahtzee!!!! You need a 6, or it's gonna be all over baby!"
+  },
+  "Massive_Troll:troll_minigames:3": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 3,
+    "text": "Oh no, the energy orbs are coming! Hehehe don't get zapped!"
+  },
+  "Massive_Troll:troll_minigames:4": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 4,
+    "text": "I'm gonna close my eyes and count to 10. You better be climbing when I open them!"
+  },
+  "Massive_Troll:troll_minigames:5": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 5,
+    "text": "Defeat 5 monsters within 20 seconds! Yeah yeah move them feet!!"
+  },
+  "Massive_Troll:troll_minigames:6": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 6,
+    "text": "Ok uhhmm... how about a classic coin flip? Look right for heads, look left for tails!"
+  },
+  "Massive_Troll:troll_minigames:7": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 7,
+    "text": "Hmmm... now kill the monster closest to the middle of the screen!"
+  },
+  "Massive_Troll:troll_minigames:8": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 8,
+    "text": "'Yawn'... Uh, do 100 lines of damage before I get bored and self heal!"
+  },
+  "Massive_Troll:troll_minigames:9": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 9,
+    "text": "WHAT? Who let all these shrooms in??!? Haha jk jk it was obviously me. Ya got 35 seconds..."
+  },
+  "Massive_Troll:troll_minigames:10": {
+    "speaker": "Massive_Troll",
+    "group": "troll_minigames",
+    "index": 10,
+    "text": "I sure love my soda, it'd be a real shame if any were to get spilled... anyway, go kill that crab hehe!"
+  },
+  "Massive_Troll:troll_dying:0": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 0,
+    "text": "Aaaaarrrggghhh.... aauuguauauauauauau... I'm ded.... hehehehe"
+  },
+  "Massive_Troll:troll_dying:1": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 1,
+    "text": "OOF OUCHIE! I'm gonna need an ice pack for this one... pfft hahahaha!!"
+  },
+  "Massive_Troll:troll_dying:2": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 2,
+    "text": "Awww ya got me ^ hahaha \\"
+  },
+  "Massive_Troll:troll_dying:3": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 3,
+    "text": "Oh jeez, Lava ain't gonna be happy when I tell him that you made it this Far... erm, I mean dying noises!!! Gahh I'm dead!!"
+  },
+  "Massive_Troll:troll_dying:4": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 4,
+    "text": "Golly! You done killed me! Shucks, guess you get all this loot now since I'm dead and all that lol"
+  },
+  "Massive_Troll:troll_dying:5": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 5,
+    "text": "... @ I'd congratulate you for killing me, but I think Lava told me that playing dead means not talking, so I won't say anything..."
+  },
+  "Massive_Troll:troll_dying:6": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 6,
+    "text": "Oh no I'm dead etc etc yada yada... ugh when is my shift over..."
+  },
+  "Massive_Troll:troll_dying:7": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 7,
+    "text": "Oof there goes my HP bar, guess you finally vanquished IdleOn's 'FINAL' Boss.... tehehehe"
+  },
+  "Massive_Troll:troll_dying:8": {
+    "speaker": "Massive_Troll",
+    "group": "troll_dying",
+    "index": 8,
+    "text": "Wow what a fight! Here, you deserve these great items, after all I am the final boss and you did kill me once and for all #"
+  },
+  "Friendly_Bonus:ActorEvents_116._event_Quests2:0": {
+    "speaker": "Friendly_Bonus",
+    "group": "ActorEvents_116._event_Quests2",
+    "index": 0,
+    "text": "Omg hi!! I'm so flattered you want to choose me, but you already have this bonus type active! Delete that one first, then you can select me!"
+  },
+  "Friendly_Bonus:ActorEvents_116._event_Quests2:1": {
+    "speaker": "Friendly_Bonus",
+    "group": "ActorEvents_116._event_Quests2",
+    "index": 1,
+    "text": "I'd love to join you, but you don't have any open slots for a new bonus!"
+  },
+  "Friendly_Button:ActorEvents_116._event_Quests2:0": {
+    "speaker": "Friendly_Button",
+    "group": "ActorEvents_116._event_Quests2",
+    "index": 0,
+    "text": "Yooo!! That's dope you wanna send some bonuses, but you gotta click on their name instead! Then, click the envelope button next to the bonus you wanna send!"
+  },
+  "Lava_Flame2:ActorEvents_116._event_PopupButtons:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_116._event_PopupButtons",
+    "index": 0,
+    "text": "Tap to jump, tap again to SLAM down onto rocks for points!"
+  },
+  "Mr._Musselini:ActorEvents_116._event_Menu34:0": {
+    "speaker": "Mr._Musselini",
+    "group": "ActorEvents_116._event_Menu34",
+    "index": 0,
+    "text": "Your AFK Gains Rate here in the Clamworks is reduced to just 1/5th of normal rate... and Clam HP will only increase with your Worker Class. @ NOW STOP WASTING TIME AND GET BACK TO WORK!"
+  },
+  "Lava_Flame2:ActorEvents_116._event_Menutype:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_116._event_Menutype",
+    "index": 0,
+    "text": "... you? You think YOU'RE the chosen one? YOU?"
+  },
+  "Lava_Flame2:ActorEvents_116._event_Menutype:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_116._event_Menutype",
+    "index": 1,
+    "text": "Yeaahhhh no."
+  },
+  "Lava_Flame2:ActorEvents_116._event_Menutype:2": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_116._event_Menutype",
+    "index": 2,
+    "text": "I don't care HOW many times you click, you ain't it."
+  },
+  "Lava_Flame2:ActorEvents_116._event_Menutype:3": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_116._event_Menutype",
+    "index": 3,
+    "text": "Give it up lil bro, you could never click enough to be worthy."
+  },
+  "Lava_Flame2:ActorEvents_116._event_Menutype:4": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_116._event_Menutype",
+    "index": 4,
+    "text": "Wait, 25 CLICKS? That's... actually the IdleOn record. Maybe you ARE the chosen one...?"
+  },
+  "Lava_Flame2:ActorEvents_116._event_Menutype:5": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_116._event_Menutype",
+    "index": 5,
+    "text": "You're already in world 6, just go get Windwalker yourself! Masterius will help you, they're in the 4th map with the Baby Trolls"
+  },
+  "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_12._customBlock_ArbitraryCode",
+    "index": 0,
+    "text": "I just reset your Event progress! Go collect 50 gifts again, and get +1 Event Plays for doing so!"
+  },
+  "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_12._customBlock_ArbitraryCode",
+    "index": 1,
+    "text": "I just reset your daily Research Observation Attempts! Good luck!"
+  },
+  "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:2": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_12._customBlock_ArbitraryCode",
+    "index": 2,
+    "text": "You've already gotten enough rewards today!"
+  },
+  "Inner_Voice:ActorEvents_124._customBlock_MonsterKill:0": {
+    "speaker": "Inner_Voice",
+    "group": "ActorEvents_124._customBlock_MonsterKill",
+    "index": 0,
+    "text": "BIG TIME W! LETS GO! WE WIPED EM! THEY DONE WITH! LETS GO GET OUR MASTER CLASS!"
+  },
+  "Lava_Flame2:ActorEvents_124._customBlock_MonsterKill:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_124._customBlock_MonsterKill",
+    "index": 0,
+    "text": "Whatcha up to gamer? @ A quest? Cool. @ Wait, HOW many kills?? Dude He's obviously pranking you... @ ...there, I edited your Savefile. Go complete the quest, and I'll tell him to stop pranking."
+  },
+  "Lava_Flame2:ActorEvents_124._customBlock_KilledMonsterType:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_124._customBlock_KilledMonsterType",
+    "index": 0,
+    "text": "Stop."
+  },
+  "Lava_Flame2:ActorEvents_209.init:0": {"speaker": "Lava_Flame2", "group": "ActorEvents_209.init", "index": 0, "text": "Nice... haha!"},
+  "Lava_Flame2:ActorEvents_29._event_TALENTS:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_29._event_TALENTS",
+    "index": 0,
+    "text": "That's all the talent resetting you can do today!"
+  },
+  "Lava_Flame2:ActorEvents_29._event_TALENTS:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_29._event_TALENTS",
+    "index": 1,
+    "text": "No resetting while in Arcanist Form!"
+  },
+  "Lava_Flame2:ActorEvents_29._event_TALENTS:2": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_29._event_TALENTS",
+    "index": 2,
+    "text": "No resetting while in Tempest Form!"
+  },
+  "Lava_Flame2:ActorEvents_312._event_resetTalPresets:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_312._event_resetTalPresets",
+    "index": 0,
+    "text": "No changing talents, it's part of the rules."
+  },
+  "Lava_Flame2:ActorEvents_340._event_3:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_340._event_3",
+    "index": 0,
+    "text": "No no, there's still monsters! Kill them before you save...."
+  },
+  "Lava_Flame2:ActorEvents_345._customBlock_ActionBlock:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_345._customBlock_ActionBlock",
+    "index": 0,
+    "text": "You already claimed that reward! If you want more free stuff, you're gonna have to come back with a different code!"
+  },
+  "Architect_Toucan:ActorEvents_358._event_release:0": {
+    "speaker": "Architect_Toucan",
+    "group": "ActorEvents_358._event_release",
+    "index": 0,
+    "text": "Kreee!!!  Brrzzkk!! 'The bird makes all sorts of excited noises after successfully restoring power to the town portal'"
+  },
+  "Architect_Toucan:ActorEvents_358._event_release:1": {
+    "speaker": "Architect_Toucan",
+    "group": "ActorEvents_358._event_release",
+    "index": 1,
+    "text": "Groomkk! Kreekk! 'The bird patiently waits for the return of the town gem, to allow you travel to World 5'"
+  },
+  "Portale_Peacock:ActorEvents_358._event_release:0": {
+    "speaker": "Portale_Peacock",
+    "group": "ActorEvents_358._event_release",
+    "index": 0,
+    "text": "eeWAAAH!! eeWAAAH!! @ 'The bird ruffles its feathers confidently after successfully restoring power to the town portal'"
+  },
+  "Portale_Peacock:ActorEvents_358._event_release:1": {
+    "speaker": "Portale_Peacock",
+    "group": "ActorEvents_358._event_release",
+    "index": 1,
+    "text": "Cooououo coououo... @ 'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'"
+  },
+  "Portale_Peacock:ActorEvents_358._event_release:2": {
+    "speaker": "Portale_Peacock",
+    "group": "ActorEvents_358._event_release",
+    "index": 2,
+    "text": "eeWAAAH!! eeWAAAH!! @ 'The bird ruffles its feathers confidently after successfully restoring power to the town portal'"
+  },
+  "Portale_Peacock:ActorEvents_358._event_release:3": {
+    "speaker": "Portale_Peacock",
+    "group": "ActorEvents_358._event_release",
+    "index": 3,
+    "text": "eEEee eEEeee... @ 'The bird patiently waits for the return of the town gem, to allow you travel to World 6'"
+  },
+  "Producer_Pelican:ActorEvents_358._event_release:0": {
+    "speaker": "Producer_Pelican",
+    "group": "ActorEvents_358._event_release",
+    "index": 0,
+    "text": "GRAWK!! GRAWK!! @ 'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'"
+  },
+  "Producer_Pelican:ActorEvents_358._event_release:1": {
+    "speaker": "Producer_Pelican",
+    "group": "ActorEvents_358._event_release",
+    "index": 1,
+    "text": "hrrnk hrrnk... @ 'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'"
+  },
+  "Producer_Pelican:ActorEvents_358._event_release:2": {
+    "speaker": "Producer_Pelican",
+    "group": "ActorEvents_358._event_release",
+    "index": 2,
+    "text": "GRAWK!! GRAWK!! @ 'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'"
+  },
+  "Producer_Pelican:ActorEvents_358._event_release:3": {
+    "speaker": "Producer_Pelican",
+    "group": "ActorEvents_358._event_release",
+    "index": 3,
+    "text": "gruuhh gruuhh.. @ 'The bird patiently waits for the return of the town gem, to allow travel to World 7'"
+  },
+  "Deadeye:ActorEvents_358._event_release:0": {
+    "speaker": "Deadeye",
+    "group": "ActorEvents_358._event_release",
+    "index": 0,
+    "text": "*blink* @  You can... get boss keys by defeating these monsters... @ *blink* @  one in... 15000 chance... or something, check your codex... @ *blink*"
+  },
+  "Keymaster:ActorEvents_358._event_release:0": {
+    "speaker": "Keymaster",
+    "group": "ActorEvents_358._event_release",
+    "index": 0,
+    "text": "If you have any Idle Skilling codes, please say them out loud. Or type them out quiet, since you have no mouth. @ You get the codes from playing Idle Skilling on Steam. @ ... and no, I won't give you my key, not in this game at least..."
+  },
+  "Anniversary_Cake:ActorEvents_358._event_release:0": {
+    "speaker": "Anniversary_Cake",
+    "group": "ActorEvents_358._event_release",
+    "index": 0,
+    "text": "IdleOn turned 4 years old on Steam, being launched on April 2nd 2021! To celebrate, all monsters drop Anniversary Boxes, and collecting all 50 every day gives you a prize ticket! Thank you to everyone for playing IdleOn over the years!"
+  },
+  "Lava_Flame2:ActorEvents_38._event_InvItem4custom:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._event_InvItem4custom",
+    "index": 0,
+    "text": "No resetting until you reach World 6, that's the rules."
+  },
+  "SYSTEM:ActorEvents_38._event_InvItem4custom:0": {
+    "speaker": "SYSTEM",
+    "group": "ActorEvents_38._event_InvItem4custom",
+    "index": 0,
+    "text": "You've been caught cheating. You are no longer able to gain free gems. If you are found cheating again, your account will be disabled."
+  },
+  "Lava_Flame2:ActorEvents_38._event_InvItem6custom:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 0,
+    "text": "No resetting, it's part of the rules."
+  },
+  "Lava_Flame2:ActorEvents_38._event_InvItem6custom:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 1,
+    "text": "No no, not during Happy Hour! Please try using these again outside of the dungeon when Happy Hour is over!"
+  },
+  "Wish:ActorEvents_38._event_InvItem6custom:0": {
+    "speaker": "Wish",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 0,
+    "text": "I already came true, what more could you wish for?"
+  },
+  "Wish:ActorEvents_38._event_InvItem6custom:1": {
+    "speaker": "Wish",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 1,
+    "text": "YOU DID IT! YOU REALLY DID IT, I CAME TRUEEEE!!! Go check your inventory, I'm a Top 0.1% Nametag now!"
+  },
+  "Cavernous_Echoes:ActorEvents_38._event_InvItem6custom:0": {
+    "speaker": "Cavernous_Echoes",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 0,
+    "text": "OooOOooo! @ That's enoooOoough lanterns for you today! @ You can use more tomorooOoow!"
+  },
+  "Skeleton_Key:ActorEvents_38._event_InvItem6custom:0": {
+    "speaker": "Skeleton_Key",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 0,
+    "text": "You got a Prisma Bubble fragment! Check it in Alchemy, remember you need 10 for a full Prisma!"
+  },
+  "Skeleton_Key:ActorEvents_38._event_InvItem6custom:1": {
+    "speaker": "Skeleton_Key",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 1,
+    "text": "You got a Cosmic Ball! Check it in Arcade Shop, use them to double the bonus of any LV. 100 upgrade!"
+  },
+  "Secret_Map:ActorEvents_38._event_InvItem6custom:0": {
+    "speaker": "Secret_Map",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 0,
+    "text": "Wow you're uh... you're on the wrong world entirely. Try a different world."
+  },
+  "Secret_Map:ActorEvents_38._event_InvItem6custom:1": {
+    "speaker": "Secret_Map",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 1,
+    "text": "Move to the left..."
+  },
+  "Secret_Map:ActorEvents_38._event_InvItem6custom:2": {
+    "speaker": "Secret_Map",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 2,
+    "text": "Move to the right..."
+  },
+  "Secret_Map:ActorEvents_38._event_InvItem6custom:3": {
+    "speaker": "Secret_Map",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 3,
+    "text": "Move up..."
+  },
+  "Secret_Map:ActorEvents_38._event_InvItem6custom:4": {
+    "speaker": "Secret_Map",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 4,
+    "text": "Move to the right..."
+  },
+  "Secret_Map:ActorEvents_38._event_InvItem6custom:5": {
+    "speaker": "Secret_Map",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 5,
+    "text": "Move to the left..."
+  },
+  "Secret_Map:ActorEvents_38._event_InvItem6custom:6": {
+    "speaker": "Secret_Map",
+    "group": "ActorEvents_38._event_InvItem6custom",
+    "index": 6,
+    "text": "Where even are you right now...?? I can't help you from 'here', wherever here is."
+  },
+  "Lava_Flame2:ActorEvents_38._event_ShopItem:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._event_ShopItem",
+    "index": 0,
+    "text": "You need to drag the item up here to buy"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox",
+    "index": 0,
+    "text": "Happy Valenslimes Day! If you open 500 of these, I'll make sure that 500th box has a CHOCO NAMETAG"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox",
+    "index": 1,
+    "text": "Eyyy thats 500! Here's your nametag, thanks for playing my game, let's do this again next event yea?"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox2",
+    "index": 0,
+    "text": "Happy 5th Anniversary Idleoneer! If you open 500 of these, I'll make sure the 500th box has a 5TH ANNIVERSARY NAME TAG!"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox2",
+    "index": 1,
+    "text": "That's 500 boxes opened! Here's your Nametag, happy 5th!"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox2",
+    "index": 2,
+    "text": "Summer is here! If you open 500 of these coolers, I'll make sure the 700th box has a TREASURE CHEST NAMETAG!"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:3": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox2",
+    "index": 3,
+    "text": "Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG!"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:4": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox2",
+    "index": 4,
+    "text": "Yep, that's 400! Here's your nametag, thanks for playing my game, see you again next event yea?"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox3",
+    "index": 0,
+    "text": "Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Gingerbread Nametag from Starry Night Delight, it's a different nametag!"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox3",
+    "index": 1,
+    "text": "That's 500 boxes opened! Enjoy the Frostyman Nametag!"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:2": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox3",
+    "index": 2,
+    "text": "It's Goldrush season! If you open 500 of these, I'll make sure that 500th coin has an EMERALD NAMETAG!"
+  },
+  "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:3": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_38._customEvent_OpenEventBox3",
+    "index": 3,
+    "text": "Yep, that's 500! Here's your nametag, thanks for playing my game, let's run this back again soon!"
+  },
+  "Gobo:ActorEvents_44._customEvent_ItemDroppie:0": {
+    "speaker": "Gobo",
+    "group": "ActorEvents_44._customEvent_ItemDroppie",
+    "index": 0,
+    "text": "Zz.z.. New... tome bonus...? ZzzZzz..."
+  },
+  "Emporium_Grandulyte:ActorEvents_44._customEvent_ItemDroppie:0": {
+    "speaker": "Emporium_Grandulyte",
+    "group": "ActorEvents_44._customEvent_ItemDroppie",
+    "index": 0,
+    "text": "Right on! Get them gfood bonuses!"
+  },
+  "Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:0": {
+    "speaker": "Coral_Kid",
+    "group": "ActorEvents_44._customEvent_ItemDroppie",
+    "index": 0,
+    "text": "No I dont want that right now!! Presents only!!!"
+  },
+  "Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:1": {
+    "speaker": "Coral_Kid",
+    "group": "ActorEvents_44._customEvent_ItemDroppie",
+    "index": 1,
+    "text": "Woah! My own mobile home! Now I can be with my fellow divinities in World 5 whenever I want!!"
+  },
+  "Lava_Flame2:ActorEvents_44._customEvent_Tasks:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_44._customEvent_Tasks",
+    "index": 0,
+    "text": "Alright alright, look you've done enough... you can have the achievement, I don't wanna waste any more of your time on this silly task."
+  },
+  "Lava_Flame2:ActorEvents_44._customEvent_Tasks:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_44._customEvent_Tasks",
+    "index": 1,
+    "text": "For something called a Melty Cube, they sure do stay only semi-melted for quite a while... like, they never 'actually' melt... Anyway, go get the combs!"
+  },
+  "Lava_Flame2:ActorEvents_44._customEvent_Tasks:2": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_44._customEvent_Tasks",
+    "index": 2,
+    "text": "Nice floof balls, MURDERER ^... well I guess I did kinda force you to kill those sheepies, so maybe it's my fault...? Eh, lets not dwell on it, go get the melty cubes!"
+  },
+  "Goldric:ActorEvents_44.init:0": {
+    "speaker": "Goldric",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "Ah! A dubloon on the floor... mmmm, I do make over 50 dubloons through passive income in the time it would take for me to pick it up, but I may as well make that 51!"
+  },
+  "Statue_Man:ActorEvents_44.init:0": {
+    "speaker": "Statue_Man",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "... and I was just starting to think I couldn't possibly be more magnificent! Look at that shimmer!"
+  },
+  "Statue_Man:ActorEvents_44.init:1": {
+    "speaker": "Statue_Man",
+    "group": "ActorEvents_44.init",
+    "index": 1,
+    "text": "Ahh, my true form... as opulent and magnificent as one could possibly be."
+  },
+  "Statue_Man:ActorEvents_44.init:2": {
+    "speaker": "Statue_Man",
+    "group": "ActorEvents_44.init",
+    "index": 2,
+    "text": "The legends were true... Zenith form, at long last!"
+  },
+  "Cactolyte:ActorEvents_44.init:0": {
+    "speaker": "Cactolyte",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "MMMMMMMM PEANUTS!!! YUMYUMYUMYUMYUMMMM @ 'The blobulyte snatches the bag of peanuts, takes a look at the bottom left of your screen, then quickly goes back to hiding.'"
+  },
+  "Cactolyte:ActorEvents_44.init:1": {
+    "speaker": "Cactolyte",
+    "group": "ActorEvents_44.init",
+    "index": 1,
+    "text": "MMMMMMMM PEANUTS!!! YUMYUMYUMYUMYUMMMM @ 'The blobulyte snatches the bag of peanuts, takes a look at the bottom left of your screen, then quickly goe--' @ WAIT NO, HE IS FELLOW BEGINNER!!! HI HI HI! PLEASE, COME TALK WITH ME!"
+  },
+  "Speccius:ActorEvents_44.init:0": {
+    "speaker": "Speccius",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "zzzzz... Bobjoe... turned himself into a pickle... hehe... zzzz.... funniest thing Ive ever seen... zzz..."
+  },
+  "Mr_Pigibank:ActorEvents_44.init:0": {
+    "speaker": "Mr_Pigibank",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "Hey lad, what's this ya got for me? Hmm, a flyer for a resort? Look, I'm sure you mean well, but I've gotten this far in life by NOT accepting invitations that look like this. Count me out."
+  },
+  "Funguy:ActorEvents_44.init:0": {
+    "speaker": "Funguy",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "Hehehe, an invitation to a resort? Sooounds killerrrrr my dude, you should totally go! ...oh, it's an invite for me? Sorry dude, but I'm uh... lets just say 'booked up' that dayyyy, hehehe!"
+  },
+  "Krunk:ActorEvents_44.init:0": {
+    "speaker": "Krunk",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "Hey human, what is this wretched thing? It's an invitation? To what, the crazy clown circus? Sorry, I'm quite busy not being murdered by psychos in funny clothes."
+  },
+  "Unstable_Reliquarium:ActorEvents_44.init:0": {
+    "speaker": "Unstable_Reliquarium",
+    "group": "ActorEvents_44.init",
+    "index": 0,
+    "text": "'Spontaneously evaporates'"
+  },
+  "Lava_Flame2:ActorEvents_481._event_3dPrinterLib:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_481._event_3dPrinterLib",
+    "index": 0,
+    "text": "Here, take this talent book! It unlocks the Star Talent that lets you take resource samples for the 3d printer!!!"
+  },
+  "Snakenhotep:ActorEvents_498._event_Dungeon2:0": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._event_Dungeon2",
+    "index": 0,
+    "text": "Our final battle issss looming... its only a matter of time."
+  },
+  "Snakenhotep:ActorEvents_498._event_Dungeon2:1": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._event_Dungeon2",
+    "index": 1,
+    "text": "The ssssecret pathway... how did you know? No matter, a motly crew like yourssss wont ssstand a chance in there."
+  },
+  "Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:0": {
+    "speaker": "Grandfrogger",
+    "group": "ActorEvents_498._customEvent_DungeonStuffs4",
+    "index": 0,
+    "text": "What are you lot doing out here at this time of night??? Eugh, what is that horrendous smell... anyway, it's time for you to go!!"
+  },
+  "Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:1": {
+    "speaker": "Grandfrogger",
+    "group": "ActorEvents_498._customEvent_DungeonStuffs4",
+    "index": 1,
+    "text": "Again with you lot?? Ugh, what IS this smell, it's making my skin rot... you're gonna get it now!"
+  },
+  "Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:2": {
+    "speaker": "Grandfrogger",
+    "group": "ActorEvents_498._customEvent_DungeonStuffs4",
+    "index": 2,
+    "text": "THATS IT, I'VE HAD ENOUGH! I'M GON... hey, what's all this in my soup cauldron...? Freddy...? BOBBY? MY POOR BABIES!!! WHAT HAVE YOU DONE???!?!!"
+  },
+  "Grandfrogger:ActorEvents_498._customEvent_DungeonStuffs4:3": {
+    "speaker": "Grandfrogger",
+    "group": "ActorEvents_498._customEvent_DungeonStuffs4",
+    "index": 3,
+    "text": "Look at what you've done to us. My children, reduced to lifeless husks... but the cauldron soup, it tastes so good... all it's really missing, is you..."
+  },
+  "Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:0": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._customEvent_Dungeon2Event",
+    "index": 0,
+    "text": "More travelersssss... I know why you're here. Enter the portal to enter your ssssssubconsious thoughts, and return to me once you've found what you sssseek."
+  },
+  "Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:1": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._customEvent_Dungeon2Event",
+    "index": 1,
+    "text": "Did you even TRY to find anything in there??? Begone, before I eat you like the sssscum you are..."
+  },
+  "Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:2": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._customEvent_Dungeon2Event",
+    "index": 2,
+    "text": "You ssssearched well, but I can tell you didn't truly find what you were looking for... maybe a good fight will whip you into sssshape."
+  },
+  "Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:3": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._customEvent_Dungeon2Event",
+    "index": 3,
+    "text": "All my skull rocks have crumbled to dust... how dissssappointing."
+  },
+  "Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:4": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._customEvent_Dungeon2Event",
+    "index": 4,
+    "text": "Gah, those are my revival ssssstones you keep desssstroying! I've only got a few left, and YOU'RE not touching them!"
+  },
+  "Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:5": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._customEvent_Dungeon2Event",
+    "index": 5,
+    "text": "I may be out of revival ssstones, but I've still got one MILLION health, compared to your meager hundredssss... TIME TO DIE!"
+  },
+  "Snakenhotep:ActorEvents_498._customEvent_Dungeon2Event:6": {
+    "speaker": "Snakenhotep",
+    "group": "ActorEvents_498._customEvent_Dungeon2Event",
+    "index": 6,
+    "text": "You found that life in Idleon is just a ssssimulation? Jeez, talk about over thinking things! An imagination as big as yours would make for a great meal...!"
+  },
+  "Worship_Totem:ActorEvents_53._event_Click:0": {
+    "speaker": "Worship_Totem",
+    "group": "ActorEvents_53._event_Click",
+    "index": 0,
+    "text": "Visit World 3 on this character to unlock TOWER DEFENCE mode and interact with this totem..."
+  },
+  "Null_Nightmare:ActorEvents_575.init:0": {
+    "speaker": "Null_Nightmare",
+    "group": "ActorEvents_575.init",
+    "index": 0,
+    "text": "If you close your eyes, does it almost feel like nothing changed at all...?"
+  },
+  "Null_Nightmare:ActorEvents_575.init:1": {
+    "speaker": "Null_Nightmare",
+    "group": "ActorEvents_575.init",
+    "index": 1,
+    "text": "You are not worthy of our attention..."
+  },
+  "Null_Nightmare:ActorEvents_575.init:2": {"speaker": "Null_Nightmare", "group": "ActorEvents_575.init", "index": 2, "text": "Huh..."},
+  "Null_Nightmare:ActorEvents_575.init:3": {
+    "speaker": "Null_Nightmare",
+    "group": "ActorEvents_575.init",
+    "index": 3,
+    "text": "We have no issue with you..."
+  },
+  "NULL_NIGHTMARE:ActorEvents_575.init:0": {
+    "speaker": "NULL_NIGHTMARE",
+    "group": "ActorEvents_575.init",
+    "index": 0,
+    "text": "SKILL ISSUE DETECTED!!! OOoooOOOoOOO!!!"
+  },
+  "NULL_NIGHTMARE:ActorEvents_575.init:1": {
+    "speaker": "NULL_NIGHTMARE",
+    "group": "ActorEvents_575.init",
+    "index": 1,
+    "text": "YOU ARE THE ONE WE HAVE BEEN SEARCHING FOR!"
+  },
+  "NULL_NIGHTMARE:ActorEvents_575.init:2": {
+    "speaker": "NULL_NIGHTMARE",
+    "group": "ActorEvents_575.init",
+    "index": 2,
+    "text": "You are surrounded. There is no escape."
+  },
+  "NULL_NIGHTMARE:ActorEvents_575.init:3": {
+    "speaker": "NULL_NIGHTMARE",
+    "group": "ActorEvents_575.init",
+    "index": 3,
+    "text": "OoOOooOOooOO ooOOooOO ooOOOO!!!!!"
+  },
+  "Info:ActorEvents_623._customEvent_SummonUPGq:0": {
+    "speaker": "Info",
+    "group": "ActorEvents_623._customEvent_SummonUPGq",
+    "index": 0,
+    "text": "FREE FAMILIAR!"
+  },
+  "Lafu_Shi:ActorEvents_623.init:0": {
+    "speaker": "Lafu_Shi",
+    "group": "ActorEvents_623.init",
+    "index": 0,
+    "text": "Traveler! Come talk to me, I'm over here to the left!"
+  },
+  "Lava_Flame2:ActorEvents_670._event_:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_670._event_",
+    "index": 0,
+    "text": "You can never go wrong with more storage! You'll need to leave town and re enter for those slots to take affect though... go do that now why don't ya?"
+  },
+  "Lava_Flame2:ActorEvents_670._event_:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_670._event_",
+    "index": 1,
+    "text": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though..."
+  },
+  "Meritocracy_Meiser:ActorEvents_670._event_2:0": {
+    "speaker": "Meritocracy_Meiser",
+    "group": "ActorEvents_670._event_2",
+    "index": 0,
+    "text": "Vote? You?? @ BAH! You have not EARNED the right to vote! @ Only those who have climbed to Pinpoint Summit and returned with Demonflesh are considered worthy enough for this ballot!"
+  },
+  "Lava_Flame2:ActorEvents_670._event_4:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_670._event_4",
+    "index": 0,
+    "text": "Scroll down, there's more!"
+  },
+  "Undying_Hive:ActorEvents_670._event_caverns03:0": {
+    "speaker": "Undying_Hive",
+    "group": "ActorEvents_670._event_caverns03",
+    "index": 0,
+    "text": "I stand in solidarity with my fellow skilling caverns... no more for today!"
+  },
+  "Evertree:ActorEvents_670._event_caverns03:0": {
+    "speaker": "Evertree",
+    "group": "ActorEvents_670._event_caverns03",
+    "index": 0,
+    "text": "That's enough! Myself, the hive AND the motherlode all agree that you've whittled enough of my trunk today! Try again tomorrow..."
+  },
+  "Trench:ActorEvents_670._event_caverns03:0": {
+    "speaker": "Trench",
+    "group": "ActorEvents_670._event_caverns03",
+    "index": 0,
+    "text": "Keep casting deeper and I won't be so bottomless... give me some time! Please, come back tomorrow!"
+  },
+  "Motherlode:ActorEvents_670._event_caverns03:0": {
+    "speaker": "Motherlode",
+    "group": "ActorEvents_670._event_caverns03",
+    "index": 0,
+    "text": "Please, no more! At least give me a day to recover, just a day... come back tomorrow!"
+  },
+  "Lava_Flame2:ActorEvents_670._event_12:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_670._event_12",
+    "index": 0,
+    "text": "When the story ends in defeat, you don't keep ANY bonuses! You have to RUN to keep them... I'll give you another try!"
+  },
+  "_Lil_Buildie_:ActorEvents_672._event_Click:0": {
+    "speaker": "_Lil_Buildie_",
+    "group": "ActorEvents_672._event_Click",
+    "index": 0,
+    "text": "New content goes here soon! @ I help Lava make faster, we build it good!"
+  },
+  "Arcane_Entity:ActorEvents_713._event_CompassTitan:0": {
+    "speaker": "Arcane_Entity",
+    "group": "ActorEvents_713._event_CompassTitan",
+    "index": 0,
+    "text": "You ran out of time. Your arcane crystal have been reset, and arcane monsters removed."
+  },
+  "Lava_Flame2:ActorEvents_713._event_3:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_713._event_3",
+    "index": 0,
+    "text": "I literally just watched you NOT read the rules. They're REALLY important! Read them, then press Accept."
+  },
+  "Zenelith:ActorEvents_713._event_Reef:0": {
+    "speaker": "Zenelith",
+    "group": "ActorEvents_713._event_Reef",
+    "index": 0,
+    "text": "Click the grey button to turn on Zenith Cluster Farming..."
+  },
+  "Mr._Musselini:ActorEvents_713._event_10:0": {
+    "speaker": "Mr._Musselini",
+    "group": "ActorEvents_713._event_10",
+    "index": 0,
+    "text": "Ok ok, fine... but I expect TEN TIMES the output from you!"
+  },
+  "Coral_Kid:ActorEvents_713._event_10:0": {
+    "speaker": "Coral_Kid",
+    "group": "ActorEvents_713._event_10",
+    "index": 0,
+    "text": "Finally! Someone treats me like the Divinity I really am!!! @ I'M A GOD!!!!!!!"
+  },
+  "Coral_Kid:ActorEvents_713._event_10:1": {
+    "speaker": "Coral_Kid",
+    "group": "ActorEvents_713._event_10",
+    "index": 1,
+    "text": "*cough cough* @ Ummmm, anyway can I have more Divinity PTS please?"
+  },
+  "Zenelith:ActorEvents_713._event_10:0": {
+    "speaker": "Zenelith",
+    "group": "ActorEvents_713._event_10",
+    "index": 0,
+    "text": "Cluster Farming is now OFF..."
+  },
+  "Zenelith:ActorEvents_713._event_10:1": {
+    "speaker": "Zenelith",
+    "group": "ActorEvents_713._event_10",
+    "index": 1,
+    "text": "Cluster Farming is now ON. @ When fighting monsters, every 1 million Statues in your Inventory will be converted into 1 Zenith Cluster, dropped at your feet."
+  },
+  "Zenelith:ActorEvents_713.init:0": {
+    "speaker": "Zenelith",
+    "group": "ActorEvents_713.init",
+    "index": 0,
+    "text": "Click on me, let's begin Cluster Farming..."
+  },
+  "Zenelith:ActorEvents_713.init:1": {
+    "speaker": "Zenelith",
+    "group": "ActorEvents_713.init",
+    "index": 1,
+    "text": "Come visit me at the Doodlefish map.. I have more to show you..."
+  },
+  "Storage_Chest:ActorEvents_713.init:0": {
+    "speaker": "Storage_Chest",
+    "group": "ActorEvents_713.init",
+    "index": 0,
+    "text": "The unstable reliquarium inside of me has shattered."
+  },
+  "Lava_Flame2:ActorEvents_713.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_713.init",
+    "index": 0,
+    "text": "You shouldn't be here lmao @ I'm sending you back to W1"
+  },
+  "Arcane_Entity:ActorEvents_713.init:0": {
+    "speaker": "Arcane_Entity",
+    "group": "ActorEvents_713.init",
+    "index": 0,
+    "text": "Greetings my child. Use your new talents to summon an Arcane Crystal, which will release Arcane Mobs when charged with normal kills. @ Defeat enough Arcane Mobs before time runs out to unlock new maps."
+  },
+  "Lava_Flame2:ActorEvents_741._event_:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_741._event_",
+    "index": 0,
+    "text": "You're looking for a brand new Kaleidoscope? It's all yours, enjoy!"
+  },
+  "TP_Pete:ActorEvents_91._event_Updating2:0": {
+    "speaker": "TP_Pete",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 0,
+    "text": "HEY!!! No one calls me that without getting a book to the face!"
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:0": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 0,
+    "text": "Woah hey now... easy there! No need to go threatening me like that! Look, I'll mark the task as complete... just dont gimme no 1 star chief!"
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:1": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 1,
+    "text": "You must be in Pizza 1 to dig. Use the Change Server button in Menu to go to Pizza 1."
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:2": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 2,
+    "text": "Don't dig in town, that's rude!"
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:3": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 3,
+    "text": "Wrong world, the treasure is somewhere else."
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:4": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 4,
+    "text": "Wrong map, no treasure here..."
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:5": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 5,
+    "text": "Close, but not quite."
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:6": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 6,
+    "text": "You found the Treasure!!! Enjoy it, and come back tomorrow for a new treasure hunt!"
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:7": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 7,
+    "text": "The treasure was Prisma Bubbles for Alchemy! You'll see them on the Left Side of bubbles."
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:8": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 8,
+    "text": "Still digging? You already found today's treasure... try again tomorrow!"
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:9": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 9,
+    "text": "Why would you think that? Only a buffoon would use art like that as a crusade boss! Now if they were wearing 2 seatbelts..."
+  },
+  "Lava_Flame2:ActorEvents_91._event_Updating2:10": {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 10,
+    "text": "What the... again? Why does everyone keep saying that about the sand giants?? Is someone paying you gems or something?"
+  },
+  "Funguy:ActorEvents_91._event_Updating2:0": {
+    "speaker": "Funguy",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 0,
+    "text": "Yooooo!! Hows it hangin' bro?"
+  },
+  "Lava_Flame2:Design_23_23_EveryScene._event_Every025secs:0": {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene._event_Every025secs",
+    "index": 0,
+    "text": "You have to hold down on the Colosseum Tickets in your inventory for them to count. Didn't they teach you this in Gamer School?"
+  },
+  "Lava_Flame2:Design_23_23_EveryScene._event_Every025secs:1": {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene._event_Every025secs",
+    "index": 1,
+    "text": "You have to hold down on the Boss Keys in your inventory for them to count. Didn't they teach you this in Gamer School?"
+  },
+  "Lava_Flame2:Design_23_23_EveryScene._event_RateGame:0": {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene._event_RateGame",
+    "index": 0,
+    "text": "You... think I'm lame? ...Oh, thats um... sorry, I just... I thought we were best bros ^ @ You could've pressed the tiny 'Sure LavaCool2, I'll rate your game!' button in the bottom left corner, but you didn't and no I'm not crying you are ^^^^"
+  },
+  "Lava_Flame2:Design_23_23_EveryScene._event_RateGame:1": {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene._event_RateGame",
+    "index": 1,
+    "text": "HAHAHA!! You feel RIGHT into my trap!!! You see, you just said you would NOT never rate the game, which CLEARLY means you... um... which means you are legally obligated to never have to... not rate the game? But without the need tonotrefusemyrequesttoraterequires... @ 'Lava.exe has stopped working'"
+  },
+  "Lava_Flame2:Design_23_23_EveryScene.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene.init",
+    "index": 0,
+    "text": "Hey. Playing some IdleOn? Heh nice."
+  },
+  "Lava_Flame2:Design_23_23_EveryScene.init:1": {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene.init",
+    "index": 1,
+    "text": "New Limited Time gemshop items are HERE! Dont forget, one of them is freeeee!"
+  },
+  "Lava_Flame2:SceneEvents_0.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_0.init",
+    "index": 0,
+    "text": "Spend your dust using The Compass! It's one of your Windwalker talents..."
+  },
+  "Lava_Flame2:SceneEvents_0.init:1": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_0.init",
+    "index": 1,
+    "text": "Psst... @ You can buy that portal now! Just hold down on it..."
+  },
+  "Lava_Flame2:SceneEvents_0.init:2": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_0.init",
+    "index": 2,
+    "text": "You don't need to do Scripticus' quests on other players. They're just there to help you understand IdleOn!"
+  },
+  "Inner_Voice:SceneEvents_108.init:0": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_108.init",
+    "index": 0,
+    "text": "We must defeat 400 Wurms in under 2 minutes... Smoke them out. Leave none standing."
+  },
+  "Inner_Voice:SceneEvents_108.init:1": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_108.init",
+    "index": 1,
+    "text": "Mwahaha... perfection... @ We have the power. @ We are ready. @ Our masterclass awaits."
+  },
+  "Lava_Flame2:SceneEvents_111.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_111.init",
+    "index": 0,
+    "text": "Hit that FREE PET button!"
+  },
+  "Lava_Flame2:SceneEvents_111.init:1": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_111.init",
+    "index": 1,
+    "text": "Wow, your first pet! You can register for that tournament now. Good luck!"
+  },
+  "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:0": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_119._customEvent_ClassAdvanceMasteryz",
+    "index": 0,
+    "text": "BOUT TIME YOU LISTEN TO ME! WE MUST CRUSH OUR ENEMIES, AND DEFEAT 25 DIFFERENT MONSTER TYPES! LETS GET IT!!!"
+  },
+  "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:1": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_119._customEvent_ClassAdvanceMasteryz",
+    "index": 1,
+    "text": "Ah, I finally caught your attention. We must hunt down the legendary spirit reindeer, without teleporting. To start, lets run back to Town..."
+  },
+  "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:2": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_119._customEvent_ClassAdvanceMasteryz",
+    "index": 2,
+    "text": "Greetings, I see my communications are finally seeping in. We must eradicate the infestation of Tremor Wurms in World 5. See you there."
+  },
+  "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:3": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_119._customEvent_ClassAdvanceMasteryz",
+    "index": 3,
+    "text": "Salutations. Thine king has deemed us worthy of promotion of the highest order, if we pass one final test! Go to the Valley of the Bean in World 1, post haste!"
+  },
+  "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:4": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_119._customEvent_ClassAdvanceMasteryz",
+    "index": 4,
+    "text": "... ... ... @ Only Blood Berserkers, Beast Masters, Bubonic Conjurors, and Divine Knights have a Master Class. Our class doesn't have one yet!"
+  },
+  "Constellation_F-4:SceneEvents_120._event_EveryNsecs:0": {
+    "speaker": "Constellation_F-4",
+    "group": "SceneEvents_120._event_EveryNsecs",
+    "index": 0,
+    "text": "Success!"
+  },
+  "Constellation_F-4:SceneEvents_120._event_EveryNsecs:1": {
+    "speaker": "Constellation_F-4",
+    "group": "SceneEvents_120._event_EveryNsecs",
+    "index": 1,
+    "text": "Well that's a strange thing to do... you failed, try again."
+  },
+  "Woodlin_Elder:SceneEvents_120.init:0": {"speaker": "Woodlin_Elder", "group": "SceneEvents_120.init", "index": 0, "text": "Good."},
+  "Woodlin_Elder:SceneEvents_120.init:1": {"speaker": "Woodlin_Elder", "group": "SceneEvents_120.init", "index": 1, "text": "Good."},
+  "Woodlin_Elder:SceneEvents_120.init:2": {"speaker": "Woodlin_Elder", "group": "SceneEvents_120.init", "index": 2, "text": "Good."},
+  "Constellation_F-5:SceneEvents_122._event_EveryNsecs:0": {
+    "speaker": "Constellation_F-5",
+    "group": "SceneEvents_122._event_EveryNsecs",
+    "index": 0,
+    "text": "Run for it!!"
+  },
+  "Constellation_F-5:SceneEvents_122._event_EveryNsecs:1": {
+    "speaker": "Constellation_F-5",
+    "group": "SceneEvents_122._event_EveryNsecs",
+    "index": 1,
+    "text": "You did it!"
+  },
+  "Constellation_F-5:SceneEvents_122._event_EveryNsecs:2": {
+    "speaker": "Constellation_F-5",
+    "group": "SceneEvents_122._event_EveryNsecs",
+    "index": 2,
+    "text": "Hit! Try again once all mobs respawn..."
+  },
+  "Lava_Flame2:SceneEvents_13._event_Portal1Copy:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_13._event_Portal1Copy",
+    "index": 0,
+    "text": "That's the party dungeon room, where you fight coop with other people! You can't go in here until you reach LV 15."
+  },
+  "Lava_Flame2:SceneEvents_13.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_13.init",
+    "index": 0,
+    "text": "Go spend your coins at the Upgrade Vault! It's like the BEST thing ever!"
+  },
+  "Lava_Flame2:SceneEvents_13.init:1": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_13.init",
+    "index": 1,
+    "text": "It's this button right here!"
+  },
+  "Lava_Flame2:SceneEvents_13.init:2": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_13.init",
+    "index": 2,
+    "text": "I see you've already bought some upgrades at the Vault! ... good! Keep doing that!"
+  },
+  "Emperor:SceneEvents_136._customEvent_AttackBoss:0": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._customEvent_AttackBoss",
+    "index": 0,
+    "text": "Spinning Blades!"
+  },
+  "Emperor:SceneEvents_136._customEvent_AttackBoss:1": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._customEvent_AttackBoss",
+    "index": 1,
+    "text": "Toxic Deluge!"
+  },
+  "Emperor:SceneEvents_136._customEvent_AttackBoss:2": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._customEvent_AttackBoss",
+    "index": 2,
+    "text": "Guards, sieze him!"
+  },
+  "Emperor:SceneEvents_136._customEvent_AttackBoss:3": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._customEvent_AttackBoss",
+    "index": 3,
+    "text": "Mudslide!"
+  },
+  "Emperor:SceneEvents_136._customEvent_AttackBoss:4": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._customEvent_AttackBoss",
+    "index": 4,
+    "text": "Energy Surge!"
+  },
+  "Emperor:SceneEvents_136._customEvent_Boss_HIT:0": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._customEvent_Boss_HIT",
+    "index": 0,
+    "text": "Gotcha! Your pain heals me!"
+  },
+  "Emperor:SceneEvents_136._customEvent_Boss_HIT:1": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._customEvent_Boss_HIT",
+    "index": 1,
+    "text": "Bwahaha! Take that!"
+  },
+  "Public_Notice:SceneEvents_138._event_clicknotice:0": {
+    "speaker": "Public_Notice",
+    "group": "SceneEvents_138._event_clicknotice",
+    "index": 0,
+    "text": "A recent court order have banned the following talents from giving any bonus here in Shimmerfin Deep: @ 'Charred Skulls', 'Stacked Skulls', and 'Memorial Skulls'"
+  },
+  "Public_Notice:SceneEvents_138._event_clicknotice2Copy:0": {
+    "speaker": "Public_Notice",
+    "group": "SceneEvents_138._event_clicknotice2Copy",
+    "index": 0,
+    "text": "Moms for the Preservation of Natural Caves has restricted the impact of All Skill Efficiency Bonuses on Spelunking by 95%, and All Skill EXP additive bonuses on Spelunking by 90%"
+  },
+  "Lava_Flame2:SceneEvents_14.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_14.init",
+    "index": 0,
+    "text": "Woah, you're a Warrior now? That's pretty cool... @ You should craft your class weapon! @ Click Codex, then Anvil, then craft the Spear!"
+  },
+  "Lava_Flame2:SceneEvents_14.init:1": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_14.init",
+    "index": 1,
+    "text": "Woah, you're an Archer now? That's pretty cool... @ You should craft your class weapon! @ Click Codex, then Anvil, then craft the Wooden Bow!"
+  },
+  "Lava_Flame2:SceneEvents_14.init:2": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_14.init",
+    "index": 2,
+    "text": "Woah, you're a Mage now? That's pretty cool... @ You should craft your class weapon! @ Click Codex, then Anvil, then craft the Gnarled Wand!"
+  },
+  "Lava_Flame2:SceneEvents_14.init:3": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_14.init",
+    "index": 3,
+    "text": "Uh heyyy, Mr. Warrior, go make a better weapon! @ Click Codex, then Anvil, then craft the Spear!"
+  },
+  "Lava_Flame2:SceneEvents_14.init:4": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_14.init",
+    "index": 4,
+    "text": "Uhh heyy, Mr. Archer, go make a better weapon! @ Click Codex, then Anvil, then craft the Wooden Bow!"
+  },
+  "Lava_Flame2:SceneEvents_14.init:5": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_14.init",
+    "index": 5,
+    "text": "Uh heyyy, Mr. Mage, go make a better weapon! @ Click Codex, then Anvil, then craft the Gnarled Wand!"
+  },
+  "Inner_Voice:SceneEvents_14.init:0": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_14.init",
+    "index": 0,
+    "text": "The King's final test is simple. @ We must achieve a score of 250 or more on thine Orb of Rememberance!"
+  },
+  "Inner_Voice:SceneEvents_14.init:1": {
+    "speaker": "Inner_Voice",
+    "group": "SceneEvents_14.init",
+    "index": 1,
+    "text": "Doth thine eyes deceive us, we have exceeded the kings expectation! Our promotion, nay, MASTER CLASS, awaits us! We must return to World 6 at once!"
+  },
+  "Lava_Flame2:SceneEvents_14.init:6": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_14.init",
+    "index": 6,
+    "text": "Ooo this is exciting! Talk to Promotheus, he'll give your a class advancement!"
+  },
+  "Coral_Kid:SceneEvents_142._event_Divchange:0": {
+    "speaker": "Coral_Kid",
+    "group": "SceneEvents_142._event_Divchange",
+    "index": 0,
+    "text": "HEY! That's MY volcano!! @ You gotta talk to ME first!!!"
+  },
+  "Coral_Kid:SceneEvents_142.init:0": {
+    "speaker": "Coral_Kid",
+    "group": "SceneEvents_142.init",
+    "index": 0,
+    "text": "Hey ummm is that fish bowl for me? Can I uh have it please like give it to me??"
+  },
+  "Mr._Musselini:SceneEvents_143.init:0": {
+    "speaker": "Mr._Musselini",
+    "group": "SceneEvents_143.init",
+    "index": 0,
+    "text": "GET BACK TO WORK!!!"
+  },
+  "_Billroy_:SceneEvents_144._event_clicknotice:0": {
+    "speaker": "_Billroy_",
+    "group": "SceneEvents_144._event_clicknotice",
+    "index": 0,
+    "text": "Killwho? Nah man, I don't know who you're talking about... I'm Billroy."
+  },
+  "_Billroy_:SceneEvents_144._event_clicknotice:1": {
+    "speaker": "_Billroy_",
+    "group": "SceneEvents_144._event_clicknotice",
+    "index": 1,
+    "text": "Autograph..? For who? Nah I don't do those anymore. @ Instead, how 'bout you tell them to work harder, and make ME want THEIR autograph..."
+  },
+  "Coralcave_Prince:SceneEvents_149._event_clicknotice:0": {
+    "speaker": "Coralcave_Prince",
+    "group": "SceneEvents_149._event_clicknotice",
+    "index": 0,
+    "text": "MY PREEECIOUS!!! DEEELIVERY COMPLETE! @ TAKEEE NAMEEETAG, YEEES!!!! @ GIVE MEEE MORE SHINEEY!!!"
+  },
+  "Coralcave_Prince:SceneEvents_149.init:0": {
+    "speaker": "Coralcave_Prince",
+    "group": "SceneEvents_149.init",
+    "index": 0,
+    "text": "IT'S HEREEE, I CAN SENSEEE IT!!?!"
+  },
+  "Mr._Minehead:SceneEvents_151._event_Node:0": {
+    "speaker": "Mr._Minehead",
+    "group": "SceneEvents_151._event_Node",
+    "index": 0,
+    "text": "Aoiewr aerohaw doifwaef weroigoer!??!! Kjag a eargaet owfohwafgaw eahogearga!!!!!!?!?!??!"
+  },
+  "Lava_Flame2:SceneEvents_151._event_Node:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_151._event_Node",
+    "index": 0,
+    "text": "You don't speak Mineheadese..... you need to unlock it in Research!"
+  },
+  "Glimbo:SceneEvents_152._event_clicknotice2Copy:0": {
+    "speaker": "Glimbo",
+    "group": "SceneEvents_152._event_clicknotice2Copy",
+    "index": 0,
+    "text": "Gabago gabago ga gaga bagagabo gabogababa gogobaba gabogabo!!!!"
+  },
+  "Lava_Flame2:SceneEvents_152._event_clicknotice2Copy:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_152._event_clicknotice2Copy",
+    "index": 0,
+    "text": "Dude you don't speak... I'm not actually sure what language that is, but you need to unlock it in Research!"
+  },
+  "Lava_Flame2:SceneEvents_16.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_16.init",
+    "index": 0,
+    "text": "You umm... you're a... ok why are you still a beginner? Go talk to Promotheus, hes back the way you just came! And if you're looking for the secret beginner class... stop looking!!!"
+  },
+  "Lava_Flame2:SceneEvents_16.init:1": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_16.init",
+    "index": 1,
+    "text": "Wait, a beginner? Why is there a beginner here? Go talk to Promotheus and get yourself a class! He's in the map you just came from."
+  },
+  "Epic_Gamer:SceneEvents_20._event_Updating2:0": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20._event_Updating2",
+    "index": 0,
+    "text": "Eat that, monsters!"
+  },
+  "Epic_Gamer:SceneEvents_20._event_Updating2:1": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20._event_Updating2",
+    "index": 1,
+    "text": "Defeating enough monsters opened the portal! Neat!"
+  },
+  "Epic_Gamer:SceneEvents_20.init:0": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20.init",
+    "index": 0,
+    "text": "Hmm... outer space, I guess that's a cool background for a tutorial."
+  },
+  "Epic_Gamer:SceneEvents_20.init:1": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20.init",
+    "index": 1,
+    "text": "Well, I guess thats it, I'm stuck here forever until you tap the screen. @ ...wait a minute, YOURE you!!! Tap the screen so I can go do stuff!"
+  },
+  "Epic_Gamer:SceneEvents_20.init:2": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20.init",
+    "index": 2,
+    "text": "The portal is open! Let's go!"
+  },
+  "Epic_Gamer:SceneEvents_20.init:3": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20.init",
+    "index": 3,
+    "text": "That portal still looks closed and gray..."
+  },
+  "Epic_Gamer:SceneEvents_20.init:4": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20.init",
+    "index": 4,
+    "text": "You uh... don't kill monsters by standing still! Tap on a monster and I'll go fight it."
+  },
+  "Epic_Gamer:SceneEvents_20.init:5": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_20.init",
+    "index": 5,
+    "text": "This is taking longer than expected... but you'll get there eventually! The entire rest of the game is counting on you!"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:0": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 0,
+    "text": "They're too tough, we need a better weapon! Let's check out that conveniently placed ANVIL!"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:1": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 1,
+    "text": "Woah! You did all that without me... saying anything... thats strange."
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:2": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 2,
+    "text": "I need some Ores and Logs to craft that weapon. Tap on those glowing rocks!"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:3": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 3,
+    "text": "Drag over the ores to pick them up!"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:4": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 4,
+    "text": "We still need Logs, tap on that glowing tree on the right!"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:5": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 5,
+    "text": "Hey thanks for helping me through this tutorial btw #"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:6": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 6,
+    "text": "That's all the materials we need, time to craft!"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:7": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 7,
+    "text": "Tap the 'Items' button, and double click that new weapon to equip it!"
+  },
+  "Epic_Gamer:SceneEvents_21._event_Updating:8": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21._event_Updating",
+    "index": 8,
+    "text": "LETS SLAY SOME DEMONS \\"
+  },
+  "Epic_Gamer:SceneEvents_21.init:0": {
+    "speaker": "Epic_Gamer",
+    "group": "SceneEvents_21.init",
+    "index": 0,
+    "text": "Huh... thats weird, who would put an Anvil all the way out here?"
+  },
+  "Orion:SceneEvents_25.init:0": {"speaker": "Orion", "group": "SceneEvents_25.init", "index": 0, "text": "Hoot... hoot..."},
+  "Orion:SceneEvents_25.init:1": {"speaker": "Orion", "group": "SceneEvents_25.init", "index": 1, "text": "Hoot..."},
+  "Orion:SceneEvents_25.init:2": {"speaker": "Orion", "group": "SceneEvents_25.init", "index": 2, "text": "Hoot..."},
+  "Lava_Flame2:SceneEvents_25.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_25.init",
+    "index": 0,
+    "text": "Oh, that? You haven't talked to Orion the Owl yet?? @ Open your Codex and click on him! @ He'll give you bonuses if you help grow his business, just make sure Auto Mode is on first!"
+  },
+  "Lava_Flame2:SceneEvents_27.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_27.init",
+    "index": 0,
+    "text": "Talk to the Ghost. Do their quest to get Boss Keys!"
+  },
+  "_Killroy_:SceneEvents_29.init:0": {
+    "speaker": "_Killroy_",
+    "group": "SceneEvents_29.init",
+    "index": 0,
+    "text": "Wait wait, you met THE Billroy?!? I'm like his biggest fan! I wanted to be like him so bad growing up... I copied his whole style haha! @ Can you ask him for an autograph???"
+  },
+  "_Killroy_:SceneEvents_29.init:1": {
+    "speaker": "_Killroy_",
+    "group": "SceneEvents_29.init",
+    "index": 1,
+    "text": "He... he said what? @ ... wow. @ Ok. Fine. Get me more skulls, I've added 5 new purchases to my skull shop. @ I'm gonna lock in and expand my business... I'll show him."
+  },
+  "Lava_Flame2:SceneEvents_29.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_29.init",
+    "index": 0,
+    "text": "You need to defeat the World 2 boss Efaunt in normal mode and complete the Crow's Quest to unlock World 3, it was part of the rules."
+  },
+  "Lava_Flame2:SceneEvents_3._event_Portal1:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_3._event_Portal1",
+    "index": 0,
+    "text": "That's the mining cave... you can't go in here until you create a 2nd character!"
+  },
+  "Lava_Flame2:SceneEvents_3.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_3.init",
+    "index": 0,
+    "text": "Use this 2nd player to gather resources or money! You need to leave town to do this..."
+  },
+  "Lava_Flame2:SceneEvents_3.init:1": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_3.init",
+    "index": 1,
+    "text": "Go here to start mining ore, used to make weapons!"
+  },
+  "Lava_Flame2:SceneEvents_3.init:2": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_3.init",
+    "index": 2,
+    "text": "... or go here to fight mushrooms to get coins for the Vault!"
+  },
+  "Lava_Flame2:SceneEvents_3.init:3": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_3.init",
+    "index": 3,
+    "text": "But DONT go down the sewers right here..."
+  },
+  "Lava_Flame2:SceneEvents_3.init:4": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_3.init",
+    "index": 4,
+    "text": "You need to defeat the World 1 boss Amarok in normal mode and complete the Crow's Quest to unlock World 2, it was part of the rules."
+  },
+  "Snake_Jar:SceneEvents_32._event_SnakeBite:0": {
+    "speaker": "Snake_Jar",
+    "group": "SceneEvents_32._event_SnakeBite",
+    "index": 0,
+    "text": "Ahh yesssss... thatsss enough teeth! Sssss...."
+  },
+  "Snake_Jar:SceneEvents_32._event_SnakeBite:1": {
+    "speaker": "Snake_Jar",
+    "group": "SceneEvents_32._event_SnakeBite",
+    "index": 1,
+    "text": "Thatssssss not enough teeth... try again! Sssss...."
+  },
+  "Lava_Flame2:SceneEvents_33.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_33.init",
+    "index": 0,
+    "text": "Still a beginner? Go talk to Promotheus over in Bored Beans map in World 1, Speccius doesn't talk to Beginners..."
+  },
+  "Lava_Flame2:SceneEvents_42._event_OnActor:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_42._event_OnActor",
+    "index": 0,
+    "text": "Mmmm... not quite right. For those of you confused, 'squaring' is a math term for asking a friend for math help! Do that!"
+  },
+  "Lava_Flame2:SceneEvents_53.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_53.init",
+    "index": 0,
+    "text": "You need to defeat the World 3 boss Chizoar in normal mode and complete the Bird's Quest to unlock World 4, it was part of the rules."
+  },
+  "Agent_L150:SceneEvents_78.init:0": {
+    "speaker": "Agent_L150",
+    "group": "SceneEvents_78.init",
+    "index": 0,
+    "text": "*Cough Cough* @ ... @ ...UMM NO YOU DID NOT HEAR ANYTHING LOW LEVEL NOOBIE..!"
+  },
+  "Agent_L150:SceneEvents_78.init:1": {
+    "speaker": "Agent_L150",
+    "group": "SceneEvents_78.init",
+    "index": 1,
+    "text": "... @ PSST, HAI, OVER HERE!!! I SEE YOUR LEVEL IS GOOD, I WANT TO DISCUSS THINGIES AND SUCH!"
+  },
+  "Agent_L150:SceneEvents_78.init:2": {
+    "speaker": "Agent_L150",
+    "group": "SceneEvents_78.init",
+    "index": 2,
+    "text": "... @ PSST, HAI, OVER HERE!!! I SEE YOUR LEVEL IS GOOD, I WANT TO DISCUSS THINGIES AND SUCH!"
+  },
+  "Lava_Flame2:SceneEvents_78.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_78.init",
+    "index": 0,
+    "text": "You need to defeat the World 4 boss Troll in normal mode and complete the Bird's Quest to unlock World 5, it was part of the rules."
+  },
+  "Gobo:SceneEvents_78.init:0": {
+    "speaker": "Gobo",
+    "group": "SceneEvents_78.init",
+    "index": 0,
+    "text": "Zzzz... zzz-guh.? Wzhuuh..? @ Uh, come up here... so I can talk to... you... ....zzzz... zz...z...."
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:0": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_HitShieldMob",
+    "index": 0,
+    "text": "Hehe stop that! It tickles!!! Alright alright fine, we can fight... lets get it on \\"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:1": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_HitShieldMob",
+    "index": 1,
+    "text": "Don't look at me like that, I assure you I am very much dead! No, that's not me breathing, it's uhhhhh a graphical glitch... \\"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:2": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_HitShieldMob",
+    "index": 2,
+    "text": "Why are you still here? I'm obviously dead and gone... look, I'll even turn slightly invisible! That's proof I'm dead!"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_HitShieldMob:3": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_HitShieldMob",
+    "index": 3,
+    "text": "Look, I'll PROVE I'm still alive by mind controlling you to go into the portal. See? @ Wait no, I meant dead, that proves I'm... @ Eh forget it lol \\"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_Minigame_over:0": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_Minigame_over",
+    "index": 0,
+    "text": "Technically you weren't facing left nor right... smart move, I'll allow it! Fire away!"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_Minigame_over:1": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_Minigame_over",
+    "index": 1,
+    "text": "Wowwowow, you won! Guess it's only fair to give you some attacks after that stylish victory!"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_Minigame_over:2": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_Minigame_over",
+    "index": 2,
+    "text": "Oof unlucky!! I win, so that means I get a free heal! Yeehaw \\\\"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_Minigame_over:3": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_Minigame_over",
+    "index": 3,
+    "text": "I said CLIMBING, not descending, I ain't countin' that! Sorry not sorry \\ Free heal for me!"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_Minigame_over:4": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_Minigame_over",
+    "index": 4,
+    "text": "NOPE! I saw that I saw that!!! You weren't climbing at all! I get healz haha \\"
+  },
+  "Massive_Troll:SceneEvents_94._customEvent_Minigame_over:5": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94._customEvent_Minigame_over",
+    "index": 5,
+    "text": "That kinda sucked...   eugh, I'm gonna need a heal just to recover from that cringe!"
+  },
+  "Massive_Troll:SceneEvents_94.init:0": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94.init",
+    "index": 0,
+    "text": "Look bud, you know what? I'm just gonna let you hit me a bit, since you've already fake killed me so many times. Go ahead! Hit me!"
+  },
+  "Massive_Troll:SceneEvents_94.init:1": {
+    "speaker": "Massive_Troll",
+    "group": "SceneEvents_94.init",
+    "index": 1,
+    "text": "You're too adorable to attack, I would never hurt a lil' thing like u #"
+  },
+  "Lava_Flame2:SceneEvents_95.init:0": {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_95.init",
+    "index": 0,
+    "text": "You need to defeat the World 5 boss Kattlekruk in normal mode and complete the Bird's Quest to unlock World 6, it was part of the rules."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:0": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 0,
+    "text": "Aaaaarrggggghhgghgghhg...."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:1": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 1,
+    "text": "You snuck up on me... in my own dojo..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:2": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 2,
+    "text": "Good fight, you have bested me."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:3": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 3,
+    "text": "You cannot kill that which has no life..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:4": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 4,
+    "text": "I will return, just as strong as before."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:5": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 5,
+    "text": "Defeated by a mere mortal..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:6": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 6,
+    "text": "The other Divinities don't need to know about this..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:7": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 7,
+    "text": "This isn't the last time we will meet..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:8": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 8,
+    "text": "The Sixth World awaits, whether now or later it is inevitable..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:9": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 9,
+    "text": "You stood up to the Divine and... lived..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:10": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 10,
+    "text": "This wretched place is perfect for an unfeeling soul like yours..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:11": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 11,
+    "text": "... and yet, time marches on. You too will succumb to a greater power than yourself."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:12": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 12,
+    "text": "An outcome most unpredictable, and yet I feel as though you have greater things ahead..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:13": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 13,
+    "text": "You too shall meet an end one day..."
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:14": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 14,
+    "text": "I've been dead before, what's a 2nd time to a divinity like myself?"
+  },
+  "Kattlekruk:SceneEvents_112._DeadDialogue:15": {
+    "speaker": "Kattlekruk",
+    "group": "SceneEvents_112._DeadDialogue",
+    "index": 15,
+    "text": "It's only a matter of time before I add your skull to my pile..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:0": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 0,
+    "text": "You win... this time..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:1": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 1,
+    "text": "See you tomorrow. And the next day, and the next day..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:2": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 2,
+    "text": "Today is yours, tomorrow is mine..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:3": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 3,
+    "text": "Down I go..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:4": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 4,
+    "text": "I'm down, but never out..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:5": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 5,
+    "text": "You won the battle, but not the war..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:6": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 6,
+    "text": "I'll only get stronger with each defeat..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:7": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 7,
+    "text": "This isn't the last time we will meet..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:8": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 8,
+    "text": "Enjoy this victory. One day, I won't go down so easily..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:9": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 9,
+    "text": "I knew I recognizd your power before..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:10": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 10,
+    "text": "When you win, you learn nothing..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:11": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 11,
+    "text": "Hmmf. If I can't stop you, perhaps the depths will drown you out..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:12": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 12,
+    "text": "Is this all I am? A barrier between you and your lust for bonuses..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:13": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 13,
+    "text": "This showdown is yours. The next one will be mine..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:14": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 14,
+    "text": "Well fought, I thought I had you this time..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:15": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 15,
+    "text": "You'll quit eventually, but I never will..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:16": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 16,
+    "text": "One day you'll fight me for the last time, and we won't even know it..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:17": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 17,
+    "text": "Such strength, I'll keep that in mind for next time..."
+  },
+  "Emperor:SceneEvents_136._DeadDialogue:18": {
+    "speaker": "Emperor",
+    "group": "SceneEvents_136._DeadDialogue",
+    "index": 18,
+    "text": "How could this be? The Emperor... falling to a mere peon...?"
+  }
+}

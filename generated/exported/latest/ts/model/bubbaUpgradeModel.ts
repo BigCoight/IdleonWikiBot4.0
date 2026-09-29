@@ -2,11 +2,11 @@ import { GameText } from './gameText';
 
 export interface BubbaUpgradeModel {
     name: GameText,
-    x0: number,
+    costMultiplier: number,
     costExponent: number,
     bonus: number,
     maxLevel: number,
-    x2: number,
-    x3: number,
+    unreadColumn5: number,
+    unreadColumn6: number,
     description: GameText
 }

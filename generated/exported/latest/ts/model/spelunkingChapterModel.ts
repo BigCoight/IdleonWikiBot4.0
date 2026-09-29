@@ -1,7 +1,7 @@
-import { ChapterBonusModel } from './chapterBonusModel';
+import { SpelunkingChapterBonusModel } from './spelunkingChapterBonusModel';
 
 export interface SpelunkingChapterModel {
     index: number,
     name: string,
-    bonuses?: ChapterBonusModel[]
+    bonuses?: SpelunkingChapterBonusModel[]
 }

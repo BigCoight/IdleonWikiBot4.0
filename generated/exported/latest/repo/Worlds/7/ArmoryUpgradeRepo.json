@@ -10,7 +10,10 @@
     "hasTooltip": true,
     "costType": 0,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 21,
+    "shelfCostType": 10,
+    "shelfRequires": 270
   },
   "Perfect Purification": {
     "name": "Perfect Purification",
@@ -23,7 +26,10 @@
     "hasTooltip": false,
     "costType": 0,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 63,
+    "shelfCostType": 34,
+    "shelfRequires": 2250
   },
   "Kingdom Expansion 2": {
     "name": "Kingdom Expansion 2",
@@ -36,7 +42,10 @@
     "hasTooltip": false,
     "costType": 0,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 17,
+    "shelfCostType": 5,
+    "shelfRequires": 170
   },
   "Kingdom Expansion 3": {
     "name": "Kingdom Expansion 3",
@@ -49,7 +58,10 @@
     "hasTooltip": false,
     "costType": 0,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 36,
+    "shelfCostType": 15,
+    "shelfRequires": 710
   },
   "Kingdom Expansion 4": {
     "name": "Kingdom Expansion 4",
@@ -62,7 +74,10 @@
     "hasTooltip": false,
     "costType": 0,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 54,
+    "shelfCostType": 26,
+    "shelfRequires": 1750
   },
   "Kingdom Expansion 5": {
     "name": "Kingdom Expansion 5",
@@ -75,7 +90,10 @@
     "hasTooltip": false,
     "costType": 0,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Kingdom Expansion 6": {
     "name": "Kingdom Expansion 6",
@@ -88,7 +106,10 @@
     "hasTooltip": false,
     "costType": 1,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Kingdom Expansion 7": {
     "name": "Kingdom Expansion 7",
@@ -101,7 +122,10 @@
     "hasTooltip": false,
     "costType": 2,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Kingdom Expansion 8": {
     "name": "Kingdom Expansion 8",
@@ -114,7 +138,10 @@
     "hasTooltip": false,
     "costType": 1,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Blunder Outpost PTS": {
     "name": "Blunder Outpost PTS",
@@ -127,7 +154,10 @@
     "hasTooltip": true,
     "costType": 2,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 4,
+    "shelfCostType": 0,
+    "shelfRequires": 15
   },
   "Yumyum Outpost PTS": {
     "name": "Yumyum Outpost PTS",
@@ -140,7 +170,10 @@
     "hasTooltip": false,
     "costType": 1,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 23,
+    "shelfCostType": 11,
+    "shelfRequires": 300
   },
   "Tundra Outpost PTS": {
     "name": "Tundra Outpost PTS",
@@ -153,7 +186,10 @@
     "hasTooltip": false,
     "costType": 2,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 39,
+    "shelfCostType": 20,
+    "shelfRequires": 850
   },
   "Hyperion Outpost PTS": {
     "name": "Hyperion Outpost PTS",
@@ -166,7 +202,10 @@
     "hasTooltip": false,
     "costType": 4,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 56,
+    "shelfCostType": 30,
+    "shelfRequires": 1850
   },
   "Plateau Outpost PTS": {
     "name": "Plateau Outpost PTS",
@@ -179,7 +218,10 @@
     "hasTooltip": false,
     "costType": 2,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Valley Outpost PTS": {
     "name": "Valley Outpost PTS",
@@ -192,7 +234,10 @@
     "hasTooltip": false,
     "costType": 2,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Shimmerfin Outpost PTS": {
     "name": "Shimmerfin Outpost PTS",
@@ -205,7 +250,10 @@
     "hasTooltip": false,
     "costType": 3,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "World 8 Outpost PTS": {
     "name": "World 8 Outpost PTS",
@@ -218,7 +266,10 @@
     "hasTooltip": false,
     "costType": 4,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Peacetime Milita": {
     "name": "Peacetime Milita",
@@ -231,7 +282,10 @@
     "hasTooltip": true,
     "costType": 5,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 51,
+    "shelfCostType": 24,
+    "shelfRequires": 1600
   },
   "Global Decree - RG": {
     "name": "Global Decree - RG",
@@ -244,7 +298,10 @@
     "hasTooltip": false,
     "costType": 10,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 38,
+    "shelfCostType": 20,
+    "shelfRequires": 800
   },
   "Wonderful Workers": {
     "name": "Wonderful Workers",
@@ -257,7 +314,10 @@
     "hasTooltip": false,
     "costType": 10,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 15,
+    "shelfCostType": 3,
+    "shelfRequires": 115
   },
   "Tremendous Traders": {
     "name": "Tremendous Traders",
@@ -270,7 +330,10 @@
     "hasTooltip": false,
     "costType": 5,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 12,
+    "shelfCostType": 4,
+    "shelfRequires": 80
   },
   "Great Guards": {
     "name": "Great Guards",
@@ -283,7 +346,10 @@
     "hasTooltip": false,
     "costType": 10,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 26,
+    "shelfCostType": 12,
+    "shelfRequires": 380
   },
   "Super Surveyors": {
     "name": "Super Surveyors",
@@ -296,7 +362,10 @@
     "hasTooltip": false,
     "costType": 11,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 44,
+    "shelfCostType": 22,
+    "shelfRequires": 1200
   },
   "Mighty Militia": {
     "name": "Mighty Militia",
@@ -309,7 +378,10 @@
     "hasTooltip": false,
     "costType": 11,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 20,
+    "shelfCostType": 5,
+    "shelfRequires": 260
   },
   "Charismatic Commanders": {
     "name": "Charismatic Commanders",
@@ -322,7 +394,10 @@
     "hasTooltip": false,
     "costType": 11,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 29,
+    "shelfCostType": 13,
+    "shelfRequires": 450
   },
   "Kingsman Knights": {
     "name": "Kingsman Knights",
@@ -335,7 +410,10 @@
     "hasTooltip": false,
     "costType": 12,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 50,
+    "shelfCostType": 23,
+    "shelfRequires": 1550
   },
   "Passionate Priests": {
     "name": "Passionate Priests",
@@ -348,7 +426,10 @@
     "hasTooltip": false,
     "costType": 12,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 58,
+    "shelfCostType": 31,
+    "shelfRequires": 1950
   },
   "Trader Profession": {
     "name": "Trader Profession",
@@ -361,7 +442,10 @@
     "hasTooltip": false,
     "costType": 10,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 10,
+    "shelfCostType": 1,
+    "shelfRequires": 70
   },
   "Guard Profession": {
     "name": "Guard Profession",
@@ -374,7 +458,10 @@
     "hasTooltip": false,
     "costType": 13,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 25,
+    "shelfCostType": 12,
+    "shelfRequires": 340
   },
   "Surveyor Profession": {
     "name": "Surveyor Profession",
@@ -387,7 +474,10 @@
     "hasTooltip": false,
     "costType": 13,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 42,
+    "shelfCostType": 21,
+    "shelfRequires": 1000
   },
   "Collect Resources Tool": {
     "name": "Collect Resources Tool",
@@ -400,7 +490,10 @@
     "hasTooltip": false,
     "costType": 14,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 0,
+    "shelfCostType": 0,
+    "shelfRequires": 0
   },
   "Upgrade Outposts Tool": {
     "name": "Upgrade Outposts Tool",
@@ -413,7 +506,10 @@
     "hasTooltip": false,
     "costType": 13,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 3,
+    "shelfCostType": 0,
+    "shelfRequires": 10
   },
   "Move Units Tool": {
     "name": "Move Units Tool",
@@ -426,7 +522,10 @@
     "hasTooltip": false,
     "costType": 14,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 14,
+    "shelfCostType": 2,
+    "shelfRequires": 101
   },
   "Rat Breeding Protocol I": {
     "name": "Rat Breeding Protocol I",
@@ -439,7 +538,10 @@
     "hasTooltip": false,
     "costType": 15,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 52,
+    "shelfCostType": 25,
+    "shelfRequires": 1650
   },
   "Rat Breeding Protocol II": {
     "name": "Rat Breeding Protocol II",
@@ -452,7 +554,10 @@
     "hasTooltip": false,
     "costType": 14,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Anti-Rodent Power Move I": {
     "name": "Anti-Rodent Power Move I",
@@ -465,7 +570,10 @@
     "hasTooltip": false,
     "costType": 15,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 9,
+    "shelfCostType": 2,
+    "shelfRequires": 50
   },
   "Anti-Rodent Power Move II": {
     "name": "Anti-Rodent Power Move II",
@@ -478,7 +586,10 @@
     "hasTooltip": false,
     "costType": 15,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 41,
+    "shelfCostType": 22,
+    "shelfRequires": 950
   },
   "Parchment of Enchantment": {
     "name": "Parchment of Enchantment",
@@ -491,7 +602,10 @@
     "hasTooltip": true,
     "costType": 20,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 7,
+    "shelfCostType": 2,
+    "shelfRequires": 40
   },
   "Parchment Surplus": {
     "name": "Parchment Surplus",
@@ -504,7 +618,10 @@
     "hasTooltip": false,
     "costType": 20,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 32,
+    "shelfCostType": 14,
+    "shelfRequires": 560
   },
   "Parchment Doubleprint": {
     "name": "Parchment Doubleprint",
@@ -517,7 +634,10 @@
     "hasTooltip": false,
     "costType": 20,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 53,
+    "shelfCostType": 26,
+    "shelfRequires": 1700
   },
   "Parchment Recycling": {
     "name": "Parchment Recycling",
@@ -530,7 +650,10 @@
     "hasTooltip": false,
     "costType": 21,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 62,
+    "shelfCostType": 33,
+    "shelfRequires": 2150
   },
   "Royal Marble": {
     "name": "Royal Marble",
@@ -543,7 +666,10 @@
     "hasTooltip": false,
     "costType": 22,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 5,
+    "shelfCostType": 0,
+    "shelfRequires": 16
   },
   "Support Camps": {
     "name": "Support Camps",
@@ -556,7 +682,10 @@
     "hasTooltip": false,
     "costType": 21,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 34,
+    "shelfCostType": 14,
+    "shelfRequires": 630
   },
   "Super Support": {
     "name": "Super Support",
@@ -569,7 +698,10 @@
     "hasTooltip": false,
     "costType": 21,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 35,
+    "shelfCostType": 15,
+    "shelfRequires": 660
   },
   "Savage Strongholds": {
     "name": "Savage Strongholds",
@@ -582,7 +714,10 @@
     "hasTooltip": false,
     "costType": 22,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 46,
+    "shelfCostType": 22,
+    "shelfRequires": 1350
   },
   "Royal Reverence": {
     "name": "Royal Reverence",
@@ -595,7 +730,10 @@
     "hasTooltip": false,
     "costType": 23,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 67,
+    "shelfCostType": 36,
+    "shelfRequires": 2600
   },
   "Royal Talent Points I": {
     "name": "Royal Talent Points I",
@@ -608,7 +746,10 @@
     "hasTooltip": true,
     "costType": 22,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 1,
+    "shelfCostType": 0,
+    "shelfRequires": 1
   },
   "Royal Talent Points II": {
     "name": "Royal Talent Points II",
@@ -621,7 +762,10 @@
     "hasTooltip": false,
     "costType": 22,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 22,
+    "shelfCostType": 11,
+    "shelfRequires": 280
   },
   "Royal Talent Points III": {
     "name": "Royal Talent Points III",
@@ -634,7 +778,10 @@
     "hasTooltip": false,
     "costType": 23,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 48,
+    "shelfCostType": 23,
+    "shelfRequires": 1450
   },
   "Royal Talent Points IV": {
     "name": "Royal Talent Points IV",
@@ -647,7 +794,10 @@
     "hasTooltip": false,
     "costType": 23,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 61,
+    "shelfCostType": 32,
+    "shelfRequires": 2100
   },
   "Global Decree - OL": {
     "name": "Global Decree - OL",
@@ -660,7 +810,10 @@
     "hasTooltip": false,
     "costType": 23,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 30,
+    "shelfCostType": 14,
+    "shelfRequires": 480
   },
   "Global Decree - PM": {
     "name": "Global Decree - PM",
@@ -673,7 +826,10 @@
     "hasTooltip": false,
     "costType": 24,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 64,
+    "shelfCostType": 35,
+    "shelfRequires": 2300
   },
   "Experiential Triumph": {
     "name": "Experiential Triumph",
@@ -686,7 +842,10 @@
     "hasTooltip": false,
     "costType": 25,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 40,
+    "shelfCostType": 21,
+    "shelfRequires": 900
   },
   "Tip-Top 'sources": {
     "name": "Tip-Top 'sources",
@@ -699,7 +858,10 @@
     "hasTooltip": true,
     "costType": 26,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 60,
+    "shelfCostType": 33,
+    "shelfRequires": 2050
   },
   "Guardian Loyalty": {
     "name": "Guardian Loyalty",
@@ -712,7 +874,10 @@
     "hasTooltip": false,
     "costType": 26,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Talent Reattainment": {
     "name": "Talent Reattainment",
@@ -725,7 +890,10 @@
     "hasTooltip": false,
     "costType": 30,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 68,
+    "shelfCostType": 37,
+    "shelfRequires": 2700
   },
   "Super Talent Unban": {
     "name": "Super Talent Unban",
@@ -738,7 +906,10 @@
     "hasTooltip": false,
     "costType": 30,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 31,
+    "shelfCostType": 13,
+    "shelfRequires": 520
   },
   "Greater Education": {
     "name": "Greater Education",
@@ -751,7 +922,10 @@
     "hasTooltip": false,
     "costType": 31,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 19,
+    "shelfCostType": 10,
+    "shelfRequires": 230
   },
   "Solo Militia Status": {
     "name": "Solo Militia Status",
@@ -764,7 +938,10 @@
     "hasTooltip": false,
     "costType": 31,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 2,
+    "shelfCostType": 0,
+    "shelfRequires": 4
   },
   "Orblet Pittance": {
     "name": "Orblet Pittance",
@@ -777,7 +954,10 @@
     "hasTooltip": false,
     "costType": 32,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 66,
+    "shelfCostType": 36,
+    "shelfRequires": 2500
   },
   "Blunder Hills Militia": {
     "name": "Blunder Hills Militia",
@@ -790,7 +970,10 @@
     "hasTooltip": false,
     "costType": 33,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 13,
+    "shelfCostType": 2,
+    "shelfRequires": 100
   },
   "Yumyum Desert Militia": {
     "name": "Yumyum Desert Militia",
@@ -803,7 +986,10 @@
     "hasTooltip": false,
     "costType": 32,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 18,
+    "shelfCostType": 10,
+    "shelfRequires": 200
   },
   "Frostbite Tundra Militia": {
     "name": "Frostbite Tundra Militia",
@@ -816,7 +1002,10 @@
     "hasTooltip": false,
     "costType": 33,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 37,
+    "shelfCostType": 20,
+    "shelfRequires": 750
   },
   "Hyperion Nebula Militia": {
     "name": "Hyperion Nebula Militia",
@@ -829,7 +1018,10 @@
     "hasTooltip": false,
     "costType": 34,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 55,
+    "shelfCostType": 30,
+    "shelfRequires": 1800
   },
   "Smouldering Plateau Militia": {
     "name": "Smouldering Plateau Militia",
@@ -842,7 +1034,10 @@
     "hasTooltip": false,
     "costType": 35,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Spirited Valley Militia": {
     "name": "Spirited Valley Militia",
@@ -855,7 +1050,10 @@
     "hasTooltip": false,
     "costType": 35,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Shimmerfin Deep Militia": {
     "name": "Shimmerfin Deep Militia",
@@ -868,7 +1066,10 @@
     "hasTooltip": false,
     "costType": 36,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "World 8 Militia": {
     "name": "World 8 Militia",
@@ -881,7 +1082,10 @@
     "hasTooltip": false,
     "costType": 36,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": null,
+    "shelfCostType": null,
+    "shelfRequires": null
   },
   "Kingdom Sovereignty": {
     "name": "Kingdom Sovereignty",
@@ -894,7 +1098,10 @@
     "hasTooltip": false,
     "costType": 37,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 27,
+    "shelfCostType": 10,
+    "shelfRequires": 400
   },
   "Super Savagery": {
     "name": "Super Savagery",
@@ -907,7 +1114,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 47,
+    "shelfCostType": 22,
+    "shelfRequires": 1400
   },
   "Resource Replenish": {
     "name": "Resource Replenish",
@@ -920,7 +1130,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 6,
+    "shelfCostType": 1,
+    "shelfRequires": 25
   },
   "Trading Rank": {
     "name": "Trading Rank",
@@ -933,7 +1146,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 11,
+    "shelfCostType": 2,
+    "shelfRequires": 75
   },
   "Intel Rank": {
     "name": "Intel Rank",
@@ -946,7 +1162,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 43,
+    "shelfCostType": 21,
+    "shelfRequires": 1100
   },
   "Command Rank": {
     "name": "Command Rank",
@@ -959,7 +1178,10 @@
     "hasTooltip": true,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 28,
+    "shelfCostType": 13,
+    "shelfRequires": 420
   },
   "Military Rank": {
     "name": "Military Rank",
@@ -972,7 +1194,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 49,
+    "shelfCostType": 23,
+    "shelfRequires": 1500
   },
   "Purity Rank": {
     "name": "Purity Rank",
@@ -985,7 +1210,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 57,
+    "shelfCostType": 31,
+    "shelfRequires": 1900
   },
   "Farmer Joe": {
     "name": "Farmer Joe",
@@ -998,7 +1226,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 45,
+    "shelfCostType": 23,
+    "shelfRequires": 1300
   },
   "State-Wide Propoganda": {
     "name": "State-Wide Propoganda",
@@ -1011,7 +1242,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 59,
+    "shelfCostType": 32,
+    "shelfRequires": 2000
   },
   "Statue Flair": {
     "name": "Statue Flair",
@@ -1024,7 +1258,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 8,
+    "shelfCostType": 1,
+    "shelfRequires": 45
   },
   "Compounding Outposting": {
     "name": "Compounding Outposting",
@@ -1037,7 +1274,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 16,
+    "shelfCostType": 4,
+    "shelfRequires": 140
   },
   "Prismatic Guardian": {
     "name": "Prismatic Guardian",
@@ -1050,7 +1290,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 24,
+    "shelfCostType": 11,
+    "shelfRequires": 320
   },
   "Weekly Skull Stipend": {
     "name": "Weekly Skull Stipend",
@@ -1063,7 +1306,10 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 33,
+    "shelfCostType": 15,
+    "shelfRequires": 590
   },
   "Ribbonic Guardian": {
     "name": "Ribbonic Guardian",
@@ -1076,6 +1322,9 @@
     "hasTooltip": false,
     "costType": 9,
     "filler1": 0,
-    "filler2": 0
+    "filler2": 0,
+    "shelf": 65,
+    "shelfCostType": 35,
+    "shelfRequires": 2400
   }
 }

@@ -8,563 +8,563 @@ export const initRoyalResourceRepo = () => {
     return [    
         new RoyalResourceBase(0, <RoyalResourceModel>{
             "index": 0,
-            "x1": 93,
-            "x2": 361,
-            "x3": 1000000,
-            "x4": 5
+            "mapX": 93,
+            "mapY": 361,
+            "baseCapacity": 1000000,
+            "resourceType": 5
         }),
         new RoyalResourceBase(1, <RoyalResourceModel>{
             "index": 1,
-            "x1": 197,
-            "x2": 151,
-            "x3": 15000,
-            "x4": 3
+            "mapX": 197,
+            "mapY": 151,
+            "baseCapacity": 15000,
+            "resourceType": 3
         }),
         new RoyalResourceBase(2, <RoyalResourceModel>{
             "index": 2,
-            "x1": 327,
-            "x2": 115,
-            "x3": 1500,
-            "x4": 3
+            "mapX": 327,
+            "mapY": 115,
+            "baseCapacity": 1500,
+            "resourceType": 3
         }),
         new RoyalResourceBase(3, <RoyalResourceModel>{
             "index": 3,
-            "x1": 343,
-            "x2": 281,
-            "x3": 50000,
-            "x4": 3
+            "mapX": 343,
+            "mapY": 281,
+            "baseCapacity": 50000,
+            "resourceType": 3
         }),
         new RoyalResourceBase(4, <RoyalResourceModel>{
             "index": 4,
-            "x1": 467,
-            "x2": 403,
-            "x3": 50000,
-            "x4": 5
+            "mapX": 467,
+            "mapY": 403,
+            "baseCapacity": 50000,
+            "resourceType": 5
         }),
         new RoyalResourceBase(5, <RoyalResourceModel>{
             "index": 5,
-            "x1": 395,
-            "x2": 198,
-            "x3": 30000,
-            "x4": 0
+            "mapX": 395,
+            "mapY": 198,
+            "baseCapacity": 30000,
+            "resourceType": 0
         }),
         new RoyalResourceBase(6, <RoyalResourceModel>{
             "index": 6,
-            "x1": 466,
-            "x2": 333,
-            "x3": 70000,
-            "x4": 4
+            "mapX": 466,
+            "mapY": 333,
+            "baseCapacity": 70000,
+            "resourceType": 4
         }),
         new RoyalResourceBase(7, <RoyalResourceModel>{
             "index": 7,
-            "x1": 563,
-            "x2": 226,
-            "x3": 2000,
-            "x4": 0
+            "mapX": 563,
+            "mapY": 226,
+            "baseCapacity": 2000,
+            "resourceType": 0
         }),
         new RoyalResourceBase(8, <RoyalResourceModel>{
             "index": 8,
-            "x1": 478,
-            "x2": 247,
-            "x3": 10000,
-            "x4": 0
+            "mapX": 478,
+            "mapY": 247,
+            "baseCapacity": 10000,
+            "resourceType": 0
         }),
         new RoyalResourceBase(9, <RoyalResourceModel>{
             "index": 9,
-            "x1": 603,
-            "x2": 346,
-            "x3": 20000,
-            "x4": 4
+            "mapX": 603,
+            "mapY": 346,
+            "baseCapacity": 20000,
+            "resourceType": 4
         }),
         new RoyalResourceBase(10, <RoyalResourceModel>{
             "index": 10,
-            "x1": 705,
-            "x2": 305,
-            "x3": 5000,
-            "x4": 4
+            "mapX": 705,
+            "mapY": 305,
+            "baseCapacity": 5000,
+            "resourceType": 4
         }),
         new RoyalResourceBase(11, <RoyalResourceModel>{
             "index": 11,
-            "x1": 812,
-            "x2": 266,
-            "x3": 4000,
-            "x4": 2
+            "mapX": 812,
+            "mapY": 266,
+            "baseCapacity": 4000,
+            "resourceType": 2
         }),
         new RoyalResourceBase(12, <RoyalResourceModel>{
             "index": 12,
-            "x1": 816,
-            "x2": 173,
-            "x3": 40000,
-            "x4": 2
+            "mapX": 816,
+            "mapY": 173,
+            "baseCapacity": 40000,
+            "resourceType": 2
         }),
         new RoyalResourceBase(13, <RoyalResourceModel>{
             "index": 13,
-            "x1": 714,
-            "x2": 118,
-            "x3": 12000,
-            "x4": 2
+            "mapX": 714,
+            "mapY": 118,
+            "baseCapacity": 12000,
+            "resourceType": 2
         }),
         new RoyalResourceBase(14, <RoyalResourceModel>{
             "index": 14,
-            "x1": 811,
-            "x2": 43,
-            "x3": 200000,
-            "x4": 5
+            "mapX": 811,
+            "mapY": 43,
+            "baseCapacity": 200000,
+            "resourceType": 5
         }),
         new RoyalResourceBase(15, <RoyalResourceModel>{
             "index": 15,
-            "x1": 606,
-            "x2": 106,
-            "x3": 5000,
-            "x4": 1
+            "mapX": 606,
+            "mapY": 106,
+            "baseCapacity": 5000,
+            "resourceType": 1
         }),
         new RoyalResourceBase(16, <RoyalResourceModel>{
             "index": 16,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(17, <RoyalResourceModel>{
             "index": 17,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(18, <RoyalResourceModel>{
             "index": 18,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(19, <RoyalResourceModel>{
             "index": 19,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(20, <RoyalResourceModel>{
             "index": 20,
-            "x1": 123,
-            "x2": 126,
-            "x3": 3000,
-            "x4": 13
+            "mapX": 123,
+            "mapY": 126,
+            "baseCapacity": 3000,
+            "resourceType": 13
         }),
         new RoyalResourceBase(21, <RoyalResourceModel>{
             "index": 21,
-            "x1": 93,
-            "x2": 362,
-            "x3": 3000000,
-            "x4": 15
+            "mapX": 93,
+            "mapY": 362,
+            "baseCapacity": 3000000,
+            "resourceType": 15
         }),
         new RoyalResourceBase(22, <RoyalResourceModel>{
             "index": 22,
-            "x1": 173,
-            "x2": 255,
-            "x3": 50000,
-            "x4": 13
+            "mapX": 173,
+            "mapY": 255,
+            "baseCapacity": 50000,
+            "resourceType": 13
         }),
         new RoyalResourceBase(23, <RoyalResourceModel>{
             "index": 23,
-            "x1": 271,
-            "x2": 185,
-            "x3": 6000,
-            "x4": 10
+            "mapX": 271,
+            "mapY": 185,
+            "baseCapacity": 6000,
+            "resourceType": 10
         }),
         new RoyalResourceBase(24, <RoyalResourceModel>{
             "index": 24,
-            "x1": 254,
-            "x2": 314,
-            "x3": 750000,
-            "x4": 13
+            "mapX": 254,
+            "mapY": 314,
+            "baseCapacity": 750000,
+            "resourceType": 13
         }),
         new RoyalResourceBase(25, <RoyalResourceModel>{
             "index": 25,
-            "x1": 365,
-            "x2": 132,
-            "x3": 250,
-            "x4": 10
+            "mapX": 365,
+            "mapY": 132,
+            "baseCapacity": 250,
+            "resourceType": 10
         }),
         new RoyalResourceBase(26, <RoyalResourceModel>{
             "index": 26,
-            "x1": 353,
-            "x2": 228,
-            "x3": 1000,
-            "x4": 10
+            "mapX": 353,
+            "mapY": 228,
+            "baseCapacity": 1000,
+            "resourceType": 10
         }),
         new RoyalResourceBase(27, <RoyalResourceModel>{
             "index": 27,
-            "x1": 396,
-            "x2": 322,
-            "x3": 2000,
-            "x4": 11
+            "mapX": 396,
+            "mapY": 322,
+            "baseCapacity": 2000,
+            "resourceType": 11
         }),
         new RoyalResourceBase(28, <RoyalResourceModel>{
             "index": 28,
-            "x1": 450,
-            "x2": 72,
-            "x3": 80000,
-            "x4": 12
+            "mapX": 450,
+            "mapY": 72,
+            "baseCapacity": 80000,
+            "resourceType": 12
         }),
         new RoyalResourceBase(29, <RoyalResourceModel>{
             "index": 29,
-            "x1": 565,
-            "x2": 323,
-            "x3": 5000,
-            "x4": 11
+            "mapX": 565,
+            "mapY": 323,
+            "baseCapacity": 5000,
+            "resourceType": 11
         }),
         new RoyalResourceBase(30, <RoyalResourceModel>{
             "index": 30,
-            "x1": 567,
-            "x2": 169,
-            "x3": 25000,
-            "x4": 12
+            "mapX": 567,
+            "mapY": 169,
+            "baseCapacity": 25000,
+            "resourceType": 12
         }),
         new RoyalResourceBase(31, <RoyalResourceModel>{
             "index": 31,
-            "x1": 637,
-            "x2": 226,
-            "x3": 10000,
-            "x4": 12
+            "mapX": 637,
+            "mapY": 226,
+            "baseCapacity": 10000,
+            "resourceType": 12
         }),
         new RoyalResourceBase(32, <RoyalResourceModel>{
             "index": 32,
-            "x1": 598,
-            "x2": 54,
-            "x3": 150000,
-            "x4": 14
+            "mapX": 598,
+            "mapY": 54,
+            "baseCapacity": 150000,
+            "resourceType": 14
         }),
         new RoyalResourceBase(33, <RoyalResourceModel>{
             "index": 33,
-            "x1": 793,
-            "x2": 41,
-            "x3": 1500000,
-            "x4": 15
+            "mapX": 793,
+            "mapY": 41,
+            "baseCapacity": 1500000,
+            "resourceType": 15
         }),
         new RoyalResourceBase(34, <RoyalResourceModel>{
             "index": 34,
-            "x1": 765,
-            "x2": 132,
-            "x3": 300000,
-            "x4": 14
+            "mapX": 765,
+            "mapY": 132,
+            "baseCapacity": 300000,
+            "resourceType": 14
         }),
         new RoyalResourceBase(35, <RoyalResourceModel>{
             "index": 35,
-            "x1": 804,
-            "x2": 251,
-            "x3": 500000,
-            "x4": 14
+            "mapX": 804,
+            "mapY": 251,
+            "baseCapacity": 500000,
+            "resourceType": 14
         }),
         new RoyalResourceBase(36, <RoyalResourceModel>{
             "index": 36,
-            "x1": 810,
-            "x2": 336,
-            "x3": 1000000,
-            "x4": 11
+            "mapX": 810,
+            "mapY": 336,
+            "baseCapacity": 1000000,
+            "resourceType": 11
         }),
         new RoyalResourceBase(37, <RoyalResourceModel>{
             "index": 37,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(38, <RoyalResourceModel>{
             "index": 38,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(39, <RoyalResourceModel>{
             "index": 39,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(40, <RoyalResourceModel>{
             "index": 40,
-            "x1": 87,
-            "x2": 137,
-            "x3": 1000000,
-            "x4": 25
+            "mapX": 87,
+            "mapY": 137,
+            "baseCapacity": 1000000,
+            "resourceType": 25
         }),
         new RoyalResourceBase(41, <RoyalResourceModel>{
             "index": 41,
-            "x1": 158,
-            "x2": 44,
-            "x3": 500000,
-            "x4": 24
+            "mapX": 158,
+            "mapY": 44,
+            "baseCapacity": 500000,
+            "resourceType": 24
         }),
         new RoyalResourceBase(42, <RoyalResourceModel>{
             "index": 42,
-            "x1": 199,
-            "x2": 197,
-            "x3": 750,
-            "x4": 20
+            "mapX": 199,
+            "mapY": 197,
+            "baseCapacity": 750,
+            "resourceType": 20
         }),
         new RoyalResourceBase(43, <RoyalResourceModel>{
             "index": 43,
-            "x1": 179,
-            "x2": 314,
-            "x3": 1250,
-            "x4": 20
+            "mapX": 179,
+            "mapY": 314,
+            "baseCapacity": 1250,
+            "resourceType": 20
         }),
         new RoyalResourceBase(44, <RoyalResourceModel>{
             "index": 44,
-            "x1": 365,
-            "x2": 347,
-            "x3": 2000,
-            "x4": 20
+            "mapX": 365,
+            "mapY": 347,
+            "baseCapacity": 2000,
+            "resourceType": 20
         }),
         new RoyalResourceBase(45, <RoyalResourceModel>{
             "index": 45,
-            "x1": 357,
-            "x2": 265,
-            "x3": 300,
-            "x4": 20
+            "mapX": 357,
+            "mapY": 265,
+            "baseCapacity": 300,
+            "resourceType": 20
         }),
         new RoyalResourceBase(46, <RoyalResourceModel>{
             "index": 46,
-            "x1": 382,
-            "x2": 55,
-            "x3": 200000,
-            "x4": 24
+            "mapX": 382,
+            "mapY": 55,
+            "baseCapacity": 200000,
+            "resourceType": 24
         }),
         new RoyalResourceBase(47, <RoyalResourceModel>{
             "index": 47,
-            "x1": 436,
-            "x2": 148,
-            "x3": 5000,
-            "x4": 21
+            "mapX": 436,
+            "mapY": 148,
+            "baseCapacity": 5000,
+            "resourceType": 21
         }),
         new RoyalResourceBase(48, <RoyalResourceModel>{
             "index": 48,
-            "x1": 493,
-            "x2": 286,
-            "x3": 10000,
-            "x4": 21
+            "mapX": 493,
+            "mapY": 286,
+            "baseCapacity": 10000,
+            "resourceType": 21
         }),
         new RoyalResourceBase(49, <RoyalResourceModel>{
             "index": 49,
-            "x1": 476,
-            "x2": 394,
-            "x3": 800000,
-            "x4": 21
+            "mapX": 476,
+            "mapY": 394,
+            "baseCapacity": 800000,
+            "resourceType": 21
         }),
         new RoyalResourceBase(50, <RoyalResourceModel>{
             "index": 50,
-            "x1": 509,
-            "x2": 44,
-            "x3": 3000000,
-            "x4": 25
+            "mapX": 509,
+            "mapY": 44,
+            "baseCapacity": 3000000,
+            "resourceType": 25
         }),
         new RoyalResourceBase(51, <RoyalResourceModel>{
             "index": 51,
-            "x1": 560,
-            "x2": 186,
-            "x3": 30000,
-            "x4": 21
+            "mapX": 560,
+            "mapY": 186,
+            "baseCapacity": 30000,
+            "resourceType": 21
         }),
         new RoyalResourceBase(52, <RoyalResourceModel>{
             "index": 52,
-            "x1": 632,
-            "x2": 55,
-            "x3": 320000,
-            "x4": 23
+            "mapX": 632,
+            "mapY": 55,
+            "baseCapacity": 320000,
+            "resourceType": 23
         }),
         new RoyalResourceBase(53, <RoyalResourceModel>{
             "index": 53,
-            "x1": 811,
-            "x2": 47,
-            "x3": 5000000,
-            "x4": 26
+            "mapX": 811,
+            "mapY": 47,
+            "baseCapacity": 5000000,
+            "resourceType": 26
         }),
         new RoyalResourceBase(54, <RoyalResourceModel>{
             "index": 54,
-            "x1": 736,
-            "x2": 151,
-            "x3": 100000,
-            "x4": 23
+            "mapX": 736,
+            "mapY": 151,
+            "baseCapacity": 100000,
+            "resourceType": 23
         }),
         new RoyalResourceBase(55, <RoyalResourceModel>{
             "index": 55,
-            "x1": 741,
-            "x2": 249,
-            "x3": 75000,
-            "x4": 22
+            "mapX": 741,
+            "mapY": 249,
+            "baseCapacity": 75000,
+            "resourceType": 22
         }),
         new RoyalResourceBase(56, <RoyalResourceModel>{
             "index": 56,
-            "x1": 698,
-            "x2": 334,
-            "x3": 50000,
-            "x4": 22
+            "mapX": 698,
+            "mapY": 334,
+            "baseCapacity": 50000,
+            "resourceType": 22
         }),
         new RoyalResourceBase(57, <RoyalResourceModel>{
             "index": 57,
-            "x1": 807,
-            "x2": 333,
-            "x3": 500000,
-            "x4": 22
+            "mapX": 807,
+            "mapY": 333,
+            "baseCapacity": 500000,
+            "resourceType": 22
         }),
         new RoyalResourceBase(58, <RoyalResourceModel>{
             "index": 58,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(59, <RoyalResourceModel>{
             "index": 59,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(60, <RoyalResourceModel>{
             "index": 60,
-            "x1": 98,
-            "x2": 49,
-            "x3": 4000000,
-            "x4": 35
+            "mapX": 98,
+            "mapY": 49,
+            "baseCapacity": 4000000,
+            "resourceType": 35
         }),
         new RoyalResourceBase(61, <RoyalResourceModel>{
             "index": 61,
-            "x1": 91,
-            "x2": 358,
-            "x3": 2500000,
-            "x4": 34
+            "mapX": 91,
+            "mapY": 358,
+            "baseCapacity": 2500000,
+            "resourceType": 34
         }),
         new RoyalResourceBase(62, <RoyalResourceModel>{
             "index": 62,
-            "x1": 141,
-            "x2": 195,
-            "x3": 150000,
-            "x4": 31
+            "mapX": 141,
+            "mapY": 195,
+            "baseCapacity": 150000,
+            "resourceType": 31
         }),
         new RoyalResourceBase(63, <RoyalResourceModel>{
             "index": 63,
-            "x1": 237,
-            "x2": 95,
-            "x3": 300000,
-            "x4": 31
+            "mapX": 237,
+            "mapY": 95,
+            "baseCapacity": 300000,
+            "resourceType": 31
         }),
         new RoyalResourceBase(64, <RoyalResourceModel>{
             "index": 64,
-            "x1": 202,
-            "x2": 264,
-            "x3": 50000,
-            "x4": 31
+            "mapX": 202,
+            "mapY": 264,
+            "baseCapacity": 50000,
+            "resourceType": 31
         }),
         new RoyalResourceBase(65, <RoyalResourceModel>{
             "index": 65,
-            "x1": 371,
-            "x2": 40,
-            "x3": 6000000,
-            "x4": 36
+            "mapX": 371,
+            "mapY": 40,
+            "baseCapacity": 6000000,
+            "resourceType": 36
         }),
         new RoyalResourceBase(66, <RoyalResourceModel>{
             "index": 66,
-            "x1": 395,
-            "x2": 212,
-            "x3": 10000,
-            "x4": 32
+            "mapX": 395,
+            "mapY": 212,
+            "baseCapacity": 10000,
+            "resourceType": 32
         }),
         new RoyalResourceBase(67, <RoyalResourceModel>{
             "index": 67,
-            "x1": 369,
-            "x2": 398,
-            "x3": 1000000,
-            "x4": 34
+            "mapX": 369,
+            "mapY": 398,
+            "baseCapacity": 1000000,
+            "resourceType": 34
         }),
         new RoyalResourceBase(68, <RoyalResourceModel>{
             "index": 68,
-            "x1": 460,
-            "x2": 321,
-            "x3": 100000,
-            "x4": 30
+            "mapX": 460,
+            "mapY": 321,
+            "baseCapacity": 100000,
+            "resourceType": 30
         }),
         new RoyalResourceBase(69, <RoyalResourceModel>{
             "index": 69,
-            "x1": 511,
-            "x2": 398,
-            "x3": 25000,
-            "x4": 30
+            "mapX": 511,
+            "mapY": 398,
+            "baseCapacity": 25000,
+            "resourceType": 30
         }),
         new RoyalResourceBase(70, <RoyalResourceModel>{
             "index": 70,
-            "x1": 573,
-            "x2": 256,
-            "x3": 5000,
-            "x4": 30
+            "mapX": 573,
+            "mapY": 256,
+            "baseCapacity": 5000,
+            "resourceType": 30
         }),
         new RoyalResourceBase(71, <RoyalResourceModel>{
             "index": 71,
-            "x1": 704,
-            "x2": 179,
-            "x3": 1000,
-            "x4": 30
+            "mapX": 704,
+            "mapY": 179,
+            "baseCapacity": 1000,
+            "resourceType": 30
         }),
         new RoyalResourceBase(72, <RoyalResourceModel>{
             "index": 72,
-            "x1": 682,
-            "x2": 343,
-            "x3": 3000,
-            "x4": 30
+            "mapX": 682,
+            "mapY": 343,
+            "baseCapacity": 3000,
+            "resourceType": 30
         }),
         new RoyalResourceBase(73, <RoyalResourceModel>{
             "index": 73,
-            "x1": 476,
-            "x2": 81,
-            "x3": 500000,
-            "x4": 33
+            "mapX": 476,
+            "mapY": 81,
+            "baseCapacity": 500000,
+            "resourceType": 33
         }),
         new RoyalResourceBase(74, <RoyalResourceModel>{
             "index": 74,
-            "x1": 644,
-            "x2": 52,
-            "x3": 1000000,
-            "x4": 33
+            "mapX": 644,
+            "mapY": 52,
+            "baseCapacity": 1000000,
+            "resourceType": 33
         }),
         new RoyalResourceBase(75, <RoyalResourceModel>{
             "index": 75,
-            "x1": 588,
-            "x2": 176,
-            "x3": 1500000,
-            "x4": 33
+            "mapX": 588,
+            "mapY": 176,
+            "baseCapacity": 1500000,
+            "resourceType": 33
         }),
         new RoyalResourceBase(76, <RoyalResourceModel>{
             "index": 76,
-            "x1": 813,
-            "x2": 99,
-            "x3": 10000000,
-            "x4": 37
+            "mapX": 813,
+            "mapY": 99,
+            "baseCapacity": 10000000,
+            "resourceType": 37
         }),
         new RoyalResourceBase(77, <RoyalResourceModel>{
             "index": 77,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(78, <RoyalResourceModel>{
             "index": 78,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         }),
         new RoyalResourceBase(79, <RoyalResourceModel>{
             "index": 79,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0,
-            "x4": -1
+            "mapX": 0,
+            "mapY": 0,
+            "baseCapacity": 0,
+            "resourceType": -1
         })    
 ]
 }

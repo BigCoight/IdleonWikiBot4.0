@@ -1,0 +1,8 @@
+[
+  {"index": 0, "bonus": "+{% Class XP"},
+  {"index": 1, "bonus": "+{ Base DMG"},
+  {"index": 2, "bonus": "+{% Total DMG"},
+  {"index": 3, "bonus": "+{% Skill XP"},
+  {"index": 4, "bonus": "+{% Drop Rate"},
+  {"index": 5, "bonus": "+{ All Stat"}
+]

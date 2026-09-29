@@ -3,9 +3,9 @@ import { GameText } from './gameText';
 export interface ResearchGridBonusModel {
     square: number,
     name: GameText,
-    x1: number,
-    x2: number,
-    x3: number,
-    x4: number,
+    maxLevel: number,
+    bonusPerLevel: number,
+    unreadColumn3: number,
+    unreadColumn4: number,
     bonus: GameText
 }

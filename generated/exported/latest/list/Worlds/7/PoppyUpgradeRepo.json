@@ -4,179 +4,159 @@
     "cost": 4,
     "costExponent": 1.06,
     "unlock": 100,
-    "bonus": "{/minute",
     "description": "Catch { Fish every 30 seconds",
-    "x2": 10
+    "bonusPerLevel": 10
   },
   {
     "name": "Quick Reeling",
     "cost": 150,
     "costExponent": 1.2,
     "unlock": 500,
-    "bonus": "+{% Fish Efficiency",
     "description": "Bluefin fishing speed is ]x Faster",
-    "x2": 5
+    "bonusPerLevel": 5
   },
   {
     "name": "Shiny Lure",
     "cost": 500,
     "costExponent": 3.5,
     "unlock": 2500,
-    "bonus": "+{ Defence",
     "description": "Catch Shiny Fish at a rate of {%/hr",
-    "x2": 50
+    "bonusPerLevel": 50
   },
   {
     "name": "Bonuses from Poppy",
     "cost": 10000,
     "costExponent": 3,
     "unlock": 30000,
-    "bonus": "+{% Fishing XP",
     "description": "Gain a permanent bonus in the real game!",
-    "x2": 10
+    "bonusPerLevel": 10
   },
   {
     "name": "fishy discount",
     "cost": 30000,
     "costExponent": 1.13,
     "unlock": 250000,
-    "bonus": "+{% Accuracy",
     "description": "All fish upgrades are ~% cheaper",
-    "x2": 10
+    "bonusPerLevel": 10
   },
   {
     "name": "Juicy Worm",
     "cost": 150000,
     "costExponent": 1.07,
     "unlock": 3000000,
-    "bonus": "+{% Total DMG",
     "description": "Catch +{ more Bluefin Fish each time",
-    "x2": 50
+    "bonusPerLevel": 50
   },
   {
     "name": "Fisheroo Reset",
     "cost": 40000000,
     "costExponent": 20,
     "unlock": 25000000,
-    "bonus": "+{% AFK Gains",
     "description": "Reset all upgrades and fish for bonuses!",
-    "x2": 1
+    "bonusPerLevel": 1
   },
   {
     "name": "Fishing Buddy",
     "cost": 1200000000,
     "costExponent": 7.5,
     "unlock": 600000000,
-    "bonus": "+{% Cash",
     "description": "Recruit a new Bluefin fisherman!",
-    "x2": 1
+    "bonusPerLevel": 1
   },
   {
     "name": "Lightning Quickness",
     "cost": 600000000,
     "costExponent": 1.12,
     "unlock": 4000000000,
-    "bonus": "",
     "description": "Shiny fishing speed is ]x faster",
-    "x2": 5
+    "bonusPerLevel": 5
   },
   {
     "name": "Fisheroo Investing",
     "cost": 7500000000,
     "costExponent": 1.7,
     "unlock": 14000000000,
-    "bonus": "",
     "description": "Next Fisheroo Reset gives +{ more pts!",
-    "x2": 1
+    "bonusPerLevel": 1
   },
   {
     "name": "Multihook Fishing",
     "cost": 20000000000,
     "costExponent": 1.12,
     "unlock": 80000000000,
-    "bonus": "",
     "description": "Catch +{ more Bluefin Fish each time",
-    "x2": 200
+    "bonusPerLevel": 200
   },
   {
     "name": "Greatest Catch",
     "cost": 1500000000000,
     "costExponent": 15,
     "unlock": 400000000000,
-    "bonus": "",
     "description": "Reset it all. Gain a permanent Megafish",
-    "x2": 5
+    "bonusPerLevel": 5
   },
   {
     "name": "Super Yummy bait",
     "cost": 1,
     "costExponent": 1.15,
     "unlock": 0,
-    "bonus": "+{% Accuracy",
     "description": "Catch +{ more Bluefin Fish each time",
-    "x2": 100
+    "bonusPerLevel": 100
   },
   {
     "name": "Bonus Catching",
     "cost": 1,
     "costExponent": 1.1,
     "unlock": 0,
-    "bonus": "+{% Total DMG",
     "description": "+?% chance for extra shiny catches",
-    "x2": 700
+    "bonusPerLevel": 700
   },
   {
     "name": "Bluefin Frenzy",
     "cost": 1,
     "costExponent": 1.2,
     "unlock": 0,
-    "bonus": "+{% AFK Gains",
     "description": "Boosts the amount of Bluefin Fish caught by +{%",
-    "x2": 8
+    "bonusPerLevel": 8
   },
   {
     "name": "Fishy Reductions",
     "cost": 4,
     "costExponent": 1.15,
     "unlock": 0,
-    "bonus": "+{% Cash",
     "description": "All bluefin fish upgrades are ~% cheaper",
-    "x2": 15
+    "bonusPerLevel": 15
   },
   {
     "name": "Super Tarbait",
     "cost": 2,
     "costExponent": 1.15,
     "unlock": 0,
-    "bonus": "",
     "description": "Catch Tartar Fish ]x faster",
-    "x2": 5
+    "bonusPerLevel": 5
   },
   {
     "name": "Tarrific Resets",
     "cost": 3,
     "costExponent": 2,
     "unlock": 0,
-    "bonus": "",
     "description": "Next Fisheroo Reset gives +{ more pts to spend!",
-    "x2": 1
+    "bonusPerLevel": 1
   },
   {
     "name": "Mongo Multipliers",
     "cost": 2,
     "costExponent": 1.1,
     "unlock": 0,
-    "bonus": "",
     "description": "Multipliers in Shiny Fishing show up ?% more often!",
-    "x2": 30
+    "bonusPerLevel": 30
   },
   {
     "name": "King Worm",
     "cost": 5,
     "costExponent": 1.2,
     "unlock": 0,
-    "bonus": "",
     "description": "Catch +{ more Bluefin Fish every 100 seconds",
-    "x2": 1000
+    "bonusPerLevel": 1000
   }
 ]

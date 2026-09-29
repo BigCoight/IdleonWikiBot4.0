@@ -4,5 +4,7 @@ export interface DetDropModel {
     source: string,
     route: DropRouteEnum,
     chance: number,
-    quantity: number
+    quantity: number,
+    table?: string,
+    rolls?: number
 }

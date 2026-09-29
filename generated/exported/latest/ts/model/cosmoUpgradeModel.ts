@@ -5,5 +5,6 @@ export interface CosmoUpgradeModel {
     index: number,
     bonusPerLevel: number,
     name: GameText,
-    description: GameText
+    description: GameText,
+    enhanceMaxLevel?: number
 }

@@ -1,0 +1,30 @@
+[
+  {"index": 0, "name": "BIGGER BITE", "description": "Hounds now have a base attack value of {"},
+  {
+    "index": 1,
+    "name": "ELUSIVE INSTINCT",
+    "description": "Hounds now require { Accuracy for 100% hit chance"
+  },
+  {"index": 2, "name": "CANINE RECOVERY", "description": "All hounds now heal {% HP every 3s"},
+  {
+    "index": 3,
+    "name": "BIGGER BOW WOW",
+    "description": "Hounds have a 10% chance to spawn BIG with {x HP and DMG"
+  },
+  {
+    "index": 4,
+    "name": "DOGGO EMP EFFECT",
+    "description": "Somehow the hounds now make your attacks cost {x more MP"
+  },
+  {
+    "index": 5,
+    "name": "CURSED HOWL",
+    "description": "Hounds have a 5% chance to be cursed, causing {x more Fear"
+  },
+  {"index": 6, "name": "DEN DESPAIR", "description": "Start with your fear meter filled to {%"},
+  {
+    "index": 7,
+    "name": "FAST AND DEADLY",
+    "description": "Hounds cause fear { seconds faster than normal"
+  }
+]

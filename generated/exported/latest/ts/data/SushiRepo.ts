@@ -543,45 +543,45 @@ export const initSushiRepo = () => {
             "name": new GameText("Wasomber_Nigiri"),
             "unlockDescription": new GameText("+{%_chance_for_an_additional_Orblet_stack_to_drop_on_Royal_Guardians!"),
             "unlockBonus": 10,
-            "knowledgeCategory": undefined,
-            "knowledgeLabel": new GameText(""),
-            "knowledgeBase": 0
+            "knowledgeCategory": 0,
+            "knowledgeLabel": new GameText("+{%_more_Bucks_generated"),
+            "knowledgeBase": 20
         }),
         new SushiBase(60, <SushiModel>{
             "index": 60,
             "name": new GameText("Leek_Nigiri"),
             "unlockDescription": new GameText("+{%_Resource_Collection_Rate_for_all_your_Royal_Guardian_outposts!"),
             "unlockBonus": 30,
-            "knowledgeCategory": undefined,
-            "knowledgeLabel": new GameText(""),
-            "knowledgeBase": 0
+            "knowledgeCategory": 0,
+            "knowledgeLabel": new GameText("+{%_more_Bucks_generated"),
+            "knowledgeBase": 20
         }),
         new SushiBase(61, <SushiModel>{
             "index": 61,
             "name": new GameText("Atomiroll"),
             "unlockDescription": new GameText("Regal_Intervention_spawns_+{_more_Regal_Mobs_than_normal_when_triggered"),
             "unlockBonus": 2,
-            "knowledgeCategory": undefined,
-            "knowledgeLabel": new GameText(""),
-            "knowledgeBase": 0
+            "knowledgeCategory": 0,
+            "knowledgeLabel": new GameText("+{%_more_Bucks_generated"),
+            "knowledgeBase": 20
         }),
         new SushiBase(62, <SushiModel>{
             "index": 62,
             "name": new GameText("Octolingo"),
             "unlockDescription": new GameText("+{%_drop_chance_for_Marble_for_your_Royal_Guardian"),
             "unlockBonus": 10,
-            "knowledgeCategory": undefined,
-            "knowledgeLabel": new GameText(""),
-            "knowledgeBase": 0
+            "knowledgeCategory": 0,
+            "knowledgeLabel": new GameText("+{%_more_Bucks_generated"),
+            "knowledgeBase": 20
         }),
         new SushiBase(63, <SushiModel>{
             "index": 63,
             "name": new GameText("Chromatic_Nigiri"),
             "unlockDescription": new GameText("Organelle_cell_in_Jelly_Operator_boosts_adjacent_cell_SPD_by_+0.{x_more_than_before"),
             "unlockBonus": 10,
-            "knowledgeCategory": undefined,
-            "knowledgeLabel": new GameText(""),
-            "knowledgeBase": 0
+            "knowledgeCategory": 0,
+            "knowledgeLabel": new GameText("+{%_more_Bucks_generated"),
+            "knowledgeBase": 20
         })    
 ]
 }

@@ -1,0 +1,65 @@
+[
+  {
+    "index": 0,
+    "cost": 20,
+    "bonus": "+{% Daily Reef Coral",
+    "bonusPerLevel": 2,
+    "shrine": "Woodular Shrine"
+  },
+  {
+    "index": 1,
+    "cost": 100,
+    "bonus": "+{% Spelunking POW",
+    "bonusPerLevel": 5,
+    "shrine": "Isaccian Shrine"
+  },
+  {
+    "index": 2,
+    "cost": 250,
+    "bonus": "+{% Spelunking Amber gain",
+    "bonusPerLevel": 3,
+    "shrine": "Crystal Shrine"
+  },
+  {
+    "index": 3,
+    "cost": 1000,
+    "bonus": "}x Class EXP gain",
+    "bonusPerLevel": 4,
+    "shrine": "Pantheon Shrine"
+  },
+  {
+    "index": 4,
+    "cost": 3000,
+    "bonus": "+{% Research EXP",
+    "bonusPerLevel": 3,
+    "shrine": "Clover Shrine"
+  },
+  {
+    "index": 5,
+    "cost": 25000,
+    "bonus": "+{% Minehead DMG潤Money",
+    "bonusPerLevel": 5,
+    "shrine": "Summereading Shrine"
+  },
+  {
+    "index": 6,
+    "cost": 500000,
+    "bonus": "+{% who knows",
+    "bonusPerLevel": 1,
+    "shrine": "Crescent Shrine"
+  },
+  {
+    "index": 7,
+    "cost": 10000000,
+    "bonus": "+{% who knows",
+    "bonusPerLevel": 1,
+    "shrine": "Undead Shrine"
+  },
+  {
+    "index": 8,
+    "cost": 250000000,
+    "bonus": "+{% who knows",
+    "bonusPerLevel": 1,
+    "shrine": "Primordial Shrine"
+  }
+]

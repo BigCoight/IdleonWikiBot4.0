@@ -1,0 +1,300 @@
+[
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 0,
+    "description": "+{% Mining Efficiency",
+    "value": 2
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 1,
+    "description": "}x Bucket Fill Rate",
+    "value": 4
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 2,
+    "description": "}x Cooking Speed",
+    "value": 10
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 3,
+    "description": "+{% EXP Gain for Villagers",
+    "value": 1
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 4,
+    "description": "}x Gaming Bits Gain",
+    "value": 8
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 5,
+    "description": "+{% Chance for Bravery Opals",
+    "value": 2
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 6,
+    "description": "+{% DMG for all Characters",
+    "value": 1
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 7,
+    "description": "}x Bell Ring & Ping Rate",
+    "value": 1
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 8,
+    "description": "+{% All Monument AFK Gain",
+    "value": 50
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 9,
+    "description": "}x Bravery Bonuses Multi",
+    "value": 250
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 0,
+    "description": "+{% Catching Efficiency",
+    "value": 2
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 1,
+    "description": "}x Harp Note Gain",
+    "value": 4
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 2,
+    "description": "}x Artifact Find Chance",
+    "value": 500
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 3,
+    "description": "+{% EXP Gain for Villagers",
+    "value": 1
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 4,
+    "description": "}x All Summoning Essence Gain",
+    "value": 5
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 5,
+    "description": "+{% Chance for Justice Opals",
+    "value": 2
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 6,
+    "description": "+{% Class EXP Gain",
+    "value": 1
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 7,
+    "description": "+{% more daily Lamp Wishes",
+    "value": 300
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 8,
+    "description": "+{% All Monument AFK Gain",
+    "value": 50
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 9,
+    "description": "}x Justice Bonuses Multi",
+    "value": 250
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 0,
+    "description": "+{% Choppin Efficiency",
+    "value": 2
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 1,
+    "description": "}x Jar Rupie Value",
+    "value": 3
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 2,
+    "description": "}x Jade Coin Gain",
+    "value": 2
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 3,
+    "description": "+{% EXP Gain for Villagers",
+    "value": 1
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 4,
+    "description": "}x Farming Crop Evo Chance",
+    "value": 4
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 5,
+    "description": "+{% Chance for Wisdom Opals",
+    "value": 2
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 6,
+    "description": "+{% Player Drop Rate",
+    "value": 100
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 7,
+    "description": "+{% Gambit Points",
+    "value": 35
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 8,
+    "description": "+{% All Monument AFK Gain",
+    "value": 50
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 9,
+    "description": "}x Wisdom Bonuses Multi",
+    "value": 250
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 0,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 1,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 2,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 3,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 4,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 5,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 6,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 7,
+    "description": "Monument 4",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 8,
+    "description": "Monument 5",
+    "value": 0
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 9,
+    "description": "Monument 5",
+    "value": 0
+  },
+  {"monument": 4, "monumentName": "Type5", "position": 0, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 1, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 2, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 3, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 4, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 5, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 6, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 7, "description": "Monument 5", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 8, "description": "Monument 6", "value": 0},
+  {"monument": 4, "monumentName": "Type5", "position": 9, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 0, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 1, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 2, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 3, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 4, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 5, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 6, "description": "Monument 6", "value": 0},
+  {"monument": 5, "monumentName": "Type6", "position": 7, "description": "Monument 6", "value": 0}
+]

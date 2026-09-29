@@ -11,5 +11,8 @@ export interface ArmoryUpgradeModel {
     hasTooltip?: boolean,
     costType: number,
     filler1: number,
-    filler2: number
+    filler2: number,
+    shelf?: number,
+    shelfCostType?: number,
+    shelfRequires?: number
 }

@@ -1,0 +1,12 @@
+[
+  {"index": 0, "rocksToClear": 0},
+  {"index": 1, "rocksToClear": 50},
+  {"index": 2, "rocksToClear": 500},
+  {"index": 3, "rocksToClear": 9000},
+  {"index": 4, "rocksToClear": 125000},
+  {"index": 5, "rocksToClear": 1500000},
+  {"index": 6, "rocksToClear": 20000000},
+  {"index": 7, "rocksToClear": 100000000},
+  {"index": 8, "rocksToClear": 500000000},
+  {"index": 9, "rocksToClear": 2000000000}
+]

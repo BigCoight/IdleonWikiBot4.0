@@ -2,7 +2,7 @@ import { GameText } from './gameText';
 
 export interface GamingSuperbitModel {
     description: GameText,
-    x1: number,
-    x2: number,
+    costMantissa: number,
+    costExponent: number,
     name: GameText
 }

@@ -18,7 +18,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": true,
             "costType": 0,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 21,
+            "shelfCostType": 10,
+            "shelfRequires": 270
         }),
         new ArmoryUpgradeBase(1, <ArmoryUpgradeModel>{
             "name": new GameText("Perfect_Purification"),
@@ -31,7 +34,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 0,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 63,
+            "shelfCostType": 34,
+            "shelfRequires": 2250
         }),
         new ArmoryUpgradeBase(2, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Expansion_2"),
@@ -44,7 +50,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 0,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 17,
+            "shelfCostType": 5,
+            "shelfRequires": 170
         }),
         new ArmoryUpgradeBase(3, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Expansion_3"),
@@ -57,7 +66,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 0,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 36,
+            "shelfCostType": 15,
+            "shelfRequires": 710
         }),
         new ArmoryUpgradeBase(4, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Expansion_4"),
@@ -70,7 +82,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 0,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 54,
+            "shelfCostType": 26,
+            "shelfRequires": 1750
         }),
         new ArmoryUpgradeBase(5, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Expansion_5"),
@@ -83,7 +98,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 0,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(6, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Expansion_6"),
@@ -96,7 +114,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 1,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(7, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Expansion_7"),
@@ -109,7 +130,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 2,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(8, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Expansion_8"),
@@ -122,7 +146,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 1,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(9, <ArmoryUpgradeModel>{
             "name": new GameText("Blunder_Outpost_PTS"),
@@ -135,7 +162,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": true,
             "costType": 2,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 4,
+            "shelfCostType": 0,
+            "shelfRequires": 15
         }),
         new ArmoryUpgradeBase(10, <ArmoryUpgradeModel>{
             "name": new GameText("Yumyum_Outpost_PTS"),
@@ -148,7 +178,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 1,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 23,
+            "shelfCostType": 11,
+            "shelfRequires": 300
         }),
         new ArmoryUpgradeBase(11, <ArmoryUpgradeModel>{
             "name": new GameText("Tundra_Outpost_PTS"),
@@ -161,7 +194,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 2,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 39,
+            "shelfCostType": 20,
+            "shelfRequires": 850
         }),
         new ArmoryUpgradeBase(12, <ArmoryUpgradeModel>{
             "name": new GameText("Hyperion_Outpost_PTS"),
@@ -174,7 +210,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 4,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 56,
+            "shelfCostType": 30,
+            "shelfRequires": 1850
         }),
         new ArmoryUpgradeBase(13, <ArmoryUpgradeModel>{
             "name": new GameText("Plateau_Outpost_PTS"),
@@ -187,7 +226,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 2,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(14, <ArmoryUpgradeModel>{
             "name": new GameText("Valley_Outpost_PTS"),
@@ -200,7 +242,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 2,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(15, <ArmoryUpgradeModel>{
             "name": new GameText("Shimmerfin_Outpost_PTS"),
@@ -213,7 +258,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 3,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(16, <ArmoryUpgradeModel>{
             "name": new GameText("World_8_Outpost_PTS"),
@@ -226,7 +274,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 4,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(17, <ArmoryUpgradeModel>{
             "name": new GameText("Peacetime_Milita"),
@@ -239,7 +290,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": true,
             "costType": 5,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 51,
+            "shelfCostType": 24,
+            "shelfRequires": 1600
         }),
         new ArmoryUpgradeBase(18, <ArmoryUpgradeModel>{
             "name": new GameText("Global_Decree_-_RG"),
@@ -252,7 +306,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 10,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 38,
+            "shelfCostType": 20,
+            "shelfRequires": 800
         }),
         new ArmoryUpgradeBase(19, <ArmoryUpgradeModel>{
             "name": new GameText("Wonderful_Workers"),
@@ -265,7 +322,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 10,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 15,
+            "shelfCostType": 3,
+            "shelfRequires": 115
         }),
         new ArmoryUpgradeBase(20, <ArmoryUpgradeModel>{
             "name": new GameText("Tremendous_Traders"),
@@ -278,7 +338,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 5,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 12,
+            "shelfCostType": 4,
+            "shelfRequires": 80
         }),
         new ArmoryUpgradeBase(21, <ArmoryUpgradeModel>{
             "name": new GameText("Great_Guards"),
@@ -291,7 +354,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 10,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 26,
+            "shelfCostType": 12,
+            "shelfRequires": 380
         }),
         new ArmoryUpgradeBase(22, <ArmoryUpgradeModel>{
             "name": new GameText("Super_Surveyors"),
@@ -304,7 +370,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 11,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 44,
+            "shelfCostType": 22,
+            "shelfRequires": 1200
         }),
         new ArmoryUpgradeBase(23, <ArmoryUpgradeModel>{
             "name": new GameText("Mighty_Militia"),
@@ -317,7 +386,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 11,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 20,
+            "shelfCostType": 5,
+            "shelfRequires": 260
         }),
         new ArmoryUpgradeBase(24, <ArmoryUpgradeModel>{
             "name": new GameText("Charismatic_Commanders"),
@@ -330,7 +402,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 11,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 29,
+            "shelfCostType": 13,
+            "shelfRequires": 450
         }),
         new ArmoryUpgradeBase(25, <ArmoryUpgradeModel>{
             "name": new GameText("Kingsman_Knights"),
@@ -343,7 +418,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 12,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 50,
+            "shelfCostType": 23,
+            "shelfRequires": 1550
         }),
         new ArmoryUpgradeBase(26, <ArmoryUpgradeModel>{
             "name": new GameText("Passionate_Priests"),
@@ -356,7 +434,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 12,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 58,
+            "shelfCostType": 31,
+            "shelfRequires": 1950
         }),
         new ArmoryUpgradeBase(27, <ArmoryUpgradeModel>{
             "name": new GameText("Trader_Profession"),
@@ -369,7 +450,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 10,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 10,
+            "shelfCostType": 1,
+            "shelfRequires": 70
         }),
         new ArmoryUpgradeBase(28, <ArmoryUpgradeModel>{
             "name": new GameText("Guard_Profession"),
@@ -382,7 +466,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 13,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 25,
+            "shelfCostType": 12,
+            "shelfRequires": 340
         }),
         new ArmoryUpgradeBase(29, <ArmoryUpgradeModel>{
             "name": new GameText("Surveyor_Profession"),
@@ -395,7 +482,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 13,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 42,
+            "shelfCostType": 21,
+            "shelfRequires": 1000
         }),
         new ArmoryUpgradeBase(30, <ArmoryUpgradeModel>{
             "name": new GameText("Collect_Resources_Tool"),
@@ -408,7 +498,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 14,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 0,
+            "shelfCostType": 0,
+            "shelfRequires": 0
         }),
         new ArmoryUpgradeBase(31, <ArmoryUpgradeModel>{
             "name": new GameText("Upgrade_Outposts_Tool"),
@@ -421,7 +514,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 13,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 3,
+            "shelfCostType": 0,
+            "shelfRequires": 10
         }),
         new ArmoryUpgradeBase(32, <ArmoryUpgradeModel>{
             "name": new GameText("Move_Units_Tool"),
@@ -434,7 +530,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 14,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 14,
+            "shelfCostType": 2,
+            "shelfRequires": 101
         }),
         new ArmoryUpgradeBase(33, <ArmoryUpgradeModel>{
             "name": new GameText("Rat_Breeding_Protocol_I"),
@@ -447,7 +546,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 15,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 52,
+            "shelfCostType": 25,
+            "shelfRequires": 1650
         }),
         new ArmoryUpgradeBase(34, <ArmoryUpgradeModel>{
             "name": new GameText("Rat_Breeding_Protocol_II"),
@@ -460,7 +562,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 14,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(35, <ArmoryUpgradeModel>{
             "name": new GameText("Anti-Rodent_Power_Move_I"),
@@ -473,7 +578,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 15,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 9,
+            "shelfCostType": 2,
+            "shelfRequires": 50
         }),
         new ArmoryUpgradeBase(36, <ArmoryUpgradeModel>{
             "name": new GameText("Anti-Rodent_Power_Move_II"),
@@ -486,7 +594,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 15,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 41,
+            "shelfCostType": 22,
+            "shelfRequires": 950
         }),
         new ArmoryUpgradeBase(37, <ArmoryUpgradeModel>{
             "name": new GameText("Parchment_of_Enchantment"),
@@ -499,7 +610,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": true,
             "costType": 20,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 7,
+            "shelfCostType": 2,
+            "shelfRequires": 40
         }),
         new ArmoryUpgradeBase(38, <ArmoryUpgradeModel>{
             "name": new GameText("Parchment_Surplus"),
@@ -512,7 +626,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 20,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 32,
+            "shelfCostType": 14,
+            "shelfRequires": 560
         }),
         new ArmoryUpgradeBase(39, <ArmoryUpgradeModel>{
             "name": new GameText("Parchment_Doubleprint"),
@@ -525,7 +642,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 20,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 53,
+            "shelfCostType": 26,
+            "shelfRequires": 1700
         }),
         new ArmoryUpgradeBase(40, <ArmoryUpgradeModel>{
             "name": new GameText("Parchment_Recycling"),
@@ -538,7 +658,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 21,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 62,
+            "shelfCostType": 33,
+            "shelfRequires": 2150
         }),
         new ArmoryUpgradeBase(41, <ArmoryUpgradeModel>{
             "name": new GameText("Royal_Marble"),
@@ -551,7 +674,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 22,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 5,
+            "shelfCostType": 0,
+            "shelfRequires": 16
         }),
         new ArmoryUpgradeBase(42, <ArmoryUpgradeModel>{
             "name": new GameText("Support_Camps"),
@@ -564,7 +690,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 21,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 34,
+            "shelfCostType": 14,
+            "shelfRequires": 630
         }),
         new ArmoryUpgradeBase(43, <ArmoryUpgradeModel>{
             "name": new GameText("Super_Support"),
@@ -577,7 +706,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 21,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 35,
+            "shelfCostType": 15,
+            "shelfRequires": 660
         }),
         new ArmoryUpgradeBase(44, <ArmoryUpgradeModel>{
             "name": new GameText("Savage_Strongholds"),
@@ -590,7 +722,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 22,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 46,
+            "shelfCostType": 22,
+            "shelfRequires": 1350
         }),
         new ArmoryUpgradeBase(45, <ArmoryUpgradeModel>{
             "name": new GameText("Royal_Reverence"),
@@ -603,7 +738,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 23,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 67,
+            "shelfCostType": 36,
+            "shelfRequires": 2600
         }),
         new ArmoryUpgradeBase(46, <ArmoryUpgradeModel>{
             "name": new GameText("Royal_Talent_Points_I"),
@@ -616,7 +754,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": true,
             "costType": 22,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 1,
+            "shelfCostType": 0,
+            "shelfRequires": 1
         }),
         new ArmoryUpgradeBase(47, <ArmoryUpgradeModel>{
             "name": new GameText("Royal_Talent_Points_II"),
@@ -629,7 +770,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 22,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 22,
+            "shelfCostType": 11,
+            "shelfRequires": 280
         }),
         new ArmoryUpgradeBase(48, <ArmoryUpgradeModel>{
             "name": new GameText("Royal_Talent_Points_III"),
@@ -642,7 +786,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 23,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 48,
+            "shelfCostType": 23,
+            "shelfRequires": 1450
         }),
         new ArmoryUpgradeBase(49, <ArmoryUpgradeModel>{
             "name": new GameText("Royal_Talent_Points_IV"),
@@ -655,7 +802,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 23,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 61,
+            "shelfCostType": 32,
+            "shelfRequires": 2100
         }),
         new ArmoryUpgradeBase(50, <ArmoryUpgradeModel>{
             "name": new GameText("Global_Decree_-_OL"),
@@ -668,7 +818,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 23,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 30,
+            "shelfCostType": 14,
+            "shelfRequires": 480
         }),
         new ArmoryUpgradeBase(51, <ArmoryUpgradeModel>{
             "name": new GameText("Global_Decree_-_PM"),
@@ -681,7 +834,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 24,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 64,
+            "shelfCostType": 35,
+            "shelfRequires": 2300
         }),
         new ArmoryUpgradeBase(52, <ArmoryUpgradeModel>{
             "name": new GameText("Experiential_Triumph"),
@@ -694,7 +850,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 25,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 40,
+            "shelfCostType": 21,
+            "shelfRequires": 900
         }),
         new ArmoryUpgradeBase(53, <ArmoryUpgradeModel>{
             "name": new GameText("Tip-Top_'sources"),
@@ -707,7 +866,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": true,
             "costType": 26,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 60,
+            "shelfCostType": 33,
+            "shelfRequires": 2050
         }),
         new ArmoryUpgradeBase(54, <ArmoryUpgradeModel>{
             "name": new GameText("Guardian_Loyalty"),
@@ -720,7 +882,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 26,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(55, <ArmoryUpgradeModel>{
             "name": new GameText("Talent_Reattainment"),
@@ -733,7 +898,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 30,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 68,
+            "shelfCostType": 37,
+            "shelfRequires": 2700
         }),
         new ArmoryUpgradeBase(56, <ArmoryUpgradeModel>{
             "name": new GameText("Super_Talent_Unban"),
@@ -746,7 +914,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 30,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 31,
+            "shelfCostType": 13,
+            "shelfRequires": 520
         }),
         new ArmoryUpgradeBase(57, <ArmoryUpgradeModel>{
             "name": new GameText("Greater_Education"),
@@ -759,7 +930,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 31,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 19,
+            "shelfCostType": 10,
+            "shelfRequires": 230
         }),
         new ArmoryUpgradeBase(58, <ArmoryUpgradeModel>{
             "name": new GameText("Solo_Militia_Status"),
@@ -772,7 +946,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 31,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 2,
+            "shelfCostType": 0,
+            "shelfRequires": 4
         }),
         new ArmoryUpgradeBase(59, <ArmoryUpgradeModel>{
             "name": new GameText("Orblet_Pittance"),
@@ -785,7 +962,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 32,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 66,
+            "shelfCostType": 36,
+            "shelfRequires": 2500
         }),
         new ArmoryUpgradeBase(60, <ArmoryUpgradeModel>{
             "name": new GameText("Blunder_Hills_Militia"),
@@ -798,7 +978,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 33,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 13,
+            "shelfCostType": 2,
+            "shelfRequires": 100
         }),
         new ArmoryUpgradeBase(61, <ArmoryUpgradeModel>{
             "name": new GameText("Yumyum_Desert_Militia"),
@@ -811,7 +994,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 32,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 18,
+            "shelfCostType": 10,
+            "shelfRequires": 200
         }),
         new ArmoryUpgradeBase(62, <ArmoryUpgradeModel>{
             "name": new GameText("Frostbite_Tundra_Militia"),
@@ -824,7 +1010,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 33,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 37,
+            "shelfCostType": 20,
+            "shelfRequires": 750
         }),
         new ArmoryUpgradeBase(63, <ArmoryUpgradeModel>{
             "name": new GameText("Hyperion_Nebula_Militia"),
@@ -837,7 +1026,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 34,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 55,
+            "shelfCostType": 30,
+            "shelfRequires": 1800
         }),
         new ArmoryUpgradeBase(64, <ArmoryUpgradeModel>{
             "name": new GameText("Smouldering_Plateau_Militia"),
@@ -850,7 +1042,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 35,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(65, <ArmoryUpgradeModel>{
             "name": new GameText("Spirited_Valley_Militia"),
@@ -863,7 +1058,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 35,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(66, <ArmoryUpgradeModel>{
             "name": new GameText("Shimmerfin_Deep_Militia"),
@@ -876,7 +1074,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 36,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(67, <ArmoryUpgradeModel>{
             "name": new GameText("World_8_Militia"),
@@ -889,7 +1090,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 36,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": undefined,
+            "shelfCostType": undefined,
+            "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(68, <ArmoryUpgradeModel>{
             "name": new GameText("Kingdom_Sovereignty"),
@@ -902,7 +1106,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 37,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 27,
+            "shelfCostType": 10,
+            "shelfRequires": 400
         }),
         new ArmoryUpgradeBase(69, <ArmoryUpgradeModel>{
             "name": new GameText("Super_Savagery"),
@@ -915,7 +1122,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 47,
+            "shelfCostType": 22,
+            "shelfRequires": 1400
         }),
         new ArmoryUpgradeBase(70, <ArmoryUpgradeModel>{
             "name": new GameText("Resource_Replenish"),
@@ -928,7 +1138,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 6,
+            "shelfCostType": 1,
+            "shelfRequires": 25
         }),
         new ArmoryUpgradeBase(71, <ArmoryUpgradeModel>{
             "name": new GameText("Trading_Rank"),
@@ -941,7 +1154,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 11,
+            "shelfCostType": 2,
+            "shelfRequires": 75
         }),
         new ArmoryUpgradeBase(72, <ArmoryUpgradeModel>{
             "name": new GameText("Intel_Rank"),
@@ -954,7 +1170,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 43,
+            "shelfCostType": 21,
+            "shelfRequires": 1100
         }),
         new ArmoryUpgradeBase(73, <ArmoryUpgradeModel>{
             "name": new GameText("Command_Rank"),
@@ -967,7 +1186,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": true,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 28,
+            "shelfCostType": 13,
+            "shelfRequires": 420
         }),
         new ArmoryUpgradeBase(74, <ArmoryUpgradeModel>{
             "name": new GameText("Military_Rank"),
@@ -980,7 +1202,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 49,
+            "shelfCostType": 23,
+            "shelfRequires": 1500
         }),
         new ArmoryUpgradeBase(75, <ArmoryUpgradeModel>{
             "name": new GameText("Purity_Rank"),
@@ -993,7 +1218,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 57,
+            "shelfCostType": 31,
+            "shelfRequires": 1900
         }),
         new ArmoryUpgradeBase(76, <ArmoryUpgradeModel>{
             "name": new GameText("Farmer_Joe"),
@@ -1006,7 +1234,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 45,
+            "shelfCostType": 23,
+            "shelfRequires": 1300
         }),
         new ArmoryUpgradeBase(77, <ArmoryUpgradeModel>{
             "name": new GameText("State-Wide_Propoganda"),
@@ -1019,7 +1250,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 59,
+            "shelfCostType": 32,
+            "shelfRequires": 2000
         }),
         new ArmoryUpgradeBase(78, <ArmoryUpgradeModel>{
             "name": new GameText("Statue_Flair"),
@@ -1032,7 +1266,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 8,
+            "shelfCostType": 1,
+            "shelfRequires": 45
         }),
         new ArmoryUpgradeBase(79, <ArmoryUpgradeModel>{
             "name": new GameText("Compounding_Outposting"),
@@ -1045,7 +1282,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 16,
+            "shelfCostType": 4,
+            "shelfRequires": 140
         }),
         new ArmoryUpgradeBase(80, <ArmoryUpgradeModel>{
             "name": new GameText("Prismatic_Guardian"),
@@ -1058,7 +1298,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 24,
+            "shelfCostType": 11,
+            "shelfRequires": 320
         }),
         new ArmoryUpgradeBase(81, <ArmoryUpgradeModel>{
             "name": new GameText("Weekly_Skull_Stipend"),
@@ -1071,7 +1314,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 33,
+            "shelfCostType": 15,
+            "shelfRequires": 590
         }),
         new ArmoryUpgradeBase(82, <ArmoryUpgradeModel>{
             "name": new GameText("Ribbonic_Guardian"),
@@ -1084,7 +1330,10 @@ export const initArmoryUpgradeRepo = () => {
             "hasTooltip": false,
             "costType": 9,
             "filler1": 0,
-            "filler2": 0
+            "filler2": 0,
+            "shelf": 65,
+            "shelfCostType": 35,
+            "shelfRequires": 2400
         })    
 ]
 }

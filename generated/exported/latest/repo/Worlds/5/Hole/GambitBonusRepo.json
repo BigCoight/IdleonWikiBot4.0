@@ -1,0 +1,135 @@
+{
+  "0": {
+    "index": 0,
+    "value": 1,
+    "growsWithPoints": true,
+    "note": "Press the star button in a summoning upgrade to DOUBLE it! Get more Gambit Points to get more doublers! You have $ left, and can reset them at The Lamp",
+    "description": "{ Summoning Doublers 梦(TAP ME)"
+  },
+  "1": {
+    "index": 1,
+    "value": 1,
+    "growsWithPoints": true,
+    "note": "You know how POW 10 works! You'll get an opal at 10 total score, then 100, then 1000, then 10000, etc...",
+    "description": "1 Opal per POW 10 Points 梦"
+  },
+  "2": {
+    "index": 2,
+    "value": 20,
+    "growsWithPoints": false,
+    "note": "For example, having a party of 4 people would give 1.80x Flurbo Gain bonus",
+    "description": "+{% Flurbos per party member 梦"
+  },
+  "3": {
+    "index": 3,
+    "value": 25,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "+{% Resources from Caverns 梦"
+  },
+  "4": {
+    "index": 4,
+    "value": 20,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "+{% Upgrade Stone Success"
+  },
+  "5": {
+    "index": 5,
+    "value": 25,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "} Essence Gain 梦"
+  },
+  "6": {
+    "index": 6,
+    "value": 35,
+    "growsWithPoints": false,
+    "note": "For example, if you combined two T8 ribbons, theres a 35% chance for a T10 instead of T9.",
+    "description": "{% chance for 2而 ribbon combine 梦"
+  },
+  "7": {
+    "index": 7,
+    "value": 10,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "} Coins from monsters 梦"
+  },
+  "8": {
+    "index": 8,
+    "value": 100,
+    "growsWithPoints": true,
+    "note": "This includes Owl Feathers and Roo Fish. Also, this bonus INCREASES the more Gambit Points you have!",
+    "description": "} gains from clickers 梦"
+  },
+  "9": {
+    "index": 9,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": "Trim Slot means the gold Trimmed Construction slot, and Wiz means Wizard Towers in Construction.",
+    "description": "+1 Trim Slot and +100 Wiz Max LV 梦"
+  },
+  "10": {
+    "index": 10,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "2而 extra Snail Mail every day"
+  },
+  "11": {
+    "index": 11,
+    "value": 25,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "} Ninja Stealth 梦"
+  },
+  "12": {
+    "index": 12,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "2而 Extra Bones on Deathbringer"
+  },
+  "13": {
+    "index": 13,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "2而 daily particle bubble upg"
+  },
+  "14": {
+    "index": 14,
+    "value": 250,
+    "growsWithPoints": false,
+    "note": "Spelunking is a World 7 skill",
+    "description": "+{% Spelunking EXP Gain"
+  },
+  "15": {
+    "index": 15,
+    "value": 3,
+    "growsWithPoints": false,
+    "note": "Research is a World 7 skill",
+    "description": "+{% Research AFK Gains rate"
+  },
+  "16": {
+    "index": 16,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "World 7 bonus... what will it be...?"
+  },
+  "17": {
+    "index": 17,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "World 8 bonus... what will it be...?"
+  },
+  "18": {
+    "index": 18,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "World 8 bonus... what will it be...?"
+  }
+}

@@ -5,7 +5,7 @@ export interface GemShopItemModel {
     shopName: GameText,
     description: GameText,
     cost?: number,
-    x1?: number,
+    purchaseIndex?: number,
     maxPurchases: number,
     quantity: number,
     costIncrement?: number,

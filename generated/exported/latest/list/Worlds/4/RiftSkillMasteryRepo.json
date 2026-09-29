@@ -1,0 +1,933 @@
+[
+  {
+    "skill": 0,
+    "skillWord": "MINING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% MINING EXP GAIN"
+  },
+  {
+    "skill": 0,
+    "skillWord": "MINING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% MINING EFFICIENCY"
+  },
+  {
+    "skill": 0,
+    "skillWord": "MINING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "ALL MINING CARDS ARE NOW PASSIVE"
+  },
+  {
+    "skill": 0,
+    "skillWord": "MINING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 0,
+    "skillWord": "MINING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 0,
+    "skillWord": "MINING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 0,
+    "skillWord": "MINING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 1,
+    "skillWord": "SMITHING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% SMITHING EXP GAIN"
+  },
+  {
+    "skill": 1,
+    "skillWord": "SMITHING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+25% FORGE ORE CAPACITY"
+  },
+  {
+    "skill": 1,
+    "skillWord": "SMITHING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 1,
+    "skillWord": "SMITHING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 1,
+    "skillWord": "SMITHING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 1,
+    "skillWord": "SMITHING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 1,
+    "skillWord": "SMITHING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 2,
+    "skillWord": "CHOPPING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% CHOPPING EXP GAIN"
+  },
+  {
+    "skill": 2,
+    "skillWord": "CHOPPING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% CHOPPING EFFICIENCY"
+  },
+  {
+    "skill": 2,
+    "skillWord": "CHOPPING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "ALL CHOPPING CARDS ARE NOW PASSIVE"
+  },
+  {
+    "skill": 2,
+    "skillWord": "CHOPPING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 2,
+    "skillWord": "CHOPPING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 2,
+    "skillWord": "CHOPPING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 2,
+    "skillWord": "CHOPPING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 3,
+    "skillWord": "FISHING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% FISHING EXP GAIN"
+  },
+  {
+    "skill": 3,
+    "skillWord": "FISHING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% FISHING EFFICIENCY"
+  },
+  {
+    "skill": 3,
+    "skillWord": "FISHING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "ALL FISHING CARDS ARE NOW PASSIVE"
+  },
+  {
+    "skill": 3,
+    "skillWord": "FISHING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 3,
+    "skillWord": "FISHING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 3,
+    "skillWord": "FISHING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 3,
+    "skillWord": "FISHING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 4,
+    "skillWord": "ALCHEMY",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% ALCHEMY EXP GAIN"
+  },
+  {
+    "skill": 4,
+    "skillWord": "ALCHEMY",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+5% ALL LIQUID CAP"
+  },
+  {
+    "skill": 4,
+    "skillWord": "ALCHEMY",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 4,
+    "skillWord": "ALCHEMY",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 4,
+    "skillWord": "ALCHEMY",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 4,
+    "skillWord": "ALCHEMY",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 4,
+    "skillWord": "ALCHEMY",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 5,
+    "skillWord": "CATCHING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% CATCHING EXP GAIN"
+  },
+  {
+    "skill": 5,
+    "skillWord": "CATCHING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% CATCHING EFFICIENCY"
+  },
+  {
+    "skill": 5,
+    "skillWord": "CATCHING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "ALL CATCHING CARDS ARE NOW PASSIVE"
+  },
+  {
+    "skill": 5,
+    "skillWord": "CATCHING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 5,
+    "skillWord": "CATCHING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 5,
+    "skillWord": "CATCHING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 5,
+    "skillWord": "CATCHING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 6,
+    "skillWord": "TRAPPING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% TRAPPING EXP GAIN"
+  },
+  {
+    "skill": 6,
+    "skillWord": "TRAPPING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% TRAPPING EFFICIENCY"
+  },
+  {
+    "skill": 6,
+    "skillWord": "TRAPPING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "ALL TRAPPING CARDS ARE NOW PASSIVE"
+  },
+  {
+    "skill": 6,
+    "skillWord": "TRAPPING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 6,
+    "skillWord": "TRAPPING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 6,
+    "skillWord": "TRAPPING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 6,
+    "skillWord": "TRAPPING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 7,
+    "skillWord": "CONSTRUCTION",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% CONSTRUCTION EXP GAIN"
+  },
+  {
+    "skill": 7,
+    "skillWord": "CONSTRUCTION",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+15% SHRINE LV UP RATE"
+  },
+  {
+    "skill": 7,
+    "skillWord": "CONSTRUCTION",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 7,
+    "skillWord": "CONSTRUCTION",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 7,
+    "skillWord": "CONSTRUCTION",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 7,
+    "skillWord": "CONSTRUCTION",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 7,
+    "skillWord": "CONSTRUCTION",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 8,
+    "skillWord": "WORSHIP",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% WORSHIP EXP GAIN"
+  },
+  {
+    "skill": 8,
+    "skillWord": "WORSHIP",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% WORSHIP EFFICIENCY"
+  },
+  {
+    "skill": 8,
+    "skillWord": "WORSHIP",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "ALL WORSHIP CARDS ARE NOW PASSIVE"
+  },
+  {
+    "skill": 8,
+    "skillWord": "WORSHIP",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 8,
+    "skillWord": "WORSHIP",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 8,
+    "skillWord": "WORSHIP",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 8,
+    "skillWord": "WORSHIP",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 9,
+    "skillWord": "COOKING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% COOKING EXP GAIN"
+  },
+  {
+    "skill": 9,
+    "skillWord": "COOKING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% COOKING EFFICIENCY"
+  },
+  {
+    "skill": 9,
+    "skillWord": "COOKING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 9,
+    "skillWord": "COOKING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 9,
+    "skillWord": "COOKING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 9,
+    "skillWord": "COOKING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 9,
+    "skillWord": "COOKING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 10,
+    "skillWord": "BREEDING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% BREEDING EXP GAIN"
+  },
+  {
+    "skill": 10,
+    "skillWord": "BREEDING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+15% EGG INCUBATION SPEED"
+  },
+  {
+    "skill": 10,
+    "skillWord": "BREEDING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 10,
+    "skillWord": "BREEDING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 10,
+    "skillWord": "BREEDING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 10,
+    "skillWord": "BREEDING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 10,
+    "skillWord": "BREEDING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 11,
+    "skillWord": "LABORATORY",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% LABORATORY EXP GAIN"
+  },
+  {
+    "skill": 11,
+    "skillWord": "LABORATORY",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+10% LABORATORY EFFICIENCY"
+  },
+  {
+    "skill": 11,
+    "skillWord": "LABORATORY",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 11,
+    "skillWord": "LABORATORY",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 11,
+    "skillWord": "LABORATORY",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 11,
+    "skillWord": "LABORATORY",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 11,
+    "skillWord": "LABORATORY",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 12,
+    "skillWord": "SAILING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% SAILING EXP GAIN"
+  },
+  {
+    "skill": 12,
+    "skillWord": "SAILING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+15% BOAT SAILING SPEED"
+  },
+  {
+    "skill": 12,
+    "skillWord": "SAILING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 12,
+    "skillWord": "SAILING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 12,
+    "skillWord": "SAILING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 12,
+    "skillWord": "SAILING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 12,
+    "skillWord": "SAILING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 13,
+    "skillWord": "DIVINITY",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% DIVINITY EXP GAIN"
+  },
+  {
+    "skill": 13,
+    "skillWord": "DIVINITY",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+15% DIVINITY PTS GAINED"
+  },
+  {
+    "skill": 13,
+    "skillWord": "DIVINITY",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 13,
+    "skillWord": "DIVINITY",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 13,
+    "skillWord": "DIVINITY",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 13,
+    "skillWord": "DIVINITY",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 13,
+    "skillWord": "DIVINITY",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 14,
+    "skillWord": "GAMING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% GAMING EXP GAIN"
+  },
+  {
+    "skill": 14,
+    "skillWord": "GAMING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "1.15X GAMING BITS GAINED"
+  },
+  {
+    "skill": 14,
+    "skillWord": "GAMING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 14,
+    "skillWord": "GAMING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 14,
+    "skillWord": "GAMING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 14,
+    "skillWord": "GAMING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 14,
+    "skillWord": "GAMING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 15,
+    "skillWord": "FARMING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% FARMING EXP GAIN"
+  },
+  {
+    "skill": 15,
+    "skillWord": "FARMING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "1.15X CROP EVO CHANCE"
+  },
+  {
+    "skill": 15,
+    "skillWord": "FARMING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 15,
+    "skillWord": "FARMING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 15,
+    "skillWord": "FARMING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 15,
+    "skillWord": "FARMING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 15,
+    "skillWord": "FARMING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 16,
+    "skillWord": "SNEAKING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% SNEAKING EXP GAIN"
+  },
+  {
+    "skill": 16,
+    "skillWord": "SNEAKING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "1.10X JADE COIN GAIN"
+  },
+  {
+    "skill": 16,
+    "skillWord": "SNEAKING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 16,
+    "skillWord": "SNEAKING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 16,
+    "skillWord": "SNEAKING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 16,
+    "skillWord": "SNEAKING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 16,
+    "skillWord": "SNEAKING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 17,
+    "skillWord": "SUMMONING",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% SUMMONING EXP GAIN"
+  },
+  {
+    "skill": 17,
+    "skillWord": "SUMMONING",
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "1.10X ESSENCE GAIN"
+  },
+  {
+    "skill": 17,
+    "skillWord": "SUMMONING",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+5% TOTAL DAMAGE"
+  },
+  {
+    "skill": 17,
+    "skillWord": "SUMMONING",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+10% ALL SKILL EXP"
+  },
+  {
+    "skill": 17,
+    "skillWord": "SUMMONING",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+5% ALL SKILL EFFICIENCY"
+  },
+  {
+    "skill": 17,
+    "skillWord": "SUMMONING",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+1% PRINTER OUTPUT"
+  },
+  {
+    "skill": 17,
+    "skillWord": "SUMMONING",
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+25% ALL SKILL EXP"
+  },
+  {
+    "skill": 18,
+    "skillWord": null,
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+25% SPELUNKING EXP"
+  },
+  {
+    "skill": 18,
+    "skillWord": null,
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+30% SPELUNKING EFFICIENCY"
+  },
+  {
+    "skill": 18,
+    "skillWord": null,
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "ALL SPELUNKING CARDS ARE NOW PASSIVE"
+  },
+  {
+    "skill": 18,
+    "skillWord": null,
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+15 MAX STAMINA FOR EVERYONE"
+  },
+  {
+    "skill": 18,
+    "skillWord": null,
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+3 DAILY PAGE READS"
+  },
+  {
+    "skill": 18,
+    "skillWord": null,
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "+10% STAMINA REGEN RATE"
+  },
+  {
+    "skill": 18,
+    "skillWord": null,
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "1.50X ALL AMBER GAIN"
+  }
+]

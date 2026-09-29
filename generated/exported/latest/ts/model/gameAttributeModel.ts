@@ -1,4 +1,4 @@
-import { AttributeEntryModel } from './attributeEntryModel';
+import { GameAttributeEntryModel } from './gameAttributeEntryModel';
 
 export interface GameAttributeModel {
     key: string,
@@ -7,5 +7,5 @@ export interface GameAttributeModel {
     startsText?: string,
     startingLength?: number,
     values?: string[],
-    entries?: AttributeEntryModel[]
+    entries?: GameAttributeEntryModel[]
 }

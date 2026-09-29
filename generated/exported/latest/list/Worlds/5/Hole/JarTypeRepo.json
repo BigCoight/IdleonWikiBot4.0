@@ -1,0 +1,20 @@
+[
+  {"index": 0, "description": "Contains a random basic rupie", "barImage": 7},
+  {"index": 1, "description": "Has a {% chance to contain an Opal", "barImage": 3},
+  {"index": 2, "description": "Has a {% chance to contain a new collectible", "barImage": 20},
+  {"index": 3, "description": "Contains a random decent rupie", "barImage": 17},
+  {
+    "index": 4,
+    "description": "Has a {% chance to enchant a collectible doubling its bonus",
+    "barImage": 22
+  },
+  {"index": 5, "description": "Contains a white rupee", "barImage": 11},
+  {"index": 6, "description": "Contains a random elegant rupie", "barImage": 14},
+  {
+    "index": 7,
+    "description": "Doubles the amount of rupies from the next jar opened",
+    "barImage": 5
+  },
+  {"index": 8, "description": "Contains a dark rupie", "barImage": 17},
+  {"index": 9, "description": "Contains the one and only master rupie", "barImage": 13}
+]

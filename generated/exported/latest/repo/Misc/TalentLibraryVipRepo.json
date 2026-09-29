@@ -1,0 +1,9 @@
+{
+  "TIPTOE QUICKNESS": {"index": 0, "talentId": 641, "talentName": "TIPTOE QUICKNESS", "membershipRequired": 1},
+  "UBERCHARGED HEALTH": {"index": 1, "talentId": 642, "talentName": "UBERCHARGED HEALTH", "membershipRequired": 10},
+  "COINS FOR CHARON": {"index": 2, "talentId": 643, "talentName": "COINS FOR CHARON", "membershipRequired": 30},
+  "AMERICAN TIPPER": {"index": 3, "talentId": 644, "talentName": "AMERICAN TIPPER", "membershipRequired": 75},
+  "OVERACCURATE CRIT": {"index": 4, "talentId": 645, "talentName": "OVERACCURATE CRIT", "membershipRequired": 125},
+  "ANCIENT MULTITOOL": {"index": 5, "talentId": 646, "talentName": "ANCIENT MULTITOOL", "membershipRequired": 500},
+  "STATUE METALLURGY": {"index": 6, "talentId": 647, "talentName": "STATUE METALLURGY", "membershipRequired": 1000}
+}

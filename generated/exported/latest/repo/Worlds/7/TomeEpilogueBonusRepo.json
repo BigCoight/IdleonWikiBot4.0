@@ -1,0 +1,12 @@
+{
+  "0": {"index": 0, "bonus": "}x Bones", "bonusMax": 420, "tomeScoreThreshold": 7000},
+  "1": {"index": 1, "bonus": "}x Villager EXP", "bonusMax": 150, "tomeScoreThreshold": 1000},
+  "2": {"index": 2, "bonus": "}x Dust", "bonusMax": 750, "tomeScoreThreshold": 6000},
+  "3": {"index": 3, "bonus": "}x Artifact Find", "bonusMax": 100, "tomeScoreThreshold": 3000},
+  "4": {"index": 4, "bonus": "}x Amber", "bonusMax": 400, "tomeScoreThreshold": 15000},
+  "5": {"index": 5, "bonus": "+{% Palette Luck", "bonusMax": 200, "tomeScoreThreshold": 12000},
+  "6": {"index": 6, "bonus": "}x Tachyon", "bonusMax": 600, "tomeScoreThreshold": 5000},
+  "7": {"index": 7, "bonus": "+{% Research XP", "bonusMax": 20, "tomeScoreThreshold": 16000},
+  "8": {"index": 8, "bonus": "}x Equinox", "bonusMax": 220, "tomeScoreThreshold": 5000},
+  "9": {"index": 9, "bonus": "+{% W7 Skill 3", "bonusMax": 100, "tomeScoreThreshold": 17000}
+}

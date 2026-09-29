@@ -1,0 +1,198 @@
+{
+  "The fear within": {
+    "index": 0,
+    "name": "The fear within",
+    "bonuses": [
+      {
+        "name": "+{ Base Spelunking Efficiency",
+        "scaling": {"func": "add", "x1": 5, "x2": 0},
+        "artifactBoosted": 1,
+        "requiredPages": 100,
+        "particleHue": 320,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "+{% Total Spelunking Efficiency",
+        "scaling": {"func": "decay", "x1": 1000, "x2": 1000},
+        "artifactBoosted": 1,
+        "requiredPages": 2000,
+        "particleHue": 320,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "+{% Faster Spelunking Speed",
+        "scaling": {"func": "decay", "x1": 30, "x2": 2000},
+        "artifactBoosted": 1,
+        "requiredPages": 25000,
+        "particleHue": 320,
+        "unreadColumn7": 0
+      }
+    ]
+  },
+  "Decay surrounds": {
+    "index": 1,
+    "name": "Decay surrounds",
+    "bonuses": [
+      {
+        "name": "+{ Base Spelunking Efficiency",
+        "scaling": {"func": "add", "x1": 10, "x2": 0},
+        "artifactBoosted": 1,
+        "requiredPages": 100,
+        "particleHue": 320,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "+{% Spelunking EXP gain",
+        "scaling": {"func": "decay", "x1": 30, "x2": 500},
+        "artifactBoosted": 1,
+        "requiredPages": 2500,
+        "particleHue": 80,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "}x Total Spelunking POW",
+        "scaling": {"func": "decayMulti", "x1": 4, "x2": 1000},
+        "artifactBoosted": 1,
+        "requiredPages": 10000,
+        "particleHue": 80,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "}x Total Amber Found",
+        "scaling": {"func": "decayMulti", "x1": 4, "x2": 1000},
+        "artifactBoosted": 1,
+        "requiredPages": 200000,
+        "particleHue": 80,
+        "unreadColumn7": 0
+      }
+    ]
+  },
+  "This is gospel": {
+    "index": 2,
+    "name": "This is gospel",
+    "bonuses": [
+      {
+        "name": "+{ Max Stamina for All Players",
+        "scaling": {"func": "decay", "x1": 25, "x2": 500},
+        "artifactBoosted": 1,
+        "requiredPages": 100,
+        "particleHue": 150,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "+{% Faster Stamina Regeneration",
+        "scaling": {"func": "decay", "x1": 50, "x2": 600},
+        "artifactBoosted": 1,
+        "requiredPages": 10000,
+        "particleHue": 150,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "{% extra Overstim Fill Rate",
+        "scaling": {"func": "decay", "x1": 250, "x2": 1000},
+        "artifactBoosted": 1,
+        "requiredPages": 200000,
+        "particleHue": 150,
+        "unreadColumn7": 0
+      }
+    ]
+  },
+  "No escape": {
+    "index": 3,
+    "name": "No escape",
+    "bonuses": [
+      {
+        "name": "+{% Max Stamina for All Players",
+        "scaling": {"func": "decay", "x1": 10, "x2": 400},
+        "artifactBoosted": 1,
+        "requiredPages": 100,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "+{% Spelunking EXP gain",
+        "scaling": {"func": "decay", "x1": 50, "x2": 600},
+        "artifactBoosted": 1,
+        "requiredPages": 4000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "+{% chance to not use up Elixir",
+        "scaling": {"func": "decay", "x1": 3, "x2": 1000},
+        "artifactBoosted": 1,
+        "requiredPages": 100000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "{% extra Chapter LVs from Pages",
+        "scaling": {"func": "decay", "x1": 50, "x2": 2000},
+        "artifactBoosted": 1,
+        "requiredPages": 2500000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      }
+    ]
+  },
+  "Sunken Plunder": {
+    "index": 4,
+    "name": "Sunken Plunder",
+    "bonuses": [
+      {
+        "name": "+{% Grand Discovery Chance",
+        "scaling": {"func": "decay", "x1": 25, "x2": 1000},
+        "artifactBoosted": 1,
+        "requiredPages": 100,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "}x Total Amber Found",
+        "scaling": {"func": "decay", "x1": 3, "x2": 3500},
+        "artifactBoosted": 1,
+        "requiredPages": 80000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "}x Total Spelunking POW",
+        "scaling": {"func": "decay", "x1": 3, "x2": 3500},
+        "artifactBoosted": 1,
+        "requiredPages": 5000000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      }
+    ]
+  },
+  "Kelp Primeval": {
+    "index": 5,
+    "name": "Kelp Primeval",
+    "bonuses": [
+      {
+        "name": "}x Total Spelunking POW",
+        "scaling": {"func": "decay", "x1": 10, "x2": 3500},
+        "artifactBoosted": 1,
+        "requiredPages": 5000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "}x Total Amber Found",
+        "scaling": {"func": "decay", "x1": 10, "x2": 3500},
+        "artifactBoosted": 1,
+        "requiredPages": 80000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      },
+      {
+        "name": "+{% Faster Stamina Regeneration",
+        "scaling": {"func": "decay", "x1": 60, "x2": 6000},
+        "artifactBoosted": 1,
+        "requiredPages": 1000000,
+        "particleHue": 0,
+        "unreadColumn7": 0
+      }
+    ]
+  }
+}

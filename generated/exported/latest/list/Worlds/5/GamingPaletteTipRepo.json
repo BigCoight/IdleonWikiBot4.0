@@ -1,0 +1,34 @@
+[
+  {
+    "index": 0,
+    "text": "YOU HAVE NO COLOURS ON YOUR PALETTE!!! Double click a colour to start growing colourful plants!"
+  },
+  {
+    "index": 1,
+    "text": "Click the VIEW button in the top right to see Colour Levels, and click it again to see the chance to level them up!"
+  },
+  {
+    "index": 2,
+    "text": "You level up colours by harvesting plants of that colour. Doing so permanently increases their bonus!"
+  },
+  {
+    "index": 3,
+    "text": "All colour bonuses are permanent, and apply to all characters, always! Yes, even when the colour isn't equipped!"
+  },
+  {
+    "index": 4,
+    "text": "Highly Evolved plants have more palette luck! More Specifically, starting with 0 Evo: 1x luck, 1.5x luck, 2x luck, 3x luck, 5x luck, 10x luck, 25x luck, 100x luck!"
+  },
+  {
+    "index": 5,
+    "text": "Plants only unlock the colours next to its own colour on the Palette board."
+  },
+  {
+    "index": 6,
+    "text": "Palette Luck is a multiplier boost to your chance of finding new colours and your chance of leveling up colours."
+  },
+  {
+    "index": 7,
+    "text": "Toggling the Palette ON and OFF will auto harvest all of your plants, for obvious reasons..."
+  }
+]

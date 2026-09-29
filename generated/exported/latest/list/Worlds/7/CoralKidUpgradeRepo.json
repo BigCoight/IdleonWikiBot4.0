@@ -1,0 +1,26 @@
+[
+  {
+    "index": 0,
+    "description": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, +{% Divinity EXP gain for all!"
+  },
+  {
+    "index": 1,
+    "description": "The Max Level of the ''Blessing'' upgrade for each @ Divinity is +{ levels higher!"
+  },
+  {
+    "index": 2,
+    "description": "God Rank now also gives }x Class EXP to all players! @ Total Bonus:$x Class EXP"
+  },
+  {
+    "index": 3,
+    "description": "Divinity Skill Lv boosts Minor Link Bonuses a bit more! @ (Your Divinity LV of $ boosts Minor Link Bonuses by ^x)"
+  },
+  {
+    "index": 4,
+    "description": "Boosts Divinity PTS gain by +{% per Coral Reef upgrade! Total Bonus:+$% Divinity PTS"
+  },
+  {
+    "index": 5,
+    "description": "You now generate {% more Daily Coral for the Coral Reef back in W7 town!"
+  }
+]

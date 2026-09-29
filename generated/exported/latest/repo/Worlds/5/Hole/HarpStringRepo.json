@@ -1,0 +1,44 @@
+{
+  "0": {
+    "index": 0,
+    "strumEffect": "Creates { of the note you're tuned to!",
+    "levelBonus": "+}% Harp Note Gain",
+    "levelBonusPerLevel": 10
+  },
+  "1": {
+    "index": 1,
+    "strumEffect": "Has a {% chance of finding an opal!",
+    "levelBonus": "|x Harp Note Gain",
+    "levelBonusPerLevel": 6
+  },
+  "2": {
+    "index": 2,
+    "strumEffect": "Doesn't do anything... but its LV bonus is freakin' epic!",
+    "levelBonus": "|x Harp Power/hr",
+    "levelBonusPerLevel": 5
+  },
+  "3": {
+    "index": 3,
+    "strumEffect": "Creates { of the tune, and notes next to the tune!",
+    "levelBonus": "+}% Harp Note Gain",
+    "levelBonusPerLevel": 13
+  },
+  "4": {
+    "index": 4,
+    "strumEffect": "Gives { EXP to all string types!",
+    "levelBonus": "+}% String EXP Gain!",
+    "levelBonusPerLevel": 20
+  },
+  "5": {
+    "index": 5,
+    "strumEffect": "Creates { of every note you know!",
+    "levelBonus": "+}% Harp Note Gain",
+    "levelBonusPerLevel": 18
+  },
+  "6": {
+    "index": 6,
+    "strumEffect": "AijowfWE wjioaef, jopfweaj waf gtojigr joifs!",
+    "levelBonus": "+}% omefw jiowef",
+    "levelBonusPerLevel": 0
+  }
+}

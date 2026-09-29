@@ -1,0 +1,324 @@
+[
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 0,
+    "hoursRequired": 1,
+    "description": "Swords deal {~} damage"
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 1,
+    "hoursRequired": 80,
+    "description": "+2 additional Sword"
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 2,
+    "hoursRequired": 300,
+    "description": "You can Re-Throw 5 swords per story"
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 3,
+    "hoursRequired": 750,
+    "description": "+1 additional Sword"
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 4,
+    "hoursRequired": 2000,
+    "description": "You get 1 Retelling per story"
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 5,
+    "hoursRequired": 5000,
+    "description": "+1 additional Sword"
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 6,
+    "hoursRequired": 10000,
+    "description": "+10 Re-Throws per story"
+  },
+  {
+    "monument": 0,
+    "monumentName": "Bravery",
+    "position": 7,
+    "hoursRequired": 24000,
+    "description": "+1 additional Sword"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 0,
+    "hoursRequired": 1,
+    "description": "Start with $ coins"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 1,
+    "hoursRequired": 80,
+    "description": "Start with 2 Mental Health"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 2,
+    "hoursRequired": 300,
+    "description": "You can Dismiss 1 case per story"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 3,
+    "hoursRequired": 750,
+    "description": "Start with 1.5x more coins"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 4,
+    "hoursRequired": 2000,
+    "description": "+1 Mental Health and Dismissal"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 5,
+    "hoursRequired": 5000,
+    "description": "Start with 10 popularity"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 6,
+    "hoursRequired": 10000,
+    "description": "Start with 3x more coins"
+  },
+  {
+    "monument": 1,
+    "monumentName": "Justice",
+    "position": 7,
+    "hoursRequired": 24000,
+    "description": "+2 Mental Health and Dismissals"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 0,
+    "hoursRequired": 1,
+    "description": "Start with # Attempts"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 1,
+    "hoursRequired": 80,
+    "description": "Get +2 Attempts per Board Clear"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 2,
+    "hoursRequired": 300,
+    "description": "1st attempt each Board reveals row"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 3,
+    "hoursRequired": 750,
+    "description": "Start with 4 Insta Matches per story"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 4,
+    "hoursRequired": 2000,
+    "description": "+4 additional Starting Attempts"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 5,
+    "hoursRequired": 5000,
+    "description": "4th attempt each Board reveals square"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 6,
+    "hoursRequired": 10000,
+    "description": "Get +1 Attempts per Board Clear"
+  },
+  {
+    "monument": 2,
+    "monumentName": "Wisdom",
+    "position": 7,
+    "hoursRequired": 24000,
+    "description": "+5 additional Insta Matches"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 0,
+    "hoursRequired": 1,
+    "description": "Monument 4"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 1,
+    "hoursRequired": 80,
+    "description": "Monument 4"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 2,
+    "hoursRequired": 300,
+    "description": "Monument 4"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 3,
+    "hoursRequired": 750,
+    "description": "Monument 4"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 4,
+    "hoursRequired": 2000,
+    "description": "Monument 4"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 5,
+    "hoursRequired": 5000,
+    "description": "Monument 4"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 6,
+    "hoursRequired": 10000,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 3,
+    "monumentName": "Compassion",
+    "position": 7,
+    "hoursRequired": 24000,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 0,
+    "hoursRequired": 1,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 1,
+    "hoursRequired": 80,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 2,
+    "hoursRequired": 300,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 3,
+    "hoursRequired": 750,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 4,
+    "hoursRequired": 2000,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 5,
+    "hoursRequired": 5000,
+    "description": "Monument 5"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 6,
+    "hoursRequired": 10000,
+    "description": "Monument 6"
+  },
+  {
+    "monument": 4,
+    "monumentName": "Type5",
+    "position": 7,
+    "hoursRequired": 24000,
+    "description": "Monument 6"
+  },
+  {
+    "monument": 5,
+    "monumentName": "Type6",
+    "position": 0,
+    "hoursRequired": 1,
+    "description": "Monument 6"
+  },
+  {
+    "monument": 5,
+    "monumentName": "Type6",
+    "position": 1,
+    "hoursRequired": 80,
+    "description": "Monument 6"
+  },
+  {
+    "monument": 5,
+    "monumentName": "Type6",
+    "position": 2,
+    "hoursRequired": 300,
+    "description": "Monument 6"
+  },
+  {
+    "monument": 5,
+    "monumentName": "Type6",
+    "position": 3,
+    "hoursRequired": 750,
+    "description": "Monument 6"
+  },
+  {
+    "monument": 5,
+    "monumentName": "Type6",
+    "position": 4,
+    "hoursRequired": 2000,
+    "description": "Monument 6"
+  },
+  {
+    "monument": 5,
+    "monumentName": "Type6",
+    "position": 5,
+    "hoursRequired": 5000,
+    "description": "Monument 6"
+  }
+]

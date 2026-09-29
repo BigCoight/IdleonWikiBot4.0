@@ -1,0 +1,13 @@
+{
+  "0": {
+    "index": 0,
+    "description": "+{% Bell Ring/hr",
+    "baseCost": 15000000000,
+    "buildingMultiplier": 5
+  },
+  "1": {"index": 1, "description": "+{% Bell Clean/hr", "baseCost": 100, "buildingMultiplier": 10},
+  "2": {"index": 2, "description": "+{% Bell Ring/hr", "baseCost": 1000000, "buildingMultiplier": 8},
+  "3": {"index": 3, "description": "+{% Bell Ping/hr", "baseCost": 300, "buildingMultiplier": 13},
+  "4": {"index": 4, "description": "+{% Bell Ring/hr", "baseCost": 150, "buildingMultiplier": 12},
+  "5": {"index": 5, "description": "+{% Bell Ring/hr", "baseCost": 1500, "buildingMultiplier": 15}
+}

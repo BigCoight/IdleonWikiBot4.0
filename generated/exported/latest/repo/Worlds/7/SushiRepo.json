@@ -535,44 +535,44 @@
     "name": "Wasomber Nigiri",
     "unlockDescription": "+{% chance for an additional Orblet stack to drop on Royal Guardians!",
     "unlockBonus": 10,
-    "knowledgeCategory": null,
-    "knowledgeLabel": "",
-    "knowledgeBase": 0
+    "knowledgeCategory": 0,
+    "knowledgeLabel": "+{% more Bucks generated",
+    "knowledgeBase": 20
   },
   "Leek Nigiri": {
     "index": 60,
     "name": "Leek Nigiri",
     "unlockDescription": "+{% Resource Collection Rate for all your Royal Guardian outposts!",
     "unlockBonus": 30,
-    "knowledgeCategory": null,
-    "knowledgeLabel": "",
-    "knowledgeBase": 0
+    "knowledgeCategory": 0,
+    "knowledgeLabel": "+{% more Bucks generated",
+    "knowledgeBase": 20
   },
   "Atomiroll": {
     "index": 61,
     "name": "Atomiroll",
     "unlockDescription": "Regal Intervention spawns +{ more Regal Mobs than normal when triggered",
     "unlockBonus": 2,
-    "knowledgeCategory": null,
-    "knowledgeLabel": "",
-    "knowledgeBase": 0
+    "knowledgeCategory": 0,
+    "knowledgeLabel": "+{% more Bucks generated",
+    "knowledgeBase": 20
   },
   "Octolingo": {
     "index": 62,
     "name": "Octolingo",
     "unlockDescription": "+{% drop chance for Marble for your Royal Guardian",
     "unlockBonus": 10,
-    "knowledgeCategory": null,
-    "knowledgeLabel": "",
-    "knowledgeBase": 0
+    "knowledgeCategory": 0,
+    "knowledgeLabel": "+{% more Bucks generated",
+    "knowledgeBase": 20
   },
   "Chromatic Nigiri": {
     "index": 63,
     "name": "Chromatic Nigiri",
     "unlockDescription": "Organelle cell in Jelly Operator boosts adjacent cell SPD by +0.{x more than before",
     "unlockBonus": 10,
-    "knowledgeCategory": null,
-    "knowledgeLabel": "",
-    "knowledgeBase": 0
+    "knowledgeCategory": 0,
+    "knowledgeLabel": "+{% more Bucks generated",
+    "knowledgeBase": 20
   }
 }

@@ -16,9 +16,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 0,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": true,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(1, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy"),
@@ -29,9 +29,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(2, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence"),
@@ -42,9 +42,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(3, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health"),
@@ -55,9 +55,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 10,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(4, <GrimoireUpgradeModel>{
             "name": new GameText("Ribbon_Shelf"),
@@ -68,9 +68,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 25,
             "description": new GameText("Unlocks_Ribbons_for_Meals,_found_at_Le_Menu_in_W4"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(5, <GrimoireUpgradeModel>{
             "name": new GameText("Ribbon_Winning"),
@@ -81,9 +81,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 26,
             "description": new GameText("Get_+1_Daily_Ribbon,_+{%_chance_for_rare_quality"),
             "hasTooltip": true,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(6, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_II"),
@@ -94,9 +94,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 80,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(7, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_of_all_Trades"),
@@ -107,9 +107,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 125,
             "description": new GameText("+{%_Accuracy,_Defence,_and_HP_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(8, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction"),
@@ -120,9 +120,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 155,
             "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(9, <GrimoireUpgradeModel>{
             "name": new GameText("Land_Rank_Database_Maxim"),
@@ -133,9 +133,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 190,
             "description": new GameText("+{_Max_LV_for_5th_column_Land_Rank_upgrades"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(10, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Crits"),
@@ -146,9 +146,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 220,
             "description": new GameText("+{%_Crit_Chance_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(11, <GrimoireUpgradeModel>{
             "name": new GameText("Pure_Opals"),
@@ -159,9 +159,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 255,
             "description": new GameText("+{_Opals_to_give_to_your_Villagers_in_World_5"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(12, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_II"),
@@ -172,9 +172,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 290,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(13, <GrimoireUpgradeModel>{
             "name": new GameText("Knockout!_(#)"),
@@ -185,9 +185,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 330,
             "description": new GameText("+{%_Wraith_DMG_per_KO!_Target:$"),
             "hasTooltip": true,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(14, <GrimoireUpgradeModel>{
             "name": new GameText("Sacrifice_of_Harvest"),
@@ -198,9 +198,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 380,
             "description": new GameText("}x_higher_Crop_Evo_chance"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(15, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_II"),
@@ -211,9 +211,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 425,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(16, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_III"),
@@ -224,9 +224,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 470,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(17, <GrimoireUpgradeModel>{
             "name": new GameText("Grey_Tome_Book"),
@@ -237,9 +237,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 500,
             "description": new GameText("}x_higher_bonuses_from_the_Tome"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(18, <GrimoireUpgradeModel>{
             "name": new GameText("Femur_Hoarding"),
@@ -250,9 +250,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 550,
             "description": new GameText("+{%_Wraith_DMG_per_POW_10_Femurs_owned"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(19, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health_II"),
@@ -263,9 +263,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 650,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(20, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Strikeforce"),
@@ -276,9 +276,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 770,
             "description": new GameText("+{%_Crit_DMG_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(21, <GrimoireUpgradeModel>{
             "name": new GameText("Elimination!_(#)"),
@@ -289,9 +289,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 900,
             "description": new GameText("+{%_Wraith_DMG_per_elim!_Target:$"),
             "hasTooltip": true,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(22, <GrimoireUpgradeModel>{
             "name": new GameText("Superior_Crop_Research"),
@@ -302,9 +302,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1050,
             "description": new GameText("}x_higher_bonuses_from_the_Crop_Scientist"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(23, <GrimoireUpgradeModel>{
             "name": new GameText("Bones_o'_Plenty"),
@@ -315,9 +315,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1250,
             "description": new GameText("+{%_Extra_Bones"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(24, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Experience"),
@@ -328,9 +328,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1475,
             "description": new GameText("+{%_Class_EXP_bonus_for_all_characters,_always!"),
             "hasTooltip": true,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(25, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_III"),
@@ -341,9 +341,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1700,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(26, <GrimoireUpgradeModel>{
             "name": new GameText("Supreme_Head_Chef_Status"),
@@ -354,9 +354,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1900,
             "description": new GameText("+{_Max_LV_for_all_Meals._Go_max_them!"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(27, <GrimoireUpgradeModel>{
             "name": new GameText("Ribcage_Hoarding"),
@@ -367,9 +367,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2150,
             "description": new GameText("+{%_Wraith_DEF_per_POW_10_Ribcages_owned"),
             "hasTooltip": false,
-            "x1": 0,
-            "x2": 0,
-            "x3": 0
+            "costType": 0,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(28, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction_II"),
@@ -380,9 +380,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2300,
             "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(29, <GrimoireUpgradeModel>{
             "name": new GameText("Villager_Extraciricular"),
@@ -393,9 +393,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2500,
             "description": new GameText("}x_Villager_EXP_gain_in_World_5"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(30, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_III"),
@@ -406,9 +406,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2800,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(31, <GrimoireUpgradeModel>{
             "name": new GameText("Annihilation!_(#)"),
@@ -419,9 +419,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2900,
             "description": new GameText("+{%_Wraith_DMG_per_stack!_Target:$"),
             "hasTooltip": true,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(32, <GrimoireUpgradeModel>{
             "name": new GameText("Talents_for_Me,_not_for_Thee"),
@@ -432,9 +432,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3150,
             "description": new GameText("+{_Talent_PTS_for_the_Death_Bringer_class_only"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(33, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_IV"),
@@ -445,9 +445,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3300,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(34, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health_III"),
@@ -458,9 +458,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3500,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(35, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Damage"),
@@ -471,9 +471,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3750,
             "description": new GameText("+{%_Total_DMG_bonus_for_all_characters,_always!"),
             "hasTooltip": true,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(36, <GrimoireUpgradeModel>{
             "name": new GameText("Writhing_Grimoire"),
@@ -484,9 +484,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4100,
             "description": new GameText("}x_higher_bonuses_from_most_Grimoire_upgrades"),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(37, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_IV"),
@@ -497,9 +497,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4200,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(38, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_of_all_Trades_II"),
@@ -510,9 +510,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4500,
             "description": new GameText("+{%_Accuracy,_Defence,_and_HP_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(39, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Talent"),
@@ -523,9 +523,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4600,
             "description": new GameText("+{_Talent_LVs_for_all_characters,_always!"),
             "hasTooltip": true,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(40, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_IV"),
@@ -536,9 +536,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4800,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(41, <GrimoireUpgradeModel>{
             "name": new GameText("Cranium_Hoarding"),
@@ -549,9 +549,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5000,
             "description": new GameText("+{%_Wraith_Accuracy_per_POW_10_Craniums_owned"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(42, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health_IV"),
@@ -562,9 +562,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5200,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(43, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction_III"),
@@ -575,9 +575,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5400,
             "description": new GameText("+{%_Total_Damage_in_Wraith_form"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(44, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Droprate"),
@@ -588,9 +588,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5600,
             "description": new GameText("+{%_Drop_Rate_bonus_for_all_characters,_always!"),
             "hasTooltip": true,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(45, <GrimoireUpgradeModel>{
             "name": new GameText("Ok_fine,_Talents_for_Thee_too"),
@@ -601,9 +601,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5850,
             "description": new GameText("+{_Talent_PTS_for_all_other_Master_Classes"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(46, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_V"),
@@ -614,9 +614,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 6200,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(47, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_V"),
@@ -627,9 +627,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 6500,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(48, <GrimoireUpgradeModel>{
             "name": new GameText("Bovinae_Hoarding"),
@@ -640,9 +640,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 6800,
             "description": new GameText("+{%_Extra_Bones_per_POW_10_Bovinae_owned"),
             "hasTooltip": false,
-            "x1": 2,
-            "x2": 0,
-            "x3": 0
+            "costType": 2,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(49, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_V"),
@@ -653,9 +653,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7100,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(50, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction_IV"),
@@ -666,9 +666,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7200,
             "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(51, <GrimoireUpgradeModel>{
             "name": new GameText("Death_of_the_Atom_Price"),
@@ -679,9 +679,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7500,
             "description": new GameText("All_Atoms_are_+{%_cheaper_to_upgrade"),
             "hasTooltip": false,
-            "x1": 3,
-            "x2": 0,
-            "x3": 0
+            "costType": 3,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(52, <GrimoireUpgradeModel>{
             "name": new GameText("Ripped_Page"),
@@ -692,9 +692,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7600,
             "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(53, <GrimoireUpgradeModel>{
             "name": new GameText("Ripped_Page"),
@@ -705,9 +705,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7700,
             "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(54, <GrimoireUpgradeModel>{
             "name": new GameText("Ripped_Page"),
@@ -718,9 +718,9 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7800,
             "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false,
-            "x1": 1,
-            "x2": 0,
-            "x3": 0
+            "costType": 1,
+            "unreadColumn7": 0,
+            "unreadColumn8": 0
         })    
 ]
 }

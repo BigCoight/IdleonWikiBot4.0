@@ -9,7 +9,7 @@ export interface GrimoireUpgradeModel {
     unlockRequirement: number,
     description: GameText,
     hasTooltip?: boolean,
-    x1: number,
-    x2: number,
-    x3: number
+    costType: number,
+    unreadColumn7: number,
+    unreadColumn8: number
 }

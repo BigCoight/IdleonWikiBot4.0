@@ -1,0 +1,14 @@
+{
+  "0": {"position": 0, "upgradeIndex": 10, "upgrade": "Storage Chest"},
+  "1": {"position": 1, "upgradeIndex": 7, "upgrade": "Gilded Vote Button"},
+  "2": {"position": 2, "upgradeIndex": 53, "upgrade": "Dough Roller"},
+  "3": {"position": 3, "upgradeIndex": 30, "upgrade": "King of the Rack"},
+  "4": {"position": 4, "upgradeIndex": 19, "upgrade": "Smiley Statue"},
+  "5": {"position": 5, "upgradeIndex": 13, "upgrade": "Ribbon Connoisseur"},
+  "6": {"position": 6, "upgradeIndex": 55, "upgrade": "Boat Discount"},
+  "7": {"position": 7, "upgradeIndex": 37, "upgrade": "Rift Guy Sticker"},
+  "8": {"position": 8, "upgradeIndex": 51, "upgrade": "Elegant Ribbons"},
+  "9": {"position": 9, "upgradeIndex": 43, "upgrade": "Magnate Exotica"},
+  "10": {"position": 10, "upgradeIndex": 54, "upgrade": "Bejeweled Ladle"},
+  "11": {"position": 11, "upgradeIndex": 52, "upgrade": "Fishmaxxing"}
+}

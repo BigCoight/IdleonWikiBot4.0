@@ -1,0 +1,183 @@
+{
+  "0": {
+    "floor": 0,
+    "doorHp": 1,
+    "detection": 0.01,
+    "coins": 0,
+    "exp": 25,
+    "loot": [
+      {"item": "NjItem2", "itemName": "Funky Hat", "chance": 0.001},
+      {"item": "NjItem0", "itemName": "Straw Hat", "chance": 0.1}
+    ],
+    "bossYOffset": 0,
+    "doorXOffset": 0
+  },
+  "1": {
+    "floor": 1,
+    "doorHp": 150,
+    "detection": 15,
+    "coins": 100,
+    "exp": 40,
+    "loot": [
+      {"item": "NjItem0", "itemName": "Straw Hat", "chance": 0.05},
+      {"item": "NjTr0", "itemName": "Ninja Log", "chance": 0.2},
+      {"item": "NjTr8", "itemName": "Smoke Bomb", "chance": 0.3},
+      {"item": "NjItem1", "itemName": "Wig Bandana", "chance": 0.05},
+      {"item": "NjItem14", "itemName": "Charcoal Hat", "chance": 0.03},
+      {"item": "NjWep0", "itemName": "Wood Nunchaku", "chance": 0.15}
+    ],
+    "bossYOffset": 0,
+    "doorXOffset": 0
+  },
+  "2": {
+    "floor": 2,
+    "doorHp": 800,
+    "detection": 80,
+    "coins": 300,
+    "exp": 150,
+    "loot": [
+      {"item": "NjItem5", "itemName": "Gilded Headband", "chance": 0.04},
+      {"item": "NjTr15", "itemName": "Goodie Bag", "chance": 0.15},
+      {"item": "NjTr13", "itemName": "Blue Belt", "chance": 0.17},
+      {"item": "NjTr5", "itemName": "Meteorite", "chance": 0.2},
+      {"item": "NjWep1", "itemName": "Basic Kunai", "chance": 0.15}
+    ],
+    "bossYOffset": 13,
+    "doorXOffset": 0
+  },
+  "3": {
+    "floor": 3,
+    "doorHp": 5000,
+    "detection": 500,
+    "coins": 1500,
+    "exp": 1150,
+    "loot": [
+      {"item": "NjItem3", "itemName": "Reinforced Headband", "chance": 0.02},
+      {"item": "NjItem11", "itemName": "Guardian Mane", "chance": 0.04},
+      {"item": "NjTr7", "itemName": "Scroll of Power", "chance": 0.17},
+      {"item": "NjTr9", "itemName": "Gold Coin", "chance": 0.2},
+      {"item": "NjWep5", "itemName": "Bamboo Nunchaku", "chance": 0.15}
+    ],
+    "bossYOffset": 19,
+    "doorXOffset": 0
+  },
+  "4": {
+    "floor": 4,
+    "doorHp": 25000,
+    "detection": 2500,
+    "coins": 6000,
+    "exp": 2000,
+    "loot": [
+      {"item": "NjItem9", "itemName": "Spirited Mane", "chance": 0.03},
+      {"item": "NjItem10", "itemName": "Fiery Mane", "chance": 0.01},
+      {"item": "NjTr10", "itemName": "Gold Eye", "chance": 0.17},
+      {"item": "NjTr4", "itemName": "Silk Veil", "chance": 0.2},
+      {"item": "NjWep2", "itemName": "Jagged Kunai", "chance": 0.15}
+    ],
+    "bossYOffset": 21,
+    "doorXOffset": 0
+  },
+  "5": {
+    "floor": 5,
+    "doorHp": 200000,
+    "detection": 8000,
+    "coins": 17500,
+    "exp": 14000,
+    "loot": [
+      {"item": "NjItem12", "itemName": "Fanned Blossomage", "chance": 0.04},
+      {"item": "NjTr14", "itemName": "Green Belt", "chance": 0.17},
+      {"item": "NjTr11", "itemName": "Gold Coupon", "chance": 0.2},
+      {"item": "NjWep6", "itemName": "Charcoal Nunchaku", "chance": 0.15}
+    ],
+    "bossYOffset": 22,
+    "doorXOffset": 0
+  },
+  "6": {
+    "floor": 6,
+    "doorHp": 1500000,
+    "detection": 40000,
+    "coins": 60000,
+    "exp": 25000,
+    "loot": [
+      {"item": "NjItem4", "itemName": "Shogun Helmet", "chance": 0.03},
+      {"item": "NjTr18", "itemName": "Gold Dagger", "chance": 0.17},
+      {"item": "NjTr1", "itemName": "Taunting Mark", "chance": 0.2},
+      {"item": "NjWep3", "itemName": "Serrated Kunai", "chance": 0.15}
+    ],
+    "bossYOffset": 10,
+    "doorXOffset": 0
+  },
+  "7": {
+    "floor": 7,
+    "doorHp": 20000000,
+    "detection": 170000,
+    "coins": 170000,
+    "exp": 170000,
+    "loot": [
+      {"item": "NjItem13", "itemName": "Dainty Brim", "chance": 0.02},
+      {"item": "NjTr2", "itemName": "Yellow Belt", "chance": 0.17},
+      {"item": "NjGl0", "itemName": "Leather Gloves", "chance": 0.08},
+      {"item": "NjTr6", "itemName": "Shiny Smoke", "chance": 0.2},
+      {"item": "NjWep7", "itemName": "Ignited Nunchaku", "chance": 0.15}
+    ],
+    "bossYOffset": 21,
+    "doorXOffset": 0
+  },
+  "8": {
+    "floor": 8,
+    "doorHp": 100000000,
+    "detection": 800000,
+    "coins": 800000,
+    "exp": 200000,
+    "loot": [
+      {"item": "NjItem6", "itemName": "Bamboo Hat", "chance": 0.005},
+      {"item": "NjTr12", "itemName": "Gold Scroll", "chance": 0.17},
+      {"item": "NjTr16", "itemName": "Lotus Flower", "chance": 0.23},
+      {"item": "NjWep4", "itemName": "Damascus Kunai", "chance": 0.15}
+    ],
+    "bossYOffset": 17,
+    "doorXOffset": 0
+  },
+  "9": {
+    "floor": 9,
+    "doorHp": 2000000000,
+    "detection": 3000000,
+    "coins": 4000000,
+    "exp": 2250000,
+    "loot": [
+      {"item": "NjItem7", "itemName": "Festive Beast Mask", "chance": 0.001},
+      {"item": "NjGl1", "itemName": "Chainmail Gloves", "chance": 0.05},
+      {"item": "NjTr17", "itemName": "Rosaries", "chance": 0.21},
+      {"item": "NjWep8", "itemName": "Spiral Nunchaku", "chance": 0.15}
+    ],
+    "bossYOffset": 15,
+    "doorXOffset": 0
+  },
+  "10": {
+    "floor": 10,
+    "doorHp": 40000000000,
+    "detection": 10000000,
+    "coins": 15000000,
+    "exp": 5000000,
+    "loot": [
+      {"item": "NjItem8", "itemName": "Heiress Headdress", "chance": 0.0005},
+      {"item": "NjGl2", "itemName": "Thundergloves", "chance": 0.04},
+      {"item": "NjTr3", "itemName": "Strange Comb", "chance": 0.2}
+    ],
+    "bossYOffset": 8,
+    "doorXOffset": 0
+  },
+  "11": {
+    "floor": 11,
+    "doorHp": 45000000000000,
+    "detection": 20000000,
+    "coins": 60000000,
+    "exp": 25000000,
+    "loot": [
+      {"item": "NjItem2", "itemName": "Funky Hat", "chance": 0.0001},
+      {"item": "NjTr19", "itemName": "Black Belt", "chance": 0.2}
+    ],
+    "bossYOffset": 18,
+    "doorXOffset": 0
+  }
+}

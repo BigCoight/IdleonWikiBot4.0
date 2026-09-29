@@ -1,0 +1,82 @@
+[
+  {
+    "index": 0,
+    "name": "Purple Diamond",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 25,
+    "vertices": "16,0;32,29;16,59;0,30",
+    "size": "33,60"
+  },
+  {
+    "index": 1,
+    "name": "Blue Circle",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 15,
+    "vertices": "29,0;45,5;55,16;58,28;54,44;47,52;31,58;15,54;4,44;0,30;3,16;14,4",
+    "size": "59,59"
+  },
+  {
+    "index": 2,
+    "name": "Green Microsquare",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 50,
+    "vertices": "1,1;31,1;31,31;1,31",
+    "size": "33,33"
+  },
+  {
+    "index": 3,
+    "name": "Cyan Hexagon",
+    "description": "+{% Research EXP per highlighted bonus",
+    "bonus": 20,
+    "vertices": "17,0;58,0;75,33;58,67;17,67;0,34",
+    "size": "76,68"
+  },
+  {
+    "index": 4,
+    "name": "Golden Rectangle",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 20,
+    "vertices": "0,0;111,0;111,80;0,80",
+    "size": "111,83"
+  },
+  {
+    "index": 5,
+    "name": "Orange Star",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 35,
+    "vertices": "42,0;53,26;83,29;63,50;71,80;42,67;12,80;20,50;0,29;30,26",
+    "size": "84,82"
+  },
+  {
+    "index": 6,
+    "name": "Maroon Triangle",
+    "description": "+{% Research EXP per highlighted bonus",
+    "bonus": 25,
+    "vertices": "110,0;141,63;0,58",
+    "size": "142,64"
+  },
+  {
+    "index": 7,
+    "name": "White Moon",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 30,
+    "vertices": "62,0;92,8;103,21;67,18;46,30;35,52;37,82;48,99;71,109;102,105;100,113;86,122;65,127;40,123;20,110;5,90;0,70;2,45;15,22;36,6",
+    "size": "104,128"
+  },
+  {
+    "index": 8,
+    "name": "Pink Heart",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 35,
+    "vertices": "20,0;31,3;35,7;39,3;50,0;63,5;70,19;64,34;35,63;4,32;0,18;7,5",
+    "size": "71,64"
+  },
+  {
+    "index": 9,
+    "name": "Bat Symbol",
+    "description": "Multiplies highlighted bonuses by }x",
+    "bonus": 60,
+    "vertices": "14,0;33,10;40,0;47,11;55,11;62,0;69,10;88,0;102,25;99,30;102,34;89,60;57,45;51,54;45,45;13,60;0,34;3,30;0,25",
+    "size": "103,61"
+  }
+]

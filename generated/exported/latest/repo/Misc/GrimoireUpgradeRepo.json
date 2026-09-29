@@ -8,9 +8,9 @@
     "unlockRequirement": 0,
     "description": "+{ Base Damage in Wraith Form",
     "hasTooltip": true,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Accuracy": {
     "name": "Wraith Accuracy",
@@ -21,9 +21,9 @@
     "unlockRequirement": 1,
     "description": "+{ Base Accuracy in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Defence": {
     "name": "Wraith Defence",
@@ -34,9 +34,9 @@
     "unlockRequirement": 5,
     "description": "+{ Base Defence in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Health": {
     "name": "Wraith Health",
@@ -47,9 +47,9 @@
     "unlockRequirement": 10,
     "description": "+{ Base HP in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Ribbon Shelf": {
     "name": "Ribbon Shelf",
@@ -60,9 +60,9 @@
     "unlockRequirement": 25,
     "description": "Unlocks Ribbons for Meals, found at Le Menu in W4",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Ribbon Winning": {
     "name": "Ribbon Winning",
@@ -73,9 +73,9 @@
     "unlockRequirement": 26,
     "description": "Get +1 Daily Ribbon, +{% chance for rare quality",
     "hasTooltip": true,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Damage II": {
     "name": "Wraith Damage II",
@@ -86,9 +86,9 @@
     "unlockRequirement": 80,
     "description": "+{ Base Damage in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith of all Trades": {
     "name": "Wraith of all Trades",
@@ -99,9 +99,9 @@
     "unlockRequirement": 125,
     "description": "+{% Accuracy, Defence, and HP in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Destruction": {
     "name": "Wraith Destruction",
@@ -112,9 +112,9 @@
     "unlockRequirement": 155,
     "description": "+{% Total Damage in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Land Rank Database Maxim": {
     "name": "Land Rank Database Maxim",
@@ -125,9 +125,9 @@
     "unlockRequirement": 190,
     "description": "+{ Max LV for 5th column Land Rank upgrades",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Crits": {
     "name": "Wraith Crits",
@@ -138,9 +138,9 @@
     "unlockRequirement": 220,
     "description": "+{% Crit Chance in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Pure Opals": {
     "name": "Pure Opals",
@@ -151,9 +151,9 @@
     "unlockRequirement": 255,
     "description": "+{ Opals to give to your Villagers in World 5",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Accuracy II": {
     "name": "Wraith Accuracy II",
@@ -164,9 +164,9 @@
     "unlockRequirement": 290,
     "description": "+{ Base Accuracy in Wraith Form",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Knockout! (#)": {
     "name": "Knockout! (#)",
@@ -177,9 +177,9 @@
     "unlockRequirement": 330,
     "description": "+{% Wraith DMG per KO! Target:$",
     "hasTooltip": true,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Sacrifice of Harvest": {
     "name": "Sacrifice of Harvest",
@@ -190,9 +190,9 @@
     "unlockRequirement": 380,
     "description": "}x higher Crop Evo chance",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Defence II": {
     "name": "Wraith Defence II",
@@ -203,9 +203,9 @@
     "unlockRequirement": 425,
     "description": "+{ Base Defence in Wraith Form",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Damage III": {
     "name": "Wraith Damage III",
@@ -216,9 +216,9 @@
     "unlockRequirement": 470,
     "description": "+{ Base Damage in Wraith Form",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Grey Tome Book": {
     "name": "Grey Tome Book",
@@ -229,9 +229,9 @@
     "unlockRequirement": 500,
     "description": "}x higher bonuses from the Tome",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Femur Hoarding": {
     "name": "Femur Hoarding",
@@ -242,9 +242,9 @@
     "unlockRequirement": 550,
     "description": "+{% Wraith DMG per POW 10 Femurs owned",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Health II": {
     "name": "Wraith Health II",
@@ -255,9 +255,9 @@
     "unlockRequirement": 650,
     "description": "+{ Base HP in Wraith Form",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Strikeforce": {
     "name": "Wraith Strikeforce",
@@ -268,9 +268,9 @@
     "unlockRequirement": 770,
     "description": "+{% Crit DMG in Wraith Form",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Elimination! (#)": {
     "name": "Elimination! (#)",
@@ -281,9 +281,9 @@
     "unlockRequirement": 900,
     "description": "+{% Wraith DMG per elim! Target:$",
     "hasTooltip": true,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Superior Crop Research": {
     "name": "Superior Crop Research",
@@ -294,9 +294,9 @@
     "unlockRequirement": 1050,
     "description": "}x higher bonuses from the Crop Scientist",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Bones o' Plenty": {
     "name": "Bones o' Plenty",
@@ -307,9 +307,9 @@
     "unlockRequirement": 1250,
     "description": "+{% Extra Bones",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Skull of Major Experience": {
     "name": "Skull of Major Experience",
@@ -320,9 +320,9 @@
     "unlockRequirement": 1475,
     "description": "+{% Class EXP bonus for all characters, always!",
     "hasTooltip": true,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Accuracy III": {
     "name": "Wraith Accuracy III",
@@ -333,9 +333,9 @@
     "unlockRequirement": 1700,
     "description": "+{ Base Accuracy in Wraith Form",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Supreme Head Chef Status": {
     "name": "Supreme Head Chef Status",
@@ -346,9 +346,9 @@
     "unlockRequirement": 1900,
     "description": "+{ Max LV for all Meals. Go max them!",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Ribcage Hoarding": {
     "name": "Ribcage Hoarding",
@@ -359,9 +359,9 @@
     "unlockRequirement": 2150,
     "description": "+{% Wraith DEF per POW 10 Ribcages owned",
     "hasTooltip": false,
-    "x1": 0,
-    "x2": 0,
-    "x3": 0
+    "costType": 0,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Destruction II": {
     "name": "Wraith Destruction II",
@@ -372,9 +372,9 @@
     "unlockRequirement": 2300,
     "description": "+{% Total Damage in Wraith Form",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Villager Extraciricular": {
     "name": "Villager Extraciricular",
@@ -385,9 +385,9 @@
     "unlockRequirement": 2500,
     "description": "}x Villager EXP gain in World 5",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Defence III": {
     "name": "Wraith Defence III",
@@ -398,9 +398,9 @@
     "unlockRequirement": 2800,
     "description": "+{ Base Defence in Wraith Form",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Annihilation! (#)": {
     "name": "Annihilation! (#)",
@@ -411,9 +411,9 @@
     "unlockRequirement": 2900,
     "description": "+{% Wraith DMG per stack! Target:$",
     "hasTooltip": true,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Talents for Me, not for Thee": {
     "name": "Talents for Me, not for Thee",
@@ -424,9 +424,9 @@
     "unlockRequirement": 3150,
     "description": "+{ Talent PTS for the Death Bringer class only",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Damage IV": {
     "name": "Wraith Damage IV",
@@ -437,9 +437,9 @@
     "unlockRequirement": 3300,
     "description": "+{ Base Damage in Wraith Form",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Health III": {
     "name": "Wraith Health III",
@@ -450,9 +450,9 @@
     "unlockRequirement": 3500,
     "description": "+{ Base HP in Wraith Form",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Skull of Major Damage": {
     "name": "Skull of Major Damage",
@@ -463,9 +463,9 @@
     "unlockRequirement": 3750,
     "description": "+{% Total DMG bonus for all characters, always!",
     "hasTooltip": true,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Writhing Grimoire": {
     "name": "Writhing Grimoire",
@@ -476,9 +476,9 @@
     "unlockRequirement": 4100,
     "description": "}x higher bonuses from most Grimoire upgrades",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Accuracy IV": {
     "name": "Wraith Accuracy IV",
@@ -489,9 +489,9 @@
     "unlockRequirement": 4200,
     "description": "+{ Base Accuracy in Wraith Form",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith of all Trades II": {
     "name": "Wraith of all Trades II",
@@ -502,9 +502,9 @@
     "unlockRequirement": 4500,
     "description": "+{% Accuracy, Defence, and HP in Wraith Form",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Skull of Major Talent": {
     "name": "Skull of Major Talent",
@@ -515,9 +515,9 @@
     "unlockRequirement": 4600,
     "description": "+{ Talent LVs for all characters, always!",
     "hasTooltip": true,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Defence IV": {
     "name": "Wraith Defence IV",
@@ -528,9 +528,9 @@
     "unlockRequirement": 4800,
     "description": "+{ Base Defence in Wraith Form",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Cranium Hoarding": {
     "name": "Cranium Hoarding",
@@ -541,9 +541,9 @@
     "unlockRequirement": 5000,
     "description": "+{% Wraith Accuracy per POW 10 Craniums owned",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Health IV": {
     "name": "Wraith Health IV",
@@ -554,9 +554,9 @@
     "unlockRequirement": 5200,
     "description": "+{ Base HP in Wraith Form",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Destruction III": {
     "name": "Wraith Destruction III",
@@ -567,9 +567,9 @@
     "unlockRequirement": 5400,
     "description": "+{% Total Damage in Wraith form",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Skull of Major Droprate": {
     "name": "Skull of Major Droprate",
@@ -580,9 +580,9 @@
     "unlockRequirement": 5600,
     "description": "+{% Drop Rate bonus for all characters, always!",
     "hasTooltip": true,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Ok fine, Talents for Thee too": {
     "name": "Ok fine, Talents for Thee too",
@@ -593,9 +593,9 @@
     "unlockRequirement": 5850,
     "description": "+{ Talent PTS for all other Master Classes",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Damage V": {
     "name": "Wraith Damage V",
@@ -606,9 +606,9 @@
     "unlockRequirement": 6200,
     "description": "+{ Base Damage in Wraith Form",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Accuracy V": {
     "name": "Wraith Accuracy V",
@@ -619,9 +619,9 @@
     "unlockRequirement": 6500,
     "description": "+{ Base Accuracy in Wraith Form",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Bovinae Hoarding": {
     "name": "Bovinae Hoarding",
@@ -632,9 +632,9 @@
     "unlockRequirement": 6800,
     "description": "+{% Extra Bones per POW 10 Bovinae owned",
     "hasTooltip": false,
-    "x1": 2,
-    "x2": 0,
-    "x3": 0
+    "costType": 2,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Defence V": {
     "name": "Wraith Defence V",
@@ -645,9 +645,9 @@
     "unlockRequirement": 7100,
     "description": "+{ Base Defence in Wraith Form",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Wraith Destruction IV": {
     "name": "Wraith Destruction IV",
@@ -658,9 +658,9 @@
     "unlockRequirement": 7200,
     "description": "+{% Total Damage in Wraith Form",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Death of the Atom Price": {
     "name": "Death of the Atom Price",
@@ -671,9 +671,9 @@
     "unlockRequirement": 7500,
     "description": "All Atoms are +{% cheaper to upgrade",
     "hasTooltip": false,
-    "x1": 3,
-    "x2": 0,
-    "x3": 0
+    "costType": 3,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   },
   "Ripped Page": {
     "name": "Ripped Page",
@@ -684,8 +684,8 @@
     "unlockRequirement": 7600,
     "description": "These pages are missing...",
     "hasTooltip": false,
-    "x1": 1,
-    "x2": 0,
-    "x3": 0
+    "costType": 1,
+    "unreadColumn7": 0,
+    "unreadColumn8": 0
   }
 }

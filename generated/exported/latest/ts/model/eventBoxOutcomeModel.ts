@@ -1,0 +1,25 @@
+import { RollRangeModel } from './rollRangeModel';
+
+export interface EventBoxOutcomeModel {
+    index: number,
+    item?: string,
+    family?: string,
+    familyLow?: number,
+    familyHigh?: number,
+    familyExcept?: string[],
+    itemComputed?: string,
+    monster?: string,
+    spawns?: boolean,
+    quantity?: number,
+    quantityLow?: number,
+    quantityHigh?: number,
+    quantityComputed?: string,
+    chance?: number,
+    ranges?: RollRangeModel[],
+    picks?: string[],
+    states?: string[],
+    grants?: string[],
+    box: string,
+    trigger: string,
+    opensWith: string
+}

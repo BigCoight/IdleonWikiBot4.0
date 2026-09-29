@@ -1,0 +1,2522 @@
+[
+  {
+    "name": "Faceless Deathmachine",
+    "description": "Defeat a total of { monsters. Thats { }, all thanks to you!",
+    "levelText": "broken homes more widows sad children grieving families life insurance claims extra gravestones bitter memories steps to extinction lives cut short loot rolls",
+    "pointsBase": 5,
+    "secondLine": "1 0 Was it worth it? All that bloodshed, all for nothi-- oh wow thats some cool loot!",
+    "thresholds": [
+      2000,
+      10000,
+      20000,
+      100000,
+      500000,
+      2000000,
+      6000000,
+      12000000,
+      25000000,
+      50000000
+    ],
+    "group": 0
+  },
+  {
+    "name": "Just One More Before Bed",
+    "description": "Level up { times. This is shared between all characters, as is every other task!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "1 0 Be honest, you just kept playing in bed from your phone didn't you",
+    "thresholds": [
+      30,
+      70,
+      150,
+      300,
+      600,
+      1200,
+      2500,
+      8000,
+      15000,
+      25000
+    ],
+    "group": 0
+  },
+  {
+    "name": "Super Explosive Gameplay",
+    "description": "Claim { hours of AFK gains.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "1 0 The waiiiiiiiting is the hardest parrrt. Well, and the everything else too.",
+    "thresholds": [
+      10,
+      70,
+      300,
+      1000,
+      2500,
+      8000,
+      20000,
+      60000,
+      140000,
+      250000
+    ],
+    "group": 0
+  },
+  {
+    "name": "Nakedknuckle Boxing",
+    "description": "Defeat { }s with no weapon equipped. Must be done actively, ya knob!",
+    "levelText": "Bored Bean Slime Carrotman Gigafrog Poop Rat Nutto Amarok Baba Yaga Dr Defecaus",
+    "pointsBase": 5,
+    "secondLine": "2 1 This quest really sounds like it'd be about something else, doesn't it.",
+    "thresholds": [
+      50,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      5,
+      5,
+      5
+    ],
+    "group": 0
+  },
+  {
+    "name": "Pack Mule Crafter",
+    "description": "Craft { different Items. No using Storage Chest, leaving town, or dropping items!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "2 1 Imagine even thinking about possibly using the Storage Chest. Bah, preposterous!",
+    "thresholds": [
+      3,
+      8,
+      14,
+      24,
+      34,
+      45,
+      55,
+      70,
+      90,
+      110
+    ],
+    "group": 0
+  },
+  {
+    "name": "Stamp Coolection",
+    "description": "Upgrade your stamps a total of { times. Dont let them piggies steal 'em back!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "2 0 Wow that's a dope collection, you could impress people IRL with it I'm sure!",
+    "thresholds": [
+      15,
+      40,
+      150,
+      300,
+      500,
+      800,
+      1250,
+      1800,
+      3000,
+      5000
+    ],
+    "group": 0
+  },
+  {
+    "name": "Such Rock Very Dog Wow",
+    "description": "}",
+    "levelText": "Defeat Amarock without pooping your pants IRL out of fear! Defeat Amarock 5 times. That first one didn't count I wasn't looking! Defeat Amarock with Boxing Gloves equipped from the start of the fight. Defeat Amarok without taking ANY damage. Not a single hit, not even one! Defeat Amarok on your 1st, 2nd, 3rd, and 4th player, in that order! Defeat Amarok on Chaotic mode. Defeat Amarok on Chaotic mode, without equipping a weapon or helmet! Kill Amarok on Chaotic mode on 6 players. This must be done in order! Defeat Amarok on Nightmare. Heh, imagine having a nightmare about pixel art Defeat Amarok on Nightmare with no Talent Points Spent. Star Talents are fine.",
+    "pointsBase": 5,
+    "secondLine": "2 1 The Wolf Golem says they were under strict command to steal the gem, but from who..?",
+    "thresholds": [
+      1,
+      5,
+      1,
+      1,
+      4,
+      1,
+      1,
+      6,
+      1,
+      1
+    ],
+    "group": 0
+  },
+  {
+    "name": "Achievement Hunter",
+    "description": "Complete { Blunder Hills achievements, accessed with that button in the top left!",
+    "levelText": "",
+    "pointsBase": 5,
+    "secondLine": "2 0 Filler lol",
+    "thresholds": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 0
+  },
+  {
+    "name": "It's a me, Regularigi!",
+    "description": "Defeat { Poops. Try to resist your urge to jump on them though...",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      69,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Sayin' yo to your bro",
+    "description": "Say hi to Funguy. Like... literally say hi.",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Cant stop my Chop A",
+    "description": "Chop { oak logs. Minigames will probably make this easier!",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      250,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Cant stop my Chop B",
+    "description": "Chop { bleach logs. Minigames will probably make this easier!",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      200,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Cant stop my Chop C",
+    "description": "Chop { jungle logs. Minigames will probably make this easier!",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      150,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Cant stop my Chop D",
+    "description": "Chop { forest fibre logs. Minigames will probably make this easier!",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      100,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Cant stop my Chop E",
+    "description": "Chop { toilet logs. You can find this tree somewhere smelly!",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      75,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Cant stop my Chop F",
+    "description": "Chop { veiny logs. You can find this tree somewhere tree-y!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      50,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "... so I started swingin A",
+    "description": "Mine { copper ores.",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      200,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "... so I started swingin B",
+    "description": "Mine { iron ores.",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      125,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "... so I started swingin C",
+    "description": "Mine { gold ores.",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      80,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "... so I started swingin D",
+    "description": "Mine { platinum ores.",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      50,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Escapin' the 'laws",
+    "description": "Save the Picnic Stowaway from having lunch with his Inlaws",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Spiketrap Strikeout",
+    "description": "Get a score of at least 3 in the Spiketrap Surprise minigame.",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Lol get rekt rocco doggo",
+    "description": "Say 'sit noob' over the destroyed rubble of a very big bad doggy",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Oh no, not mikey!",
+    "description": "Sell one of your boss keys to the tiki vendor in the Forest Villa town.",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Baboon Yoda",
+    "description": "Gaze upon Bolby Yoga... or is it Baba Yo Gabba Gabba? Just go see the House Boss",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Pranking the prankster",
+    "description": "Drop a green leaf on Stiltzcho.",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "No Purchase Necessary",
+    "description": "Wear a Gem Shop hat. Or say in chat 'Gimme a free pass Lava or Ill rate 1 star'.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Here Friend!",
+    "description": "Send a bonus to a friend! Easily done through the Friends Tab in the Codex!",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Best Friend Forever!",
+    "description": "Add someone to your friends list! Make sure to enable '2x tap' in the Options!",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Look son, a legend!",
+    "description": "Double tap on a player who is over Lv. 50! Make sure to enable '2x tap' in the Options!",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Statue Simp",
+    "description": "Deposit a statue because I told you to, you simp! lol... whats a simp btw?",
+    "levelText": "Blank420q",
+    "pointsBase": 2,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Forge Foreman Grillin",
+    "description": "Grill some raw iron into a sizzlin stack of 25 Iron Bars! Juicy!",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "The sun burns my eyes!",
+    "description": "Craft 5 Farmer Brims.",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "The grass ticles my feet!",
+    "description": "Craft 1 Flip Flops.",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "The thorns cut my ankle!",
+    "description": "Craft 3 Torn Jeans. Hopefully it isnt their right ankle being scraped...",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "The wind chills my body!",
+    "description": "Craft 4 Orange Tee's, better make them Extra Large too.",
+    "levelText": "Blank420q",
+    "pointsBase": 3,
+    "secondLine": "0",
+    "thresholds": [
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 0
+  },
+  {
+    "name": "Road to Max Damage",
+    "description": "Deal { damage in a single attack. Crit damage counts!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 The most damage you've ever done in one hit is {!",
+    "thresholds": [
+      600,
+      2000,
+      6000,
+      25000,
+      50000,
+      100000,
+      200000,
+      400000,
+      750000,
+      999999
+    ],
+    "group": 1
+  },
+  {
+    "name": "Investing in... bubbles?",
+    "description": "Reach a total level of { across all your Alchemy Bubbles. No, vials don't count.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Ahahahaha, it's a giraffe!!!",
+    "thresholds": [
+      15,
+      60,
+      130,
+      300,
+      650,
+      1200,
+      2700,
+      5000,
+      10000,
+      16000
+    ],
+    "group": 1
+  },
+  {
+    "name": "Avast, Bankruptcy Ho!",
+    "description": "Buy a total of { Golden Dubloons. Ye can do this across multiple days, arrgh!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Ye thinks ye plundered the store, but ye got plundered by thar store arrgagagaga!",
+    "thresholds": [
+      5,
+      20,
+      75,
+      200,
+      700,
+      2200,
+      6000,
+      10000,
+      25000,
+      100000
+    ],
+    "group": 1
+  },
+  {
+    "name": "Maximum Efficiency",
+    "description": "Have at least } Skill efficiency in { different skills across your account.",
+    "levelText": "500 1500 3000 5000 10000 25000 50000 250000 1000000 5000000 10000000",
+    "pointsBase": 11,
+    "secondLine": "2 1 YouresoefficientIbetspacebars wouldbeunnecessaryforyou!",
+    "thresholds": [
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6
+    ],
+    "group": 1
+  },
+  {
+    "name": "No Time to Brews!",
+    "description": "Have the speed of your 4 Bubble Cauldrons add up to at least {/hr.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 So much speed... and yet so few bubbles left to unlock haha!",
+    "thresholds": [
+      30,
+      100,
+      225,
+      400,
+      800,
+      1500,
+      6000,
+      12000,
+      50000,
+      150000
+    ],
+    "group": 1
+  },
+  {
+    "name": "The Unstoppable USPS",
+    "description": "Complete a total of { Post Office Orders across all companies.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Congrats! Postboy Pablob has decided to promote you! But who cares, that doesn't affect gameplay.",
+    "thresholds": [
+      10,
+      25,
+      50,
+      75,
+      110,
+      180,
+      275,
+      500,
+      750,
+      1111
+    ],
+    "group": 1
+  },
+  {
+    "name": "Twilight Tombstone",
+    "description": "}",
+    "levelText": "Defeat Efaunt without playing his ribs like a xylophone, tempting as it may be Defeat Efaunt 5 times... no, 7 times. Defeat Efaunt without a Helmet and Shirt. Defeat Efaunt in under 2 minutes Defeat Efaunt on 6 players, in order starting with the 1st. Defeat all arms of Chaotic Efaunt Defeat Chaotic Efaunt without taking any damage Defeat Nightmare Efaunt Defeat Nightmare Efaunt in less than 120 seconds Defeat Nightmare Efaunt with no helmet or weapon.",
+    "pointsBase": 10,
+    "secondLine": "2 1 The elephant shakes his head, saying he was just doing as 'the big one' instructed.",
+    "thresholds": [
+      1,
+      7,
+      1,
+      1,
+      6,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "group": 1
+  },
+  {
+    "name": "Achievement Cowboy",
+    "description": "Complete { Yum-Yum Desert achieves, accessed with that button in the top left!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Filler haha",
+    "thresholds": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 1
+  },
+  {
+    "name": "Fishin for Fishies A",
+    "description": "Reel in { Goldfish. No, theyre not smiling back, why do u ask?",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      150,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Fishin for Fishies B",
+    "description": "Reel in { Hermit Cans. Mhmmmm, oily!",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      80,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Fishin for Fishies C",
+    "description": "Reel in { Jellyfish. Don't use their tentacles as shoelaces!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      50,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Fishin for Fishies D",
+    "description": "Reel in { Bloaches. Go on then, no use reading any longer!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      20,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Doing the Dev's Job A",
+    "description": "Catch { bugs, specifically Flies.",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      200,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Doing the Dev's Job B",
+    "description": "Catch { bugs, specifically Butterflies.",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      150,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Doing the Dev's Job C",
+    "description": "Catch { bugs, specifically Cereal.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      100,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Doing the Dev's Job D",
+    "description": "Catch { bugs, specifically Fruitflies.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      50,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Obol, More like Garbo!",
+    "description": "Turn { Obols into fragments.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      2,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Well Yes, but Actually No",
+    "description": "Say 'Those would be cool crusade bosses' at the Sands of Time",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Lol Gottem!",
+    "description": "Get hit by the desert boss's most deadly attack",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Into the Mix You Go!",
+    "description": "Drop Bobjoepickle into the Cauldron. Good luck!",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Lift with your Back!",
+    "description": "Pick up { Items. Also, don't lift with your back IRL, only in game!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      300,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Take a Breather",
+    "description": "No Daily Task today, have a rest day!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Pie is Better!",
+    "description": "Defeat { Crabcakes actively.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      69,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "I am the High Tide",
+    "description": "Defeat { Sandcastles actively.",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      69,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Boppin' Spuds",
+    "description": "Defeat { Mashed Potatos actively.",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      69,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 1
+  },
+  {
+    "name": "Why so Salty?",
+    "description": "Refine a total of { Salts of any type.",
+    "levelText": "Blank420q",
+    "pointsBase": 15,
+    "secondLine": "1 0 As long as you remember to throw it over your left shoulder you'll be fine.",
+    "thresholds": [
+      25,
+      150,
+      600,
+      2500,
+      7000,
+      25000,
+      100000,
+      200000,
+      750000,
+      2000000
+    ],
+    "group": 2
+  },
+  {
+    "name": "Poof, Cogone!",
+    "description": "Trash a total of { Cogs. Er, I mean crocs... no, I did mean cogs.",
+    "levelText": "Blank420q",
+    "pointsBase": 15,
+    "secondLine": "1 0 The cogs are gone! At least all the ones you trashed. The rest are still there.",
+    "thresholds": [
+      10,
+      40,
+      120,
+      250,
+      500,
+      1000,
+      1650,
+      2500,
+      4500,
+      8000
+    ],
+    "group": 2
+  },
+  {
+    "name": "My Shrines, m'lord.",
+    "description": "In a single map, have the total lv of all shrines be at least {",
+    "levelText": "Blank420q",
+    "pointsBase": 15,
+    "secondLine": "1 1 My shrines aren't even half the LV of yours! Please, go teach mine how to be better.",
+    "thresholds": [
+      4,
+      12,
+      24,
+      35,
+      48,
+      70,
+      86,
+      100,
+      120,
+      150
+    ],
+    "group": 2
+  },
+  {
+    "name": "Printer go Brrrr",
+    "description": "Print a total of { resources. If only you could sample gems...",
+    "levelText": "Blank420q",
+    "pointsBase": 15,
+    "secondLine": "2 0 And brrr it went, all through the night.",
+    "thresholds": [
+      5000,
+      25000,
+      100000,
+      300000,
+      1000000,
+      2000000,
+      5000000,
+      15000000,
+      40000000,
+      100000000
+    ],
+    "group": 2
+  },
+  {
+    "name": "The True TD Wizard",
+    "description": "Have your 'Best Waves' in Worship add up to at least {",
+    "levelText": "Blank420q",
+    "pointsBase": 15,
+    "secondLine": "2 0 Congratulations!!! What, what are you looking at? I was talking to the wizards...",
+    "thresholds": [
+      25,
+      40,
+      70,
+      100,
+      130,
+      170,
+      220,
+      280,
+      370,
+      500
+    ],
+    "group": 2
+  },
+  {
+    "name": "Come 'ere Critters!",
+    "description": "Collect a total of { Traps. +2% shiny chance each time you complete this!",
+    "levelText": "Blank420q",
+    "pointsBase": 15,
+    "secondLine": "2 0 Remember when you naively placed all those 10 minute traps? Haha good times.",
+    "thresholds": [
+      10,
+      50,
+      200,
+      500,
+      1200,
+      2000,
+      4000,
+      8000,
+      15000,
+      30000
+    ],
+    "group": 2
+  },
+  {
+    "name": "Chill Out Big Boy!",
+    "description": "}",
+    "levelText": "Defeat Chizoar without making a pun about how 'cool' they are. Defeat Chizoar 5 times. Like, for real this time, just 5. Defeat Chizoar without a helmet, shirt, or pants. Defeat Chizoar before he spawns ice orbs a 2nd time. Defeat Chizoar on 8 players, in order starting with the 1st. Defeat Chaotic Chizoar Defeat Chaotic Chizoar without taking any damage Defeat Nightmare Chizoar Defeat Nightmare Chizoar before he spawns ice orbs a 3rd time. Defeat Nightmare Chizoar on 4 players, in order starting from the 1st.",
+    "pointsBase": 17,
+    "secondLine": "2 1 The cloaked figure crumbles, revealing it was posessed by a greater power",
+    "thresholds": [
+      1,
+      5,
+      1,
+      1,
+      8,
+      1,
+      1,
+      1,
+      1,
+      4
+    ],
+    "group": 2
+  },
+  {
+    "name": "Achievement Inuit",
+    "description": "Complete { Frostbite Tundra achieves, accessed with that button in the top left!",
+    "levelText": "Blank420q",
+    "pointsBase": 15,
+    "secondLine": "2 0 There snow better feeling than an ice fully completed achievement list!",
+    "thresholds": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 2
+  },
+  {
+    "name": "Critter Collector A",
+    "description": "Collect { Froge from a trap. Just don't let it hop away!",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Critter Collector B",
+    "description": "Collect { scorpie trap. Just don't let it sting you in 'that' area!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Critter Collector C",
+    "description": "Collect { Mousey from a trap. Just don't let it gross you out!",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Critter Collector D",
+    "description": "Collect { Pingy from a trap. Just don't let it ping you in discord!",
+    "levelText": "Blank420q",
+    "pointsBase": 7,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Worship my Skill A",
+    "description": "Defeat { Glublins in Tower Defence. Good, they're ugly anyway!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      150,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Worship my Skill B",
+    "description": "Defeat { Moonmoons in Tower Defence.",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      100,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Worship my Skill C",
+    "description": "Defeat { Nuttos in Tower Defence.",
+    "levelText": "Blank420q",
+    "pointsBase": 7,
+    "secondLine": "0",
+    "thresholds": [
+      80,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Worship my Skill D",
+    "description": "Defeat { Snowmen in Tower Defence.",
+    "levelText": "Blank420q",
+    "pointsBase": 8,
+    "secondLine": "0",
+    "thresholds": [
+      60,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Cogs, Crocs, Clocks!",
+    "description": "Make { Cogs. You can make them in Quick-ref by the way!!",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Star Spangled Bookworm",
+    "description": "Checkout 'Star Player' Talent for any class, { times.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Begone, Skeleton!",
+    "description": "Defeat { Xylobones in the Colosseum, summoned from the Skull Rock.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Wizard Boom Boom Pow",
+    "description": "Defeat { of any monster in Tower Defence.",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      300,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "LMNOP Up in Here",
+    "description": "Say 'LMNOP Gang' next to anyone whose name starts with L,M,N,O or P",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Dying To Refine",
+    "description": "Refine any salt. Yep, super painless, right?",
+    "levelText": "Blank420q",
+    "pointsBase": 7,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "But they're so Cute!",
+    "description": "Defeat { Sheepies actively",
+    "levelText": "Blank420q",
+    "pointsBase": 5,
+    "secondLine": "0",
+    "thresholds": [
+      69,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "You're So Hot!",
+    "description": "Melt { Bloques actively. You know, like defeat them.",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      69,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "You broke my Glasses!",
+    "description": "Defeat { Quenchies actively.",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      69,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 2
+  },
+  {
+    "name": "Firing Up Le Grill",
+    "description": "Have { Fire when finishing a recipe in a kitchen.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 1 I may be called LavaFlame2, but you're more Fiery than me!",
+    "thresholds": [
+      200,
+      1000,
+      6000,
+      40000,
+      200000,
+      1000000,
+      6000000,
+      50000000,
+      200000000,
+      1750000000
+    ],
+    "group": 3
+  },
+  {
+    "name": "Dishin' Out Some Meals",
+    "description": "Upgrade Meal } to Lv. { within the Dinner Menu!",
+    "levelText": "Turkey a la Thank Salad Garlic Bread Cabbage Sawdust Bunt Cake Mutton Massive Fig Giant Tomato BillJackPepper",
+    "pointsBase": 10,
+    "secondLine": "1 1 All that meal prep and it's still RAW! PATHETIC!",
+    "thresholds": [
+      2,
+      5,
+      7,
+      10,
+      14,
+      17,
+      20,
+      23,
+      27,
+      30
+    ],
+    "group": 3
+  },
+  {
+    "name": "Cracking Eggs",
+    "description": "Breed a } Mob { times.",
+    "levelText": "Squirrel Piggo Mallay Wild Boar Mecho Mouse Choccie Cool Bird Chippy Panda Hedgehog",
+    "pointsBase": 10,
+    "secondLine": "1 1 I tell u hwat that right thers quite the animal farm ya got pardner!",
+    "thresholds": [
+      5,
+      10,
+      30,
+      50,
+      100,
+      150,
+      200,
+      400,
+      600,
+      1500
+    ],
+    "group": 3
+  },
+  {
+    "name": "Mob Bullet Bursting",
+    "description": "Deal { dmg in a Mob Battle within a 5sec timeframe.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 1 Wow that was a KILLER team you used just now!",
+    "thresholds": [
+      200,
+      1250,
+      4000,
+      15000,
+      80000,
+      400000,
+      2500000,
+      10000000,
+      75000000,
+      300000000
+    ],
+    "group": 3
+  },
+  {
+    "name": "Light 'em Up Up Up",
+    "description": "Light up { lab features at the same time. Bonuses and jewels both count!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 IM ON FIIIIIIIREEE!!!!",
+    "thresholds": [
+      4,
+      8,
+      12,
+      16,
+      21,
+      26,
+      32,
+      35,
+      37,
+      42
+    ],
+    "group": 3
+  },
+  {
+    "name": "Consolidating Chips",
+    "description": "Equip { chips across all players in the Lab. Gonna need some lab levels for this",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 So many chips, so little space...",
+    "thresholds": [
+      4,
+      9,
+      15,
+      20,
+      26,
+      32,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 3
+  },
+  {
+    "name": "Begone Troll!",
+    "description": "}",
+    "levelText": "Defeat the Massive Troll. He's the one who trolled you a while back... Succeed at 20 of the Troll's mindgames, aka when he lets you hit him Defeat the Massive Troll without failing a single Mindgame. He heals when you fail one. Defeat the Troll on 5 players, in order, starting with the 1st Kill the Chaotic Massive Troll, or CMT for short, or Chaotical Massiveie Trolle for long Kill Chaotic Massive Troll on 6 players, starting with the 1st. Kill Chaotic Massive Troll within the first 10 mindgames Defeat the Nightmare Massive Troll, or Nightmare Massive T for short Defeat Nightmare Troll on 10 players, in order from the 1st Defeat Nightmare Troll within 5 mindgames, equipping the red boxing gloves",
+    "pointsBase": 10,
+    "secondLine": "2 1 The troll obviously isn't dying despite insisting he is... very suspicious...",
+    "thresholds": [
+      1,
+      20,
+      1,
+      5,
+      1,
+      6,
+      1,
+      1,
+      10,
+      1
+    ],
+    "group": 3
+  },
+  {
+    "name": "Achievement Astronaut",
+    "description": "Complete { Hyperion Nebula achieves, accessed with that button in the top left!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Filler haha",
+    "thresholds": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 3
+  },
+  {
+    "name": "Cracked Crystals",
+    "description": "Defeat { Crystal monster from any world.",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 3
+  },
+  {
+    "name": "Miniboss Masher",
+    "description": "Defeat { Miniboss from any world.",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 3
+  },
+  {
+    "name": "Sailin' Round Town",
+    "description": "Travel a total of {m in sailing.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Now do you understand, that the singular piece isn't fake???",
+    "thresholds": [
+      100,
+      1000,
+      5000,
+      50000,
+      500000,
+      2500000,
+      20000000,
+      100000000,
+      400000000,
+      2000000000
+    ],
+    "group": 4
+  },
+  {
+    "name": "Decked out Decks",
+    "description": "Upgrade your boats { times. In other words, the Lv of all your boats combined.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Thems some fiiiine lookin' boats! I guess you really are the captian now!",
+    "thresholds": [
+      20,
+      160,
+      360,
+      640,
+      1000,
+      1440,
+      2000,
+      2750,
+      3600,
+      5000
+    ],
+    "group": 4
+  },
+  {
+    "name": "Divinilicious Licks",
+    "description": "Have the total Divinity LV of all your characters add up to {",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 If Idleoneers could draw, they'd draw their gods in their image.",
+    "thresholds": [
+      25,
+      60,
+      100,
+      150,
+      225,
+      300,
+      450,
+      600,
+      750,
+      900
+    ],
+    "group": 4
+  },
+  {
+    "name": "Truly Riveting Gaming",
+    "description": "Pick a total of { plants in gaming.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Wow! You should go wishlist IdleOn Gardening Deluxe, my next spinoff game! Haha jk, unless...?",
+    "thresholds": [
+      25,
+      100,
+      200,
+      500,
+      2000,
+      7500,
+      15000,
+      25000,
+      75000,
+      200000
+    ],
+    "group": 4
+  },
+  {
+    "name": "Now I Aint Sayin You A...",
+    "description": "Get A Gold Nugget Multi of at least {x.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 You're quite the Digger mate! But u don't hang 'round no broken spade...",
+    "thresholds": [
+      10,
+      100,
+      500,
+      2500,
+      10000,
+      25000,
+      50000,
+      100000,
+      200000,
+      999999
+    ],
+    "group": 4
+  },
+  {
+    "name": "Slab of Legend",
+    "description": "Find a total of { items in the Slab.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 You found EVERYTHING! Well, everything until I add more hehe!",
+    "thresholds": [
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1100,
+      1200,
+      1300,
+      1405
+    ],
+    "group": 4
+  },
+  {
+    "name": "Cracking The Kruk!",
+    "description": "}",
+    "levelText": "Defeat the evil KattleKruk Divinity from within his Volcano Defeat Kattlekruk without letting moles heal him more than 5 times Defeat Kattlekruk on 6 players, in order, starting with the 1st Kill Chaotic Kattlekruk. Kill Chaotic Kattlekruk without letting moles heal more than 3 times. Defeat Chaotic Kattlekruk within 30 seconds of entering. Defeat Chaotic Kattlekruk on 7 players, in order from the 1st Defeat Nightmare Kattlekruk, the scariest boss of all time. Defeat Nightmare Kattlekruk before he heals even once from moles Defeat Nightmare Kattlekruk on 10 players, in order from the 1st",
+    "pointsBase": 10,
+    "secondLine": "2 1 Kattlekruk's demeanor gives you the feeling there are powers greater than the Gods",
+    "thresholds": [
+      1,
+      1,
+      6,
+      1,
+      1,
+      1,
+      7,
+      1,
+      1,
+      10
+    ],
+    "group": 4
+  },
+  {
+    "name": "Achievement Promethean",
+    "description": "Complete { Smolderin Plateau achieves, accessed with that button in the top left!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Filler haha",
+    "thresholds": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 4
+  },
+  {
+    "name": "Nope",
+    "description": "You have enough daily stuff already. Go do the other world's daily task!",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      69420,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 4
+  },
+  {
+    "name": "Nuh uh",
+    "description": "Seriously, you don't need more daily stuff to do. I wont let you.",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      69420,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 4
+  },
+  {
+    "name": "Crop Numbah",
+    "description": "Have a total of { digits across all crops owned, so 813 apples is +3 digits",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Thats a LOT of crops... yea best I can give is 4 magic beans.",
+    "thresholds": [
+      30,
+      60,
+      120,
+      180,
+      250,
+      350,
+      500,
+      750,
+      1000,
+      1400
+    ],
+    "group": 5
+  },
+  {
+    "name": "OG, Oh Geez",
+    "description": "Overgrow your crops a total of { times.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Oh Geez... you lost so much gains by waiting for 1024x all those times!",
+    "thresholds": [
+      100,
+      300,
+      1000,
+      2500,
+      5000,
+      10000,
+      25000,
+      50000,
+      100000,
+      250000
+    ],
+    "group": 5
+  },
+  {
+    "name": "Peak Sneak",
+    "description": "Have at least one Ninja Twin with a Sneaking LV of {",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Woah impressive, when did you finish this? I didn't even notice...",
+    "thresholds": [
+      20,
+      30,
+      50,
+      75,
+      100,
+      120,
+      140,
+      160,
+      180,
+      210
+    ],
+    "group": 5
+  },
+  {
+    "name": "Gold's Charm",
+    "description": "Have the total +LV of all your best Gold Charms in Sneaking add up to {",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 All those LVs and you still want more, when will it be enough?",
+    "thresholds": [
+      20,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      500
+    ],
+    "group": 5
+  },
+  {
+    "name": "Essential Digits",
+    "description": "Have a total of { digits across all essence owned within Summoning.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Essentially speaking, you have a lot of unspent essence.",
+    "thresholds": [
+      4,
+      10,
+      15,
+      20,
+      30,
+      45,
+      60,
+      80,
+      100,
+      125
+    ],
+    "group": 5
+  },
+  {
+    "name": "I'll Take It",
+    "description": "Find { items while sneaking around.",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 You stole all those items. Hope you're proud... oh you are? Well good!",
+    "thresholds": [
+      10,
+      25,
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3500,
+      7500,
+      15000
+    ],
+    "group": 5
+  },
+  {
+    "name": "Pillaging The Emperor!",
+    "description": "}",
+    "levelText": "Defeat the Emperor on his own sacred Castle Grounds Reach Showdown 3 by defeating the Emperor twice Defeat the Emperor on 3 players, in order, starting with the 1st Reach Showdown 5 by defeating the Emperor twice. Reach Showdown 10 by defeating the Emperor nine times. Reach Showdown 15 by defeating the Emperor fourteen times. Reach Showdown 21 by defeating the Emperor twenty times Reach Showdown 50 by defeating the Emperor fourty nine times Reach Showdown 75 by defeating the Emperor seventy four times Reach Showdown 100 by defeating the Emperor ninety nine times",
+    "pointsBase": 10,
+    "secondLine": "2 1 Kattlekruk's demeanor gives you the feeling there are powers greater than the Gods",
+    "thresholds": [
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "group": 5
+  },
+  {
+    "name": "Achievement Theist",
+    "description": "Complete { Spirited Valley achieves, accessed with that button in the top left!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Filler haha",
+    "thresholds": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 5
+  },
+  {
+    "name": "Nope",
+    "description": "You have enough daily stuff already. Go do the other world's daily task!",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      69420,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 5
+  },
+  {
+    "name": "Nuh uh",
+    "description": "Seriously, you don't need more daily stuff to do. I wont let you.",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      69420,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 5
+  },
+  {
+    "name": "Marathon Delver",
+    "description": "Use up { or more Stamina in a single Spelunking Delve",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Ok, now go use up IRL Stamina on a real marathon!",
+    "thresholds": [
+      100,
+      500,
+      3100,
+      8000,
+      20000,
+      40000,
+      80000,
+      150000,
+      250000,
+      500000
+    ],
+    "group": 6
+  },
+  {
+    "name": "Record Depths",
+    "description": "Have a total Best Depth of { across all tunnels, including Manic Mode!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Quit while you're ahead... or, below? I guess?",
+    "thresholds": [
+      50,
+      300,
+      1000,
+      2500,
+      5000,
+      10000,
+      25000,
+      50000,
+      100000,
+      10000
+    ],
+    "group": 6
+  },
+  {
+    "name": "Minehead 1HKO",
+    "description": "Deal { Damage in a single round of Minehead's Depth Charge!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Aw shucks, I knew you liked minehead all along!",
+    "thresholds": [
+      5000,
+      20000,
+      100000,
+      500000,
+      2500000,
+      10000000,
+      50000000,
+      250000000,
+      1000000000,
+      2000000000
+    ],
+    "group": 6
+  },
+  {
+    "name": "Smarti Sushi",
+    "description": "Reach a total Knowledge LV across all your Sushi of {",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 It's not real knowledge ya know, it's just pixellated sushi.",
+    "thresholds": [
+      100,
+      200,
+      300,
+      500,
+      750,
+      1000,
+      1300,
+      1600,
+      2000,
+      2500
+    ],
+    "group": 6
+  },
+  {
+    "name": "Undisclosed Task",
+    "description": "To be revealed in World 7 Part 3!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 Essentially speaking, you have a lot of unspent essence.",
+    "thresholds": [
+      4,
+      10,
+      15,
+      20,
+      30,
+      45,
+      60,
+      80,
+      100,
+      125
+    ],
+    "group": 6
+  },
+  {
+    "name": "Undisclosed Task",
+    "description": "To be revealed in World 7 Part 3!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "1 0 You stole all those items. Hope you're proud... oh you are? Well good!",
+    "thresholds": [
+      10,
+      25,
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3500,
+      7500,
+      15000
+    ],
+    "group": 6
+  },
+  {
+    "name": "Sinking the Nautilus!",
+    "description": "}",
+    "levelText": "Defeat the World 7 boss! Reach Showdown 3 by defeating the Emperor twice Defeat the Emperor on 3 players, in order, starting with the 1st Reach Showdown 5 by defeating the Emperor twice. Reach Showdown 10 by defeating the Emperor nine times. Reach Showdown 15 by defeating the Emperor fourteen times. Reach Showdown 21 by defeating the Emperor twenty times Reach Showdown 50 by defeating the Emperor fourty nine times Reach Showdown 75 by defeating the Emperor seventy four times Reach Showdown 100 by defeating the Emperor ninety nine times",
+    "pointsBase": 10,
+    "secondLine": "2 1 Kattlekruk's demeanor gives you the feeling there are powers greater than the Gods",
+    "thresholds": [
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "group": 6
+  },
+  {
+    "name": "Achievement Diver",
+    "description": "Complete { Shimmerfin Achievements, not that you can yet!",
+    "levelText": "Blank420q",
+    "pointsBase": 10,
+    "secondLine": "2 0 Filler haha",
+    "thresholds": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "group": 6
+  },
+  {
+    "name": "Nope",
+    "description": "You have enough daily stuff already. Go do the other world's daily task!",
+    "levelText": "Blank420q",
+    "pointsBase": 6,
+    "secondLine": "0",
+    "thresholds": [
+      69420,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 6
+  },
+  {
+    "name": "Nuh uh",
+    "description": "Seriously, you don't need more daily stuff to do. I wont let you.",
+    "levelText": "Blank420q",
+    "pointsBase": 4,
+    "secondLine": "0",
+    "thresholds": [
+      69420,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "group": 6
+  }
+]

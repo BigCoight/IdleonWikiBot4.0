@@ -14,79 +14,79 @@
       39,
       42
     ],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Glumlee": {
     "npc": "Glumlee",
     "marker": [0, 0],
     "mainStory": [3, 6],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Picnic Stowaway": {
     "npc": "Picnic_Stowaway",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [20]
+    "blueMarkerFrom": [20]
   },
   "Stiltzcho": {
     "npc": "Stiltzcho",
     "marker": [9, -3],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Town Marble": {
     "npc": "Town_Marble",
     "marker": [-16, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Woodsman": {
     "npc": "Woodsman",
     "marker": [18, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "TP Pete": {
     "npc": "TP_Pete",
     "marker": [-8, -4],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Promotheus": {
     "npc": "Promotheus",
     "marker": [-10, 0],
     "mainStory": [2, 10],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Speccius": {
     "npc": "Speccius",
     "marker": [36, 27],
     "mainStory": [1, 8],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Whattso": {
     "npc": "Whattso",
     "marker": [-17, -21],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Scubidew": {
     "npc": "Scubidew",
     "marker": [-7, -7],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Fishpaste97": {
     "npc": "Fishpaste97",
     "marker": [-7, -10],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Loveulyte": {
     "npc": "Loveulyte",
     "marker": [-15, 14],
     "mainStory": [-7, -5],
-    "x3": [1]
+    "blueMarkerFrom": [1]
   },
   "Cowbo Jones": {
     "npc": "Cowbo_Jones",
@@ -107,13 +107,13 @@
       50,
       54
     ],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Giftmas Blobulyte": {
     "npc": "Giftmas_Blobulyte",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [1]
+    "blueMarkerFrom": [1]
   },
   "Hoggindaz": {
     "npc": "Hoggindaz",
@@ -130,258 +130,258 @@
       36,
       39
     ],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Carpetiem": {
     "npc": "Carpetiem",
     "marker": [0, 0],
     "mainStory": [5, 9, 13, 17],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Coastiolyte": {
     "npc": "Coastiolyte",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [1]
+    "blueMarkerFrom": [1]
   },
   "Gangster Gus": {
     "npc": "Gangster_Gus",
     "marker": [50, -15],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Shuvelle": {
     "npc": "Shuvelle",
     "marker": [0, 0],
     "mainStory": [3, 6, 9, 12],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Yondergreen": {
     "npc": "Yondergreen",
     "marker": [0, 0],
     "mainStory": [3, 6, 9, 12],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Bill Brr": {
     "npc": "Bill_Brr",
     "marker": [0, 0],
     "mainStory": [2, 5, 9, 12],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Gobo": {
     "npc": "Gobo",
     "marker": [65, -34],
     "mainStory": [3, 6, 9, 12, 16],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Nebula Neddy": {
     "npc": "Nebula_Neddy",
     "marker": [-7, -6],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Lava Larry": {
     "npc": "Lava_Larry",
     "marker": [-7, -6],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Eliteus": {
     "npc": "Eliteus",
     "marker": [-7, 0],
     "mainStory": [2, 4],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Slargon": {
     "npc": "Slargon",
     "marker": [16, 7],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Pirate Porkchop": {
     "npc": "Pirate_Porkchop",
     "marker": [-10, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Poigu": {
     "npc": "Poigu",
     "marker": [-10, -3],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Muhmuguh": {
     "npc": "Muhmuguh",
     "marker": [12, -45],
     "mainStory": [2, 6, 10],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Nebulyte": {
     "npc": "Nebulyte",
     "marker": [15, -28],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Monolith": {
     "npc": "Monolith",
     "marker": [-25, -10],
     "mainStory": [1, 4, 7],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Lafu Shi": {
     "npc": "Lafu_Shi",
     "marker": [63, 0],
     "mainStory": [2, 5, 8, 11, 14, 17],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Spirit Sungmin": {
     "npc": "Spirit_Sungmin",
     "marker": [20, -6],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Masterius": {
     "npc": "Masterius",
     "marker": [0, 0],
     "mainStory": [2, 4],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Snootie": {
     "npc": "Snootie",
     "marker": [-20, -325],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Bloo Radley": {
     "npc": "Bloo_Radley",
     "marker": [1000, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Toobus Goobus": {
     "npc": "Toobus_Goobus",
     "marker": [-9, -20],
     "mainStory": [4, 7, 10, 13],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Zenelith": {
     "npc": "Zenelith",
     "marker": [-17, -8],
     "mainStory": [1],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Wavey Wayne": {
     "npc": "Wavey_Wayne",
     "marker": [-6, 20],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Coral Kid": {
     "npc": "Coral_Kid",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Musselini": {
     "npc": "Musselini",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Forest Soul": {
     "npc": "Forest_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Dune Soul": {
     "npc": "Dune_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Root Soul": {
     "npc": "Root_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Frigid Soul": {
     "npc": "Frigid_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Squish Soul": {
     "npc": "Squish_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Oozie Soul": {
     "npc": "Oozie_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Brezy Soul": {
     "npc": "Brezy_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Deeps Soul": {
     "npc": "Deeps_Soul",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Keymaster": {
     "npc": "Keymaster",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Pet Dog": {
     "npc": "Pet_Dog",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Minehead": {
     "npc": "Minehead",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "D. Coral": {
     "npc": "D._Coral",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Glimbo": {
     "npc": "Glimbo",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Sushi Station": {
     "npc": "Sushi_Station",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "The Button": {
     "npc": "The_Button",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   },
   "Jelly": {
     "npc": "Jelly",
     "marker": [0, 0],
     "mainStory": [-7, -5],
-    "x3": [99999]
+    "blueMarkerFrom": [99999]
   }
 }

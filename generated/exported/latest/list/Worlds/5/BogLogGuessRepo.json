@@ -1,0 +1,15 @@
+[
+  {"guess": 1, "deathCards": 1, "hoursWon": 1},
+  {"guess": 2, "deathCards": 1, "hoursWon": 1},
+  {"guess": 3, "deathCards": 1, "hoursWon": 2},
+  {"guess": 4, "deathCards": 2, "hoursWon": 3},
+  {"guess": 5, "deathCards": 3, "hoursWon": 5},
+  {"guess": 6, "deathCards": 4, "hoursWon": 8},
+  {"guess": 7, "deathCards": 5, "hoursWon": 12},
+  {"guess": 8, "deathCards": 7, "hoursWon": 24},
+  {"guess": 9, "deathCards": 8, "hoursWon": 36},
+  {"guess": 10, "deathCards": 9, "hoursWon": 72},
+  {"guess": 11, "deathCards": 9, "hoursWon": 96},
+  {"guess": 12, "deathCards": 9, "hoursWon": 96},
+  {"guess": 13, "deathCards": 9, "hoursWon": 120}
+]

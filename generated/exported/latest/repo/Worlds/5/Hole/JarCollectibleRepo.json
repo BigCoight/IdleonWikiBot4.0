@@ -1,0 +1,282 @@
+{
+  "0": {
+    "index": 0,
+    "name": "ABNORMAL RUPIE",
+    "bonusPerLevel": 20,
+    "unreadValue2": "Filler",
+    "description": "Rupies found are worth +{% more. @ Current Rupie Value:$"
+  },
+  "1": {
+    "index": 1,
+    "name": "SAPPHIRE DROPLET",
+    "bonusPerLevel": 10,
+    "unreadValue2": "Filler",
+    "description": "Jar production rate is +{% faster."
+  },
+  "2": {
+    "index": 2,
+    "name": "EFFERVESCENT DIAMOND",
+    "bonusPerLevel": 20,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to find Opals in Tall Jars."
+  },
+  "3": {
+    "index": 3,
+    "name": "TORTOLE ROCK",
+    "bonusPerLevel": 25,
+    "unreadValue2": "Filler",
+    "description": "All rupies found are worth a whopping }x more!"
+  },
+  "4": {
+    "index": 4,
+    "name": "NATURAL PEARL",
+    "bonusPerLevel": 15,
+    "unreadValue2": "Filler",
+    "description": "All villagers gain +{% more EXP."
+  },
+  "5": {
+    "index": 5,
+    "name": "AMETHYST HEARTSTONE",
+    "bonusPerLevel": 10,
+    "unreadValue2": "Filler",
+    "description": "All skilling caverns require {% less Resources to get opals!"
+  },
+  "6": {
+    "index": 6,
+    "name": "AMBER SQUARE",
+    "bonusPerLevel": 25,
+    "unreadValue2": "Filler",
+    "description": "Rupies found are worth +{% more."
+  },
+  "7": {
+    "index": 7,
+    "name": "VERDANT THORNS",
+    "bonusPerLevel": 25,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to find new Collectibles."
+  },
+  "8": {
+    "index": 8,
+    "name": "VIOLENT VIOLETS",
+    "bonusPerLevel": 20,
+    "unreadValue2": "Filler",
+    "description": "All buckets get }x Bucket Fill Rate!"
+  },
+  "9": {
+    "index": 9,
+    "name": "BLUE FABERGE EGG",
+    "bonusPerLevel": 15,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to enchant a Collectible"
+  },
+  "10": {
+    "index": 10,
+    "name": "SHADOW PRISM",
+    "bonusPerLevel": 20,
+    "unreadValue2": "Filler",
+    "description": "All villagers gain +{% more EXP."
+  },
+  "11": {
+    "index": 11,
+    "name": "BIG BEEF ROCK",
+    "bonusPerLevel": 25,
+    "unreadValue2": "Filler",
+    "description": "}x faster Bell Ring Rate!"
+  },
+  "12": {
+    "index": 12,
+    "name": "EMERALD ORE",
+    "bonusPerLevel": 30,
+    "unreadValue2": "Filler",
+    "description": "All villagers gain +{% more EXP."
+  },
+  "13": {
+    "index": 13,
+    "name": "DAWN PRISM",
+    "bonusPerLevel": 30,
+    "unreadValue2": "Filler",
+    "description": "Rupies found are worth +{% more."
+  },
+  "14": {
+    "index": 14,
+    "name": "SWAMPSTONE",
+    "bonusPerLevel": 25,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to find Opals in Tall Jars."
+  },
+  "15": {
+    "index": 15,
+    "name": "FROST SPIRESTONE",
+    "bonusPerLevel": 12,
+    "unreadValue2": "Filler",
+    "description": "Jar production rate is +{% faster."
+  },
+  "16": {
+    "index": 16,
+    "name": "ROSEMERALD",
+    "bonusPerLevel": 10,
+    "unreadValue2": "Filler",
+    "description": "}x Faster study rate for villager Bolaia"
+  },
+  "17": {
+    "index": 17,
+    "name": "BLOOD GLASS",
+    "bonusPerLevel": 40,
+    "unreadValue2": "Filler",
+    "description": "All rupies found are worth a whopping }x more!"
+  },
+  "18": {
+    "index": 18,
+    "name": "SUNRISE DIAMOND",
+    "bonusPerLevel": 25,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to enchant a Collectible"
+  },
+  "19": {
+    "index": 19,
+    "name": "MINCERAFT GEM",
+    "bonusPerLevel": 20,
+    "unreadValue2": "Filler",
+    "description": "+{% Monument AFK Gain rate."
+  },
+  "20": {
+    "index": 20,
+    "name": "CRIMSON SPADE",
+    "bonusPerLevel": 20,
+    "unreadValue2": "Filler",
+    "description": "The harp produces }x more Notes!"
+  },
+  "21": {
+    "index": 21,
+    "name": "STAINED GLASSDROP",
+    "bonusPerLevel": 35,
+    "unreadValue2": "Filler",
+    "description": "Rupies found are worth +{% more."
+  },
+  "22": {
+    "index": 22,
+    "name": "TABULA RASASTONE",
+    "bonusPerLevel": 32,
+    "unreadValue2": "Filler",
+    "description": "All villagers gain +{% more EXP."
+  },
+  "23": {
+    "index": 23,
+    "name": "DEEP BLUE SQUARE",
+    "bonusPerLevel": 1,
+    "unreadValue2": "Filler",
+    "description": "+{% Gambit PTS"
+  },
+  "24": {
+    "index": 24,
+    "name": "EARTHBOUND GEODE",
+    "bonusPerLevel": 15,
+    "unreadValue2": "Filler",
+    "description": "Jar production rate is +{% faster."
+  },
+  "25": {
+    "index": 25,
+    "name": "INFERNO DROPLET",
+    "bonusPerLevel": 40,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to find new Collectibles."
+  },
+  "26": {
+    "index": 26,
+    "name": "OCTOGONAL GEM",
+    "bonusPerLevel": 30,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to enchant a Collectible"
+  },
+  "27": {
+    "index": 27,
+    "name": "SOLARFANG",
+    "bonusPerLevel": 32,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to find Opals in Tall Jars."
+  },
+  "28": {
+    "index": 28,
+    "name": "MYSTIC ORE",
+    "bonusPerLevel": 50,
+    "unreadValue2": "Filler",
+    "description": "All rupies found are worth a whopping }x more!"
+  },
+  "29": {
+    "index": 29,
+    "name": "ARCANE PRISM",
+    "bonusPerLevel": 38,
+    "unreadValue2": "Filler",
+    "description": "All villagers gain +{% more EXP."
+  },
+  "30": {
+    "index": 30,
+    "name": "MURKY FABREGE EGG",
+    "bonusPerLevel": 1,
+    "unreadValue2": "Filler",
+    "description": "+{% Gambit PTS"
+  },
+  "31": {
+    "index": 31,
+    "name": "CORPORE ROCK",
+    "bonusPerLevel": 1,
+    "unreadValue2": "Filler",
+    "description": "Boosts a future cavern... futuuure..!"
+  },
+  "32": {
+    "index": 32,
+    "name": "TWILIGHT PRISM",
+    "bonusPerLevel": 1,
+    "unreadValue2": "Filler",
+    "description": "Boosts a future cavern... futuuure..!"
+  },
+  "33": {
+    "index": 33,
+    "name": "TEWBALL ORBSTONE",
+    "bonusPerLevel": 40,
+    "unreadValue2": "Filler",
+    "description": "Rupies found are worth +{% more."
+  },
+  "34": {
+    "index": 34,
+    "name": "MAD MUSCLE ROCK",
+    "bonusPerLevel": 40,
+    "unreadValue2": "Filler",
+    "description": "}x higher chance to enchant a Collectible"
+  },
+  "35": {
+    "index": 35,
+    "name": "SUNROOT SPLINTERS",
+    "bonusPerLevel": 40,
+    "unreadValue2": "Filler",
+    "description": "All villagers gain +{% more EXP."
+  },
+  "36": {
+    "index": 36,
+    "name": "TWISTED RUPIE",
+    "bonusPerLevel": 75,
+    "unreadValue2": "Filler",
+    "description": "}x faster Bell Ring Rate!"
+  },
+  "37": {
+    "index": 37,
+    "name": "OVERLOADED RELIC",
+    "bonusPerLevel": 1,
+    "unreadValue2": "Filler",
+    "description": "Boosts a future cavern... futuuure..!"
+  },
+  "38": {
+    "index": 38,
+    "name": "SUNBURST PEARL",
+    "bonusPerLevel": 1,
+    "unreadValue2": "Filler",
+    "description": "Boosts a future cavern... futuuure..!"
+  },
+  "39": {
+    "index": 39,
+    "name": "BLOODFANG SPIRES",
+    "bonusPerLevel": 1,
+    "unreadValue2": "Filler",
+    "description": "Boosts a future cavern... futuuure..!"
+  }
+}

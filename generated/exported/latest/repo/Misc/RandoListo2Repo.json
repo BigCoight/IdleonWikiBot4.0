@@ -78,6 +78,66 @@
       "box10"
     ]
   },
+  "bog_log_death_cards": {
+    "index": 6,
+    "name": "bog_log_death_cards",
+    "elements": [
+      "1",
+      "1",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9",
+      "9"
+    ]
+  },
+  "bog_log_hours_won": {
+    "index": 7,
+    "name": "bog_log_hours_won",
+    "elements": [
+      "1",
+      "1",
+      "2",
+      "3",
+      "5",
+      "8",
+      "12",
+      "24",
+      "36",
+      "72",
+      "96",
+      "96",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120",
+      "120"
+    ]
+  },
   "flavour_names": {
     "index": 9,
     "name": "flavour_names",
@@ -143,9 +203,9 @@
       "World_7_Skill_3_my_man,_not_yet."
     ]
   },
-  "cove_upgrade_x1": {
+  "cove_upgrade_bonus": {
     "index": 13,
-    "name": "cove_upgrade_x1",
+    "name": "cove_upgrade_bonus",
     "elements": [
       "1",
       "15",
@@ -173,9 +233,9 @@
       "1"
     ]
   },
-  "cove_upgrade_x2": {
+  "cove_upgrade_cost_base": {
     "index": 14,
-    "name": "cove_upgrade_x2",
+    "name": "cove_upgrade_cost_base",
     "elements": [
       "7.5",
       "1.35",

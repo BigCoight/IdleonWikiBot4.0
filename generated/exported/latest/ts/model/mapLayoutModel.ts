@@ -1,7 +1,7 @@
-import { CreatedActorModel } from './createdActorModel';
+import { MapCreatedActorModel } from './mapCreatedActorModel';
 import { MapLayerModel } from './mapLayerModel';
+import { MapPlacedActorModel } from './mapPlacedActorModel';
 import { MapRegionModel } from './mapRegionModel';
-import { PlacedActorModel } from './placedActorModel';
 
 export interface MapLayoutModel {
     id: number,
@@ -12,8 +12,8 @@ export interface MapLayoutModel {
     tileHeight?: number,
     groundFromCode?: string,
     layers?: Record<string, MapLayerModel>,
-    actors?: Record<string, PlacedActorModel>,
+    actors?: Record<string, MapPlacedActorModel>,
     regions?: Record<string, MapRegionModel>,
     backdropFromCode?: string,
-    createdFromCode?: Record<string, CreatedActorModel>
+    createdFromCode?: Record<string, MapCreatedActorModel>
 }

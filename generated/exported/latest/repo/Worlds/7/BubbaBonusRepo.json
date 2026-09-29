@@ -1,0 +1,9 @@
+{
+  "1": {"index": 1, "bonus": "+{% Build Rate", "bonusPerLevel": 10},
+  "2": {"index": 2, "bonus": "+{% Critter Gain", "bonusPerLevel": 5},
+  "3": {"index": 3, "bonus": "+{% Soul Gain", "bonusPerLevel": 5},
+  "4": {"index": 4, "bonus": "+{% Total DMG", "bonusPerLevel": 15},
+  "5": {"index": 5, "bonus": "+{% All Kills", "bonusPerLevel": 1},
+  "6": {"index": 6, "bonus": "{% XP Multi", "bonusPerLevel": 4},
+  "7": {"index": 7, "bonus": "-{% Atom Cost", "bonusPerLevel": 3}
+}

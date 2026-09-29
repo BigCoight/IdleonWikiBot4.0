@@ -1,0 +1,128 @@
+[
+  {
+    "index": 0,
+    "description": "Adds a new Magnifier for you to use! Drag it around just like you do with your other magnifier!",
+    "startX": -140,
+    "startY": 2,
+    "angle": -10,
+    "x": 20,
+    "y": 34
+  },
+  {
+    "index": 1,
+    "description": "Adds a new shape to your Research Grid, which boosts the bonuses of all squares it touches!",
+    "startX": 60,
+    "startY": -129,
+    "angle": 13,
+    "x": 125,
+    "y": 69
+  },
+  {
+    "index": 2,
+    "description": "Adds another shape to your Research Grid! Keep in mind, each grid upgrade can only be boosted by one shape at a time. No point in overlapping shapes!",
+    "startX": 239,
+    "startY": -127,
+    "angle": 3,
+    "x": 244,
+    "y": 29
+  },
+  {
+    "index": 3,
+    "description": "You can now place TWO magnifiers on the same Observation!",
+    "startX": -126,
+    "startY": 86,
+    "angle": 5,
+    "x": 46,
+    "y": 158
+  },
+  {
+    "index": 4,
+    "description": "Adds another shape to your Research Grid!",
+    "startX": -127,
+    "startY": 114,
+    "angle": -2,
+    "x": 181,
+    "y": 180
+  },
+  {
+    "index": 5,
+    "description": "You now get an additional Grid Point every 10 Research Levels!",
+    "startX": 289,
+    "startY": -131,
+    "angle": -5,
+    "x": 362,
+    "y": 50
+  },
+  {
+    "index": 6,
+    "description": "You can now place THREE magnifiers on the same Observation!",
+    "startX": 265,
+    "startY": -135,
+    "angle": 10,
+    "x": 294,
+    "y": 142
+  },
+  {
+    "index": 7,
+    "description": "Adds another shape to your Research Grid!",
+    "startX": -130,
+    "startY": 190,
+    "angle": -3,
+    "x": 22,
+    "y": 267
+  },
+  {
+    "index": 8,
+    "description": "You can now rotate your shapes! You'll find the rotation buttons after selecting a shape.",
+    "startX": 396,
+    "startY": -128,
+    "angle": 8,
+    "x": 473,
+    "y": 24
+  },
+  {
+    "index": 9,
+    "description": "Adds yet another Magnifier to your Clipboard! Those Observations wont observe themselves!",
+    "startX": 438,
+    "startY": -128,
+    "angle": 2,
+    "x": 435,
+    "y": 144
+  },
+  {
+    "index": 10,
+    "description": "Adds another shape to your Research Grid!",
+    "startX": -128,
+    "startY": 230,
+    "angle": 3,
+    "x": 136,
+    "y": 271
+  },
+  {
+    "index": 11,
+    "description": "You can now place TWENTY magnif.... wait, wait no, I meant four... FOUR magnifiers on the same Observation!",
+    "startX": -130,
+    "startY": 240,
+    "angle": -3,
+    "x": 273,
+    "y": 267
+  },
+  {
+    "index": 12,
+    "description": "Adds an additional Magnifier to your Clipboard!",
+    "startX": 272,
+    "startY": -132,
+    "angle": 4,
+    "x": 382,
+    "y": 244
+  },
+  {
+    "index": 13,
+    "description": "+1 Magnifier! Bro why you even clicking on this one, you absolutely knew what this did from the picture...",
+    "startX": 426,
+    "startY": -138,
+    "angle": -11,
+    "x": 496,
+    "y": 260
+  }
+]

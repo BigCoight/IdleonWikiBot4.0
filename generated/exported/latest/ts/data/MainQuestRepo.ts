@@ -24,7 +24,7 @@ export const initMainQuestRepo = () => {
                 39,
                 42
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -38,7 +38,7 @@ export const initMainQuestRepo = () => {
                 3,
                 6
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -52,7 +52,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 20
             ]
         }),
@@ -66,7 +66,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -80,7 +80,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -94,7 +94,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -108,7 +108,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -122,7 +122,7 @@ export const initMainQuestRepo = () => {
                 2,
                 10
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -136,7 +136,7 @@ export const initMainQuestRepo = () => {
                 1,
                 8
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -150,7 +150,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -164,7 +164,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -178,7 +178,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -192,7 +192,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 1
             ]
         }),
@@ -218,7 +218,7 @@ export const initMainQuestRepo = () => {
                 50,
                 54
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -232,7 +232,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 1
             ]
         }),
@@ -254,7 +254,7 @@ export const initMainQuestRepo = () => {
                 36,
                 39
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -270,7 +270,7 @@ export const initMainQuestRepo = () => {
                 13,
                 17
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -284,7 +284,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 1
             ]
         }),
@@ -298,7 +298,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -314,7 +314,7 @@ export const initMainQuestRepo = () => {
                 9,
                 12
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -330,7 +330,7 @@ export const initMainQuestRepo = () => {
                 9,
                 12
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -346,7 +346,7 @@ export const initMainQuestRepo = () => {
                 9,
                 12
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -363,7 +363,7 @@ export const initMainQuestRepo = () => {
                 12,
                 16
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -377,7 +377,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -391,7 +391,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -405,7 +405,7 @@ export const initMainQuestRepo = () => {
                 2,
                 4
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -419,7 +419,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -433,7 +433,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -447,7 +447,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -462,7 +462,7 @@ export const initMainQuestRepo = () => {
                 6,
                 10
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -476,7 +476,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -491,7 +491,7 @@ export const initMainQuestRepo = () => {
                 4,
                 7
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -509,7 +509,7 @@ export const initMainQuestRepo = () => {
                 14,
                 17
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -523,7 +523,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -537,7 +537,7 @@ export const initMainQuestRepo = () => {
                 2,
                 4
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -551,7 +551,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -565,7 +565,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -581,7 +581,7 @@ export const initMainQuestRepo = () => {
                 10,
                 13
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -594,7 +594,7 @@ export const initMainQuestRepo = () => {
             "mainStory": [
                 1
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -608,7 +608,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -622,7 +622,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -636,7 +636,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -650,7 +650,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -664,7 +664,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -678,7 +678,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -692,7 +692,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -706,7 +706,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -720,7 +720,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -734,7 +734,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -748,7 +748,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -762,7 +762,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -776,7 +776,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -790,7 +790,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -804,7 +804,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -818,7 +818,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -832,7 +832,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -846,7 +846,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         }),
@@ -860,7 +860,7 @@ export const initMainQuestRepo = () => {
                 -7,
                 -5
             ],
-            "x3": [
+            "blueMarkerFrom": [
                 99999
             ]
         })    

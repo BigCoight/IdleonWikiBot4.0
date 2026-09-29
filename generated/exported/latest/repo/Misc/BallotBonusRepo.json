@@ -1,0 +1,207 @@
+{
+  "0": {
+    "index": 0,
+    "description": "All your characters deal }x more damage to enemies",
+    "bonus": 25,
+    "requirement": 0
+  },
+  "1": {
+    "index": 1,
+    "description": "All your characters deal }x more damage to enemies",
+    "bonus": 25,
+    "requirement": 0
+  },
+  "2": {
+    "index": 2,
+    "description": "Increases STR AGI WIS and LUK for all characters by +{%",
+    "bonus": 15,
+    "requirement": 0
+  },
+  "3": {
+    "index": 3,
+    "description": "Increases Defence and Accuracy by +{% for all characters",
+    "bonus": 30,
+    "requirement": 0
+  },
+  "4": {
+    "index": 4,
+    "description": "Logging in each day gives +{ more GP to your guild than you normally do",
+    "bonus": 30,
+    "requirement": 0
+  },
+  "5": {
+    "index": 5,
+    "description": "}x Kill per Kill, making monster kills worth more for portals and Deathnote",
+    "bonus": 20,
+    "requirement": 0
+  },
+  "6": {
+    "index": 6,
+    "description": "+{% AFK gain for both fighting and skills for all characters",
+    "bonus": 15,
+    "requirement": 0
+  },
+  "7": {
+    "index": 7,
+    "description": "Boosts all Mining EXP gain and Mining Efficiency by +{%",
+    "bonus": 42,
+    "requirement": 0
+  },
+  "8": {
+    "index": 8,
+    "description": "Boosts all Fishing EXP gain and Fishing Efficiency by +{%",
+    "bonus": 50,
+    "requirement": 0
+  },
+  "9": {
+    "index": 9,
+    "description": "Boosts all Choppin' EXP gain and Choppin' Efficiency by +{%",
+    "bonus": 38,
+    "requirement": 0
+  },
+  "10": {
+    "index": 10,
+    "description": "Boosts all Catching EXP gain and Catching Efficiency by +{%",
+    "bonus": 46,
+    "requirement": 0
+  },
+  "11": {
+    "index": 11,
+    "description": "Increases the amount of resources produced by the 3D Printer by }x",
+    "bonus": 20,
+    "requirement": 3
+  },
+  "12": {
+    "index": 12,
+    "description": "Boosts liquid generation rate for all Alchemy liquids by +{%",
+    "bonus": 25,
+    "requirement": 0
+  },
+  "13": {
+    "index": 13,
+    "description": "Boosts all Cooking EXP gain and Cooking Speed by +{%",
+    "bonus": 63,
+    "requirement": 4
+  },
+  "14": {
+    "index": 14,
+    "description": "Boosts Dungeon Credit and Dungeon Flurbo gain by }x",
+    "bonus": 50,
+    "requirement": 0
+  },
+  "15": {
+    "index": 15,
+    "description": "All your characters gain +{% more Class EXP from monsters",
+    "bonus": 60,
+    "requirement": 0
+  },
+  "16": {
+    "index": 16,
+    "description": "Speeds up Egg Incubation time and Breeding EXP gain by +{%",
+    "bonus": 50,
+    "requirement": 4
+  },
+  "17": {
+    "index": 17,
+    "description": "Boosts Sigil EXP gain by }x, still requires Sigils active in Lab",
+    "bonus": 80,
+    "requirement": 4
+  },
+  "18": {
+    "index": 18,
+    "description": "Boosts Construction Build Rate and Construction EXP gain by +{%",
+    "bonus": 40,
+    "requirement": 3
+  },
+  "19": {
+    "index": 19,
+    "description": "Boosts Shrine EXP gain by a staggering }x",
+    "bonus": 53,
+    "requirement": 3
+  },
+  "20": {
+    "index": 20,
+    "description": "Boosts Artifact Find chance in Sailing by }x",
+    "bonus": 31,
+    "requirement": 5
+  },
+  "21": {
+    "index": 21,
+    "description": "Boosts New Species chance when using DNA in Gaming by }x",
+    "bonus": 80,
+    "requirement": 5
+  },
+  "22": {
+    "index": 22,
+    "description": "Find +{% more Gold Nuggets when digging with the Shovel in Gaming",
+    "bonus": 75,
+    "requirement": 5
+  },
+  "23": {
+    "index": 23,
+    "description": "Boosts Divinity PTS gain by }x and Divinity EXP Gain by +{%",
+    "bonus": 60,
+    "requirement": 5
+  },
+  "24": {
+    "index": 24,
+    "description": "Boosts Sailing Captain EXP gain and Sailing Speed by }x",
+    "bonus": 50,
+    "requirement": 5
+  },
+  "25": {
+    "index": 25,
+    "description": "Boosts Sneaking Stealth by }x and EXP Gain by +{% for all your Ninja Twins",
+    "bonus": 65,
+    "requirement": 6
+  },
+  "26": {
+    "index": 26,
+    "description": "Boosts bonuses from all Golden Food by +{%",
+    "bonus": 30,
+    "requirement": 0
+  },
+  "27": {
+    "index": 27,
+    "description": "Increases Drop Rate for all your characters by +{%",
+    "bonus": 38,
+    "requirement": 0
+  },
+  "28": {
+    "index": 28,
+    "description": "Boosts Summoning EXP gain by +{% and all Essence gained by }x",
+    "bonus": 40,
+    "requirement": 6
+  },
+  "29": {
+    "index": 29,
+    "description": "Boosts Crop Value, and Farming EXP gain, AND Next Crop Chance by +{%",
+    "bonus": 40,
+    "requirement": 6
+  },
+  "30": {
+    "index": 30,
+    "description": "Increases Trapping EXP gain and Worship EXP gain by +{%",
+    "bonus": 54,
+    "requirement": 3
+  },
+  "31": {"index": 31, "description": "Increases Lab EXP gain by +{%", "bonus": 90, "requirement": 4},
+  "32": {
+    "index": 32,
+    "description": "Boosts Equinox Bar Fill rate by }x",
+    "bonus": 40,
+    "requirement": 3
+  },
+  "33": {
+    "index": 33,
+    "description": "Boosts Refinery Cycle Speed by +{%",
+    "bonus": 50,
+    "requirement": 3
+  },
+  "34": {
+    "index": 34,
+    "description": "Increases cash earned from monsters by +{%",
+    "bonus": 52,
+    "requirement": 0
+  }
+}

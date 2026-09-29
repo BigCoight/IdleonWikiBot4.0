@@ -1,0 +1,128 @@
+[
+  {
+    "index": 0,
+    "description": "Collect goldfish from the water reservoire. {s left.",
+    "requiredAmount": 2,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 1,
+    "description": "Take damage from any monster. {s left.",
+    "requiredAmount": 3,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 2,
+    "description": "Defeat Flake monsters. {s left.",
+    "requiredAmount": 9,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 3,
+    "description": "Collect plat ore from the flake rock. {s left.",
+    "requiredAmount": 3,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 4,
+    "description": "Defeat monsters of any kind. {s left.",
+    "requiredAmount": 12,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 5,
+    "description": "Defeat monsters within 50 pixels of a party member. {s left.",
+    "requiredAmount": 5,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 6,
+    "description": "Run around and cover some distance. {s left.",
+    "requiredAmount": 20,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 7,
+    "description": "Pick up a penguin critter. {s left.",
+    "requiredAmount": 1,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 8,
+    "description": "Defeat an Ice Guard. {s left.",
+    "requiredAmount": 1,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 9,
+    "description": "Defeat Mamooth monsters. {s left.",
+    "requiredAmount": 8,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 10,
+    "description": "Collect logs from the wispy tree. {s left.",
+    "requiredAmount": 3,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 11,
+    "description": "Block damage from any monster. {s left.",
+    "requiredAmount": 1,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 12,
+    "description": "Defeat Snowman monsters. {s left.",
+    "requiredAmount": 8,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 13,
+    "description": "Collect jellyfish from the water reservoire. {s left.",
+    "requiredAmount": 1,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 14,
+    "description": "Pick up ice cubes dropped by mobs. {s left.",
+    "requiredAmount": 10,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 15,
+    "description": "Defeat Thermister monsters. {s left.",
+    "requiredAmount": 7,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  },
+  {
+    "index": 16,
+    "description": "Pick up a bunny critter. {s left.",
+    "requiredAmount": 1,
+    "unreadColumn2": 0,
+    "clearsProgress": true
+  },
+  {
+    "index": 17,
+    "description": "Defeat Neyeptune monsters. {s left.",
+    "requiredAmount": 7,
+    "unreadColumn2": 0,
+    "clearsProgress": false
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "0": {
+    "kind": 0,
+    "kindField": 4,
+    "drops": [
+      {
+        "item": "PremiumGem",
+        "itemFrom": null,
+        "itemComputed": null,
+        "quantity": "Math.floor(EventFun[5]/25)",
+        "times": 25
+      }
+    ],
+    "raises": {}
+  },
+  "1": {
+    "kind": 1,
+    "kindField": 4,
+    "drops": [],
+    "raises": {"325": "EventFun[5]"}
+  },
+  "2": {
+    "kind": 2,
+    "kindField": 4,
+    "drops": [],
+    "raises": {"383": "EventFun[5]"}
+  },
+  "3": {
+    "kind": 3,
+    "kindField": 4,
+    "drops": [
+      {
+        "item": null,
+        "itemFrom": "Event_BoxDrop",
+        "itemComputed": null,
+        "quantity": "Math.floor(EventFun[5]/2)",
+        "times": 1
+      },
+      {
+        "item": null,
+        "itemFrom": "Event_BoxDrop",
+        "itemComputed": null,
+        "quantity": "Math.floor(EventFun[5]/2)",
+        "times": 1
+      }
+    ],
+    "raises": {}
+  },
+  "4": {
+    "kind": 4,
+    "kindField": 4,
+    "drops": [
+      {
+        "item": "Quest89",
+        "itemFrom": null,
+        "itemComputed": null,
+        "quantity": "Math.floor(EventFun[5]/2)",
+        "times": 1
+      },
+      {
+        "item": "Quest89",
+        "itemFrom": null,
+        "itemComputed": null,
+        "quantity": "Math.floor(EventFun[5]/2)",
+        "times": 1
+      }
+    ],
+    "raises": {}
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "index": 0,
+    "name": "Beeg Slice",
+    "description": "}x extra Meat Slice production @ 貴貯 @ Generates 20 minutes of Meat Slices when triggered.",
+    "bonus": 100
+  },
+  {
+    "index": 1,
+    "name": "Beach Ball",
+    "description": "+{% extra happiness for Bubba from all sources @ 貴貯 @ Gives +200 happiness instantly when triggered",
+    "bonus": 50
+  },
+  {
+    "index": 2,
+    "name": "Numbahs",
+    "description": "}x faster Charisma attribute level up rate @ 貴貯 @ Instantly gives your selected attribute +1 LV when triggered",
+    "bonus": 150
+  },
+  {
+    "index": 3,
+    "name": "Red Die",
+    "description": "+{% Dice Luck, making low rolls more rare and high rolls less rare @ 貴貯 @ Rolls the dice when triggered",
+    "bonus": 50
+  },
+  {
+    "index": 4,
+    "name": "Slabcakes",
+    "description": "{% chance for 10x smoked meat @ 貴貯 @ Smokes you up a new smoked meat when triggered",
+    "bonus": 15
+  },
+  {
+    "index": 5,
+    "name": "Surprise Box",
+    "description": "+{% chance for +1 LV when upgrading which doesn't affect cost @ 貴貯 @ Gives a random upgrade +2 LV when triggered",
+    "bonus": 10
+  }
+]

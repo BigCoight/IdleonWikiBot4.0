@@ -1,0 +1,6 @@
+import { GameText } from './gameText';
+
+export interface BreedingArenaBonusModel {
+    rank: number,
+    description: GameText
+}

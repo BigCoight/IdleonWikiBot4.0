@@ -1,6 +1,6 @@
 import { ComponentModel } from './componentModel';
-import { CustomRequirementModel } from './customRequirementModel';
 import { GameText } from './gameText';
+import { NpcCustomRequirementModel } from './npcCustomRequirementModel';
 
 export interface QuestModel {
     index: number,
@@ -12,7 +12,7 @@ export interface QuestModel {
     inventorySpacesNeeded?: number,
     noSpaceIndex?: number,
     itemRequirements?: ComponentModel[],
-    customRequirements?: CustomRequirementModel[],
+    customRequirements?: NpcCustomRequirementModel[],
     rewards?: ComponentModel[],
     accountWide?: boolean,
     mainStory?: boolean

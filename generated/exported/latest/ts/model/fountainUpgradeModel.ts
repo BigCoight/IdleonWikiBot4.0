@@ -5,7 +5,7 @@ export interface FountainUpgradeModel {
     index: number,
     name: GameText,
     unlockedBy: number,
-    x1: string,
+    position: string,
     currency: number,
     baseCost: number,
     costMultiplier: number,

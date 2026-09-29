@@ -21,9 +21,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Rats Nest",
                 "kind": "",
-                "birthWeight": 6.67,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Linde"
+                "birthWeight": 1.31,
+                "starSign": "Leo",
+                "mothersMaidenName": "Perez"
             },
             "dialogue": [
                 {
@@ -312,9 +312,9 @@ export const initNpcRepo = () => {
                 "world": "",
                 "location": "Tutorial",
                 "kind": "Secret",
-                "birthWeight": 9.93,
-                "starSign": "Libra",
-                "mothersMaidenName": "Sweeney"
+                "birthWeight": 1.57,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Rodriguez"
             },
             "dialogue": [
                 {
@@ -423,7 +423,14 @@ export const initNpcRepo = () => {
         new NpcBase(2, <NpcModel>{
             "internalName": "Game_Message",
             "name": "Game Message",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 1.01,
+                "starSign": "Aries",
+                "mothersMaidenName": "Vanderpoel"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -442,7 +449,14 @@ export const initNpcRepo = () => {
         new NpcBase(3, <NpcModel>{
             "internalName": "Unmade_Character",
             "name": "Unmade Character",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 1.37,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Reardon"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -565,9 +579,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "The Base Of The Bark",
                 "kind": "",
-                "birthWeight": 4.37,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Rogers"
+                "birthWeight": 4.51,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Gonzalez"
             },
             "dialogue": [
                 {
@@ -912,9 +926,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "",
-                "birthWeight": 4.82,
+                "birthWeight": 7.1,
                 "starSign": "Taurus",
-                "mothersMaidenName": "Christensen"
+                "mothersMaidenName": "Wilson"
             },
             "dialogue": [
                 {
@@ -1002,9 +1016,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Encroaching Forest Villas, YumYum Grotto",
                 "kind": "",
-                "birthWeight": 8.54,
+                "birthWeight": 9.07,
                 "starSign": "Gemini",
-                "mothersMaidenName": "Bauer"
+                "mothersMaidenName": "ee"
             },
             "dialogue": [
                 {
@@ -1082,9 +1096,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Spore Meadows",
                 "kind": "",
-                "birthWeight": 4.59,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Sweeney"
+                "birthWeight": 9.32,
+                "starSign": "Leo",
+                "mothersMaidenName": "Thompson"
             },
             "dialogue": [
                 {
@@ -1388,9 +1402,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "",
-                "birthWeight": 7.05,
-                "starSign": "Libra",
-                "mothersMaidenName": "Rice"
+                "birthWeight": 1.54,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Garcia"
             },
             "dialogue": [
                 {
@@ -2458,9 +2472,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Freefall Caverns",
                 "kind": "",
-                "birthWeight": 1.41,
-                "starSign": "Leo",
-                "mothersMaidenName": "Mills"
+                "birthWeight": 9.31,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Thomas"
             },
             "dialogue": [
                 {
@@ -2772,9 +2786,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Tunnels Entrance",
                 "kind": "",
-                "birthWeight": 8.8,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Wagle"
+                "birthWeight": 6.45,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Thomas"
             },
             "dialogue": [
                 {
@@ -3231,9 +3245,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Froggy Fields",
                 "kind": "",
-                "birthWeight": 6.5,
-                "starSign": "Aries",
-                "mothersMaidenName": "Resnick"
+                "birthWeight": 3.7,
+                "starSign": "Libra",
+                "mothersMaidenName": "Jones"
             },
             "dialogue": [
                 {
@@ -4212,9 +4226,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Froggy Fields",
                 "kind": "",
-                "birthWeight": 5.02,
-                "starSign": "Libra",
-                "mothersMaidenName": "Irwin"
+                "birthWeight": 6.82,
+                "starSign": "Leo",
+                "mothersMaidenName": "Johnson"
             },
             "dialogue": [
                 {
@@ -4476,9 +4490,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "",
-                "birthWeight": 9.6,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Hesch"
+                "birthWeight": 1.56,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Woo"
             },
             "dialogue": [
                 {
@@ -4558,9 +4572,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "",
-                "birthWeight": 8.75,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Jones"
+                "birthWeight": 1.09,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Jackson"
             },
             "dialogue": [
                 {
@@ -4729,9 +4743,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Valley Of The Beans",
                 "kind": "",
-                "birthWeight": 1.41,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Woo"
+                "birthWeight": 2.29,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Lopez"
             },
             "dialogue": [
                 {
@@ -5144,9 +5158,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Vegetable Patch",
                 "kind": "Secret",
-                "birthWeight": 1.34,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Olson"
+                "birthWeight": 6.97,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Rodriguez"
             },
             "dialogue": [
                 {
@@ -5418,9 +5432,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Froggy Fields",
                 "kind": "Secret",
-                "birthWeight": 7.25,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Cannon"
+                "birthWeight": 3.32,
+                "starSign": "Aquarius",
+                "mothersMaidenName": "Ramirez"
             },
             "dialogue": [
                 {
@@ -5648,9 +5662,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Djonnuttown",
                 "kind": "Secret",
-                "birthWeight": 8.09,
-                "starSign": "Virgo",
-                "mothersMaidenName": "Jones"
+                "birthWeight": 2.88,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Hancock"
             },
             "dialogue": [
                 {
@@ -6001,9 +6015,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Jungle Perimeter",
                 "kind": "",
-                "birthWeight": 1.8,
-                "starSign": "Gemini",
-                "mothersMaidenName": "Moore"
+                "birthWeight": 2.73,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Wilson"
             },
             "dialogue": [
                 {
@@ -6611,9 +6625,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Winding Willows",
                 "kind": "",
-                "birthWeight": 1.71,
-                "starSign": "Leo",
-                "mothersMaidenName": "Darnell"
+                "birthWeight": 7.6,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Taylor"
             },
             "dialogue": [
                 {
@@ -6997,9 +7011,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Encroaching Forest Villas",
                 "kind": "",
-                "birthWeight": 9.8,
-                "starSign": "Sagittarius",
-                "mothersMaidenName": "Johnsen"
+                "birthWeight": 6.35,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Taylor"
             },
             "dialogue": [
                 {
@@ -7370,9 +7384,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Encroaching Forest Villas",
                 "kind": "",
-                "birthWeight": 9.61,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Fietzer"
+                "birthWeight": 4.83,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Hernandez"
             },
             "dialogue": [
                 {
@@ -7632,9 +7646,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "",
-                "birthWeight": 3.23,
-                "starSign": "Sagittarius",
-                "mothersMaidenName": "Ziegler"
+                "birthWeight": 8.43,
+                "starSign": "Aries",
+                "mothersMaidenName": "Wilson"
             },
             "dialogue": [
                 {
@@ -7722,7 +7736,7 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "YumYum Grotto",
                 "kind": "",
-                "birthWeight": 9.42,
+                "birthWeight": -1,
                 "starSign": "Aries",
                 "mothersMaidenName": "Zeaser"
             },
@@ -7817,9 +7831,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Tucked Away",
                 "kind": "",
-                "birthWeight": 7.37,
-                "starSign": "Leo",
-                "mothersMaidenName": "Stahl"
+                "birthWeight": 3.74,
+                "starSign": "Gemini",
+                "mothersMaidenName": "ee"
             },
             "dialogue": [
                 {
@@ -8154,9 +8168,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "YumYum Grotto",
                 "kind": "",
-                "birthWeight": 5.29,
-                "starSign": "Aries",
-                "mothersMaidenName": "Schuster"
+                "birthWeight": 9.09,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Harris"
             },
             "dialogue": [
                 {
@@ -8294,9 +8308,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Freefall Caverns",
                 "kind": "",
-                "birthWeight": 5.76,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Lewis"
+                "birthWeight": 7.84,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Martinez"
             },
             "dialogue": [
                 {
@@ -8635,9 +8649,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Dessert Dunes",
                 "kind": "",
-                "birthWeight": 4.57,
-                "starSign": "Scorpio",
-                "mothersMaidenName": "Jurgenson"
+                "birthWeight": 5.14,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Williams"
             },
             "dialogue": [
                 {
@@ -8908,9 +8922,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Faraway Piers",
                 "kind": "",
-                "birthWeight": 4.77,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Hoffman"
+                "birthWeight": 6.75,
+                "starSign": "Pisces",
+                "mothersMaidenName": "ee"
             },
             "dialogue": [
                 {
@@ -9121,9 +9135,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Faraway Piers",
                 "kind": "",
-                "birthWeight": 6.85,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Kassing"
+                "birthWeight": 1.67,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Taylor"
             },
             "dialogue": [
                 {
@@ -9412,9 +9426,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Salty Shores",
                 "kind": "",
-                "birthWeight": 4.89,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Moore"
+                "birthWeight": 8.71,
+                "starSign": "Aquarius",
+                "mothersMaidenName": "Gonzalez"
             },
             "dialogue": [
                 {
@@ -9716,9 +9730,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "YumYum Grotto",
                 "kind": "",
-                "birthWeight": 8.58,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Ory"
+                "birthWeight": 1.2,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Clark"
             },
             "dialogue": [
                 {
@@ -9856,9 +9870,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Bandit Bob's Hideout",
                 "kind": "",
-                "birthWeight": 9.91,
-                "starSign": "Leo",
-                "mothersMaidenName": "Ingram"
+                "birthWeight": 5.09,
+                "starSign": "Aries",
+                "mothersMaidenName": "Sanchez"
             },
             "dialogue": [
                 {
@@ -10248,9 +10262,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Slamabam Straightaway",
                 "kind": "",
-                "birthWeight": 4.92,
-                "starSign": "Leo",
-                "mothersMaidenName": "Johnson"
+                "birthWeight": 1.2,
+                "starSign": "Libra",
+                "mothersMaidenName": "Ramirez"
             },
             "dialogue": [
                 {
@@ -10624,9 +10638,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Djonnuttown",
                 "kind": "",
-                "birthWeight": 8.88,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Schiebel"
+                "birthWeight": 2.62,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Perez"
             },
             "dialogue": [
                 {
@@ -10940,9 +10954,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Shifty Sandbox",
                 "kind": "",
-                "birthWeight": 8.5,
-                "starSign": "Cancer",
-                "mothersMaidenName": "DeLorenzo"
+                "birthWeight": 3.11,
+                "starSign": "Libra",
+                "mothersMaidenName": "Anderson"
             },
             "dialogue": [
                 {
@@ -11461,9 +11475,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Deepwater Docks",
                 "kind": "",
-                "birthWeight": 4.37,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Davis"
+                "birthWeight": 7.66,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Duffman"
             },
             "dialogue": [
                 {
@@ -11911,9 +11925,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Secret",
                 "kind": "Secret",
-                "birthWeight": 1.56,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Weiss"
+                "birthWeight": 7.2,
+                "starSign": "Aries",
+                "mothersMaidenName": "Rodriguez"
             },
             "dialogue": [
                 {
@@ -12084,9 +12098,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "YumYum Grotto",
                 "kind": "PC",
-                "birthWeight": 6.18,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Haworth"
+                "birthWeight": 9.36,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Fletcher"
             },
             "dialogue": [
                 {
@@ -12146,9 +12160,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "The Mimic Hole",
                 "kind": "",
-                "birthWeight": 3.78,
-                "starSign": "Virgo",
-                "mothersMaidenName": "Severson"
+                "birthWeight": 4.16,
+                "starSign": "Aries",
+                "mothersMaidenName": "Jones"
             },
             "dialogue": [
                 {
@@ -12505,9 +12519,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Up Up Down Down",
                 "kind": "",
-                "birthWeight": 4.9,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Ferro"
+                "birthWeight": 3.03,
+                "starSign": "Libra",
+                "mothersMaidenName": "Thomas"
             },
             "dialogue": [
                 {
@@ -12859,9 +12873,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Sands of Time",
                 "kind": "",
-                "birthWeight": 2.16,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Sweeney"
+                "birthWeight": 1.69,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Brown"
             },
             "dialogue": [
                 {
@@ -13225,9 +13239,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Hollowed Trunk",
                 "kind": "",
-                "birthWeight": 5.75,
-                "starSign": "Leo",
-                "mothersMaidenName": "Keller"
+                "birthWeight": 12,
+                "starSign": "Aquarius",
+                "mothersMaidenName": "Constantinople"
             },
             "dialogue": [
                 {
@@ -13442,9 +13456,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "YumYum Grotto",
                 "kind": "",
-                "birthWeight": 1.16,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Severson"
+                "birthWeight": 7.79,
+                "starSign": "Libra",
+                "mothersMaidenName": "ee"
             },
             "dialogue": [
                 {
@@ -14613,9 +14627,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Froggy Fields",
                 "kind": "",
-                "birthWeight": 6.14,
-                "starSign": "Gemini",
-                "mothersMaidenName": "Hylan"
+                "birthWeight": 5.01,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Williams"
             },
             "dialogue": [
                 {
@@ -14729,9 +14743,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "The Mimic Hole",
                 "kind": "",
-                "birthWeight": 7.23,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Rice"
+                "birthWeight": 3.06,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Garcia"
             },
             "dialogue": [
                 {
@@ -15394,9 +15408,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "The Grandioso Canyon",
                 "kind": "",
-                "birthWeight": 4.33,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Doran"
+                "birthWeight": 5.3,
+                "starSign": "Libra",
+                "mothersMaidenName": "Johnson"
             },
             "dialogue": [
                 {
@@ -15693,9 +15707,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "Event",
-                "birthWeight": 3.01,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Jagtap"
+                "birthWeight": 2.4,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Taylor"
             },
             "dialogue": [
                 {
@@ -15953,9 +15967,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Where The Branches End",
                 "kind": "",
-                "birthWeight": 6.72,
-                "starSign": "Libra",
-                "mothersMaidenName": "Woo"
+                "birthWeight": 8.82,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Harris"
             },
             "dialogue": [
                 {
@@ -16084,9 +16098,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "Event",
-                "birthWeight": 6.3,
-                "starSign": "Scorpio",
-                "mothersMaidenName": "Caswell"
+                "birthWeight": 9.37,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Williams"
             },
             "dialogue": [
                 {
@@ -16256,9 +16270,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "Event",
-                "birthWeight": 8.49,
-                "starSign": "Scorpio",
-                "mothersMaidenName": "Tapia"
+                "birthWeight": 5.65,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Sanchez"
             },
             "dialogue": [
                 {
@@ -16449,9 +16463,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Frostbite Towndra",
                 "kind": "",
-                "birthWeight": 7.44,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Kalleg"
+                "birthWeight": 3.35,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Cast"
             },
             "dialogue": [
                 {
@@ -16559,9 +16573,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Frostbite Towndra",
                 "kind": "",
-                "birthWeight": 1.54,
-                "starSign": "Gemini",
-                "mothersMaidenName": "Casal"
+                "birthWeight": 3.42,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Jenson"
             },
             "dialogue": [
                 {
@@ -17348,9 +17362,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Overpass of Sound",
                 "kind": "",
-                "birthWeight": 7.49,
-                "starSign": "Scorpio",
-                "mothersMaidenName": "Aikin"
+                "birthWeight": 2.05,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Upson"
             },
             "dialogue": [
                 {
@@ -17843,9 +17857,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Crystal Basecamp",
                 "kind": "",
-                "birthWeight": 6.19,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Hylan"
+                "birthWeight": 1.06,
+                "starSign": "Leo",
+                "mothersMaidenName": "Lawless"
             },
             "dialogue": [
                 {
@@ -18112,9 +18126,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Cryo Catacombs",
                 "kind": "",
-                "birthWeight": 1.85,
+                "birthWeight": 8.75,
                 "starSign": "Leo",
-                "mothersMaidenName": "Reyes"
+                "mothersMaidenName": "Vogal"
             },
             "dialogue": [
                 {
@@ -18417,9 +18431,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Signature Slopes",
                 "kind": "",
-                "birthWeight": 4.32,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Sagar"
+                "birthWeight": 5.03,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Napier"
             },
             "dialogue": [
                 {
@@ -18905,9 +18919,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Inside the Igloo",
                 "kind": "",
-                "birthWeight": 3.35,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Tandy"
+                "birthWeight": 3.97,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Rice"
             },
             "dialogue": [
                 {
@@ -19099,9 +19113,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Mamooooth Mountain",
                 "kind": "",
-                "birthWeight": 2.45,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Caswell"
+                "birthWeight": 6.48,
+                "starSign": "Leo",
+                "mothersMaidenName": "Chambers"
             },
             "dialogue": [
                 {
@@ -19601,9 +19615,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Snowfield Outskirts",
                 "kind": "",
-                "birthWeight": 6.38,
-                "starSign": "Virgo",
-                "mothersMaidenName": "Kassing"
+                "birthWeight": 7.48,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Ziegler"
             },
             "dialogue": [
                 {
@@ -19849,9 +19863,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Frostbite Towndra",
                 "kind": "",
-                "birthWeight": 2.63,
-                "starSign": "Virgo",
-                "mothersMaidenName": "Eastman"
+                "birthWeight": 5.57,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Uflann"
             },
             "dialogue": [
                 {
@@ -19944,9 +19958,9 @@ export const initNpcRepo = () => {
                 "world": "Frostbite Tundra",
                 "location": "Trappers Folly",
                 "kind": "",
-                "birthWeight": 5.88,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Frick"
+                "birthWeight": 5.64,
+                "starSign": "Leo",
+                "mothersMaidenName": "Aikin"
             },
             "dialogue": [
                 {
@@ -20735,8 +20749,8 @@ export const initNpcRepo = () => {
                 "location": "The Stache Split",
                 "kind": "",
                 "birthWeight": 5.93,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Linde"
+                "starSign": "Libra",
+                "mothersMaidenName": "Vanderpoel"
             },
             "dialogue": [
                 {
@@ -21071,9 +21085,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "Event",
-                "birthWeight": 1.89,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Severson"
+                "birthWeight": 6.99,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Bateman"
             },
             "dialogue": [
                 {
@@ -21240,9 +21254,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "YumYum Grotto",
                 "kind": "",
-                "birthWeight": 1.43,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Fletcher"
+                "birthWeight": 1.74,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Ingram"
             },
             "dialogue": [
                 {
@@ -21564,9 +21578,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Grandfrog's Backyard",
                 "kind": "",
-                "birthWeight": 3.56,
-                "starSign": "Leo",
-                "mothersMaidenName": "Ziegler"
+                "birthWeight": 6.71,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Soukup"
             },
             "dialogue": [
                 {
@@ -21827,9 +21841,9 @@ export const initNpcRepo = () => {
                 "world": "Yum-Yum Desert",
                 "location": "Heaty Hole",
                 "kind": "",
-                "birthWeight": 3.3,
-                "starSign": "Leo",
-                "mothersMaidenName": "Dewalt"
+                "birthWeight": 5.49,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Darnell"
             },
             "dialogue": [
                 {
@@ -22084,9 +22098,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "Event",
-                "birthWeight": 1.78,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Pettigrew"
+                "birthWeight": 4.14,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Wagner"
             },
             "dialogue": [
                 {
@@ -22452,9 +22466,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Jelly Cube Bridge",
                 "kind": "",
-                "birthWeight": 4.73,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Keller"
+                "birthWeight": 5.74,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Lewis"
             },
             "dialogue": [
                 {
@@ -22689,9 +22703,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Donut Drive-In",
                 "kind": "",
-                "birthWeight": 5.1,
-                "starSign": "Virgo",
-                "mothersMaidenName": "Darnell"
+                "birthWeight": 1.83,
+                "starSign": "Aquarius",
+                "mothersMaidenName": "Reardon"
             },
             "dialogue": [
                 {
@@ -22948,9 +22962,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Outer World Town",
                 "kind": "",
-                "birthWeight": 4.25,
-                "starSign": "Leo",
-                "mothersMaidenName": "Valente"
+                "birthWeight": 4.26,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Ramachandrann"
             },
             "dialogue": [
                 {
@@ -23355,9 +23369,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Cocoa Tunnel",
                 "kind": "",
-                "birthWeight": 9.12,
+                "birthWeight": 2.28,
                 "starSign": "Pisces",
-                "mothersMaidenName": "Weinstein"
+                "mothersMaidenName": "Resnick"
             },
             "dialogue": [
                 {
@@ -23522,9 +23536,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Outer World Town",
                 "kind": "",
-                "birthWeight": 7.44,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Ziegler"
+                "birthWeight": 2.73,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Schiebel"
             },
             "dialogue": [
                 {
@@ -23642,9 +23656,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Outskirts of Fallstar Isle",
                 "kind": "",
-                "birthWeight": 1.13,
-                "starSign": "Aries",
-                "mothersMaidenName": "Bateman"
+                "birthWeight": 4.46,
+                "starSign": "Libra",
+                "mothersMaidenName": "Darnell"
             },
             "dialogue": [
                 {
@@ -23799,11 +23813,11 @@ export const initNpcRepo = () => {
             "name": "Masterius",
             "head": {
                 "world": "Spirited Valley",
-                "location": "",
+                "location": "Troll Playground",
                 "kind": "",
-                "birthWeight": 2.04,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Lewis"
+                "birthWeight": 2.39,
+                "starSign": "Aries",
+                "mothersMaidenName": "eiss"
             },
             "dialogue": [
                 {
@@ -23960,9 +23974,9 @@ export const initNpcRepo = () => {
                 "world": "Smolderin' Plateau",
                 "location": "Naut Sake Perimeter",
                 "kind": "",
-                "birthWeight": 4.76,
-                "starSign": "Aries",
-                "mothersMaidenName": "Leisinger"
+                "birthWeight": 7.11,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Moody"
             },
             "dialogue": [
                 {
@@ -24270,9 +24284,9 @@ export const initNpcRepo = () => {
                 "world": "Smolderin' Plateau",
                 "location": "Cracker Jack Lake",
                 "kind": "",
-                "birthWeight": 8.1,
-                "starSign": "Leo",
-                "mothersMaidenName": "Ventotla"
+                "birthWeight": 6.77,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Leisinger"
             },
             "dialogue": [
                 {
@@ -24555,9 +24569,9 @@ export const initNpcRepo = () => {
                 "world": "Smolderin' Plateau",
                 "location": "Lampar Lake",
                 "kind": "",
-                "birthWeight": 4.59,
-                "starSign": "Libra",
-                "mothersMaidenName": "Ashwoon"
+                "birthWeight": 4.32,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Irwin"
             },
             "dialogue": [
                 {
@@ -24792,9 +24806,9 @@ export const initNpcRepo = () => {
                 "world": "Smolderin' Plateau",
                 "location": "Magma Rivertown",
                 "kind": "",
-                "birthWeight": 5.48,
-                "starSign": "Capricorn",
-                "mothersMaidenName": "Johnson"
+                "birthWeight": 6.29,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Hancock"
             },
             "dialogue": [
                 {
@@ -25044,9 +25058,9 @@ export const initNpcRepo = () => {
                 "world": "Smolderin' Plateau",
                 "location": "Magma Rivertown",
                 "kind": "",
-                "birthWeight": 6.97,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Ostrander"
+                "birthWeight": 4.98,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Tapia"
             },
             "dialogue": [
                 {
@@ -25159,9 +25173,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Spirit Village",
                 "kind": "",
-                "birthWeight": 6.86,
-                "starSign": "Virgo",
-                "mothersMaidenName": "Nuttle"
+                "birthWeight": 1.01,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Sawyer"
             },
             "dialogue": [
                 {
@@ -25272,11 +25286,11 @@ export const initNpcRepo = () => {
             "name": "Wavey Wayne",
             "head": {
                 "world": "Shimmerfin Deep",
-                "location": "",
+                "location": "Shimmerfin Grove",
                 "kind": "",
-                "birthWeight": 5.04,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Ortiz"
+                "birthWeight": 1.01,
+                "starSign": "??",
+                "mothersMaidenName": "??"
             },
             "dialogue": [
                 {
@@ -25389,9 +25403,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "The Untraveled Octopath",
                 "kind": "",
-                "birthWeight": 2.63,
-                "starSign": "Scorpio",
-                "mothersMaidenName": "Tandy"
+                "birthWeight": 6.87,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Ashwoon"
             },
             "dialogue": [
                 {
@@ -25539,9 +25553,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Outer World Town",
                 "kind": "Secret",
-                "birthWeight": 5.5,
-                "starSign": "Aries",
-                "mothersMaidenName": "Schwager"
+                "birthWeight": 8.72,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Root"
             },
             "dialogue": [
                 {
@@ -25840,9 +25854,9 @@ export const initNpcRepo = () => {
                 "world": "Blunder Hills",
                 "location": "Blunder Hills",
                 "kind": "Event",
-                "birthWeight": 9.88,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Haworth"
+                "birthWeight": 3.29,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Trussel"
             },
             "dialogue": [
                 {
@@ -25940,9 +25954,9 @@ export const initNpcRepo = () => {
                 "world": "Smolderin' Plateau",
                 "location": "Miner Mole Outskirts",
                 "kind": "",
-                "birthWeight": 9.78,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Zeller"
+                "birthWeight": 3.91,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Kalleg"
             },
             "dialogue": [
                 {
@@ -26178,9 +26192,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Flamboyant Bayou",
                 "kind": "",
-                "birthWeight": 4.26,
-                "starSign": "Libra",
-                "mothersMaidenName": "Caswell"
+                "birthWeight": 2.77,
+                "starSign": "Aquarius",
+                "mothersMaidenName": "Sawyer"
             },
             "dialogue": [
                 {
@@ -26415,9 +26429,9 @@ export const initNpcRepo = () => {
                 "world": "Hyperion Nebula",
                 "location": "Wurm Highway",
                 "kind": "",
-                "birthWeight": 9.73,
-                "starSign": "Virgo",
-                "mothersMaidenName": "Ventotla"
+                "birthWeight": 1.1,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Mills"
             },
             "dialogue": [
                 {
@@ -27106,9 +27120,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Spirit Village",
                 "kind": "",
-                "birthWeight": 9.92,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Sonderling"
+                "birthWeight": 8.71,
+                "starSign": "Libra",
+                "mothersMaidenName": "Illingsworth"
             },
             "dialogue": [
                 {
@@ -27552,9 +27566,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Picnic Bridgeways",
                 "kind": "",
-                "birthWeight": 5.34,
-                "starSign": "Leo",
-                "mothersMaidenName": "Norquist"
+                "birthWeight": 5.55,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Ashwoon"
             },
             "dialogue": [
                 {
@@ -27867,9 +27881,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Edge of the Valley",
                 "kind": "",
-                "birthWeight": 6.44,
+                "birthWeight": 2.81,
                 "starSign": "Taurus",
-                "mothersMaidenName": "Miller"
+                "mothersMaidenName": "Hancock"
             },
             "dialogue": [
                 {
@@ -28210,9 +28224,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Bamboo Laboredge",
                 "kind": "",
-                "birthWeight": 6.27,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "Hoffman"
+                "birthWeight": 2.54,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Soukup"
             },
             "dialogue": [
                 {
@@ -28282,9 +28296,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Above the Clouds",
                 "kind": "",
-                "birthWeight": 7.48,
-                "starSign": "Leo",
-                "mothersMaidenName": "Anderson"
+                "birthWeight": 6.52,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Soloman"
             },
             "dialogue": [
                 {
@@ -28565,9 +28579,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Troll Broodnest",
                 "kind": "",
-                "birthWeight": 3.32,
-                "starSign": "Aquarius",
-                "mothersMaidenName": "DeLorenzo"
+                "birthWeight": 8.61,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Tiernan"
             },
             "dialogue": [
                 {
@@ -28607,9 +28621,9 @@ export const initNpcRepo = () => {
                 "world": "Spirited Valley",
                 "location": "Sleepy Skyline",
                 "kind": "",
-                "birthWeight": 5.96,
-                "starSign": "Cancer",
-                "mothersMaidenName": "Vader"
+                "birthWeight": 6.14,
+                "starSign": "Leo",
+                "mothersMaidenName": "Dugelman"
             },
             "dialogue": [
                 {
@@ -29092,7 +29106,14 @@ export const initNpcRepo = () => {
         new NpcBase(96, <NpcModel>{
             "internalName": "Humble_Hugh",
             "name": "Humble Hugh",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 1.49,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Schlicht"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -29137,7 +29158,14 @@ export const initNpcRepo = () => {
         new NpcBase(97, <NpcModel>{
             "internalName": "Coralcave_Prince",
             "name": "Coralcave Prince",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 7.91,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Lulloff"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -29166,9 +29194,9 @@ export const initNpcRepo = () => {
                 "world": "Shimmerfin Deep",
                 "location": "",
                 "kind": "",
-                "birthWeight": 5.05,
-                "starSign": "Gemini",
-                "mothersMaidenName": "Davidson"
+                "birthWeight": 5.15,
+                "starSign": "Taurus",
+                "mothersMaidenName": "Pak"
             },
             "dialogue": [
                 {
@@ -29287,9 +29315,9 @@ export const initNpcRepo = () => {
                 "world": "Shimmerfin Deep",
                 "location": "",
                 "kind": "",
-                "birthWeight": 1.09,
-                "starSign": "Taurus",
-                "mothersMaidenName": "Dugelman"
+                "birthWeight": 7.59,
+                "starSign": "Leo",
+                "mothersMaidenName": "Vanderpoel"
             },
             "dialogue": [
                 {
@@ -29504,9 +29532,9 @@ export const initNpcRepo = () => {
                 "world": "Shimmerfin Deep",
                 "location": "",
                 "kind": "",
-                "birthWeight": 5.01,
-                "starSign": "Pisces",
-                "mothersMaidenName": "Davis"
+                "birthWeight": 9.02,
+                "starSign": "Leo",
+                "mothersMaidenName": "Knutson"
             },
             "dialogue": [
                 {
@@ -29658,9 +29686,9 @@ export const initNpcRepo = () => {
                 "world": "Shimmerfin Deep",
                 "location": "",
                 "kind": "",
-                "birthWeight": 9.49,
-                "starSign": "Aries",
-                "mothersMaidenName": "McCormack"
+                "birthWeight": 4.27,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Wagle"
             },
             "dialogue": [
                 {
@@ -29973,7 +30001,14 @@ export const initNpcRepo = () => {
         new NpcBase(102, <NpcModel>{
             "internalName": "Bort",
             "name": "Bort",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 8.44,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Soulis"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30018,7 +30053,14 @@ export const initNpcRepo = () => {
         new NpcBase(103, <NpcModel>{
             "internalName": "Luckulyte",
             "name": "Luckulyte",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 1.87,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Ziegler"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30059,11 +30101,11 @@ export const initNpcRepo = () => {
             "name": "Zenelith",
             "head": {
                 "world": "Shimmerfin Deep",
-                "location": "",
+                "location": "Doodle Reef",
                 "kind": "",
-                "birthWeight": 9.12,
-                "starSign": "Gemini",
-                "mothersMaidenName": "Darnell"
+                "birthWeight": 6.9,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Moore"
             },
             "dialogue": [
                 {
@@ -30167,7 +30209,14 @@ export const initNpcRepo = () => {
         new NpcBase(105, <NpcModel>{
             "internalName": "Fillerz",
             "name": "Fillerz",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 3.05,
+                "starSign": "Aries",
+                "mothersMaidenName": "Ramachandran"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30186,7 +30235,14 @@ export const initNpcRepo = () => {
         new NpcBase(106, <NpcModel>{
             "internalName": "Coral_Kid",
             "name": "Coral Kid",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "Balloon Bay",
+                "kind": "",
+                "birthWeight": 5.4,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Momma Coral"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30211,7 +30267,14 @@ export const initNpcRepo = () => {
         new NpcBase(107, <NpcModel>{
             "internalName": "Musselini",
             "name": "Musselini",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 8.56,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Mills"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30236,7 +30299,14 @@ export const initNpcRepo = () => {
         new NpcBase(108, <NpcModel>{
             "internalName": "Forest_Soul",
             "name": "Forest Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 1.88,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Bateman"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30261,7 +30331,14 @@ export const initNpcRepo = () => {
         new NpcBase(109, <NpcModel>{
             "internalName": "Dune_Soul",
             "name": "Dune Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 4.82,
+                "starSign": "Cancer",
+                "mothersMaidenName": "Stahl"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30286,7 +30363,14 @@ export const initNpcRepo = () => {
         new NpcBase(110, <NpcModel>{
             "internalName": "Root_Soul",
             "name": "Root Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 9.81,
+                "starSign": "Sagittarius",
+                "mothersMaidenName": "Kalleg"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30311,7 +30395,14 @@ export const initNpcRepo = () => {
         new NpcBase(111, <NpcModel>{
             "internalName": "Frigid_Soul",
             "name": "Frigid Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 1.05,
+                "starSign": "Leo",
+                "mothersMaidenName": "Yates"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30336,7 +30427,14 @@ export const initNpcRepo = () => {
         new NpcBase(112, <NpcModel>{
             "internalName": "Squish_Soul",
             "name": "Squish Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 7.31,
+                "starSign": "Virgo",
+                "mothersMaidenName": "Dinkins"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30361,7 +30459,14 @@ export const initNpcRepo = () => {
         new NpcBase(113, <NpcModel>{
             "internalName": "Oozie_Soul",
             "name": "Oozie Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 5.05,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Hancock"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30386,7 +30491,14 @@ export const initNpcRepo = () => {
         new NpcBase(114, <NpcModel>{
             "internalName": "Brezy_Soul",
             "name": "Brezy Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 3.05,
+                "starSign": "Libra",
+                "mothersMaidenName": "Dugan"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30411,7 +30523,14 @@ export const initNpcRepo = () => {
         new NpcBase(115, <NpcModel>{
             "internalName": "Deeps_Soul",
             "name": "Deeps Soul",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 4.82,
+                "starSign": "Aquarius",
+                "mothersMaidenName": "Hylan"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30436,7 +30555,14 @@ export const initNpcRepo = () => {
         new NpcBase(116, <NpcModel>{
             "internalName": "Keymaster",
             "name": "Keymaster",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 2.4,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Kassing"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30461,7 +30587,14 @@ export const initNpcRepo = () => {
         new NpcBase(117, <NpcModel>{
             "internalName": "Pet_Dog",
             "name": "Pet Dog",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 2.31,
+                "starSign": "Gemini",
+                "mothersMaidenName": "Nugent"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30486,7 +30619,14 @@ export const initNpcRepo = () => {
         new NpcBase(118, <NpcModel>{
             "internalName": "Minehead",
             "name": "Minehead",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 7.59,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Yang"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30511,7 +30651,14 @@ export const initNpcRepo = () => {
         new NpcBase(119, <NpcModel>{
             "internalName": "D._Coral",
             "name": "D. Coral",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "Barnacle Curb",
+                "kind": "",
+                "birthWeight": 6.63,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Mccord"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30536,7 +30683,14 @@ export const initNpcRepo = () => {
         new NpcBase(120, <NpcModel>{
             "internalName": "Glimbo",
             "name": "Glimbo",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "Pirate Upper Deck",
+                "kind": "",
+                "birthWeight": 5.67,
+                "starSign": "Scorpio",
+                "mothersMaidenName": "Soloman"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30561,7 +30715,14 @@ export const initNpcRepo = () => {
         new NpcBase(121, <NpcModel>{
             "internalName": "Sushi_Station",
             "name": "Sushi Station",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 9.89,
+                "starSign": "Capricorn",
+                "mothersMaidenName": "Illingsworth"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30586,7 +30747,14 @@ export const initNpcRepo = () => {
         new NpcBase(122, <NpcModel>{
             "internalName": "The_Button",
             "name": "The Button",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 5.22,
+                "starSign": "Pisces",
+                "mothersMaidenName": "Weinstein"
+            },
             "dialogue": [
                 {
                     "index": 0,
@@ -30611,7 +30779,14 @@ export const initNpcRepo = () => {
         new NpcBase(123, <NpcModel>{
             "internalName": "Jelly",
             "name": "Jelly",
-            "head": undefined,
+            "head": {
+                "world": "",
+                "location": "",
+                "kind": "",
+                "birthWeight": 2.68,
+                "starSign": "Leo",
+                "mothersMaidenName": "Reyes"
+            },
             "dialogue": [
                 {
                     "index": 0,

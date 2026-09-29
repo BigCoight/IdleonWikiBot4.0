@@ -1,0 +1,14 @@
+[
+  {"slot": 0, "startFloor": 0, "untieRequired": 0, "untieBarXOffset": 0},
+  {"slot": 1, "startFloor": 2, "untieRequired": 10, "untieBarXOffset": 200},
+  {"slot": 2, "startFloor": 3, "untieRequired": 60, "untieBarXOffset": 650},
+  {"slot": 3, "startFloor": 4, "untieRequired": 750, "untieBarXOffset": 150},
+  {"slot": 4, "startFloor": 4, "untieRequired": 3000, "untieBarXOffset": 350},
+  {"slot": 5, "startFloor": 5, "untieRequired": 17000, "untieBarXOffset": 720},
+  {"slot": 6, "startFloor": 6, "untieRequired": 80000, "untieBarXOffset": 180},
+  {"slot": 7, "startFloor": 6, "untieRequired": 500000, "untieBarXOffset": 600},
+  {"slot": 8, "startFloor": 6, "untieRequired": 1500000, "untieBarXOffset": 760},
+  {"slot": 9, "startFloor": 7, "untieRequired": 7000000, "untieBarXOffset": 300},
+  {"slot": 10, "startFloor": 10, "untieRequired": 30000000, "untieBarXOffset": 170},
+  {"slot": 11, "startFloor": 11, "untieRequired": 200000000, "untieBarXOffset": 650}
+]

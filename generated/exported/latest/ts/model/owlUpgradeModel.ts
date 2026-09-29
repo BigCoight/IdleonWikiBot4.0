@@ -5,7 +5,6 @@ export interface OwlUpgradeModel {
     cost: number,
     costExponent: number,
     unlock?: number,
-    bonus: GameText,
     description: GameText,
-    x2: number
+    bonusPerLevel: number
 }

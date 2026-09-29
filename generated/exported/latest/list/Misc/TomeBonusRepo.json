@@ -1,0 +1,8 @@
+[
+  {"index": 0, "bonus": "+{% DMG"},
+  {"index": 1, "bonus": "+{% Skill Eff"},
+  {"index": 2, "bonus": "+{% Drop Rate"},
+  {"index": 3, "bonus": "+{% STR"},
+  {"index": 4, "bonus": "+{% AGI"},
+  {"index": 5, "bonus": "+{% WIS"}
+]

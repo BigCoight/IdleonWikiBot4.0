@@ -1,4 +1,4 @@
-import { AttributeEntryModel } from '../model/attributeEntryModel';
+import { GameAttributeEntryModel } from '../model/gameAttributeEntryModel';
 import { GameAttributeModel } from '../model/gameAttributeModel';
 
 export class GameAttributeBase { constructor(public index: number, public data: GameAttributeModel) { } }

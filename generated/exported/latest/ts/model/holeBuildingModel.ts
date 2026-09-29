@@ -2,10 +2,10 @@ import { GameText } from './gameText';
 
 export interface HoleBuildingModel {
     name: GameText,
-    x1: number,
-    x2: number,
-    maxLevel: number,
-    x3?: number,
+    frame: number,
+    costResource: number,
+    flatCost: number,
+    flatCostApplies: boolean,
     description: GameText,
-    displayOrder?: number
+    position?: number
 }

@@ -2,8 +2,8 @@ import { GameText } from './gameText';
 
 export interface LampWishModel {
     name: GameText,
-    x1: number,
-    x2: number,
-    x3: number,
+    baseCost: number,
+    costIncrement: number,
+    unreadColumn3: number,
     desc: GameText
 }

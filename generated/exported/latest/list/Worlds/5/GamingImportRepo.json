@@ -1,0 +1,92 @@
+[
+  {
+    "index": 0,
+    "name": "Little Sprinkler",
+    "flavour": "A small metal sprinkler, and a trusty ally to have in the garden. It's heart is in the right place, but it won't do much if your garden has no space.",
+    "effect": "Instantly grows sprouts when activated. Recharges over time.",
+    "bonus": "Recharges +{% faster",
+    "costMantissa": 2,
+    "costExponent": 5
+  },
+  {
+    "index": 1,
+    "name": "Dirty Shovel",
+    "flavour": "It may be rusty and old, but this reliable tool can find pure gold! With rumors of a million multiplier nugget, this is sure to come in handy!",
+    "effect": "Digs up gold nuggets when activated. Only the biggest nugget found affects ₣ multi",
+    "bonus": "+{% big nugget luck",
+    "costMantissa": 3,
+    "costExponent": 6
+  },
+  {
+    "index": 2,
+    "name": "Autumn Squirrel",
+    "flavour": "Everyones favorite garden rodent, other than the King Rat of Olde. This furry fella just cant help but gather all the nuts it can find!",
+    "effect": "Gives all acorns it has found since your last visit. Acorns are spent in the Acorn Shop",
+    "bonus": "+{% acorns found",
+    "costMantissa": 5,
+    "costExponent": 8
+  },
+  {
+    "index": 3,
+    "name": "Elegant Seashell",
+    "flavour": "The seashell emits a soothing ocean noise. The good vibes stop once you realize that ninja tsunamis will use this as a distraction to sneak up on you.",
+    "effect": "Boosts ₣ from plants based on Shell Rank. Increase Shell Rank when enough plants evolve.",
+    "bonus": "+{% ₣ per Rank",
+    "costMantissa": 1,
+    "costExponent": 12
+  },
+  {
+    "index": 4,
+    "name": "Kitsune Roxie",
+    "flavour": "Totally kawaii, totally enjoys sleeping! IMPORTANT: Kitsune Rock cannot be toggled while plants are unpicked.",
+    "effect": "Plants grow 4x faster but all give 3x less ₣ Tap rock to turn this effect ON or OFF",
+    "bonus": "+{% faster active bonus",
+    "costMantissa": 15,
+    "costExponent": 14
+  },
+  {
+    "index": 5,
+    "name": "Bog Log",
+    "flavour": "Underneath each log lies either a star, which will give you instant garden growth, or death, which will end your career as a log flipper.",
+    "effect": "Lets you play the Log Minigame, which awards Instant Progress if you find stars!",
+    "bonus": "{% chance for free game",
+    "costMantissa": 80,
+    "costExponent": 17
+  },
+  {
+    "index": 6,
+    "name": "POiNG Controller",
+    "flavour": "Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the opposing rectangle wont do it as well.",
+    "effect": "Lets you play POiNG, and adds a new ₣ Multi based on your Highscore",
+    "bonus": "No bonus. It's all skill.",
+    "costMantissa": 375,
+    "costExponent": 21
+  },
+  {
+    "index": 7,
+    "name": "Immortal Snail",
+    "flavour": "This snail will slowly drive you crazy. With each Lv, the snail grows stronger, and thanks to the Snail Sprout Treaty of 1951, your garden does too.",
+    "effect": "Every day, the snail will collect mail. Spend the mail to upgrade the snail.",
+    "bonus": "+{% chance for 2x daily mail",
+    "costMantissa": 611,
+    "costExponent": 27
+  },
+  {
+    "index": 8,
+    "name": "King Rat of Olde",
+    "flavour": "He used to rule the garden... IMPORTANT INFO: Higher evolved Royale Sprouts have higher chances of finding new Crowns!",
+    "effect": "Boosts ₣ for every Crown found, and generates King Tokens to spend on upgrades",
+    "bonus": "+{% chance to find Crowns",
+    "costMantissa": 1,
+    "costExponent": 50
+  },
+  {
+    "index": 9,
+    "name": "idk",
+    "flavour": "idk",
+    "effect": "",
+    "bonus": "box10",
+    "costMantissa": 99,
+    "costExponent": 60
+  }
+]

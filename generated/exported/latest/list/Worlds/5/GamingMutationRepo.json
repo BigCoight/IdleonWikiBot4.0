@@ -1,0 +1,56 @@
+[
+  {
+    "index": 0,
+    "description": "Gives 3x more ₣ when picked, but gives no gaming exp. Usually, gaming exp is based on ₣ gained",
+    "markX": 85,
+    "markY": 143
+  },
+  {
+    "index": 1,
+    "description": "Gives 4x ₣ per evolution instead of the normal  3x ₣ per evolution that other plants get",
+    "markX": 162,
+    "markY": 165
+  },
+  {
+    "index": 2,
+    "description": "Gives growth cycles to surrounding plants within 230 pixels. The more evolutions the cactus has, the more cycles it gives!",
+    "markX": 55,
+    "markY": 256
+  },
+  {
+    "index": 3,
+    "description": "Gives 2x more ₣ when picked, and 5x more gaming exp too.",
+    "markX": 244,
+    "markY": 166
+  },
+  {
+    "index": 4,
+    "description": "Instantly grows plants, the amount based on Voraci's Evolution. These plants can be Sprouts, Fungi, Bonsai, Cactus, or Blossoms.",
+    "markX": 106,
+    "markY": 306
+  },
+  {
+    "index": 5,
+    "description": "Gives 7x more ₣ when picked, and 3x more gaming exp too.",
+    "markX": 196,
+    "markY": 311
+  },
+  {
+    "index": 6,
+    "description": "Gives up to 100x more ₣ when picked, but the exact multiplier is random. It could be as low as just 1x ₣.",
+    "markX": 325,
+    "markY": 210
+  },
+  {
+    "index": 7,
+    "description": "Moves everything in garden ahead in time when picked. This includes import item cooldowns and growing all plants.",
+    "markX": 279,
+    "markY": 328
+  },
+  {
+    "index": 8,
+    "description": "Has a chance of recovering one of King Rat's 100 missing crowns. You can't get duplicate crowns, just so you know...",
+    "markX": 382,
+    "markY": 205
+  }
+]

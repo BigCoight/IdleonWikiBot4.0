@@ -1,0 +1,1282 @@
+[
+  {
+    "index": 0,
+    "enemyId": "mushG",
+    "pictureXOffset": 26,
+    "pictureYOffset": 41,
+    "name": "Jonesy and his Lil Mushies",
+    "winBonus": 1,
+    "winBonusValue": 15,
+    "difficulty": 4
+  },
+  {
+    "index": 1,
+    "enemyId": "frogG",
+    "pictureXOffset": 27,
+    "pictureYOffset": 18,
+    "name": "Lex and her Hoppy Frogs",
+    "winBonus": 2,
+    "winBonusValue": 30,
+    "difficulty": 6
+  },
+  {
+    "index": 4,
+    "enemyId": "poopSmall",
+    "pictureXOffset": 26,
+    "pictureYOffset": 19,
+    "name": "TP Pete Jr and his Battle Poops",
+    "winBonus": 6,
+    "winBonusValue": 15,
+    "difficulty": 25
+  },
+  {
+    "index": 8,
+    "enemyId": "branch",
+    "pictureXOffset": 32,
+    "pictureYOffset": 31,
+    "name": "Kyle and his Branch Brigade",
+    "winBonus": 3,
+    "winBonusValue": 4,
+    "difficulty": 31
+  },
+  {
+    "index": 9,
+    "enemyId": "beanG",
+    "pictureXOffset": 47,
+    "pictureYOffset": 32,
+    "name": "Bongo and his Lazy Beans",
+    "winBonus": 1,
+    "winBonusValue": 16,
+    "difficulty": 8
+  },
+  {
+    "index": 10,
+    "enemyId": "ratB",
+    "pictureXOffset": 31,
+    "pictureYOffset": 19,
+    "name": "Michael and his Rodents",
+    "winBonus": 4,
+    "winBonusValue": 15,
+    "difficulty": 28
+  },
+  {
+    "index": 11,
+    "enemyId": "slimeG",
+    "pictureXOffset": 23,
+    "pictureYOffset": 15,
+    "name": "Sam and his Goopy Slimes",
+    "winBonus": 5,
+    "winBonusValue": 0.3,
+    "difficulty": 10
+  },
+  {
+    "index": 12,
+    "enemyId": "mushR",
+    "pictureXOffset": 20,
+    "pictureYOffset": 38,
+    "name": "Walter and his Lil Shrooms",
+    "winBonus": 7,
+    "winBonusValue": 10,
+    "difficulty": 5
+  },
+  {
+    "index": 13,
+    "enemyId": "acorn",
+    "pictureXOffset": 42,
+    "pictureYOffset": 25,
+    "name": "Aaron and his Aacorn Gang",
+    "winBonus": 6,
+    "winBonusValue": 20,
+    "difficulty": 39
+  },
+  {
+    "index": 14,
+    "enemyId": "snakeG",
+    "pictureXOffset": 33,
+    "pictureYOffset": 24,
+    "name": "Mika and his Itty Bitty Baby Boas",
+    "winBonus": 2,
+    "winBonusValue": 35,
+    "difficulty": 12
+  },
+  {
+    "index": 15,
+    "enemyId": "carrotO",
+    "pictureXOffset": 42,
+    "pictureYOffset": 22,
+    "name": "Guy Montag and his Walking Veggies",
+    "winBonus": 3,
+    "winBonusValue": 5,
+    "difficulty": 15
+  },
+  {
+    "index": 16,
+    "enemyId": "goblinG",
+    "pictureXOffset": 38,
+    "pictureYOffset": 34,
+    "name": "Gork and his Ugly Glublins",
+    "winBonus": 4,
+    "winBonusValue": 20,
+    "difficulty": 17
+  },
+  {
+    "index": 17,
+    "enemyId": "plank",
+    "pictureXOffset": 44,
+    "pictureYOffset": 21,
+    "name": "Ed and his Stolen Planks",
+    "winBonus": 8,
+    "winBonusValue": 10,
+    "difficulty": 19
+  },
+  {
+    "index": 18,
+    "enemyId": "frogBIG",
+    "pictureXOffset": 56,
+    "pictureYOffset": 33,
+    "name": "Gigachad and his Awesome Gigafrogs",
+    "winBonus": 5,
+    "winBonusValue": 0.3,
+    "difficulty": 21
+  },
+  {
+    "index": 19,
+    "enemyId": "mushW",
+    "pictureXOffset": 26,
+    "pictureYOffset": 37,
+    "name": "Kip and his Lil Fungi",
+    "winBonus": 1,
+    "winBonusValue": 19,
+    "difficulty": 50
+  },
+  {
+    "index": 20,
+    "enemyId": "poopD",
+    "pictureXOffset": 27,
+    "pictureYOffset": 21,
+    "name": "Bob and his Boops of Death",
+    "winBonus": 6,
+    "winBonusValue": 25,
+    "difficulty": null
+  },
+  {
+    "index": 21,
+    "enemyId": "jarSand",
+    "pictureXOffset": 31,
+    "pictureYOffset": 20,
+    "name": "Karen and her Pots",
+    "winBonus": 9,
+    "winBonusValue": 5,
+    "difficulty": 9
+  },
+  {
+    "index": 22,
+    "enemyId": "mimicA",
+    "pictureXOffset": 33,
+    "pictureYOffset": 30,
+    "name": "Jimmy and his Enthusiastic Mimics",
+    "winBonus": 7,
+    "winBonusValue": 15,
+    "difficulty": 11
+  },
+  {
+    "index": 23,
+    "enemyId": "crabcake",
+    "pictureXOffset": 35,
+    "pictureYOffset": 43,
+    "name": "Eugene and his Frosted Crabs",
+    "winBonus": 10,
+    "winBonusValue": 2,
+    "difficulty": 14
+  },
+  {
+    "index": 24,
+    "enemyId": "coconut",
+    "pictureXOffset": 49,
+    "pictureYOffset": 25,
+    "name": "Nobby and his Gang of Nuts",
+    "winBonus": 2,
+    "winBonusValue": 40,
+    "difficulty": 16
+  },
+  {
+    "index": 25,
+    "enemyId": "sandcastle",
+    "pictureXOffset": 32,
+    "pictureYOffset": 17,
+    "name": "Tiny Tim and his Cool Castles",
+    "winBonus": 8,
+    "winBonusValue": 15,
+    "difficulty": 18
+  },
+  {
+    "index": 26,
+    "enemyId": "pincermin",
+    "pictureXOffset": 39,
+    "pictureYOffset": 54,
+    "name": "Tira and her Shrewd Pincermen",
+    "winBonus": 7,
+    "winBonusValue": 25,
+    "difficulty": 22
+  },
+  {
+    "index": 27,
+    "enemyId": "potato",
+    "pictureXOffset": 57,
+    "pictureYOffset": 58,
+    "name": "Misha and her Super Spuds",
+    "winBonus": 3,
+    "winBonusValue": 6,
+    "difficulty": 26
+  },
+  {
+    "index": 28,
+    "enemyId": "steak",
+    "pictureXOffset": 55,
+    "pictureYOffset": 37,
+    "name": "Wlad and his Rootin' Tootin' Tysons",
+    "winBonus": 5,
+    "winBonusValue": 0.3,
+    "difficulty": 30
+  },
+  {
+    "index": 29,
+    "enemyId": "moonman",
+    "pictureXOffset": 27,
+    "pictureYOffset": 29,
+    "name": "Mac and his Many Moonmoons",
+    "winBonus": 11,
+    "winBonusValue": 10,
+    "difficulty": 34
+  },
+  {
+    "index": 30,
+    "enemyId": "sandgiant",
+    "pictureXOffset": 50,
+    "pictureYOffset": 21,
+    "name": "Sir Reginald and his Gentlemen Giants",
+    "winBonus": 4,
+    "winBonusValue": 20,
+    "difficulty": 45
+  },
+  {
+    "index": 31,
+    "enemyId": "snailZ",
+    "pictureXOffset": 42,
+    "pictureYOffset": 26,
+    "name": "Shelby and her Shelled Snelbies",
+    "winBonus": 1,
+    "winBonusValue": 25,
+    "difficulty": 60
+  },
+  {
+    "index": 32,
+    "enemyId": "sheep",
+    "pictureXOffset": 32,
+    "pictureYOffset": 31,
+    "name": "Paulie and his Sheepie Herd",
+    "winBonus": 12,
+    "winBonusValue": 1,
+    "difficulty": 20
+  },
+  {
+    "index": 33,
+    "enemyId": "flake",
+    "pictureXOffset": 35,
+    "pictureYOffset": 28,
+    "name": "Dirk and his Celsius Flakes",
+    "winBonus": 9,
+    "winBonusValue": 10,
+    "difficulty": 23
+  },
+  {
+    "index": 34,
+    "enemyId": "stache",
+    "pictureXOffset": 30,
+    "pictureYOffset": 19,
+    "name": "Mr Harrison and his Mighty Staches",
+    "winBonus": 6,
+    "winBonusValue": 30,
+    "difficulty": 27
+  },
+  {
+    "index": 35,
+    "enemyId": "bloque",
+    "pictureXOffset": 40,
+    "pictureYOffset": 27,
+    "name": "Gibby and his Bloque Offensive",
+    "winBonus": 1,
+    "winBonusValue": 30,
+    "difficulty": 29
+  },
+  {
+    "index": 36,
+    "enemyId": "mamoth",
+    "pictureXOffset": 37,
+    "pictureYOffset": 22,
+    "name": "Esther and her Trampler Mamooths",
+    "winBonus": 8,
+    "winBonusValue": 15,
+    "difficulty": 32
+  },
+  {
+    "index": 37,
+    "enemyId": "snowball",
+    "pictureXOffset": 33,
+    "pictureYOffset": 26,
+    "name": "Frosty and his Relatives",
+    "winBonus": 13,
+    "winBonusValue": 10,
+    "difficulty": 35
+  },
+  {
+    "index": 38,
+    "enemyId": "penguin",
+    "pictureXOffset": 52,
+    "pictureYOffset": 24,
+    "name": "The Accountant and his Trusty Penguins",
+    "winBonus": 2,
+    "winBonusValue": 50,
+    "difficulty": 38
+  },
+  {
+    "index": 39,
+    "enemyId": "thermostat",
+    "pictureXOffset": 43,
+    "pictureYOffset": 39,
+    "name": "Fermi and his Thermies",
+    "winBonus": 4,
+    "winBonusValue": 20,
+    "difficulty": 41
+  },
+  {
+    "index": 40,
+    "enemyId": "glass",
+    "pictureXOffset": 35,
+    "pictureYOffset": 27,
+    "name": "Kristen and her Chill Quenchies",
+    "winBonus": 10,
+    "winBonusValue": 3,
+    "difficulty": 46
+  },
+  {
+    "index": 41,
+    "enemyId": "snakeB",
+    "pictureXOffset": 31,
+    "pictureYOffset": 18,
+    "name": "Rob and his Ice Cold Killer Snakes",
+    "winBonus": 14,
+    "winBonusValue": 30,
+    "difficulty": 49
+  },
+  {
+    "index": 42,
+    "enemyId": "speaker",
+    "pictureXOffset": 30,
+    "pictureYOffset": 38,
+    "name": "Lil Plump and his Dope Bops",
+    "winBonus": 15,
+    "winBonusValue": 10,
+    "difficulty": 51
+  },
+  {
+    "index": 43,
+    "enemyId": "eye",
+    "pictureXOffset": 39,
+    "pictureYOffset": 23,
+    "name": "Nadia and her All Seeing Eyes",
+    "winBonus": 7,
+    "winBonusValue": 30,
+    "difficulty": 54
+  },
+  {
+    "index": 44,
+    "enemyId": "ram",
+    "pictureXOffset": 37,
+    "pictureYOffset": 42,
+    "name": "Shepherd and his Flock of Rams",
+    "winBonus": 5,
+    "winBonusValue": 0.3,
+    "difficulty": 65
+  },
+  {
+    "index": 45,
+    "enemyId": "skele2",
+    "pictureXOffset": 33,
+    "pictureYOffset": 31,
+    "name": "Brody and his Infamous Bloodbones",
+    "winBonus": 11,
+    "winBonusValue": 15,
+    "difficulty": 74
+  },
+  {
+    "index": 46,
+    "enemyId": "mushP",
+    "pictureXOffset": 33,
+    "pictureYOffset": 32,
+    "name": "ProXD and his Mushrooms of Mischief",
+    "winBonus": 16,
+    "winBonusValue": 50,
+    "difficulty": 33
+  },
+  {
+    "index": 47,
+    "enemyId": "w4a2",
+    "pictureXOffset": 31,
+    "pictureYOffset": 36,
+    "name": "Tallie and her Rambunctious TVs",
+    "winBonus": 9,
+    "winBonusValue": 15,
+    "difficulty": 36
+  },
+  {
+    "index": 48,
+    "enemyId": "w4a3",
+    "pictureXOffset": 37,
+    "pictureYOffset": 37,
+    "name": "Homer and his Epic Donuts",
+    "winBonus": 1,
+    "winBonusValue": 35,
+    "difficulty": 37
+  },
+  {
+    "index": 49,
+    "enemyId": "demonP",
+    "pictureXOffset": 53,
+    "pictureYOffset": 34,
+    "name": "Nostalgo and his Genies of Olde",
+    "winBonus": 3,
+    "winBonusValue": 6,
+    "difficulty": 42
+  },
+  {
+    "index": 50,
+    "enemyId": "w4b2",
+    "pictureXOffset": 28,
+    "pictureYOffset": 29,
+    "name": "Dalia and her Hyperactive Drinks",
+    "winBonus": 12,
+    "winBonusValue": 2,
+    "difficulty": 43
+  },
+  {
+    "index": 51,
+    "enemyId": "w4b1",
+    "pictureXOffset": 19,
+    "pictureYOffset": 23,
+    "name": "Werm and his Worms",
+    "winBonus": 6,
+    "winBonusValue": 35,
+    "difficulty": 47
+  },
+  {
+    "index": 52,
+    "enemyId": "w4b3",
+    "pictureXOffset": 36,
+    "pictureYOffset": 36,
+    "name": "JelloL0ver87 and his Beloved Gel Cubes",
+    "winBonus": 8,
+    "winBonusValue": 20,
+    "difficulty": 52
+  },
+  {
+    "index": 53,
+    "enemyId": "w4b4",
+    "pictureXOffset": 46,
+    "pictureYOffset": 32,
+    "name": "Megacorp Representative and his Product",
+    "winBonus": 13,
+    "winBonusValue": 15,
+    "difficulty": 56
+  },
+  {
+    "index": 54,
+    "enemyId": "w4b5",
+    "pictureXOffset": 37,
+    "pictureYOffset": 33,
+    "name": "Werm's Stepsister and her Worms",
+    "winBonus": 1,
+    "winBonusValue": 50,
+    "difficulty": 61
+  },
+  {
+    "index": 55,
+    "enemyId": "w4c1",
+    "pictureXOffset": 26,
+    "pictureYOffset": 26,
+    "name": "DQ and their abandoned Clammies",
+    "winBonus": 2,
+    "winBonusValue": 75,
+    "difficulty": 62
+  },
+  {
+    "index": 56,
+    "enemyId": "w4c2",
+    "pictureXOffset": 19,
+    "pictureYOffset": 24,
+    "name": "Dee and her 'dars",
+    "winBonus": 4,
+    "winBonusValue": 25,
+    "difficulty": 66
+  },
+  {
+    "index": 57,
+    "enemyId": "w4c3",
+    "pictureXOffset": 33,
+    "pictureYOffset": 30,
+    "name": "Gordon and his Eloquent Flombeiges",
+    "winBonus": 10,
+    "winBonusValue": 5,
+    "difficulty": 70
+  },
+  {
+    "index": 58,
+    "enemyId": "w4c4",
+    "pictureXOffset": 66,
+    "pictureYOffset": 39,
+    "name": "Giuseppe and his Power Tools",
+    "winBonus": 14,
+    "winBonusValue": 60,
+    "difficulty": 78
+  },
+  {
+    "index": 59,
+    "enemyId": "w5a1",
+    "pictureXOffset": 24,
+    "pictureYOffset": 20,
+    "name": "Jawz and his Hot Smokin Suggmas",
+    "winBonus": 17,
+    "winBonusValue": 30,
+    "difficulty": 44
+  },
+  {
+    "index": 60,
+    "enemyId": "w5a2",
+    "pictureXOffset": 20,
+    "pictureYOffset": 28,
+    "name": "Macdonald and his Homemade Maccies",
+    "winBonus": 15,
+    "winBonusValue": 10,
+    "difficulty": 48
+  },
+  {
+    "index": 61,
+    "enemyId": "w5a3",
+    "pictureXOffset": 43,
+    "pictureYOffset": 36,
+    "name": "Brandon and his Iconic Brightsides",
+    "winBonus": 1,
+    "winBonusValue": 40,
+    "difficulty": 53
+  },
+  {
+    "index": 62,
+    "enemyId": "w5a4",
+    "pictureXOffset": 30,
+    "pictureYOffset": 27,
+    "name": "Lola and her Crazy Crackers",
+    "winBonus": 5,
+    "winBonusValue": 0.3,
+    "difficulty": 55
+  },
+  {
+    "index": 63,
+    "enemyId": "w5a5",
+    "pictureXOffset": 32,
+    "pictureYOffset": 32,
+    "name": "Mr M and his Holey Moleys",
+    "winBonus": 11,
+    "winBonusValue": 25,
+    "difficulty": 57
+  },
+  {
+    "index": 64,
+    "enemyId": "w5b1",
+    "pictureXOffset": 20,
+    "pictureYOffset": 27,
+    "name": "The Don's Molto Bene Moltis",
+    "winBonus": 16,
+    "winBonusValue": 90,
+    "difficulty": 59
+  },
+  {
+    "index": 65,
+    "enemyId": "w5b2",
+    "pictureXOffset": 22,
+    "pictureYOffset": 27,
+    "name": "Smoggy Shaman and their Scary Bones",
+    "winBonus": 7,
+    "winBonusValue": 30,
+    "difficulty": 63
+  },
+  {
+    "index": 66,
+    "enemyId": "w5b3",
+    "pictureXOffset": 23,
+    "pictureYOffset": 24,
+    "name": "Thomas and his Halftime Breakforce",
+    "winBonus": 18,
+    "winBonusValue": 25,
+    "difficulty": 69
+  },
+  {
+    "index": 67,
+    "enemyId": "w5b4",
+    "pictureXOffset": 28,
+    "pictureYOffset": 30,
+    "name": "Larry and his Lava Lamps",
+    "winBonus": 9,
+    "winBonusValue": 25,
+    "difficulty": 71
+  },
+  {
+    "index": 68,
+    "enemyId": "w5b5",
+    "pictureXOffset": 31,
+    "pictureYOffset": 31,
+    "name": "OwO and their Spirit Army",
+    "winBonus": 3,
+    "winBonusValue": 7,
+    "difficulty": 75
+  },
+  {
+    "index": 69,
+    "enemyId": "w5b6",
+    "pictureXOffset": 34,
+    "pictureYOffset": 37,
+    "name": "Briggs and his Mole Workforce",
+    "winBonus": 6,
+    "winBonusValue": 25,
+    "difficulty": 79
+  },
+  {
+    "index": 70,
+    "enemyId": "w5c1",
+    "pictureXOffset": 21,
+    "pictureYOffset": 22,
+    "name": "Krepe and his Crawlies",
+    "winBonus": 4,
+    "winBonusValue": 15,
+    "difficulty": 82
+  },
+  {
+    "index": 71,
+    "enemyId": "w5c2",
+    "pictureXOffset": 34,
+    "pictureYOffset": 25,
+    "name": "Grinder23 and his Favorite Mobs",
+    "winBonus": 10,
+    "winBonusValue": 10,
+    "difficulty": 84
+  },
+  {
+    "index": 72,
+    "enemyId": "w6a1",
+    "pictureXOffset": 22,
+    "pictureYOffset": 25,
+    "name": "Spiffy Jr and their Whelming Liquids",
+    "winBonus": 19,
+    "winBonusValue": 3,
+    "difficulty": 58
+  },
+  {
+    "index": 73,
+    "enemyId": "w6a2",
+    "pictureXOffset": 27,
+    "pictureYOffset": 34,
+    "name": "iFarm and their 0cal Units",
+    "winBonus": 2,
+    "winBonusValue": 50,
+    "difficulty": 64
+  },
+  {
+    "index": 74,
+    "enemyId": "w6a3",
+    "pictureXOffset": 35,
+    "pictureYOffset": 39,
+    "name": "Spiffy Sr and his Bigtime Liquids",
+    "winBonus": 8,
+    "winBonusValue": 20,
+    "difficulty": 67
+  },
+  {
+    "index": 75,
+    "enemyId": "w6a4",
+    "pictureXOffset": 33,
+    "pictureYOffset": 27,
+    "name": "Bart and his Trollsquad",
+    "winBonus": 12,
+    "winBonusValue": 2,
+    "difficulty": 68
+  },
+  {
+    "index": 76,
+    "enemyId": "w6a5",
+    "pictureXOffset": 36,
+    "pictureYOffset": 35,
+    "name": "Grunkle and their Rooted Whimsy",
+    "winBonus": 14,
+    "winBonusValue": 80,
+    "difficulty": 72
+  },
+  {
+    "index": 77,
+    "enemyId": "w6b1",
+    "pictureXOffset": 46,
+    "pictureYOffset": 36,
+    "name": "Barb and her Overworked Blobs",
+    "winBonus": 13,
+    "winBonusValue": 20,
+    "difficulty": 73
+  },
+  {
+    "index": 78,
+    "enemyId": "w6b2",
+    "pictureXOffset": 25,
+    "pictureYOffset": 29,
+    "name": "Lumi and her Bright Lights",
+    "winBonus": 1,
+    "winBonusValue": 60,
+    "difficulty": 76
+  },
+  {
+    "index": 79,
+    "enemyId": "w6b3",
+    "pictureXOffset": 36,
+    "pictureYOffset": 33,
+    "name": "Marge and her Troll Patrol",
+    "winBonus": 16,
+    "winBonusValue": 120,
+    "difficulty": 77
+  },
+  {
+    "index": 80,
+    "enemyId": "w6b4",
+    "pictureXOffset": 45,
+    "pictureYOffset": 34,
+    "name": "Lief and his Overzealous Leeks",
+    "winBonus": 5,
+    "winBonusValue": 0.3,
+    "difficulty": 80
+  },
+  {
+    "index": 81,
+    "enemyId": "w6c1",
+    "pictureXOffset": 29,
+    "pictureYOffset": 27,
+    "name": "Seru and their Ceramic Entities",
+    "winBonus": 15,
+    "winBonusValue": 20,
+    "difficulty": 81
+  },
+  {
+    "index": 82,
+    "enemyId": "w6c2",
+    "pictureXOffset": 38,
+    "pictureYOffset": 33,
+    "name": "Mr Walker and his Untiring Doggies",
+    "winBonus": 17,
+    "winBonusValue": 50,
+    "difficulty": 83
+  },
+  {
+    "index": 83,
+    "enemyId": "w6d1",
+    "pictureXOffset": 23,
+    "pictureYOffset": 24,
+    "name": "Duke of Yolk and his Subjects",
+    "winBonus": 3,
+    "winBonusValue": 8,
+    "difficulty": 85
+  },
+  {
+    "index": 84,
+    "enemyId": "w6d2",
+    "pictureXOffset": 27,
+    "pictureYOffset": 31,
+    "name": "Sorel and her Esteemed Sludge",
+    "winBonus": 18,
+    "winBonusValue": 70,
+    "difficulty": 86
+  },
+  {
+    "index": 85,
+    "enemyId": "w6d3",
+    "pictureXOffset": 42,
+    "pictureYOffset": 41,
+    "name": "Shinji and his Inevitable Army",
+    "winBonus": 20,
+    "winBonusValue": 3,
+    "difficulty": 87
+  },
+  {
+    "index": 86,
+    "enemyId": "Pet1",
+    "pictureXOffset": 29,
+    "pictureYOffset": 24,
+    "name": "Pablo and his Plump Piggies",
+    "winBonus": 1,
+    "winBonusValue": 8,
+    "difficulty": 0
+  },
+  {
+    "index": 87,
+    "enemyId": "Pet2",
+    "pictureXOffset": 25,
+    "pictureYOffset": 26,
+    "name": "Gam3rPr0digy and their Boar Stampede",
+    "winBonus": 2,
+    "winBonusValue": 15,
+    "difficulty": 1
+  },
+  {
+    "index": 88,
+    "enemyId": "Pet3",
+    "pictureXOffset": 23,
+    "pictureYOffset": 22,
+    "name": "Donald and his Quacky Ducks",
+    "winBonus": 3,
+    "winBonusValue": 3,
+    "difficulty": 2
+  },
+  {
+    "index": 89,
+    "enemyId": "Pet0",
+    "pictureXOffset": 28,
+    "pictureYOffset": 23,
+    "name": "Sandy and her Nutty Squirrels",
+    "winBonus": 6,
+    "winBonusValue": 7,
+    "difficulty": 3
+  },
+  {
+    "index": 90,
+    "enemyId": "Pet4",
+    "pictureXOffset": 30,
+    "pictureYOffset": 25,
+    "name": "Popo and their Largest of Mammalians",
+    "winBonus": 4,
+    "winBonusValue": 15,
+    "difficulty": 5
+  },
+  {
+    "index": 91,
+    "enemyId": "Pet6",
+    "pictureXOffset": 34,
+    "pictureYOffset": 21,
+    "name": "Little Susie and her Bunny Family",
+    "winBonus": 2,
+    "winBonusValue": 25,
+    "difficulty": 7
+  },
+  {
+    "index": 92,
+    "enemyId": "Pet5",
+    "pictureXOffset": 26,
+    "pictureYOffset": 29,
+    "name": "MovieFan84 and his Famous Nacho Batallion",
+    "winBonus": 1,
+    "winBonusValue": 12,
+    "difficulty": 13
+  },
+  {
+    "index": 93,
+    "enemyId": "Pet10",
+    "pictureXOffset": 30,
+    "pictureYOffset": 38,
+    "name": "Ronaldo and his Cool Freakin' Birdz",
+    "winBonus": 5,
+    "winBonusValue": 0.3,
+    "difficulty": 24
+  },
+  {
+    "index": 94,
+    "enemyId": "Pet11",
+    "pictureXOffset": 34,
+    "pictureYOffset": 30,
+    "name": "Master Oogman and his Speedy Hedgehogs",
+    "winBonus": 3,
+    "winBonusValue": 4,
+    "difficulty": 40
+  },
+  {
+    "index": 95,
+    "enemyId": "rift1",
+    "pictureXOffset": 40,
+    "pictureYOffset": 37,
+    "name": "ENIGMA INFINITE and their Rift Spookers",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 96,
+    "enemyId": "rift2",
+    "pictureXOffset": 35,
+    "pictureYOffset": 59,
+    "name": "ENIGMA INFINITE and their Rift Slugs",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 97,
+    "enemyId": "rift3",
+    "pictureXOffset": 48,
+    "pictureYOffset": 34,
+    "name": "ENIGMA INFINITE and their Rift Jocunds",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 98,
+    "enemyId": "rift4",
+    "pictureXOffset": 36,
+    "pictureYOffset": 37,
+    "name": "ENIGMA INFINITE and their Rift Hiveminds",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 99,
+    "enemyId": "rift5",
+    "pictureXOffset": 54,
+    "pictureYOffset": 39,
+    "name": "ENIGMA INFINITE and their Rift Stalkers",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 100,
+    "enemyId": "Crystal1",
+    "pictureXOffset": 35,
+    "pictureYOffset": 42,
+    "name": "King's Gambit",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 101,
+    "enemyId": "Crystal2",
+    "pictureXOffset": 35,
+    "pictureYOffset": 35,
+    "name": "Horsey's Gambit",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 102,
+    "enemyId": "Crystal3",
+    "pictureXOffset": 36,
+    "pictureYOffset": 38,
+    "name": "Bishop's Gambit",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 103,
+    "enemyId": "Crystal4",
+    "pictureXOffset": 35,
+    "pictureYOffset": 35,
+    "name": "Queen's Gambit",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 104,
+    "enemyId": "Crystal0",
+    "pictureXOffset": 44,
+    "pictureYOffset": 44,
+    "name": "Castle's Gambit",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 105,
+    "enemyId": "Crystal5",
+    "pictureXOffset": 30,
+    "pictureYOffset": 30,
+    "name": "Noob's Gambit",
+    "winBonus": 20,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 106,
+    "enemyId": "babaMummy",
+    "pictureXOffset": 83,
+    "pictureYOffset": 0,
+    "name": "The Aetherdoot",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 107,
+    "enemyId": "slimeB",
+    "pictureXOffset": 50,
+    "pictureYOffset": 7,
+    "name": "The Grover Glunko",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 108,
+    "enemyId": "mini6a",
+    "pictureXOffset": 61,
+    "pictureYOffset": -12,
+    "name": "The Shimmerlord",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 109,
+    "enemyId": "mini3a",
+    "pictureXOffset": 42,
+    "pictureYOffset": -30,
+    "name": "The Freezerslush",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 110,
+    "enemyId": "mini4a",
+    "pictureXOffset": 84,
+    "pictureYOffset": 3,
+    "name": "The Hexermush",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 111,
+    "enemyId": "mini5a",
+    "pictureXOffset": 30,
+    "pictureYOffset": 10,
+    "name": "The Cinderdomeo",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 112,
+    "enemyId": "Boss6",
+    "pictureXOffset": 61,
+    "pictureYOffset": 45,
+    "name": "The Zephyeror",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 113,
+    "enemyId": "babayaga",
+    "pictureXOffset": 0,
+    "pictureYOffset": 0,
+    "name": "W7 boss",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 114,
+    "enemyId": "babayaga",
+    "pictureXOffset": 0,
+    "pictureYOffset": 0,
+    "name": "W8 boss",
+    "winBonus": 0,
+    "winBonusValue": 0,
+    "difficulty": 20
+  },
+  {
+    "index": 115,
+    "enemyId": "w7a1",
+    "pictureXOffset": 19,
+    "pictureYOffset": 17,
+    "name": "Danny and his Shiny Fishies",
+    "winBonus": 1,
+    "winBonusValue": 250,
+    "difficulty": 95
+  },
+  {
+    "index": 116,
+    "enemyId": "w7a2",
+    "pictureXOffset": 31,
+    "pictureYOffset": 29,
+    "name": "Monty and his Dastardly Doodlefish",
+    "winBonus": 4,
+    "winBonusValue": 17,
+    "difficulty": 120
+  },
+  {
+    "index": 117,
+    "enemyId": "w7a3",
+    "pictureXOffset": 39,
+    "pictureYOffset": 29,
+    "name": "Rhea and her Eccentric Eels",
+    "winBonus": 10,
+    "winBonusValue": 5,
+    "difficulty": 150
+  },
+  {
+    "index": 118,
+    "enemyId": "w7a4",
+    "pictureXOffset": 38,
+    "pictureYOffset": 25,
+    "name": "Clarence and his Slug Entourage",
+    "winBonus": 12,
+    "winBonusValue": 3,
+    "difficulty": 180
+  },
+  {
+    "index": 119,
+    "enemyId": "w7a5",
+    "pictureXOffset": 50,
+    "pictureYOffset": 47,
+    "name": "Nina and her Birthday Balloonfish",
+    "winBonus": 1,
+    "winBonusValue": 350,
+    "difficulty": 220
+  },
+  {
+    "index": 120,
+    "enemyId": "w7a6",
+    "pictureXOffset": 32,
+    "pictureYOffset": 31,
+    "name": "Karl and his Downtrodden Clamrades",
+    "winBonus": 17,
+    "winBonusValue": 250,
+    "difficulty": 206
+  },
+  {
+    "index": 121,
+    "enemyId": "w7a7",
+    "pictureXOffset": 36,
+    "pictureYOffset": 29,
+    "name": "Jojo and his Bizarre Recyclables",
+    "winBonus": 4,
+    "winBonusValue": 20,
+    "difficulty": 300
+  },
+  {
+    "index": 122,
+    "enemyId": "w7a8",
+    "pictureXOffset": 29,
+    "pictureYOffset": 28,
+    "name": "Penny and her Lane of Puffers",
+    "winBonus": 14,
+    "winBonusValue": 300,
+    "difficulty": 320
+  },
+  {
+    "index": 123,
+    "enemyId": "w7a9",
+    "pictureXOffset": 38,
+    "pictureYOffset": 25,
+    "name": "Bill and his Spiky Balls of Pain",
+    "winBonus": 20,
+    "winBonusValue": 1,
+    "difficulty": 350
+  },
+  {
+    "index": 124,
+    "enemyId": "w7a10",
+    "pictureXOffset": 34,
+    "pictureYOffset": 37,
+    "name": "Maple and her Nostalgic Spearfish",
+    "winBonus": 1,
+    "winBonusValue": 500,
+    "difficulty": 400
+  },
+  {
+    "index": 125,
+    "enemyId": "w7a11",
+    "pictureXOffset": 31,
+    "pictureYOffset": 31,
+    "name": "Mr. K and his Crusty Crabs",
+    "winBonus": 4,
+    "winBonusValue": 23,
+    "difficulty": 450
+  },
+  {
+    "index": 126,
+    "enemyId": "w7a12",
+    "pictureXOffset": 58,
+    "pictureYOffset": 42,
+    "name": "Frankton and his Crab Army of Doom",
+    "winBonus": 11,
+    "winBonusValue": 90,
+    "difficulty": 500
+  },
+  {
+    "index": 127,
+    "enemyId": "w7b1",
+    "pictureXOffset": 31,
+    "pictureYOffset": 34,
+    "name": "Kai and his Bluesteel Koi",
+    "winBonus": 1,
+    "winBonusValue": 400,
+    "difficulty": 525
+  },
+  {
+    "index": 128,
+    "enemyId": "w7b2",
+    "pictureXOffset": 39,
+    "pictureYOffset": 36,
+    "name": "Minnie and her Merciless Mines",
+    "winBonus": 9,
+    "winBonusValue": 80,
+    "difficulty": 550
+  },
+  {
+    "index": 129,
+    "enemyId": "w7b3",
+    "pictureXOffset": 34,
+    "pictureYOffset": 38,
+    "name": "Crusty and his Smol Crew",
+    "winBonus": 16,
+    "winBonusValue": 150,
+    "difficulty": 575
+  },
+  {
+    "index": 130,
+    "enemyId": "w7b4",
+    "pictureXOffset": 30,
+    "pictureYOffset": 34,
+    "name": "Ozeki and his Roll Tide",
+    "winBonus": 11,
+    "winBonusValue": 70,
+    "difficulty": 600
+  },
+  {
+    "index": 131,
+    "enemyId": "w7b5",
+    "pictureXOffset": 49,
+    "pictureYOffset": 45,
+    "name": "Jeremiah and his Juiced Up Jellies",
+    "winBonus": 17,
+    "winBonusValue": 200,
+    "difficulty": 625
+  },
+  {
+    "index": 132,
+    "enemyId": "w7b6",
+    "pictureXOffset": 46,
+    "pictureYOffset": 41,
+    "name": "Lazlo and his Killer Kelpos",
+    "winBonus": 1,
+    "winBonusValue": 500,
+    "difficulty": 650
+  }
+]

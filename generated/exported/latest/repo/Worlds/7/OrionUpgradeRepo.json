@@ -4,80 +4,71 @@
     "cost": 5,
     "costExponent": 1.1,
     "unlock": 100,
-    "bonus": "{/sec",
     "description": "Generates } feather per second",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "1": {
     "name": "Bonuses of Orion",
     "cost": 350,
     "costExponent": 25,
     "unlock": 1000,
-    "bonus": "+{% Class XP",
     "description": "Gain a permanent bonus in the real game! This upgrade never resets.",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "2": {
     "name": "Feather Multiplier",
     "cost": 500,
     "costExponent": 1.11,
     "unlock": 2500,
-    "bonus": "+{ Base DMG",
     "description": "Boosts feather generation by +}%",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "3": {
     "name": "Feather Cheapener",
     "cost": 3000,
     "costExponent": 1.16,
     "unlock": 30000,
-    "bonus": "+{% Total DMG",
     "description": "All feather upgrades are @% cheaper",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "4": {
     "name": "Feather Restart",
     "cost": 1000000,
     "costExponent": 14,
     "unlock": 750000,
-    "bonus": "+{% Skill XP",
     "description": "Reset almost all Upgrades and Feathers. Generate {x Feathers",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "5": {
     "name": "Super Feather Production",
     "cost": 2000000,
     "costExponent": 1.12,
     "unlock": 10000000,
-    "bonus": "+{% Drop Rate",
     "description": "Generates +} more feathers per second",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "6": {
     "name": "Shiny Feathers",
     "cost": 5000000,
     "costExponent": 1.4,
     "unlock": 250000000,
-    "bonus": "+{ All Stat",
     "description": "Rare chance for a Shiny Feather, each one gives +}% feather generation",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "7": {
     "name": "Super Feather Cheapener",
     "cost": 50000000,
     "costExponent": 1.27,
     "unlock": 5000000000,
-    "bonus": "{",
     "description": "All feather upgrades are }% cheaper",
-    "x2": 0
+    "bonusPerLevel": 0
   },
   "8": {
     "name": "The Great Mega Reset",
     "cost": 250000000000,
     "costExponent": 20,
     "unlock": 100000000000,
-    "bonus": "",
     "description": "Reset almost everything. Gain a permanent Megafeather",
-    "x2": 0
+    "bonusPerLevel": 0
   }
 }

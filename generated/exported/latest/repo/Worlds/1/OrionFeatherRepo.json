@@ -1,0 +1,263 @@
+{
+  "Feather Generation": {
+    "name": "Feather Generation",
+    "cost": 5,
+    "costExponent": 1.1,
+    "featherRequirement": "100",
+    "bonus1": "{/sec",
+    "bonus2": "Generates } feather per second",
+    "bonusPerLevel": 0
+  },
+  "Bonuses of Orion": {
+    "name": "Bonuses of Orion",
+    "cost": 350,
+    "costExponent": 25,
+    "featherRequirement": "1000",
+    "bonus1": "+{% Class XP",
+    "bonus2": "Gain a permanent bonus in the real game! This upgrade never resets.",
+    "bonusPerLevel": 0
+  },
+  "Feather Multiplier": {
+    "name": "Feather Multiplier",
+    "cost": 500,
+    "costExponent": 1.11,
+    "featherRequirement": "2500",
+    "bonus1": "+{ Base DMG",
+    "bonus2": "Boosts feather generation by +}%",
+    "bonusPerLevel": 0
+  },
+  "Feather Cheapener": {
+    "name": "Feather Cheapener",
+    "cost": 3000,
+    "costExponent": 1.16,
+    "featherRequirement": "30000",
+    "bonus1": "+{% Total DMG",
+    "bonus2": "All feather upgrades are @% cheaper",
+    "bonusPerLevel": 0
+  },
+  "Feather Restart": {
+    "name": "Feather Restart",
+    "cost": 1000000,
+    "costExponent": 14,
+    "featherRequirement": "750000",
+    "bonus1": "+{% Skill XP",
+    "bonus2": "Reset almost all Upgrades and Feathers. Generate {x Feathers",
+    "bonusPerLevel": 0
+  },
+  "Super Feather Production": {
+    "name": "Super Feather Production",
+    "cost": 2000000,
+    "costExponent": 1.12,
+    "featherRequirement": "10000000.0",
+    "bonus1": "+{% Drop Rate",
+    "bonus2": "Generates +} more feathers per second",
+    "bonusPerLevel": 0
+  },
+  "Shiny Feathers": {
+    "name": "Shiny Feathers",
+    "cost": 5000000,
+    "costExponent": 1.4,
+    "featherRequirement": "250000000.0",
+    "bonus1": "+{ All Stat",
+    "bonus2": "Rare chance for a Shiny Feather, each one gives +}% feather generation",
+    "bonusPerLevel": 0
+  },
+  "Super Feather Cheapener": {
+    "name": "Super Feather Cheapener",
+    "cost": 50000000,
+    "costExponent": 1.27,
+    "featherRequirement": "5000000000.0",
+    "bonus1": "{",
+    "bonus2": "All feather upgrades are }% cheaper",
+    "bonusPerLevel": 0
+  },
+  "The Great Mega Reset": {
+    "name": "The Great Mega Reset",
+    "cost": 250000000000,
+    "costExponent": 20,
+    "featherRequirement": "100000000000.0",
+    "bonus1": "Nah",
+    "bonus2": "Reset almost everything. Gain a permanent Megafeather",
+    "bonusPerLevel": 0
+  },
+  "tasty Fishbait": {
+    "name": "tasty Fishbait",
+    "cost": 4,
+    "costExponent": 1.06,
+    "featherRequirement": "100",
+    "bonus1": "{/minute",
+    "bonus2": "Catch { Fish every 30 seconds",
+    "bonusPerLevel": 10
+  },
+  "Quick Reeling": {
+    "name": "Quick Reeling",
+    "cost": 150,
+    "costExponent": 1.2,
+    "featherRequirement": "500",
+    "bonus1": "+{% Fish Efficiency",
+    "bonus2": "Bluefin fishing speed is ]x Faster",
+    "bonusPerLevel": 5
+  },
+  "Shiny Lure": {
+    "name": "Shiny Lure",
+    "cost": 500,
+    "costExponent": 3.5,
+    "featherRequirement": "2500",
+    "bonus1": "+{ Defence",
+    "bonus2": "Catch Shiny Fish at a rate of {%/hr",
+    "bonusPerLevel": 50
+  },
+  "Bonuses from Poppy": {
+    "name": "Bonuses from Poppy",
+    "cost": 10000,
+    "costExponent": 3,
+    "featherRequirement": "30000",
+    "bonus1": "+{% Fishing XP",
+    "bonus2": "Gain a permanent bonus in the real game!",
+    "bonusPerLevel": 10
+  },
+  "fishy discount": {
+    "name": "fishy discount",
+    "cost": 30000,
+    "costExponent": 1.13,
+    "featherRequirement": "250000",
+    "bonus1": "+{% Accuracy",
+    "bonus2": "All fish upgrades are ~% cheaper",
+    "bonusPerLevel": 10
+  },
+  "Juicy Worm": {
+    "name": "Juicy Worm",
+    "cost": 150000,
+    "costExponent": 1.07,
+    "featherRequirement": "3000000.0",
+    "bonus1": "+{% Total DMG",
+    "bonus2": "Catch +{ more Bluefin Fish each time",
+    "bonusPerLevel": 50
+  },
+  "Fisheroo Reset": {
+    "name": "Fisheroo Reset",
+    "cost": 40000000,
+    "costExponent": 20,
+    "featherRequirement": "25000000.0",
+    "bonus1": "+{% AFK Gains",
+    "bonus2": "Reset all upgrades and fish for bonuses!",
+    "bonusPerLevel": 1
+  },
+  "Fishing Buddy": {
+    "name": "Fishing Buddy",
+    "cost": 1200000000,
+    "costExponent": 7.5,
+    "featherRequirement": "600000000.0",
+    "bonus1": "+{% Cash",
+    "bonus2": "Recruit a new Bluefin fisherman!",
+    "bonusPerLevel": 1
+  },
+  "Lightning Quickness": {
+    "name": "Lightning Quickness",
+    "cost": 600000000,
+    "costExponent": 1.12,
+    "featherRequirement": "4000000000.0",
+    "bonus1": "Nah",
+    "bonus2": "Shiny fishing speed is ]x faster",
+    "bonusPerLevel": 5
+  },
+  "Fisheroo Investing": {
+    "name": "Fisheroo Investing",
+    "cost": 7500000000,
+    "costExponent": 1.7,
+    "featherRequirement": "14000000000.0",
+    "bonus1": "Nah",
+    "bonus2": "Next Fisheroo Reset gives +{ more pts!",
+    "bonusPerLevel": 1
+  },
+  "Multihook Fishing": {
+    "name": "Multihook Fishing",
+    "cost": 20000000000,
+    "costExponent": 1.12,
+    "featherRequirement": "80000000000.0",
+    "bonus1": "Nah",
+    "bonus2": "Catch +{ more Bluefin Fish each time",
+    "bonusPerLevel": 200
+  },
+  "Greatest Catch": {
+    "name": "Greatest Catch",
+    "cost": 1500000000000,
+    "costExponent": 15,
+    "featherRequirement": "400000000000.0",
+    "bonus1": "Nah",
+    "bonus2": "Reset it all. Gain a permanent Megafish",
+    "bonusPerLevel": 5
+  },
+  "Super Yummy bait": {
+    "name": "Super Yummy bait",
+    "cost": 1,
+    "costExponent": 1.15,
+    "featherRequirement": "Nah",
+    "bonus1": "+{% Accuracy",
+    "bonus2": "Catch +{ more Bluefin Fish each time",
+    "bonusPerLevel": 100
+  },
+  "Bonus Catching": {
+    "name": "Bonus Catching",
+    "cost": 1,
+    "costExponent": 1.1,
+    "featherRequirement": "Nah",
+    "bonus1": "+{% Total DMG",
+    "bonus2": "+?% chance for extra shiny catches",
+    "bonusPerLevel": 700
+  },
+  "Bluefin Frenzy": {
+    "name": "Bluefin Frenzy",
+    "cost": 1,
+    "costExponent": 1.2,
+    "featherRequirement": "Nah",
+    "bonus1": "+{% AFK Gains",
+    "bonus2": "Boosts the amount of Bluefin Fish caught by +{%",
+    "bonusPerLevel": 8
+  },
+  "Fishy Reductions": {
+    "name": "Fishy Reductions",
+    "cost": 4,
+    "costExponent": 1.15,
+    "featherRequirement": "Nah",
+    "bonus1": "+{% Cash",
+    "bonus2": "All bluefin fish upgrades are ~% cheaper",
+    "bonusPerLevel": 15
+  },
+  "Super Tarbait": {
+    "name": "Super Tarbait",
+    "cost": 2,
+    "costExponent": 1.15,
+    "featherRequirement": "Nah",
+    "bonus1": "Nah",
+    "bonus2": "Catch Tartar Fish ]x faster",
+    "bonusPerLevel": 5
+  },
+  "Tarrific Resets": {
+    "name": "Tarrific Resets",
+    "cost": 3,
+    "costExponent": 2,
+    "featherRequirement": "Nah",
+    "bonus1": "Nah",
+    "bonus2": "Next Fisheroo Reset gives +{ more pts to spend!",
+    "bonusPerLevel": 1
+  },
+  "Mongo Multipliers": {
+    "name": "Mongo Multipliers",
+    "cost": 2,
+    "costExponent": 1.1,
+    "featherRequirement": "Nah",
+    "bonus1": "Nah",
+    "bonus2": "Multipliers in Shiny Fishing show up ?% more often!",
+    "bonusPerLevel": 30
+  },
+  "King Worm": {
+    "name": "King Worm",
+    "cost": 5,
+    "costExponent": 1.2,
+    "featherRequirement": "Nah",
+    "bonus1": "Nah",
+    "bonus2": "Catch +{ more Bluefin Fish every 100 seconds",
+    "bonusPerLevel": 1000
+  }
+}
