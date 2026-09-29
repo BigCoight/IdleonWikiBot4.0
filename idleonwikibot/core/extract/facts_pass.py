@@ -49,6 +49,7 @@ from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
+from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
 
 #: Where the records go, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -92,6 +93,7 @@ FACTS: tuple[Fact, ...] = (
     ALCHEMY_RULES,
     ALCHEMY_SHOP_REWARDS,
     LEVEL_UP_GIFT,
+    ZENITH_MARKET_COST,
 )
 
 

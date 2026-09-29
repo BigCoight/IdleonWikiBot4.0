@@ -265,7 +265,9 @@ local function gem(one)
     if not one.text then return '' end
     local low, high = string.format('%.10g', one.base), string.format('%.10g', one.base + one.scale)
     local range = '{' .. low .. ' to ' .. high .. ' by gems collected}'
-    return T.text(one.text, { ['{'] = '+', ['}'] = range,
+    -- The game breaks the line (@) to fit its tooltip; the table's cell wraps
+    -- on its own, so a break is a space here.
+    return T.text((one.text:gsub('%s*@%s*', ' ')), { ['{'] = '+', ['}'] = range,
         ['$'] = '100 × (1 − 1 ÷ (1 + ' .. range .. ' ÷ 100))' })
 end
 

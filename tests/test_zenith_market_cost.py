@@ -1,0 +1,55 @@
+"""What a Zenith Market level costs, read from the game's code.
+
+The reader is checked on a snippet written the way the minified bundle writes
+it; the data page on build 1.22.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.zenith_market_cost import read_zenith_market_cost
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import zenith_market
+from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
+from idleonwikibot.repos.version import Version
+
+LV = 'c.asNumber(a.engine.getGameAttribute("Spelunk")[45][0|t])'
+ROW = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.ZenithMarket[0|t][{}])'
+COST = 'a.engine.getGameAttribute("DNSM").h.Zenithcost'
+
+
+def code(power: str) -> bytes:
+    return (
+        f'function f(e,t){{if("ZenithMarketCost"==e)return e=a.engine.getGameAttribute("DNSM"),'
+        f"r={LV}+{ROW.format(1)}*{power},e.h.Zenithcost=r,1e6>c.asNumber({COST})?Math.floor(c.asNumber({COST})):{COST}}}"
+    ).encode()
+
+
+def test_the_rule_is_read() -> None:
+    source = code(f"Math.pow({ROW.format(2)},{LV})")
+    record = read_zenith_market_cost(parse(source).root_node, source)
+    assert record == {"base_column": 1, "growth_column": 2, "floor_below": 1e6}
+
+
+def test_a_rule_of_another_shape_is_refused() -> None:
+    source = code(f"Math.sqrt({LV})")
+    with pytest.raises(FactNotFound):
+        read_zenith_market_cost(parse(source).root_node, source)
+
+
+def test_every_level_is_summed() -> None:
+    rule = ZenithMarketCost(base_column=1, growth_column=2, floor_below=1e6)
+    # 0+2, 1+12, 2+72, 3+432, 4+2592
+    assert rule.to_max(2, 6, 5) == 3120
+
+
+def test_build_122_prices_every_purchase(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(zenith_market.zenith_market_data(Source.for_version(extracted("1.22")), "1.22").text)
+    kruk = next(one for one in page["purchases"] if one["name"] == "KRUK BUBBLES")
+    assert kruk["costToMax"] == 3120

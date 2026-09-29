@@ -148,7 +148,9 @@ end
 function p.draw(frame, spec)
     local out = { '{| class="' .. (spec.class or 'wikitable') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') }
-    if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ ' .. spec.caption end
+    -- A caption does not wrap (the site's caption.nowrap): a collapsed table hides
+    -- what overflows it, and a wrapped caption pushes its [Expand] below the fold.
+    if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ class="nowrap" | ' .. spec.caption end
     -- Entries side by side (perRow) each repeat the columns' heads.
     local heads = {}
     for _ = 1, spec.perRow or 1 do
