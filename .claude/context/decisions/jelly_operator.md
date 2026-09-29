@@ -72,10 +72,12 @@ Feverizer's names its fevers.**
   formula plus a table at LV 0–10, then every 5 to 50, with EXP to next level
   and cumulative EXP.
 
-**432. Links: Shimmerfin Deep and the Main Page.**
+**432. Links: Shimmerfin Deep; the Main Page is left alone.**
 - Shimmerfin Deep gets `=== Jelly Operator ===` with `{{MainArticle|...}}` after
   Sushi Station, as its other Research systems have.
-- The Main Page's w7 feature box gets a `{{mainpage/feature}}` entry.
+- The Main Page is not edited, and no `Mainpage Jelly Operator.png` tile is
+  made or uploaded. Its w7 feature box needs a 436x336 tile, which editors
+  make by hand; the maintainer declined a tile composed from game sprites.
 - The Research article's hand-made grid (H3 shown as "Filler") is the editors'
   and is not touched.
 
