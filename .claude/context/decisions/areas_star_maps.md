@@ -147,6 +147,11 @@ Module:AreaMapDisplay/sandbox, whose comment named a store template with
 braces; its fix, and reading the notes once per page (Module:Area/notes), are
 built locally and were not given a go.
 
+**422. The hover map is the full-size picture** (the maintainer's choice). The
+wiki's own 400 px thumbnail is 26% smaller (133,553 bytes against 180,449 for
+Shimmerfin Deep); one file per world is cached once and serves both the Worlds
+page and every hover.
+
 ## Unused pages
 
 **417. For the maintainer to delete, not the bot**: `Template:Area/tooltipbox`
