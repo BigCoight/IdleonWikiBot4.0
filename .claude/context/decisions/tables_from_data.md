@@ -596,3 +596,16 @@ Template:Area, Template:Areas, Module:Area, Module:AreaMapDisplay and
 Module:Areas leave W6; the inventory family "Maps and mechanics" goes with them.
 W6 had touched none of them. Portal Requirements stays in W6 only if it does
 not read AreaData.
+
+**351. Stage 2 written for every subject with a sandbox (the maintainer's go,
+2026-09-29).** 46 articles now call their modules: the 27 subjects of
+stage1_all.py and the Tasks pages. Each was built on its live text under a
+revision guard, and each renders with no error, <BAD NUMBER> or 1 in INF. A
+note an editor reworded on the notes page counts as carried (their wording
+stands); a note an editor removed after the bot saved it is not carried.
+
+**352. Wind Walker (the maintainer, 2026-09-29).** The Compass upgrades get a
+sixth tab, Abomination, as the game groups them (compass_abomination_upgrades).
+The eleven commented-out "Titan doesnt exist" Abomination Slayer rows are left
+out: the game has no titan for them. Wind Walker/Enemies Drops is converted in
+the same pass as the Wind Walker page.
