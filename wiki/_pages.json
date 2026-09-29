@@ -8,10 +8,6 @@
   "title": "Data:Arcade"
  },
  {
-  "file": "Data_Area_Notes.wiki",
-  "title": "Data:Area Notes"
- },
- {
   "file": "Data_Autolink.wiki",
   "title": "Data:Autolink"
  },
@@ -122,10 +118,6 @@
  {
   "file": "Data_Item_4.wiki",
   "title": "Data:Item 4"
- },
- {
-  "file": "Data_Jelly_Operator_Notes.wiki",
-  "title": "Data:Jelly Operator Notes"
  },
  {
   "file": "Data_Laboratory_Notes.wiki",
@@ -264,18 +256,6 @@
   "title": "Module:Arcade"
  },
  {
-  "file": "Module_Area.lua",
-  "title": "Module:Area"
- },
- {
-  "file": "Module_AreaMapDisplay.lua",
-  "title": "Module:AreaMapDisplay"
- },
- {
-  "file": "Module_Area_Notes.lua",
-  "title": "Module:Area/Notes"
- },
- {
   "file": "Module_Autolink.lua",
   "title": "Module:Autolink"
  },
@@ -406,10 +386,6 @@
  {
   "file": "Module_ItemUses.lua",
   "title": "Module:ItemUses"
- },
- {
-  "file": "Module_JellyOperator.lua",
-  "title": "Module:JellyOperator"
  },
  {
   "file": "Module_Laboratory.lua",
@@ -554,14 +530,6 @@
  {
   "file": "Template_ArcadeShopTable.wiki",
   "title": "Template:ArcadeShopTable"
- },
- {
-  "file": "Template_AreaMapDisplay_styles.css",
-  "title": "Template:AreaMapDisplay/styles.css"
- },
- {
-  "file": "Template_AreaSection.wiki",
-  "title": "Template:AreaSection"
  },
  {
   "file": "Template_Autolink.wiki",
@@ -990,5 +958,37 @@
  {
   "file": "Template_TrapBoxTierStore.wiki",
   "title": "Template:TrapBoxTierStore"
+ },
+ {
+  "file": "Module_Area.lua",
+  "title": "Module:Area"
+ },
+ {
+  "file": "Module_Area_Notes.lua",
+  "title": "Module:Area/Notes"
+ },
+ {
+  "file": "Module_AreaMapDisplay.lua",
+  "title": "Module:AreaMapDisplay"
+ },
+ {
+  "file": "Module_JellyOperator.lua",
+  "title": "Module:JellyOperator"
+ },
+ {
+  "file": "Template_AreaSection.wiki",
+  "title": "Template:AreaSection"
+ },
+ {
+  "file": "Data_Area_Notes.wiki",
+  "title": "Data:Area Notes"
+ },
+ {
+  "file": "Data_Jelly_Operator_Notes.wiki",
+  "title": "Data:Jelly Operator Notes"
+ },
+ {
+  "file": "Template_AreaMapDisplay_styles.css",
+  "title": "Template:AreaMapDisplay/styles.css"
  }
 ]
