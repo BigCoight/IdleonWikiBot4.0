@@ -17,10 +17,16 @@ class ExoticMarketUpgrade(Model):
 
     name: DisplayText = at(0)
     bonus: DisplayText = at(1)
-    x1: Numeric = at(2)
-    x2: Numeric = at(3)
-    x3: Numeric = at(4)
-    x4: Count = at(5)
+    #: Which crop the upgrade is paid in, read where the other markets read their cost
+    #: type.
+    cost_type: Numeric = at(2)
+    #: The bonus: `this * level / (1000 + level)` where `diminishing` is set, `this *
+    #: level` otherwise.
+    bonus_value: Numeric = at(3)
+    #: `1` selects the `level / (1000 + level)` form of the bonus.
+    diminishing: Numeric = at(4)
+    #: Unread: nothing in the game reads column 5, which is `2` in all 80 rows.
+    unread_column_5: Count = at(5, asked=True)
 
     class Meta:
         width = 6

@@ -10,13 +10,13 @@ fail rather than pass quietly.
 Three failures, and all matter equally:
 
 - a measured difference nobody declared -- somebody changed a value and did not
-  say why, which is exactly the case `BuildingRepo.bonus` sat in;
+  say why, which is exactly the case `ConstructionBuildingRepo.bonus` sat in;
 - a declaration nothing measures -- the difference was fixed or the field was
   renamed, and the entry now describes a state of affairs that no longer
   exists. A stale reason reads as a live one;
 - **a repository whose rows do not pair at all.** Its fields never reach either
   of the first two, because there is nothing to compare them across, so it
-  contributes no differences and passes in silence. `BubbleRepo` is 244 rows
+  contributes no differences and passes in silence. `AlchemyBubbleRepo` is 244 rows
   against the fork's 6 and said nothing for as long as nobody counted.
 
 The file is `overrides/names/export_differences.toml` and is written for a

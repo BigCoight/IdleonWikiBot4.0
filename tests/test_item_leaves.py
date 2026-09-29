@@ -16,12 +16,12 @@ import pytest
 
 from idleonwikibot.models.item.trap_box import TrapBox
 from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
-from idleonwikibot.repos.item.recipe_repo import RecipeRepo
 from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
-from idleonwikibot.repos.item.trap_box_repo import TrapBoxRepo
+from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
 from idleonwikibot.repos.version import Version
 
 
@@ -100,7 +100,7 @@ class TestFishingToolkit:
 class TestTrapBox:
     def test_the_flag_column_chooses_which_multiplier(self, build: BuildVersion) -> None:
         version = build(TrapBoxInfo=[[[1200, 1, 4, 0], [3600, 2, 5, 1]]])
-        ladder: TrapBox = TrapBoxRepo.load(version).require("TrapBoxSet1")
+        ladder: TrapBox = TrappingTrapBoxRepo.load(version).require("TrapBoxSet1")
         assert (ladder.times[0].exp_x, ladder.times[0].shiny_x) == (4, 0)
         assert (ladder.times[1].exp_x, ladder.times[1].shiny_x) == (0, 5)
 
@@ -108,7 +108,7 @@ class TestTrapBox:
         # Without this the row would silently become two zeroes, which reads as
         # a setting that multiplies nothing.
         version = build(TrapBoxInfo=[[[1200, 1, 4, 2]]])
-        assert TrapBoxRepo.load(version).require("TrapBoxSet1").times == []
+        assert TrappingTrapBoxRepo.load(version).require("TrapBoxSet1").times == []
         assert any("neither experience nor shiny" in w for w in version.warnings)
 
 
@@ -120,7 +120,7 @@ class TestRecipes:
             ItemToCraftEXP=[[["1", "3"], ["2", "5"]]],
             **{"scripts__ItemDefinitions": {}},
         )
-        repo = RecipeRepo.load(version)
+        repo = AnvilRecipeRepo.load(version)
         helmet = repo.require("Helmet")
         assert helmet.detailed_recipe is not None
         # One line for the bar, one indented line for the ore it is made of.
@@ -143,7 +143,7 @@ class TestRecipes:
             ItemToCraftEXP=[[["1", "1"], ["1", "1"]]],
             **{"scripts__ItemDefinitions": {}},
         )
-        repo = RecipeRepo.load(version)
+        repo = AnvilRecipeRepo.load(version)
         assert repo.contains("A")
         assert any("Recipe loop" in warning for warning in version.warnings)
 

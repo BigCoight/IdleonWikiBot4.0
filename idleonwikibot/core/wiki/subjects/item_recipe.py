@@ -12,7 +12,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     item_field,
 )
-from idleonwikibot.repos.item.recipe_repo import RecipeRepo
+from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 
 
 def item_recipe_data(source: Source, version: str) -> DataPage:
@@ -34,7 +34,7 @@ def item_recipe_data(source: Source, version: str) -> DataPage:
     """
     recipes: list[dict[str, Any]] = []
     steps: list[dict[str, Any]] = []
-    for item, held in source.repo(RecipeRepo).items():
+    for item, held in source.repo(AnvilRecipeRepo).items():
         said = held.model_dump(by_alias=True)
         header: dict[str, Any] = {"item": item}
         for field, column in (

@@ -10,8 +10,8 @@
 # here and the value is never inspected to decide.
 #
 # A FIELD NAME IS NOT ENOUGH ON ITS OWN, so an entry names the repository too.
-# `ArtifactRepo`'s `Base find chance` runs to 1,500,000,000 and
-# `DiscoveryRepo`'s `Chance` to 60,000,000 -- neither is a probability, and a
+# `SailingArtifactRepo`'s `Base find chance` runs to 1,500,000,000 and
+# `SpelunkingDiscoveryRepo`'s `Chance` to 60,000,000 -- neither is a probability, and a
 # rule reading the word "chance" would publish `1 in 6.7 E-10` on a public page.
 #
 # WHAT A FIELD IS, MEASURED. Over every consecutive pair of the 52 captures,
@@ -68,7 +68,7 @@
 
 [[field]]
 name = "Chance"
-repository = "SourceRepo"
+repository = "ItemSourceRepo"
 template = "chancedisplay"
 from = "a drop chance: 483 values across the captures, 0 to 1, of which 450 are below 1 and 105 are small enough to be written as an exponent"
 
@@ -80,7 +80,7 @@ from = "the same drop chance inside a detailed drop table, down to 1e-12"
 
 [[field]]
 name = "Chance"
-repository = "SubTableRepo"
+repository = "DropTableSourceRepo"
 template = "chancedisplay"
 from = "the same drop chance inside a sub-table"
 
@@ -98,7 +98,7 @@ from = "the same field on the item page, the same range"
 
 [[field]]
 name = "Base shiny rate"
-repository = "CritterRepo"
+repository = "TrappingCritterRepo"
 template = "chancedisplay"
 from = "22 values, 18 of them below 1, 1e-05 to 5. The model types it `Fraction`, which is this project's own word for a chance the game ships in percentage points"
 
@@ -163,25 +163,25 @@ from = "the same field on the enemy page"
 
 [[field]]
 name = "Health"
-repository = "TerritoryFightRepo"
+repository = "BreedingTerritoryFightRepo"
 template = "numdisplay"
 from = "4 values, 5e10 to 1.7e11 -- a territory opponent's health"
 
 [[field]]
 name = "Enemy attack"
-repository = "TerritoryFightRepo"
+repository = "BreedingTerritoryFightRepo"
 template = "numdisplay"
 from = "3e6 on the one row that has moved across the captures"
 
 [[field]]
 name = "Cooking req"
-repository = "MealRepo"
+repository = "CookingMealRepo"
 template = "numdisplay"
 from = "21 values, 10 to 1e66, of which 5 are written as an exponent today. A meal's ladder of requirements is the steepest number this project publishes"
 
 [[field]]
 name = "Quantity"
-repository = "SourceRepo"
+repository = "ItemSourceRepo"
 template = "numdisplay"
 from = "882 values, 0 to 5e9 -- how many of an item a source gives"
 
@@ -193,7 +193,7 @@ from = "the same field inside a detailed drop table"
 
 [[field]]
 name = "Quantity"
-repository = "SubTableRepo"
+repository = "DropTableSourceRepo"
 template = "numdisplay"
 from = "the same field inside a sub-table"
 
@@ -222,19 +222,19 @@ from = "the same price on the item page"
 
 [[field]]
 name = "Sell price"
-repository = "RecipeRepo"
+repository = "AnvilRecipeRepo"
 template = "plain"
 from = "a recipe's summed material value, and 17 more changed lines whose two sides come out alike"
 
 [[field]]
 name = "Base find chance"
-repository = "ArtifactRepo"
+repository = "SailingArtifactRepo"
 template = "plain"
 from = "**not a probability**, whatever it is called: 41 values from 5 to 1,500,000,000, none of them below 1. Through `Chancedisplay` the largest publishes as `1 in 6.7 E-10`"
 
 [[field]]
 name = "Chance"
-repository = "DiscoveryRepo"
+repository = "SpelunkingDiscoveryRepo"
 template = "plain"
 from = "**not a probability** either: 31 values from 1 to 60,000,000. A spelunking discovery's chance is a weight in a draw and not a fraction of one"
 
@@ -252,7 +252,7 @@ from = "a position in a list, the same range and the same reason"
 
 [[field]]
 name = "Order"
-repository = "SlabItemSortRepo"
+repository = "SlabItemOrderRepo"
 template = "plain"
 from = "the Picture Book position, 1 to 1,927, where the position is the whole content of the row. `1.66 K` addresses nothing"
 
@@ -288,7 +288,7 @@ from = "a file's size in bytes, 1,522 of them, 37 to 220,900. A byte count is th
 
 [[field]]
 name = "Max level"
-repository = "UpgradeRepo"
+repository = "SpelunkingUpgradeRepo"
 template = "plain"
 from = "a level cap, 0 to 1e9. A level is counted to rather than read past, and `1 B` cannot be reached one at a time. It also collides: the one changed line here is 10,000 to 9,999, and both come out `10 K`"
 

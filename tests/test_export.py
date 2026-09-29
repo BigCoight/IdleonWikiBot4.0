@@ -160,7 +160,7 @@ class TestRegistry:
 
         **Which problem is whose is read off the problem, never off a count.**
         A repository is built once per version and cached, and one of them --
-        `BonusRepo` -- sweeps the loader and builds every other before this loop
+        `StatBonusRepo` -- sweeps the loader and builds every other before this loop
         reaches any of them. Counting how far the warning list moved across a
         `load` therefore measures nothing: by then the work is done and the count
         stands still. What the test reports next is a repository that explained
@@ -197,10 +197,10 @@ class TestRegistry:
     def test_lookup_by_name_is_case_insensitive(self) -> None:
         from idleonwikibot.repos.registry import by_name
 
-        assert by_name("seedinforepo").__name__ == "SeedInfoRepo"
+        assert by_name("farmingseedrepo").__name__ == "FarmingSeedRepo"
 
     def test_unknown_name_lists_what_exists(self) -> None:
         from idleonwikibot.repos.registry import by_name
 
-        with pytest.raises(KeyError, match="SeedInfoRepo"):
+        with pytest.raises(KeyError, match="FarmingSeedRepo"):
             by_name("NotARepo")

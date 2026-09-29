@@ -50,7 +50,7 @@ SHINY = BonusTopic(
 def _statement(
     text: str,
     *,
-    repository: str = "MealRepo",
+    repository: str = "CookingMealRepo",
     key: str = "Croissant",
     shape: BonusShape = BonusShape.Prose,
     verdict: BonusVerdict = BonusVerdict.Effect,
@@ -86,14 +86,14 @@ def test_a_machine_key_finds_the_row_and_the_page_still_prints_prose() -> None:
     statements = [
         _statement(
             "PetDmg",
-            repository="BubbleRepo",
+            repository="AlchemyBubbleRepo",
             key="Vials: ELECTROLYTE",
             shape=BonusShape.Key,
             path="bonusKey",
         ),
         _statement(
             "+{% Mob Team Damage",
-            repository="BubbleRepo",
+            repository="AlchemyBubbleRepo",
             key="Vials: ELECTROLYTE",
             path="description",
         ),
@@ -127,7 +127,7 @@ def test_shiny_critters_do_not_land_on_the_breeding_shiny_page() -> None:
     )
     assert grants([critter], (SHINY,)) == []
     mob = _statement(
-        "+{% Faster Shiny Mob Lv Up Rate", repository="PetRepo", key="mushG"
+        "+{% Faster Shiny Mob Lv Up Rate", repository="BreedingPetRepo", key="mushG"
     )
     assert [one.topic for one in grants([mob], (SHINY,))] == ["shiny-pets"]
 

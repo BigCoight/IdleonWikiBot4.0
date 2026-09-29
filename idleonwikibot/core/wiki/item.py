@@ -37,7 +37,7 @@ from idleonwikibot.models.item.specific.stone_item import StoneItem
 from idleonwikibot.models.item.specific.tool_item import ToolItem
 from idleonwikibot.models.item.specific.weapon_item import WeaponItem
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.anvil_repo import AnvilRepo
+from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
@@ -247,7 +247,7 @@ def _dropped_by(internal: str, source: Source) -> str:
 
 def production(item: Item, source: Source) -> str:
     """The production line's slot, for the fourteen items it makes."""
-    found = source.repo(AnvilRepo).get(item.internal_name)
+    found = source.repo(AnvilProductionRepo).get(item.internal_name)
     if found is None:
         return ""
     return template.block(

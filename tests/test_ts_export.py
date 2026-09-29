@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from enum import StrEnum
 from pathlib import Path
@@ -291,3 +292,36 @@ class TestGameText:
         # stay plain strings after it: a JSON consumer sees no change at all.
         row = GadgetRepo.load(version).as_list[0]
         assert row.model_dump(mode="json")["name"] == "Widget One"
+
+
+def test_no_column_reaches_the_typescript_as_a_position() -> None:
+    # `x1` in an interface is a column nobody named, handed to a consumer as
+    # though it were an answer. Every column carries a name that says what the
+    # game does with it, or, where the game never reads it, that it is unread.
+    # A curve's two arguments are the one exception: their meaning depends on
+    # the function beside them, and `x1` / `x2` are the names the wiki uses.
+    from idleonwikibot.core.export.ts_export import _referenced_types, interface
+    from idleonwikibot.core.tools.reports.unnamed_columns import row_models
+    from idleonwikibot.models.base import Model
+    from idleonwikibot.models.common.scaling import Scaling
+    from idleonwikibot.repos.registry import all_repositories
+
+    seen: dict[str, type[Model]] = {}
+    pending = [one for repo in all_repositories() for one in row_models(repo.model_class())]
+    while pending:
+        model = pending.pop()
+        if model.__name__ in seen:
+            continue
+        seen[model.__name__] = model
+        for field in model.model_fields.values():
+            pending += [
+                one for one in _referenced_types(field.annotation) if issubclass(one, Model)
+            ]
+    placeholder = re.compile(r"^\s+(x\d+)\??:", re.MULTILINE)
+    found = {
+        f"{name}.{field}"
+        for name, model in seen.items()
+        if model is not Scaling
+        for field in placeholder.findall(interface(model)[0])
+    }
+    assert not found, f"placeholder fields in the TypeScript: {sorted(found)}"

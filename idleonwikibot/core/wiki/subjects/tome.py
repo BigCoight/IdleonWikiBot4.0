@@ -12,7 +12,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     name_key,
 )
-from idleonwikibot.repos.misc.tome_repo import TomeRepo
+from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 
 
 def tome_level(position: int) -> int:
@@ -43,7 +43,7 @@ def tome_level(position: int) -> int:
 def tome_rows(source: Source) -> list[dict[str, Any]]:
     """Every line the tome scores, in the order the interface lists them."""
     rows: list[dict[str, Any]] = []
-    for key, one in source.repo(TomeRepo).items():
+    for key, one in source.repo(TomeLineRepo).items():
         rows.append(
             {
                 "name": str(key),

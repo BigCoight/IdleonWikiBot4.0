@@ -60,6 +60,34 @@ that everything a user interacts with is explained:
 formal, no history of how a thing came to be. **No hard count that goes stale**
 unless a test or a command keeps it true.
 
+## Part 3 — Name every unnamed column
+
+Added by the maintainer, 2026-09-29. The 1.22 export (`generated/exported/1.22/ts/`,
+from `0f01fb2`) has **123 placeholder fields** -- `x0`, `x1`, `x2` ... -- across
+45 of the 319 TypeScript models, from 123 in the Python models. They reach the
+TypeScript because `ts_export.py` writes each field's name or its alias. None
+may reach the TypeScript as `x<n>`.
+
+1. **Name every one the evidence supports.** For each field, find the section
+   column it reads (its `at(n)` and its repository's sections), then what the
+   game's code does with that column -- the deciphered rules and the bundle
+   they come from. Code whose arithmetic says what the column does is a proven
+   name. Name it in the model, so Python, JSON and TypeScript agree, by Part
+   1's rule.
+2. **The rest are not named by position, width or guess** (decisions 22, 24).
+   They are put to the maintainer with what is known of each, and each stays
+   on the developer list with its section.
+
+**What it moves:** renamed fields change the JSON keys and the TypeScript, so
+they go in the change fragment old -> new beside Part 1's renames, and the
+changelog must not read a renamed field as removed and added -- the same map
+Part 1 needs for repositories.
+
+**Acceptance, added:** no `x<n>` field in `generated/exported/1.22/ts/`; each
+named field carries the code or data that proves it; the maintainer's answer
+applied to every column left unproven; a test that fails when an `x<n>` name
+reaches the TypeScript export.
+
 ## Already decided
 
 Repositories first; the wiki reads repositories. Documentation is formal, not

@@ -324,7 +324,7 @@ def _duplicates(found: list[Grant]) -> list[str]:
     """Rows two repositories both publish, which land on a page twice.
 
     Not a fault of the grouping and not fixed here. Three repositories republish
-    another's rows -- `TalentRepo` nests `TalentDetailRepo`, `FeatherRepo`
+    another's rows -- `TalentRepo` nests `TalentDetailRepo`, `OrionFeatherRepo`
     repeats `OrionUpgradeRepo`, and `SpecificItemRepo.cardData` repeats
     `CardRepo` -- so a bonus reached through both shows the same talent twice.
     Counting it is the honest thing to do until somebody decides which of the
@@ -345,7 +345,7 @@ def _duplicates(found: list[Grant]) -> list[str]:
         "",
         f"**{len(twice)}** rows appear on a bonus's table under two repositories"
         " with identical text. The export publishes some rows in two places --"
-        " `TalentRepo` nests `TalentDetailRepo`, `FeatherRepo` repeats"
+        " `TalentRepo` nests `TalentDetailRepo`, `OrionFeatherRepo` repeats"
         " `OrionUpgradeRepo` -- and this index inherits that rather than picking"
         " a winner.",
         "",

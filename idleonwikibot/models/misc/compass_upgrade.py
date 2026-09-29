@@ -24,11 +24,18 @@ class CompassUpgrade(Model):
     dust_type: Count = at(3)
     max_level: Count = at(4)
     bonus_value: Numeric = at(5)
-    x1: Numeric = at(6)
-    x2: Numeric = at(7)
-    x3: Numeric = at(8)
-    x4: Numeric = at(9)
-    x5: Numeric = at(10)
+    #: Unread: nothing in the game reads column 6, which is `0` in all 173 rows.
+    unread_column_6: Numeric = at(6, asked=True)
+    #: Where the upgrade's node sits on the compass map, across, before zoom.
+    map_x: Numeric = at(7)
+    #: Where the upgrade's node sits on the compass map, down, before zoom.
+    map_y: Numeric = at(8)
+    #: `1` for a circle-shaped upgrade: those are multiplied by *Circle Supremacy* and
+    #: drawn with `CompassCirSel.png`.
+    circle_shaped: Numeric = at(9)
+    #: Which path the upgrade is on: `RANDOlist[105 + path]` lists the path's upgrades,
+    #: and the cost grows with the upgrade's place in it.
+    path: Numeric = at(10)
     description: DisplayText = at(11)
 
     #: The group's name, or empty for the 8 in none.

@@ -13,15 +13,19 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world4.infinite_territory_repo import InfiniteTerritoryRepo
+from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
+    BreedingInfiniteTerritoryRepo,
+)
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
 from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
-from idleonwikibot.repos.world5.palette_tip_repo import PaletteTipRepo
-from idleonwikibot.repos.world6.land_rank_upgrade_repo import LandRankUpgradeRepo
-from idleonwikibot.repos.world6.ninja_twin_repo import NinjaTwinRepo
+from idleonwikibot.repos.world5.gaming_palette_tip_repo import GamingPaletteTipRepo
+from idleonwikibot.repos.world6.farming_land_rank_upgrade_repo import (
+    FarmingLandRankUpgradeRepo,
+)
+from idleonwikibot.repos.world6.farming_sticker_repo import FarmingStickerRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
-from idleonwikibot.repos.world6.sticker_repo import StickerRepo
+from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 
 BUILD = "1.22"
@@ -67,19 +71,19 @@ class TestGamingImports:
 
 class TestPaletteTips:
     def test_eight_messages(self, v122: Version) -> None:
-        assert len(PaletteTipRepo.load(v122)) == 8
+        assert len(GamingPaletteTipRepo.load(v122)) == 8
 
     def test_the_first_message(self, v122: Version) -> None:
-        first = PaletteTipRepo.load(v122).require("0")
+        first = GamingPaletteTipRepo.load(v122).require("0")
         assert str(first.text).startswith("YOU HAVE NO COLOURS ON YOUR PALETTE!!!")
 
 
 class TestLandRankUpgrades:
     def test_twenty_upgrades(self, v122: Version) -> None:
-        assert len(LandRankUpgradeRepo.load(v122)) == 20
+        assert len(FarmingLandRankUpgradeRepo.load(v122)) == 20
 
     def test_evolution_boost(self, v122: Version) -> None:
-        boost = LandRankUpgradeRepo.load(v122).require("Evolution Boost")
+        boost = FarmingLandRankUpgradeRepo.load(v122).require("Evolution Boost")
         assert boost.rank_required == 1
         assert boost.value == 250
         assert str(boost.description) == (
@@ -89,12 +93,12 @@ class TestLandRankUpgrades:
 
 class TestStickers:
     def test_seven_stickers_and_the_games_joke_rows(self, v122: Version) -> None:
-        stickers = StickerRepo.load(v122)
+        stickers = FarmingStickerRepo.load(v122)
         assert len(stickers.by_key) == 7
         assert len(stickers.as_list) == 12
 
     def test_mega_mongo_is_the_basic_seeds(self, v122: Version) -> None:
-        mongo = StickerRepo.load(v122).require("Mega Mongo Sticker")
+        mongo = FarmingStickerRepo.load(v122).require("Mega Mongo Sticker")
         assert str(mongo.seed) == "BASIC"
         assert mongo.value_per_sticker == 10
         assert str(mongo.description).startswith("Multiplies Class EXP gain")
@@ -102,7 +106,7 @@ class TestStickers:
     def test_a_sticker_past_the_last_seed_has_none(self, v122: Version) -> None:
         # Seven seeds and twelve stickers: a joke row names no seed rather than
         # wrapping round to one.
-        assert StickerRepo.load(v122).as_list[7].seed is None
+        assert FarmingStickerRepo.load(v122).as_list[7].seed is None
 
 
 class TestSneakingFloors:
@@ -126,16 +130,16 @@ class TestSneakingFloors:
 
 class TestNinjaTwins:
     def test_twelve_slots(self, v122: Version) -> None:
-        assert len(NinjaTwinRepo.load(v122)) == 12
+        assert len(SneakingTwinRepo.load(v122)) == 12
 
     def test_the_second_character_starts_on_the_third_floor(self, v122: Version) -> None:
         # The wiki numbers both from 1: character 2, floor 3.
-        twin = NinjaTwinRepo.load(v122).require("1")
+        twin = SneakingTwinRepo.load(v122).require("1")
         assert twin.start_floor == 2
         assert twin.untie_required == 10
 
     def test_the_first_slot_starts_untied(self, v122: Version) -> None:
-        assert NinjaTwinRepo.load(v122).require("0").untie_required == 0
+        assert SneakingTwinRepo.load(v122).require("0").untie_required == 0
 
 
 class TestSummoningBattles:
@@ -183,12 +187,12 @@ class TestBogLogGuesses:
 
 class TestInfiniteTerritory:
     def test_fifty_waves(self, v122: Version) -> None:
-        assert len(InfiniteTerritoryRepo.load(v122)) == 50
+        assert len(BreedingInfiniteTerritoryRepo.load(v122)) == 50
 
     def test_the_second_wave_has_two_enemies(self, v122: Version) -> None:
         # Its third slot is `Mob3` with a numeric health. The arena draws no
         # enemy whose id begins `Mob`; reading it would add a phantom third
         # enemy to the wave.
-        wave = InfiniteTerritoryRepo.load(v122).require("1")
+        wave = BreedingInfiniteTerritoryRepo.load(v122).require("1")
         assert [str(enemy.id) for enemy in wave.enemies] == ["mushG", "beanG"]
-        assert wave.x1 == 0
+        assert wave.unread_column_20 == 0

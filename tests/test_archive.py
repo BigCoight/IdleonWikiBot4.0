@@ -97,7 +97,7 @@ def test_a_capture_holds_everything_the_four_comparisons_read(tmp_path: Path) ->
     export(
         tmp_path / "exported",
         "1.19",
-        repos={"Worlds/6/JadeUpgradeRepo": {"row": {"cost": 1}}},
+        repos={"Worlds/6/JadeEmporiumUpgradeRepo": {"row": {"cost": 1}}},
         rules={"Fn.Rule": "1 + 1"},
     )
     archive = take(tmp_path, "1.19")
@@ -115,7 +115,7 @@ def test_a_capture_holds_everything_the_four_comparisons_read(tmp_path: Path) ->
         "rules.json",
     ]
     assert version.read(Artefact.DATA) == {
-        "Worlds/6/JadeUpgradeRepo": {"row": {"cost": 1}}
+        "Worlds/6/JadeEmporiumUpgradeRepo": {"row": {"cost": 1}}
     }
 
 
@@ -288,7 +288,7 @@ def test_the_comparisons_run_from_the_archive_with_no_live_tree(
         export(
             tmp_path / "exported",
             version,
-            repos={"Worlds/6/JadeUpgradeRepo": {"row": {"cost": cost}}},
+            repos={"Worlds/6/JadeEmporiumUpgradeRepo": {"row": {"cost": cost}}},
             rules={"Fn.Rule": f"{cost} + 1"},
         )
         take(tmp_path, version)

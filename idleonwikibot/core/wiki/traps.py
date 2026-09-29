@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.item.trap_box_repo import TrapBoxRepo
+from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
 
 #: The table's own opening markup, as the wiki's pages carry it.
 HEADER = (
@@ -27,7 +27,7 @@ HEADER = (
 def pages(source: Source) -> list[tuple[str, str]]:
     """Every trap box's table, by the box's own name."""
     written = []
-    for _key, box in source.repo(TrapBoxRepo).items():
+    for _key, box in source.repo(TrappingTrapBoxRepo).items():
         rows = [
             template.inline(
                 "Traps/row",

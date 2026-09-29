@@ -15,7 +15,7 @@ companions too. Each sheet is written once, so:
    because these are the cases where the derived answer is true and unhelpful:
    every Rift monster is in the companion table, and the Rift is still where you
    would look for one.
-2. the **world** ``MapDataRepo`` places the monster in, which covers 112 sheets
+2. the **world** ``MonsterMapRepo`` places the monster in, which covers 112 sheets
    and is the game saying so outright. Before the companion table on the
    maintainer's call: a Blunder Hills monster belongs under Blunder Hills, even
    though you can also own it.
@@ -50,7 +50,7 @@ def sprite_folder(monster: str, world: str, companion: bool = False) -> str:
         monster: The registration key -- ``rift1``, ``w6a1``. Keys rather than
             display names throughout: a key survives the renames a display name
             goes through.
-        world: What ``MapDataRepo`` says, or ``""`` where it says nothing.
+        world: What ``MonsterMapRepo`` says, or ``""`` where it says nothing.
         companion: Whether ``CompanionRepo`` holds this monster.
     """
     groups = sprite_groups()

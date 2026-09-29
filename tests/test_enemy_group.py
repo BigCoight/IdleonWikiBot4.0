@@ -20,13 +20,13 @@ from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.repos.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
+from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.enemy_nav_repo import EnemyNavRepo
-from idleonwikibot.repos.enemy.enemy_table_repo import EnemyTableRepo
-from idleonwikibot.repos.enemy.map_data_repo import MapDataRepo
-from idleonwikibot.repos.enemy.sub_table_repo import SubTableRepo
+from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
+from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
@@ -146,7 +146,7 @@ class TestDropTables:
 class TestEnemyTables:
     def test_a_guaranteed_insert_goes_to_the_front(self, build: BuildVersion) -> None:
         version = build(MonsterDrops={"wolfA": [["COIN", "0.5", "10", "N/A"]]})
-        table = EnemyTableRepo.load(version).require("wolfA")
+        table = MonsterDropRepo.load(version).require("wolfA")
         assert [drop.item for drop in table.drops] == ["Crystal1", "COIN"]
 
     def test_the_crystal_drops_at_every_difficulty(self, build: BuildVersion) -> None:
@@ -160,12 +160,12 @@ class TestEnemyTables:
                 "wolfC": [["COIN", "0.5", "10", "N/A"]],
             }
         )
-        repo = EnemyTableRepo.load(version)
+        repo = MonsterDropRepo.load(version)
         assert all(repo.require(f"wolf{d}").drops[0].item == "Crystal1" for d in "ABC")
 
     def test_a_gated_insert_keeps_its_condition(self, build: BuildVersion) -> None:
         version = build(MonsterDrops={"pincermin": [["COIN", "0.5", "10", "N/A"]]})
-        drops = EnemyTableRepo.load(version).require("pincermin").drops
+        drops = MonsterDropRepo.load(version).require("pincermin").drops
         recipe = next(d for d in drops if d.item == "SmithingRecipes4")
         assert recipe.quest_link == "(Enter World 4)"
 
@@ -184,7 +184,7 @@ class TestSubTables:
             },
             MonsterDrops={"mushG": [["DropTable1", "0.02", "3", "N/A"]]},
         )
-        mega = SubTableRepo.load(version).require("SuperDropTable1")
+        mega = DropTableSourceRepo.load(version).require("SuperDropTable1")
         # Chances multiply, and so do rolls: three rolls of DropTable1, each
         # reaching SuperDropTable1 twice, is six rolls of the mega-rare table.
         assert [(s.name, s.chance, s.rolls) for s in mega.sources] == [("mushG", 0.01, 6)]
@@ -203,7 +203,7 @@ class TestSubTables:
             },
             MonsterDrops={"mushG": [["DropTable1", "0.02", "1", "N/A"]]},
         )
-        repo = SubTableRepo.load(version)
+        repo = DropTableSourceRepo.load(version)
         assert repo.get("DropTable2") is None
         assert any("mega-rare" in problem for problem in version.warnings)
 
@@ -222,7 +222,7 @@ class TestSubTables:
             },
             MonsterDrops={"mushG": [["DropTable1", "0.02", "1", "N/A"]]},
         )
-        repo = SubTableRepo.load(version)
+        repo = DropTableSourceRepo.load(version)
         assert repo.get("SuperDropTable2") is None
         assert any("chain this long" in problem for problem in version.warnings)
 
@@ -337,7 +337,7 @@ class TestMaps:
         # same way. A parser that flattens them differently needs a comment
         # explaining itself.
         version = build(MapDetails=[[[21], [15, 273, 143], [603, 190, 0]], [[1, 0], [0, 100, 100], [562, 167, 0]]])
-        repo = MapPortalsRepo.load(version)
+        repo = MapPortalRepo.load(version)
         assert repo.require("0").portal_requirements == [21]
         assert repo.require("1").portal_requirements == [1, 0]
         assert repo.require("1").max_on_screen == 0
@@ -349,7 +349,7 @@ class TestMaps:
             MapDispName=["Spore_Meadows"] + ["Z"] * 49 + ["Jar_Bridge"],
             MapDetails=[[[1], [1], [0, 0, 0]]] * 51,
         )
-        repo = MapDataRepo.load(version)
+        repo = MonsterMapRepo.load(version)
         assert repo.require("mushG").world == "Blunder Hills"
         assert repo.require("jarSand").world == "Yum-Yum Desert"
 
@@ -364,7 +364,7 @@ class TestMaps:
             MapDispName=["Spore_Meadows", "Froggy_Fields"],
             MapDetails=[[[1], [1], [0, 0, 0]]] * 2,
         )
-        repo = MapDataRepo.load(version)
+        repo = MonsterMapRepo.load(version)
         assert len(repo) == 2
         assert repo.require("mushG").map.name == "Spore Meadows"
         assert version.warnings == []
@@ -438,7 +438,7 @@ class TestEnemyNav:
             MapDispName=["Spore_Meadows"],
             MapDetails=[[[1], [1], [0, 0, 0]]],
         )
-        repo = MapDataRepo.load(version)
+        repo = MonsterMapRepo.load(version)
         assert repo.require("mushG").map.name == "Spore Meadows"
         assert repo.get("jarSand") is None
         assert any("MapAFKtarget[1] has no map" in one for one in version.warnings)

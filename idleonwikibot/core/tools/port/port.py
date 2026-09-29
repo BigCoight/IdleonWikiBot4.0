@@ -8,7 +8,7 @@ Two mappings are accepted, and nothing else:
 
 A field computed from anything other than a plain column means the mapping cannot
 be trusted, so the repository is skipped and listed for hand-porting. That check is
-what keeps `GodInfoRepo` from being auto-generated wrongly: its bonuses come from a
+what keeps `DivinityGodRepo` from being auto-generated wrongly: its bonuses come from a
 different row, indexed by one of its own columns.
 
 **Every candidate the survey cannot generate is recorded with a reason.** Dropped
@@ -250,7 +250,7 @@ def column_map(
 ) -> dict[str, int] | None:
     """Column per field from explicit keywords, or None if it cannot be trusted.
 
-    Every field must be read from the *same* array. `GodInfoRepo` is the reason:
+    Every field must be read from the *same* array. `DivinityGodRepo` is the reason:
     it reads some fields from the current row and others from `data[bonusIndex]`,
     a different row entirely, so treating both as columns of one row would map
     one god's bonuses onto another.
@@ -297,7 +297,7 @@ def _mapping(
     """Which column each field reads, or why that cannot be established."""
     # Explicit construction is checked first and wins. Several repositories call
     # `fromList` for the ordered view but build the keyed entry by hand --
-    # `GodInfoRepo` does exactly that -- so seeing `fromList` anywhere is not
+    # `DivinityGodRepo` does exactly that -- so seeing `fromList` anywhere is not
     # evidence that the keyed mapping is positional.
     if re.search(model + r"\(\s*(?:\n|\w+\s*=)", cand.body):
         columns = column_map(cand.body, fields, titled)
@@ -443,7 +443,7 @@ def ported() -> set[str]:
 
     Matched on the class name rather than the model's module stem, which is what
     the old check used. Two 4.0 files hold two repositories each, so the stem test
-    reported `PostOfficeUpgradesRepo`, `InfiniteTerritoryRepo` and
+    reported `PostOfficeBoxUpgradeRepo`, `BreedingInfiniteTerritoryRepo` and
     `PoppyUpgradeRepo` as outstanding long after they were done.
     """
     from idleonwikibot.repos.registry import all_repositories

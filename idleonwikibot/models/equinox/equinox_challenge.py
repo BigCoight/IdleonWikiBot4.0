@@ -1,0 +1,18 @@
+"""DreamChallenge."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText
+
+
+class EquinoxChallenge(Model):
+    """One DreamChallenge row."""
+
+    challenge: DisplayText = column(0)
+    req: Count = column(1)
+    reward: DisplayText = column(2)
+    filler: DisplayText = column(3)
+
+    class Meta:
+        width = 4

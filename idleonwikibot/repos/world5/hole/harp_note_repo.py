@@ -7,7 +7,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
 
 
-class HarpNotesRepo(Repository[HarpNote]):
+class HarpNoteRepo(Repository[HarpNote]):
     """The ten harp notes, keyed by position.
 
     Names only, from `overrides/tables/hole_tables.toml`. The game ships the harp's

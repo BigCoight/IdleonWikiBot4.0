@@ -8,7 +8,7 @@ from idleonwikibot.models.enums.exp_type import ExpType
 from idleonwikibot.models.types import Count, DisplayText, Flag
 
 
-class CustomRequirement(Model):
+class NpcCustomRequirement(Model):
     """One condition a `Custom` quest checks.
 
     All 302 on 1.20a compare with `GreaterEqual`; the comparison is carried
@@ -54,7 +54,7 @@ class Quest(Model):
     #: What the quest asks for. An `ItemsAndSpaceRequired` quest lists items; a
     #: `Custom` one lists conditions. No quest has both.
     item_requirements: list[Component] = []
-    custom_requirements: list[CustomRequirement] = []
+    custom_requirements: list[NpcCustomRequirement] = []
 
     rewards: list[Component] = []
 

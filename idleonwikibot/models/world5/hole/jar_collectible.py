@@ -19,8 +19,9 @@ class JarCollectible(Model):
     index: Count
     name: DisplayText = column(0)
     bonus_per_level: Numeric = column(1)
-    #: ``Filler`` on every row today, and read by nothing.
-    x1: str = column(2)
+    #: Unread: nothing in the game reads the third value, which is `Filler` in all 40
+    #: rows.
+    unread_value_2: str = column(2, asked=True)
     description: DisplayText = column(3)
 
     class Meta:

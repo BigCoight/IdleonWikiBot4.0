@@ -1,0 +1,20 @@
+"""SummonUnit."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world6.summoning_unit import SummoningUnit
+from idleonwikibot.repos.base import Repository
+
+
+class SummoningUnitRepo(Repository[SummoningUnit]):
+    sections = ("SummonUnits",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        for index, raw in enumerate(self.section()):
+            try:
+                row = SummoningUnit.from_row(raw)
+            except ValueError as error:
+                self.version.problem(f"SummonUnits row {index}: {error}")
+                continue
+            self.add(f"{index}", row)

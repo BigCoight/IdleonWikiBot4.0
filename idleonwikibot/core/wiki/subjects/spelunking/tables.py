@@ -11,10 +11,16 @@ from idleonwikibot.core.wiki.subjects.shared import (
     whole,
 )
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.world7.spelunking.amber_repo import AmberRepo
-from idleonwikibot.repos.world7.spelunking.chapter_repo import ChapterRepo
-from idleonwikibot.repos.world7.spelunking.elixir_repo import ElixirRepo
-from idleonwikibot.repos.world7.spelunking.haul_repo import HaulRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_amber_repo import (
+    SpelunkingAmberRepo,
+)
+from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
+    SpelunkingChapterRepo,
+)
+from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
+    SpelunkingElixirRepo,
+)
+from idleonwikibot.repos.world7.spelunking.spelunking_haul_repo import SpelunkingHaulRepo
 
 
 def spelunking_elixir_rows(source: Source) -> list[dict[str, Any]]:
@@ -31,7 +37,7 @@ def spelunking_elixir_rows(source: Source) -> list[dict[str, Any]]:
             "description": str(one.description),
             "quantity": whole(one.quantity),
         }
-        for _key, one in source.repo(ElixirRepo).items()
+        for _key, one in source.repo(SpelunkingElixirRepo).items()
     ]
 
 
@@ -48,9 +54,9 @@ def spelunking_haul_rows(source: Source) -> list[dict[str, Any]]:
             "name": str(one.name),
             "nameKey": name_key(str(one.name)),
             "colour": str(one.colour),
-            "x1": whole(one.x1),
+            "x1": whole(one.uses_per_run),
         }
-        for _key, one in source.repo(HaulRepo).items()
+        for _key, one in source.repo(SpelunkingHaulRepo).items()
     ]
 
 
@@ -68,7 +74,7 @@ def spelunking_amber_rows(source: Source) -> list[dict[str, Any]]:
             "colour": str(one.colour),
             "unlockedBy": str(one.unlocked_by),
         }
-        for _key, one in source.repo(AmberRepo).items()
+        for _key, one in source.repo(SpelunkingAmberRepo).items()
     ]
 
 
@@ -113,7 +119,7 @@ def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
     }
 
     rows: list[dict[str, Any]] = []
-    for index, (_key, chapter) in enumerate(source.repo(ChapterRepo).items()):
+    for index, (_key, chapter) in enumerate(source.repo(SpelunkingChapterRepo).items()):
         item = items.get(_quoted(str(chapter.name)), "")
         for order, bonus in enumerate(chapter.bonuses, start=1):
             rows.append(

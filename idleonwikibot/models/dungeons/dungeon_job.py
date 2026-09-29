@@ -19,8 +19,8 @@ class DungeonJob(Model):
     index: Count
     description: DisplayText = at(0)
     required_amount: Count = at(1)
-    #: Unlabelled: `0` in all 18 rows, and no read of it was found.
-    x1: Count = at(2)
+    #: Unread: nothing in the game reads column 2, which is `0` in all 18 rows.
+    unread_column_2: Count = at(2, asked=True)
     #: When set, the job's progress returns to zero when the job ends; otherwise
     #: meeting the requirement subtracts it from the progress.
     clears_progress: Flag = at(3)

@@ -616,13 +616,9 @@ def _curve_columns() -> dict[str, int]:
         model = repository.model_class()
         held = getattr(model, "held_columns", {}) or {}
         columns = getattr(model, "columns", {}) or {}
-        where = held.get("scaling", {}).get("func")
+        where = next((one["func"] for one in held.values() if "func" in one), None)
         if where is None:
-            named = [
-                name
-                for name in ("func", "scaling", "function", "family_scaling")
-                if name in columns
-            ]
+            named = [name for name in ("func", "scaling", "function") if name in columns]
             where = columns[named[0]] if named else None
         if where is not None and repository.sections:
             found[repository.sections[0]] = int(where)

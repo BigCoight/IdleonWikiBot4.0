@@ -10,10 +10,14 @@ class GamingUpgrade(Model):
     """One GamingUpgrade row."""
 
     name: DisplayText = column(0)
-    x1: Count = column(1)
-    x2: Count = column(2)
-    x3: Count = column(3)
-    x4: Count = column(4)
+    #: Unread: nothing in the game reads column 1, which is `1` in all three rows.
+    unread_column_1: Count = column(1, asked=True)
+    #: Unread: nothing in the game reads column 2, which is `1` in all three rows.
+    unread_column_2: Count = column(2, asked=True)
+    #: Unread: nothing in the game reads column 3, which is `1` in all three rows.
+    unread_column_3: Count = column(3, asked=True)
+    #: Unread: nothing in the game reads column 4, which is `1` in all three rows.
+    unread_column_4: Count = column(4, asked=True)
     desc: DisplayText = column(5)
 
     class Meta:

@@ -111,7 +111,7 @@ class TestWhatItSays:
             export(
                 tmp_path / "exported",
                 version,
-                repos={"Worlds/6/JadeUpgradeRepo": {"row": {"cost": 1}}},
+                repos={"Worlds/6/JadeEmporiumUpgradeRepo": {"row": {"cost": 1}}},
             )
             take(tmp_path, version)
         archive = Archive(tmp_path / "archive")

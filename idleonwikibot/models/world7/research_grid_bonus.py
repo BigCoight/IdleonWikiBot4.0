@@ -10,19 +10,24 @@ class ResearchGridBonus(Model):
     """One square of the research grid.
 
     The game's row does not carry the square's number; its position in the table
-    *is* the number, so the repository supplies it.
+    *is* the number, so the repository supplies it beside the row rather than as
+    a column of it. Every column number below is the game's own.
     """
 
-    square: Count = column(0)
-    name: DisplayText = column(1)
-    x1: Numeric = column(2)
-    x2: Numeric = column(3)
-    x3: Numeric = column(4)
-    x4: Numeric = column(5)
-    bonus: DisplayText = column(6)
+    square: Count
+    name: DisplayText = column(0)
+    #: `Grid_MaxLV` is this, rounded.
+    max_level: Numeric = column(1)
+    #: `Grid_Bonus` is this times the square's level, times its multipliers.
+    bonus_per_level: Numeric = column(2)
+    #: Unread: nothing in the game reads column 3, which is `0` in all 60 rows.
+    unread_column_3: Numeric = column(3, asked=True)
+    #: Unread: nothing in the game reads column 4, which is `0` in all 60 rows.
+    unread_column_4: Numeric = column(4, asked=True)
+    bonus: DisplayText = column(5)
 
     class Meta:
-        width = 7
+        width = 6
         match_on = "square"
         # Keyed by the square's number, and the game gives it a name.
         title = "name"

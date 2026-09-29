@@ -11,7 +11,7 @@ class DropTable(Model):
 
     These are the rare and mega-rare tables: a monster's own list holds a row
     naming one of these with a chance, and the table is rolled on separately.
-    ``SubTableRepo`` is the same relationship read from the other end.
+    ``DropTableSourceRepo`` is the same relationship read from the other end.
 
     ``name`` is the table's own key, carried on the row because the wiki needs
     to know whether a table is rare or mega-rare and the only thing that says so

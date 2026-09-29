@@ -76,7 +76,7 @@ excluded = [
   # come from", which is why `ItemRepo` is the page and this is not -- the two
   # were the wrong way round while `ItemRepo` was excluded and its sources
   # therefore reached nobody.
-  "SourceRepo",
+  "ItemSourceRepo",
 
   # Carried whole by `SpecificItemRepo.dropChance`, which publishes as `Items`.
   # All 228, and its own `displayName` is `DONTFILL` on every one of them --
@@ -90,26 +90,26 @@ excluded = [
   # `Boss6`, which carry 9 and 10 drops between them. The named tables a drop
   # points at are not here: all 37 of `DropTable1` .. `DropTable39` are
   # `DropTableRepo`'s, which publishes its own page.
-  "EnemyTableRepo",
+  "MonsterDropRepo",
 
   # Where a thing sits in a menu, and nothing else. Its three fields are an
   # order and two names, and inserting one item renumbers everything after it:
   # 1,514 of a patch's changed rows on 1.19 -> 1.20a were that renumbering.
   # `Item.slabOrder` is hidden for the same reason, so the number does not
   # simply move onto the page every reader does open.
-  "SlabItemSortRepo",
+  "SlabItemOrderRepo",
 
   # Every one of its 1,810 entries is a row of another repository, read from
   # the item's side instead of that repository's: 1,067 recipes, 213 quests,
   # 203 bubbles, 118 post office, 86 vials, 39 refinery, 27 buildings, 24
   # jewels, 22 chips, 11 salt lick. Nine of the ten publish their own page;
-  # `VialRepo` does not, and its every name is `BubbleRepo`'s.
-  "UsesRepo",
+  # `AlchemyVialRepo` does not, and its every name is `AlchemyBubbleRepo`'s.
+  "ItemUsageRepo",
 
   # Carried whole by `ItemRepo.itemSet`, which publishes and lifts it onto the
   # item. All 420 rows: this repository is keyed by the item, so every row of
   # it is one item's set and there is no set it holds that the item does not.
-  "ItemSetRepo",
+  "EquipmentSetMemberRepo",
 
   # `ItemRepo` is the item, and this was the second page about the same 2,461
   # of them -- `Item` and `Items`, one letter apart in the wiki's index.
@@ -154,7 +154,7 @@ excluded = [
   # *better*: the handler is named there. `Killing a monster` against this
   # page's `scripts.ActorEvents_1._event_KILL`, which is hidden here for that
   # reason, leaving a page whose every line reads `Quantity: 1`.
-  "CodeGrantRepo",
+  "ItemCodeGrantRepo",
 
   # Not about the game. The engine's own save and state variables -- `RoyalG`,
   # `dummyMonsterID` -- and their container kind, which is hidden as engine
@@ -186,7 +186,7 @@ excluded = [
   # The same two fields again, keyed by the map's index instead of its name:
   # `MapRepo` carries `portalRequirements` and `maxOnScreen` already, and its
   # one change here reads `43 | Max on screen | 0 -> 15`.
-  "MapPortalsRepo",
+  "MapPortalRepo",
 
   # Positions in `CompanionDB`, and nothing else. A pool's members are the
   # indices of the companions in it, so inserting one companion rewrites every
@@ -208,12 +208,12 @@ excluded = [
   # page reaches every row.
   "BossDetailRepo",       # EnemyRepo.boss, all 18
   "EnemyNavRepo",         # EnemyRepo.navigation, all 146
-  "MapNameRepo",          # MapDataRepo.map, all 327
+  "MapNameRepo",          # MonsterMapRepo.map, all 327
   "MonsterRepo",          # EnemyRepo.details, all 410
   "StatueRepo",           # SpecificItemRepo.statueData, all 32
   "TalentDetailRepo",     # TalentRepo.detail, all 680, and TalentTreeRepo
                           # carries TalentRepo
-  "TrapBoxRepo",          # SpecificItemRepo.trapBox, all 7
+  "TrappingTrapBoxRepo",          # SpecificItemRepo.trapBox, all 7
 
   # Carried whole by `TalentTreeRepo.talents`, which publishes. The 33 tabs lay
   # out 428 of its 680; the 252 they do not are not reachable in the game
@@ -241,7 +241,7 @@ excluded = [
   # carried as a field -- but the same loss, which is none.
   "AccountWideQuestRepo", # all 95 names are QuestNameRepo's
   "SteamAchievementRepo", # all 60 names are AchievementRepo's
-  "VialRepo",             # all 86 names are BubbleRepo's
+  "AlchemyVialRepo",             # all 86 names are AlchemyBubbleRepo's
 ]
 
 # Kept deliberately, and why -- so the argument is not had twice.
@@ -253,17 +253,17 @@ excluded = [
 #                       the same row and is hidden, so one change is not
 #                       reported twice -- once under the card's own name and
 #                       once under the item that is a card of it.
-#   RecipeRepo          ItemRepo.recipe carries 410 of its 412. The two it does
+#   AnvilRecipeRepo          ItemRepo.recipe carries 410 of its 412. The two it does
 #                       not are the whole reason: an item nobody can reach is
 #                       what a page is for.
 #   ItemRepo            The item page. Its `sources` and `recipe` are the only
-#                       published copy of `SourceRepo` and most of `RecipeRepo`,
+#                       published copy of `ItemSourceRepo` and most of `AnvilRecipeRepo`,
 #                       and it is where a reader looks an item up.
 #   DropTableRepo       The 49 named tables -- `DropTable1` .. `DropTable39` --
 #                       that a monster's drop points at. Nothing else holds them.
-#   SubTableRepo        The other direction: which monsters reach each table.
-#   MapDataRepo         EnemyRepo.mapData carries 115 of its 327.
-#   PetStatRepo         Shared keys with EnemyRepo, its own stats.
+#   DropTableSourceRepo        The other direction: which monsters reach each table.
+#   MonsterMapRepo         EnemyRepo.mapData carries 115 of its 327.
+#   BreedingPetStatRepo         Shared keys with EnemyRepo, its own stats.
 #   TalentRepo          80% of its page is carried, but `bonus` and `description`
 #                       are its own and are 800 field lines of one patch.
 #   EnemyRepo           Only 44% carried; it holds the monster's own names.

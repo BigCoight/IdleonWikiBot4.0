@@ -1,0 +1,29 @@
+"""The Well's sediments."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world5.hole.well_sediment import WellSediment
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
+
+#: The rock to clear before each sediment opens (``SedimentMax`` reads it too).
+ROCKS = 21
+
+
+class WellSedimentRepo(Repository[WellSediment]):
+    """`HolesInfo[21]`, keyed by the sediment's position."""
+
+    sections = (SECTION,)
+    category = "Worlds/5/Hole"
+
+    def build(self) -> None:
+        found = entries(self, ROCKS)
+        if found is None:
+            return
+        for index, rocks in enumerate(found[0]):
+            try:
+                sediment = WellSediment(index=index, rocks_to_clear=rocks)
+            except ValueError as error:
+                self.version.problem(f"HolesInfo[{ROCKS}][{index}]: {error}")
+                continue
+            self.add(str(index), sediment)

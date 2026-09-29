@@ -27,13 +27,13 @@ def declared(body: str, tmp_path: Path) -> dict[tuple[str, str, str], object]:
 
 
 def test_a_difference_nobody_declared_is_a_complaint(tmp_path: Path) -> None:
-    # This is the whole point of the file. `BuildingRepo.bonus` was an empty
+    # This is the whole point of the file. `ConstructionBuildingRepo.bonus` was an empty
     # string in all 27 rows for as long as nothing forced somebody to write a
     # sentence about it.
-    verdicts = {"BuildingRepo": Verdict(how="key=key", rows=27, changed=["bonus"])}
+    verdicts = {"ConstructionBuildingRepo": Verdict(how="key=key", rows=27, changed=["bonus"])}
     found = declared_differences.complaints(verdicts, {})
     assert len(found) == 1
-    assert "BuildingRepo.bonus" in found[0]
+    assert "ConstructionBuildingRepo.bonus" in found[0]
     assert "not declared" in found[0]
 
 
@@ -41,7 +41,7 @@ def test_a_declaration_nothing_measures_is_a_complaint(tmp_path: Path) -> None:
     # A difference that was fixed leaves its reason behind, and a stale reason
     # reads exactly like a live one.
     entries = declared(
-        '[changed.BuildingRepo.bonus]\nreason = "the fork splits the description"\n',
+        '[changed.ConstructionBuildingRepo.bonus]\nreason = "the fork splits the description"\n',
         tmp_path,
     )
     found = declared_differences.complaints({}, entries)  # type: ignore[arg-type]
@@ -51,10 +51,10 @@ def test_a_declaration_nothing_measures_is_a_complaint(tmp_path: Path) -> None:
 
 def test_a_declared_difference_that_is_measured_is_quiet(tmp_path: Path) -> None:
     entries = declared(
-        '[changed.BuildingRepo.bonus]\nreason = "the fork splits the description"\n',
+        '[changed.ConstructionBuildingRepo.bonus]\nreason = "the fork splits the description"\n',
         tmp_path,
     )
-    verdicts = {"BuildingRepo": Verdict(how="key=key", rows=27, changed=["bonus"])}
+    verdicts = {"ConstructionBuildingRepo": Verdict(how="key=key", rows=27, changed=["bonus"])}
     assert declared_differences.complaints(verdicts, entries) == []  # type: ignore[arg-type]
 
 
@@ -63,7 +63,7 @@ def test_a_declared_difference_that_is_measured_is_quiet(tmp_path: Path) -> None
 UNPAIRED_VERDICT = Verdict(how="none", rows=0, ours_rows=244, theirs_rows=6)
 
 #: What declaring one looks like.
-UNPAIRED_ENTRY = '[unpaired.BubbleRepo]\nreason = "ours is one row per bubble"\n'
+UNPAIRED_ENTRY = '[unpaired.AlchemyBubbleRepo]\nreason = "ours is one row per bubble"\n'
 
 
 class TestAnUnpairedRepository:
@@ -76,19 +76,19 @@ class TestAnUnpairedRepository:
     """
 
     def test_it_is_a_complaint_rather_than_silence(self) -> None:
-        found = declared_differences.complaints({"BubbleRepo": UNPAIRED_VERDICT}, {})
+        found = declared_differences.complaints({"AlchemyBubbleRepo": UNPAIRED_VERDICT}, {})
         assert len(found) == 1
-        assert "unpaired `BubbleRepo`" in found[0]
+        assert "unpaired `AlchemyBubbleRepo`" in found[0]
 
     def test_the_complaint_names_both_row_counts(self) -> None:
         # "The rows do not pair" without them says nothing anybody can act on.
-        found = declared_differences.complaints({"BubbleRepo": UNPAIRED_VERDICT}, {})
+        found = declared_differences.complaints({"AlchemyBubbleRepo": UNPAIRED_VERDICT}, {})
         assert "244" in found[0]
         assert "6" in found[0]
 
     def test_declaring_it_quiets_it(self, tmp_path: Path) -> None:
         entries = declared(UNPAIRED_ENTRY, tmp_path)
-        verdicts = {"BubbleRepo": UNPAIRED_VERDICT}
+        verdicts = {"AlchemyBubbleRepo": UNPAIRED_VERDICT}
         assert declared_differences.complaints(verdicts, entries) == []  # type: ignore[arg-type]
 
     def test_a_declaration_for_a_repository_that_pairs_again_is_a_complaint(
@@ -97,7 +97,7 @@ class TestAnUnpairedRepository:
         # The same rule as any other stale entry: it reads as a live one.
         entries = declared(UNPAIRED_ENTRY, tmp_path)
         paired = Verdict(how="key=key", rows=244, ours_rows=244, theirs_rows=244)
-        found = declared_differences.complaints({"BubbleRepo": paired}, entries)  # type: ignore[arg-type]
+        found = declared_differences.complaints({"AlchemyBubbleRepo": paired}, entries)  # type: ignore[arg-type]
         assert len(found) == 1
         assert "no longer differs" in found[0]
 
@@ -105,7 +105,7 @@ class TestAnUnpairedRepository:
         self, tmp_path: Path
     ) -> None:
         with pytest.raises(ValueError, match="states no reason"):
-            declared('[unpaired.BubbleRepo]\nreason = " "\n', tmp_path)
+            declared('[unpaired.AlchemyBubbleRepo]\nreason = " "\n', tmp_path)
 
 
 class TestTheGuardIsIntact:
@@ -114,12 +114,12 @@ class TestTheGuardIsIntact:
     def test_a_field_that_keeps_its_name_and_changes_its_values_still_fails(
         self,
     ) -> None:
-        # `BuildingRepo.bonus` was an empty string in all 27 rows for exactly as
+        # `ConstructionBuildingRepo.bonus` was an empty string in all 27 rows for exactly as
         # long as nobody looked. No compiler on either side catches this one.
-        verdicts = {"BuildingRepo": Verdict(how="key=key", rows=27, changed=["bonus"])}
+        verdicts = {"ConstructionBuildingRepo": Verdict(how="key=key", rows=27, changed=["bonus"])}
         found = declared_differences.complaints(verdicts, {})
         assert len(found) == 1
-        assert "BuildingRepo.bonus" in found[0]
+        assert "ConstructionBuildingRepo.bonus" in found[0]
         assert "not declared" in found[0]
 
     def test_a_renamed_field_whose_values_survive_needs_no_declaration(self) -> None:
@@ -128,14 +128,14 @@ class TestTheGuardIsIntact:
         # must not start costing an entry: naming an unnamed column is what this
         # project does.
         verdict = Verdict(how="key=key", rows=27, renamed=[("costInc", "costIncrement")])
-        assert declared_differences.complaints({"BuildingRepo": verdict}, {}) == []
+        assert declared_differences.complaints({"ConstructionBuildingRepo": verdict}, {}) == []
 
 
 def test_an_entry_that_states_no_reason_is_refused(tmp_path: Path) -> None:
     # An entry with no reason is a difference nobody explained wearing the
     # clothes of one somebody did.
     with pytest.raises(ValueError, match="states no reason"):
-        declared('[changed.BuildingRepo.bonus]\nreason = "  "\n', tmp_path)
+        declared('[changed.ConstructionBuildingRepo.bonus]\nreason = "  "\n', tmp_path)
 
 
 def test_a_missing_file_is_an_error_rather_than_an_empty_accounting(

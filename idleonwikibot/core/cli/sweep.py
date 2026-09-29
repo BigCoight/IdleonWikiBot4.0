@@ -242,7 +242,7 @@ def _one(
 
         # Export and decipher are allowed to fail without costing the build.
         # The repositories are written against the game as it is now and a
-        # five-year-old build is a different game -- `MapDataRepo` raised
+        # five-year-old build is a different game -- `MonsterMapRepo` raised
         # IndexError on 2025-12-26's data, which is a fact about that build and
         # not a reason to lose it. The bundle and the pak cannot be derived
         # again; the repositories can, once somebody fixes the repository.

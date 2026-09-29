@@ -70,14 +70,14 @@ def lamp_rows(source: Source) -> list[dict[str, Any]]:
     rows = []
     for at, wish in enumerate(source.repo(LampWishRepo).as_list):
         assert isinstance(wish, LampWish)
-        made = float(wish.x1) < 999
+        made = float(wish.base_cost) < 999
         curve = at in (0, 2)
         rows.append({
             "wish": at,
             "name": said(wish.name),
             "unlock": None if at == 0 else 1 + 2 * (at - 1) + (at - 1) ** 2,
-            "base": number(wish.x1) if made and not curve else None,
-            "perLevel": number(wish.x2) if made and not curve else None,
+            "base": number(wish.base_cost) if made and not curve else None,
+            "perLevel": number(wish.cost_increment) if made and not curve else None,
             "made": made,
             "values": by_wish.get(at, []),
             "description": said(wish.desc),

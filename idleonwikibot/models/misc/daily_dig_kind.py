@@ -6,7 +6,7 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Count
 
 
-class DigDrop(Model):
+class DailyDigDrop(Model):
     """An item a kind drops, with its quantity as the code computes it from the server's fields."""
 
     item: str | None = None
@@ -31,7 +31,7 @@ class DailyDigKind(Model):
 
     kind: Count
     kind_field: Count
-    drops: list[DigDrop] = []
+    drops: list[DailyDigDrop] = []
     #: The ``OptionsListAccount`` slots the kind raises, and by what.
     raises: dict[str, str] = {}
 

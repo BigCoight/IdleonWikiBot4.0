@@ -13,19 +13,19 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.bubble_repo import BubbleRepo
+from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
 from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
-from idleonwikibot.repos.world7.dancing_coral_repo import DancingCoralRepo
+from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
 from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
-from idleonwikibot.repos.world7.posty_note_repo import PostyNoteRepo
+from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
 
@@ -94,10 +94,10 @@ class TestCoralKidUpgrades:
 
 class TestDancingCoral:
     def test_nine_upgrades(self, v122: Version) -> None:
-        assert len(DancingCoralRepo.load(v122)) == 9
+        assert len(DancingCoralUpgradeRepo.load(v122)) == 9
 
     def test_the_glowing_coral_upgrade(self, v122: Version) -> None:
-        coral = DancingCoralRepo.load(v122).require("2")
+        coral = DancingCoralUpgradeRepo.load(v122).require("2")
         # The listed base: the wiki's 248 is this divided by 1.01, rounded up.
         assert coral.cost == 250
         assert str(coral.bonus) == "+{% Spelunking Amber gain"
@@ -122,10 +122,10 @@ class TestClamworks:
 
 class TestPostyNotes:
     def test_fourteen_notes(self, v122: Version) -> None:
-        assert len(PostyNoteRepo.load(v122)) == 14
+        assert len(ResearchPostyNoteRepo.load(v122)) == 14
 
     def test_the_second_note_and_where_it_is_drawn(self, v122: Version) -> None:
-        note = PostyNoteRepo.load(v122).require("1")
+        note = ResearchPostyNoteRepo.load(v122).require("1")
         assert str(note.description).startswith("Adds a new shape to your Research Grid")
         assert (note.start_x, note.start_y, note.angle, note.x, note.y) == (
             60,
@@ -204,7 +204,7 @@ class TestOrionAndPoppyBonuses:
 
 @pytest.fixture(scope="module")
 def v122_lenient(extracted: Callable[..., Version]) -> Version:
-    # The Liquid Shop sells two rows named TALENT POINT, which `BubbleRepo`
+    # The Liquid Shop sells two rows named TALENT POINT, which `AlchemyBubbleRepo`
     # reports as a duplicate key. That report is the repository working, not
     # this change failing, so these checks read the build without raising on it.
     return extracted(BUILD)
@@ -214,13 +214,13 @@ class TestLiquidShop:
     def test_every_liquid_shop_row_carries_its_growth(
         self, v122_lenient: Version
     ) -> None:
-        bubbles = BubbleRepo.load(v122_lenient).as_list
+        bubbles = AlchemyBubbleRepo.load(v122_lenient).as_list
         rows = [one for one in bubbles if one.cauldron == "Liquid Shop"]
         assert len(rows) == 18
         assert all(one.cost_growth is not None for one in rows)
 
     def test_the_water_and_bargain_tag_growths(self, v122_lenient: Version) -> None:
-        bubbles = BubbleRepo.load(v122_lenient)
+        bubbles = AlchemyBubbleRepo.load(v122_lenient)
         assert bubbles.require("Liquid Shop: DISTILLED WATER").cost_growth == 1.37
         assert bubbles.require("Liquid Shop: DENSE WATER").cost_growth == 1.37
         assert bubbles.require("Liquid Shop: BARGAIN TAG").cost_growth == 1.19
@@ -228,5 +228,5 @@ class TestLiquidShop:
     def test_a_cauldron_bubble_has_no_growth(self, v122_lenient: Version) -> None:
         # Column 4 of a cauldron row is something else, and the cost rule does
         # not read it there.
-        roid = BubbleRepo.load(v122_lenient).require("Power Cauldron: ROID RAGIN")
+        roid = AlchemyBubbleRepo.load(v122_lenient).require("Power Cauldron: ROID RAGIN")
         assert roid.cost_growth is None

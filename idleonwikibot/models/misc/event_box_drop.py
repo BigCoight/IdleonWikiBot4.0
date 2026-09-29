@@ -6,21 +6,21 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Count, Numeric
 
 
-class LevelStep(Model):
+class EventBoxLevelStep(Model):
     """One term of the roll's bound: ``times`` more per ``per_levels`` levels."""
 
     times: Numeric
     per_levels: Numeric
 
 
-class SlotCap(Model):
+class EventBoxSlotCap(Model):
     """A gate ``below > OptionsListAccount[slot]``: the drop stops at ``below``."""
 
     slot: Count
     below: Numeric
 
 
-class CapReward(Model):
+class EventBoxCapReward(Model):
     """What the drop that brings ``slot`` to ``at`` adds, by account slot."""
 
     slot: Count
@@ -60,13 +60,13 @@ class EventBoxDrop(Model):
     one_in: str
     one_in_at_least: Numeric | None = None
     one_in_base: Numeric | None = None
-    one_in_steps: list[LevelStep] = []
+    one_in_steps: list[EventBoxLevelStep] = []
     #: The character level the drop needs to be above, where a gate says so.
     level_above: Numeric | None = None
-    caps: list[SlotCap] = []
+    caps: list[EventBoxSlotCap] = []
     #: The account slots each drop raises, by slot.
     on_drop: dict[str, Numeric] = {}
-    at_cap: CapReward | None = None
+    at_cap: EventBoxCapReward | None = None
     tokens: list[EventToken] = []
 
     class Meta:

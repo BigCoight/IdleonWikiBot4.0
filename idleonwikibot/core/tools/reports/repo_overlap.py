@@ -27,7 +27,7 @@ the threshold mean nothing: they are one range of positions inside a longer one.
 
 **A third pass reads the rows themselves**, because the commonest relationship
 of all is invisible to both of the others: one repository's rows are already a
-*field* of another's. `RecipeRepo`'s 410 rows are `ItemRepo.recipe`; `CardRepo`'s
+*field* of another's. `AnvilRecipeRepo`'s 410 rows are `ItemRepo.recipe`; `CardRepo`'s
 273 are `SpecificItemRepo.cardData`. On keys those pairs read as subsets, and a
 subset says *cross-reference, do not join* -- exactly backwards, because the join
 is done and the parent is already there.
@@ -43,7 +43,7 @@ The five kinds:
     reach, because that is what a reader going only to the larger would lose.
 ``subset``
     The smaller's subjects are a selection of the larger's, so it is a view of
-    it. Worth a cross-reference and not a merge: `RecipeRepo` holds the items
+    it. Worth a cross-reference and not a merge: `AnvilRecipeRepo` holds the items
     that are crafted, and folding it into the item table would give every other
     item an empty recipe.
 ``shared input, different subject``
@@ -259,7 +259,7 @@ def embedded_repositories(version: Version) -> list[Embedded]:
     """Repositories whose rows are already carried whole by another's field.
 
     **A shape neither key nor name comparison can see, and the one most easily
-    mislabelled.** `RecipeRepo`'s 410 rows are `ItemRepo.recipe`; `CardRepo`'s
+    mislabelled.** `AnvilRecipeRepo`'s 410 rows are `ItemRepo.recipe`; `CardRepo`'s
     273 are `SpecificItemRepo.cardData`. On keys the pair reads as a subset,
     which says *cross-reference, do not join* -- when in fact the join is done
     and the parent already exists.
@@ -704,7 +704,7 @@ def _embedded(carried: list[Embedded]) -> list[str]:
         " `TalentRepo` carries 92 of its 93.",
         "",
         "**Counted over the ordered view, not the keyed one**, so these totals"
-        " differ from the pair tables above -- `MapDataRepo` is 327 rows here and"
+        " differ from the pair tables above -- `MonsterMapRepo` is 327 rows here and"
         " 116 there. The ordered view is what a repository publishes in full:"
         " placeholders and the repeats a keyed view drops are rows a reader can"
         " still read, so they are rows a reader can still lose.",

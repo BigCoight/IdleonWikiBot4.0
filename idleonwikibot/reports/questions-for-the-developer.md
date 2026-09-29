@@ -124,48 +124,26 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**109** columns across **36** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
+**27** columns across **16** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
 
-(114 readers, 109 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+**21 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
 
-**24 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
-
-- `AccountWideQuests` -- columns 1, 2
-- `BubbaUpg` -- columns 1, 5 (`0` in all 28 rows), 6 (`0` in all 28 rows)
-- `ClassFamilyBonuses` -- columns 1, 2, 4 (`_` in all 42 rows), 5 (`_` in all 42 rows), 6 (`txt` in all 42 rows)
-- `CompanionDB` -- columns 3, 4, 5
-- `CompassUpg` -- columns 6 (`0` in all 173 rows), 7, 8, 9, 10
-- `DreamUpg` -- columns 2, 3
-- `DungPlatforms` -- columns 0, 1, 2, 3, 4, 7
+- `BubbaUpg` -- columns 5 (`0` in all 28 rows), 6 (`0` in all 28 rows)
+- `CompassUpg` -- column 6 (`0` in all 173 rows)
 - `Dungeon3Jobs` -- column 2 (`0` in all 18 rows)
-- `GamingUpg` -- columns 1, 2
 - `GamingUpgrades` -- columns 1 (`1` in all 3 rows), 2 (`1` in all 3 rows), 3 (`1` in all 3 rows), 4 (`1` in all 3 rows)
-- `GrimoireUpg` -- columns 3, 7 (`0` in all 55 rows), 8 (`0` in all 55 rows)
-- `HoleFountUPG` -- column 2
+- `GrimoireUpg` -- columns 7 (`0` in all 55 rows), 8 (`0` in all 55 rows)
 - `HolesInfo[67]`, `|`-separated -- value 2 (`Filler` in all 40 rows)
-- `IslandInfo` -- column 6
-- `LampWishes` -- columns 1, 2, 3
+- `LampWishes` -- column 3
 - `LegendTalents` -- column 3 (`filler` in all 50 rows)
-- `MTXinfo` -- column 4
 - `MainQuests` -- column 2
-- `MarketExoticInfo` -- columns 2, 3, 4, 5 (`2` in all 80 rows)
-- `NjEQ` -- columns 1, 3, 4, 5
-- `Owlz` -- column 6
-- `PetGenes` -- column 2
-- `ResGridSquares` -- columns 2, 3 (`0` in all 240 rows), 4 (`0` in all 240 rows), 5
-- `RoyalResources` -- columns 0, 1, 2, 3
-- `SigilDesc` -- columns 7, 8, 9, 10, 11, 12
+- `MarketExoticInfo` -- column 5 (`2` in all 80 rows)
+- `NjEQ` -- columns 4, 5
+- `ResGridSquares` -- columns 3 (`0` in all 240 rows), 4 (`0` in all 240 rows)
 - `SpelunkUpg` -- columns 5 (`1` in all 68 rows), 9
-- `Spelunky[3]`, one value per row -- values 0, 2, 3
-- `StarQuests` -- columns 1, 4, 5
-- `SteamAchieves` -- columns 0, 1, 2, 3
-- `TDtraits` -- columns 1, 2, 4, 5
-- `TaskDescriptions` -- columns 2, 3
-- `TaskShopDesc` -- columns 2, 3, 4, 5, 6, 9, 11
 - `TerritoryINF` -- column 20 (`0` in all 50 rows)
 - `Titans` -- columns 5 (`1` in all 35 rows), 6 (`1` in all 35 rows), 7 (`1` in all 35 rows), 8 (`1` in all 35 rows)
-- `TrappingInfo` -- columns 1, 3
-- `WorshipBASEinfos` -- columns 0, 1, 3, 4, 5, 6, 7, 8
+- `TrappingInfo` -- column 3
 
 
 ## 4. What are these called?

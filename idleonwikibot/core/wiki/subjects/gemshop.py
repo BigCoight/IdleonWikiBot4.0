@@ -16,7 +16,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     whole,
 )
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
+from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 
 #: Item id prefixes the gem shop uses for its own services rather than for
 #: things the game holds elsewhere. They resolve in the item data and the name
@@ -34,7 +34,7 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     """Everything the gem shop sells, in the order the shop draws it.
 
     **The slots the shop does not sell are dropped here**, and not by
-    `GemShopRepo`, which keeps the grid whole for consumers that index it by
+    `GemShopItemRepo`, which keeps the grid whole for consumers that index it by
     position. 35 of the shop's 144 are not purchases: 33 shipped filled in with
     `NAME_OF_ITEM` and no price, which a page renders as rows reading "Name Of
     Item" against a cost of -1, and two more carrying a name and a price but no
@@ -61,7 +61,7 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     named = {key: source.item_name(key) for key, _ in source.repo(ItemRepo).items()}
     rows: list[dict[str, Any]] = []
     order = 0
-    for _key, one in source.repo(GemShopRepo).items():
+    for _key, one in source.repo(GemShopItemRepo).items():
         if not one.sold:
             continue
         name = _shop_name(str(one.shop_name))
@@ -83,7 +83,7 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "maxPurchases": _limit(one.max_purchases),
                 "quantity": one.quantity,
                 "costIncrement": whole(one.cost_increment),
-                "no": whole(one.x1),
+                "no": whole(one.purchase_index),
             }
         )
     return rows

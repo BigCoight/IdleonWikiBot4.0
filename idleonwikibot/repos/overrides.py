@@ -65,6 +65,7 @@ FOLDER_OF: dict[str, str] = {
     "logic_kinds": "names",
     "logic_names": "names",
     "port_map": "names",
+    "renamed": "names",
     "repo_identity": "names",
     "save_containers": "names",
     "save_indexes": "names",
@@ -372,7 +373,7 @@ class FamilyBinding:
     """Which table an asset family's trailing number counts through.
 
     ``SumUpgIc7.png`` is the eighth summoning upgrade's icon, so the family
-    ``SumUpgIc`` binds to ``SummonUpgradeRepo`` at offset 0. Every binding
+    ``SumUpgIc`` binds to ``SummoningUpgradeRepo`` at offset 0. Every binding
     carries the evidence it rests on, because the alternative -- a plausible
     guess indistinguishable from a checked fact -- is how wrong names reach the
     wiki.
@@ -718,8 +719,8 @@ class ItemRoute:
 def item_routes() -> dict[str, ItemRoute]:
     """What each repository's item ids mean, keyed by repository class name.
 
-    `SourceRepo` may only take a route from a repository whose verdict
-    ``sources``, and `UsesRepo` only from one whose verdict ``uses``. A
+    `ItemSourceRepo` may only take a route from a repository whose verdict
+    ``sources``, and `ItemUsageRepo` only from one whose verdict ``uses``. A
     repository that references an item and is absent from this map is
     unclassified, and the report refuses it rather than treating it as harmless
     -- **a reference is not a source**, and the commonest way to get that wrong
@@ -1406,7 +1407,7 @@ def _bonus_field(entry: dict[str, Any]) -> BonusField:
 class CodeGrantName:
     """What one handler in the game's code is, in words a player uses."""
 
-    #: The reference exactly as ``CodeGrantRepo`` records it.
+    #: The reference exactly as ``ItemCodeGrantRepo`` records it.
     handler: str
     #: The name Stencyl's own table gives the number in the handler, at the
     #: build the entry was written on. The number is the identity and this is

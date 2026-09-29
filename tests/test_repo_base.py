@@ -33,7 +33,7 @@ def version(tmp_path: Path) -> Version:
     return Version("1.00", tmp_path)
 
 
-class UpgradeRepo(Repository[Upgrade]):
+class SpelunkingUpgradeRepo(Repository[Upgrade]):
     sections = ("Upgrades",)
     category = "Test"
 
@@ -49,14 +49,14 @@ BUILD_ORDER: list[str] = []
 
 
 class Consumer(Repository[Upgrade]):
-    upgrades: UpgradeRepo
+    upgrades: SpelunkingUpgradeRepo
 
     def build(self) -> None:
         self.add("copied", self.upgrades.require("First One"))
 
 
 class OtherConsumer(Repository[Upgrade]):
-    upgrades: UpgradeRepo
+    upgrades: SpelunkingUpgradeRepo
 
     def build(self) -> None: ...
 
@@ -87,14 +87,14 @@ class CycleB(Repository[Upgrade]):
 
 class TestContents:
     def test_builds_from_its_section(self, version: Version) -> None:
-        repo = UpgradeRepo.load(version)
+        repo = SpelunkingUpgradeRepo.load(version)
         assert len(repo) == 2
         assert repo.require("First One").cost == 500
 
     def test_both_views_preserve_source_order(self, version: Version) -> None:
         # Order matters: some game data is positional and the TypeScript export
         # is a list.
-        repo = UpgradeRepo.load(version)
+        repo = SpelunkingUpgradeRepo.load(version)
         assert [u.name for u in repo.as_list] == ["First One", "Second One"]
         assert list(repo.by_key) == ["First One", "Second One"]
 
@@ -103,22 +103,22 @@ class TestContents:
     ) -> None:
         # A warning and an empty string put a broken reference on the wiki as
         # empty text.
-        repo = UpgradeRepo.load(version)
-        with pytest.raises(KeyError, match="UpgradeRepo"):
+        repo = SpelunkingUpgradeRepo.load(version)
+        with pytest.raises(KeyError, match="SpelunkingUpgradeRepo"):
             repo.require("Nope")
 
     def test_get_returns_none_for_a_soft_lookup(self, version: Version) -> None:
-        assert UpgradeRepo.load(version).get("Nope") is None
+        assert SpelunkingUpgradeRepo.load(version).get("Nope") is None
 
     def test_views_are_copies(self, version: Version) -> None:
-        repo = UpgradeRepo.load(version)
+        repo = SpelunkingUpgradeRepo.load(version)
         repo.as_list.clear()
         assert len(repo) == 2
 
     def test_duplicate_key_is_reported_not_silently_dropped(
         self, version: Version
     ) -> None:
-        repo = UpgradeRepo.load(version)
+        repo = SpelunkingUpgradeRepo.load(version)
         repo.add("First One", Upgrade.from_row(["Other", "1"]))
         assert any("duplicate key" in w for w in version.warnings)
 
@@ -126,7 +126,7 @@ class TestContents:
         directory = tmp_path / "1.00"
         directory.mkdir(parents=True)
         with pytest.raises(SectionNotFound, match="Upgrades"):
-            UpgradeRepo.load(Version("1.00", tmp_path))
+            SpelunkingUpgradeRepo.load(Version("1.00", tmp_path))
 
 
 class TestDependencies:
@@ -136,10 +136,10 @@ class TestDependencies:
         assert Consumer.load(version).require("copied").cost == 500
 
     def test_dependencies_are_declared_by_annotation(self) -> None:
-        assert Consumer.dependencies() == {"upgrades": UpgradeRepo}
+        assert Consumer.dependencies() == {"upgrades": SpelunkingUpgradeRepo}
 
     def test_configuration_annotations_are_not_dependencies(self) -> None:
-        assert UpgradeRepo.dependencies() == {}
+        assert SpelunkingUpgradeRepo.dependencies() == {}
 
     def test_a_dependency_is_built_once_and_shared(self, version: Version) -> None:
         loader = Loader(version)
@@ -182,8 +182,8 @@ class TestVersionIndependence:
                 json.dumps([["First_One", cost]]), encoding="utf-8"
             )
 
-        old = UpgradeRepo.load(Version("1.00", tmp_path))
-        new = UpgradeRepo.load(Version("1.01", tmp_path))
+        old = SpelunkingUpgradeRepo.load(Version("1.00", tmp_path))
+        new = SpelunkingUpgradeRepo.load(Version("1.01", tmp_path))
 
         assert old.require("First One").cost == 500
         assert new.require("First One").cost == 900
@@ -216,17 +216,17 @@ class TestPlaceholders:
         return Version("1.00", tmp_path)
 
     def test_ordered_view_keeps_every_row(self, padded: Version) -> None:
-        assert len(UpgradeRepo.load(padded).as_list) == 5
+        assert len(SpelunkingUpgradeRepo.load(padded).as_list) == 5
 
     def test_positions_are_preserved(self, padded: Version) -> None:
-        names = [u.name for u in UpgradeRepo.load(padded).as_list]
+        names = [u.name for u in SpelunkingUpgradeRepo.load(padded).as_list]
         assert names[3] == "Another Real"
 
     def test_keyed_view_excludes_them(self, padded: Version) -> None:
-        assert list(UpgradeRepo.load(padded).by_key) == ["Real One", "Another Real"]
+        assert list(SpelunkingUpgradeRepo.load(padded).by_key) == ["Real One", "Another Real"]
 
     def test_repeated_placeholders_do_not_warn(self, padded: Version) -> None:
-        UpgradeRepo.load(padded)
+        SpelunkingUpgradeRepo.load(padded)
         assert padded.warnings == []
 
     def test_real_duplicates_still_warn(self, tmp_path: Path) -> None:
@@ -236,7 +236,7 @@ class TestPlaceholders:
             json.dumps([["Same", "1"], ["Same", "2"]]), encoding="utf-8"
         )
         version = Version("1.00", tmp_path)
-        UpgradeRepo.load(version)
+        SpelunkingUpgradeRepo.load(version)
         assert any("duplicate key" in w for w in version.warnings)
 
     def test_matching_ignores_case_and_spacing(self) -> None:
@@ -257,7 +257,7 @@ class TestPlaceholders:
             json.dumps([["Same", "1"], ["Same", "2"], ["Other", "3"]]),
             encoding="utf-8",
         )
-        repo = UpgradeRepo.load(Version("1.00", tmp_path))
+        repo = SpelunkingUpgradeRepo.load(Version("1.00", tmp_path))
         assert len(repo.as_list) == 3
         assert [u.cost for u in repo.as_list] == [1, 2, 3]
         assert len(repo.by_key) == 2

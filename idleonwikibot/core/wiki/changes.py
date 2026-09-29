@@ -59,7 +59,7 @@ ROW, FIELD, INSIDE = 0, 1, 2
 #: Where a capital starts a new word in a repository's class name, as the
 #: reference's own rule spells it: before a capital following a lower-case
 #: letter, and before the last capital of a run that begins a word.
-#: ``SlabItemSortRepo`` is `Slab Item Sort`, ``NPCRepo`` would be `NPC`.
+#: ``SlabItemOrderRepo`` is `Slab Item Order`, ``NPCRepo`` would be `NPC`.
 _CAMEL = re.compile(r"([a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z]))")
 
 #: Repositories whose published page is not the name the rule derives. The one
@@ -103,10 +103,10 @@ def page_name(repository: str) -> str:
     derived name is better than a page under none.
 
     Args:
-        repository: The repository's class name, `SlabItemSortRepo`.
+        repository: The repository's class name, `SlabItemOrderRepo`.
 
     Returns:
-        The page's name within a version -- `Slab Item Sort` -- without the
+        The page's name within a version -- `Slab Item Order` -- without the
         ``Changelog/<version>/`` that addresses it on the wiki.
     """
     if repository in TITLE_OVERRIDES:

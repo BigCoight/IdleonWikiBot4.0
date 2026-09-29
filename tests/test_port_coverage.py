@@ -154,7 +154,7 @@ def test_a_rename_must_name_a_repository_that_exists() -> None:
 
 
 def test_a_rename_must_share_a_section_with_its_target() -> None:
-    # The whole point. `EnemyRepo` -> `MonsterRepo` and `PostOfficeRepo` ->
+    # The whole point. `EnemyRepo` -> `MonsterRepo` and `PostOfficeOrderRepo` ->
     # `PostOfficeUpgradeRepo` were both plausible from the names and both wrong;
     # accepting either would have recorded a missing repository as finished.
     claim = triage(

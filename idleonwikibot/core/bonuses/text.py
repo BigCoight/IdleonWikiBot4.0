@@ -19,8 +19,8 @@ import re
 from idleonwikibot.core.bonuses.marks import VOCABULARY
 
 #: Where the game substitutes a computed number, taken from the one place that
-#: says what a mark is. `UpgradeVaultRepo` uses ``~``, golden foods use ``[``,
-#: and `PetUpgradeRepo.boostEffect` uses ``}`` and nothing else, so counting only
+#: says what a mark is. `VaultUpgradeRepo` uses ``~``, golden foods use ``[``,
+#: and `BreedingUpgradeRepo.boostEffect` uses ``}`` and nothing else, so counting only
 #: ``{`` misses that field's twelve bonuses entirely.
 #:
 #: **Derived, not typed out.** This list stood as its own string long enough to

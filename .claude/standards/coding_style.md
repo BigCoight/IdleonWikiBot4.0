@@ -31,7 +31,9 @@ outranks convenience everywhere.
   files** is the intended shape, not sprawl.
 - Model fields are `snake_case`; the pydantic `alias_generator=to_camel` produces
   the camelCase the exports need. Do not hand-write aliases.
-- A repository is `<Thing>Repo`; its model is `<Thing>`.
+- A repository is `<System><Thing>Repo`, the system in the player's word
+  (`SpelunkingUpgradeRepo`, `AlchemyBubbleRepo`); its model is `<System><Thing>`.
+  A field is named for what the game does with its column, never `x<n>`.
 - Constants that encode a column layout are named and module-level:
   `NAME, BONUS, CURSE, X1, X2 = range(5)`. Never index a row with a bare literal in
   the middle of an expression.

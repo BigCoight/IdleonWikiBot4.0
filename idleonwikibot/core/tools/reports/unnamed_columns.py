@@ -23,7 +23,7 @@ its rows are the comma-separated pieces of ``Spelunky[18]``, and calling those
 "columns of ``Spelunky``" would name a column that section has not got.
 
 A row_path with **no delimiter** says the entry is a plain list and a row takes
-one value from it. ``HaulRepo`` is that: the twelve drops are three lists read
+one value from it. ``SpelunkingHaulRepo`` is that: the twelve drops are three lists read
 side by side, so no single entry holds a row and the address names the entry the
 value actually comes from.
 
@@ -45,7 +45,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import ASKED_KEY, Model
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.registry import all_repositories
 
@@ -181,8 +181,20 @@ class SectionColumns:
 
 
 def _model_placeholders(model: type[Model]) -> list[str]:
-    """The placeholder-named fields declared directly on a model."""
-    return [name for name in model.model_fields if PLACEHOLDER.fullmatch(name)]
+    """The fields declared directly on a model whose column is asked about.
+
+    Two kinds: a field still named for its position, and a field the model marks
+    ``asked`` -- named, but with nothing the game does settling what it is.
+    """
+    return [
+        name
+        for name, field in model.model_fields.items()
+        if PLACEHOLDER.fullmatch(name) or _asked(field.json_schema_extra)
+    ]
+
+
+def _asked(extra: Any) -> bool:
+    return isinstance(extra, dict) and bool(extra.get(ASKED_KEY))
 
 
 def _every_model() -> list[type[Model]]:
@@ -257,7 +269,7 @@ def field_sites() -> list[FieldSite]:
 def row_models(declared: type[Model]) -> list[type[Model]]:
     """The model a repository declares, and every subtype of it.
 
-    A repository that builds one row class per kind -- `NinjaItemRepo`'s six,
+    A repository that builds one row class per kind -- `SneakingItemRepo`'s six,
     `SpecificItemRepo`'s twenty -- puts its unnamed columns on the subtypes,
     and asking only the declared base loses every one of them. A column nobody
     asks about is a column nobody names.
@@ -306,7 +318,7 @@ def _rows_of(data: Any, row_path: tuple[int, str] | None) -> list[list[str]] | N
     """The section's rows as the repository reads them, or None if unreadable.
 
     **A row_path with no delimiter means the entry is already the value**, so
-    each entry is a row of one. `HaulRepo` declares that: its twelve drops are
+    each entry is a row of one. `SpelunkingHaulRepo` declares that: its twelve drops are
     three lists read side by side, and no single entry holds a row. Splitting on
     an empty string raises rather than handing the entry back, so the two cases
     are separated here and not left to `str.split`.

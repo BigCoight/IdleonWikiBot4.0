@@ -6,11 +6,11 @@ from collections.abc import Callable
 from typing import Any, TypeVar
 
 from idleonwikibot.models.misc.map_layout import (
-    CreatedActor,
+    MapCreatedActor,
     MapLayer,
     MapLayout,
+    MapPlacedActor,
     MapRegion,
-    PlacedActor,
 )
 from idleonwikibot.repos.base import Repository
 
@@ -110,8 +110,8 @@ def _layer(row: dict[str, Any]) -> MapLayer:
     )
 
 
-def _actor(row: dict[str, Any]) -> PlacedActor:
-    return PlacedActor(
+def _actor(row: dict[str, Any]) -> MapPlacedActor:
+    return MapPlacedActor(
         instance=row["instanceId"],
         name=row["name"],
         type_id=row["typeId"],
@@ -137,7 +137,7 @@ def _actor(row: dict[str, Any]) -> PlacedActor:
     )
 
 
-def _created(row: dict[str, Any]) -> dict[str, CreatedActor]:
+def _created(row: dict[str, Any]) -> dict[str, MapCreatedActor]:
     """What a map makes as it loads, keyed by what it is and where.
 
     Keyed rather than listed, and keyed on the place as well as the type,
@@ -145,9 +145,9 @@ def _created(row: dict[str, Any]) -> dict[str, CreatedActor]:
     portals -- and a key of the type alone would keep one of them. The place is
     what tells them apart and is also what a reader wants to see move.
     """
-    found: dict[str, CreatedActor] = {}
+    found: dict[str, MapCreatedActor] = {}
     for one in row.get("createdFromCode") or []:
-        made = CreatedActor(
+        made = MapCreatedActor(
             type_id=one["typeId"],
             type_name=one.get("typeName", ""),
             x=one.get("x", 0.0),

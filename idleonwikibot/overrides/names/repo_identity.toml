@@ -1,7 +1,7 @@
 # Pairs of repositories whose shared *positional* key is a real identity.
 #
 # Two repositories keyed `0..N` share every key as soon as they are the same
-# length, and that says nothing at all: `BellBonusRepo` and `TaskUnlocksRepo`
+# length, and that says nothing at all: `BellBonusRepo` and `TaskUnlockRepo`
 # both hold seven rows and have nothing whatever to do with each other. So the
 # overlap report calls every positionally-keyed pair a coincidence, and this
 # file is where a pair that has been shown to be more than that is written down.
@@ -38,14 +38,14 @@
 # WRITTEN BY CODE: no. The report reads this and never writes it.
 
 [[identity]]
-repositories = ["MapPortalsRepo", "MapSceneRepo"]
+repositories = ["MapPortalRepo", "MapSceneRepo"]
 subject = "the map"
 evidence = """
 Three links, each measured on 1.20d, and the first is the game's own code.
 
 `RiftStuff.eclipseSkulls` and `WorkbenchStuff.OverkillQTY` both do
 `CustomLists.MapAFKtarget.indexOf(<monster>)` and put the answer straight into
-`CustomLists.MapDetails[that][0][0]`. `MapDetails` is what `MapPortalsRepo`
+`CustomLists.MapDetails[that][0][0]`. `MapDetails` is what `MapPortalRepo`
 reads, so its index and `MapAFKtarget`'s are one index, stated by the game.
 
 `MapAFKtarget` is the map's, not something else 327 long: the 7 maps `MapName`

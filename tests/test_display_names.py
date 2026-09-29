@@ -203,18 +203,18 @@ class TestEveryOptInIsCoherent:
 
         expected = {
             "CompanionRepo": NameSource.MONSTER,
-            "EnemyTableRepo": NameSource.MONSTER,
+            "MonsterDropRepo": NameSource.MONSTER,
             "EnemyNavRepo": NameSource.MONSTER,
-            "MapDataRepo": NameSource.MONSTER,
+            "MonsterMapRepo": NameSource.MONSTER,
             "DungeonEnemyRepo": NameSource.MONSTER,
             "BossDetailRepo": NameSource.MONSTER,
             # A pet is bred from a monster, so `mushG` here is the Green
             # Mushroom and not the item of the same internal name.
-            "PetStatRepo": NameSource.MONSTER,
+            "BreedingPetStatRepo": NameSource.MONSTER,
             # The aggregator over five monster-keyed repositories.
             "EnemyRepo": NameSource.MONSTER,
             # Both are lists of monsters the game names by registration key.
-            "DeathNoteRepo": NameSource.MONSTER,
+            "DeathNoteMonsterRepo": NameSource.MONSTER,
             "RiftMonsterRepo": NameSource.MONSTER,
             # Keyed by the card's own id, which is neither an item id nor a
             # monster's registration key. The same card is in the item namespace

@@ -38,11 +38,11 @@ IDENTIFIERS = frozenset(
 )
 
 #: Repositories built *out of* this sweep, skipped by name rather than by
-#: import. `BonusRepo` calls this from its own ``build``, so reaching it here is
+#: import. `StatBonusRepo` calls this from its own ``build``, so reaching it here is
 #: a dependency cycle the loader refuses; and its rows are the sweep's own
 #: output, so reading them back would report the index as unclassified text. The
 #: coupling is by name because importing it here is the cycle in another form.
-DERIVED = frozenset({"BonusRepo"})
+DERIVED = frozenset({"StatBonusRepo"})
 
 #: Leaf names that are asking to be read as an effect. The guard fires on these
 #: whether or not the field carries a marker, because `BribeRepo.desc` writes

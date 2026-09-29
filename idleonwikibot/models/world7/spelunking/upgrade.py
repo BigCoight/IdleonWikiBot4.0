@@ -31,11 +31,14 @@ class SpelunkingUpgrade(Model):
     cost_increment: Numeric = at(2)
     max_level: Count = at(3)
     bonus_per_level: Count = at(4)
-    x1: Count = at(5)
+    #: Unread: nothing in the game reads column 5, which is `1` in all 68 rows.
+    unread_column_5: Count = at(5, asked=True)
     unlocked_by: Count = at(6)
     column: Count = at(7)
     tier: Count = at(8)
-    x3: Count = at(9)
+    #: `1` where the maximum level is used as written, otherwise it is rounded; every
+    #: maximum is already whole, so it changes nothing today.
+    max_level_unrounded: Count = at(9, asked=True)
     dash1: DisplayText = at(10)
     dash2: DisplayText = at(11)
     description: DisplayText = at(12)

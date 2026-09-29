@@ -566,7 +566,7 @@ def test_a_sprite_sheets_category_is_keyed_by_its_path(tmp_path: Path) -> None:
                     }
                 },
                 "Enemies/MonsterRepo": {"mushG": {"name": "Green Mushroom"}},
-                "Enemies/MapDataRepo": {
+                "Enemies/MonsterMapRepo": {
                     "mushG": {"displayName": "Green Mushroom", "world": "Blunder Hills"}
                 },
                 "Misc/CompanionRepo": {"mushG": {}},

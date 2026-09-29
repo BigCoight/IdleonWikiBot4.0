@@ -1,0 +1,501 @@
+# Using the commands
+
+What each command is for, when to reach for it, the flags that matter, and one
+invocation to copy. Every command is `python -m idleonwikibot <name>`, run from
+the repository root; there is no install step.
+
+This page is written by hand. [commands.md](commands.md) is generated from the
+argument parser and lists **every** argument of every command with its default;
+when the two disagree about a flag, that page is right and this one is stale.
+
+Three conventions hold everywhere:
+
+- **`--version` names a build** the way the archive labels it (`1.22`, `1.20d`).
+  Omit it and the newest capture is used. A label the archive does not hold warns
+  and falls back to the installed build.
+- **A pair of builds is two positionals**, older first: `data-diff 1.21 1.22`.
+- **Nothing that writes to the wiki or deletes anything acts without a flag
+  saying so** (`--upload`, `--delete`, `--run`). Without it the command prints its
+  plan and stops.
+
+For the order these run in on a patch, see [workflow.md](workflow.md).
+
+---
+
+## Capture and compare
+
+### `update`
+
+**Patch day, in one command.** Reads the build Steam has installed, extracts
+and exports it, files everything in the archive, names the build, and prints
+what changed since the previous capture.
+
+Reach for it whenever the game has patched. Running it on a build already
+captured costs a hash check and says which capture it is.
+
+- `--version 1.22` -- name the build yourself. Normally unnecessary: the build
+  states its own version, and a hotfix of a captured version takes the next
+  unused letter (`1.22a`).
+- `--force` -- rebuild and re-capture a build that is already archived.
+- `--at-the-time` -- compare with the previous capture as it was recorded,
+  rather than re-derived with today's code (see [workflow.md](workflow.md)).
+- `--strict` -- exit non-zero when the patch changed anything worth looking at.
+
+```bash
+python -m idleonwikibot update
+```
+
+### `changelog`
+
+The full report between two captures, read out of the archive: the sections
+the bundle gained or lost, the rows and fields that moved, the rules that
+changed, the art that was redrawn. Writes the report's pages into the newer
+build's export.
+
+Reach for it to rerun a patch's report, or to compare any two captures.
+
+- `--no-markdown` -- print the report and write nothing.
+- `--at-the-time` / `--rebuild` -- compare the captures as recorded, or force
+  both sides to be re-derived even if a cached re-derivation exists.
+- `--no-map-pictures` -- skip drawing the maps that changed, the slow part.
+
+```bash
+python -m idleonwikibot changelog 1.21 1.22
+```
+
+### `data-diff`
+
+Which rows and fields changed between two builds' exports. Reads the live
+`generated/exported/` trees, so both builds must be exported on this machine.
+
+- `--only Sneaking` -- just the repositories whose name contains the text.
+- `--names-only` -- rows without their field values.
+
+```bash
+python -m idleonwikibot data-diff 1.21 1.22 --only Spelunking
+```
+
+### `logic-diff`
+
+Which of the game's rules changed between two builds, with the changed parts of
+each rewritten formula marked.
+
+- `--names-only` -- list the changed rules only.
+- `--full` -- print the whole rule either side of the change.
+
+```bash
+python -m idleonwikibot logic-diff 1.21 1.22 --names-only
+```
+
+### `sections-diff`
+
+Which sections of the bundle appeared, vanished or stopped evaluating between
+two builds. A section that appeared is data the project is not reading yet, so
+this is the first thing to look at after a patch.
+
+```bash
+python -m idleonwikibot sections-diff 1.21 1.22
+```
+
+### `assets-diff`
+
+Which pictures a patch added, removed or redrew.
+
+```bash
+python -m idleonwikibot assets-diff 1.21 1.22
+```
+
+---
+
+## Extract and export
+
+### `extract`
+
+Reads a bundle and writes one JSON file per data section under
+`generated/sections/<version>/`. The first stage of everything else.
+
+- `--facts-only` -- re-read only the facts the game keeps in its code rather
+  than in a table (`_customblocks.json`) into an existing extraction, leaving
+  every other section as it is. Reach for it after a change to how those facts
+  are read, instead of a whole re-extraction.
+- `--bundle PATH` / `--pak PATH` -- read an explicit file rather than the one the
+  archive or the install holds.
+
+```bash
+python -m idleonwikibot extract --version 1.22
+```
+
+### `export`
+
+Builds every repository from a build's extracted sections and writes the JSON
+and TypeScript exports under `generated/exported/<version>/`. See
+[export.md](export.md) for what it writes.
+
+- `--only SpelunkingUpgradeRepo` -- one repository, by class name.
+- `--no-typescript` -- JSON only.
+- `--strict` -- raise on a bad value instead of warning; for verification runs.
+
+```bash
+python -m idleonwikibot export --version 1.22
+```
+
+### `logic`
+
+Rewrites the game's compiled rules into readable formulas. Without a function
+name it lists them; with one it prints that function's rules.
+
+- `ArbitraryCode CrystalSpawn` -- one rule of one function.
+- `--markdown` -- write every rule to `exported/<version>/logic/` instead.
+- `--with-proposals` -- also show names nobody has confirmed, each marked `?`.
+
+```bash
+python -m idleonwikibot logic --version 1.22 Spelunk ShopUpgCost
+```
+
+### `images`
+
+Writes the game's pictures under readable names, from the archived pack file.
+
+```bash
+python -m idleonwikibot images --version 1.22
+```
+
+### `sprites`
+
+Cuts each monster's sprite sheet into its idle, walking and death animations.
+Separate from `images` because cutting every sheet takes minutes.
+
+- `--report` -- also write `reports/sprite-grids.md`.
+- `--include-suspect` -- also write cuts that do not look right.
+
+```bash
+python -m idleonwikibot sprites --version 1.22
+```
+
+### `new-repo`
+
+Writes a first draft of a model, a repository and a test for one extracted
+section, with the section's first row beside each column. The start of
+[adding-a-data-type.md](adding-a-data-type.md).
+
+- `--section` -- the section it reads (required).
+- `--area world7` -- the folder under `models/` and `repos/`.
+- `--category Worlds/7` -- where the export files it.
+
+```bash
+python -m idleonwikibot new-repo ZenithMarketUpgrade --section ZenithMarket --area world7 --category Worlds/7
+```
+
+---
+
+## Inspect
+
+### `game`
+
+Where Steam has the game installed, which bundle it holds, and whether that
+build is already captured. The quickest check that a patch has arrived.
+
+- `--stated` -- also read the version the build states about itself (a parse of
+  the whole bundle).
+
+```bash
+python -m idleonwikibot game
+```
+
+### `sections`
+
+What one extraction found: every section and its entry count.
+
+- `--match jade` -- only names containing the text.
+- `--failed` -- what could not be evaluated instead.
+
+```bash
+python -m idleonwikibot sections --version 1.22 --match Spelunk
+```
+
+### `naming`
+
+What is named, what is proposed, and what no route reaches: save slots, section
+indices, rule inputs, pictures, functions. The one command that reports what
+the project does **not** know.
+
+- `--subject "save slot"` -- one subject.
+- `--report` -- write the whole table to `reports/naming.md`.
+
+```bash
+python -m idleonwikibot naming --version 1.22
+```
+
+### `commands`
+
+The whole command surface in one listing, generated from the parser.
+
+- `archive capture` -- one command in full.
+- `--write` -- rewrite [commands.md](commands.md). Run it after adding or
+  changing a command; a test fails until you do.
+
+```bash
+python -m idleonwikibot commands --write
+```
+
+### `validate`
+
+Compares this project's export with a 3.0 export of the same game version.
+Only useful with a 3.0 export at hand.
+
+```bash
+python -m idleonwikibot validate --version 1.20d --reference ../IdleonWikiBot3.0-master/exported
+```
+
+### `archive list`
+
+Every capture: its label, bundle hash, Steam build, when it was captured, its
+format version, and what it holds.
+
+```bash
+python -m idleonwikibot archive list
+```
+
+---
+
+## Maintain
+
+### `app`
+
+The local web app over the archive: the changelog, the rule browser, the data
+browser, the review queue for unconfirmed names, and a form per command. See
+[app.md](app.md).
+
+```bash
+python -m idleonwikibot app
+```
+
+### `archive capture`
+
+Files an extracted build in the archive. `update` does this itself; reach for
+this when a build was extracted by hand -- a recovered one, usually.
+
+- `--from 1a45d0b87905` -- the extraction to file, when it is named otherwise.
+- `--no-label` -- file under the bundle hash, for a build nobody can name yet.
+- `--inputs` -- also archive the bundle and pack file.
+- `--manifest` -- the Steam depot manifest it came from.
+
+```bash
+python -m idleonwikibot archive capture --version 1.22 --inputs
+```
+
+### `archive relabel`
+
+Renames a capture -- a hotfix taken for the wrong letter, or a capture filed
+under its bundle hash. A label is one line of `overrides/archive/versions.toml`;
+no archived file is touched.
+
+```bash
+python -m idleonwikibot archive relabel 1.22a 1.22b
+```
+
+### `archive rederived`
+
+Lists the cache of re-derived captures, and with `--prune` removes the entries
+this code can no longer use.
+
+```bash
+python -m idleonwikibot archive rederived --prune
+```
+
+### `archive forget`
+
+Removes a capture from the register. **Not offered in the app.** With
+`--inputs` it also deletes the archived bundle and pack file, which Steam cannot
+give back.
+
+```bash
+python -m idleonwikibot archive forget --version 1.22b
+```
+
+### `server fetch`
+
+Reads the game-wide values the game's server holds -- server variables and the
+companion tournament -- and keeps them as a snapshot in `archive-server/`. The
+next extraction reads the newest snapshot into two sections. Needs the bot's
+server account; see *Credentials* in [workflow.md](workflow.md).
+
+- `--anonymous` -- read without signing in. The server variables answer; the
+  tournament is refused, and the refusal is kept.
+
+```bash
+python -m idleonwikibot server fetch
+```
+
+### `server show`
+
+Describes the newest server snapshot, or the one named.
+
+```bash
+python -m idleonwikibot server show
+```
+
+### `wiki`
+
+Writes a build's entity pages as MediaWiki templates under the export, for
+`wiki-upload` to send.
+
+- `--only AlchemyBubbleRepo` -- one repository's pages.
+
+```bash
+python -m idleonwikibot wiki --version 1.22
+```
+
+### `wiki-changes`
+
+Writes a pair of builds' changes as the wiki's changelog pages, one page per
+repository, for `wiki-upload --tree changes`.
+
+```bash
+python -m idleonwikibot wiki-changes 1.21 1.22
+```
+
+### `wiki-upload`
+
+Puts written pages on the wiki. Without `--upload` it prints the plan: which
+pages are new, which change, which it will not touch.
+
+- `--tree repo` / `--tree changes` -- the entity pages or the changelog pages.
+- `--only Items` -- one directory, file or page.
+- `--diff` -- the full wikitext difference for every page that changes.
+- `--adopt` -- also overwrite pages this project did not write. Off by default.
+
+```bash
+python -m idleonwikibot wiki-upload --tree changes --version 1.22 --diff
+```
+
+### `wiki-data`
+
+Writes the data pages this project owns on the wiki (`Module:*/data.json`),
+and with `--upload` puts them there. See
+[publishing-to-the-wiki.md](publishing-to-the-wiki.md).
+
+- `--only Spelunking` -- just the pages whose title mentions the text.
+
+```bash
+python -m idleonwikibot wiki-data --only Spelunking
+```
+
+### `wiki-pages`
+
+Creates the presentation pages a subject needs -- templates, modules, notes
+pages -- once. After the first write a page belongs to the wiki's editors.
+
+- `--subject Caverns` -- one subject's pages.
+- `--overwrite` -- also rewrite pages that exist, while a page is being designed.
+
+```bash
+python -m idleonwikibot wiki-pages --subject Caverns --diff
+```
+
+### `wiki-prose`
+
+Reads the wiki's own prose for the pages this project writes, and keeps the
+current version, so the next write carries it. Never edits the wiki.
+
+- `--only item` -- one kind of page: `enemy`, `item` or `npc`.
+- `--report-only` -- print what changed and write nothing.
+
+```bash
+python -m idleonwikibot wiki-prose --only npc --report-only
+```
+
+### `wiki-diff`
+
+Compares the pages `wiki` wrote with a 3.0 wikitext export of the same build,
+and classifies each difference.
+
+- `--settle` -- ask the archive which side is right for every unexplained line.
+
+```bash
+python -m idleonwikibot wiki-diff --version 1.20d --reference ../IdleonWikiBot3.0-master/exported/wikitext
+```
+
+### `wiki-edit-once`
+
+Edits one article, once, to point it at a generated table. Shows the difference
+and stops unless `--upload` is given.
+
+```bash
+python -m idleonwikibot wiki-edit-once --page "Sigils" --file sigils.wiki --summary "Table from the bot's data"
+```
+
+### `wiki-item-migrate`
+
+Rewrites item articles to call the generated item blocks, a tranche at a time
+(20 by default).
+
+- `--pages titles.txt` -- limit the run to these titles.
+- `--create` -- also create an article for an item that has none.
+
+```bash
+python -m idleonwikibot wiki-item-migrate --limit 20 --diff
+```
+
+### `wiki-files`
+
+Plans uploading the game's pictures to the wiki under the names the wiki uses,
+and with `--upload` sends them.
+
+- `--red-links-from "Sneaking"` -- upload every file a page links to and lacks.
+- `--file NAME` or `--file NAME=ASSET` -- one file, matched to its exported asset.
+- `--new-version NAME` -- replace an existing file; the old one stays in its history.
+
+```bash
+python -m idleonwikibot wiki-files --red-links-from "Sneaking"
+```
+
+### `wiki-sailing-map`
+
+Draws the Sailing map from a build's own pictures, numbered, into the export.
+Sends nothing; `wiki-files --generated` uploads what it writes.
+
+```bash
+python -m idleonwikibot wiki-sailing-map --version 1.22
+```
+
+### `wiki-sandbox`
+
+Lists the bot account's sandbox pages, and with `--delete` deletes the ones
+named.
+
+```bash
+python -m idleonwikibot wiki-sandbox --page Spelunking --delete --reason "Draft published"
+```
+
+### `recover`
+
+Lists the Steam depot manifests that can bring a lost build back, and with
+`--manifest ID --run` fetches one with steamcmd. See
+[steam-manifests.md](steam-manifests.md).
+
+```bash
+python -m idleonwikibot recover --days 90
+```
+
+### `sweep`
+
+Fetches the depot's history build by build, captures each, then names them.
+Hours of work, built to be stopped and resumed. **Not offered in the app.**
+
+- `--dry-run` -- say what is in range and stop. Run it first.
+- `--names-only` -- name what the archive already holds.
+
+```bash
+python -m idleonwikibot sweep --dry-run
+```
+
+### `release`
+
+Assigns the next version number from the change fragments in
+`.claude/changes/`, writes the release notes and commits. Run on `main` after a
+merge. **Not offered in the app.**
+
+```bash
+python -m idleonwikibot release --no-commit
+```

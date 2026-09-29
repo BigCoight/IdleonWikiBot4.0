@@ -13,7 +13,7 @@ class TrapBoxItem(ToolItem):
     """A trap, which is a trapping tool that carries its own yield ladder.
 
     The ladder is not in the item's own entry. It is looked up by the item's id,
-    which counts from 1 while `TrapBoxRepo` counts from 0 -- the offset is the
+    which counts from 1 while `TrappingTrapBoxRepo` counts from 0 -- the offset is the
     repository's to apply, so this just receives the ladder it was given.
     """
 

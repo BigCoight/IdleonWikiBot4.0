@@ -6,8 +6,8 @@ from idleonwikibot.models.enemy.enemy import Enemy
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.enemy_nav_repo import EnemyNavRepo
-from idleonwikibot.repos.enemy.enemy_table_repo import EnemyTableRepo
-from idleonwikibot.repos.enemy.map_data_repo import MapDataRepo
+from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.names import NameSource
 
@@ -32,8 +32,8 @@ class EnemyRepo(Repository[Enemy]):
     names_from = NameSource.MONSTER
 
     monsters: MonsterRepo
-    tables: EnemyTableRepo
-    maps: MapDataRepo
+    tables: MonsterDropRepo
+    maps: MonsterMapRepo
     navigation: EnemyNavRepo
     bosses: BossDetailRepo
 

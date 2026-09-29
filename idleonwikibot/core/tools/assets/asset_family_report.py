@@ -105,7 +105,7 @@ def _preamble(
         "```toml",
         "[[family]]",
         'prefix = "SumUpgIc"',
-        'repo = "SummonUpgradeRepo"',
+        'repo = "SummoningUpgradeRepo"',
         "offset = 0            # index of the first member",
         'evidence = "code"     # code | count | wiki',
         "```",

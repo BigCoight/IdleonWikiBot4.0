@@ -22,7 +22,7 @@ class Map(Model):
     **161 of the 327 slots are padding**, named ``Z``, and they keep their place
     in the ordered view because the position is what the other tables join on.
 
-    :attr:`enemy` is the monster a character left here fights. `MapDataRepo`
+    :attr:`enemy` is the monster a character left here fights. `MonsterMapRepo`
     answers the mirror-image question -- which map a given monster is on -- and
     reads the same table to do it; the two are one fact keyed two ways, and
     which one a reader wants depends on what they have in their hand.

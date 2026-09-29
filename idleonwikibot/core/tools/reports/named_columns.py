@@ -40,8 +40,8 @@ from idleonwikibot.core.tools.reports.unnamed_columns import PLACEHOLDER, row_mo
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.item.specific.stamp_item import StampData
-from idleonwikibot.models.world2.post_office import PostOfficeExtra
-from idleonwikibot.models.world7.spelunking.chapter import ChapterBonus
+from idleonwikibot.models.world2.post_office_order import PostOfficeExtra
+from idleonwikibot.models.world7.spelunking.chapter import SpelunkingChapterBonus
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.registry import all_repositories
 
@@ -51,12 +51,12 @@ REPORT = paths.REPORTS_ROOT / "named-columns.md"
 #: of a row. They cannot declare ``column(n)`` -- there is no row to count along
 #: -- so nothing derives them, and without this list the census would miss the
 #: model that made it necessary. ``StampData`` unpacks a comma-separated
-#: description line, ``PostOfficeExtra`` and ``ChapterBonus`` are groups that
+#: description line, ``PostOfficeExtra`` and ``SpelunkingChapterBonus`` are groups that
 #: repeat along one row, and ``Scaling`` holds the two arguments a curve is
 #: called with. **A model belongs here only where the game wrote its values in an
 #: order and nothing else**; a model assembled from several sources is not
 #: positional and its names are not this census's business.
-PACKED: tuple[type[Model], ...] = (StampData, PostOfficeExtra, ChapterBonus, Scaling)
+PACKED: tuple[type[Model], ...] = (StampData, PostOfficeExtra, SpelunkingChapterBonus, Scaling)
 
 #: What an attribute comment opens with. Sphinx's spelling, and the one the
 #: models already use everywhere they document a field.

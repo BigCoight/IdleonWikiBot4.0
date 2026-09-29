@@ -29,7 +29,9 @@ class GemShopItem(Model):
     #: `MaybeNumeric`: the shop's unwritten rows read `GemCostNum` where a
     #: price belongs, and a price of nothing is not a price of zero.
     cost: MaybeNumeric = at(3)
-    x1: MaybeNumeric = at(4)
+    #: Where the game counts this item's purchases: the shop shows *You have bought
+    #: {count}/{max}* from it, and the price is `count * cost_increment + cost`.
+    purchase_index: MaybeNumeric = at(4)
     max_purchases: Count = at(5)
     quantity: Count = at(6)
     cost_increment: MaybeNumeric = at(7)

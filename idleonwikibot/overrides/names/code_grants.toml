@@ -1,15 +1,15 @@
 # What a handler in the game's code actually is, in words a player uses.
 #
-# `CodeGrantRepo` finds items handed out by the game's own code, where no table
+# `ItemCodeGrantRepo` finds items handed out by the game's own code, where no table
 # describes the route, and records the Stencyl handler each call is compiled
 # into -- `scripts.ActorEvents_124._customBlock_dungeonKill`. That is a symbol
 # and not a name: told it, a reader learns nothing they could act on, and
-# `SourceRepo` therefore refuses to export it. This file is where a person says
+# `ItemSourceRepo` therefore refuses to export it. This file is where a person says
 # what the handler is, so the source can say something instead of nothing.
 #
 # ## What an entry needs
 #
-#   handler   the full reference, exactly as `CodeGrantRepo` records it.
+#   handler   the full reference, exactly as `ItemCodeGrantRepo` records it.
 #   actor     the name Stencyl's own resource table gives the number in that
 #             reference, at the build the entry was written on. **Checked on
 #             every load.** The number is the identity and the name is the
@@ -54,7 +54,7 @@ reason = "the event names the dungeon, and the 42 items it reaches are the dunge
 handler = "scripts.ActorEvents_623._event_2"
 actor = "PixelHelperz14"
 name = "The weekly boss's shop"
-reason = "the handler's body calls `_customEvent_weeklyStuffs` and moves `_UIinventory14`, so the actor is the weekly panel; the 49 items are the statue family, which is the row `WeeklyShopRepo` records as `Statues` and cannot expand into members"
+reason = "the handler's body calls `_customEvent_weeklyStuffs` and moves `_UIinventory14`, so the actor is the weekly panel; the 49 items are the statue family, which is the row `WeeklyBossShopRepo` records as `Statues` and cannot expand into members"
 
 [[handler]]
 handler = "scripts.ActorEvents_623._event_Released"

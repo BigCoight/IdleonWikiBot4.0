@@ -6,7 +6,7 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Count, Numeric
 
 
-class PrizeItem(Model):
+class EventMinigamePrizeItem(Model):
     """An item a prize tier hands over, and how many."""
 
     item: str
@@ -42,7 +42,7 @@ class EventMinigamePrize(Model):
     #: The row of the prize card the tier highlights, where it names one.
     row: Count | None
     account_slots: dict[str, Numeric] = {}
-    items: list[PrizeItem] = []
+    items: list[EventMinigamePrizeItem] = []
     #: Cooking ribbons given, by ribbon number.
     ribbons: list[Count] = []
     #: Payouts whose amount the code computes, as the code writes them.

@@ -1,0 +1,340 @@
+# Repositories and exported fields that were renamed after a capture was stored.
+#
+# The archive keeps each capture's data under the names the code of its day
+# used, and it has no second copy, so nothing there is rewritten. Anything that
+# compares a stored capture with another one reads it through this file
+# instead: a repository or a field listed here is the same one under its
+# current name, and a comparison reports it unchanged rather than removed and
+# added.
+#
+# ## [repositories]
+#
+#   OldName = "NewName"     class names, as the export's file names spell them.
+#
+# ## [fields.<CurrentRepositoryName>]
+#
+#   oldKey = "newKey"       exported keys (camelCase), as the JSON spells them.
+#
+# A nested field is addressed by its path from the row: `bonuses[].x3` is `x3`
+# inside each element of the row's `bonuses` list, `extra.x1` is `x1` inside the
+# row's `extra` object. The new side is written as the last segment only.
+#
+# A repository whose rows are of several kinds, one key meaning something else
+# in each, gives each kind its own table:
+#
+#   [fields.SneakingItemRepo."kind=charm"]
+#   x1 = "charmNumber"
+#
+# applies to the rows whose `kind` is `charm` and to no others.
+#
+# ## Adding one
+#
+# Every rename of an exported repository or field is recorded here in the same
+# change. `tests/test_renamed.py` fails when an old name is still a repository,
+# when a new name is not one, or when a name is renamed twice without the first
+# entry being updated -- a chain `A -> B`, `B -> C` is written `A -> C`.
+#
+# WRITTEN BY CODE: no.
+
+[repositories]
+AmberRepo = "SpelunkingAmberRepo"
+AnvilRepo = "AnvilProductionRepo"
+ArenaBonusRepo = "BreedingArenaBonusRepo"
+ArtifactRepo = "SailingArtifactRepo"
+BonusRepo = "StatBonusRepo"
+BubbleRepo = "AlchemyBubbleRepo"
+BuildingRepo = "ConstructionBuildingRepo"
+CaptainBonusRepo = "SailingCaptainBonusRepo"
+ChapterRepo = "SpelunkingChapterRepo"
+ChipRepo = "LabChipRepo"
+CodeGrantRepo = "ItemCodeGrantRepo"
+CogBoostAreaRepo = "ConstructionCogBoostAreaRepo"
+ConstellationRepo = "StarChartConstellationRepo"
+ConstructMasteryRepo = "RiftConstructMasteryRepo"
+CritterRepo = "TrappingCritterRepo"
+DancingCoralRepo = "DancingCoralUpgradeRepo"
+DeathNoteRepo = "DeathNoteMonsterRepo"
+DiscoveryRepo = "SpelunkingDiscoveryRepo"
+DreamChallengeRepo = "EquinoxChallengeRepo"
+DreamUpgradeRepo = "EquinoxUpgradeRepo"
+ElixirRepo = "SpelunkingElixirRepo"
+EnemyTableRepo = "MonsterDropRepo"
+EventShopRepo = "EventShopUpgradeRepo"
+ExoticMarketRepo = "ExoticMarketUpgradeRepo"
+FeatherRepo = "OrionFeatherRepo"
+FishPoolRepo = "FishingPoolRepo"
+FlagRequirementRepo = "ConstructionFlagRequirementRepo"
+FlurboShopRepo = "DungeonFlurboShopRepo"
+GamingSuperbitsRepo = "GamingSuperbitRepo"
+GemShopRepo = "GemShopItemRepo"
+GodInfoRepo = "DivinityGodRepo"
+HarpNotesRepo = "HarpNoteRepo"
+HaulRepo = "SpelunkingHaulRepo"
+InfiniteTerritoryRepo = "BreedingInfiniteTerritoryRepo"
+IslandInfoRepo = "SailingIslandRepo"
+ItemSetRepo = "EquipmentSetMemberRepo"
+ItemUseRepo = "ItemUseOutcomeRepo"
+JadeUpgradeRepo = "JadeEmporiumUpgradeRepo"
+JewelRepo = "LabJewelRepo"
+KeychainBonusRepo = "DungeonKeychainBonusRepo"
+LandRankUpgradeRepo = "FarmingLandRankUpgradeRepo"
+MapDataRepo = "MonsterMapRepo"
+MapPortalsRepo = "MapPortalRepo"
+MarketInfoRepo = "FarmingMarketUpgradeRepo"
+MealRepo = "CookingMealRepo"
+MeasurementRepo = "HoleMeasurementRepo"
+NinjaItemRepo = "SneakingItemRepo"
+NinjaTwinRepo = "SneakingTwinRepo"
+NinjaUpgradeRepo = "SneakingUpgradeRepo"
+OrbletMarketRepo = "OrbletMarketUpgradeRepo"
+PaletteTipRepo = "GamingPaletteTipRepo"
+PetGeneRepo = "BreedingGeneRepo"
+PetRepo = "BreedingPetRepo"
+PetStatRepo = "BreedingPetStatRepo"
+PetUpgradeRepo = "BreedingUpgradeRepo"
+PostOfficeRepo = "PostOfficeOrderRepo"
+PostOfficeUpgradesRepo = "PostOfficeBoxUpgradeRepo"
+PostyNoteRepo = "ResearchPostyNoteRepo"
+PrayerRepo = "WorshipPrayerRepo"
+ReadoutRepo = "TextMarkReadoutRepo"
+RecipeRepo = "AnvilRecipeRepo"
+SedimentRepo = "WellSedimentRepo"
+SeedInfoRepo = "FarmingSeedRepo"
+ShrineRepo = "ConstructionShrineRepo"
+SigilRepo = "AlchemySigilRepo"
+SkillMasteryRepo = "RiftSkillMasteryRepo"
+SkullShopRepo = "SkullShopItemRepo"
+SlabItemSortRepo = "SlabItemOrderRepo"
+SneakMasteryRepo = "SneakingMasteryRepo"
+SourceRepo = "ItemSourceRepo"
+SteamAchieveRepo = "SteamAchievementRewardRepo"
+StickerRepo = "FarmingStickerRepo"
+SubTableRepo = "DropTableSourceRepo"
+SummonUnitRepo = "SummoningUnitRepo"
+SummonUpgradeRepo = "SummoningUpgradeRepo"
+TaskDescriptionRepo = "TaskRepo"
+TaskShopDescRepo = "TaskShopUpgradeRepo"
+TaskUnlocksRepo = "TaskUnlockRepo"
+TerritoryFightRepo = "BreedingTerritoryFightRepo"
+TitanRepo = "CompassTitanRepo"
+TomeRepo = "TomeLineRepo"
+TowerTraitRepo = "WorshipTowerTraitRepo"
+TrapBoxRepo = "TrappingTrapBoxRepo"
+TunnelRepo = "SpelunkingTunnelRepo"
+UpgradeRepo = "SpelunkingUpgradeRepo"
+UpgradeVaultRepo = "VaultUpgradeRepo"
+UsesRepo = "ItemUsageRepo"
+VialLevelRepo = "AlchemyVialLevelRepo"
+VialRepo = "AlchemyVialRepo"
+VipBookRepo = "TalentLibraryVipRepo"
+WeeklyActionRepo = "WeeklyBossActionRepo"
+WeeklyShopRepo = "WeeklyBossShopRepo"
+WorshipRepo = "WorshipTotemRepo"
+ZenithMarketRepo = "ZenithMarketUpgradeRepo"
+
+[fields.AccountWideQuestRepo]
+x1 = "questIndex"
+x2 = "sharesDialogue"
+
+[fields.AlchemySigilRepo]
+x1 = "level2Cost"
+x2 = "level2Bonus"
+x3 = "level3Cost"
+x4 = "level3Bonus"
+x5 = "level4Cost"
+x6 = "level4Bonus"
+
+[fields.BigFishBonusRepo]
+x0 = "maxBonus"
+x1 = "costExponent"
+
+[fields.BreedingGeneRepo]
+x2 = "abilityCooldown"
+
+[fields.BreedingInfiniteTerritoryRepo]
+x1 = "unreadColumn20"
+
+[fields.BubbaUpgradeRepo]
+x0 = "costMultiplier"
+x2 = "unreadColumn5"
+x3 = "unreadColumn6"
+
+[fields.CompanionRepo]
+x1 = "spriteOffsetY"
+x2 = "largeSpriteOffsetY"
+x3 = "spriteOffsetX"
+
+[fields.CompassTitanRepo]
+x5 = "unusedResistance1"
+x6 = "unusedResistance2"
+x7 = "unusedResistance3"
+x8 = "unusedResistance4"
+
+[fields.CompassUpgradeRepo]
+x1 = "unreadColumn6"
+x2 = "mapX"
+x3 = "mapY"
+x4 = "circleShaped"
+x5 = "path"
+
+[fields.DungeonJobRepo]
+x1 = "unreadColumn2"
+
+[fields.DungeonRoomRepo]
+x1 = "nodes"
+x2 = "nodeNeighbours"
+x3 = "nodeNeighbourTypes"
+x4 = "nodeConnectorX"
+x5 = "layout"
+x6 = "monsterSpawn"
+
+[fields.EquinoxUpgradeRepo]
+x1 = "maxLevel"
+x2 = "bonusPerLevel"
+
+[fields.ExoticMarketUpgradeRepo]
+x1 = "costType"
+x2 = "bonusValue"
+x3 = "diminishing"
+x4 = "unreadColumn5"
+
+[fields.FountainUpgradeRepo]
+x1 = "position"
+
+[fields.GamingSuperbitRepo]
+x1 = "costMantissa"
+x2 = "costExponent"
+
+[fields.GamingUpgradeRepo]
+x1 = "unreadColumn1"
+x2 = "unreadColumn2"
+x3 = "unreadColumn3"
+x4 = "unreadColumn4"
+
+[fields.GemShopItemRepo]
+x1 = "purchaseIndex"
+
+[fields.GrimoireUpgradeRepo]
+x1 = "costType"
+x2 = "unreadColumn7"
+x3 = "unreadColumn8"
+
+[fields.JarCollectibleRepo]
+x1 = "unreadValue2"
+
+[fields.LampWishRepo]
+x1 = "baseCost"
+x2 = "costIncrement"
+x3 = "unreadColumn3"
+
+[fields.LegendTalentRepo]
+x3 = "unreadColumn3"
+
+[fields.MainQuestRepo]
+x3 = "blueMarkerFrom"
+
+[fields.OrionFeatherRepo]
+x4 = "bonusPerLevel"
+
+[fields.OrionUpgradeRepo]
+x2 = "bonusPerLevel"
+
+[fields.PoppyUpgradeRepo]
+x2 = "bonusPerLevel"
+
+[fields.PostOfficeOrderRepo]
+"extra.x1" = "boxesPerOrder"
+"extra.x2" = "startingOrders"
+"extra.x3" = "startingRewards"
+"extra.x4" = "deliveriesPerOrder"
+"extra.x5" = "deliveriesPerReward"
+
+[fields.ResearchGridBonusRepo]
+x1 = "maxLevel"
+x2 = "bonusPerLevel"
+x3 = "unreadColumn3"
+x4 = "unreadColumn4"
+
+[fields.RoyalResourceRepo]
+x1 = "mapX"
+x2 = "mapY"
+x3 = "baseCapacity"
+x4 = "resourceType"
+
+[fields.SailingIslandRepo]
+x1 = "cloudsRevealed"
+
+[fields.SneakingItemRepo."kind=charm"]
+x1 = "charmNumber"
+
+[fields.SneakingItemRepo."kind=pristineCharm"]
+x1 = "charmNumber"
+
+[fields.SneakingItemRepo."kind=gemstone"]
+x1 = "particleHue"
+
+[fields.SneakingItemRepo."kind=symbol"]
+x1 = "particleHue"
+x2 = "chanceMultiplier"
+x3 = "unreadColumn5"
+
+[fields.SneakingItemRepo."kind=hand"]
+x1 = "equippedValue"
+
+[fields.SpelunkingChapterRepo]
+"bonuses[].x3" = "artifactBoosted"
+"bonuses[].x5" = "particleHue"
+"bonuses[].x6" = "unreadColumn7"
+
+[fields.SpelunkingHaulRepo]
+x1 = "usesPerRun"
+
+[fields.SpelunkingUpgradeRepo]
+x1 = "unreadColumn5"
+x3 = "maxLevelUnrounded"
+
+[fields.StarChartConstellationRepo]
+x1 = "x"
+x = "y"
+y = "requirementMin"
+x2 = "requirementMax"
+x3 = "playersRequired"
+
+[fields.SteamAchievementRewardRepo]
+x1 = "requirement"
+x2 = "gemDrops"
+x3 = "timeCandyDrops"
+x4 = "timeCandyTier"
+
+[fields.TaskRepo]
+x1 = "levelText"
+x2 = "pointsBase"
+
+[fields.TaskShopUpgradeRepo]
+x1 = "requiresTask"
+x2 = "requiredTask"
+x3 = "requiredTaskCount"
+x4 = "maxLevel"
+x5 = "cost"
+x6 = "levelText"
+x7 = "bonusPerLevel"
+
+[fields.TrappingCritterRepo]
+x1 = "mapNode"
+x2 = "unreadColumn3"
+
+[fields.WorshipTotemRepo]
+x1 = "monsterHpMultiplier"
+x2 = "monsterHue"
+x3 = "totemFrame"
+x4 = "portalX"
+x5 = "portalY"
+x6 = "chargeCost"
+x7 = "efficiencyRequirement"
+x8 = "levelRequirement"
+
+[fields.WorshipTowerTraitRepo]
+x1 = "bonusValue"
+x2 = "bonusStat"
+x3 = "upgradedBonusValue"
+x4 = "upgradedBonusStat"
