@@ -469,14 +469,6 @@ These four tables are stored the other way up from the rest: the table is a list
 
 Why this one is written out rather than found: an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking.
 
-### What does each of Research 45, 46, 48, 49 and 51 hold, and what in the Jelly Operation reads it?
-
-*About `Research`.*
-
-All five arrived with the Jelly Operation, and no rule anywhere in the game reads them. Their neighbours are read: `Research[44]` is the order the `JellyUPG` upgrades are bought in (`CanWeBuyUpg`, `UpgCost`), `Research[47]` the 72 values `RoG_BonusQTY` returns, and `Research[50]` the 40 slot regions `SlotUnlocked` opens, each a start, a width and a height on a grid 18 wide. `[45]` holds 72 names, `Longbone`, `Jawbone`, `Spine` through `Eloquent_Rapier` and `Centurion_Helmet`. `[46]` holds 72 bonus sentences, the first `}x_multiplier_to_Research_EXP_gain_@_Also,_+2_Jelly_Operator_slots!`; that is the same count as `[47]`'s values, which by itself does not say they belong together. `[48]` holds 9 single characters. `[49]` holds 9 lists of offsets -- `0`, `0,1`, `0,18,36`, `0,1,-1,18,-18`, `0,1,18,19`, `0`, a 4 by 4 block, a 13-cell diamond and `0` -- which, read against the grid 18 wide, look like the cells a unit covers. `[51]` holds 9 triples: `0,0,15`, `1,0,13`, `0,2,13`, `0,0,20`, `1,1,15`, `0,0,15`, `3,3,60`, `0,0,40`, `0,0,0`. Nine is the number of cells `MainAtkCD` and `MainAtkDMG` list values for.
-
-Why this one is written out rather than found: an entry is normally named from the rule that reads it, and no rule reads these. The entries holding only numbers are asked about on their own; these hold names, sentences, single characters and comma-joined lists, so nothing asks about them unless it is written here.
-
 ### What takes the Clown off GrasslandaTown, given that nothing on the map does?
 
 *About `GrasslandaTown and zDesertaTown`.*
