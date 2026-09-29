@@ -1,7 +1,8 @@
 """``Module:JellyOperator/data.json``: the Jelly Operator's upgrades, obstructions and cells.
 
 - **Upgrades** (`JellyUpgradeRepo`, `JellyRulesRepo`): every upgrade in the
-  buying order, each needing the one before it. The Research level it needs,
+  buying order, each needing the one before it; ``row`` is its ``JellyUPG``
+  row, which names its picture (``JellyUpg<row>``). The Research level it needs,
   the bonus per level, the price of its first level and the growth per level
   (the game's ``UpgCost``, before the Lower Cholesterol discount), and every
   level's price summed where the levels stop (``costToMax``, none past 998,
@@ -13,11 +14,11 @@
   among the first *L*; each level of its table names the fever it adds. A
   ``{`` in a fever's effect is one the screen fills with nothing.
 - **Obstructions** (`JellyObstructionRepo`, `JellyRulesRepo`): in the fight
-  order, with HP, the seconds an operation lasts, the seconds between kills
+  order (obstruction ``number`` is drawn as ``JellyOp<number - 1>``), with HP, the seconds an operation lasts, the seconds between kills
   once Critical Condition starts, and the bonus text filled as the bonus
   screen fills it. ``Nothing_yet...`` is no bonus: ``bonus`` is none.
 - **Cells** (`JellyCellRepo`, `JellyRulesRepo`, `JellyUpgradeRepo`): the cells a
-  player can own, with the Cultivation upgrade that offers each, its slots,
+  player can own, by the game's index (their picture is ``JellyUnit<index>``), with the Cultivation upgrade that offers each, its slots,
   base damage, seconds between attacks and base DPS (the cell screen's
   ``DMG * 60 / MainAtkCD``).
 - **Cell levels** (`JellyRulesRepo`): the EXP to leave each level and the EXP
@@ -226,6 +227,7 @@ def cell_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
         row = offered.get(name)
         rows.append(
             {
+                "index": int(cell.index),
                 "name": name,
                 "upgrade": said(upgrades[row].name) if row is not None else None,
                 "slots": cell.size,
