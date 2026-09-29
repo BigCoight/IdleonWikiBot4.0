@@ -155,6 +155,12 @@ def check_render(texts: dict[str, str]) -> None:
         cats = [c["*"] for c in got["parse"]["categories"]]
         bad = [w for w in ('class="error"', "scribunto-error", "BAD NUMBER", "1 in INF")
                if w in html]
+        # Braces left in the text, outside the code the pages show on purpose.
+        plain = re.sub(r"<(pre|code)[ >].*?</(pre|code)>", "", html, flags=re.S)
+        # A heading such as `{{ItemTable}}` puts its name in the contents list
+        # and in attributes; strip the tags, then those names.
+        plain = re.sub(r"\{\{\w+\}\}", "", re.sub(r"<[^>]+>", "", plain))
+        bad += [w for w in ("{{", "}}", "|*}}") if w in plain]
         print(f"{page}: {len(html):,} bytes rendered, categories {cats}, errors {bad}")
         if bad or cats:
             fail(f"{page}: render problems {bad} {cats}")

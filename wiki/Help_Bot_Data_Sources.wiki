@@ -30,7 +30,7 @@ An item with several sources has several calls. The page [[1 HR Time Candy]] has
 |-
 | <code>Source</code> || Yes || Where the item comes from, in words. For example <code>Gem Shop</code> or <code>Choppin-Alien Tree</code>.
 |-
-| <code>Link</code> || Yes || The page that explains the source. Write only what goes inside a link. For example <code>Events/Easter</code>. To land on a section, write <code>Arcade#Copper-0{{!}}Arcade</code>.
+| <code>Link</code> || Yes || The page that explains the source. Write only what goes inside a link. For example <code>Events/Easter</code>. To land on a section, write <code><nowiki>Arcade#Copper-0{{!}}Arcade</nowiki></code>.
 |-
 | <code>SpecialText</code> || No || A few words that tell this source from another on the same page. For example a link to the tree.
 |-
@@ -46,7 +46,7 @@ An item with several sources has several calls. The page [[1 HR Time Candy]] has
 Always write <code>Source</code> and <code>Link</code>. They are not taken from the page name. The page name is the item, so a call without them would say the item comes from itself.
 
 == Rules for the values ==
-* '''Write a pipe as <code>{{!}}</code>.''' A plain <code>|</code> ends the parameter. If you write <code>Link=Events/Falloween|Falloween Treat</code>, the label is lost with no warning. Write <code>Link=Events/Falloween{{!}}Falloween Treat</code>.
+* '''Write a pipe as <code><nowiki>{{!}}</nowiki></code>.''' A plain <code>|</code> ends the parameter. Use <code><nowiki>{{!}}</nowiki></code> only for a pipe that belongs to the value, such as the pipe in a link. Do not use it between the parts of a template call inside a value. If you write <code>Link=Events/Falloween|Falloween Treat</code>, the label is lost with no warning. Write <code><nowiki>Link=Events/Falloween{{!}}Falloween Treat</nowiki></code>.
 * '''Leave out <code>Chance</code> if nobody has measured it.''' The cell then shows a dash. A dash says less than a guess would, and that is better. A chance of zero also shows a dash.
 * '''Write <code>Chance</code> as a plain number.''' Write <code>0.05</code>, or <code>4e-7</code> for a very small chance. The table turns it into words. Do not write ''1 in 20''.
 * '''<code>Source</code> is matched by its words.''' <code>Mining-Copper Vein</code> matches <code>Mining Copper</code>. Two labels that share only one short word do not match.

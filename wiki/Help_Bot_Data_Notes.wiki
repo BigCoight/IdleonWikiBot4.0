@@ -13,6 +13,7 @@
 * Write the row's name as the game spells it. Keep the apostrophes. The tables match on that name.
 * A <code>|</code> inside a link such as <code><nowiki>[[Page|label]]</nowiki></code> is fine. Links and templates are kept whole.
 * A note is wikitext. Links, italics and <code><nowiki>{{Tooltip|...}}</nowiki></code> all work.
+* A template call inside a note keeps its own pipes. Write <code><nowiki>display=Req{{Tooltip|text|*}}</nowiki></code>. Do not write <code><nowiki>{{Tooltip{{!}}text{{!}}*}}</nowiki></code>. That is read as one template name, no call is made, and the text and <code><nowiki>|*}}</nowiki></code> print on the page.
 * Do not use a note to fix a wrong number. See [[Help:Bot Data#A value looks wrong|A value looks wrong]].
 
 == The three kinds of note ==
