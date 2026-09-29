@@ -12,7 +12,8 @@
 --                 dust, cost of the first level, growth, cost to max, most levels
 -- p.drops         one world's fighting monsters and what each drops in Tempest
 --                 Form (world=Blunder Hills ...), by coins as the game keys them;
---                 also= names monsters on no map (bosses) the page shows there
+--                 also= names monsters on no map (bosses) the page shows there,
+--                 except= monsters the page leaves out
 -- p.medallion     the medallion's chance on one world's maps
 
 local data = mw.loadJsonData('Module:WindWalker/data.json')
@@ -117,8 +118,14 @@ local function gear(one)
 end
 
 function p.drops(frame)
+    local skip = {}
+    for name in mw.text.gsplit(frame.args['except'] or '', ',', true) do
+        if mw.text.trim(name) ~= '' then skip[mw.text.trim(name)] = true end
+    end
     local monsters = {}
-    for _, one in ipairs(monstersOf(frame.args.world)) do monsters[#monsters + 1] = one end
+    for _, one in ipairs(monstersOf(frame.args.world)) do
+        if not skip[one.name] then monsters[#monsters + 1] = one end
+    end
     -- The game places a boss on no map: the page names those it shows here.
     local also = {}
     for name in mw.text.gsplit(frame.args.also or '', ',', true) do
