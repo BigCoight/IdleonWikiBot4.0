@@ -84,6 +84,7 @@ from idleonwikibot.core.wiki.subjects import (
     zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
+from idleonwikibot.core.wiki.subjects.events import page as events_page
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.subjects.spelunking import page as spelunking_page
 
@@ -172,6 +173,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     alchemy.alchemy_data,
     windwalker.windwalker_data,
     area.area_data,
+    events_page.events_data,
 )
 
 

@@ -20,6 +20,13 @@ branches -- into every box.
 A box whose contents are a monster rather than an item names it in another
 attribute and is not read here; a box whose function holds no outcome for its
 trigger is recorded with none, rather than left out.
+
+**A box's counter** is the account slot its statements raise by one each time
+one is opened -- ``OptionsListAccount[25]``, which the box's own dialogue calls
+"boxes opened". A test of that slot in an outcome's path reads the count *after*
+the raise when the raise comes before the roll, so ``400<=slot`` is the 400th
+box. ``counter`` records the slot and whether it is raised before the roll; a
+box whose statements raise no slot by one, or more than one, has none.
 """
 
 from __future__ import annotations
@@ -29,9 +36,11 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
+    account_slot,
     behaviour_prototype,
     literal,
     matches,
+    raised_by,
     strings_equal_to,
     text_of,
 )
@@ -70,8 +79,44 @@ def read_event_boxes(root: Node, source: bytes) -> Record:
             raise FactNotFound(f"{box} calls {method}, which {INVENTORY} does not define")
         statements = tested_statements(body, source, TRIGGER, trigger)
         leaves = RollReader(source, {TRIGGER: trigger}).leaves_of(statements)
-        found.append({"box": box, "trigger": trigger, "opens_with": method, "outcomes": leaves})
+        found.append(
+            {
+                "box": box,
+                "trigger": trigger,
+                "opens_with": method,
+                "counter": _counter(statements, source, leaves),
+                "outcomes": leaves,
+            }
+        )
     return {"boxes": found}
+
+
+def _counter(
+    statements: list[Node], source: bytes, leaves: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    """``{"slot", "before_roll"}`` for the one slot the statements raise by one.
+
+    The roll is the first draw the leaves' ranges read, where the roll reader
+    recorded it; a box opening also calls the random functions to scatter what
+    it spawns, and those are not the roll. None where no slot is raised by one,
+    or where two different slots are.
+    """
+    raised: dict[int, int] = {}
+    for statement in statements:
+        for found in matches(statement, "((assignment_expression left: (_) @slot right: (_) @value) @at)"):
+            slot = account_slot(found["slot"], source)
+            if slot is not None and raised_by(found["value"], slot, source) == 1:
+                raised.setdefault(slot, found["at"].start_byte)
+    if len(raised) != 1:
+        return None
+    draws = [
+        span["draw"]["at"]
+        for leaf in leaves
+        for span in leaf.get("ranges", [])
+        if span.get("draw") and "at" in span["draw"]
+    ]
+    slot, at = next(iter(raised.items()))
+    return {"slot": slot, "before_roll": not draws or at < min(draws)}
 
 
 def _boxes(prototype: Node, source: bytes) -> list[tuple[str, str, str]]:

@@ -312,6 +312,10 @@
   "title": "Module:DungeonItems"
  },
  {
+  "file": "Module_Events.lua",
+  "title": "Module:Events"
+ },
+ {
   "file": "Module_Equinox.lua",
   "title": "Module:Equinox"
  },

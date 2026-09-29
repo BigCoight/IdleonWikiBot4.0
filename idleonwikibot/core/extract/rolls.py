@@ -50,6 +50,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract.account_tests import account_setting, account_test
 from idleonwikibot.core.extract.code_literals import (
     account_slot,
     literal,
@@ -93,6 +94,8 @@ class Path:
     times: Any = None
     #: The account slot the outcome raises, where it is one.
     slot: int | None = None
+    #: Account slots the path sets to a literal: ``{"slot", "value"}``.
+    settings: list[dict[str, Any]] = field(default_factory=list)
 
     def fork(self, *added: dict[str, Any]) -> Path:
         return Path(
@@ -106,6 +109,7 @@ class Path:
             self.spawns,
             self.times,
             self.slot,
+            list(self.settings),
         )
 
 
@@ -146,7 +150,13 @@ class RollReader:
             for path in self._run(steps, Path())
             if path.item is not None or path.monster is not None or path.slot is not None
         ]
-        return _merged(leaves)
+        merged = _merged(leaves)
+        for leaf in merged:
+            # Read once the tests that decide nothing are merged away, so a
+            # leaf's structured tests are exactly its remaining states'.
+            tests = leaf.pop("tests_by_state")
+            leaf["account_tests"] = [tests[state] for state in leaf["states"] if state in tests]
+        return merged
 
     # ------------------------------------------------------------------
     # Statements and expressions, as one list of steps
@@ -274,6 +284,10 @@ class RollReader:
         if slot is not None and path.item is None:
             path.slot = slot
             path.quantity = self._raised(value, slot, path)
+            return self._run(rest, path)
+        setting = account_setting(target, value, self.source)
+        if setting is not None:
+            path.settings.append(setting)
             return self._run(rest, path)
         if self.uses and name.startswith(DRAW) and name != DRAW:
             # ``DummyNumber5``: a second attribute an item's use computes an
@@ -485,7 +499,11 @@ class RollReader:
                     "chance": chance if holds else 1 - chance,
                 }
         text = text_of(node, self.source)
-        return {"state": text if holds else f"!({text})"}
+        found: dict[str, Any] = {"state": text if holds else f"!({text})"}
+        test = account_test(node, self.source, holds)
+        if test is not None:
+            found["account_test"] = test
+        return found
 
     def _pick_chance(self, left: Node, operator: str, right: Node) -> float | None:
         """The chance a comparison of a literal with a random call holds."""
@@ -625,6 +643,7 @@ class RollReader:
         ranges: dict[str, dict[str, Any]] = {}
         picks: list[dict[str, Any]] = []
         states: list[str] = []
+        tests: dict[str, dict[str, Any]] = {}
         for condition in path.conditions:
             if "draw" in condition:
                 draw = condition["draw"] or {}
@@ -640,6 +659,8 @@ class RollReader:
                 picks.append(condition)
             elif condition["state"] not in states:
                 states.append(condition["state"])
+                if "account_test" in condition:
+                    tests[condition["state"]] = condition["account_test"]
         chance: float | None = 1.0
         for span in ranges.values():
             share = _share(span)
@@ -654,8 +675,10 @@ class RollReader:
             "ranges": list(ranges.values()),
             "picks": [pick["pick"] for pick in picks],
             "states": states,
+            "tests_by_state": tests,
             "chance": chance,
             "effects": path.effects,
+            "account_settings": path.settings,
             **({"times": path.times, "slot": path.slot} if self.uses else {}),
         }
 
@@ -838,6 +861,7 @@ def _key(leaf: dict[str, Any], states: list[str], extra: str | None = None) -> s
             leaf["ranges"],
             sorted(leaf["picks"]),
             leaf["effects"],
+            leaf["account_settings"],
             leaf.get("times"),
             leaf.get("slot"),
             shown,
