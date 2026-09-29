@@ -9,7 +9,7 @@
 | **Size** | **M** |
 | **Status** | **Ready.** The brief's three questions (titles and layout, editing `Help:Editing`, where a wrong value is reported) are asked in the worker's question round. |
 
-**Why this model.** Sonnet 5.5: writing help pages from live template sources, with every parameter checked by script and every example rendered, is well-specified work whose checks catch its errors. Opus is kept for tasks that trace values through compiled game code.
+**Why this model.** Sonnet 5.5: strongest on multistep agentic work in a real repository and half Opus 5.5's price; help pages built from live template sources, with every parameter checked by script and every example rendered, are well specified and their checks catch errors. Anthropic keeps Opus for the hardest long-horizon work, which this is not. Its known lean on knowledge work, answering from its own knowledge where a lookup serves better, is countered by the CHECK paragraph.
 
 **Why this effort.** `high`: on Sonnet, the extra effort goes to reading every live template in full and checking each documented parameter against it.
 
@@ -104,6 +104,15 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      worktree. **Never merge your branch into `main`** or any other
      branch: the architect does that. Commit, report, stop.
    - **Never push.**
+
+CHECK, DON'T RECALL. Every specific you state is read from its source in this
+session, even when you feel confident: the live page or template through
+api.php, the repository, the code, the test output. Nothing is written from
+memory or from what a page is likely to say. When you change code that can be
+run, built or type-checked, run a real check that exercises the change before
+reporting it done: the project's tests, the type-checker, or the changed
+command itself. A syntax-only check, or a check that failed to start, does not
+count; if no real check can run here, say which one did not run and why.
 
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new

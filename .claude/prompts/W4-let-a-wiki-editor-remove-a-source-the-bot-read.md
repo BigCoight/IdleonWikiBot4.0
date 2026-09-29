@@ -9,7 +9,7 @@
 | **Size** | **M** |
 | **Status** | ⏸️ **Parked by the maintainer.** Dispatch only when the maintainer lifts it. |
 
-**Why this model.** Sonnet 5.5: the design is written in the brief (a `Remove=yes` flag, the matching `same_source()` already does, a declaration change and a scripted refill), and the refusals are tested; the judgement left is two presentation questions for the maintainer.
+**Why this model.** Sonnet 5.5: strongest on multistep agentic coding in a real repository and half Opus 5.5's price; the design is written in the brief (a `Remove=yes` flag, the matching `same_source()` already does, a declaration change and a scripted refill) and its refusals are tested. `medium` is Anthropic's starting point for agentic coding on this model; the CHECK paragraph covers the verification it can skip at lower effort.
 
 **Why this effort.** `medium`: the mechanics are known and scripted; the row counts before and after are the check.
 
@@ -104,6 +104,15 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      worktree. **Never merge your branch into `main`** or any other
      branch: the architect does that. Commit, report, stop.
    - **Never push.**
+
+CHECK, DON'T RECALL. Every specific you state is read from its source in this
+session, even when you feel confident: the live page or template through
+api.php, the repository, the code, the test output. Nothing is written from
+memory or from what a page is likely to say. When you change code that can be
+run, built or type-checked, run a real check that exercises the change before
+reporting it done: the project's tests, the type-checker, or the changed
+command itself. A syntax-only check, or a check that failed to start, does not
+count; if no real check can run here, say which one did not run and why.
 
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new
