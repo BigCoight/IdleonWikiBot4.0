@@ -62,11 +62,17 @@ function p.compass(frame)
     for _, one in ipairs(data.compass) do
         if tabOf(one) == wanted then
             -- The upgrades' pictures are embargoed (IdleOn:Embargoes/Wind Walker):
-            -- only those editors have uploaded are drawn, and none for the
-            -- abominations.
-            local file = mw.title.new('File:Compass ' .. one.name .. '.png')
-            local picture = (wanted ~= 'Abomination' and file and file.file.exists) and
-                ('[[File:Compass ' .. one.name .. '.png|link=]]<br>') or ''
+            -- the wiki holds those editors have uploaded, and none for the
+            -- abominations. Editors have uploaded every upgrade the game draws
+            -- with its own picture (index below 106); one it draws with a
+            -- shared picture (CompassIconz) is checked, within the page's
+            -- budget of expensive calls.
+            local shown = wanted ~= 'Abomination'
+            if shown and one.index >= 106 then
+                local file = mw.title.new('File:Compass ' .. one.name .. '.png')
+                shown = file ~= nil and file.file.exists
+            end
+            local picture = shown and ('[[File:Compass ' .. one.name .. '.png|link=]]<br>') or ''
             local cost = dust(one.dust) .. "<br>'''Base Cost: '''" .. T.amount(one.cost) ..
                 "<br>'''Increment: '''" .. string.format('%.10g', one.growth) .. 'x' ..
                 "<br>'''Total Cost: '''" .. T.amount(one.costToMax)
