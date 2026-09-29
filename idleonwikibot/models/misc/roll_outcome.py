@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Any
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.enums.slot_comparison import SlotComparison
 from idleonwikibot.models.types import Count, Numeric
 
 
@@ -32,7 +33,7 @@ class AccountTest(Model):
 
     #: The slot of ``OptionsListAccount``.
     slot: Count
-    comparison: Literal["<", "<=", ">", ">=", "==", "!="]
+    comparison: SlotComparison
     value: Numeric
 
 

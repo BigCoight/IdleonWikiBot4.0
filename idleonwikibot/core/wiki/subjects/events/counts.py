@@ -28,18 +28,19 @@ def of_test(test: AccountTest) -> list[Span]:
             which no count can meet and which the game never writes.
     """
     value = float(test.value)
-    if test.comparison == ">=":
+    comparison = str(test.comparison)
+    if comparison == ">=":
         return _clamped([(math.ceil(value), None)])
-    if test.comparison == ">":
+    if comparison == ">":
         return _clamped([(math.floor(value) + 1, None)])
-    if test.comparison == "<":
+    if comparison == "<":
         return _clamped([(1, math.ceil(value))])
-    if test.comparison == "<=":
+    if comparison == "<=":
         return _clamped([(1, math.floor(value) + 1)])
     if not value.is_integer():
-        raise ValueError(f"a count compared {test.comparison} {test.value}")
+        raise ValueError(f"a count compared {comparison} {test.value}")
     whole = int(value)
-    if test.comparison == "==":
+    if comparison == "==":
         return _clamped([(whole, whole + 1)])
     return _clamped([(1, whole), (whole + 1, None)])
 

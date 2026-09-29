@@ -16,6 +16,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.events import counts
 from idleonwikibot.core.wiki.subjects.events import page as events
 from idleonwikibot.core.wiki.subjects.events.boxes import box_table
+from idleonwikibot.models.enums.slot_comparison import SlotComparison
 from idleonwikibot.models.misc.roll_outcome import AccountTest
 from idleonwikibot.repos.version import Version
 
@@ -43,7 +44,7 @@ def test_every_prize_slot_the_editions_pay_has_a_name() -> None:
 
 
 def on_counter(comparison: str, value: float) -> AccountTest:
-    return AccountTest(slot=25, comparison=comparison, value=value)  # type: ignore[arg-type]
+    return AccountTest(slot=25, comparison=SlotComparison(comparison), value=value)
 
 
 def test_a_count_band_is_whole_boxes_from_the_first() -> None:

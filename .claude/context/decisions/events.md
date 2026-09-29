@@ -98,3 +98,35 @@ Feather", `File:Valenslime Card.png` (the wiki's picture is
 `Valentslime_Card.png`), and eight missing pictures (Bejeweled Ladle, Boat
 Discount, Dough Roller, Elegant Ribbons, Fishmaxxing, Fudd Hat, Singed Nametag,
 Skeleton Key) plus `File:Storage Chest.png`. No article was edited.
+
+**466. The event pages are migrated (the maintainer's go, 2026-09-30: "update
+all live event pages").** Cropfall created: `Events/Cropfall` (revision 98786),
+`/2025` (98785), `/2026` (98784). Seven events split by
+`.claude/scratch/w3_migrate.py`, each edition's section moved word for word to
+`Events/<Event>/<Year>`, subpages written before the hub, the hub guarded by
+the revision read (Giftmas 92042, Anniversary 93121, Summer Break 89008,
+Valenslimes Day 92614, Goldrush 92812, Easter 81474, Falloween 81475):
+28 subpages and 7 hubs, revisions 98787 to 98814. `Events` (83102 -> new)
+gains a Cropfall link. Every page read back equal and renders with no error,
+`<BAD NUMBER>` or `1 in INF`; 988 table rows drawn. Spring Splendor, iOS
+Release, Idle Skilling Crossover and `Events/Shop` are unchanged (456, 463).
+
+**467. A datarow goes to the edition it names, and stays on the hub
+otherwise.** Its `Source=` names the edition (`Giftmas 2025`, `Valentslimes Day
+2023`, `4th Anniversary Event`), or else its link text (`3rd Anniversary Event
+Boxes`); its `Link=` then points at the subpage. A datarow naming no edition
+(`Summer Break Event` 52, `Easter Event` 13, `Falloween Event` 28,
+`Valentslimes Day` 12) stays on the hub with its link on the hub's title,
+rather than be assigned to an edition by guess; the Valenslimes ones move off
+the redirect onto `Events/Valenslimes Day`. 345 datarows before and after.
+Stored: 371 `ExtraSourceData` rows on `Events` pages; two datarow lines are
+exact duplicates on the wiki (Farmer Brimest, Anniversary 2025; Summer Shell,
+Summer Break) and are stored once. `Events/Spring Splendor`, not edited, stores
+3 of its 35 calls (last saved 2025-02-12); a null edit would re-store them.
+
+**468. Generated tables added where the page had none**: the Anniversary Box
+(2026), the Choco Box (Valenslimes Day 2026) and the Edible Coin (Goldrush
+2026) after the shop; Summer Break 2025's Buried Treasure prizes, labelled as
+drawn from version 1.00; and a new `Events/Summer Break/2026` with the v1.19
+changelog's event lines quoted, its prizes, shop, cooler, Golden Oyster and
+Skeleton Key. Each toggle opens expanded on its subpage (`collapsed=`).
