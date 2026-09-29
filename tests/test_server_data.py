@@ -125,6 +125,9 @@ def test_server_variables_are_a_repository_keyed_by_name(tmp_path: Path) -> None
     assert found.get("A_MineHP").value == 1.01
     assert found.get("GameVERSION").value == 141
     assert found.get("GameVERSION").taken == "2026-09-28T23:20:33Z"
+    # `Test` is a real key on the server, not padding, and stays in the keyed view.
+    assert found.get("Test") is not None
+    assert len(found.by_key) == 78
 
 
 def test_the_shop_rows_are_the_three_columns_zipped(tmp_path: Path) -> None:

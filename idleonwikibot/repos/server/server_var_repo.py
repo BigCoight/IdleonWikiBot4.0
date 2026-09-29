@@ -29,3 +29,11 @@ class ServerVarRepo(Repository[ServerVar]):
                 self.version.problem(f"{VARS} {name}: {error}")
                 continue
             self.add(name, row)
+
+    def is_placeholder(self, key: str, value: ServerVar) -> bool:
+        """Never. A name is the server's own key, and ``Test`` is one of them.
+
+        The shared rule reads ``Test`` as padding and drops it from the keyed
+        view; here it is a variable the server holds like any other.
+        """
+        return False
