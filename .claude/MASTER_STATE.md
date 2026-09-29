@@ -75,7 +75,7 @@ is always the current series. When this series is retired it becomes B.
 
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2 | [Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots](tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | [dispatch](prompts/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | **Opus** | **medium** + `ultrathink` | L | — **READY.** `1.21/logic/_rules.json` holds **1,499 rules**; deciphering the same build today gives **1,678** — 112's chained dispatch and 115's hundred whole functions are both absent, and its `engine-namespace` residue reads 5 against the corpus's 28. **Anything reading a saved corpus is reading an extractor that no longer exists.** Plus **61 of 713 files are over the 400-line cap**, six past 1,300 and accounting for 9,099 lines — take the six, then judge the rest. **Plus the renderer dropping the parentheses round an assignment used as an expression** — `if null == r = temp = e = 0:`, 6 lines in one rule and 271 across 40 side-effect functions. **Plus proposed names for Jelly's save slots** — `save.Research[16]`, `[17]`, `[18]` and `[7][9..14]`, each read by `JellyOperation` rules, from Task 1's residue. **Plus 21 text fields the bonus sweep refuses**, from Task 6's residue | `core/logic/`, `idleonwikibot/` |
+| 2 | [Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots](tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | [dispatch](prompts/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | **Sonnet 5.5** | **medium** + `ultrathink` | L | — **READY.** `1.21/logic/_rules.json` holds **1,499 rules**; deciphering the same build today gives **1,678** — 112's chained dispatch and 115's hundred whole functions are both absent, and its `engine-namespace` residue reads 5 against the corpus's 28. **Anything reading a saved corpus is reading an extractor that no longer exists.** Plus **61 of 713 files are over the 400-line cap**, six past 1,300 and accounting for 9,099 lines — take the six, then judge the rest. **Plus the renderer dropping the parentheses round an assignment used as an expression** — `if null == r = temp = e = 0:`, 6 lines in one rule and 271 across 40 side-effect functions. **Plus proposed names for Jelly's save slots** — `save.Research[16]`, `[17]`, `[18]` and `[7][9..14]`, each read by `JellyOperation` rules, from Task 1's residue. **Plus 21 text fields the bonus sweep refuses**, from Task 6's residue | `core/logic/`, `idleonwikibot/` |
 | 3 | [Fix the checks the item-templates branch shipped red](tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md) | [dispatch](prompts/03-fix-the-checks-the-item-templates-branch-shipped-red.md) | **Sonnet 5.5** | **medium** | S | — **The wiki agent's.** **The NPC placement failures are fixed** (`dc96ce6`, merged at `32063b3`). Left, re-measured 2026-09-28: `ruff` 1, `mypy` 80 in 7 files; one real defect, `item_page.py:139`, a `Match` bound to a name typed as a tuple. `pytest`'s one failure, `test_wiki_titles` on W1's `Template:CompanionTable/price`, waits on the maintainer's rename go. | `core/wiki/item_page.py`, `scratch/` |
 | 4 | [The coverage loops](tasks/04-port-gap.md) | [dispatch](prompts/04-port-gap.md) | **Opus** | **high** | L | ⏸️ **blocked on the developer** — 130/159 ported; **24 of the 29 outstanding read a ragged index nobody has named**, and the logic cannot name them. Its unblocked halves moved to A47 | `repos/`, `models/`, `overrides/` |
 | 8 | [Name every repository for its game system, then document everything a user touches](tasks/08-name-repositories-for-their-system-and-document-everything-a-user-touches.md) | [dispatch](prompts/08-name-repositories-for-their-system-and-document-everything-a-user-touches.md) | **Opus** | **medium** + `ultrathink` | L | — **Merged 2026-09-29 (`d71495b`); two of its tests fail on `main`, a follow-up is out.** 94 repositories and 90 models renamed, 123 `x<n>` columns named (89 proven, 28 marked unread), `renamed.toml` keeps the changelog continuous, and the manual is written. Left: `test_docs` (`commands.md` carries a checkout's absolute path from `server fetch`'s help, `core/cli/server.py:71`) and `test_export_differences` (about 10 declarations still under old `x<n>` names). **Plus, from the maintainer: `export` does not clear `repo/`, `list/` and `ts/`**, so 90 renamed models survived under their old names in `exported/1.22/`; it must replace, not merge | `repos/`, `models/`, `README.md`, `docs/` |
@@ -642,9 +642,20 @@ dispatch at `medium` and make `ultrathink` the prompt's first line. To make a
 worker think less, lower its effort; a "think less" instruction is the weaker
 lever.
 
-**Opus at `low` before Sonnet.** A cheaper model is tried only after the stronger
-one at lower effort. Sonnet 5 is half Opus 5.5's price per token; Task 3 measures
-whether Opus 5.5 at `low` costs less per finished task.
+**Sonnet 5.5 or Opus 5.5.** Sonnet 5.5 is strongest on multistep coding in a real repository at half
+Opus 5.5's price per token; start it at `medium`. Opus stays for long-horizon judgement that runs
+through the whole task, not only its first turn. **A Sonnet prompt carries this paragraph before
+SCOPE**, because at lower effort Sonnet can report a change done without a real check:
+
+```
+CHECK, DON'T RECALL. Every specific you state is read from its source in this
+session, even when you feel confident: the code, the tool output, the test
+output. When you change code that can be run, built or type-checked, run a
+real check that exercises the change before reporting it done: the project's
+tests, `ruff`, `mypy`. A syntax-only check, or a check that failed to start,
+does not count; if no real check can run here, say which one did not run and
+why.
+```
 
 To fill the template by hand, fill the two bracketed fields — task number and
 title, and task file. Where the dispatch sets `ultrathink`, it is the first line.

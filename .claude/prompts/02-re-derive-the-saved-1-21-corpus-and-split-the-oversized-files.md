@@ -4,12 +4,12 @@
 | --- | --- |
 | **Task** | 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots |
 | **Brief** | [`.claude/tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md`](../tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) |
-| **Model** | **Opus** |
+| **Model** | **Sonnet 5.5** |
 | **Effort** | **`medium`**, with `ultrathink` as the prompt's first line — `/effort medium` |
 | **Size** | **L** |
 | **Status** | **Ready.** Take a worktree; run the suite in the main checkout, where the archive is. |
 
-**Why this model.** Two of the three parts are judgement: which readers still take a saved `_rules.json` on trust, and where six files past 1,300 lines split along what they already group. The third changes rendered text across the corpus, where a wrong fold is a line that reads well and says something the game does not do.
+**Why this model.** Sonnet 5.5 is strongest on multistep agentic coding in a real repository, at half Opus 5.5's price per token, and every part here ends in a mechanical check: generated artefacts byte-identical across a split, `AddChatMessage` as the renderer's regression test, the corpus re-derived to a known count, `gather(...).unclassified` empty. The judgement — the reader inventory, the split boundaries, which Jelly save slots a rule settles — is front-loaded into the question round. Its known weakness, reporting a change done without a real check, is what the CHECK paragraph below is for.
 
 **Why this effort.** The judgement is front-loaded — the reader inventory and the split boundaries are decided in the question round — and what follows is mechanical, checked by byte-identical artefacts. So `medium` for the session and `ultrathink` for the first turn. **Size L**, up from M: it absorbed a third residue, and six splits with a verdict on 55 more is more than a session.
 
@@ -96,6 +96,14 @@ BRIEF: .claude/tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-
      merge your branch into `main`** or any other branch: the architect does
      that. Commit, report, stop.
    - **Never push. Never upload. Never merge a red branch.**
+
+CHECK, DON'T RECALL. Every specific you state is read from its source in this
+session, even when you feel confident: the code, the tool output, the test
+output. When you change code that can be run, built or type-checked, run a
+real check that exercises the change before reporting it done: the project's
+tests, `ruff`, `mypy`. A syntax-only check, or a check that failed to start,
+does not count; if no real check can run here, say which one did not run and
+why.
 
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new
