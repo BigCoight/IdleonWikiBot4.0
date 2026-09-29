@@ -79,6 +79,5 @@ out, except the aliases `name`, `color`, `number` and the unnamed `2` of
 `NPCQuestTable`. 40 templates were compared with no difference on 2026-09-29.
 
 **478. Numbers are explained for hand-written tables only.** The generated
-tables already use `{{Numdisplay}}` and `{{Chancedisplay}}`. The page says a
-number in a note is plain text, and gives no rule for it, because nothing in
-the guide states one.
+tables already use `{{Numdisplay}}` and `{{Chancedisplay}}`. The pages give no
+rule for a number inside a note, because nothing in the guide states one.
