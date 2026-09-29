@@ -1,6 +1,6 @@
-# Task W11 — Draw the Area templates from game data, and map World 7's missing areas
+# Task W11 — Draw the Area templates, the world maps and the Star Signs map from game data
 
-**Model:** Opus · **Size:** L · **Touches:** `Template:Area*`, `Module:Area*`, the Worlds page, `core/wiki/subjects/`, the world map images
+**Model:** Opus · **Size:** L · **Touches:** `Template:Area*`, `Module:Area*`, the Worlds page, `core/wiki/subjects/`, the world map images, Star Signs and its images
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
 
@@ -88,3 +88,61 @@ Hall and Dreadnaught Chamber. The slots `uAquaA13`, `uAquaA14` (`Unused`) and
 - The 11 World 7 areas are on the map, numbered or labelled as the others are.
 - No module reads a raw section; no hand-typed position is left in a module.
 - Each world image regenerates to the same bytes from the same build.
+
+## Part B: the Star Signs constellation map (was W12)
+
+Merged into W11 on 2026-09-29: both read a game screen's drawing code and
+draw its map from data. The finding and the technique chosen for the world
+maps serve the star chart too.
+
+### What and why
+
+The maintainer's request, as given:
+
+> On Star Signs (https://idleon.wiki/wiki/Star_Signs), automatically generate
+> images using game assets and data to label each constellation location,
+> similar to how Claude generated the Sailing islands image previously.
+> Potentially explore using SVGs and canvas to dynamically provide data to form
+> the image so that it's easier to update with new content in the future,
+> instead of having to regenerate the images in their entirety.
+
+**The pattern is W7's Sailing map**: `wiki-sailing-map` draws the map as the
+game's screen does, from the screen's assets and the repositories' positions,
+and gives the same bytes on every run. The images are uploaded with
+`wiki-files`, with the maintainer's go.
+
+### What there is, measured 2026-09-29
+
+- `Star Signs`: 9,344 bytes, 11 file links, 3 `#invoke` calls, no typed table.
+- Repositories: `StarSignRepo`, `StarChartConstellationRepo`. Task 8 corrected
+  the constellation's columns: `x1 -> x`, `x -> y`, `y -> requirementMin`.
+
+### What to build
+
+1. **Find how the game draws its star chart**: the background, where each
+   constellation sits, and the labels. Read it from the drawing code, as W7
+   did.
+2. **Two forms to compare**, and then the maintainer chooses:
+   - **a generated image**, W7's way;
+   - **a drawn-in-page map**: the background image once, with an SVG overlay
+     whose points and labels come from a data page, drawn by a module, as
+     `Module:AreaMapDisplay` does for areas. A new constellation then needs
+     only a data refresh. Measure what MediaWiki allows: inline SVG in
+     wikitext is limited, and the module may have to emit an `<svg>` through
+     an extension tag, or position HTML labels over an image. Say which works
+     on this wiki, shown on the sandbox.
+3. Every position and label comes through a repository. Data no repository
+   holds goes to the Master Architect first.
+
+### Open questions
+
+1. **The image or the overlay**, once both are shown on the sandbox?
+2. **What is labelled**: the constellation names, their numbers, or the
+   requirement?
+
+### Acceptance
+
+- Every constellation is at the position the game draws it, compared side by
+  side with the game's screen.
+- The chosen form regenerates, or re-renders, from data alone for a new build.
+- Uploads and page edits only with the maintainer's go.

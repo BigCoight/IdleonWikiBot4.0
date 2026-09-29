@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | W4 — Let a wiki editor remove a source the bot read |
 | **Brief** | [`.claude/tasks/W4-let-a-wiki-editor-remove-a-source-the-bot-read.md`](../tasks/W4-let-a-wiki-editor-remove-a-source-the-bot-read.md) |
-| **Model** | **Opus** |
+| **Model** | **Sonnet 5.5** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **M** |
 | **Status** | ⏸️ **Parked by the maintainer.** Dispatch only when the maintainer lifts it. |
 
-**Why this model.** Opus: the change touches `Module:ItemSources`, which every item page runs, and a Cargo declaration whose rebuild empties a table 808 pages refill.
+**Why this model.** Sonnet 5.5: strongest on multistep agentic coding in a real repository and half Opus 5.5's price; the design is written in the brief (a `Remove=yes` flag, the matching `same_source()` already does, a declaration change and a scripted refill) and its refusals are tested. `medium` is Anthropic's starting point for agentic coding on this model; the CHECK paragraph covers the verification it can skip at lower effort.
 
-**Why this effort.** `medium`: the design is in the brief and the refill is already scripted. The judgement left is the two questions the brief names (whether a removal leaves a trace, and when a correction belongs in the bot instead).
+**Why this effort.** `medium`: the mechanics are known and scripted; the row counts before and after are the check.
 
 **Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 
@@ -104,6 +104,15 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      worktree. **Never merge your branch into `main`** or any other
      branch: the architect does that. Commit, report, stop.
    - **Never push.**
+
+CHECK, DON'T RECALL. Every specific you state is read from its source in this
+session, even when you feel confident: the live page or template through
+api.php, the repository, the code, the test output. Nothing is written from
+memory or from what a page is likely to say. When you change code that can be
+run, built or type-checked, run a real check that exercises the change before
+reporting it done: the project's tests, the type-checker, or the changed
+command itself. A syntax-only check, or a check that failed to start, does not
+count; if no real check can run here, say which one did not run and why.
 
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new

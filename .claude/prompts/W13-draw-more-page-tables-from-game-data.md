@@ -1,17 +1,17 @@
-# Dispatch prompt — Task W8
+# Dispatch prompt — Task W13
 
 | | |
 | --- | --- |
-| **Task** | W8 — Explain each Royal Armory placeholder, per level |
-| **Brief** | [`.claude/tasks/W8-explain-the-royal-armory-placeholders-per-level.md`](../tasks/W8-explain-the-royal-armory-placeholders-per-level.md) |
+| **Task** | W13 — Draw the Royal Guardian, Research, Farming, Cooking, Breeding, Dungeons and Gaming tables from game data, and fix the Item text spacing |
+| **Brief** | [`.claude/tasks/W13-draw-more-page-tables-from-game-data.md`](../tasks/W13-draw-more-page-tables-from-game-data.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
-| **Status** | **Ready.** Builds on W1's `Module:RoyalArmory`, on `main`. The brief's two questions are asked in the worker's question round. |
+| **Size** | **L** |
+| **Status** | **Ready.** The brief's four questions (order, Research's notes, where the ribbon bonuses come from, missing repositories) are asked in the worker's question round. |
 
-**Why this model.** Opus: each shelf's value is read from a formula in `N.js` (`ArmoryUpgBonus`, 505 references), and a wrong per-level figure is published as the game's.
+**Why this model.** Opus: six articles whose design must be kept while the data moves to modules, several formulas to find in code (the ribbon multipliers with emperor set and equinox, 90 dungeon ranks), and a data-page fix across every joined string.
 
-**Why this effort.** `high`: a formula per shelf, several not linear in the level, one chance whose per-level change has to be derived (shelf 8), four selectable bonuses (shelf 17) and a unit table (shelf 28).
+**Why this effort.** `high`: nine tables on six pages, each matched column for column to the live design, some needing data no repository holds yet, plus the Item spacing rule with a test over every joined string.
 
 **Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 
@@ -24,8 +24,8 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W8 — Explain each Royal Armory placeholder, per level
-BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W8-explain-the-royal-armory-placeholders-per-level.md
+TASK: W13 — Draw the Royal Guardian, Research, Farming, Cooking, Breeding, Dungeons and Gaming tables from game data, and fix the Item text spacing
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W13-draw-more-page-tables-from-game-data.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
@@ -44,9 +44,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W8-armory-placeholders main
+         git switch -c task-W13-page-tables main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W8-armory-placeholders ../wt-W8 main
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W13-page-tables ../wt-W13 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -71,14 +71,26 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
      counts.
-   - **The maintainer's figures are expectations, not values.** Shelf 2
+   - **Keep each table's live design**: columns, tabs, images, colours, shown on
+     the sandbox beside the live table before the article is touched.
+   - **This task builds the repositories and code facts it needs** (the
+     maintainer's allowance, 2026-09-29), named in the report and the change
+     fragment, each with a docstring on what its values mean and what the
+     game does with them. Names follow Task 8's rule: the system and the thing.
+   - **Each table stands with its notes page emptied**: game facts drawn from
+     data, notes only for what the game does not hold.
+   - **The Item fix**: a part beginning `_` begins with a space when strings
+     are joined; a test over every joined string in `Module:Item/data.json`;
+     republished with the maintainer's go.
+   - **Part B, the Royal Armory (was W8)**:
+     - **The maintainer's figures are expectations, not values.** Shelf 2
      `+1 Talent PTS per level`, shelf 3 `+4% per level`, shelf 5
      `+1 PTS per level`: check each against the code and report any that
      differ. A formula that is not linear is stated as it is.
-   - **Every shelf with `{` or `$`** gets an explanation or a stated
+     - **Every shelf with `{` or `$`** gets an explanation or a stated
      reason for none, not only the seven the brief names.
-   - Shelf 28's table is collapsed by default.
-   - **The "Bonus Per Lv" column is removed**, its values folded into each
+     - Shelf 28's table is collapsed by default.
+     - **The "Bonus Per Lv" column is removed**, its values folded into each
      row's description, as other tables were today. It is dropped only when
      every row is carried; name any row that cannot be.
    - A behaviour the guide does not cover: state it in the report as a rule,
@@ -92,8 +104,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 
 8. FINISH. Only if step 7 passed.
-   - **`git branch --show-current` must say `task-W8-armory-placeholders`.**
-   - Write `.claude/changes/W8-armory-placeholders.md` in the same commit:
+   - **`git branch --show-current` must say `task-W13-page-tables`.**
+   - Write `.claude/changes/W13-page-tables.md` in the same commit:
      `bump:` minor. `format:` true only if exported data's shape changed --
      export one capture with old code and new and compare the keys.
      `renderer:` true if rendered logic text moved. Say where the suite ran and

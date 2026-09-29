@@ -1,6 +1,6 @@
 # Task W5 — Write the wiki's help pages for the bot's tables and notes
 
-**Model:** Opus · **Size:** M · **Touches:** new `Help:` pages on the wiki, `Help:Editing`, `wiki/`
+**Model:** Sonnet 5.5 · **Size:** M · **Touches:** new `Help:` pages on the wiki, `Help:Editing`, `wiki/`
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
 

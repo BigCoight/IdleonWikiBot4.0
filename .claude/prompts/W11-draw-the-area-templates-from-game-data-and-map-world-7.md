@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | W11 — Draw the Area templates from game data, and map World 7's missing areas |
+| **Task** | W11 — Draw the Area templates, the world maps and the Star Signs map from game data |
 | **Brief** | [`.claude/tasks/W11-draw-the-area-templates-from-game-data-and-map-world-7.md`](../tasks/W11-draw-the-area-templates-from-game-data-and-map-world-7.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
@@ -24,7 +24,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W11 — Draw the Area templates from game data, and map World 7's missing areas
+TASK: W11 — Draw the Area templates, the world maps and the Star Signs map from game data
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W11-draw-the-area-templates-from-game-data-and-map-world-7.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
@@ -81,6 +81,13 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **The Worlds page is a migration**: every fact carried word for word,
      the 133 store calls counted before and after, as
      `.claude/scratch/npc_migrate.py` does. It is W11's, not W6's.
+   - **Part B, Star Signs (was W12)**:
+     - **The drawing-code finding is the first stop**, with the code site, before
+     either form is built.
+     - **Both forms on the sandbox, side by side**: W7's generated image, and the
+     overlay drawn from a data page. Say what this wiki allows for inline SVG.
+     The maintainer chooses.
+     - Uploads through `wiki-files`, with the maintainer's go per file.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 
