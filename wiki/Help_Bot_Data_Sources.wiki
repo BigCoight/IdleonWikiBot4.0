@@ -1,0 +1,87 @@
+{{MessageBox
+| label = HELP
+| class = info
+| title = Correcting an item's source
+| content = The bot reads where an item comes from out of the game's tables. If the game does not say, or says too little, an editor writes the source down with {{tl|ItemWrittenSourceStore}}.
+}}
+
+'''Pages:''' [[Help:Bot Data|Overview]], [[Help:Bot Data/Notes|Notes]], '''Sources''', [[Help:Bot Data/Tables|Tables and numbers]]
+
+== What it does ==
+{{tl|ItemWrittenSourceStore}} records one source of one item. It draws nothing on the page. The item's source tables are drawn by [[Template:ItemSources]]. They show the sources you write next to the sources the bot read. [[Template:ItemTable]] also uses your sources to decide which table an item goes in.
+
+A written source can do three things.
+* Add a source that the game's tables do not have.
+* Replace the label, the chance or the quantity of a source the bot already read.
+* Move an item into the limited-time table or the dungeon table.
+
+== Where the call goes ==
+Put the call on the item's own page. Write one call for each source. The row is stored when the page is saved.
+
+<pre>{{ItemWrittenSourceStore|Item=Alien Hive Chunk|Source=Choppin-Alien Tree|Link=Choppin|SpecialText=[[Alien Tree]]|Category=Skilling}}</pre>
+
+An item with several sources has several calls. The page [[1 HR Time Candy]] has twenty.
+
+== Parameters ==
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>Item</code> || Yes || The item's name, spelled as [[Template:ItemDataStore|ItemData]] spells it.
+|-
+| <code>Source</code> || Yes || Where the item comes from, in words. For example <code>Gem Shop</code> or <code>Choppin-Alien Tree</code>.
+|-
+| <code>Link</code> || Yes || The page that explains the source. Write only what goes inside a link. For example <code>Events/Easter</code>. To land on a section, write <code>Arcade#Copper-0{{!}}Arcade</code>.
+|-
+| <code>SpecialText</code> || No || A few words that tell this source from another on the same page. For example a link to the tree.
+|-
+| <code>Chance</code> || No || How often the item drops, from 0 to 1. The value <code>0.05</code> is drawn as ''1 in 20''. It replaces the chance of a source the bot already read.
+|-
+| <code>Quantity</code> || No || How many items drop at a time. It replaces the quantity of a source the bot already read.
+|-
+| <code>Category</code> || No || The kind of source. It is shown in the Type column. The values <code>Limited</code>, <code>Event</code> and <code>Retired</code> put the item in the limited-time table. The value <code>Dungeon</code> puts it in the dungeon table.
+|-
+| <code>EventRules</code> || No || Any value marks a source that only drops during an event.
+|}
+
+Always write <code>Source</code> and <code>Link</code>. They are not taken from the page name. The page name is the item, so a call without them would say the item comes from itself.
+
+== Rules for the values ==
+* '''Write a pipe as <code>{{!}}</code>.''' A plain <code>|</code> ends the parameter. If you write <code>Link=Events/Falloween|Falloween Treat</code>, the label is lost with no warning. Write <code>Link=Events/Falloween{{!}}Falloween Treat</code>.
+* '''Leave out <code>Chance</code> if nobody has measured it.''' The cell then shows a dash. A dash says less than a guess would, and that is better. A chance of zero also shows a dash.
+* '''Write <code>Chance</code> as a plain number.''' Write <code>0.05</code>, or <code>4e-7</code> for a very small chance. The table turns it into words. Do not write ''1 in 20''.
+* '''<code>Source</code> is matched by its words.''' <code>Mining-Copper Vein</code> matches <code>Mining Copper</code>. Two labels that share only one short word do not match.
+* A call that matches no source draws its own row at the end of the table.
+
+== Correcting a source the bot read ==
+Write a call with the same <code>Source</code> as the bot's. The call does not add a second row. It replaces the label of the bot's row. It also replaces the <code>Chance</code> and <code>Quantity</code> if you give them. Each source keeps one row.
+
+Sometimes the game does not give the rate of a drop. The bot then stores a chance of zero and the row is not drawn. A written <code>Chance</code> gives the row a rate and it is drawn. This is a real call from [[Charcoal Hat]].
+<pre>{{ItemWrittenSourceStore|Item=Charcoal Hat|Source=Ricecake|Link=Ricecake
+ |SpecialText=Only after unlocking it in [[Sneaking{{!}}Ninja Castle]]
+ |Chance=4e-7|Quantity=1|Category=Drop}}</pre>
+
+== Which table an item goes in ==
+An item list such as {{tl|ItemTable}} puts each item in the first group it fits.
+
+{| class="wikitable"
+! Group !! What puts the item there
+|-
+| Limited-time || A <code>Category</code> of <code>Limited</code>, <code>Event</code> or <code>Retired</code>. Or <code>EventRules</code> is set. Or the <code>Link</code> starts with <code>Events</code>. Or the <code>Link</code> names a <code>#Limited</code> or <code>#Retired</code> section.
+|-
+| Dungeon || A <code>Category</code> of <code>Dungeon</code>. Or any <code>Category</code> or <code>Link</code> that has the word ''dungeon'' in it.
+|-
+| Not obtainable || The item has no written source and no source from the bot.
+|-
+| The plain table || Everything else.
+|}
+
+One event source is enough. An item with five sources and one of them an event is listed as an event item. These are real calls from [[1 HR Time Candy]].
+<pre>{{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+{{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}</pre>
+
+== What a written source cannot do ==
+* It cannot change the bot's sources. It can only replace their label, chance and quantity, or add another source.
+* It can only move an item into the limited-time or dungeon table. If the game gives an item out, a written source never makes it not obtainable.
+
+== If it does not show ==
+The row is stored when the item's page is saved. Save the page, then purge it. See [[Help:Bot Data#Why a change does not show yet|Why a change does not show yet]].

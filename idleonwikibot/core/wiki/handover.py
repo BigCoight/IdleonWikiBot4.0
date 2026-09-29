@@ -48,7 +48,9 @@ NOT_A_PAGE = frozenset({"README.md", MANIFEST})
 #: deliberately absent**: these pages are created without a marker, so nothing
 #: on the page itself would stop a later ``--overwrite`` rewriting it, and an
 #: article is exactly what must never be rewritten that way.
-NAMESPACES = ("Template:", "Module:", "Data:")
+#: ``Help:`` holds the reference pages editors read, written once and kept by
+#: editors after.
+NAMESPACES = ("Template:", "Module:", "Data:", "Help:")
 
 
 class NotHandedOver(ValueError):

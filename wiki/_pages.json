@@ -982,5 +982,21 @@
  {
   "file": "Template_AreaMapDisplay_styles.css",
   "title": "Template:AreaMapDisplay/styles.css"
+ },
+ {
+  "file": "Help_Bot_Data.wiki",
+  "title": "Help:Bot Data"
+ },
+ {
+  "file": "Help_Bot_Data_Notes.wiki",
+  "title": "Help:Bot Data/Notes"
+ },
+ {
+  "file": "Help_Bot_Data_Sources.wiki",
+  "title": "Help:Bot Data/Sources"
+ },
+ {
+  "file": "Help_Bot_Data_Tables.wiki",
+  "title": "Help:Bot Data/Tables"
  }
 ]
