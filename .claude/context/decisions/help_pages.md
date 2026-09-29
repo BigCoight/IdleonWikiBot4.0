@@ -60,3 +60,25 @@ added when the page is repaired.
 
 "A note is stored when its page is saved" is therefore true of the first two
 kinds only.
+
+## Where the pages are kept
+
+**476. `wiki/` may hold `Help:` pages.** `handover.NAMESPACES` gains `Help:`.
+The four new pages are kept there and named in `_pages.json`; `Help:Editing` is
+not, and is edited once, on the live text, like an article. A `Help:` page
+carries no marker, so `wiki-pages --overwrite` could rewrite one: the guard is
+the same as for a template, that a page editors have changed is never
+overwritten.
+
+**477. A parameter table is checked against the live template both ways.**
+`.claude/scratch/w5_check_help.py` reads each documented parameter from the
+pages and compares it with the names the live template's source reads
+(`{{{name`) and the names its own documentation lists. A documented name the
+source lacks fails, and so does a name the source reads that the pages leave
+out, except the aliases `name`, `color`, `number` and the unnamed `2` of
+`NPCQuestTable`. 40 templates were compared with no difference on 2026-09-29.
+
+**478. Numbers are explained for hand-written tables only.** The generated
+tables already use `{{Numdisplay}}` and `{{Chancedisplay}}`. The page says a
+number in a note is plain text, and gives no rule for it, because nothing in
+the guide states one.
