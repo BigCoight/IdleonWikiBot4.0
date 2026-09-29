@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | 3 — Fix the checks the item-templates branch shipped red |
 | **Brief** | [`.claude/tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md`](../tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md) |
-| **Model** | **Opus** |
-| **Effort** | **`low`** — `/effort low` |
+| **Model** | **Sonnet 5.5** |
+| **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **S** |
 | **Status** | **Handed to the wiki agent**, whose branch wrote every error. `scratch/` is settled; waiting only on the items being up. |
 
-**Why this model.** Opus 5.5 at `low` instead of Sonnet, as the measurement: Anthropic's guidance is to try the stronger model at lower effort before mixing models, and Sonnet 5 costs half as much per token. Record tokens and time in the report so the board can decide the next mechanical task's model on a number.
+**Why this model.** Sonnet 5.5, by the maintainer's instruction of 2026-09-29 to move tasks that run well on it: the acceptance is a fixed check (`ruff` and `mypy` clean, the one `item_page.py:139` defect tested), which Anthropic's guide puts squarely in Sonnet 5.5's strength, multistep agentic coding in a real repository, at half Opus 5.5's price. This replaces the earlier choice of Opus at `low` as a measurement.
 
-**Why this effort.** `low`: the acceptance is a fixed check — `ruff` and `mypy` clean — and 73 of the 77 `mypy` errors are annotations. The one defect needing thought, `item_page.py:139`, is two names to separate and a test for both branches.
+**Why this effort.** `medium`: Anthropic's starting point for agentic coding on Sonnet 5.5; at `low` it can report a change done without a real check, which is the whole acceptance here. The CHECK paragraph backs this up.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim — the Standardised Sub-Agent Prompt
@@ -94,6 +94,14 @@ BRIEF: .claude/tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md
      merge your branch into `main`** or any other branch: the architect does
      that. Commit, report, stop.
    - **Never push. Never upload. Never merge a red branch.**
+
+CHECK, DON'T RECALL. Every specific you state is read from its source in this
+session, even when you feel confident: the code, the tool output, the test
+output. When you change code that can be run, built or type-checked, run a
+real check that exercises the change before reporting it done: the project's
+tests, `ruff`, `mypy`. A syntax-only check, or a check that failed to start,
+does not count; if no real check can run here, say which one did not run and
+why.
 
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new
