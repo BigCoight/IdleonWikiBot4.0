@@ -22,5 +22,5 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|promotions|9|effect=x Class XP Multi}}
+
 |}
