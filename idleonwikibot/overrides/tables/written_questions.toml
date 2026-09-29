@@ -379,3 +379,17 @@ none of these 13. `tgt_req` is `[0, 150, 300, 400, 500, 600, 700, 99999]` and
 sit beside them. Whether the others are retired, reserved for a coming update,
 or read by something other than the game is not in the data."""
 underived = "the variables live on the server, not in the bundle, and the bundle only shows which of them it reads"
+
+[[question]]
+about = "DeathNoteMobs[6]"
+ask = "Which opponents does the World 7 summoning stone field in its 16th and 17th fights, given that DeathNoteMobs[6] names w7b11 and w7b12 there and SummonEnemies has no opponent for either?"
+known = """The summoning screen gives the World 7 stone 18 fights
+(`W7sumfightsunlocked` returns 18) and picks fight `p` as
+`SummonEnemies[0].indexOf(DeathNoteMobs[6][p])`. DeathNoteMobs[6] lists w7a1 to
+w7a12, w7b1, w7b2, w7b3, w7b11, w7b12, w7b4 to w7b10, in that order, so its
+first 18 entries end at w7b4. SummonEnemies[0] ends at w7b8 and holds neither
+w7b11 nor w7b12, so `indexOf` returns -1 for fights 16 and 17. Its other lists
+end at w7b6: w7b7 and w7b8 have an id and no opponent. The opponents
+SummonEnemies names for World 7 are w7a1 to w7a12 and w7b1 to w7b6, eighteen
+in all, of which w7b5 and w7b6 fall after the 18th fight."""
+underived = "which opponent the game means where its list names one it has not written is a design question, not in the bundle"

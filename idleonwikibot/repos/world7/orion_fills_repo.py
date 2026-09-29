@@ -13,7 +13,12 @@ ONLY = "orion"
 
 
 class OrionFillsRepo(Repository[OrionFills]):
-    """`_customblocks` ``orion_fills``: one row.
+    """The numbers Orion's upgrade texts are filled with, from Orion's screen: one
+    row, ``orion``, from the ``orion_fills`` code fact.
+
+    ``per_level`` is each upgrade's ``}`` per level; ``discount_per_level`` its
+    ``@``, a discount per level; ``restart_base`` the ``{`` restart multiplier,
+    raised to the resets made plus one.
 
     A build extracted before the fact existed holds nothing here.
     """

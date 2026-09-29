@@ -13,7 +13,16 @@ ONLY = "tesseract"
 
 
 class TesseractRulesRepo(Repository[TesseractRules]):
-    """`_customblocks` ``tesseract_rules``: one row.
+    """The Tesseract's constants, from ``_customBlock_ArcaneType`` and its screen:
+    one row, ``tesseract``, from the ``tesseract_rules`` code fact.
+
+    ``prisma_base`` and ``prisma_growth`` are the Prisma Bubble's drop odds and
+    how much rarer each one found makes the next; ``prisma_mult_base`` and
+    ``prisma_mult_cap`` the multiplier Prisma Bubbles give and its cap. An
+    Arcane Crystal charges in ``charge_start`` kills less its bonus, counted up
+    to ``charge_bonus_cap`` and never below ``charge_floor``. Tenteyecle's chance
+    is capped by talent ``tenteyecle_talent``; Seraph Cosmos multiplies by
+    ``cosmos_base`` plus its bonus.
 
     A build extracted before the fact existed holds nothing here.
     """

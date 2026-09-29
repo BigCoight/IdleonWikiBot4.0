@@ -24,10 +24,12 @@ class SummoningStoneRepo(Repository[SummoningStone]):
 
     Stone 0's opponents are its first one and the ids after it that share its
     stem; stone ``k``'s are ``DeathNoteMobs[k - offset]`` found in
-    ``SummonEnemies[0]``. A position named ``_`` holds no opponent (as
-    `SummoningBattleRepo` reads it); a Deathnote monster with no opponent is
-    reported and left out. Without the code fact the stones have no opponents and no boss
-    position, and keep their boss figures.
+    ``SummonEnemies[0]``. A stone the fact gives its own count of fights fields
+    that many and no more (stone 7 fields 18 of its list's 24); every other
+    stone fields its whole list. A position named ``_`` holds no opponent (as
+    `SummoningBattleRepo` reads it); a fight whose Deathnote monster has no
+    opponent is reported and left out. Without the code fact the stones have no
+    opponents and no boss position, and keep their boss figures.
     """
 
     sections = ("SummonEnemies", "DeathNoteMobs")
@@ -50,12 +52,13 @@ class SummoningStoneRepo(Repository[SummoningStone]):
         found = code_fact(self, FACT)
         first = dict(found.get("first_opponent") or {}) if found is not None else {}
         offset = found.get("deathnote_offset") if found is not None else None
+        fights = dict(found.get("fights") or {}) if found is not None else {}
         boss_first = ids.index(first[BOSS_MODE]) if first.get(BOSS_MODE) in ids else None
         for stone in range(len(enemies[BOSS_HP])):
             try:
                 row = SummoningStone(
                     stone=stone,
-                    opponents=self._opponents(stone, ids, first, offset, deathnote),
+                    opponents=self._opponents(stone, ids, first, offset, deathnote, fights),
                     boss=boss_first + stone if boss_first is not None else None,
                     boss_damage=enemies[BOSS_DAMAGE][stone]
                     if stone < len(enemies[BOSS_DAMAGE])
@@ -74,15 +77,19 @@ class SummoningStoneRepo(Repository[SummoningStone]):
         first: dict[str, str],
         offset: object,
         deathnote: list[list[str]],
+        fights: dict[str, int],
     ) -> list[int]:
+        most = fights.get(str(stone))
         if stone == int(FIRST_STONE):
             start = first.get(FIRST_STONE)
             if start not in ids:
                 return []
             stem = re.sub(r"\d+$", "", start)
             at = ids.index(start)
-            out = []
-            while at < len(ids) and re.sub(r"\d+$", "", ids[at]) == stem:
+            out: list[int] = []
+            while at < len(ids) and re.sub(r"\d+$", "", ids[at]) == stem and (
+                most is None or len(out) < most
+            ):
                 if at in self._fields:
                     out.append(at)
                 at += 1
@@ -90,11 +97,12 @@ class SummoningStoneRepo(Repository[SummoningStone]):
         if not isinstance(offset, int) or not 0 <= stone - offset < len(deathnote):
             return []
         out = []
-        for monster in deathnote[stone - offset]:
+        for fight, monster in enumerate(deathnote[stone - offset][:most]):
             if monster in ids and ids.index(monster) in self._fields:
                 out.append(ids.index(monster))
             else:
                 self.version.problem(
-                    f"Summoning stone {stone}: {monster} is in DeathNoteMobs and fields no opponent"
+                    f"Summoning stone {stone}: fight {fight + 1} is {monster}, which is in "
+                    f"DeathNoteMobs and fields no opponent"
                 )
         return out
