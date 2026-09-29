@@ -67,6 +67,8 @@ Feverizer's names its fevers.**
 - The ninth name, *Bruhollio*, has no Cultivation upgrade and `UnitsOwned` is
   capped at 8; it is not published.
 - Size is the count of slot offsets in `Research[49]`.
+- The Virus's special is published as the game writes it, picture glyph and
+  all: "Each 狙 multiplies all DMG by +0.1x". No note replaces it for now.
 - Levels: `CellExpREQ = 20 × 1.3^LV` to reach the next level; each level adds
   1% of the cell's damage, times `1 + Cell Mutilation level`. Drawn as the
   formula plus a table at LV 0–10, then every 5 to 50, with EXP to next level
@@ -87,6 +89,10 @@ Feverizer's names its fevers.**
 - The screen reads `Research[45]`, `[46]`, `[48]` (cell glyphs), `[49]` (cell
   shapes) and `[51]` (bullet spawn offsets); these indices are named.
 
-**434. Pictures are uploaded.** The obstruction, cell and upgrade pictures are
-not on the wiki; the maintainer asked for them to be uploaded, in wiki naming,
-each planned and shown before it is sent.
+**434. Pictures are uploaded, in this task.** The obstruction, cell and
+upgrade pictures were not on the wiki under any name (checked by SHA-1). The
+maintainer confirmed the uploads belong to this task. They go up as the raw
+assets under the game's asset names, the wiki's convention for research
+minigame pictures (`SushiUpg41.png`): `JellyUpg<row>.png` for the 40 upgrades,
+`JellyUnit<cell>.png` for the 8 cells, `JellyOp<n>.png` for the 72
+obstructions -- the names the screen itself draws them by.
