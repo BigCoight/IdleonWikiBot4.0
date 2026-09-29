@@ -37,6 +37,9 @@ COMMANDS = (
     "wiki-pages",
     "wiki-edit-once",
     "wiki-item-migrate",
+    "wiki-files",
+    "wiki-sailing-map",
+    "wiki-sandbox",
     "logic",
     "sections",
     "new-repo",
@@ -88,6 +91,10 @@ READS_THE_EXPORT = (
     "images",
     "sprites",
     "sweep",
+    # Both read the `images` export: one uploads from it, one draws the
+    # Sailing map from it into `exported/<version>/wiki/files/`.
+    "wiki-files",
+    "wiki-sailing-map",
 )
 
 

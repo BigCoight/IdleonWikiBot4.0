@@ -72,6 +72,7 @@ class TestIslands:
         version = build(
             IslandInfo=[island(), island("100")],
             IslandInfobox=[[144, 65, 4, 239], [1, 2, 9, 3]],
+            SailingMapPaths=[[[195, 111], [202, 199]], [[195, 111], [188, 290]]],
         )
         islands = IslandInfoRepo.load(version)
         assert islands.require("Safari Island").artifacts == 4
@@ -81,7 +82,9 @@ class TestIslands:
         # All 17 rows carry the same literal `Sahara`, so the column identifies
         # nothing; repeating it on every row would look like data. A row past the
         # end of the name list is numbered rather than taking that label.
-        version = build(IslandInfo=[island()] * 18, IslandInfobox=[[0, 0, 0]] * 18)
+        version = build(IslandInfo=[island()] * 18, IslandInfobox=[[0, 0, 0]] * 18,
+            SailingMapPaths=[[[195, 111]]] * 18,
+        )
         islands = IslandInfoRepo.load(version)
         assert "Sahara" not in islands.by_key
         assert "The Maw" in islands.by_key
@@ -92,8 +95,39 @@ class TestIslands:
     ) -> None:
         # Two of the 17 rows read `4.6.3` and `9.11`, so a numeric type
         # swallows both.
-        version = build(IslandInfo=[island(clouds="4.6.3")], IslandInfobox=[[0, 0, 0]])
+        version = build(IslandInfo=[island(clouds="4.6.3")],
+            IslandInfobox=[[0, 0, 0]],
+            SailingMapPaths=[[[195, 111]]],
+        )
         assert IslandInfoRepo.load(version).require("Safari Island").x1 == "4.6.3"
+
+
+    def test_the_map_centre_and_the_dock_come_from_the_other_two_sections(
+        self, build: BuildVersion
+    ) -> None:
+        # `IslandInfo` column 7 looks like a position and is not one: it is
+        # `0,0` for the first island and one copied pair for the last three. The
+        # screen tests the mouse against `IslandInfobox` columns 3-4, and a boat
+        # docks at the last point of its route.
+        version = build(
+            IslandInfo=[island()],
+            IslandInfobox=[[144, 65, 4, 239, 232, 0, 0]],
+            SailingMapPaths=[[[195, 111], [202, 199]]],
+        )
+        safari = IslandInfoRepo.load(version).require("Safari Island")
+        assert (safari.map_x, safari.map_y) == (239, 232)
+        assert (safari.dock_x, safari.dock_y) == (202, 199)
+        assert safari.position == "0,0"
+
+    def test_a_row_short_of_the_centre_has_none_rather_than_zero(
+        self, build: BuildVersion
+    ) -> None:
+        # Zero is a place on the map; a missing column is not.
+        version = build(
+            IslandInfo=[island()], IslandInfobox=[[0, 0, 4]], SailingMapPaths=[[]]
+        )
+        safari = IslandInfoRepo.load(version).require("Safari Island")
+        assert safari.map_x is None and safari.dock_x is None
 
 
 class TestStarSigns:

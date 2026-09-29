@@ -6,15 +6,16 @@ from idleonwikibot.models.world5.island_info import IslandInfo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
 
-#: Which column of `IslandInfobox` holds the island's artifact count.
-ARTIFACTS = 2
+#: Which columns of `IslandInfobox` hold the island's artifact count and its
+#: centre on the Sailing screen.
+ARTIFACTS, MAP_X, MAP_Y = 2, 3, 4
 
 
 class IslandInfoRepo(Repository[IslandInfo]):
-    """`IslandInfo` and `IslandInfobox`, keyed by the island's name.
+    """`IslandInfo`, `IslandInfobox` and `SailingMapPaths`, keyed by the island's name.
 
-    Two sections read side by side and joined by position: the *n*th row of each
-    is the same island. The name is in neither -- `IslandInfo`'s first column is
+    Three sections read side by side and joined by position: the *n*th row of
+    each is the same island. The name is in neither -- `IslandInfo`'s first column is
     an internal label, `Sahara` for `Safari Island` -- so it comes from
     `overrides/tables/sailing_islands.toml`.
 
@@ -23,7 +24,7 @@ class IslandInfoRepo(Repository[IslandInfo]):
     `Sahara` every other row carries, so there is no label to fall back on.
     """
 
-    sections = ("IslandInfo", "IslandInfobox")
+    sections = ("IslandInfo", "IslandInfobox", "SailingMapPaths")
     columns_from = "IslandInfo"
     category = "Worlds/5"
 
@@ -38,13 +39,28 @@ class IslandInfoRepo(Repository[IslandInfo]):
                 f"{len(boxes)}; they are joined by position"
             )
 
+        paths = self.section("SailingMapPaths")
+        if len(paths) != len(rows):
+            self.version.problem(
+                f"IslandInfo holds {len(rows)} island(s) and SailingMapPaths "
+                f"{len(paths)} route(s); they are joined by position"
+            )
+
         for index, row in enumerate(rows):
-            artifacts = 0
-            if index < len(boxes) and len(boxes[index]) > ARTIFACTS:
-                artifacts = boxes[index][ARTIFACTS]
+            box = boxes[index] if index < len(boxes) else []
+            route = paths[index] if index < len(paths) else []
+            dock = route[-1] if route else [None, None]
             name = names[index] if index < len(names) else f"Island {index}"
             try:
-                island = IslandInfo.from_row(row, name=name, artifacts=artifacts)
+                island = IslandInfo.from_row(
+                    row,
+                    name=name,
+                    artifacts=box[ARTIFACTS] if len(box) > ARTIFACTS else 0,
+                    map_x=box[MAP_X] if len(box) > MAP_Y else None,
+                    map_y=box[MAP_Y] if len(box) > MAP_Y else None,
+                    dock_x=dock[0],
+                    dock_y=dock[1],
+                )
             except ValueError as error:
                 self.version.problem(f"IslandInfo row {index}: {error}")
                 continue

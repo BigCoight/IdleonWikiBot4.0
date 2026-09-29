@@ -98,7 +98,11 @@ article is missing. Start from it and re-measure it.
    each article that swaps the typed table for the `#invoke`, carrying every
    editor-written fact word for word. Each batch gets the maintainer's go.
 3. **Out of scope:** the event pages (W3), the Royal Armory, Sushi Station and
-   Pets (W1, done), and `Changelog/0.1.20/Items` (excluded by the maintainer).
+   Pets (W1, done), `Changelog/0.1.20/Items` (excluded by the maintainer), and
+   the inventory's "Maps and mechanics" family: the Worlds page,
+   `{{AreaSection}}`, `AreaData` and every Area template and module (W11, from
+   2026-09-29). Portal Requirements stays unbuilt unless it proves not to read
+   `AreaData`.
 
 ## The new repositories are part 2's
 

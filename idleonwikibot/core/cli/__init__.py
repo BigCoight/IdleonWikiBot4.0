@@ -78,9 +78,12 @@ from idleonwikibot.core.cli import (
     wiki,
     wiki_data,
     wiki_edit_once,
+    wiki_files,
     wiki_item_migrate,
     wiki_pages,
     wiki_prose,
+    wiki_sailing_map,
+    wiki_sandbox,
 )
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 
@@ -97,6 +100,9 @@ COMMAND_MODULES = (
     wiki_pages,
     wiki_edit_once,
     wiki_item_migrate,
+    wiki_files,
+    wiki_sailing_map,
+    wiki_sandbox,
     logic,
     sections,
     new_repo,

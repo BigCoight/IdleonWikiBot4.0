@@ -27,6 +27,12 @@ from dataclasses import dataclass, field
 from http.cookiejar import CookieJar
 from typing import Any
 
+# Re-exported: callers catch the client's errors from the client.
+from idleonwikibot.core.wiki.errors import Refused as Refused
+from idleonwikibot.core.wiki.errors import WikiError as WikiError
+from idleonwikibot.core.wiki.files_client import FileCalls, multipart
+from idleonwikibot.core.wiki.sandbox_client import SandboxCalls
+
 #: How long a read may take. A wiki that is not answering is a reason to stop,
 #: not to wait.
 TIMEOUT = 30
@@ -66,12 +72,8 @@ API_VAR = "IDLEON_WIKI_API"
 BATCH = 50
 
 
-class WikiError(RuntimeError):
-    """The wiki refused, or answered something this cannot read."""
-
-
 @dataclass
-class Wiki:
+class Wiki(FileCalls, SandboxCalls):
     """One wiki, and a session against it.
 
     Args:
@@ -81,6 +83,13 @@ class Wiki:
     api: str
     _opener: Any = field(default=None, repr=False)
     _token: str | None = field(default=None, repr=False)
+    #: The account the credentials logged in as, from the wiki's own answer.
+    #: Empty until :meth:`log_in`; the sandbox a deletion is confined to is
+    #: built from it, never from a name a caller types.
+    account: str = field(default="", repr=False)
+    #: The rights the logged-in session holds. A bot password grants a subset
+    #: of the account's rights, so a sysop's bot session may lack ``delete``.
+    rights: frozenset[str] = field(default=frozenset(), repr=False)
 
     def __post_init__(self) -> None:
         if self._opener is None:
@@ -88,9 +97,24 @@ class Wiki:
                 urllib.request.HTTPCookieProcessor(CookieJar())
             )
 
-    def _call(self, data: dict[str, str], post: bool = False) -> dict[str, Any]:
+    def _call(
+        self,
+        data: dict[str, str],
+        post: bool = False,
+        upload: tuple[str, bytes] | None = None,
+    ) -> dict[str, Any]:
         payload = {**data, "format": "json"}
-        if post:
+        if upload is not None:
+            encoded, boundary = multipart(payload, *upload)
+            request = urllib.request.Request(
+                self.api,
+                data=encoded,
+                headers={
+                    "User-Agent": AGENT,
+                    "Content-Type": f"multipart/form-data; boundary={boundary}",
+                },
+            )
+        elif post:
             request = urllib.request.Request(
                 self.api,
                 data=urllib.parse.urlencode(payload).encode(),
@@ -103,7 +127,7 @@ class Wiki:
             )
         try:
             with self._opener.open(
-                request, timeout=WRITE_TIMEOUT if post else TIMEOUT
+                request, timeout=WRITE_TIMEOUT if post or upload else TIMEOUT
             ) as answer:
                 body: dict[str, Any] = json.loads(answer.read().decode("utf-8"))
         except OSError as error:
@@ -271,6 +295,9 @@ class Wiki:
         self._token = self._call({"action": "query", "meta": "tokens"})["query"][
             "tokens"
         ]["csrftoken"]
+        user = self._call({"action": "query", "meta": "userinfo", "uiprop": "rights"})
+        self.account = str(user["query"]["userinfo"]["name"])
+        self.rights = frozenset(user["query"]["userinfo"].get("rights", []))
 
     def edit(
         self, title: str, text: str, summary: str, content_model: str = ""
@@ -334,3 +361,4 @@ def _by_asked_title(
         revisions = page.get("revisions") or []
         found[asked] = revisions[0]["slots"]["main"]["*"] if revisions else None
     return {title: found[title] for title in wanted if title in found}
+
