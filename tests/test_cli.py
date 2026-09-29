@@ -48,6 +48,7 @@ COMMANDS = (
     "logic-diff",
     "data-diff",
     "game",
+    "server",
     "commands",
     "naming",
     "app",

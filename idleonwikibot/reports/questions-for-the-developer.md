@@ -427,7 +427,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**28** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**29** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -652,3 +652,11 @@ Why this one is written out rather than found: the day's values live on the serv
 The status block returns `On` while the server's `EventActive` names the event and the clock is before the end time (plus `EventTimerBypass` days). 1764600471000 is 2025-12-01 14:47:51 UTC and 1767192471000 is 2025-12-31 14:47:51 UTC, the Giftmas 2025 window; every other version compares one time, the end.
 
 Why this one is written out rather than found: which time the server treats as the start is a server setting, not in the bundle.
+
+### What are these 13 server variables for, given that the game's code in 1.22 never reads them: A_empoExpon, CompBatch, EventOddz, EventVal1, LetIOSin, PristineCharm, RandomTest, RemoveVials, Test, TestData, WhateverKeyYouWant, tgt_RPid and tgt_req?
+
+*About `_vars`.*
+
+The `_vars` document held 78 variables on 2026-09-28. The 1.22 code reads 65 of them, every one by a literal name through `getServerVarLoad`, `getServerVarLoadString` or `getServerVarLoadList` -- 321 reads in all -- and none of these 13. `tgt_req` is `[0, 150, 300, 400, 500, 600, 700, 99999]` and `tgt_RPid` is `[3, 1, 0]`; `tgt_EoS` and `tgt_season`, which the code does read, sit beside them. Whether the others are retired, reserved for a coming update, or read by something other than the game is not in the data.
+
+Why this one is written out rather than found: the variables live on the server, not in the bundle, and the bundle only shows which of them it reads.
