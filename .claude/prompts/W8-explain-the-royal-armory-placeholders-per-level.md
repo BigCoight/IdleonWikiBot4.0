@@ -78,6 +78,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **Every shelf with `{` or `$`** gets an explanation or a stated
      reason for none, not only the seven the brief names.
    - Shelf 28's table is collapsed by default.
+   - **The "Bonus Per Lv" column is removed**, its values folded into each
+     row's description, as other tables were today. It is dropped only when
+     every row is carried; name any row that cannot be.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 

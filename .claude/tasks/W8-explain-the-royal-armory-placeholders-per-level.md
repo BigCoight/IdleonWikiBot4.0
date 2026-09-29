@@ -34,6 +34,16 @@ The maintainer's per-level figures above are expectations to check against the
 code, not values to copy. **Every shelf with a placeholder gets the same
 treatment**, not only these seven.
 
+## The Bonus Per Lv column goes
+
+The maintainer, 2026-09-29: **remove the "Bonus Per Lv" column** where its values
+can be folded into the full description text, as other tables were today. The
+per-level figure appears in the Bonus description itself (the placeholder
+filled, and the `<small>` line under it). The column is dropped only when every
+row's value is carried into its description. A row whose value cannot be
+carried is named in the report, and the column then stays until the maintainer
+rules.
+
 ## Where the values come from
 
 `ArmoryUpgBonus` (505 references in `N.js`) computes each upgrade's bonus;
@@ -64,5 +74,7 @@ function offline where reading is not enough.
   checked against the code. Shelf 8 states the per-level change, or is left
   as it is with the reason.
 - Shelf 28's table is collapsed by default.
+- The "Bonus Per Lv" column is gone, and every row's per-level value is in its
+  description; or the rows that cannot be carried are named.
 - A test pins at least one per-level value per formula kind on 1.22.
 - The page renders with no errors, no `<BAD NUMBER>` and no `1 in INF`.
