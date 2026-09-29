@@ -29,7 +29,7 @@ def images(tmp_path: Path) -> ImageIndex:
         CHRONUS.background: Image.new("RGBA", star_charts.PICTURE, GREY),
         CHRONUS.title: Image.new("RGBA", (5, 5), RED),
         "assets/data/SignStar2a.png": Image.new("RGBA", star_charts.ICON, GREEN),
-        "assets/data/SignStarA2.png": Image.new("RGBA", star_charts.COSMOS_ICON, BLUE),
+        "assets/data/SignStarA2.png": Image.new("RGBA", CHRONUS.cosmos_size, BLUE),
     }
     sheet = Image.new("RGBA", (432, 396))
     sheet.paste(RED, (36, 0, 72, 36))  # frame 1: the first constellation, done
@@ -116,3 +116,7 @@ def test_star_signs_carry_their_place_on_the_chart(extracted: Callable[[str], Ve
         "Chronus Cosmos", "Hydron Cosmos", "Seraph Cosmos",
     ]
     assert page["charts"][1]["icon"] == "SignStar2b.png"
+    # Hydron's and Seraph's cosmos icons are larger than Chronus'.
+    assert [(one["cosmosWidth"], one["cosmosHeight"]) for one in page["charts"]] == [
+        (38, 34), (46, 42), (46, 42),
+    ]

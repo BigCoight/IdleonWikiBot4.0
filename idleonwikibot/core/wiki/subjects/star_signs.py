@@ -56,8 +56,8 @@ def star_signs_data(source: Source, version: str) -> DataPage:
                 "iconWidth": star_charts.ICON[0],
                 "iconHeight": star_charts.ICON[1],
                 "cosmosIcon": chart.icon(chart.first + chart.cosmos).rsplit("/", 1)[-1],
-                "cosmosWidth": star_charts.COSMOS_ICON[0],
-                "cosmosHeight": star_charts.COSMOS_ICON[1],
+                "cosmosWidth": chart.cosmos_size[0],
+                "cosmosHeight": chart.cosmos_size[1],
             }
             for chart in star_charts.CHARTS
         ],

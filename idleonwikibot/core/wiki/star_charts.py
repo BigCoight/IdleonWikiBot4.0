@@ -53,8 +53,10 @@ class Chart:
     #: Its first ``SSignInfoUI`` row, and how many rows it holds.
     first: int
     rows: int
-    #: The row, within the tab, drawn with the larger cosmos icon.
+    #: The row, within the tab, drawn with the larger cosmos icon, and that
+    #: icon's size, which differs from chart to chart.
     cosmos: int
+    cosmos_size: tuple[int, int]
 
     @property
     def background(self) -> str:
@@ -75,21 +77,20 @@ class Chart:
 
 
 CHARTS = (
-    Chart("Chronus", 1, "a", 0, 34, 21),
-    Chart("Hydron", 2, "b", 34, 30, 9),
-    Chart("Seraph", 3, "c", 64, 30, 15),
+    Chart("Chronus", 1, "a", 0, 34, 21, (38, 34)),
+    Chart("Hydron", 2, "b", 34, 30, 9, (46, 42)),
+    Chart("Seraph", 3, "c", 64, 30, 15, (46, 42)),
 )
 
 #: Where the screen attaches the chart's background and its title.
 BACKGROUND_AT = (6, 37)
 TITLE_AT = (16, 341)
 
-#: The sizes of the chart's picture, a sign's icon and a cosmos icon, which the
-#: data page publishes for the module; the command refuses a build whose
-#: pictures differ.
+#: The sizes of the chart's picture and a sign's icon (a cosmos icon's is its
+#: chart's), which the data page publishes for the module; the command refuses a
+#: build whose pictures differ.
 PICTURE = (948, 397)
 ICON = (30, 30)
-COSMOS_ICON = (38, 34)
 
 #: The constellations' frames: the sheet, a cell's size, and cells to a row.
 FRAMES = "assets/graphics/1x/sprite-54-41.png"

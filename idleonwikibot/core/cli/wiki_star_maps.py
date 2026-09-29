@@ -108,7 +108,7 @@ def run(args: argparse.Namespace) -> int:
         for key, size in (
             (chart.background, star_charts.PICTURE),
             (chart.icon(chart.first + 1), star_charts.ICON),
-            (chart.icon(chart.first + chart.cosmos), star_charts.COSMOS_ICON),
+            (chart.icon(chart.first + chart.cosmos), chart.cosmos_size),
         ):
             found = Image.open(images.root / images.written[key]).size
             if found != size:

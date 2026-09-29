@@ -152,6 +152,14 @@ wiki's own 400 px thumbnail is 26% smaller (133,553 bytes against 180,449 for
 Shimmerfin Deep); one file per world is cached once and serves both the Worlds
 page and every hover.
 
+**423. Part B is Form 2 for both** (the maintainer's choice): each star chart
+is the game's picture with `Module:StarSigns` placing the icons and the wiki's
+numbers, and each world's constellations are placed on its map by
+`Module:AreaMapDisplay` (`constellations=1`), each in its own in-game picture.
+A new sign or constellation needs a data refresh only. Form 1's two files,
+`Chronus Star Chart.png` and `Blunder Hills Constellations Map.png`, are
+unused and the maintainer's to delete.
+
 ## Unused pages
 
 **417. For the maintainer to delete, not the bot**: `Template:Area/tooltipbox`
