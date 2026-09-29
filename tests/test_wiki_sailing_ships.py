@@ -12,9 +12,9 @@ import pytest
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.subjects import sailing
-from idleonwikibot.repos.world5.artifact_repo import ArtifactRepo
-from idleonwikibot.repos.world5.captain_bonus_repo import CaptainBonusRepo
-from idleonwikibot.repos.world5.island_info_repo import IslandInfoRepo
+from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
+from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 
 #: The treasure each ship slot pays in, as the article's table headers show them.
 LOOT_TYPES = [0, 0, 0, 0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 30]
@@ -106,8 +106,8 @@ def test_an_island_takes_the_next_artifacts_and_the_edge_holds_four() -> None:
     names = [f"A{n}" for n in range(24)]
     islands = [(f"I{n}", _island(1)) for n in range(15)] + [("World's End", _island(2))]
     source: Any = _Source({
-        IslandInfoRepo: islands,
-        ArtifactRepo: [_artifact(name) for name in names],
+        SailingIslandRepo: islands,
+        SailingArtifactRepo: [_artifact(name) for name in names],
     })
     drawn = sailing.islands(source)
     assert drawn[0]["artifacts"] == ["A0"]
@@ -118,7 +118,7 @@ def test_an_island_takes_the_next_artifacts_and_the_edge_holds_four() -> None:
 
 
 def test_an_artifact_publishes_the_amount_its_brace_stands_for() -> None:
-    source: Any = _Source({ArtifactRepo: [_artifact("Genie Lamp", qty=2)]})
+    source: Any = _Source({SailingArtifactRepo: [_artifact("Genie Lamp", qty=2)]})
     one = sailing.artifacts(source)[0]
     assert one["bonusQty"] == 2
     assert one["bonus"] == "+{% Genie Lamp"
@@ -128,7 +128,7 @@ def test_an_artifact_publishes_the_amount_its_brace_stands_for() -> None:
 def test_a_captain_bonus_rolls_as_the_game_rolls_it() -> None:
     # The live table's Boat Speed row: min 10, max 60.
     source: Any = _Source({
-        CaptainBonusRepo: [("0", SimpleNamespace(min=10, max=60, bonus="+{% Boat Speed"))],
+        SailingCaptainBonusRepo: [("0", SimpleNamespace(min=10, max=60, bonus="+{% Boat Speed"))],
     })
     speed = sailing.captains(source)[0]
     assert speed["least"] == 1

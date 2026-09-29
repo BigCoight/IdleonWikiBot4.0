@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.harness.bridge import Bridge
 from idleonwikibot.core.harness.environment import Environment
 from idleonwikibot.core.harness.inject import ACCESSOR, BLOCK, receivers, scope_offset
 
@@ -82,6 +83,11 @@ class Answer:
     #: answering as the game answers on a cold cache, which is a real answer to
     #: a different question than the recorded one asked.
     cold_cache: int = 0
+    #: Every bridge name the call asked the host for, when a bridge was loaded.
+    bridge: tuple[str, ...] = ()
+    #: Those of them the snapshot could not answer. Each is counted in
+    #: :attr:`invented` as well.
+    unanswered: tuple[str, ...] = ()
 
     @property
     def usable(self) -> bool:
@@ -102,6 +108,9 @@ class Run:
     functions: tuple[str, ...]
     #: Every attribute the stub had to invent, across the whole run.
     invented: tuple[str, ...]
+    #: Every Firestore document, database path and callable function the
+    #: host's bridge reached for, when one was loaded.
+    reached: tuple[str, ...] = ()
 
     def by_name(self) -> dict[str, Answer]:
         return {one.name: one for one in self.answers}
@@ -164,6 +173,7 @@ def ask(
     environment: Environment,
     calls: list[Call],
     warm_up: bool = True,
+    bridge: Bridge | None = None,
 ) -> Run:
     """Run the game's own functions and return what they answered.
 
@@ -177,6 +187,8 @@ def ask(
             the caches the game's own rules fill are filled *by them* before
             anything is measured. Sound because nothing but the game's code
             writes them; off for a test that wants the cold answer.
+        bridge: The host's ``firebase.js`` and a snapshot to answer server
+            values from. Without one, a rule that asks the host throws.
 
     Raises:
         NoRuntime: If Node is missing.
@@ -196,6 +208,8 @@ def ask(
         ],
         **environment.as_job(),
     }
+    if bridge is not None:
+        job["bridge"] = bridge.as_job()
     return _invoke(job, source)
 
 
@@ -232,9 +246,12 @@ def _invoke(job: dict[str, Any], source: bytes) -> Run:
                 missing=bool(one.get("missing")),
                 invented=int(one.get("invented", 0)),
                 cold_cache=int(one.get("coldCache", 0)),
+                bridge=tuple(one.get("bridge", ())),
+                unanswered=tuple(one.get("unanswered", ())),
             )
             for one in payload.get("answers", [])
         ),
         functions=tuple(payload.get("functions", ())),
         invented=tuple(payload.get("invented", ())),
+        reached=tuple(payload.get("reached", ())),
     )

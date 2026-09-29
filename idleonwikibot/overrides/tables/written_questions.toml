@@ -367,3 +367,15 @@ bonus and the account bonus. This is the only one with `#`. Elsewhere in the
 game's text `#` is replaced by a count the player has, and nothing replaces it
 in this line."""
 underived = "what a character looks like in the game's font is not in the bundle"
+
+[[question]]
+about = "_vars"
+ask = "What are these 13 server variables for, given that the game's code in 1.22 never reads them: A_empoExpon, CompBatch, EventOddz, EventVal1, LetIOSin, PristineCharm, RandomTest, RemoveVials, Test, TestData, WhateverKeyYouWant, tgt_RPid and tgt_req?"
+known = """The `_vars` document held 78 variables on 2026-09-28. The 1.22 code reads
+65 of them, every one by a literal name through `getServerVarLoad`,
+`getServerVarLoadString` or `getServerVarLoadList` -- 321 reads in all -- and
+none of these 13. `tgt_req` is `[0, 150, 300, 400, 500, 600, 700, 99999]` and
+`tgt_RPid` is `[3, 1, 0]`; `tgt_EoS` and `tgt_season`, which the code does read,
+sit beside them. Whether the others are retired, reserved for a coming update,
+or read by something other than the game is not in the data."""
+underived = "the variables live on the server, not in the bundle, and the bundle only shows which of them it reads"

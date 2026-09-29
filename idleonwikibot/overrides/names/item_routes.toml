@@ -2,12 +2,12 @@
 #
 # Forty-nine of the exported repositories name an item somewhere, and most of
 # them are not saying where the item comes from. `AssetRepo` names 2,415 because
-# each has a picture; `SlabItemSortRepo` names 1,927 because each has a place in
+# each has a picture; `SlabItemOrderRepo` names 1,927 because each has a place in
 # the slab. Mining either for sources would tell a reader that a card drops from
 # its own artwork, and it would look comprehensive while doing it.
 #
 # So every repository that references an item is written down here with a
-# verdict, and `SourceRepo` may only take a route from one marked `Source` or
+# verdict, and `ItemSourceRepo` may only take a route from one marked `Source` or
 # `SourceAndUse`. A repository that references an item and has no entry is
 # refused loudly rather than assumed harmless: an unclassified repository is one
 # nobody has looked at, which is exactly the state this file exists to end.
@@ -22,7 +22,7 @@
 # ## What an entry needs
 #
 #   [[route]]
-#   repository = "FishPoolRepo"
+#   repository = "FishingPoolRepo"
 #   verdict    = "Source"
 #   fields     = "fish, cardDrop"      # which field carries the item id
 #   sample     = 26                    # items referenced, on 1.20d
@@ -36,7 +36,7 @@
 #
 # Twenty-four of the forty-nine are mentions, and four of those are one word that
 # happens to be an item id -- `GuildIconRepo.colour = "Gold"`,
-# `MealRepo.bonusKey = "Cash"`, `DungeonPassiveRepo.levelUpText = "EXP"`, and
+# `CookingMealRepo.bonusKey = "Cash"`, `DungeonPassiveRepo.levelUpText = "EXP"`, and
 # `ObolRarityRepo`'s keys `Gold` and `Void`. A larger family of the same thing is
 # the resource nodes: `Copper`, `OakTree`, `Fish1` and `Bug1` are monster ids in
 # `MonsterRepo` and `CardRepo` *and* item ids, and the two are different things.
@@ -57,21 +57,21 @@ sample = 2415
 reason = "the item has a picture; artwork is not a route"
 
 [[route]]
-repository = "SlabItemSortRepo"
+repository = "SlabItemOrderRepo"
 verdict = "Mention"
 fields = "<key>"
 sample = 1928
 reason = "the item has a place in the slab; existing is not being obtainable"
 
 [[route]]
-repository = "ItemSetRepo"
+repository = "EquipmentSetMemberRepo"
 verdict = "Mention"
 fields = "<key>"
 sample = 429
 reason = "the item belongs to a set; a set is a property, not a route"
 
 [[route]]
-repository = "CodeGrantRepo"
+repository = "ItemCodeGrantRepo"
 verdict = "Source"
 fields = "<key>"
 sample = 292
@@ -141,28 +141,28 @@ sample = 28
 reason = "which line/lure the item is"
 
 [[route]]
-repository = "KeychainBonusRepo"
+repository = "DungeonKeychainBonusRepo"
 verdict = "Mention"
 fields = "<key>"
 sample = 25
 reason = "the keychain's bonuses; nothing here says where a keychain comes from"
 
 [[route]]
-repository = "CritterRepo"
+repository = "TrappingCritterRepo"
 verdict = "Mention"
 fields = "<key>"
 sample = 11
 reason = "which critter the item is"
 
 [[route]]
-repository = "MapDataRepo"
+repository = "MonsterMapRepo"
 verdict = "Mention"
 fields = "enemy"
 sample = 7
 reason = "as MapRepo"
 
 [[route]]
-repository = "TrapBoxRepo"
+repository = "TrappingTrapBoxRepo"
 verdict = "Mention"
 fields = "<key>"
 sample = 7
@@ -204,14 +204,14 @@ sample = 2
 reason = "the rarity words Gold and Void collide with item ids"
 
 [[route]]
-repository = "MealRepo"
+repository = "CookingMealRepo"
 verdict = "Mention"
 fields = "bonusKey"
 sample = 1
 reason = "the bonus key `Cash` collides with an item id"
 
 [[route]]
-repository = "InfiniteTerritoryRepo"
+repository = "BreedingInfiniteTerritoryRepo"
 verdict = "Mention"
 fields = "enemies[].id"
 sample = 1
@@ -232,11 +232,11 @@ sample = 1
 reason = "the stat key `EXP` collides with an item id"
 
 [[route]]
-repository = "EnemyTableRepo"
+repository = "MonsterDropRepo"
 verdict = "Source"
 fields = "drops[].item"
 sample = 693
-reason = "a monster's own drop list -- already SourceRepo's Drop route"
+reason = "a monster's own drop list -- already ItemSourceRepo's Drop route"
 
 [[route]]
 repository = "EnemyRepo"
@@ -246,7 +246,7 @@ sample = 693
 reason = "the same drops, joined onto the enemy"
 
 [[route]]
-repository = "TaskUnlocksRepo"
+repository = "TaskUnlockRepo"
 verdict = "Source"
 fields = "tiers[][].item"
 sample = 161
@@ -257,7 +257,7 @@ repository = "DropTableRepo"
 verdict = "Source"
 fields = "drops[].item"
 sample = 161
-reason = "a shared drop table -- reaches DetDrops, NOT SourceRepo"
+reason = "a shared drop table -- reaches DetDrops, NOT ItemSourceRepo"
 
 [[route]]
 repository = "VendorRepo"
@@ -267,63 +267,63 @@ sample = 136
 reason = "the shop sells it"
 
 [[route]]
-repository = "GemShopRepo"
+repository = "GemShopItemRepo"
 verdict = "Source"
 fields = "item"
 sample = 74
 reason = "the gem shop sells it"
 
 [[route]]
-repository = "SubTableRepo"
+repository = "DropTableSourceRepo"
 verdict = "Source"
 fields = "sources[].name"
 sample = 71
 reason = "which monsters reach a shared table -- DetDrops' second route"
 
 [[route]]
-repository = "FishPoolRepo"
+repository = "FishingPoolRepo"
 verdict = "Source"
 fields = "fish / cardDrop"
 sample = 26
 reason = "fishing a pool yields the fish and, at cardChance, the card"
 
 [[route]]
-repository = "FlurboShopRepo"
+repository = "DungeonFlurboShopRepo"
 verdict = "Source"
 fields = "intId"
 sample = 14
 reason = "the Flurbo shop sells it"
 
 [[route]]
-repository = "AnvilRepo"
+repository = "AnvilProductionRepo"
 verdict = "Source"
 fields = "item"
 sample = 14
 reason = "the anvil produces it"
 
 [[route]]
-repository = "TaskShopDescRepo"
+repository = "TaskShopUpgradeRepo"
 verdict = "Source"
 fields = "reward"
 sample = 9
 reason = "the task shop hands it over"
 
 [[route]]
-repository = "WeeklyShopRepo"
+repository = "WeeklyBossShopRepo"
 verdict = "Source"
 fields = "internalName"
 sample = 6
 reason = "the weekly-boss shop sells it (Items section only)"
 
 [[route]]
-repository = "SkullShopRepo"
+repository = "SkullShopItemRepo"
 verdict = "Source"
 fields = "rewardId"
 sample = 6
 reason = "the skull shop sells it"
 
 [[route]]
-repository = "RecipeRepo"
+repository = "AnvilRecipeRepo"
 verdict = "SourceAndUse"
 fields = "<key> / components[].item"
 sample = 701
@@ -337,7 +337,7 @@ sample = 406
 reason = "quest pay and quest cost"
 
 [[route]]
-repository = "PostOfficeRepo"
+repository = "PostOfficeOrderRepo"
 verdict = "SourceAndUse"
 fields = "rewards[].item / orders[].item"
 sample = 162
@@ -351,28 +351,28 @@ sample = 38
 reason = "the salt is produced; the costs are spent"
 
 [[route]]
-repository = "BubbleRepo"
+repository = "AlchemyBubbleRepo"
 verdict = "Use"
 fields = "requirements[].item"
 sample = 146
 reason = "brewing cost"
 
 [[route]]
-repository = "VialRepo"
+repository = "AlchemyVialRepo"
 verdict = "Use"
 fields = "item"
 sample = 86
 reason = "the item the vial is brewed from"
 
 [[route]]
-repository = "JewelRepo"
+repository = "LabJewelRepo"
 verdict = "Use"
 fields = "requirements[].item"
 sample = 21
 reason = "jewel cost"
 
 [[route]]
-repository = "ChipRepo"
+repository = "LabChipRepo"
 verdict = "Use"
 fields = "requirements[].item"
 sample = 21
@@ -386,14 +386,14 @@ sample = 6
 reason = "salt lick cost"
 
 [[route]]
-repository = "BuildingRepo"
+repository = "ConstructionBuildingRepo"
 verdict = "Use"
 fields = "levelUpReq[].item"
 sample = 6
 reason = "building level-up cost"
 
 [[route]]
-repository = "PrayerRepo"
+repository = "WorshipPrayerRepo"
 verdict = "Use"
 fields = "soul"
 sample = 5

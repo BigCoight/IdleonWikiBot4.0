@@ -130,7 +130,7 @@ def test_the_tables_it_joins_are_still_published_themselves() -> None:
     # keeps working.
     from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
     from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-    from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
+    from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 
     joined = MapRepo.dependencies().values()
-    assert {MapNameRepo, MapPortalsRepo, MapSceneRepo} <= set(joined)
+    assert {MapNameRepo, MapPortalRepo, MapSceneRepo} <= set(joined)

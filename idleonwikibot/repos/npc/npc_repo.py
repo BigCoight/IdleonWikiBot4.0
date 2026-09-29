@@ -17,7 +17,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.common.component import Component, reward_kind
-from idleonwikibot.models.npc.dialogue import CustomRequirement, DialogueLine, Quest
+from idleonwikibot.models.npc.dialogue import DialogueLine, NpcCustomRequirement, Quest
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_place import NpcPlace, PlacementEvidence
 from idleonwikibot.repos.base import Repository
@@ -268,7 +268,7 @@ class NpcRepo(Repository[Npc]):
         wide: set[tuple[str, int]] = set()
         if self.account_wide.sections_present():
             wide = {
-                (str(row.npc), int(row.x1)) for _key, row in self.account_wide.items()
+                (str(row.npc), int(row.quest_index)) for _key, row in self.account_wide.items()
             }
         story: set[tuple[str, int]] = set()
         if self.main_quests.sections_present():
@@ -294,7 +294,7 @@ class NpcRepo(Repository[Npc]):
             for item, count in zip(wanted, counts, strict=False)
         ]
 
-    def _conditions(self, index: int, args: Any) -> list[CustomRequirement]:
+    def _conditions(self, index: int, args: Any) -> list[NpcCustomRequirement]:
         """A `Custom` quest's conditions, already grouped four to a row."""
         found = []
         for position, entry in enumerate(args.get("CustomArray") or []):
@@ -306,7 +306,7 @@ class NpcRepo(Repository[Npc]):
                 )
                 continue
             found.append(
-                CustomRequirement(
+                NpcCustomRequirement(
                     description=entry[0],
                     target=entry[1],
                     comparison=str(entry[2]),

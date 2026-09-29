@@ -28,14 +28,16 @@ from idleonwikibot.models.item.specific.trap_box_item import TrapBoxItem
 from idleonwikibot.models.item.specific.weapon_item import WeaponItem
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
-from idleonwikibot.repos.dungeons.keychain_bonus_repo import KeychainBonusRepo
+from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
+    DungeonKeychainBonusRepo,
+)
 from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
 from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
 from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
-from idleonwikibot.repos.item.trap_box_repo import TrapBoxRepo
+from idleonwikibot.repos.item.trapping_trap_box_repo import TrappingTrapBoxRepo
 from idleonwikibot.repos.names import NameSource
 
 #: What the game calls a food that is golden. The two are the same ``typeGen``
@@ -134,12 +136,12 @@ class SpecificItemRepo(Repository[BaseItem]):
     details: ItemDetailRepo
     cards: CardRepo
     drop_chances: CardDropChanceRepo
-    keychain_bonuses: KeychainBonusRepo
+    keychain_bonuses: DungeonKeychainBonusRepo
     statues: StatueRepo
     tackle: FishingToolkitRepo
     stamp_descriptions: StampDescriptionRepo
     storage_orders: StorageOrderRepo
-    trap_boxes: TrapBoxRepo
+    trap_boxes: TrappingTrapBoxRepo
 
     def build(self) -> None:
         builders = self._builders()

@@ -2,7 +2,7 @@
 # for the groups the game's own tables do not already give.
 #
 # Most of the answer is derived and is not in this file. `sprites/grouping.py`
-# asks, in order: a group written here, then the world `MapDataRepo` places the
+# asks, in order: a group written here, then the world `MonsterMapRepo` places the
 # monster in, then `CompanionRepo`, then `_other`. This file is only the first
 # step, and it is short on purpose.
 #

@@ -23,7 +23,7 @@ from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import sailing_map
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world5.island_info_repo import IslandInfoRepo
+from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -42,7 +42,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 def run(args: argparse.Namespace) -> int:
     try:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
-        islands = [one for _, one in IslandInfoRepo.load(
+        islands = [one for _, one in SailingIslandRepo.load(
             Version(resolved.label, args.sections_root)
         ).items()]
         images = ImageIndex(args.exported_root / resolved.label / "images")

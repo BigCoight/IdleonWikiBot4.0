@@ -4,7 +4,7 @@
   needs (a mantissa and a power of ten in the game) and the map its cage is on.
 - **Coral Kid** (`CoralKidUpgradeRepo`, `CoralRulesRepo`): each upgrade's text,
   and from the game's code its cost, cost growth, bonus curve and unlock.
-- **Dancing Coral** (`DancingCoralRepo`, `CoralRulesRepo`): each coral's cost,
+- **Dancing Coral** (`DancingCoralUpgradeRepo`, `CoralRulesRepo`): each coral's cost,
   bonus text, amount per level, the shrine it raises and by how many levels,
   and the shrine level its bonus counts from.
 """
@@ -22,7 +22,7 @@ from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
 from idleonwikibot.repos.world7.coral_rules_repo import CoralRulesRepo
-from idleonwikibot.repos.world7.dancing_coral_repo import DancingCoralRepo
+from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
 
 
 def said(text: object) -> str:
@@ -39,7 +39,7 @@ def kid_rules(rules: CoralRules | None, index: int) -> dict[str, Any]:
     return {
         "cost": rules.kid_base * rules.kid_position_growth**index,
         "costGrowth": rules.kid_level_growth[index],
-        "bonus": rules.kid_bonuses[index],
+        "bonus": rules.kid_bonuses[index].model_dump(exclude_none=True),
         "unlockLevel": None if first else rules.kid_unlock_levels[index],
         "unlockCost": rules.kid_first_cost if first else None,
         "unlockChance": rules.kid_first_chance if first else None,
@@ -68,7 +68,7 @@ def coral_reef_data(source: Source, version: str) -> DataPage:
                           if rules and one.index < len(rules.dancing_currencies) else None),
              "shrineLevels": rules.shrine_levels if rules else None,
              "bonusFrom": rules.bonus_from if rules else None}
-            for _key, one in source.repo(DancingCoralRepo).items()
+            for _key, one in source.repo(DancingCoralUpgradeRepo).items()
         ],
     }
     return DataPage(

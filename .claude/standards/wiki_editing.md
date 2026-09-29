@@ -211,7 +211,7 @@ them.
   `raretip=1` adds the rare-table marker.
 - **Which one is a property of the field, never of the value.** A `0.5` that
   means half a level sent to `Chancedisplay` publishes as `1 in 2`. A field that
-  says *chance* may not be a probability: `ArtifactRepo`'s `Base find chance`
+  says *chance* may not be a probability: `SailingArtifactRepo`'s `Base find chance`
   runs to 1,500,000,000. Decide per field, from what the game does with it. The
   changelog's choices are in `overrides/wiki/number_templates.toml`
   (`core/wiki/numbers.py` applies them).
@@ -275,6 +275,9 @@ them.
 
 ## Where the work is
 
+- **A worker merges `main` into its own branch** whenever `main` moves, and
+  before adding code on top of it. It never merges its branch into `main`;
+  the architect does.
 - **Wiki work branches from `main`.** The wiki branch `item-templates-of-our-own`
   was merged into `main` at `32063b3`. `wiki/` holds the local copies of the
   bot's pages, and `wiki/_pages.json` maps titles to files.

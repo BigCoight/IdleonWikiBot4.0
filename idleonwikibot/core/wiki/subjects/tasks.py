@@ -1,13 +1,13 @@
 """``Module:Tasks/data.json``: the task board, world by world.
 
 - **Tasks**: each world's eight tasks, a row per tier: the threshold, the
-  unlock points and the merits it gives (`TaskDescriptionRepo`).
+  unlock points and the merits it gives (`TaskRepo`).
 - **Daily tasks**: the rows from position 8 on. The board's ninth slot shows
   one of them at a time; each has one tier and gives no merits.
-- **Merit shop**: each world's purchases (`TaskShopDescRepo`): the text, the
+- **Merit shop**: each world's purchases (`TaskShopUpgradeRepo`): the text, the
   words its `}` takes (one per purchase), and the task a purchase needs with
   the tier the first purchase needs (each one after needs one more).
-- **Unlocks**: the items and gems each unlock tier opens (`TaskUnlocksRepo`),
+- **Unlocks**: the items and gems each unlock tier opens (`TaskUnlockRepo`),
   the task trophies each unlock needs, and the unlocks each anvil tab needs.
 
 Every text is the game's own, marks and all; `Module:Tasks` fills them.
@@ -23,9 +23,9 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.misc.task_description_repo import TaskDescriptionRepo
-from idleonwikibot.repos.misc.task_shop_desc_repo import TaskShopDescRepo
-from idleonwikibot.repos.misc.task_unlocks_repo import TaskUnlocksRepo
+from idleonwikibot.repos.misc.task_repo import TaskRepo
+from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
 
 #: How many of a world's rows are tasks; the rest are its daily tasks.
 TASKS_PER_WORLD = 8
@@ -70,13 +70,13 @@ def trophies(unlock: int) -> int:
 def world_tasks(source: Source) -> list[dict[str, Any]]:
     """Each world's tasks and daily tasks, in the order the board lists them."""
     by_world: dict[int, list[Any]] = {}
-    for one in source.repo(TaskDescriptionRepo).as_list:
+    for one in source.repo(TaskRepo).as_list:
         by_world.setdefault(int(one.group), []).append(one)
     worlds = []
     for world, rows in sorted(by_world.items()):
         tasks, dailies = [], []
         for position, one in enumerate(rows):
-            words = said(one.tier_words).split("|")
+            words = said(one.level_text).split("|")
             thresholds = [value for value in one.thresholds if value is not None]
             if position < TASKS_PER_WORLD:
                 tasks.append(
@@ -89,7 +89,7 @@ def world_tasks(source: Source) -> list[dict[str, Any]]:
                                 "tier": tier + 1,
                                 "threshold": threshold,
                                 "word": words[tier] if tier < len(words) and words[tier] != "Blank420q" else None,
-                                "points": points(one.first_tier_points, world, tier),
+                                "points": points(one.points_base, world, tier),
                                 "merits": merits(tier),
                             }
                             for tier, threshold in enumerate(thresholds)
@@ -103,7 +103,7 @@ def world_tasks(source: Source) -> list[dict[str, Any]]:
                         "name": said(one.name),
                         "text": said(one.description),
                         "threshold": thresholds[0] if thresholds else None,
-                        "points": points(one.first_tier_points, world, 0),
+                        "points": points(one.points_base, world, 0),
                     }
                 )
         worlds.append({"world": world, "tasks": tasks, "dailies": dailies})
@@ -118,7 +118,7 @@ def reward_name(source: Source, reward: str) -> str | None:
 
 def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[dict[str, Any]]]:
     """Each world's merit shop in the order the shop lists it, unwritten rows left out."""
-    repo = source.repo(TaskShopDescRepo)
+    repo = source.repo(TaskShopUpgradeRepo)
     task_names = {world["world"]: [task["name"] for task in world["tasks"]] for world in worlds}
     shops: dict[int, list[dict[str, Any]]] = {}
     positions: dict[int, int] = {}
@@ -135,17 +135,17 @@ def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[
         # others it holds the placeholder `Descline2` and the requirement shows.
         lines = [said(one.description_1)] + ([said(one.description_2)] if required is None else [])
         # `}` takes the word at the purchases made so far: one per purchase.
-        words = said(one.fill_words).split("|") if "}" in said(one.description_1) else []
+        words = said(one.level_text).split("|") if "}" in said(one.description_1) else []
         shops.setdefault(shop, []).append(
             {
                 "position": position,
                 "text": " ".join(part for part in lines if part),
-                "fills": words[: int(one.max_purchases or 0)],
-                "bonusPerPurchase": one.bonus_per_purchase,
+                "fills": words[: int(one.max_level or 0)],
+                "bonusPerPurchase": one.bonus_per_level,
                 "cost": float(one.cost),
-                "maxPurchases": one.max_purchases,
+                "maxPurchases": one.max_level,
                 "requiredTask": names[required] if required is not None and required < len(names) else None,
-                "requiredTier": one.required_tier if required is not None else None,
+                "requiredTier": one.required_task_count if required is not None else None,
                 # The picture the shop draws: the reward's own (an item's, by its
                 # name) or the game's picture of that id.
                 "reward": None if str(one.reward) == "Blank" else str(one.reward),
@@ -158,7 +158,7 @@ def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[
 def unlocks(source: Source) -> list[dict[str, Any]]:
     """Each world's unlock tiers: the items, or gems, each tier opens."""
     out = []
-    for _key, world in source.repo(TaskUnlocksRepo).items():
+    for _key, world in source.repo(TaskUnlockRepo).items():
         tiers = []
         for tier, entries in enumerate(world.tiers):
             opened: list[dict[str, Any]] = []

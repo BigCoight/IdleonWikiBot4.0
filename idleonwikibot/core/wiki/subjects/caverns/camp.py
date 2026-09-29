@@ -7,8 +7,8 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import UNMADE, game, number, said
 from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
-from idleonwikibot.repos.world5.hole.measurement_repo import MeasurementRepo
-from idleonwikibot.repos.world5.hole.sediment_repo import SedimentRepo
+from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
+from idleonwikibot.repos.world5.hole.well_sediment_repo import WellSedimentRepo
 
 #: Studies whose bonus is not the level times the value (``StudyBolaiaBonuses``):
 #: Bravery's is ``min(32, 12 + level * value)``, Justice's ``50 + level * value``.
@@ -27,7 +27,7 @@ def measurement_rows(source: Source) -> list[dict[str, Any]]:
             "stat": said(game(one.stat)),
             "currency": one.cost_resource,
         }
-        for one in source.repo(MeasurementRepo).as_list
+        for one in source.repo(HoleMeasurementRepo).as_list
     ]
 
 
@@ -60,5 +60,5 @@ def sediment_rows(source: Source) -> list[dict[str, Any]]:
     """The Well's sediments, and the rocks cleared that open each."""
     return [
         {"sediment": one.index, "rocks": number(one.rocks_to_clear)}
-        for one in source.repo(SedimentRepo).as_list
+        for one in source.repo(WellSedimentRepo).as_list
     ]

@@ -1,10 +1,10 @@
 """``Module:Breeding/data.json``: Breeding's genetics, territories and arena bonuses.
 
-- **Genetics** (`PetGeneRepo`): each gene, its type, ability cooldown, and its
+- **Genetics** (`BreedingGeneRepo`): each gene, its type, ability cooldown, and its
   fighting and secondary effects.
-- **Territories** (`TerritoryFightRepo`, `MonsterRepo`): each territory's group,
+- **Territories** (`BreedingTerritoryFightRepo`, `MonsterRepo`): each territory's group,
   the foraging it needs, and its enemies by name with their health.
-- **Arena bonuses** (`ArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at.
+- **Arena bonuses** (`BreedingArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at.
 """
 
 from __future__ import annotations
@@ -15,9 +15,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-from idleonwikibot.repos.world4.arena_bonus_repo import ArenaBonusRepo
-from idleonwikibot.repos.world4.pet_gene_repo import PetGeneRepo
-from idleonwikibot.repos.world4.territory_fight_repo import TerritoryFightRepo
+from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
+from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo
+from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
+    BreedingTerritoryFightRepo,
+)
 
 
 def said(text: object) -> str:
@@ -40,11 +42,11 @@ def breeding_data(source: Source, version: str) -> DataPage:
             {
                 "name": said(one.name),
                 "type": one.ability_type.name,
-                "cooldown": one.cooldown,
+                "cooldown": one.ability_cooldown,
                 "fighting": said(one.description),
                 "secondary": said(one.combat_description),
             }
-            for _key, one in source.repo(PetGeneRepo).items()
+            for _key, one in source.repo(BreedingGeneRepo).items()
         ],
         "territories": [
             {
@@ -55,11 +57,11 @@ def breeding_data(source: Source, version: str) -> DataPage:
                     for enemy in one.enemies
                 ],
             }
-            for _key, one in source.repo(TerritoryFightRepo).items()
+            for _key, one in source.repo(BreedingTerritoryFightRepo).items()
         ],
         "arena": [
             {"rank": one.rank, "text": said(one.description), "round": one.round}
-            for one in source.repo(ArenaBonusRepo).as_list
+            for one in source.repo(BreedingArenaBonusRepo).as_list
         ],
     }
     return DataPage(

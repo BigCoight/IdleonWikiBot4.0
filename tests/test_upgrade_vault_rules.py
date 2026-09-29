@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import upgrade_vault
-from idleonwikibot.repos.misc.upgrades.upgrade_vault_repo import UpgradeVaultRepo
+from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
 
 LV = 'c.asNumber(a.engine.getGameAttribute("UpgVault")[Math.round(t)])'
@@ -56,7 +56,7 @@ def test_a_test_that_is_not_a_position_is_refused() -> None:
 
 def test_build_122_draws_every_cost_and_mastery(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    rows = UpgradeVaultRepo.load(version).as_list
+    rows = VaultUpgradeRepo.load(version).as_list
     # Blue, green and red: the upgrades Vault Mastery I, II and III boost.
     assert [sum(1 for one in rows if one.mastery == m) for m in (32, 61, 89)] == [26, 17, 18]
     payload = json.loads(upgrade_vault.upgrade_vault_data(Source.for_version(version), "1.22").text)

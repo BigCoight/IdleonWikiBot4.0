@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.misc.event_shop_lineup_slot import EventShopLineupSlot
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.misc.event_shop_repo import EventShopRepo
+from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 
 #: The record the facts pass writes the event screen under.
 FACT = "event_screen"
@@ -14,14 +14,14 @@ FACT = "event_screen"
 class EventShopLineupRepo(Repository[EventShopLineupSlot]):
     """`_customblocks.event_screen`'s lineup, keyed by position.
 
-    Each upgrade number is named through `EventShopRepo`; a number it does
+    Each upgrade number is named through `EventShopUpgradeRepo`; a number it does
     not hold is reported and kept, unnamed.
     """
 
     sections = (FACTS,)
     category = "Events"
 
-    upgrades: EventShopRepo
+    upgrades: EventShopUpgradeRepo
 
     def build(self) -> None:
         found = code_fact(self, FACT)

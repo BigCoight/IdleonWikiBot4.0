@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models.item.item import Item
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.repos.item.equipment_set_member_repo import EquipmentSetMemberRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.item.item_set_repo import ItemSetRepo
-from idleonwikibot.repos.item.recipe_repo import RecipeRepo
-from idleonwikibot.repos.item.source_repo import SourceRepo
+from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.world5.slab_item_sort_repo import SlabItemSortRepo
+from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 
 
 class ItemRepo(Repository[Item]):
@@ -21,7 +21,7 @@ class ItemRepo(Repository[Item]):
 
     Every item gets a row, including the ones nothing gives out -- an item with
     no sources is the ordinary case, and a reader looking one up needs to find
-    it rather than an absence. `SourceRepo` holds only the 1,736 that come from
+    it rather than an absence. `ItemSourceRepo` holds only the 1,736 that come from
     somewhere, which is why the join is this way round.
 
     No `notes` and no wiki `itemSet`: both come from repositories this project
@@ -43,15 +43,15 @@ class ItemRepo(Repository[Item]):
 
     details: ItemDetailRepo
     specific: SpecificItemRepo
-    recipes: RecipeRepo
-    sources: SourceRepo
-    sets: ItemSetRepo
-    slab: SlabItemSortRepo
+    recipes: AnvilRecipeRepo
+    sources: ItemSourceRepo
+    sets: EquipmentSetMemberRepo
+    slab: SlabItemOrderRepo
 
     def build(self) -> None:
         for name, _ in self.details.items():
             found = self.sources.get(name)
-            # `ItemSetRepo` is keyed by set and item together, because two
+            # `EquipmentSetMemberRepo` is keyed by set and item together, because two
             # items are in more than one set. The item carries the first, which
             # is the only one for 187 of the 189 in a set at all; a page wanting
             # every membership queries the table.

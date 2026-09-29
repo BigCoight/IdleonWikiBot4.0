@@ -35,7 +35,9 @@ class OwlUpgrade(Model):
     cost_exponent: Numeric = column(2)
     unlock: MaybeNumeric = column(3)
     description: DisplayText = column(5)
-    x2: Numeric = column(6)
+    #: What each level adds: Poppy's panel writes `level * this` where the description
+    #: has `{`. Orion's rows hold `0`.
+    bonus_per_level: Numeric = column(6)
 
     class Meta:
         match_on = "name"

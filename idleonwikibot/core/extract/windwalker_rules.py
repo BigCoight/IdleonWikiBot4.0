@@ -131,7 +131,7 @@ def read_windwalker_rules(root: Node, source: bytes) -> Record:
         "hp_power": float(hp[3]),
         "hp_square_scale": float(hp[4]),
         "hp_growth": float(hp[5]),
-        "weakness_below": [[float(below), int(element)] for below, element in steps],
+        "weakness_below": [{"below": float(below), "element": int(element)} for below, element in steps],
         "weakness_column": int(last.group(1)),
         "elements": [names[at] for at in sorted(names)],
         "surplus_column": int(surplus[0]),

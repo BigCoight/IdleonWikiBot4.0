@@ -1,6 +1,6 @@
 """``Module:WindWalker/data.json``: the Wind Walker's abominations and Compass upgrades.
 
-- **Abominations** (`TitanRepo`, `CompassUpgradeRepo`, `MapNameRepo`,
+- **Abominations** (`CompassTitanRepo`, `CompassUpgradeRepo`, `MapNameRepo`,
   `ItemRepo`, `WindwalkerRulesRepo`): each abomination in the game's order, its
   map, HP and weakness (the game's rules), and the bonus its Abomination Slayer
   upgrade gives, with the dust that upgrade is bought with.
@@ -30,11 +30,11 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.compass_titan_repo import CompassTitanRepo
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS, CompassUpgradeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
-from idleonwikibot.repos.misc.titan_repo import TitanRepo
 from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
@@ -61,7 +61,7 @@ def windwalker_data(source: Source, version: str) -> DataPage:
     rules = source.repo(WindwalkerRulesRepo).get("windwalker")
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
-    titans = source.repo(TitanRepo).as_list
+    titans = source.repo(CompassTitanRepo).as_list
     upgrades = source.repo(CompassUpgradeRepo).as_list
     rando = source.repo(RandoListRepo)
     slayers = [one for one in upgrades if one.group == SLAYERS]
@@ -113,10 +113,10 @@ def windwalker_data(source: Source, version: str) -> DataPage:
 
 def _upgrade(one: Any, at: int, group: str, rules: Any, items: ItemRepo, rando: RandoListRepo) -> dict[str, Any]:
     most = int(one.max_level)
-    # CompassUpgrade names columns 6 to 10 x1 to x5: the surplus test's column
-    # and the price's list number (column 10, x5) are among them.
-    surplus = rules is not None and rules.surplus_word in str(getattr(one, f"x{rules.surplus_column - 5}", ""))
-    listed = _listing(rando, (rules.group_list if rules else 0) + int(one.x5))
+    # The surplus test reads the column the fact names; the price's list is the
+    # one the upgrade's path (column 10) numbers.
+    surplus = rules is not None and rules.surplus_word in str(_column(one, rules.surplus_column))
+    listed = _listing(rando, (rules.group_list if rules else 0) + int(one.path))
     size, position = len(listed), (listed.index(str(at)) if str(at) in listed else -1)
     cost = (lambda level: rules.cost(one.base_cost, one.cost_scaling, size, position, level, surplus)) if rules else None
     return {
@@ -182,3 +182,11 @@ def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None
         "worlds": [{"world": world, "monsters": monsters} for world, monsters in worlds.items()],
         "unplaced": unplaced,
     }
+
+
+def _column(row: Any, number: int) -> Any:
+    """The value of a model's column ``number``, whatever the model names it."""
+    for name, at in type(row).columns.items():
+        if at == number:
+            return getattr(row, name)
+    return None

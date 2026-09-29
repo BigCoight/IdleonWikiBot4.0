@@ -1,6 +1,6 @@
 """``Module:Cooking/data.json``: Cooking's meals.
 
-- **Meals** (`MealRepo`): each meal in the game's order, with its bonus text,
+- **Meals** (`CookingMealRepo`): each meal in the game's order, with its bonus text,
   amount per level and flavour text.
 """
 
@@ -11,7 +11,7 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world4.meal_repo import MealRepo
+from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 
 
 def said(text: object) -> str:
@@ -31,7 +31,7 @@ def cooking_data(source: Source, version: str) -> DataPage:
                 "perLevel": one.bonus_qty,
                 "flavour": said(one.description),
             }
-            for one in source.repo(MealRepo).as_list
+            for one in source.repo(CookingMealRepo).as_list
         ],
     }
     return DataPage(

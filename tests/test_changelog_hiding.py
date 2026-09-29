@@ -19,7 +19,7 @@ from idleonwikibot.core.diff.presentation import RowStyle, _held_models, style_o
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.item.source import ItemSources, Source
+from idleonwikibot.models.item.item_source import ItemSource, ItemSources
 from idleonwikibot.repos.registry import all_repositories
 
 
@@ -40,11 +40,11 @@ def _hiding_models() -> list[type[Model]]:
     return sorted((one for one in seen if one.meta("hide", ())), key=lambda one: one.__name__)
 
 
-def _source(**fields: Any) -> Source:
-    return Source(**{
+def _source(**fields: Any) -> ItemSource:
+    return ItemSource(**{
         "kind": "Drop",
         "reference": "mushG",
-        "origin": "EnemyTableRepo",
+        "origin": "MonsterDropRepo",
         **fields,
     })
 
@@ -101,7 +101,7 @@ def test_an_items_sources_carry_their_hidden_fields_into_the_json() -> None:
     # `model_construct` skips validation and an alias could still go astray.
     row = ItemSources(item="Copper", sources=[_source(runtime=True)])
     dumped = json.loads(row.model_dump_json(by_alias=True))
-    assert dumped["sources"][0]["origin"] == "EnemyTableRepo"
+    assert dumped["sources"][0]["origin"] == "MonsterDropRepo"
     assert dumped["sources"][0]["namedBy"] == "Unnamed"
     assert dumped["sources"][0]["runtime"] is True
 
@@ -112,7 +112,7 @@ def test_an_items_sources_carry_their_hidden_fields_into_the_json() -> None:
 
 
 def test_a_held_models_own_declaration_is_what_binds() -> None:
-    # `ItemSources` does not and must not list `Source`'s fields. The model that
+    # `ItemSources` does not and must not list `ItemSource`'s fields. The model that
     # owns a field is the one that says whether a changelog shows it, so the
     # answer is the same wherever that model is held.
     style = style_of_model(ItemSources, "Source")
@@ -176,7 +176,7 @@ def test_the_count_still_reaches_the_readers_it_was_written_for() -> None:
     # be losing the guarantee.
     page = changelog.Page(
         kind="data",
-        slug="SourceRepo",
+        slug="ItemSourceRepo",
         title="Source",
         rows=[changelog.RowLine(kind="added", title="Copper", key="Copper", hidden=3)],
     )
@@ -387,13 +387,13 @@ def test_each_side_is_drawn_from_its_own_subject() -> None:
 
 
 def test_a_model_with_no_sentence_is_still_written_as_its_fields() -> None:
-    # `Source.render` is a one-line summary that drops the chance and the
+    # `ItemSource.render` is a one-line summary that drops the chance and the
     # quantity, so a source is not in the table: using it would hide two fields
     # with no declaration and no count.
     from idleonwikibot.core.diff.subjects import SAID
-    from idleonwikibot.models.item.source import Source as SourceModel
+    from idleonwikibot.models.item.item_source import ItemSource as ItemSourceModel
 
-    assert SourceModel not in SAID
+    assert ItemSourceModel not in SAID
 
 
 class _Hidden(Model):

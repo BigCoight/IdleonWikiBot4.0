@@ -6,7 +6,7 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Count
 
 
-class AttributeEntry(Model):
+class GameAttributeEntry(Model):
     """One key and value of an attribute the game starts as a map."""
 
     key: str
@@ -43,7 +43,7 @@ class GameAttribute(Model):
     #: start empty or as a row of zeros and carry nothing here.
     values: list[str] = []
     #: A map's starting pairs, where the attribute is one.
-    entries: list[AttributeEntry] = []
+    entries: list[GameAttributeEntry] = []
 
     class Meta:
         match_on = "key"

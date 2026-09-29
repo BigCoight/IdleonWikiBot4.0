@@ -1,0 +1,52 @@
+"""Minau's measurements."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world5.hole.hole_measurement import HoleMeasurement
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
+
+#: The paid-in resource, the multiplying stat, the stat names, the bonus text
+#: and the base bonus, by position.
+COST_RESOURCES, STATS, STAT_NAMES, BONUSES, BASE_BONUSES = 50, 52, 53, 54, 55
+
+#: The suffix that makes a base bonus approach its value instead of growing by
+#: it (``MeasurementBaseBonus``).
+APPROACHES = "TOT"
+
+
+class HoleMeasurementRepo(Repository[HoleMeasurement]):
+    """`HolesInfo[50]` and `[52..55]`, keyed by the measurement's position.
+
+    The bonus texts fix the rows. A measurement another list does not reach is
+    reported and left out; a stat index past the stat names is carried with no
+    name.
+    """
+
+    sections = (SECTION,)
+    category = "Worlds/5/Hole"
+
+    def build(self) -> None:
+        found = entries(self, COST_RESOURCES, STATS, STAT_NAMES, BONUSES, BASE_BONUSES)
+        if found is None:
+            return
+        resources, stats, stat_names, bonuses, bases = found
+        for index, text in enumerate(bonuses):
+            try:
+                base = str(bases[index])
+                stat = int(stats[index])
+                measurement = HoleMeasurement.model_validate(
+                    {
+                        "index": index,
+                        "description": text,
+                        "stat_index": stat,
+                        "stat": at(stat_names, stat),
+                        "cost_resource": resources[index],
+                        "base_bonus": base.removesuffix(APPROACHES),
+                        "approaches_cap": base.endswith(APPROACHES),
+                    }
+                )
+            except (ValueError, IndexError) as error:
+                self.version.problem(f"HolesInfo[{BONUSES}][{index}]: {error}")
+                continue
+            self.add(str(index), measurement)

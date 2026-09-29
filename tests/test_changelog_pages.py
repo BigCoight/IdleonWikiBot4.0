@@ -69,16 +69,16 @@ def test_a_field_is_labelled_the_way_the_model_names_it() -> None:
 
 def test_a_placeholder_field_keeps_its_own_name() -> None:
     # `x2` says nobody knows what the column holds. "X 2" would make that
-    # admission look like a name. `DiscoveryRepo` is down to this one: the
+    # admission look like a name. `SpelunkingDiscoveryRepo` is down to this one: the
     # other five were named once the wiki's own table headers said what they
     # are, which is the same test the card's two were named under.
-    assert style_for("DiscoveryRepo").label("x2") == "x2"
+    assert style_for("SpelunkingDiscoveryRepo").label("x2") == "x2"
 
 
 def test_a_repository_is_titled_from_the_model_when_its_own_name_says_less() -> None:
-    # `UpgradeRepo` under world7/spelunking is `SpelunkingUpgrade`, and
+    # `SpelunkingUpgradeRepo` under world7/spelunking is `SpelunkingUpgrade`, and
     # "Upgrade" as a page heading could be any of eleven repositories.
-    assert title_of("UpgradeRepo", "SpelunkingUpgrade") == "Spelunking Upgrade"
+    assert title_of("SpelunkingUpgradeRepo", "SpelunkingUpgrade") == "Spelunking Upgrade"
     # But the repository wins where it is the more specific of the two: Orion's
     # and Poppy's repositories share one model and are not one page.
     assert title_of("OrionUpgradeRepo", "OwlUpgrade") == "Orion Upgrade"
@@ -177,14 +177,14 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
         "GameAttributeRepo",
         "ItemDetailRepo",
         "ItemRepo",
-        "ItemSetRepo",
+        "EquipmentSetMemberRepo",
         "MonsterRepo",
         "NpcRepo",
         "SpecificItemRepo",
         "SushiRepo",
         "TalentDetailRepo",
-        "TomeRepo",
-        "UpgradeRepo",
+        "TomeLineRepo",
+        "SpelunkingUpgradeRepo",
     }
     nested = {
         name
@@ -193,17 +193,17 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
         if held.hidden
     }
     assert nested == {
-        "BonusRepo",
-        "CodeGrantRepo",
+        "StatBonusRepo",
+        "ItemCodeGrantRepo",
         "DetDropsRepo",
         "EnemyRepo",
         "ItemRepo",
         "MapRepo",
         "MapSceneRepo",
-        "SourceRepo",
+        "ItemSourceRepo",
         "SpecificItemRepo",
         "TalentRepo",
-        "UsesRepo",
+        "ItemUsageRepo",
     }
 
 
@@ -618,10 +618,10 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `TalentRepo` and `TalentDetailRepo` are both here and both need it: they
     # are keyed by the same bare number and each carries its own `name`.
     #
-    # `BonusRepo` is keyed by the stable id its page is addressed under --
+    # `StatBonusRepo` is keyed by the stable id its page is addressed under --
     # `total-damage` -- and named by what a player calls it.
     #
-    # `BubbleRepo` is keyed by its cauldron and its name together, because a
+    # `AlchemyBubbleRepo` is keyed by its cauldron and its name together, because a
     # name is not unique across cauldrons: `ESSENCE BOOST` is four bubbles, one
     # each in Power, Quicc, High-IQ and Kazam, out of 229 distinct names over
     # 232 rows. So the key is `Power Cauldron: ROYAL RICHES`, and a page that
@@ -631,15 +631,15 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `MineheadOpponentRepo` is keyed by position because a name is not
     # unique: `Brainhead` is opponents 20 and 21.
     assert declared == [
-        "BonusRepo",
-        "BubbleRepo",
-        "DreamUpgradeRepo",
-        "HarpNotesRepo",
+        "AlchemyBubbleRepo",
+        "EquinoxUpgradeRepo",
+        "HarpNoteRepo",
         "MapRepo",
         "MineheadOpponentRepo",
         "OrionUpgradeRepo",
         "PoppyUpgradeRepo",
         "ResearchGridBonusRepo",
+        "StatBonusRepo",
         "StatueRepo",
         "TalentDetailRepo",
         "TalentRepo",
@@ -751,7 +751,7 @@ def _order_diff(shifts: dict[str, int], extra: dict[str, str] | None = None) -> 
 
 def test_rows_that_all_shift_one_field_are_said_once() -> None:
     # Fourteen items inserted into the slab order shifted every later item, and
-    # `SlabItemSortRepo` reported that as 1,514 changed rows -- this project's
+    # `SlabItemOrderRepo` reported that as 1,514 changed rows -- this project's
     # oldest comparison lesson one level down, where the value is the position.
     repo = _order_diff({f"row{i}": i for i in range(12)})
     (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
@@ -776,7 +776,7 @@ def test_a_row_that_changed_for_another_reason_is_still_listed() -> None:
 
 def test_a_shift_too_small_to_be_a_wall_is_left_listed() -> None:
     # Nine rows of one sentence is a page a reader can still read; the eleven
-    # `TomeRepo` had is where it starts being a wall.
+    # `TomeLineRepo` had is where it starts being a wall.
     repo = _order_diff({f"row{i}": i for i in range(9)})
     (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
     assert page.notes == ()
@@ -863,8 +863,8 @@ def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
 
 
 def test_which_namespace_a_repositorys_rows_are_named_in_is_declared() -> None:
-    assert style_for("SourceRepo").names is NameSource.ITEM
-    assert style_for("RecipeRepo").names is NameSource.ITEM
+    assert style_for("ItemSourceRepo").names is NameSource.ITEM
+    assert style_for("AnvilRecipeRepo").names is NameSource.ITEM
     assert style_for("EnemyRepo").names is NameSource.MONSTER
     assert style_for("SpecificItemRepo").names is NameSource.ITEM
     # Named by itself, not by the resolver, and `key_namespace()` is what the
@@ -892,7 +892,7 @@ def test_a_collapse_note_is_not_written_on_a_page() -> None:
     # the app, where those rows are shown.
     page = changelog.Page(
         kind="data",
-        slug="SourceRepo",
+        slug="ItemSourceRepo",
         title="Source",
         category="Item/Sources",
         rows=[],

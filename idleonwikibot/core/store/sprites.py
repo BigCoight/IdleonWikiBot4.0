@@ -13,7 +13,7 @@ what lets this run for a capture whose sections are long gone:
 which sheet, what it is ``AssetRepo``: ``namedBy: Sprite`` and its display name
 how many frames         ``AssetRepo.frames``, from the resource table
 where walking starts    ``MonsterRepo``: ``movingFrame`` and ``deathFrame``
-which world             ``MapDataRepo``, for 112 of 223; the rest go to
+which world             ``MonsterMapRepo``, for 112 of 223; the rest go to
                         ``_other``
 the grid                nowhere -- detected, or overridden by hand
 ======================  ====================================================
@@ -489,7 +489,7 @@ def _monster(monsters: dict[str, Any], display: str) -> str | None:
 
 
 def _worlds(data: dict[str, Any]) -> dict[str, str]:
-    rows = data.get("Enemies/MapDataRepo", {})
+    rows = data.get("Enemies/MonsterMapRepo", {})
     if not isinstance(rows, dict):
         return {}
     return {

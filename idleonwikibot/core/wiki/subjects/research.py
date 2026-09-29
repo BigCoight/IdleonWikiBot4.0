@@ -2,7 +2,7 @@
 
 - **Observations** (`OccurrenceRepo`, `MapNameRepo`): name, the Research level
   and roll each needs, the game's hint to where it is, and the map it is on.
-- **Posty Notes** (`PostyNoteRepo`): each note's text and, from the game's code,
+- **Posty Notes** (`ResearchPostyNoteRepo`): each note's text and, from the game's code,
   the Research level it arrives at.
 - **Shapes** (`ResearchShapeRepo`): name, the game's text, and the bonus its
   marks stand for (`{` the bonus, `}` 1 plus the bonus in hundredths).
@@ -17,7 +17,7 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world5.occurrence_repo import OccurrenceRepo
-from idleonwikibot.repos.world7.posty_note_repo import PostyNoteRepo
+from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 
 
@@ -40,7 +40,7 @@ def research_data(source: Source, version: str) -> DataPage:
         ],
         "postyNotes": [
             {"index": one.index, "text": said(one.description), "level": one.research_level}
-            for _key, one in source.repo(PostyNoteRepo).items()
+            for _key, one in source.repo(ResearchPostyNoteRepo).items()
         ],
         "shapes": [
             {"name": said(one.name), "text": said(one.description), "bonus": one.bonus}

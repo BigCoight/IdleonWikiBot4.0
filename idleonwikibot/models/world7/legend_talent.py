@@ -12,7 +12,8 @@ class LegendTalent(Model):
     name: DisplayText = column(0)
     max_level: Count = column(1)
     bonus_value: MaybeNumeric = column(2)
-    x3: DisplayText = column(3)
+    #: Unread: nothing in the game reads column 3, which is `filler` in all 50 rows.
+    unread_column_3: DisplayText = column(3, asked=True)
     bonus: DisplayText = column(4)
     description: DisplayText = column(5)
     #: The talent's place in the Legend Talents screen, ``Spelunky[26]``: the

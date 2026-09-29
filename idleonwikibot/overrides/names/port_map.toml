@@ -18,7 +18,7 @@
 # dangerous thing this file can say -- a wrong one records a missing repository as
 # finished. Two of the plausible ones were wrong: `EnemyRepo` is a nine-dependency
 # aggregator rather than an earlier `MonsterRepo`, and `PostOfficeUpgradesRepo`
-# already exists in the fork under that exact name, so `PostOfficeRepo` is not it.
+# already exists in the fork under that exact name, so `PostOfficeOrderRepo` is not it.
 #
 # So a rename needs three things, and the report **raises** without them:
 #
@@ -105,7 +105,7 @@ evidence = """Both sections, all 94 signs, same join on the index `SSignInfoUI` 
 
 
 [renamed.ConstellationsRepo]
-to = "ConstellationRepo"
+to = "StarChartConstellationRepo"
 section = "StarQuests"
 evidence = """Same section, all 64 rows, same 15 all-blank rows treated as padding. Singular to match the model `Constellation`, as this project names every other pair. 4.0 derives a constellation's world from its map index rather than from 3.0's hand-written row offsets -- `1 + n - 12`, `- 23`, `- 34`, `- 44`, `- 54` -- which are a table of row positions written as arithmetic, include a branch that can never fire, and skip the letter `F`."""
 
@@ -121,7 +121,7 @@ evidence = """Same section, all 19 sets, same four lists per set and the same fi
 reason = "decision 3 -- wiki-scraping repos (sets and notes)"
 evidence = """A `FileRepository` whose `generateRepo` raises: its data is a \
 cached JSON scraped from the wiki, not anything in the bundle. Not to be confused \
-with `ItemSetRepo`, which derives sets from `ItemDetailRepo` and is game data."""
+with `EquipmentSetMemberRepo`, which derives sets from `ItemDetailRepo` and is game data."""
 
 [dropped.WikiSourceRepo]
 reason = "decision 3 -- wiki-scraping repos (sets and notes)"
@@ -169,5 +169,5 @@ file, as a discriminated union."""
 
 [dropped.CustomSourceRepo]
 reason = "decision 3 -- hand-written data, not a parsed section"
-evidence = """Not dropped, moved: its 405 lines of Python are now `overrides/custom_sources.toml`, read by `SourceRepo` as its `Custom` route. All 44 of its `addToSource` calls are accounted for -- 49 sources covering 305 items, read out with `ast` rather than by eye -- and 34 of them carry a wiki page. It declares no section and never did: every value is a human's knowledge of where an event box or a contest prize came from, which is the hand-data-in-code pattern `repos/overrides.py` exists to end."""
+evidence = """Not dropped, moved: its 405 lines of Python are now `overrides/custom_sources.toml`, read by `ItemSourceRepo` as its `Custom` route. All 44 of its `addToSource` calls are accounted for -- 49 sources covering 305 items, read out with `ast` rather than by eye -- and 34 of them carry a wiki page. It declares no section and never did: every value is a human's knowledge of where an event box or a contest prize came from, which is the hand-data-in-code pattern `repos/overrides.py` exists to end."""
 

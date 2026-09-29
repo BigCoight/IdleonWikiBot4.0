@@ -272,11 +272,13 @@ def plan_page(
     )
 
 
-def credentials_home() -> Path:
+def credentials_home(name: str = CREDENTIALS) -> Path:
     """The credentials **file** looked for when nobody names one, path and name.
 
     It returns the file, not the directory holding it, so it is used as it
-    stands and never joined with :data:`CREDENTIALS` again.
+    stands and never joined with :data:`CREDENTIALS` again. ``name`` is for a
+    credential other than the wiki's -- each account keeps a file of its own,
+    under the same rule.
 
     **Beside the checkout, never inside it.** A secret inside a working tree is
     a secret one ``git add -A`` from being published, and a published password
@@ -289,7 +291,7 @@ def credentials_home() -> Path:
     worktree a piece of work is being done in as well as for the checkout it
     came from.
     """
-    return REPO_ROOT.parent / CREDENTIALS
+    return REPO_ROOT.parent / name
 
 
 def check_safe(path: Path) -> None:
@@ -316,7 +318,7 @@ def check_safe(path: Path) -> None:
             raise CredentialsProblem(
                 f"{path} is inside the git working tree at {folder}, where a "
                 f"password is one `git add` from being published.\n"
-                f"Keep it at {credentials_home()} instead."
+                f"Keep it at {credentials_home(path.name)} instead."
             )
     if os.name == "nt":
         return

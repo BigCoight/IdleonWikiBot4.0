@@ -43,7 +43,10 @@ def test_the_rules_are_read() -> None:
     source = code("2.4")
     record = read_windwalker_rules(parse(source).root_node, source)
     assert (record["hp_base"], record["hp_constant"], record["hp_growth"]) == (400.0, 123.0, 2.4)
-    assert record["weakness_below"] == [[50.0, 0], [100.0, 3], [150.0, 2], [200.0, 1]]
+    assert record["weakness_below"] == [
+        {"below": 50.0, "element": 0}, {"below": 100.0, "element": 3},
+        {"below": 150.0, "element": 2}, {"below": 200.0, "element": 1},
+    ]
     assert record["elements"] == ["Fire", "Wind", "Grass", "Ice"]
     assert (record["surplus_column"], record["surplus_word"]) == (10, "Path")
     assert (record["dust_floor"], record["cost_divisor"], record["group_base"], record["group_list"]) == (

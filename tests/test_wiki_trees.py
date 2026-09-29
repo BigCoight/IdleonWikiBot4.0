@@ -52,10 +52,10 @@ class TestWhatAPageIsCalled:
     def test_one_file_name_gives_two_titles_by_the_tree_it_is_in(self) -> None:
         # This is the whole reason the tree is passed: nothing about the file
         # says which scheme names it.
-        path = Path("AnvilRepo.txt")
-        assert trees.title_of(Tree.REPO, path, VERSION) == "AnvilRepo"
+        path = Path("AnvilProductionRepo.txt")
+        assert trees.title_of(Tree.REPO, path, VERSION) == "AnvilProductionRepo"
         assert (
-            trees.title_of(Tree.CHANGES, path, VERSION) == "Changelog/1.20d/Anvil"
+            trees.title_of(Tree.CHANGES, path, VERSION) == "Changelog/1.20d/Anvil Production"
         )
 
 
@@ -72,7 +72,7 @@ class TestTheUploaderIsToldWhichTreeItWalks:
         (pages / "_OddRepo" / "Blunder.txt").write_text("{{npc}}", encoding="utf-8")
         changes = trees.folder_of(tmp_path / VERSION, Tree.CHANGES)
         (changes / "Item").mkdir(parents=True)
-        (changes / "Item" / "AnvilRepo.txt").write_text("{{p}}", encoding="utf-8")
+        (changes / "Item" / "AnvilProductionRepo.txt").write_text("{{p}}", encoding="utf-8")
         return tmp_path
 
     def _titles(self, written: Path, monkeypatch: pytest.MonkeyPatch) -> list[str]:

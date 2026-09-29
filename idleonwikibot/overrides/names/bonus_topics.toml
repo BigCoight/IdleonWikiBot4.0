@@ -40,8 +40,8 @@
 #
 # ## Where the keys come from, and what they are worth
 #
-# Five fields carry a machine name for an effect: `MealRepo.bonusKey` (48),
-# `BubbleRepo.bonusKey` (214), `PostOfficeUpgradesRepo.bonuses[].bonusKey` (72),
+# Five fields carry a machine name for an effect: `CookingMealRepo.bonusKey` (48),
+# `AlchemyBubbleRepo.bonusKey` (214), `PostOfficeBoxUpgradeRepo.bonuses[].bonusKey` (72),
 # `StampBonusIndexRepo.bonus` (105) and `DungeonItemRepo.bonus` (45) -- 472
 # distinct strings, and **only 11 of them appear in more than one of the five**.
 # They are five local vocabularies rather than one vocabulary written five
@@ -52,7 +52,7 @@
 #
 # **A key is not always a name.** Sixty of the seventy-two post-office keys are
 # slot ids -- `12a`, `13b`, `13c` -- which say which box a bonus sits in and
-# nothing about what it does. `BubbleRepo` has `0` and `1` on its two empty
+# nothing about what it does. `AlchemyBubbleRepo` has `0` and `1` on its two empty
 # rows.
 #
 # **One bonus has several keys.** The meals write `Mcook` and `zMealFarm` for

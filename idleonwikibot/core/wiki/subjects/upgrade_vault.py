@@ -1,6 +1,6 @@
 """``Module:UpgradeVault/data.json``: the Upgrade Vault's upgrades.
 
-- **Upgrades** (`UpgradeVaultRepo`): each upgrade in the game's order, with its
+- **Upgrades** (`VaultUpgradeRepo`): each upgrade in the game's order, with its
   two lines of text, amount per level, highest level, the upgrades it needs
   bought first, its base cost, cost growth per level and total cost, and from the
   game's code the Vault Mastery that boosts it and any extra levels its bonus has.
@@ -14,7 +14,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.misc.upgrades.upgrade_vault_repo import UpgradeVaultRepo
+from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 
 
 def said(text: object) -> str:
@@ -54,7 +54,7 @@ def upgrade_vault_data(source: Source, version: str) -> DataPage:
                 "extraLevels": one.extra_levels,
                 "everyLevels": one.every_levels,
             }
-            for one in source.repo(UpgradeVaultRepo).as_list
+            for one in source.repo(VaultUpgradeRepo).as_list
             if isinstance(one, VaultUpgrade)
         ],
     }

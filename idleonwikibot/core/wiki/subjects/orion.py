@@ -60,7 +60,7 @@ def orion_data(source: Source, version: str) -> DataPage:
                 "key": key,
                 "name": said(one.name),
                 "text": said(one.description),
-                "perLevel": one.x2,
+                "perLevel": one.bonus_per_level,
                 "fillPerLevel": fills.per_level[int(key)] if fills and int(key) < len(fills.per_level) else None,
                 "cost": one.cost,
                 "costExponent": one.cost_exponent,

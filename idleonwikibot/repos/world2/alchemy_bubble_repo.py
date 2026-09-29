@@ -1,0 +1,177 @@
+"""The alchemy bubbles."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.common.component import Component, component_for
+from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.world2.alchemy_bubble import AlchemyBubble
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import load, placeholder_names
+
+#: Columns holding the four ingredient slots, and the columns holding how many
+#: of each. The two runs are not adjacent -- the game puts the description
+#: between them -- which is why they are written out rather than walked.
+INGREDIENTS = (5, 6, 7, 8)
+QUANTITIES = (11, 12, 13, 14)
+
+#: The game's word for an unused ingredient slot.
+BLANK = "Blank"
+
+NAME, X1, X2, SCALING, DESCRIPTION = 0, 1, 2, 3, 9
+
+#: Which group of `AlchemyDescription` holds the vials, and which the Liquid
+#: Shop. The cauldrons come first; `overrides/tables/cauldrons.toml` has the
+#: order.
+VIALS = 4
+LIQUID_SHOP = 5
+
+#: The Liquid Shop's column holding the price growth per purchase. Read on that
+#: group only: the cost rule reads it there and nowhere else.
+COST_GROWTH = 4
+
+#: This table's own padding vocabulary, on top of the shared list. A bubble
+#: called `BUBBLE` is the game keeping a slot warm; the word is only a
+#: placeholder *here*, which is why it is not in `overrides/layout/placeholders.toml`
+#: where every repository would see it.
+PADDING = frozenset({"bubble", "empty space"})
+
+
+class AlchemyBubbleRepo(Repository[AlchemyBubble]):
+    """`AlchemyDescription`, keyed by the bubble's name.
+
+    Keyed by cauldron and name: thirteen names appear in two cauldrons.
+
+    **The vials are one of the cauldrons here, and this is the only place they
+    are published.** Their names and text are the fifth group of this section;
+    their brew chance is `AlchemyVialItemsPCT`, in step with it, and is read
+    here rather than in a repository of its own. The ingredient needs no second
+    table: the vial's first requirement already is it, in all 86 rows.
+
+    Rows are 12, 16 or 17 columns wide. The wide ones pair ingredient slots 5-8
+    with quantity slots 11-14; the 12-column ones are vials, which name what they
+    are made from and never how many -- their column 11 is the bonus key.
+    Pairing the two runs unconditionally makes a vial come out as `Copper` times
+    `OrangeBrew`.
+
+    An ingredient with no quantity is recorded with **-1**, which is this
+    project's existing word for "a reference, not an amount": `Component.render`
+    already prints such a component as the bare item.
+    """
+
+    sections = (
+        "AlchemyDescription",
+        "AlchemyVialItemsPCT",
+        "AlchemyVialQTYreq",
+    )
+    columns_from = "AlchemyDescription"
+    category = "Worlds/2"
+
+    def build(self) -> None:
+        names = [str(name) for name in load("cauldrons")["names"]]
+        groups = self.section("AlchemyDescription")
+        chances = self._vial_chances(groups, names)
+        if len(names) != len(groups):
+            self.version.problem(
+                f"AlchemyDescription holds {len(groups)} cauldron(s) but "
+                f"overrides/tables/cauldrons.toml names {len(names)}"
+            )
+        for group, rows in enumerate(groups):
+            cauldron = names[group] if group < len(names) else f"Cauldron {group}"
+            for index, row in enumerate(rows):
+                name = str(row[NAME]).replace("_", " ").strip()
+                self.add(
+                    f"{cauldron}: {name}",
+                    AlchemyBubble(
+                        cauldron=cauldron,
+                        index=index,
+                        name=row[NAME],
+                        scaling=Scaling(func=str(row[SCALING]), x1=row[X1], x2=row[X2]),
+                        description=row[DESCRIPTION] if len(row) > DESCRIPTION else "",
+                        bonus_key=str(row[-1]),
+                        requirements=self._ingredients(cauldron, index, row),
+                        chance=chances.get((cauldron, index)),
+                        cost_growth=row[COST_GROWTH] if group == LIQUID_SHOP else None,
+                    ),
+                )
+
+    def _vial_chances(self, groups: Any, names: list[str]) -> dict[tuple[str, int], Any]:
+        """Each vial's brew chance, keyed by the row it belongs to.
+
+        ``AlchemyVialItemsPCT`` is a flat list in step with the vial group of
+        this section, so the *n*th chance is the *n*th vial. Returned as a
+        mapping rather than applied by position, because the cauldrons are read
+        in the same loop and a list indexed by the wrong counter would put a
+        vial's chance on a bubble.
+
+        Out of step is reported and costs the chances rather than the bubbles:
+        the game has added vials mid-table before, and guessing an alignment
+        would put the wrong per cent on 86 rows.
+        """
+        cauldron = names[VIALS] if len(names) > VIALS else None
+        rows = groups[VIALS] if len(groups) > VIALS else []
+        chances = self.section("AlchemyVialItemsPCT")
+        if cauldron is None or len(rows) != len(chances):
+            self.version.problem(
+                f"AlchemyVialItemsPCT holds {len(chances)} chance(s) and the vial "
+                f"group of AlchemyDescription holds {len(rows)}; no vial is given "
+                f"a brew chance"
+            )
+            return {}
+        return {(cauldron, index): value for index, value in enumerate(chances)}
+
+    @property
+    def vial_thresholds(self) -> list[int]:
+        """How many of a vial's own item each level costs. Shared by every vial.
+
+        One list rather than a field: the *n*th entry is what every vial needs
+        to reach level *n*, so carrying it on each row would be 86 copies of the
+        same fourteen numbers.
+        """
+        return [int(value) for value in self.section("AlchemyVialQTYreq")]
+
+    def is_placeholder(self, key: str, value: AlchemyBubble) -> bool:
+        """Recognised from the bubble's name, not from the key.
+
+        The key carries the cauldron, so the shared check -- which tests the key
+        -- would never match. Same reason `CardRepo` overrides this.
+        """
+        name = str(value.name).strip().lower()
+        return name in PADDING or name in placeholder_names()
+
+    def _ingredients(self, cauldron: str, index: int, row: Any) -> list[Component]:
+        """What the bubble is brewed from, stopping at the first empty slot.
+
+        A row too short to hold the quantity run is a vial: it names its
+        ingredients and not how many, so each is recorded with -1 rather than
+        with a zero this table never states.
+        """
+        found = []
+        # A row that does not reach the quantity run is a vial. Testing the row's
+        # width once is the difference between reading a vial and reading its
+        # bonus key as a number.
+        has_quantities = len(row) > max(QUANTITIES)
+        for item_at, quantity_at in zip(INGREDIENTS, QUANTITIES, strict=True):
+            if item_at >= len(row) or str(row[item_at]) == BLANK:
+                break
+            quantity: Any = -1
+            if has_quantities:
+                if not _is_number(row[quantity_at]):
+                    self.version.problem(
+                        f"AlchemyDescription[{cauldron}] row {index} has the "
+                        f"ingredient {row[item_at]!r} and {row[quantity_at]!r} "
+                        f"where a quantity belongs"
+                    )
+                    break
+                quantity = row[quantity_at]
+            found.append(component_for(str(row[item_at]), quantity))
+        return found
+
+
+def _is_number(value: Any) -> bool:
+    try:
+        float(str(value))
+    except ValueError:
+        return False
+    return True

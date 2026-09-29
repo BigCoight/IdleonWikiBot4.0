@@ -13,15 +13,17 @@ from idleonwikibot.core.wiki.subjects.shared import (
     says,
     whole,
 )
-from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
-from idleonwikibot.repos.world7.spelunking.upgrade_repo import UpgradeRepo
+from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
+    SpelunkingUpgradeRepo,
+)
 
 #: Which column of ``SpelunkUpg`` holds an upgrade's sentence. Named, because
 #: `readouts.toml` addresses a reading by column and the two have to agree.
 SHOP_TEXT = 12
 
 
-def _filled(description: str, readouts: ReadoutRepo, section: str, row: int) -> str:
+def _filled(description: str, readouts: TextMarkReadoutRepo, section: str, row: int) -> str:
     """The same sentence, with the numbers a page can carry put in.
 
     Published **beside** the game's sentence rather than instead of it: a page
@@ -128,9 +130,9 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     the game wrote while letting a page show only the part that is a fact about
     the upgrade.
     """
-    readouts = source.repo(ReadoutRepo)
+    readouts = source.repo(TextMarkReadoutRepo)
     rows: list[dict[str, Any]] = []
-    for at, one in enumerate(source.repo(UpgradeRepo).as_list):
+    for at, one in enumerate(source.repo(SpelunkingUpgradeRepo).as_list):
         unlock_cost, level_cost = _shop_cost(one, at)
         said, total = says(str(one.description))
         rows.append(

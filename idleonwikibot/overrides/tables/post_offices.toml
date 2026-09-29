@@ -7,7 +7,7 @@
 #
 # Order is significant -- a box is identified by its group's position, so an
 # entry inserted in the middle renames every later box. Append, never insert.
-# `PostOfficeRepo` checks the count against the section on every run.
+# `PostOfficeOrderRepo` checks the count against the section on every run.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file; a
 # regeneration cannot touch what you type here.

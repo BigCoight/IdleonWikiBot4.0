@@ -2,10 +2,18 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Numeric
+
+
+class KidBonus(Model):
+    """A Coral Kid upgrade's bonus: ``per * level`` (``linear``) or
+    ``most * level / (half + level)`` (``curve``)."""
+
+    kind: str
+    per: float | None = None
+    most: float | None = None
+    half: float | None = None
 
 
 class CoralRules(Model):
@@ -25,7 +33,7 @@ class CoralRules(Model):
     kid_base: Numeric
     kid_position_growth: Numeric
     kid_level_growth: list[float]
-    kid_bonuses: list[dict[str, Any]]
+    kid_bonuses: list[KidBonus]
     kid_unlock_levels: list[float]
     kid_first_cost: Numeric
     kid_first_chance: Numeric

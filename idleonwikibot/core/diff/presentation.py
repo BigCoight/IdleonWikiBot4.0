@@ -24,7 +24,7 @@ only where the derivation reads badly:
     **Declared by the model that owns the field, and only by it.** A repository
     whose row holds another model does not list that model's fields: the held
     model declares its own, and its declaration binds everywhere it is held. So
-    ``Source.Meta.hide`` reaches ``SourceRepo``'s own rows and the ``sources``
+    ``Source.Meta.hide`` reaches ``ItemSourceRepo``'s own rows and the ``sources``
     on an item alike, and a field cannot be hidden in one place and shown in
     another by an oversight. :attr:`RowStyle.nested` is how the changelog gets
     from a field to the style of what is inside it.
@@ -284,7 +284,7 @@ def title_of(repo_name: str, model_name: str = "") -> str:
     """A repository, said the way a reader would say it.
 
     The repository's own name, except where the model's name says the same
-    thing with the part that matters restored: `UpgradeRepo` under
+    thing with the part that matters restored: `SpelunkingUpgradeRepo` under
     `world7/spelunking/` is `SpelunkingUpgrade`, and "Upgrade" on its own is a
     heading that could be any of eleven repositories. The repository still wins
     where it is the more specific of the two -- `OrionUpgradeRepo` and

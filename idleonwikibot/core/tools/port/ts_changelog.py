@@ -41,6 +41,7 @@ from idleonwikibot.core.tools.port import declared_differences as declarations
 from idleonwikibot.core.tools.port import port_coverage, ts_declarations, ts_values
 from idleonwikibot.core.tools.port.ts_declarations import Side, read
 from idleonwikibot.core.tools.port.ts_values import Verdict
+from idleonwikibot.repos.renamed import current_repository
 
 #: Where the report goes.
 REPORT = paths.REPORTS_ROOT / "typescript-against-3.0.md"
@@ -377,9 +378,17 @@ def resolve(source: Path) -> Path:
 
 
 def measure(ours_root: Path, theirs_root: Path) -> dict[str, Verdict]:
-    """One verdict per repository both sides emit."""
+    """One verdict per repository both sides emit.
+
+    The fork's files keep the names they had when it was vendored, so each is
+    read under its current name: a repository renamed since is still the same
+    repository, and its rows are still worth comparing.
+    """
     mine = ts_values.read_side(ours_root)
-    yours = ts_values.read_side(theirs_root)
+    yours = {
+        current_repository(name): rows
+        for name, rows in ts_values.read_side(theirs_root).items()
+    }
     found: dict[str, Verdict] = {}
     for name in sorted(set(mine) & set(yours)):
         how, pairs = ts_values.join(mine[name], yours[name])

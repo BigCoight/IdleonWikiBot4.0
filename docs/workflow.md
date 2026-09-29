@@ -1,0 +1,196 @@
+# A new Steam build, end to end
+
+What to run when the game patches, what each step leaves behind, and how to
+look again at a build captured long ago. Each command is described in full in
+[guide.md](guide.md).
+
+## 1. Is it a new build?
+
+```bash
+python -m idleonwikibot game
+```
+
+It prints where Steam installed the game, the bundle's sha256, and whether that
+bundle is already captured. A bundle is identified by its hash, never by its
+file date: Steam rewrites files it did not change.
+
+## 2. Capture it
+
+```bash
+python -m idleonwikibot update
+```
+
+`update` is the whole pipeline in one step:
+
+1. **extract** -- the bundle becomes one JSON file per data section, under
+   `generated/sections/<label>/`;
+2. **export** -- every repository is built from those sections and written as
+   JSON and TypeScript under `generated/exported/<label>/` (see
+   [export.md](export.md));
+3. **logic** -- the game's rules are rewritten into readable formulas;
+4. **capture** -- all of it is filed in the archive, with the bundle and the
+   pack file themselves;
+5. **report** -- the build is compared with the previous capture, and the report
+   is printed and written to `generated/exported/<label>/changelog.md`.
+
+Run on a build already captured, it costs a hash check and says which capture
+the bundle is.
+
+### What a capture is
+
+A capture is one build, filed in `archive/` under its bundle hash: the bundle,
+the pack file, and what this project made of them -- the section inventory, the
+data, the rules, the asset list. **The archive is the only copy there will ever
+be.** Steam overwrites the bundle in place, so a build not captured on the day it
+is installed can only be fetched again from Steam's depot history, if at all
+(see [steam-manifests.md](steam-manifests.md)). Everything under `generated/`,
+by contrast, can be deleted at any time: it rebuilds from the archive.
+
+**An archived capture is never rewritten.** What it holds is what the build
+looked like to this project on the day it was captured.
+
+### Labels
+
+A capture's name -- `1.22`, `1.22a` -- is a **label**, and a label is data: one
+line of `overrides/archive/versions.toml`, keyed by the bundle hash. `update`
+chooses it: every build states its own base version, and a hotfix of a version
+already captured takes the next unused letter. Where that is wrong:
+
+```bash
+python -m idleonwikibot archive relabel 1.22a 1.22b
+```
+
+Relabelling edits that one line and touches no archived file. A build nobody can
+name with certainty -- a recovered one, usually -- is captured with
+`archive capture --no-label` and keeps its hash until somebody can.
+
+`archive list` shows every capture, oldest first, with its label, hash, Steam
+build, format version and contents. **Capture order is not version order**: a
+build recovered today is captured after newer ones.
+
+## 3. Read what changed
+
+The report `update` printed is four comparisons, in the order they matter:
+
+1. **Sections** -- what the bundle gained, lost, or stopped evaluating. A new
+   section is data the project is not reading yet, and outranks any number
+   moving.
+2. **Data** -- which rows and fields moved, repository by repository.
+3. **Rules** -- which of the game's formulas changed, with the changed parts
+   marked.
+4. **Art** -- which pictures were added, removed or redrawn.
+
+To see it again, or between any two captures:
+
+```bash
+python -m idleonwikibot changelog 1.21 1.22
+```
+
+The app shows the same report page by page (`python -m idleonwikibot app`, then
+`/changelog`); see [app.md](app.md).
+
+### Re-deriving an old build
+
+A capture keeps what the code of its day made of the build. When this project's
+models or its rewriting of the rules change afterwards, an old capture and a new
+one no longer describe the game the same way, and comparing them as stored would
+report the project's own changes as the game's.
+
+So **`changelog` re-derives both builds** from their archived bundles with
+today's code before it compares them, and says that it did. A re-derivation is
+the whole pipeline over the bundle -- a couple of minutes per build -- and is
+cached under `generated/cache/`, so the same pair afterwards is immediate.
+
+- `--at-the-time` compares the captures exactly as they were stored instead.
+  Faster, and it reports the project's own changes as though the game made them.
+- `--rebuild` ignores the cache and re-derives anyway.
+- `archive rederived --prune` removes cached re-derivations this code can no
+  longer use.
+
+A repository or field renamed since a capture was stored is read under its
+current name (`overrides/names/renamed.toml`), so a rename never reads as one
+thing removed and another added.
+
+### Refreshing the facts in the game's code
+
+A few values the game keeps in its code rather than in a table -- odds, costs,
+pools -- are read into one section, `_customblocks`. After a change to how those
+are read, refresh just that section of an existing extraction:
+
+```bash
+python -m idleonwikibot extract --version 1.22 --facts-only
+```
+
+## 4. The server's values
+
+Some values the game fetches from its server when it starts, rather than
+shipping them in the bundle: the server variables and the companion tournament.
+
+```bash
+python -m idleonwikibot server fetch
+```
+
+keeps a snapshot of them in `archive-server/`, and the next extraction reads the
+newest snapshot into two sections, `_server_vars` and `_server_tournament`. It
+needs the bot's own server account (below). `server fetch --anonymous` reads the
+variables without it; the tournament is refused without an account.
+
+## 5. Publish
+
+The wiki receives three kinds of page, each with its own command. Every one
+prints its plan and sends nothing without `--upload`.
+
+| What | Write | Send |
+| --- | --- | --- |
+| Entity pages -- one per repository | `wiki --version 1.22` | `wiki-upload --tree repo --upload` |
+| The changelog, one page per repository | `wiki-changes 1.21 1.22` | `wiki-upload --tree changes --upload` |
+| Data pages (`Module:*/data.json`) | -- | `wiki-data --upload` |
+
+Pictures go up with `wiki-files`. What the bot may write and what it leaves to
+the wiki's editors is in [publishing-to-the-wiki.md](publishing-to-the-wiki.md).
+
+## Credentials
+
+Two accounts, each in a TOML file of its own. **Both files live beside the
+checkout, never inside it**: a file inside a git working tree is refused,
+because a password there is one `git add` from being published. One file serves
+the checkout and every worktree beside it.
+
+### The wiki
+
+`wiki-credentials.toml`, in the directory that holds the checkout:
+
+```toml
+username = "TheBot@upload"
+password = "..."
+```
+
+Use a **bot password** from the wiki's `Special:BotPasswords`, not the
+account's own password: it is limited to editing, and it can be revoked without
+touching the account. Instead of the file:
+
+- `$IDLEON_WIKI_CREDENTIALS` names another file;
+- `$IDLEON_WIKI_USER` and `$IDLEON_WIKI_PASSWORD` give the account directly;
+- `--credentials` names a file for one run.
+
+No argument carries a password, and nothing prints or stores one.
+`$IDLEON_WIKI_API` points the wiki commands at a different wiki.
+
+### The game server
+
+`idleon-server-credentials.toml`, beside the wiki's:
+
+```toml
+email = "..."
+password = "..."
+```
+
+The bot's own email-and-password account for the game. `server fetch` signs it
+in once per run and keeps no token. `$IDLEON_SERVER_CREDENTIALS` or
+`--credentials` names another file.
+
+### Steam
+
+`recover --run` and `sweep` fetch old builds with steamcmd, which must have been
+logged in once by hand; neither command ever types a password.
+`$IDLEON_STEAM_USER` names the account.

@@ -20,26 +20,35 @@ class DungeonRoom(Model):
     **Which of the wiki's three room sets a room belongs to is not in the
     game's data**; the run's room order comes from a party message.
 
-    The layout positions have no name the data establishes. They keep neutral
-    ones in row order, each the game's own string, left unparsed; what the
-    bundle does with each is asked, not assumed. `background` is the sixth
-    number of position 4, which `x5` also holds whole.
+    The layout positions are what the game loads a map from: the room loader
+    copies them into the same structure a town map loads into, and the names
+    below are the game-side names they arrive at. Each is kept as the game's
+    own string, left unparsed. `background` is the sixth number of `layout`,
+    which also holds it whole.
     """
 
     #: The row position, which is the room's id.
     index: Count
-    #: Position 0: platform numbers.
-    x1: str = at(0)
-    #: Positions 1-3: one `;`-separated group of `,`-separated numbers per node.
-    x2: str = at(1)
-    x3: str = at(2)
-    x4: str = at(3)
-    #: Position 4: six comma-separated numbers.
-    x5: str = at(4)
+    #: The room's platforms as triples: each is read into a node's x, its length and
+    #: its y.
+    nodes: str = at(0)
+    #: Per node, the nodes it connects to; the game holds it as `NodeNeighbors`.
+    node_neighbours: str = at(1)
+    #: Per node, how each connection is travelled; the game holds it as
+    #: `NodeNeighborType`.
+    node_neighbour_types: str = at(2)
+    #: Per node, where across each connection is made; the game holds it as
+    #: `NodeNeighborConnectorX`.
+    node_connector_x: str = at(3)
+    #: Six numbers: the platform count, the width and height the camera is bounded by,
+    #: the camera's starting x, the node it starts over, and the background
+    #: (`background`).
+    layout: str = at(4)
     #: The room's goal. `{` is the seconds left, `}` a live count, `[` a target.
     description: DisplayText = at(5)
-    #: Position 7: seven comma-separated numbers.
-    x6: str = at(7)
+    #: Where the room's monster appears: position 3 is its x, `-1` for none, and
+    #: position 4 its node.
+    monster_spawn: str = at(7)
 
     #: Position 6, first number.
     wazam_score: Count | None

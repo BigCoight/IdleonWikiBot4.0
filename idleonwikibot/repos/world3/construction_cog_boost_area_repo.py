@@ -1,0 +1,61 @@
+"""The board areas Construction's boost cogs reach."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.world3.construction_cog_boost_area import (
+    ConstructionCogBoostArea,
+)
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
+
+#: The record the facts pass writes the board's area words under.
+FACT = "cog_boost_areas"
+
+#: An offset is `[dx, dy]`.
+PAIR = 2
+
+
+class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
+    """`CogMatrices`, keyed by index.
+
+    An offset that is not a pair is refused rather than padded or cut: the
+    drawing code adds exactly two numbers to a cell.
+
+    Each entry's area word comes from `_customblocks.cog_boost_areas`, the
+    board's own choice of entry by word.
+    """
+
+    sections = ("CogMatrices",)
+    category = "Worlds/3"
+
+    def build(self) -> None:
+        found = code_fact(self, FACT)
+        words = {
+            area["entry"]: area["word"]
+            for area in (found["areas"] if found is not None else [])
+            if area["entry"] is not None
+        }
+        for index, offsets in enumerate(self.section("CogMatrices")):
+            if not _pairs(offsets):
+                self.version.problem(
+                    f"CogMatrices[{index}] is {offsets!r}; expected a list of "
+                    f"[dx, dy] pairs"
+                )
+                continue
+            try:
+                entry = ConstructionCogBoostArea(
+                    index=index, offsets=offsets, area_word=words.get(index)
+                )
+            except ValueError as error:
+                self.version.problem(f"CogMatrices[{index}]: {error}")
+                continue
+            self.add(str(index), entry)
+
+
+def _pairs(offsets: Any) -> bool:
+    """Whether an entry is a list of two-number lists."""
+    return isinstance(offsets, list) and all(
+        isinstance(one, list) and len(one) == PAIR for one in offsets
+    )

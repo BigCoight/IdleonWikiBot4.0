@@ -51,11 +51,11 @@ WRITERS: dict[str, Writer] = {
     "DropTableRepo": drop_tables.pages,
     "EnemyRepo": enemy.pages,
     "ItemRepo": item.pages,
-    "GemShopRepo": shops.gem_shop,
+    "GemShopItemRepo": shops.gem_shop,
     "NpcRepo": npc.pages,
-    "RecipeRepo": recipes.pages,
-    "SlabItemSortRepo": shops.slab,
-    "TrapBoxRepo": traps.pages,
+    "AnvilRecipeRepo": recipes.pages,
+    "SlabItemOrderRepo": shops.slab,
+    "TrappingTrapBoxRepo": traps.pages,
     "WeeklyBossRepo": weekly_boss.pages,
 }
 

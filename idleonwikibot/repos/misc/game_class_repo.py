@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.misc.game_class import GameClass
 from idleonwikibot.repos.base import Repository
 
@@ -30,8 +31,8 @@ class GameClassRepo(Repository[GameClass]):
     `ClassFamilyBonusDISPorder` is the order the Family screen lists bonuses
     in, as class ids.
 
-    Six of the family table's seven columns have no name anybody has worked out,
-    so they keep neutral ones and are asked about.
+    The family table's seven columns are the bonus text and the two curves
+    that fill its `{` and `}`.
     """
 
     sections = (
@@ -71,12 +72,8 @@ class GameClassRepo(Repository[GameClass]):
                 index=index,
                 name=names[index],
                 family_bonus=row[0],
-                x1=row[1],
-                x2=row[2],
-                family_scaling=row[3],
-                x3=row[4],
-                x4=row[5],
-                x5=row[6],
+                family_scaling=Scaling(func=row[3], x1=row[1], x2=row[2]),
+                second_family_scaling=Scaling(func=row[6], x1=row[4], x2=row[5]),
                 account_bonus=str(paid[0]) if paid else "",
                 account_bonus_level=paid[1] if len(paid) > 1 else 0,
                 promotions=_promotions(

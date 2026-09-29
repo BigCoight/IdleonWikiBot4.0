@@ -272,19 +272,19 @@ def test_repository_present_in_only_one_version(tmp_path: Path) -> None:
 
 
 def test_a_nested_category_survives_the_key(tmp_path: Path) -> None:
-    # Keyed on the stem, `Misc/Equinox/DreamChallengeRepo` arrived as
-    # `DreamChallengeRepo` with a category of `Equinox`, silently losing `Misc`.
+    # Keyed on the stem, `Misc/Equinox/EquinoxChallengeRepo` arrived as
+    # `EquinoxChallengeRepo` with a category of `Equinox`, silently losing `Misc`.
     # The archive stores these keys, so the loss would have been baked in.
     for version in ("1", "2"):
         folder = tmp_path / version / "repo" / "Misc" / "Equinox"
         folder.mkdir(parents=True)
-        (folder / "DreamChallengeRepo.json").write_text(
+        (folder / "EquinoxChallengeRepo.json").write_text(
             json.dumps({"row": {"n": int(version)}}), encoding="utf-8"
         )
 
     result = diff_exports("1", "2", tmp_path)
     assert [(r.category, r.name) for r in result.repos] == [
-        ("Misc/Equinox", "DreamChallengeRepo")
+        ("Misc/Equinox", "EquinoxChallengeRepo")
     ]
 
 
@@ -294,7 +294,7 @@ def test_an_archived_export_and_a_live_one_compare_the_same(tmp_path: Path) -> N
     for version in ("1", "2"):
         folder = tmp_path / version / "repo" / "Worlds" / "6"
         folder.mkdir(parents=True)
-        (folder / "JadeUpgradeRepo.json").write_text(
+        (folder / "JadeEmporiumUpgradeRepo.json").write_text(
             json.dumps({"row": {"cost": int(version)}}), encoding="utf-8"
         )
 

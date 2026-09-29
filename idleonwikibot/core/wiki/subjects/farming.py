@@ -1,10 +1,10 @@
 """``Module:Farming/data.json``: Farming's seeds, land ranks and stickers.
 
-- **Seeds** (`SeedInfoRepo`): name, the crops each seed can grow (the first and
+- **Seeds** (`FarmingSeedRepo`): name, the crops each seed can grow (the first and
   last crop id), the Farming level it needs and its base chance to evolve.
-- **Land ranks** (`LandRankUpgradeRepo`): each upgrade, the rank it needs, its
+- **Land ranks** (`FarmingLandRankUpgradeRepo`): each upgrade, the rank it needs, its
   value and the game's text.
-- **Stickers** (`StickerRepo`): each sticker, the seed it comes from and the
+- **Stickers** (`FarmingStickerRepo`): each sticker, the seed it comes from and the
   game's text.
 """
 
@@ -15,9 +15,11 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world6.land_rank_upgrade_repo import LandRankUpgradeRepo
-from idleonwikibot.repos.world6.seed_info_repo import SeedInfoRepo
-from idleonwikibot.repos.world6.sticker_repo import StickerRepo
+from idleonwikibot.repos.world6.farming_land_rank_upgrade_repo import (
+    FarmingLandRankUpgradeRepo,
+)
+from idleonwikibot.repos.world6.farming_seed_repo import FarmingSeedRepo
+from idleonwikibot.repos.world6.farming_sticker_repo import FarmingStickerRepo
 
 
 def said(text: object) -> str:
@@ -38,7 +40,7 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "level": one.level_req,
                 "evolve": one.next_crop_chance,
             }
-            for _key, one in source.repo(SeedInfoRepo).items()
+            for _key, one in source.repo(FarmingSeedRepo).items()
         ],
         "landRanks": [
             {
@@ -50,7 +52,7 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "curveMost": one.curve_most,
                 "curveHalf": one.curve_half,
             }
-            for _key, one in source.repo(LandRankUpgradeRepo).items()
+            for _key, one in source.repo(FarmingLandRankUpgradeRepo).items()
         ],
         "stickers": [
             {
@@ -60,7 +62,7 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "perSticker": one.value_per_sticker,
                 "text": said(one.description),
             }
-            for _key, one in source.repo(StickerRepo).items()
+            for _key, one in source.repo(FarmingStickerRepo).items()
         ],
     }
     return DataPage(

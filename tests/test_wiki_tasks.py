@@ -10,9 +10,9 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import tasks
-from idleonwikibot.repos.misc.task_description_repo import TaskDescriptionRepo
-from idleonwikibot.repos.misc.task_shop_desc_repo import TaskShopDescRepo
-from idleonwikibot.repos.misc.task_unlocks_repo import TaskUnlocksRepo
+from idleonwikibot.repos.misc.task_repo import TaskRepo
+from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
 from idleonwikibot.repos.version import Version
 
 
@@ -42,14 +42,14 @@ class _Source:
 
 
 def _task(name: str, group: int, points: float, thresholds: list[float | None]) -> SimpleNamespace:
-    return SimpleNamespace(name=name, description="Do { things. Thats { }!", tier_words="a|b",
-                           first_tier_points=points, thresholds=thresholds, group=group)
+    return SimpleNamespace(name=name, description="Do { things. Thats { }!", level_text="a|b",
+                           points_base=points, thresholds=thresholds, group=group)
 
 
 def _shop(text: str, cost: str, shop: int = 0, **rest: Any) -> SimpleNamespace:
     return SimpleNamespace(**({"description_1": text, "description_2": "", "requires_task": 0, "required_task": 0,
-                               "required_tier": 0, "max_purchases": 10, "cost": cost, "bonus_per_purchase": 2,
-                               "shop": shop, "fill_words": "Blank420q",
+                               "required_task_count": 0, "max_level": 10, "cost": cost, "bonus_per_level": 2,
+                               "shop": shop, "level_text": "Blank420q",
                                "reward": "Blank"} | rest))
 
 
@@ -69,7 +69,7 @@ def test_the_trophies_formula_gives_the_rows_the_wiki_knows() -> None:
 
 def test_a_world_splits_its_eight_tasks_from_its_daily_tasks() -> None:
     rows = [_task(f"T{n}", 0, 5, [10, 20, None]) for n in range(8)] + [_task("Daily", 0, 4, [69])]
-    source: Any = _Source({TaskDescriptionRepo: rows})
+    source: Any = _Source({TaskRepo: rows})
     world = tasks.world_tasks(source)[0]
     assert len(world["tasks"]) == 8
     assert world["tasks"][0]["tiers"] == [
@@ -81,7 +81,7 @@ def test_a_world_splits_its_eight_tasks_from_its_daily_tasks() -> None:
 
 
 def test_the_shop_leaves_out_the_rows_the_game_has_not_written() -> None:
-    source: Any = _Source({TaskShopDescRepo: [_shop("IDK YET", "cost"), _shop("Real {", "2"), _shop("Blank", "cost")]})
+    source: Any = _Source({TaskShopUpgradeRepo: [_shop("IDK YET", "cost"), _shop("Real {", "2"), _shop("Blank", "cost")]})
     shop = tasks.merit_shops(source, [])[0]
     assert [row["position"] for row in shop] == [1]
     assert shop[0]["cost"] == 2.0
@@ -90,11 +90,11 @@ def test_the_shop_leaves_out_the_rows_the_game_has_not_written() -> None:
 def test_a_purchase_needing_a_task_shows_the_task_not_its_second_line() -> None:
     world = {"world": 0, "tasks": [{"name": f"Task {n}"} for n in range(7)]}
     row = _shop("Unlocks recipe to craft Amarok }.", "2", description_2="Descline2", requires_task=1,
-                required_task=6, required_tier=2, max_purchases=5,
-                fill_words="Shoes|Pants|Torso|Helmet|Pendant|SoldOut")
-    free = _shop("Inventory Bag } is applied,", "1", description_2="but only on the 1st.", max_purchases=2,
-                 fill_words="B|C|E|F|H|BCEFH")
-    source: Any = _Source({TaskShopDescRepo: [row, free]})
+                required_task=6, required_task_count=2, max_level=5,
+                level_text="Shoes|Pants|Torso|Helmet|Pendant|SoldOut")
+    free = _shop("Inventory Bag } is applied,", "1", description_2="but only on the 1st.", max_level=2,
+                 level_text="B|C|E|F|H|BCEFH")
+    source: Any = _Source({TaskShopUpgradeRepo: [row, free]})
     locked, bag = tasks.merit_shops(source, [world])[0]
     assert locked["text"] == "Unlocks recipe to craft Amarok }."
     assert locked["fills"] == ["Shoes", "Pants", "Torso", "Helmet", "Pendant"]
@@ -106,7 +106,7 @@ def test_a_purchase_needing_a_task_shows_the_task_not_its_second_line() -> None:
 def test_a_gem_unlock_carries_its_amount() -> None:
     unlock = SimpleNamespace(world=0, tiers=[[SimpleNamespace(item="Axe", tab=0, recipe=1),
                                               SimpleNamespace(item="PremiumGem", tab=30, recipe=0)]])
-    source: Any = _Source({TaskUnlocksRepo: [unlock]})
+    source: Any = _Source({TaskUnlockRepo: [unlock]})
     assert tasks.unlocks(source)[0]["tiers"][0]["opens"] == [{"item": "Name of Axe"}, {"gems": 30}]
 
 

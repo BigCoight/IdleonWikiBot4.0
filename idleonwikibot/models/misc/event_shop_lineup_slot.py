@@ -16,7 +16,7 @@ class EventShopLineupSlot(Model):
 
     #: The place in the lineup, from 0.
     position: Count
-    #: The upgrade's number in `NinjaInfo[39]` (`EventShopRepo`'s ``index``).
+    #: The upgrade's number in `NinjaInfo[39]` (`EventShopUpgradeRepo`'s ``index``).
     upgrade_index: Count
     #: The upgrade's name, or `None` where `NinjaInfo[39]` has no such upgrade.
     upgrade: DisplayText | None = None

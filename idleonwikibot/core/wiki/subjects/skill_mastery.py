@@ -1,11 +1,11 @@
 """``Module:SkillMastery/data.json``: the Rift's three mastery lists.
 
 - **Skill Mastery**: seven lines per skill, each granted at a total level of
-  that skill across the account (`SkillMasteryRepo`).
+  that skill across the account (`RiftSkillMasteryRepo`).
 - **Construct Mastery**: seven lines granted at a total of construction building
-  levels (`ConstructMasteryRepo`).
+  levels (`RiftConstructMasteryRepo`).
 - **Sneak Mastery**: one line per rank of the Ninja Castle's mastery difficulty
-  (`SneakMasteryRepo`).
+  (`SneakingMasteryRepo`).
 
 Every line is the game's own text, capitals and marks included. How it is
 cased and split into columns is the module's business (``Module:SkillMastery``).
@@ -18,9 +18,11 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
-from idleonwikibot.repos.misc.sneak_mastery_repo import SneakMasteryRepo
-from idleonwikibot.repos.world4.construct_mastery_repo import ConstructMasteryRepo
-from idleonwikibot.repos.world4.skill_mastery_repo import SkillMasteryRepo
+from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
+from idleonwikibot.repos.world4.rift_construct_mastery_repo import (
+    RiftConstructMasteryRepo,
+)
+from idleonwikibot.repos.world4.rift_skill_mastery_repo import RiftSkillMasteryRepo
 
 #: The name of the one skill the Rift's word list holds only padding for. The
 #: Rift's screen draws its lines from a list of its own
@@ -39,7 +41,7 @@ def skill_name(word: str | None) -> str:
 def skills(source: Source) -> list[dict[str, Any]]:
     """Every skill on the Rift's grid, in grid order, with its seven lines."""
     by_skill: dict[int, dict[str, Any]] = {}
-    for _key, line in source.repo(SkillMasteryRepo).items():
+    for _key, line in source.repo(RiftSkillMasteryRepo).items():
         word = str(line.skill_word) if line.skill_word else None
         skill = by_skill.setdefault(
             int(line.skill),
@@ -58,7 +60,7 @@ def construct(source: Source) -> list[dict[str, Any]]:
     return [
         {"line": int(one.line), "level": int(one.level_required), "bonus": str(one.bonus)}
         for _key, one in sorted(
-            source.repo(ConstructMasteryRepo).items(), key=lambda item: item[1].line
+            source.repo(RiftConstructMasteryRepo).items(), key=lambda item: item[1].line
         )
     ]
 
@@ -68,7 +70,7 @@ def sneak(source: Source) -> list[dict[str, Any]]:
     return [
         {"rank": int(one.rank), "text": str(one.bonus)}
         for _key, one in sorted(
-            source.repo(SneakMasteryRepo).items(), key=lambda item: item[1].rank
+            source.repo(SneakingMasteryRepo).items(), key=lambda item: item[1].rank
         )
     ]
 

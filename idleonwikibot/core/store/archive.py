@@ -50,6 +50,7 @@ from idleonwikibot.core.store import signpost
 from idleonwikibot.core.store.blobs import BlobStore
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
+from idleonwikibot.repos.renamed import current_keyed
 
 #: Where a picture of an item goes, and a picture of a monster. These are
 #: `ItemDetailRepo.category` and `MonsterRepo.category`, written out rather
@@ -134,6 +135,11 @@ class ArchivedVersion:
     def read(self, artefact: Artefact) -> Any:
         """One artefact's contents.
 
+        The data artefact comes back under today's repository and field names.
+        A capture keeps the names its code used when it was stored, and a
+        reader asking for ``Enemies/MonsterMapRepo`` of a capture that stored it
+        as ``Enemies/MapDataRepo`` would otherwise find nothing and carry on.
+
         Raises:
             MissingArtefact: If this capture does not hold it. The message names
                 the command that writes it, because reporting "no changes" for a
@@ -147,7 +153,8 @@ class ArchivedVersion:
                 f"cannot be compared.\nIt is written by:\n    "
                 f"{artefact.produced_by(self.label)}"
             )
-        return json.loads(path.read_text(encoding="utf-8"))
+        content = json.loads(path.read_text(encoding="utf-8"))
+        return current_keyed(content) if artefact is Artefact.DATA else content
 
     def asset_categories(self) -> dict[str, Category]:
         """Which repository's subject each asset is a picture of, where one is.
@@ -692,7 +699,7 @@ def _worlds(data: dict[str, Any]) -> dict[str, str]:
     in the data, and inventing one from the shape of their ids would be a guess
     that reads as a fact.
     """
-    rows = data.get("Enemies/MapDataRepo", {})
+    rows = data.get("Enemies/MonsterMapRepo", {})
     if not isinstance(rows, dict):
         return {}
     return {

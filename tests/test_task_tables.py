@@ -16,15 +16,19 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.models.enums.weekly_shop_section import WeeklyShopSection
-from idleonwikibot.repos.misc.task_description_repo import TaskDescriptionRepo
-from idleonwikibot.repos.misc.task_shop_desc_repo import TaskShopDescRepo
-from idleonwikibot.repos.misc.task_unlocks_repo import TaskUnlocksRepo
+from idleonwikibot.repos.misc.task_repo import TaskRepo
+from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.weeklyboss.weekly_shop_repo import WeeklyShopRepo
-from idleonwikibot.repos.world2.post_office_repo import PostOfficeRepo
-from idleonwikibot.repos.world4.pet_stat_repo import PetStatRepo
-from idleonwikibot.repos.world7.spelunking.chapter_repo import ChapterRepo
-from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
+from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
+from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
+from idleonwikibot.repos.world4.breeding_pet_stat_repo import BreedingPetStatRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
+    SpelunkingChapterRepo,
+)
+from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
+    SpelunkingDiscoveryRepo,
+)
 
 BuildVersion = Callable[..., Version]
 
@@ -71,7 +75,7 @@ class TestDiscovery:
         # implicit in the export's ordering would mean a consumer had to
         # reconstruct it from the file's shape.
         version = build(SpelunkRocks=[[rock("Smol_Pebbles")], [rock("Stubby_Coral")]])
-        rocks = DiscoveryRepo.load(version)
+        rocks = SpelunkingDiscoveryRepo.load(version)
         assert rocks.require("Stubby Coral").tunnel == 1
 
     def test_the_games_f_is_no_value_not_a_letter(self, build: BuildVersion) -> None:
@@ -82,7 +86,7 @@ class TestDiscovery:
         # Zero would be wrong: it is not a per-tunnel value of nothing, it is a
         # row that has not got one.
         version = build(SpelunkRocks=[[rock("A", "50"), rock("B")]])
-        rocks = DiscoveryRepo.load(version)
+        rocks = SpelunkingDiscoveryRepo.load(version)
         assert (
             rocks.require("A").tunnel_pow_factor,
             rocks.require("B").tunnel_pow_factor,
@@ -96,7 +100,7 @@ class TestChapters:
         version = build(
             SpelunkChapters=[[["+{_Base", "5", "0", "add", "1", "1", "1", "0"]]]
         )
-        ChapterRepo.load(version)
+        SpelunkingChapterRepo.load(version)
         assert any("names 7" in problem for problem in version.warnings)
 
 
@@ -109,7 +113,7 @@ class TestPetStats:
             PetStats=[[["mushG", "0", "2", "10", "3", "1"]]] * 8
             + [[["ghost", "0", "2", "a"]]]
         )
-        pets = PetStatRepo.load(version)
+        pets = BreedingPetStatRepo.load(version)
         assert len(pets.by_key) == 1
         assert any("past the 8 worlds" in problem for problem in version.warnings)
 
@@ -124,7 +128,7 @@ class TestPetStats:
                 [["_", "0", "2", "10", "3", "10"]],
             ]
         )
-        pets = PetStatRepo.load(version)
+        pets = BreedingPetStatRepo.load(version)
         assert (len(pets.as_list), len(pets.by_key)) == (2, 1)
 
 
@@ -144,9 +148,9 @@ class TestPostOffice:
             ]
             + [[[], []]] * 5
         )
-        box = PostOfficeRepo.load(version).require("Simple Shippin")
+        box = PostOfficeOrderRepo.load(version).require("Simple Shippin")
         assert box.extra is not None
-        assert (box.extra.x2, box.extra.x5) == (14, 10)
+        assert (box.extra.starting_orders, box.extra.deliveries_per_reward) == (14, 10)
         assert [part.item for part in box.rewards] == ["StoneA1"]
 
 
@@ -162,9 +166,9 @@ class TestTaskDescriptions:
         short = ["Short", "Desc", "5", "2|0|Filler_lol", "5", "10", "15", "20", "25",
                  "30", "40", "50", "60", "70"]
         version = build(TaskDescriptions=[[full, short]])
-        entry = TaskDescriptionRepo.load(version).require("Short")
-        assert entry.tier_words == ""
-        assert entry.first_tier_points == 2
+        entry = TaskRepo.load(version).require("Short")
+        assert entry.level_text == ""
+        assert entry.points_base == 2
         assert entry.second_line.raw == "2|0|Filler_lol"
         assert entry.thresholds == [10, 15, 20, 25, 30, 40, 50, 60, 70]
         assert any("14 wide" in problem for problem in version.warnings)
@@ -178,7 +182,7 @@ class TestTaskShop:
         # because it is what the purchase gives. Keying by the group index
         # alone loses five of every six rows.
         version = build(TaskShopDesc=[[SHOP_ROW, SHOP_ROW], [SHOP_ROW]])
-        shop = TaskShopDescRepo.load(version)
+        shop = TaskShopUpgradeRepo.load(version)
         assert set(shop.by_key) == {"0:0", "0:1", "1:0"}
 
     def test_the_games_unwritten_rows_stay_out_of_the_keyed_view(
@@ -186,7 +190,7 @@ class TestTaskShop:
     ) -> None:
         unwritten = ["IDK_YET", "Descline2"] + SHOP_ROW[2:6] + ["cost"] + SHOP_ROW[7:]
         version = build(TaskShopDesc=[[unwritten]])
-        shop = TaskShopDescRepo.load(version)
+        shop = TaskShopUpgradeRepo.load(version)
         assert (len(shop.as_list), len(shop.by_key)) == (1, 0)
 
 
@@ -197,7 +201,7 @@ class TestTaskUnlocks:
         version = build(
             TaskUnlocks=[[[["TestObj7", "0", "24"]], [["EquipmentBows3", "0", "25"]]]]
         )
-        world = TaskUnlocksRepo.load(version).require("0")
+        world = TaskUnlockRepo.load(version).require("0")
         assert [len(tier) for tier in world.tiers] == [1, 1]
         assert world.tiers[1][0].item == "EquipmentBows3"
 
@@ -209,7 +213,7 @@ class TestTaskUnlocks:
         version = build(
             TaskUnlocks=[[[["Good", "0", "1"], ["Bad"]]], [[["Later", "0", "2"]]]]
         )
-        worlds = TaskUnlocksRepo.load(version)
+        worlds = TaskUnlockRepo.load(version)
         assert len(worlds.by_key) == 2
         assert worlds.require("1").tiers[0][0].item == "Later"
 
@@ -224,6 +228,6 @@ class TestWeeklyShop:
                 [["Pink_Headband", "999", "EquipmentHats10", "Legendary", "1"]],
             ]
         )
-        shop = WeeklyShopRepo.load(version)
+        shop = WeeklyBossShopRepo.load(version)
         assert shop.require("Galaxy UI").section is WeeklyShopSection.UI
         assert shop.require("Pink Headband").section is WeeklyShopSection.Items

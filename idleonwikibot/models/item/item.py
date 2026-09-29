@@ -6,8 +6,8 @@ from pydantic import SerializeAsAny
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.item.item_set import ItemSet
+from idleonwikibot.models.item.item_source import ItemSource
 from idleonwikibot.models.item.recipe import Recipe
-from idleonwikibot.models.item.source import Source
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.types import Count, ShippedName
 
@@ -46,8 +46,8 @@ class Item(Model):
     #: How to craft it, where the anvil can.
     recipe: Recipe | None = None
     #: Everywhere it comes from.
-    sources: list[Source] = []
-    #: The set its display name puts it in, whole, from `ItemSetRepo` -- which
+    sources: list[ItemSource] = []
+    #: The set its display name puts it in, whole, from `EquipmentSetMemberRepo` -- which
     #: is what a set *is*, since that repository is keyed by the item rather
     #: than by the set. The name alone stood here and lost the one thing the
     #: name does not say: how many items are in it, and so whether a patch put
@@ -62,14 +62,14 @@ class Item(Model):
         #: menu, and the one field of this row that no patch note is about.
         #: Inserting a single item renumbers every item after it: 1,514 of
         #: 1.19 -> 1.20a's changed rows were that and nothing else.
-        #: `SlabItemSortRepo`, which is that number and two names, has no page
+        #: `SlabItemOrderRepo`, which is that number and two names, has no page
         #: for the same reason.
         #:
         #: `sources` is where the item comes from, which is a table about the
         #: *sources* rather than about the item: one item's line moves whenever
         #: any monster, shop or handler that gives it moves.
         hide = ("slab_order", "sources")
-        #: The set is the item's, not a thing of its own: `ItemSetRepo` is keyed
+        #: The set is the item's, not a thing of its own: `EquipmentSetMemberRepo` is keyed
         #: by the item and every row of it says one item's set. So its two
         #: fields are written on the item rather than under a heading.
         lift = ("item_set", "specific")

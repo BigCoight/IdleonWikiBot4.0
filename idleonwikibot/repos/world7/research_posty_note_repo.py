@@ -1,0 +1,61 @@
+"""The Research screen's Posty Notes."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world7.research_posty_note import ResearchPostyNote
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
+
+#: The entry of `Research` holding each note's positions, one string per note
+#: split on `DELIMITER`, and the entry holding its text.
+POSITIONS, DELIMITER = 2, ","
+TEXTS = 6
+
+#: The record the facts pass writes the notes' Research levels under.
+FACT = "posty_notes"
+
+
+class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
+    """`Research[6]` with the positions of `Research[2]`, keyed by position.
+
+    The model's columns are those of a `Research[2]` string, which is what
+    `row_path` states.
+    """
+
+    sections = ("Research",)
+    category = "Worlds/7"
+    row_path = (POSITIONS, DELIMITER)
+
+    def build(self) -> None:
+        section = self.section()
+        if len(section) <= TEXTS:
+            self.version.problem(
+                f"Research has {len(section)} entries; the Posty Notes were at "
+                f"{POSITIONS} and {TEXTS}. The list's layout may have changed."
+            )
+            return
+
+        texts, positions = section[TEXTS], section[POSITIONS]
+        if len(texts) != len(positions):
+            self.version.problem(
+                f"Research[{TEXTS}] holds {len(texts)} notes and [{POSITIONS}] "
+                f"holds {len(positions)}; pairing them by position would place a "
+                f"note where another is drawn"
+            )
+
+        rule = code_fact(self, FACT)
+        for index in range(min(len(texts), len(positions))):
+            level = None
+            if rule is not None and index < rule["most"]:
+                level = rule["levels_per_note"] * (index + 1)
+            try:
+                note = ResearchPostyNote.from_row(
+                    str(positions[index]).split(DELIMITER),
+                    index=index,
+                    description=texts[index],
+                    research_level=level,
+                )
+            except ValueError as error:
+                self.version.problem(f"Research[{POSITIONS}][{index}]: {error}")
+                continue
+            self.add(str(index), note)

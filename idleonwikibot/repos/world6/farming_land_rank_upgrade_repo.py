@@ -1,0 +1,55 @@
+"""Farming land rank upgrades."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world6.farming_land_rank_upgrade import FarmingLandRankUpgrade
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
+
+#: The `NinjaInfo` entries holding the upgrades, one field each, by position.
+NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED = 34, 35, 36, 37
+
+#: The record the facts pass writes the upgrades' growth under.
+FACT = "farming_rules"
+
+
+class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
+    """`NinjaInfo[34..37]`, keyed by the upgrade's name.
+
+    The four entries share one index. An upgrade a shorter entry does not reach
+    is reported and left out rather than published with a field missing.
+    """
+
+    sections = ("NinjaInfo",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        section = self.section()
+        if len(section) <= RANKS_REQUIRED:
+            self.version.problem(
+                f"NinjaInfo has {len(section)} entries; the land rank upgrades were "
+                f"at {NAMES}-{RANKS_REQUIRED}. The array's layout may have changed."
+            )
+            return
+        names, descriptions, values, ranks = (
+            section[entry] for entry in (NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED)
+        )
+        rules = code_fact(self, FACT)
+        for index, name in enumerate(names):
+            curved = rules is not None and index not in rules["linear"]
+            try:
+                upgrade = FarmingLandRankUpgrade(
+                    index=index,
+                    name=name,
+                    description=descriptions[index],
+                    value=values[index],
+                    rank_required=ranks[index],
+                    curve_most=rules["curve_most"] if curved and rules else None,
+                    curve_half=rules["curve_half"] if curved and rules else None,
+                )
+            except (ValueError, IndexError) as error:
+                self.version.problem(
+                    f"NinjaInfo[{NAMES}..{RANKS_REQUIRED}] {index}: {error}"
+                )
+                continue
+            self.add(str(upgrade.name), upgrade)

@@ -18,10 +18,14 @@ from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world1.anvil_point_cost_repo import AnvilPointCostRepo
-from idleonwikibot.repos.world3.cog_boost_area_repo import CogBoostAreaRepo
-from idleonwikibot.repos.world4.construct_mastery_repo import ConstructMasteryRepo
-from idleonwikibot.repos.world4.skill_mastery_repo import SkillMasteryRepo
-from idleonwikibot.repos.world6.ninja_upgrade_repo import NinjaUpgradeRepo
+from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
+    ConstructionCogBoostAreaRepo,
+)
+from idleonwikibot.repos.world4.rift_construct_mastery_repo import (
+    RiftConstructMasteryRepo,
+)
+from idleonwikibot.repos.world4.rift_skill_mastery_repo import RiftSkillMasteryRepo
+from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 
 
 @pytest.fixture(scope="module")
@@ -44,7 +48,7 @@ def test_anvil_points_are_26_steps(v122: Version) -> None:
 
 
 def test_skill_mastery_is_the_rifts_own_lines(v122: Version) -> None:
-    mastery = SkillMasteryRepo.load(v122)
+    mastery = RiftSkillMasteryRepo.load(v122)
     # 18 skills and Spelunking, 7 lines each.
     assert len(mastery.as_list) == 19 * 7
     # The wiki's Alchemy row: "200 | +5% All liquid cap".
@@ -59,12 +63,12 @@ def test_skill_mastery_is_the_rifts_own_lines(v122: Version) -> None:
 
 
 def test_construct_mastery(v122: Version) -> None:
-    lines = ConstructMasteryRepo.load(v122).as_list
+    lines = RiftConstructMasteryRepo.load(v122).as_list
     assert [one.level_required for one in lines] == [250, 500, 750, 1000, 1250, 1500, 2500]
 
 
 def test_a_cog_area_carries_the_word_that_picks_it(v122: Version) -> None:
-    areas = CogBoostAreaRepo.load(v122)
+    areas = ConstructionCogBoostAreaRepo.load(v122)
     assert areas.require("0").area_word == "adjacent"
     assert areas.require("10").area_word == "around"
     # No word picks entry 6: a name here would be invented.
@@ -72,7 +76,7 @@ def test_a_cog_area_carries_the_word_that_picks_it(v122: Version) -> None:
 
 
 def test_the_coral_reef_opens_ninja_rows_from_17(v122: Version) -> None:
-    rows = NinjaUpgradeRepo.load(v122).as_list
+    rows = SneakingUpgradeRepo.load(v122).as_list
     assert rows[16].coral_level_required is None
     # The wiki's Coral Reef "Corals" #2: level 1 opens Strange Symbols.
     assert (raw(rows[17].name), rows[17].coral_level_required) == ("Strange_Symbols", 1)

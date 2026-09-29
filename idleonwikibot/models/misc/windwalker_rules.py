@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Numeric
+
+
+class WeaknessStep(Model):
+    """An abomination on a map below ``below`` is weak to element ``element``."""
+
+    below: float
+    element: int
 
 
 class WindwalkerRules(Model):
@@ -22,7 +27,7 @@ class WindwalkerRules(Model):
     hp_power: Numeric
     hp_square_scale: Numeric
     hp_growth: Numeric
-    weakness_below: list[list[Any]]
+    weakness_below: list[WeaknessStep]
     weakness_column: int
     elements: list[str]
     surplus_column: int
@@ -43,9 +48,9 @@ class WindwalkerRules(Model):
 
     def weakness(self, map_id: int, column: int) -> str:
         """The element an abomination on ``map_id`` is weak to; ``column`` is its row's ``weakness_column``."""
-        for below, element in self.weakness_below:
-            if map_id < below:
-                return self.elements[int(element)]
+        for step in self.weakness_below:
+            if map_id < step.below:
+                return self.elements[step.element]
         return self.elements[column % len(self.elements)]
 
     def cost(self, base: float, growth: float, group_size: int, position: int, level: int, surplus: bool) -> float:

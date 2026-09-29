@@ -1,6 +1,6 @@
 """``Module:Worship/data.json``: Worship's prayers.
 
-- **Prayers** (`PrayerRepo`, `ItemRepo`): each prayer in the game's order, the
+- **Prayers** (`WorshipPrayerRepo`, `ItemRepo`): each prayer in the game's order, the
   soul it costs (by name) and the wave that unlocks it, its bonus and curse with
   their level-1 values, and its highest level. The game's placeholders are left
   out (the repository keys none of them).
@@ -14,7 +14,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.world3.prayer_repo import PrayerRepo
+from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 
 
 def said(text: object) -> str:
@@ -44,7 +44,7 @@ def worship_data(source: Source, version: str) -> DataPage:
                 "curseValue": one.curse_quantity_per_level,
                 "maxLevel": one.max_level,
             }
-            for _key, one in source.repo(PrayerRepo).items()
+            for _key, one in source.repo(WorshipPrayerRepo).items()
         ],
     }
     return DataPage(

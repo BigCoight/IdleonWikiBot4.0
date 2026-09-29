@@ -14,12 +14,14 @@ import pytest
 
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world6.jade_upgrade_repo import JadeUpgradeRepo
-from idleonwikibot.repos.world6.market_info_repo import MarketInfoRepo
-from idleonwikibot.repos.world6.ninja_upgrade_repo import NinjaUpgradeRepo
-from idleonwikibot.repos.world6.seed_info_repo import SeedInfoRepo
-from idleonwikibot.repos.world6.summon_unit_repo import SummonUnitRepo
-from idleonwikibot.repos.world6.summon_upgrade_repo import SummonUpgradeRepo
+from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
+    FarmingMarketUpgradeRepo,
+)
+from idleonwikibot.repos.world6.farming_seed_repo import FarmingSeedRepo
+from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
+from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
+from idleonwikibot.repos.world6.summoning_unit_repo import SummoningUnitRepo
+from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 
 
 @pytest.fixture
@@ -33,12 +35,12 @@ class TestRowCounts:
     @pytest.mark.parametrize(
         ("repo_class", "expected"),
         [
-            (JadeUpgradeRepo, 50),
-            (MarketInfoRepo, 16),
-            (NinjaUpgradeRepo, 29),
-            (SeedInfoRepo, 7),
-            (SummonUnitRepo, 8),
-            (SummonUpgradeRepo, 82),
+            (JadeEmporiumUpgradeRepo, 50),
+            (FarmingMarketUpgradeRepo, 16),
+            (SneakingUpgradeRepo, 29),
+            (FarmingSeedRepo, 7),
+            (SummoningUnitRepo, 8),
+            (SummoningUpgradeRepo, 82),
         ],
     )
     def test_all_rows_are_kept(
@@ -49,31 +51,31 @@ class TestRowCounts:
 
 class TestValues:
     def test_seed_info_reads_the_right_columns(self, version: Version) -> None:
-        basic = SeedInfoRepo.load(version).require("BASIC")
+        basic = FarmingSeedRepo.load(version).require("BASIC")
         assert basic.seed_id == 0
         assert basic.crop_id_max == 20
         assert basic.next_crop_chance == pytest.approx(0.30)
 
     def test_market_info_reads_the_right_columns(self, version: Version) -> None:
-        plots = MarketInfoRepo.load(version).require("LAND PLOTS")
+        plots = FarmingMarketUpgradeRepo.load(version).require("LAND PLOTS")
         assert plots.max_level == 20
         assert "extra plots of land" in plots.bonus
 
     def test_summon_upgrade_reads_past_the_screen_coordinates(
         self, version: Version
     ) -> None:
-        champ = SummonUpgradeRepo.load(version).require("White Essence Champ")
+        champ = SummoningUpgradeRepo.load(version).require("White Essence Champ")
         assert champ.cost == 10
         assert champ.cost_exponent == pytest.approx(1.12)
         assert champ.bonus.startswith("+{% White Essence")
 
     def test_ninja_upgrade_reads_the_right_columns(self, version: Version) -> None:
-        upgrade = NinjaUpgradeRepo.load(version).require("Centurion Lineage")
+        upgrade = SneakingUpgradeRepo.load(version).require("Centurion Lineage")
         assert upgrade.cost_base == 2
         assert upgrade.cost_exponent == pytest.approx(1.31)
 
     def test_summon_units_are_keyed_by_index(self, version: Version) -> None:
-        units = SummonUnitRepo.load(version)
+        units = SummoningUnitRepo.load(version)
         assert units.require("0").base_hp == 1
         assert list(units.by_key) == [str(i) for i in range(8)]
 
@@ -86,22 +88,22 @@ class TestAwkwardData:
 
         Refusing it would drop a row and shift every later index.
         """
-        template = NinjaUpgradeRepo.load(version).at(9)
+        template = SneakingUpgradeRepo.load(version).at(9)
         assert template.bonus_per_level is None
         assert template.name == "Name"
 
     def test_a_duplicate_display_name_is_reported(self, version: Version) -> None:
         # Two different summon upgrades are both called "Another Slot".
-        SummonUpgradeRepo.load(version)
+        SummoningUpgradeRepo.load(version)
         assert any("Another Slot" in w for w in version.warnings)
 
     def test_both_duplicates_survive_in_the_ordered_view(
         self, version: Version
     ) -> None:
-        rows = SummonUpgradeRepo.load(version).as_list
+        rows = SummoningUpgradeRepo.load(version).as_list
         assert sum(1 for r in rows if r.name == "Another Slot") == 2
 
     def test_jade_placeholders_are_kept_in_order_only(self, version: Version) -> None:
-        jade = JadeUpgradeRepo.load(version)
+        jade = JadeEmporiumUpgradeRepo.load(version)
         assert len(jade.as_list) == 50
         assert "UNDER CONSTRUCTION" not in jade.by_key

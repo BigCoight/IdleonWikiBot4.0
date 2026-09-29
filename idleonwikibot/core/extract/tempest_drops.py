@@ -59,7 +59,7 @@ def _dust_types(chain: str) -> dict[str, Any]:
                                   chain):
         listed[int(kind)] = sorted({_number(one) for one in re.findall(NUMBER + "==" + FLOOR, group)})
     ranges = [
-        {"from": _number(low), "per": _number(per), "modulo": int(modulo), "most": int(most)}
+        {"start": _number(low), "per": _number(per), "modulo": int(modulo), "most": int(most)}
         for low, per, modulo, most in re.findall(
             NUMBER + r"<=t\?Math\.min\(Math\.floor\(t/" + NUMBER + r"\)%(\d+),(\d+)\):", chain)
     ]

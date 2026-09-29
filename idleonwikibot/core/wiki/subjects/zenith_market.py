@@ -1,6 +1,6 @@
 """``Module:ZenithMarket/data.json``: the Zenith Market.
 
-`ZenithMarketRepo` holds the market's purchases in the game's order: name, the
+`ZenithMarketUpgradeRepo` holds the market's purchases in the game's order: name, the
 cost to unlock, the most levels, the bonus per level and the game's text,
 marks and all. A `}` in the text is a multiplier: 1 plus the bonus per level
 in hundredths, per level. `ZenithMarketCostRepo` prices every level from the
@@ -15,7 +15,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.zenith_market_cost_repo import ZenithMarketCostRepo
-from idleonwikibot.repos.world7.zenith_market_repo import ZenithMarketRepo
+from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 
 
 def said(text: object) -> str:
@@ -33,7 +33,7 @@ def zenith_market_data(source: Source, version: str) -> DataPage:
             {"name": said(one.name), "unlockCost": one.unlock_cost, "maxLevel": one.max_level,
              "perLevel": one.bonus_per_level, "costExponent": one.cost_exponent, "text": said(one.description),
              "costToMax": rule.to_max(one.unlock_cost, one.cost_exponent, one.max_level) if rule else None}
-            for _key, one in source.repo(ZenithMarketRepo).items()
+            for _key, one in source.repo(ZenithMarketUpgradeRepo).items()
         ],
     }
     return DataPage(

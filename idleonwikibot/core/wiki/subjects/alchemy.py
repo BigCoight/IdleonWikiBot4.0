@@ -1,23 +1,23 @@
 """``Module:Alchemy/data.json``: the cauldrons, the Liquid Shop, the vials, the sigils and the Level Up Gift.
 
-- **Bubbles** (`BubbleRepo`, `ItemRepo`): each bubble of the Power, Quicc,
+- **Bubbles** (`AlchemyBubbleRepo`, `ItemRepo`): each bubble of the Power, Quicc,
   High-IQ and Kazam cauldrons in the game's order, with its text, its growth
   (the game's function and two coefficients), and its materials: each one's
   kind, id, name where it is an item, and base quantity (the game's cost at
   level 0; ``CauldronCosts`` raises it by the bubble's level).
 - **Charge** (`AlchemyRulesRepo`): what a cauldron's next bubble needs with
   0, 1, ... bubbles unlocked, as many as the longest cauldron has.
-- **Shop** (`BubbleRepo`, `ShopRewardRepo`, `ItemRepo`): each Liquid Shop
+- **Shop** (`AlchemyBubbleRepo`, `ShopRewardRepo`, `ItemRepo`): each Liquid Shop
   purchase in the game's order (nine to a shop), its text, its base cost in
   each liquid and the growth per purchase (``CauldronCosts`` in shop mode:
   ``round(base * growth ** bought)``), and what it gives: an item and quantity,
   or each item of a random purchase and its chance.
-- **Vials** (`BubbleRepo`, `VialRepo`, `ItemRepo`, `AlchemyRulesRepo`): each
+- **Vials** (`AlchemyBubbleRepo`, `AlchemyVialRepo`, `ItemRepo`, `AlchemyRulesRepo`): each
   vial's text and growth, the item that finds it, the roll that item needs
   (``vial_dice - chance``) and the liquid it is upgraded with.
-- **Vial levels** (`VialLevelRepo`, `AlchemyRulesRepo`): what the upgrade to
+- **Vial levels** (`AlchemyVialLevelRepo`, `AlchemyRulesRepo`): what the upgrade to
   each level takes in the vial's item and its liquid.
-- **Sigils** (`SigilRepo`): each sigil's text, and its charge needed and bonus
+- **Sigils** (`AlchemySigilRepo`): each sigil's text, and its charge needed and bonus
   at each of its five levels.
 - **Gift** (`LevelUpGiftRepo`, `ItemRepo`, `NpcRepo`, `SkillRepo`): the Level
   Up Gift's bands in the game's order, each with its items (name and type), its
@@ -37,15 +37,15 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_rules_repo import (
     AlchemyRulesRepo,
     LevelUpGiftRepo,
     ShopRewardRepo,
 )
-from idleonwikibot.repos.world2.bubble_repo import BubbleRepo
-from idleonwikibot.repos.world2.sigil_repo import SigilRepo
-from idleonwikibot.repos.world2.vial_level_repo import VialLevelRepo
-from idleonwikibot.repos.world2.vial_repo import VialRepo
+from idleonwikibot.repos.world2.alchemy_sigil_repo import AlchemySigilRepo
+from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
+from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
 
 #: The cauldrons whose bubbles the cauldron pages draw.
 CAULDRONS = ("Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron", "Kazam Cauldron")
@@ -76,7 +76,7 @@ def item_type(items: ItemRepo, key: str) -> str | None:
 def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     items = source.repo(ItemRepo)
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in CAULDRONS}
-    for one in source.repo(BubbleRepo).as_list:
+    for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron not in found:
             continue
         scaling = one.scaling
@@ -109,7 +109,7 @@ def shop(source: Source) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo)
     rewards = source.repo(ShopRewardRepo)
     rows = []
-    for one in source.repo(BubbleRepo).as_list:
+    for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron != "Liquid Shop":
             continue
         row: dict[str, Any] = {
@@ -132,9 +132,9 @@ def shop(source: Source) -> list[dict[str, Any]]:
 
 def vials(source: Source, dice: float | None) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo)
-    found = {one.index: one for one in source.repo(VialRepo).as_list}
+    found = {one.index: one for one in source.repo(AlchemyVialRepo).as_list}
     rows = []
-    for one in source.repo(BubbleRepo).as_list:
+    for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron != "Vials":
             continue
         vial = found.get(one.index)
@@ -159,7 +159,7 @@ def vials(source: Source, dice: float | None) -> list[dict[str, Any]]:
 
 def vial_levels(source: Source, per_level: float | None, most: float | None) -> list[dict[str, Any]]:
     """Level 1 is the vial's finding; the upgrade to level ``L`` is priced at level ``L - 1``."""
-    needs = {one.level: one.material_required for one in source.repo(VialLevelRepo).as_list}
+    needs = {one.level: one.material_required for one in source.repo(AlchemyVialLevelRepo).as_list}
     if per_level is None or most is None:
         return []
     rows = []
@@ -175,13 +175,13 @@ def vial_levels(source: Source, per_level: float | None, most: float | None) -> 
 
 def sigils(source: Source) -> list[dict[str, Any]]:
     rows = []
-    for one in source.repo(SigilRepo).as_list:
+    for one in source.repo(AlchemySigilRepo).as_list:
         rows.append(
             {
                 "name": said(one.name),
                 "text": said(one.desc),
-                "costs": [one.unlock_cost, one.boost_cost, one.x1, one.x3, one.x5],
-                "bonuses": [one.unlock_bonus, one.boost_bonus, one.x2, one.x4, one.x6],
+                "costs": [one.unlock_cost, one.boost_cost, one.level2_cost, one.level3_cost, one.level4_cost],
+                "bonuses": [one.unlock_bonus, one.boost_bonus, one.level2_bonus, one.level3_bonus, one.level4_bonus],
             }
         )
     return rows
@@ -194,7 +194,7 @@ def _band(items: ItemRepo, skills: list[str], band: dict[str, Any]) -> dict[str,
         at = int(when["skill"]) - 1
         when["skill"] = skills[at] if 0 <= at < len(skills) else when["skill"]
     row: dict[str, Any] = {
-        "below": band["below"],
+        "below": band.get("below"),
         "items": [{"id": key, "name": item_name(items, key), "type": item_type(items, key)}
                   for key in band.get("items", [])],
         "when": when,
@@ -220,7 +220,7 @@ def gift(source: Source) -> dict[str, Any] | None:
         None,
     )
     return {
-        "bands": [_band(items, skills, band) for band in found.bands],
+        "bands": [_band(items, skills, band.model_dump(exclude_none=True)) for band in found.bands],
         "quest": said(quest.name) if quest is not None and str(quest.name) else found.while_quest,
         "also": {"id": found.also, "name": item_name(items, found.also)},
     }

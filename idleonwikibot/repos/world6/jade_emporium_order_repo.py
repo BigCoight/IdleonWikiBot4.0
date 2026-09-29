@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.world6.jade_emporium_slot import JadeEmporiumSlot
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import code_fact
-from idleonwikibot.repos.world6.jade_upgrade_repo import JadeUpgradeRepo
+from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 
 #: The entry of `NinjaInfo` holding the order, one `JadeUpg` row number a place.
 ORDER = 24
@@ -17,7 +17,7 @@ PRICES = "jade_emporium_prices"
 class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     """`NinjaInfo[24]`, keyed by position.
 
-    Each row number is named through `JadeUpgradeRepo`'s ordered view. A
+    Each row number is named through `JadeEmporiumUpgradeRepo`'s ordered view. A
     placeholder row is kept unnamed; a number past the end of ``JadeUpg`` is
     reported and kept, unnamed.
     """
@@ -27,7 +27,7 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     sections = ("NinjaInfo",)
     category = "Worlds/6"
 
-    upgrades: JadeUpgradeRepo
+    upgrades: JadeEmporiumUpgradeRepo
 
     def build(self) -> None:
         entries = self.section()

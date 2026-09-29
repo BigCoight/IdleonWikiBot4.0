@@ -21,8 +21,8 @@ from idleonwikibot.repos.bonusmap.card_set_bonus_repo import CardSetBonusRepo
 from idleonwikibot.repos.bonusmap.etc_bonus_repo import EtcBonusRepo
 from idleonwikibot.repos.dungeons.dungeon_trait_repo import DungeonTraitRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world4.arena_bonus_repo import ArenaBonusRepo
-from idleonwikibot.repos.world5.slab_item_sort_repo import SlabItemSortRepo
+from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
+from idleonwikibot.repos.world5.slab_item_order_repo import SlabItemOrderRepo
 
 BuildVersion = Callable[..., Version]
 
@@ -90,7 +90,7 @@ class TestSlabItemSort:
         self, build: BuildVersion
     ) -> None:
         version = build(SlabItemSort=["Copper", "Iron", "Gold"])
-        slab = SlabItemSortRepo.load(version)
+        slab = SlabItemOrderRepo.load(version)
         assert slab.require("Iron").order == 1
         assert [entry.internal_name for entry in slab.as_list] == [
             "Copper",
@@ -106,7 +106,7 @@ class TestSlabItemSort:
         # with "C" had been seen. It never mattered because the list has no
         # repeats; if the game introduces one, it should be visible.
         version = build(SlabItemSort=["Copper", "Copper"])
-        slab = SlabItemSortRepo.load(version)
+        slab = SlabItemOrderRepo.load(version)
         assert (len(slab.as_list), len(slab.by_key)) == (2, 1)
         assert any("duplicate key 'Copper'" in problem for problem in version.warnings)
 
@@ -118,7 +118,7 @@ class TestArenaBonus:
         # `Unlocks 3Rd Mob`. Casing is presentation and belongs to the renderer.
         version = build(LabMainBonusDESC=["UNLOCKS_3RD_MOB|BATTLE_SLOT"])
         assert (
-            ArenaBonusRepo.load(version).require("0").description
+            BreedingArenaBonusRepo.load(version).require("0").description
             == "UNLOCKS 3RD MOB BATTLE SLOT"
         )
 
@@ -126,7 +126,7 @@ class TestArenaBonus:
         # Two ranks can describe the same bonus at different sizes, and the rank
         # is what the game indexes by.
         version = build(LabMainBonusDESC=["+25%_LIBRARY", "+25%_LIBRARY"])
-        assert len(ArenaBonusRepo.load(version).by_key) == 2
+        assert len(BreedingArenaBonusRepo.load(version).by_key) == 2
 
 
 class TestDungeonTraits:

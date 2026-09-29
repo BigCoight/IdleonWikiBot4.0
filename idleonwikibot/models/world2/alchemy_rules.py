@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Numeric
 
@@ -40,6 +38,13 @@ class AlchemyRules(Model):
         return f"bubble requirements {self.unlock_fixed}"
 
 
+class ShopStep(Model):
+    """A random purchase's items below ``below`` of its roll (None for the last), alike."""
+
+    below: float | None = None
+    items: list[str] = []
+
+
 class ShopReward(Model):
     """What one Liquid Shop purchase gives (``core.extract.alchemy_shop_rewards``).
 
@@ -49,7 +54,7 @@ class ShopReward(Model):
     """
 
     index: int
-    steps: list[dict[str, Any]] | None = None
+    steps: list[ShopStep] | None = None
     item: str | None = None
     quantity: float | None = None
 
@@ -58,14 +63,33 @@ class ShopReward(Model):
         found: list[tuple[str, float]] = []
         floor = 0.0
         for step in self.steps or []:
-            top = 1.0 if step["below"] is None else step["below"]
-            for item in step["items"]:
-                found.append((item, (top - floor) / len(step["items"])))
+            top = 1.0 if step.below is None else step.below
+            for item in step.items:
+                found.append((item, (top - floor) / len(step.items)))
             floor = top
         return found
 
     def render(self) -> str:
         return f"purchase {self.index}: {self.item or len(self.steps or [])}"
+
+
+class GiftBand(Model):
+    """One band of the Level Up Gift's roll (``core.extract.level_up_gift``): its
+    items below ``below``, how one is picked, the bands it splits into, and its
+    named conditions."""
+
+    below: float | None = None
+    items: list[str] = []
+    pick: str | None = None
+    per: int | None = None
+    bands: list[GiftBand] | None = None
+    otherwise: list[str] | None = None
+    below_then: float | None = None
+    class_level_above: float | None = None
+    skill_level_below: float | None = None
+    skill: float | None = None
+    stamp_unowned: list[float] | None = None
+    gifts_below: float | None = None
 
 
 class LevelUpGift(Model):
@@ -77,7 +101,7 @@ class LevelUpGift(Model):
     drops ``also`` while the quest ``while_quest`` is unfinished.
     """
 
-    bands: list[dict[str, Any]]
+    bands: list[GiftBand]
     while_quest: str
     also: str
 

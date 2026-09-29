@@ -1299,7 +1299,7 @@ def _shifted(rows: list[RowLine]) -> tuple[PageNote, set[str]] | None:
     """Rows that moved one numeric field by a constant, said once per constant.
 
     Fourteen items inserted into the slab order shift every later item, which
-    `SlabItemSortRepo` otherwise reports as **1,514 changed rows** -- the game
+    `SlabItemOrderRepo` otherwise reports as **1,514 changed rows** -- the game
     inserting rows mid-array, one level down, where the *value* is the
     position.
     Said as one line per constant rather than one for the field, because five

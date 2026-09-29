@@ -107,10 +107,13 @@ class GrimoireUpgrade(TieredUpgrade):
     developer list.
     """
 
-    #: The bone the upgrade costs: item ``Bone<cost_type>``.
-    cost_type: Count = at(3)
-    x2: Numeric = at(7)
-    x3: Numeric = at(8)
+    #: Which bone the upgrade is paid in: the cost comes out of `OptionsListAccount[330
+    #: + this]`.
+    cost_type: Numeric = at(3)
+    #: Unread: nothing in the game reads column 7, which is `0` in all 55 rows.
+    unread_column_7: Numeric = at(7, asked=True)
+    #: Unread: nothing in the game reads column 8, which is `0` in all 55 rows.
+    unread_column_8: Numeric = at(8, asked=True)
 
 
 class VaultUpgrade(TieredUpgrade):

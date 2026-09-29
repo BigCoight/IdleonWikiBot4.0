@@ -1,6 +1,6 @@
 """``Module:Summoning/data.json``: Summoning's upgrades, stones and battles.
 
-- **Upgrades** (`SummonUpgradeRepo`): each upgrade in its essence colour, in the
+- **Upgrades** (`SummoningUpgradeRepo`): each upgrade in its essence colour, in the
   game's order within the colour, with its text, amount per level, cost and
   highest level (``None`` where the game's 9999 stands for no highest level).
 - **Stones** (`SummoningStoneRepo`): each stone's opponents and its boss, as
@@ -19,9 +19,9 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-from idleonwikibot.repos.world6.summon_upgrade_repo import SummonUpgradeRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.repos.world6.summoning_stone_repo import SummoningStoneRepo
+from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 
 #: The game's highest level for an upgrade that has none.
 NO_HIGHEST_LEVEL = 9999
@@ -47,7 +47,7 @@ def summoning_data(source: Source, version: str) -> DataPage:
             "discount": one.discount,
         }
         # The ordered view: two colours each have an upgrade named Another Slot.
-        for one in source.repo(SummonUpgradeRepo).as_list
+        for one in source.repo(SummoningUpgradeRepo).as_list
     ]
     stones = source.repo(SummoningStoneRepo).as_list
     fielded = {at for one in stones for at in one.opponents} | {

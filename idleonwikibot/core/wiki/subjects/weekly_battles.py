@@ -2,7 +2,7 @@
 
 - **Tasks** (`WeeklyTaskRepo`): each task's text and requirement, in the game's
   order.
-- **Actions** (`WeeklyActionRepo`): each action, in the game's order, with its
+- **Actions** (`WeeklyBossActionRepo`): each action, in the game's order, with its
   type (ATTACK, BUFF, MISC) and text.
 """
 
@@ -13,7 +13,7 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.weeklyboss.weekly_action_repo import WeeklyActionRepo
+from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 
 
@@ -34,7 +34,7 @@ def weekly_battles_data(source: Source, version: str) -> DataPage:
         "actions": [
             {"type": one.action_type.value, "text": said(one.description), "base": one.max,
              "power": one.scaling}
-            for one in source.repo(WeeklyActionRepo).as_list
+            for one in source.repo(WeeklyBossActionRepo).as_list
         ],
     }
     return DataPage(

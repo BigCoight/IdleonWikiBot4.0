@@ -57,7 +57,7 @@ def poppy_data(source: Source, version: str) -> DataPage:
             "key": key,
             "name": said(one.name),
             "text": said(one.description),
-            "perLevel": one.x2,
+            "perLevel": one.bonus_per_level,
             "cost": one.cost,
             "costExponent": one.cost_exponent,
             "unlock": one.unlock,

@@ -13,6 +13,8 @@ class LegendTalentRepo(Repository[LegendTalent]):
     """`LegendTalents`, keyed by name, each with its place on the screen (`Spelunky[26]`)."""
 
     sections = ("LegendTalents", "Spelunky")
+    #: The talents are `LegendTalents` rows; `Spelunky` gives only their positions.
+    columns_from = "LegendTalents"
     category = "Worlds/7"
 
     def build(self) -> None:

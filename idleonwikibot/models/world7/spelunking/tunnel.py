@@ -26,7 +26,7 @@ class SpelunkingTunnel(Model):
     #: would be off by one from everything a player is told.
     boss_depth: Count
     lore_bonus: DisplayText = ""
-    #: The rocks this tunnel turns up, by name, from `DiscoveryRepo`.
+    #: The rocks this tunnel turns up, by name, from `SpelunkingDiscoveryRepo`.
     discoveries: list[str] = []
 
     class Meta:

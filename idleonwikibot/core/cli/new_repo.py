@@ -75,7 +75,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "new-repo",
         help="Write a model, a repository and a test for one section.",
     )
-    new.add_argument("name", help="The model's class name, e.g. JadeUpgrade.")
+    new.add_argument(
+        "name",
+        help="The model's class name, e.g. JadeEmporiumUpgrade: the game system, then the thing.",
+    )
     new.add_argument(
         "--section",
         required=True,

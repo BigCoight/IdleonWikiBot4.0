@@ -18,8 +18,8 @@ from typing import Any
 import pytest
 from conftest import NOT_EXTRACTED
 
-from idleonwikibot.models.misc.readout import MarkVerdict, Readout
-from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
+from idleonwikibot.models.misc.text_mark_readout import MarkVerdict, TextMarkReadout
+from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 
@@ -33,7 +33,7 @@ TRANSPOSED = {"NinjaInfo": 43, "Research": 62, "Spelunky": 39, "EmperorBon": 7}
 UPRIGHT_MARKS = 681
 
 
-def _marks(held: list[Readout]) -> int:
+def _marks(held: list[TextMarkReadout]) -> int:
     """How many of the game's marks a set of readings accounts for.
 
     A reading that covers a column or a purpose carries the count it covers; one
@@ -74,7 +74,7 @@ def test_every_mark_in_a_transposed_section_is_settled(
     extracted: Callable[[str], Version],
 ) -> None:
     version = extracted(BUILD)
-    repo = ReadoutRepo.load(version)
+    repo = TextMarkReadoutRepo.load(version)
     counted = dict.fromkeys(TRANSPOSED, 0)
     for held in repo.as_list:
         if held.section in counted:
@@ -93,7 +93,7 @@ def test_no_mark_in_a_transposed_section_can_be_said_from_its_own_row(
     point at, so nothing here can ever be `says` or `presentation`. An entry
     claiming otherwise is reading a number out of a string.
     """
-    repo = ReadoutRepo.load(extracted(BUILD))
+    repo = TextMarkReadoutRepo.load(extracted(BUILD))
     for held in repo.as_list:
         if held.section not in TRANSPOSED:
             continue
@@ -106,7 +106,7 @@ def test_the_thirty_nine_upright_sections_have_not_moved(
 ) -> None:
     # The check task A105 built for exactly this. 681 marks over 39 sections,
     # and adding four transposed ones must not touch one of them.
-    repo = ReadoutRepo.load(extracted(BUILD))
+    repo = TextMarkReadoutRepo.load(extracted(BUILD))
     upright = [held for held in repo.as_list if held.section not in TRANSPOSED]
     assert len({held.section for held in upright}) == 39
     assert _marks(upright) == UPRIGHT_MARKS
@@ -120,7 +120,7 @@ def test_no_transposed_reading_is_refused_on_either_build(
     # reading and says so. Both builds are clean for these four; the one
     # complaint 1.20d raises is an upright section, and is not this task's.
     version = extracted(label)
-    ReadoutRepo.load(version)
+    TextMarkReadoutRepo.load(version)
     for warning in version.warnings:
         assert not any(name in warning for name in TRANSPOSED), warning
 
@@ -130,7 +130,7 @@ def test_a_section_with_no_entry_renders_as_it_does_today(
 ) -> None:
     # Adding the first entry for a section cannot change any other, which is
     # what makes this file safe to extend one block at a time.
-    repo = ReadoutRepo.load(extracted(BUILD))
+    repo = TextMarkReadoutRepo.load(extracted(BUILD))
     assert repo.says("TalentDescriptions", 0, "9999:0") == {}
 
 

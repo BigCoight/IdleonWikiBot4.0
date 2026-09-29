@@ -6,7 +6,7 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Count, Numeric
 
 
-class FishPoolEntry(Model):
+class FishingPoolEntry(Model):
     """A fish, and what catching it gives.
 
     The section holds a pool as six parallel lists rather than as rows, so this

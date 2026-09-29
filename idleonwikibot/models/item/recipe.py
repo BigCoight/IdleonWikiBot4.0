@@ -54,7 +54,7 @@ class Recipe(Model):
     **No ``recipeFrom`` list of sources.** Only `ItemRepo` can fill one in, so
     on a recipe it is empty in every row -- and an always-blank field reads as
     "this recipe has no source" instead of "nobody has looked yet". Sources come
-    from `SourceRepo`.
+    from `ItemSourceRepo`.
     """
 
     internal_name: str

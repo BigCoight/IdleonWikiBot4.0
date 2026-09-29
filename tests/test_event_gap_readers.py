@@ -21,7 +21,7 @@ from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
 from idleonwikibot.repos.misc.daily_dig_repo import DailyDigRepo
 from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
 from idleonwikibot.repos.misc.event_minigame_prize_repo import EventMinigamePrizeRepo
-from idleonwikibot.repos.misc.item_use_repo import ItemUseRepo
+from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.version import Version
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
@@ -203,7 +203,7 @@ def test_the_box_drop_on_122_is_the_named_box(v122: Version) -> None:
 
 
 def test_the_uses_on_122_sum_to_one(v122: Version) -> None:
-    uses = ItemUseRepo.load(v122).as_list
+    uses = ItemUseOutcomeRepo.load(v122).as_list
     for item in ("Quest71", "Quest120"):
         assert sum(one.chance or 0 for one in uses if one.used == item) == pytest.approx(1)
     key = [one for one in uses if one.used == "Quest120"]

@@ -6,8 +6,8 @@ from idleonwikibot.models.world6.sneaking_mastery_loot import SneakingMasteryLoo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
-from idleonwikibot.repos.world6.ninja_item_repo import NinjaItemRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import FIRST_LOOT
+from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
 #: The record the facts pass writes the loot under.
 FACT = "sneaking_mastery_loot"
@@ -17,7 +17,7 @@ class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
     """`_customblocks.sneaking_mastery_loot`, keyed by item id.
 
     The loot list ``NinjaInfo[n]`` is floor ``n - 12``, as `SneakingFloorRepo`
-    reads it. Items are named through `NinjaItemRepo` and classes through
+    reads it. Items are named through `SneakingItemRepo` and classes through
     `GameClassRepo`; an id or a class either does not hold is reported and kept,
     unnamed.
     """
@@ -25,7 +25,7 @@ class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
     sections = (FACTS,)
     category = "Worlds/6"
 
-    gear: NinjaItemRepo
+    gear: SneakingItemRepo
     classes: GameClassRepo
 
     def build(self) -> None:

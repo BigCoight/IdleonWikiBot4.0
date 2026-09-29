@@ -12,7 +12,7 @@ LABELS = 33
 class TomeBonusRepo(Repository[TomeBonus]):
     """`NinjaInfo[33]`, keyed by index.
 
-    `NinjaInfo` is shared with `TomeRepo`, `LabBonusRepo` and others, each
+    `NinjaInfo` is shared with `TomeLineRepo`, `LabBonusRepo` and others, each
     reading its own entry; this one reads only its own.
     """
 

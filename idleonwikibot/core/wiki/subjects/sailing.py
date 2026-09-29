@@ -1,7 +1,7 @@
 """``Module:SailingShips/data.json``: Sailing's islands, artifacts, captains and ships.
 
 The islands, artifacts and captain bonuses are read from their repositories
-(`IslandInfoRepo`, `ArtifactRepo`, `CaptainBonusRepo`); where an artifact sits
+(`SailingIslandRepo`, `SailingArtifactRepo`, `SailingCaptainBonusRepo`); where an artifact sits
 and what a captain can roll follow the game's own rules, below.
 
 The ship upgrade tables: what each upgrade costs and what it gives.
@@ -33,9 +33,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
-from idleonwikibot.repos.world5.artifact_repo import ArtifactRepo
-from idleonwikibot.repos.world5.captain_bonus_repo import CaptainBonusRepo
-from idleonwikibot.repos.world5.island_info_repo import IslandInfoRepo
+from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
+from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = 20
@@ -131,13 +131,13 @@ def islands(source: Source) -> list[dict[str, Any]]:
     Island *i* (from 0) pays treasures ``2i+1`` and ``2i+2``: the chest draws
     ``SailT(1+2*island)``, and `TreasureGoldBarConvert` pairs treasure *t* with
     island ``floor(t/2)``. Its artifacts are the next ``count`` rows of
-    `ArtifactRepo` after every earlier island's, as every Sailing screen counts
+    `SailingArtifactRepo` after every earlier island's, as every Sailing screen counts
     them, with The Edge's count as the Brighter Lighthouse Bulb raises it.
     """
-    names = [name for name, _ in source.repo(ArtifactRepo).items()]
+    names = [name for name, _ in source.repo(SailingArtifactRepo).items()]
     out: list[dict[str, Any]] = []
     at = 0
-    for index, (name, island) in enumerate(source.repo(IslandInfoRepo).items()):
+    for index, (name, island) in enumerate(source.repo(SailingIslandRepo).items()):
         count = THE_EDGE_WITH_BULB if index == THE_EDGE else int(island.artifacts)
         out.append(
             {
@@ -161,7 +161,7 @@ def artifacts(source: Source) -> list[dict[str, Any]]:
     table writes in place of ``{`` on every artifact that has one.
     """
     out: list[dict[str, Any]] = []
-    for name, one in source.repo(ArtifactRepo).items():
+    for name, one in source.repo(SailingArtifactRepo).items():
         forms = [str(getattr(one, f"{form}_bonus") or "") for form in FORMS]
         out.append(
             {
@@ -188,7 +188,7 @@ def captains(source: Source) -> list[dict[str, Any]]:
     kept as ``floor(0.15 * roll)``.
     """
     out: list[dict[str, Any]] = []
-    for key, one in source.repo(CaptainBonusRepo).items():
+    for key, one in source.repo(SailingCaptainBonusRepo).items():
         tops = [math.trunc((TIER_BASE + TIER_STEP * tier) * one.max) for tier in range(CAPTAIN_TIERS)]
         top_tier_floor = math.trunc(tops[-1] * TOP_TIER_FLOOR)
         out.append(

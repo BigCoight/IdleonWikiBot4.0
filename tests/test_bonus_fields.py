@@ -59,22 +59,22 @@ def _sweep(rows: list[tuple[str, _Row]], repository: str) -> Sweep:
 
 
 def test_a_flavour_field_contributes_no_bonus_text() -> None:
-    # The whole task in one assertion. `MealRepo.description` is a joke about
+    # The whole task in one assertion. `CookingMealRepo.description` is a joke about
     # the food; reading it would put "Do I smell gratitude?" on a damage page.
     row = _Row(
         name="Turkey of Thank",
         description="Do I smell gratitude? Oh, no, that's colonialization...",
         bonus_text="+{% Total Damage",
     )
-    found = _sweep([("Turkey of Thank", row)], "MealRepo")
+    found = _sweep([("Turkey of Thank", row)], "CookingMealRepo")
     assert [one.text for one in found.statements] == ["+{% Total Damage"]
 
 
 def test_a_repository_whose_description_is_the_effect_is_read() -> None:
     # The mirror image, and why the file cannot be a rule about field names:
-    # `BubbleRepo` has no flavour field at all and its `description` is the bonus.
-    assert bonus_fields()["BubbleRepo", "description"].verdict is BonusVerdict.Effect
-    assert bonus_fields()["MealRepo", "description"].verdict is BonusVerdict.Flavour
+    # `AlchemyBubbleRepo` has no flavour field at all and its `description` is the bonus.
+    assert bonus_fields()["AlchemyBubbleRepo", "description"].verdict is BonusVerdict.Effect
+    assert bonus_fields()["CookingMealRepo", "description"].verdict is BonusVerdict.Flavour
 
 
 def test_an_unclassified_field_is_reported_and_not_read() -> None:
@@ -139,14 +139,14 @@ def test_a_half_written_entry_is_refused() -> None:
 
 
 def test_the_index_is_not_swept_back_into_itself() -> None:
-    # `BonusRepo` is built out of this sweep. Reading it back would be a
+    # `StatBonusRepo` is built out of this sweep. Reading it back would be a
     # dependency cycle on one hand and the index reporting itself as
     # unclassified text on the other.
-    assert "BonusRepo" in DERIVED
+    assert "StatBonusRepo" in DERIVED
 
 
 def test_every_marker_the_game_substitutes_is_taken_out_for_matching() -> None:
-    # Counting `{` alone misses `PetUpgradeRepo.boostEffect` entirely, which is
+    # Counting `{` alone misses `BreedingUpgradeRepo.boostEffect` entirely, which is
     # twelve bonuses written with `}` and nothing else.
     # A marker becomes a space rather than nothing, so a line that ran two words
     # together around one does not come out as a single invented word.
@@ -183,7 +183,7 @@ def test_every_wiki_tab_names_a_topic_that_exists() -> None:
 
 def test_a_statement_keeps_the_games_wording_exactly() -> None:
     row = _Row(name="Croissant", bonus_text="+{% Mob Fighting Damage")
-    found = _sweep([("Croissant", row)], "MealRepo")
+    found = _sweep([("Croissant", row)], "CookingMealRepo")
     one: Statement = found.statements[0]
     assert one.text == "+{% Mob Fighting Damage"
     assert one.shape is BonusShape.Prose

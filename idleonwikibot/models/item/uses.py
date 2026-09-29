@@ -7,7 +7,7 @@ from idleonwikibot.models.enums.use_kind import UseKind
 from idleonwikibot.models.types import Numeric, ShippedName
 
 
-class Use(Model):
+class ItemUsage(Model):
     """One place an item is spent.
 
     ``kind`` says what sort of asking it is, from a vocabulary of its own rather
@@ -43,7 +43,7 @@ class ItemUses(Model):
 
     item: str
     display_name: ShippedName = None
-    uses: list[Use] = []
+    uses: list[ItemUsage] = []
 
     class Meta:
         match_on = "item"

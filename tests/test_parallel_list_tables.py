@@ -15,12 +15,12 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.models.world6.ninja_item import NinjaHat
+from idleonwikibot.models.world6.sneaking_item import SneakingHat
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.item.item_equip_note_repo import ItemEquipNoteRepo
 from idleonwikibot.repos.item.stamp_bonus_index_repo import StampBonusIndexRepo
 from idleonwikibot.repos.misc.carry_capacity_repo import CarryCapacityRepo
-from idleonwikibot.repos.misc.death_note_repo import DeathNoteRepo
+from idleonwikibot.repos.misc.death_note_monster_repo import DeathNoteMonsterRepo
 from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.talent.talent_enhancement_repo import TalentEnhancementRepo
 from idleonwikibot.repos.version import Version
@@ -30,7 +30,7 @@ from idleonwikibot.repos.world4.rift_task_repo import RiftTaskRepo
 from idleonwikibot.repos.world5.hole.cosmo_upgrade_repo import CosmoUpgradeRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 from idleonwikibot.repos.world6.emperor_bonus_repo import EmperorBonusRepo
-from idleonwikibot.repos.world6.ninja_item_repo import NinjaItemRepo
+from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
 BuildVersion = Callable[..., Version]
 
@@ -161,7 +161,7 @@ def test_a_five_wide_ninja_row_is_read_rather_than_refused(
     # table. The narrow kinds no longer declare a sixth column at all, so the
     # missing value is expressed by the model rather than by a `None` a reader
     # has to know to expect.
-    items = NinjaItemRepo.load(
+    items = SneakingItemRepo.load(
         build(
             NjEQ={
                 "NjItem0": ["0", "0", "Straw_Hat", "A_basic_hat", "filler"],
@@ -170,7 +170,7 @@ def test_a_five_wide_ninja_row_is_read_rather_than_refused(
         )
     )
 
-    assert isinstance(items.require("NjItem0"), NinjaHat)
+    assert isinstance(items.require("NjItem0"), SneakingHat)
     assert items.require("NjItem0").description == "A basic hat"
     assert items.require("NjTr0").growth == 13
 
@@ -179,7 +179,7 @@ def test_each_ninja_kind_reads_its_own_columns(build: BuildVersion) -> None:
     # Column 3 is a hat's description and every other kind's bonus value. One
     # model reading both would be a model half of whose fields are wrong on any
     # given row, which is why the game branches on column 0 before reading it.
-    items = NinjaItemRepo.load(
+    items = SneakingItemRepo.load(
         build(
             NjEQ={
                 "NjItem0": ["0", "0", "Straw_Hat", "A_basic_hat", "filler"],
@@ -204,7 +204,7 @@ def test_a_ninja_kind_the_game_adds_is_a_problem_not_a_base_row(
     # validates and is wrong, because the columns it did not read still mean
     # something.
     version = build(NjEQ={"NjNew0": ["6", "0", "Something", "1", "2", "3"]})
-    items = NinjaItemRepo.load(version)
+    items = SneakingItemRepo.load(version)
 
     assert not items.as_list
     assert any("not one of the 6 kinds" in one for one in version.warnings)
@@ -215,7 +215,7 @@ def test_the_blank_ninja_row_stays_in_the_ordered_view_only(
 ) -> None:
     # The game indexes this table by name, but the ordered export has to hold
     # every row it ships or positions into it stop lining up.
-    items = NinjaItemRepo.load(
+    items = SneakingItemRepo.load(
         build(
             NjEQ={
                 "Blank": ["0", "0", "Nothing", "0", "0"],
@@ -330,7 +330,7 @@ def test_two_bags_carrying_the_same_things_both_survive(
 def test_the_death_note_numbers_its_worlds_from_one(build: BuildVersion) -> None:
     # The section's first list is world 1. Publishing the list position instead
     # would put every monster one world early.
-    mobs = DeathNoteRepo.load(build(DeathNoteMobs=[["mushG"], ["jarSand"]]))
+    mobs = DeathNoteMonsterRepo.load(build(DeathNoteMobs=[["mushG"], ["jarSand"]]))
 
     assert [(one.world, one.monster) for one in mobs.as_list] == [
         (1, "mushG"),
