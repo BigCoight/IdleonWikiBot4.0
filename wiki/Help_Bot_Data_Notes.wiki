@@ -228,6 +228,10 @@ The box at the top of an article names the notes page that its tables read. Ever
 | {{tl|TableNote}}
 | [[Guild Bonuses]]
 |-
+| [[Data:Jelly Operator Notes]]
+| {{tl|TableNote}}
+| [[Jelly]]
+|-
 | [[Data:Laboratory Notes]]
 | {{tl|TableNote}}
 | [[Laboratory]]

@@ -15,7 +15,7 @@ renderer: false
   checks the links (147 titles, none missing), refuses an example that calls a
   store or note template outside a code block, and renders each page with
   `action=parse` (no `class="error"`, no `<BAD NUMBER>`, no `1 in INF`).
-- `.claude/scratch/w5_help_index.py` rebuilds the index of 38 notes pages from
+- `.claude/scratch/w5_help_index.py` rebuilds the index of 39 notes pages from
   the live wiki. `.claude/scratch/w5_write_help.py` creates the pages and adds
   one paragraph to `Help:Editing`; it writes nothing without `--go`.
 
