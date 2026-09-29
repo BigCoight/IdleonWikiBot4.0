@@ -143,6 +143,9 @@ class TestStarSigns:
         signs = StarSignRepo.load(version)
         assert (signs.require("The Buff Guy").x, signs.require("The Buff Guy").y) == (48, 82)
         assert signs.require("Second").cost == 5
+        # The row is where the chart draws the sign, and not its index.
+        assert signs.require("The Buff Guy").interface_row == 1
+        assert signs.require("Second").interface_row == 0
 
     def test_a_sign_with_no_interface_row_is_reported_not_raised(
         self, build: BuildVersion

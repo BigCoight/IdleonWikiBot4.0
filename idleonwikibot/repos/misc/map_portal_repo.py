@@ -11,12 +11,14 @@ from idleonwikibot.repos.base import Repository
 #: value is the crowd limit, then the map's label position on the world map.
 PORTALS, CROWD, LABEL = 0, 1, 2
 
-#: The label list: `x`, `y`, then a value with no established meaning.
-LABEL_X, LABEL_Y = 0, 1
+#: The label list: `x`, `y`, then whether the node waits for the map to unlock.
+LABEL_X, LABEL_Y, LABEL_UNLOCK_ONLY = 0, 1, 2
 LABEL_WIDTH = 3
 
-#: The game's mark for a map the world map does not show. Not a coordinate.
-NOT_SHOWN = 9999
+#: The world map draws a node only where `y` is below this (`800>y` in its draw
+#: loop), so `9999`, and the `900` one map carries, are the game's mark for a
+#: map it does not show. Not a coordinate.
+DRAWN_BELOW = 800
 
 
 class MapPortalRepo(Repository[MapInfo]):
@@ -56,8 +58,9 @@ class MapPortalRepo(Repository[MapInfo]):
                     id=index,
                     portal_requirements=row[PORTALS],
                     max_on_screen=row[CROWD][0],
-                    world_map_label_x=_shown(label[LABEL_X]),
-                    world_map_label_y=_shown(label[LABEL_Y]),
+                    world_map_label_x=label[LABEL_X] if _shown(label) else None,
+                    world_map_label_y=label[LABEL_Y] if _shown(label) else None,
+                    world_map_unlock_only=label[LABEL_UNLOCK_ONLY] or False,
                 )
             except ValueError as error:
                 self.version.problem(f"MapDetails[{index}]: {error}")
@@ -65,6 +68,7 @@ class MapPortalRepo(Repository[MapInfo]):
             self.add(str(index), info)
 
 
-def _shown(value: Any) -> Any:
-    """A label coordinate, or ``None`` for the game's "not on the world map"."""
-    return None if value == NOT_SHOWN else value
+def _shown(label: list[Any]) -> bool:
+    """Whether the world map draws this node at all."""
+    y = label[LABEL_Y]
+    return y is not None and float(y) < DRAWN_BELOW
