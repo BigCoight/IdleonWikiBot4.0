@@ -181,7 +181,7 @@ def test_a_dungeon_job_is_its_task_and_amount(build: Version) -> None:
     assert len(jobs) == 18
     flake = jobs.require("2")
     assert raw(flake.description) == "Defeat_Flake_monsters._{s_left."
-    assert (flake.required_amount, flake.x1, flake.clears_progress) == (9, 0, False)
+    assert (flake.required_amount, flake.unread_column_2, flake.clears_progress) == (9, 0, False)
 
 
 # ----------------------------------------------------------------------

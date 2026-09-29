@@ -195,4 +195,4 @@ class TestInfiniteTerritory:
         # enemy to the wave.
         wave = BreedingInfiniteTerritoryRepo.load(v122).require("1")
         assert [str(enemy.id) for enemy in wave.enemies] == ["mushG", "beanG"]
-        assert wave.x1 == 0
+        assert wave.unread_column_20 == 0

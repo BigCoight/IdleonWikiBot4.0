@@ -44,6 +44,11 @@ assigned at merge.
   Minehead and Sushi), `OwlUpgrade` (Orion and Poppy), and the rest listed in
   the change fragment.
 
+**The wiki's changelog page titles follow the new names.** *(The maintainer.)*
+- `Changelog/<version>/<Name>` is titled from the model's declared title, or
+  from the class name where none is declared; 87 titles move (`Chip` -> `Lab
+  Chip`). Earlier versions' pages keep their titles on the wiki.
+
 **A renamed repository or field reads as unchanged in the changelog.**
 - Captures in the archive are stored under the names their code used, and the
   archive has no second copy, so nothing is rewritten there. The comparison
@@ -55,13 +60,21 @@ assigned at merge.
 does with the column, and says so beside the field.**
 - The evidence is the whole bundle, not only the deciphered rules: 431 of the
   650 (section, column) pairs the 1.22 bundle reads are read only by screen and
-  event handlers the logic export does not decipher, and at least 56 of the 88
+  event handlers the logic export does not decipher, and at least 56 of the 89
   columns named from code are named from those.
 - **A column the game never reads, or reads to no settled effect, still gets a
   name — a proposed one — with what is known of it stated beside the field**,
   and it stays on the developer list with its section. The maintainer's call,
   over leaving such columns out of the TypeScript: a consumer gets a name that
   says what little is known rather than a gap or a position.
+- **The author's own word is evidence.** `Titans` columns 5 to 8 are
+  `unused_resistance_1` to `_4` because the developer's notes say they "were
+  gonna be for elemental resistence" and were never used; the game reads none
+  of them.
+- **A value stays with the rows the game indexes it by.** `Spelunky[3]` is read
+  per rack slot by the item chosen for it, exactly as `Spelunky[4]` (the
+  colour) is, so it stays on the haul model as `uses_per_run`. Moving it to the
+  elixirs was considered and refused on that measurement.
 - **A curve's two arguments keep the names `x1` and `x2`, inside a `Scaling`.**
   What each means depends on the function beside it, and `x1` / `x2` are the
   names the wiki's templates and `models/formula.py` already use. This is the

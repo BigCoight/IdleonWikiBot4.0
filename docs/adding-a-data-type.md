@@ -23,7 +23,7 @@ hand and adding a file is the whole of adding a data type.
 ## Or let the command write the first draft
 
 ```bash
-python -m idleonwikibot new-repo JadeUpgrade --section JadeUpg --area world6
+python -m idleonwikibot new-repo JadeEmporiumUpgrade --section JadeUpg --area world6 --category Worlds/6
 ```
 
 It reads the real section, takes row 0, and writes the model, the repository and
@@ -75,6 +75,36 @@ evaluator needs a new rule. See [architecture.md](architecture.md).
 
 ---
 
+## Naming it
+
+**A repository's name says the game system and the thing**, in the words the
+player sees: `JadeEmporiumUpgradeRepo`, `SpelunkingChapterRepo`,
+`AlchemyBubbleRepo`. It has to read correctly without its folder, because the
+export files it by category and a consumer imports it by name. Its model is the
+same name without `Repo`. Where the thing is the system's own noun it is not
+repeated -- `CardRepo`, `TalentRepo` -- and a name taken from a section's filler
+(`Info`, `Desc`) says the content instead. The thing is singular: one row is one
+upgrade.
+
+**A field's name says what the value is**, from what the game does with it:
+`level2_cost` because the game raises a sigil to level 2 once its progress
+reaches that number. Write the evidence beside the field as a `#:` comment -- the
+rule or screen that reads the column, and what it does. A field is never named
+for its position (`x1`) or its width, and never for what a column of that shape
+usually holds.
+
+Where nothing the game does settles what a column is, but the column is worth
+keeping, give it a name that says what is known -- `unread_column_5` for a column
+nothing reads -- say what is known in the comment, and mark it:
+
+```python
+    #: Unread: nothing in the game reads column 5, which is `1` in all 68 rows.
+    unread_column_5: Count = column(5, asked=True)
+```
+
+`asked=True` puts the column on the list of questions for the game's developer,
+under its section and position.
+
 ## 2. Positional data — write the model
 
 Most sections are rows of `"a b c".split(" ")`. Bind each field to its column.
@@ -85,7 +115,7 @@ from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText
 
 
-class JadeUpgrade(Model):
+class JadeEmporiumUpgrade(Model):
     """One Jade Emporium upgrade."""
 
     name: DisplayText = column(0)
@@ -101,8 +131,8 @@ class JadeUpgrade(Model):
 
 Points worth knowing:
 
-- **Columns 4 and 5 are filler, so they are simply not declared.** 3.0 carried them
-  as `filler1`/`filler2` fields that reached the exported JSON.
+- **Columns 4 and 5 are filler, so they are not declared.** A column a model
+  does not declare is not exported.
 - **`Meta.width = 7`** means a row of a different width is an error rather than a
   silent misread. Omit it and the width is inferred from the highest column.
 - **Field names are snake_case**; the exported JSON and TypeScript get camelCase
@@ -134,18 +164,18 @@ Points worth knowing:
 
 ```python
 # idleonwikibot/repos/world6.py
-from idleonwikibot.models.world6 import JadeUpgrade
+from idleonwikibot.models.world6 import JadeEmporiumUpgrade
 from idleonwikibot.repos.base import Repository
 
 
-class JadeEmporiumUpgradeRepo(Repository[JadeUpgrade]):
+class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):
     sections = ("JadeUpg",)
     category = "Worlds/6"
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):
             try:
-                upgrade = JadeUpgrade.from_row(row)
+                upgrade = JadeEmporiumUpgrade.from_row(row)
             except ValueError as error:
                 self.version.problem(f"JadeUpg row {index}: {error}")
                 continue
@@ -339,7 +369,7 @@ Then run the gate:
 
 ---
 
-## 5. A constant the game ships in no table
+## 8. A constant the game ships in no table
 
 Most of what the game knows is a section and the steps above cover it. A few
 numbers sit as literals inside a `_customBlock_` function, or on a screen's own
@@ -399,19 +429,40 @@ Two facts use this today, both in `core/extract/`: `companion_odds.py` and
 
 ---
 
+## 9. Hand-written data, and recording the change
+
+Anything a person worked out rather than read from the game -- a table the game
+ships nowhere, the name of a numbered save slot -- goes in a TOML file under
+`idleonwikibot/overrides/`, never in code. `idleonwikibot/overrides/README.md`
+says which folder takes what, and what evidence an entry in each needs.
+
+A change that alters the export is recorded for the release notes in a
+fragment under `.claude/changes/`. Adding a repository is a new capability and
+a change of the export's shape; the fragment says so, and the release that
+carries it moves the format version (see [export.md](export.md)).
+
+**Renaming** a repository or an exported field later is recorded in
+`overrides/names/renamed.toml` in the same change, old -> new. Every comparison
+reads older captures through it, so the rename compares as the same thing
+rather than as one repository removed and another added. `tests/test_renamed.py`
+fails when the record and the code disagree.
+
 ## Checklist
 
 1. Find the section: `python -m idleonwikibot sections --match <name>`
    (no `--version` needed -- it uses the newest capture and says which)
-2. Draft the three files: `python -m idleonwikibot new-repo <Name> --section <Section>`
-3. Name the columns and pick their types, reading the values the draft left
-   beside each one
+2. Draft the three files:
+   `python -m idleonwikibot new-repo <System><Thing> --section <Section>`
+3. Name the columns from what the game does with them and pick their types,
+   reading the values the draft left beside each one; mark any column nothing
+   settles `asked=True`
 4. Dependencies as annotated attributes
 5. Make the test say something -- the generated one only checks the row parsed
 6. `pytest`, `ruff check .`, `mypy`
+7. A change fragment; `renamed.toml` if anything was renamed
 
 If the value is in no section at all, see
-[5. A constant the game ships in no table](#5-a-constant-the-game-ships-in-no-table).
+[8. A constant the game ships in no table](#8-a-constant-the-game-ships-in-no-table).
 
 To publish a data type to the wiki rather than only export it, see
 [publishing-to-the-wiki.md](publishing-to-the-wiki.md) -- the six pages every
