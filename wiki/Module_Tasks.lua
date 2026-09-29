@@ -36,6 +36,26 @@ local WORLDS = {
     [6] = 'Shimmerfin Deep',
 }
 
+-- The wiki's file of each picture the merit shop draws, by the game's picture
+-- id (TaskShopDesc column 10). An item's own picture is its name's.
+local SHOP_FILES = {
+    TaskSa1 = 'Blunder Hills Merit Shop 1', TaskSa2 = 'Blunder Hills Merit Shop 2',
+    TaskSa3 = 'Desert Merit Shop 3', TaskSa4 = 'Desert Merit Shop 5',
+    TaskSb1 = 'Desert Merit Shop 4', TaskSb2 = 'Desert Merit Shop 2', TaskSb3 = 'Desert Merit Shop 1',
+    TaskSb4 = 'Blunder Hills Merit Shop 5', TaskSb5 = 'Blunder Hills Merit Shop 3',
+    TaskSbb1 = 'Blunder Hills Merit Shop 4', TaskSbb2 = 'Desert Merit Shop 8',
+    TaskSbd1 = 'Hyperion Merit Shop 2', TaskSbd2 = 'Hyperion Merit Shop 1', TaskSbd3 = 'Hyperion Merit Shop 5',
+    TaskSbd4 = 'Hyperion Merit Shop 3', TaskSbd5 = 'Hyperion Merit Shop 4', TaskSbd6 = 'Hyperion Merit Shop 6',
+    TaskSc1 = 'Frostbite Merit Shop 1', TaskSc2 = 'Frostbite Merit Shop 2', TaskSc3 = 'Frostbite Merit Shop 3',
+    TaskSc4 = 'Frostbite Merit Shop 5', TaskSc5 = 'Frostbite Merit Shop 4', TaskSc6 = 'Frostbite Merit Shop 6',
+    TaskSe1 = 'Smoulderin Merit Shop 2', TaskSe2 = 'Smoulderin Merit Shop 3', TaskSe3 = 'Smoulderin Merit Shop 5',
+    TaskSe4 = 'Smoulderin Merit Shop 4', TaskSe5 = 'Smoulderin Merit Shop 7',
+    TaskSz1 = 'Spirited Merit Shop 2', TaskSz2 = 'Spirited Merit Shop 3', TaskSz3 = 'Spirited Merit Shop 4',
+    TaskSz4 = 'Spirited Merit Shop 5',
+    Tasksy1 = 'Shimmerfin Merit Shop 1', Tasksy2 = 'Shimmerfin Merit Shop 2', Tasksy3 = 'Shimmerfin Merit Shop 3',
+    Tasksy4 = 'Shimmerfin Merit Shop 4', Tasksy5 = 'Shimmerfin Merit Shop 5',
+}
+
 -- Every amount is drawn as {{Numdisplay}} draws it.
 local function amount(value)
     if value == nil then return '&mdash;' end
@@ -183,8 +203,8 @@ function p.shop(frame)
     for _, one in ipairs(world.shop) do
         local note = note_for(world.world, 'Merit Shop', one.position + 1)
         -- The shop draws the reward's picture: an item's own, or the game's
-        -- picture of the reward's id (uploaded as Merit Shop <id>.png).
-        local image = one.rewardName or (one.reward and ('Merit Shop ' .. one.reward)) or ''
+        -- picture of the reward's id, under the wiki's name for it.
+        local image = one.rewardName or (one.reward and SHOP_FILES[one.reward]) or ''
         -- The game draws the task a purchase needs in place of the text's
         -- second line, in its own font; here it is its own small line.
         local needs = ''

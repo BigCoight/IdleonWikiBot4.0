@@ -27,9 +27,14 @@ local function figure(value)
 end
 
 -- Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
--- drawn as the reef's picture of it: both uploaded under the wiki's names
--- below. The coral's name is the wiki's (the game draws corals only as
--- pictures): the notes page's coralName.
+-- drawn as the reef's picture of it: the wiki's files of both, by i. The
+-- coral's name is the wiki's (the game draws corals only as pictures): the
+-- notes page's coralName.
+local FISH_FILES = { [0] = 'Coral Fishy Yellow.gif', [2] = 'Coral Fishy Purple.gif', [3] = 'Coral Fishy Green.gif',
+    [4] = 'Coral Fishy Grey.gif' }
+local CORAL_FILES = { [0] = 'Brain Coral.png', [2] = 'Anemone Coral.png', [3] = 'Pillar Coral.png',
+    [4] = 'Paragorgia Coral.png' }
+
 function p.fish(frame)
     local rows = {}
     for _, one in ipairs(data.fish) do
@@ -37,8 +42,8 @@ function p.fish(frame)
         local note = reader().get('fish', key) or {}
         local name = note.coralName and note.coralName ~= '' and (' ' .. note.coralName) or ''
         rows[#rows + 1] = { key = key, cells = {
-            image = '[[File:Coral Reef Fish ' .. (one.index + 1) .. '.gif|100px|link=]]',
-            coral = '[[File:Coral Reef Coral ' .. (one.index + 1) .. '.png|40px|link=]]' .. name,
+            image = FISH_FILES[one.index] and ('[[File:' .. FISH_FILES[one.index] .. '|100px|link=]]') or '',
+            coral = (CORAL_FILES[one.index] and ('[[File:' .. CORAL_FILES[one.index] .. '|40px|link=]]') or '') .. name,
             place = one.place or '', pow = T.amount(one.pow),
         } }
     end

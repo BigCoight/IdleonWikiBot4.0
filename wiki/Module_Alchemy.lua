@@ -98,8 +98,12 @@ end
 -- The shop's purchases are nine to a shop, in the game's order.
 local PER_SHOP = 9
 
--- Purchase n (from 1) is drawn by the game as aShopItems<n - 1>, uploaded as
--- "Liquid Shop <n>.png".
+-- Purchase n (from 1) is drawn by the game as aShopItems<n - 1>: the wiki's
+-- file of that picture, by n. The game leaves the Empty Space purchases blank.
+local SHOP_FILES = { 'Mediocre Obols', 'Weak Upg Stone', 'Distilled Water (shop)', 'One Measly Gem', 'Star Book',
+    'Exp Balloon', 'Small Donation', 'Decent Obols', 'Talent Point', 'Grand Obols', 'Bargain Tag',
+    'Dense Water (shop)', 'A Pair of Gems', false, false, false, false, 'Talent Point 2' }
+
 function p.shop(frame)
     local which = tonumber(frame.args.shop) or 1
     local rows = {}
@@ -109,7 +113,7 @@ function p.shop(frame)
             for _, cost in ipairs(one.costs) do costs[#costs + 1] = liquid(cost.base, cost.liquid) end
             local key = tostring(one.index + 1)
             rows[#rows + 1] = { key = key, cells = {
-                image = '[[File:Liquid Shop ' .. key .. '.png|link=]]',
+                image = SHOP_FILES[one.index + 1] and ('[[File:' .. SHOP_FILES[one.index + 1] .. '.png|link=]]') or '',
                 name = T.name(one.name), text = T.text(one.text),
                 cost = table.concat(costs, '<br>') .. '<br>×' .. string.format('%.10g', one.growth) .. ' each purchase',
             } }
