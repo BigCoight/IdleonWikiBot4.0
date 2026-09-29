@@ -429,7 +429,7 @@ Several needs share one list:
 - **Source:** *computed in code*: `_event_LevelUps` in `ActorEvents_29` (`@6916115`), gated by `AlchBubbles.LevelUpACTIVE`: `30<Lv0[0]&&3e-4>r?"EquipmentHats21": 20>Lv0[i]&&.35>r||.32>r?"PremiumGem": .36>r?"ExpBalloon1": .4037>r? (100>OptionsList[32]? Timecandy1–5 by .39/.4/.403/.4035 : "PremiumGem") : .411>r&&4==i?"Line6": .6>r?"EquipmentStatues"+randomInt(1,8): .605>r&&0==StampLevel[0][22]?"StampA23": .615>r&&100>OptionsList[32]?"StoneZ1": .75>r?"FoodPotYe"+min(ceil(Lv0[0]/33),3): .753>r&&0==StampLevel[2][8]?"StampC9":"Quest25"`.
 - **Evidence:** wiki `Stamp || Sukka Foo || 0.5% || Only source for this stamp` ↔ `.605>this._DummyNumber4&&0==…StampLevel[0][22]?this._DummyText="StampA23"` (.605 − .6).
 - **Rows:** 16 outcomes in code (Timecandy1–5 counted separately, statues as one) / 16 wiki rows, plus the wiki's Pre Crime Box row which sits after the chain (`0==QuestComplete.Goldric4`).
-- **Proposed repository:** `LevelUpGiftRepo`, model `LevelUpGift`, category `Worlds/2`, key `item`. Source: `_customblocks` fact `level_up_gifts`.
+- **Proposed repository:** `AlchemyLevelUpGiftRepo`, model `AlchemyLevelUpGift`, category `Worlds/2`, key `item`. Source: `_customblocks` fact `level_up_gifts`.
 - **Columns:**
 
 | Pos | Field (snake_case) | Type | Wiki column it fills | Sample |
@@ -616,7 +616,7 @@ Several needs share one list:
 - **Source:** *computed in code*: `_event_Updating` in `ActorEvents_209` (`@5562102`), branch `"Gift"==this._Ani`: `r = randomFloatBetween(0,100)`; `4>r?"ResetFrag": 10>r?"Timecandy1": 13>r?"Timecandy2": 14.5>r?"Timecandy3": 15>r?"Timecandy4": 30>r?"FoodPotYe2": 40>r?"ExpBalloon1": 46>r?"ExpBalloon2":"PremiumGem"`; a second draw `20>r` gives 2 drops, else 1.
 - **Evidence:** wiki `|4% | Talent Point Reset Fragment` ↔ `4>…?…="ResetFrag"`.
 - **Rows:** 9 / 9 (4, 6, 3, 1.5, .5, 15, 10, 6, 54). The 20% chance of two drops is in code only.
-- **Proposed repository:** `BirthdayGiftRepo`, model `GiftRoll`, category `Misc`, key `item`; source `_customblocks` fact `birthday_gift` (same model as `LevelUpGift`).
+- **Proposed repository:** `BirthdayGiftRepo`, model `GiftRoll`, category `Misc`, key `item`; source `_customblocks` fact `birthday_gift` (same model as `AlchemyLevelUpGift`).
 - **Columns:**
 
 | Pos | Field (snake_case) | Type | Wiki column it fills | Sample |

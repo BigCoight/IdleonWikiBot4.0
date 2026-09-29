@@ -13,7 +13,16 @@ ONLY = "coral"
 
 
 class CoralRulesRepo(Repository[CoralRules]):
-    """`_customblocks` ``coral_rules``: one row.
+    """The Coral Reef's constants: one row, ``coral``, from the ``coral_rules`` code
+    fact.
+
+    ``kid_base``, ``kid_position_growth`` and ``kid_level_growth`` price a Coral
+    Kid upgrade by its position and level; ``kid_bonuses`` is each upgrade's
+    bonus, linear or a curve; ``kid_unlock_levels`` the total Divinity level
+    each unlocks at. The first unlock costs ``kid_first_cost`` Divinity points
+    with a ``kid_first_chance`` chance a try. A Dancing Coral raises its
+    shrine's max level by ``shrine_levels`` and counts the shrine levels above
+    ``bonus_from``; ``dancing_currencies`` is what each dance is bought with.
 
     A build extracted before the fact existed holds nothing here.
     """

@@ -38,14 +38,14 @@ class AlchemyRules(Model):
         return f"bubble requirements {self.unlock_fixed}"
 
 
-class ShopStep(Model):
+class AlchemyShopStep(Model):
     """A random purchase's items below ``below`` of its roll (None for the last), alike."""
 
     below: float | None = None
     items: list[str] = []
 
 
-class ShopReward(Model):
+class AlchemyShopReward(Model):
     """What one Liquid Shop purchase gives (``core.extract.alchemy_shop_rewards``).
 
     A random purchase has ``steps``: the items below each threshold of one roll
@@ -54,7 +54,7 @@ class ShopReward(Model):
     """
 
     index: int
-    steps: list[ShopStep] | None = None
+    steps: list[AlchemyShopStep] | None = None
     item: str | None = None
     quantity: float | None = None
 
@@ -73,7 +73,7 @@ class ShopReward(Model):
         return f"purchase {self.index}: {self.item or len(self.steps or [])}"
 
 
-class GiftBand(Model):
+class AlchemyGiftBand(Model):
     """One band of the Level Up Gift's roll (``core.extract.level_up_gift``): its
     items below ``below``, how one is picked, the bands it splits into, and its
     named conditions."""
@@ -82,7 +82,7 @@ class GiftBand(Model):
     items: list[str] = []
     pick: str | None = None
     per: int | None = None
-    bands: list[GiftBand] | None = None
+    bands: list[AlchemyGiftBand] | None = None
     otherwise: list[str] | None = None
     below_then: float | None = None
     class_level_above: float | None = None
@@ -92,7 +92,7 @@ class GiftBand(Model):
     gifts_below: float | None = None
 
 
-class LevelUpGift(Model):
+class AlchemyLevelUpGift(Model):
     """The Level Up Gift bubble's drops (``core.extract.level_up_gift``).
 
     ``bands`` in the order the roll meets them: each gives its ``items`` below
@@ -101,7 +101,7 @@ class LevelUpGift(Model):
     drops ``also`` while the quest ``while_quest`` is unfinished.
     """
 
-    bands: list[GiftBand]
+    bands: list[AlchemyGiftBand]
     while_quest: str
     also: str
 

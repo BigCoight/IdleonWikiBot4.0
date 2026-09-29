@@ -13,7 +13,14 @@ ONLY = "bubba"
 
 
 class BubbaFillsRepo(Repository[BubbaFills]):
-    """`_customblocks` ``bubba_fills``: one row.
+    """The numbers Bubba's upgrade texts are filled with, from
+    ``_customBlock_Bubbastuff`` and Bubba's screen: one row, ``bubba``, from the
+    ``bubba_fills`` code fact.
+
+    ``pats_cap`` caps the level term of Happi Boi's pats; ``happiness_most`` and
+    ``happiness_half`` are the most Happiness Buyer Grin adds per upgrade and
+    the level it reaches half of it at. ``discounts`` are the upgrades whose
+    ``$`` the screen shows as a discount.
 
     A build extracted before the fact existed holds nothing here.
     """

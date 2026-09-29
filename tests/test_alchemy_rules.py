@@ -13,7 +13,7 @@ from idleonwikibot.core.extract.alchemy_shop_rewards import read_shop_rewards
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.level_up_gift import read_level_up_gift
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.models.world2.alchemy_rules import ShopReward
+from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward
 
 N = 'a.engine.getGameAttribute("DNSM").h.CauldStatDN1'
 PCT = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.AlchemyVialItemsPCT[v])'
@@ -62,7 +62,7 @@ def test_the_shop_rewards_are_read() -> None:
     assert set(purchases) == {"0", "2", "17"}
     assert purchases["2"] == {"item": "Water", "quantity": 1.0}
     assert purchases["17"] == {"item": "Point", "quantity": 2.0}
-    odds = dict(ShopReward(index=0, **purchases["0"]).odds())
+    odds = dict(AlchemyShopReward(index=0, **purchases["0"]).odds())
     # `.6>R||.8>R` is the step below .8; the random pick splits the rest alike.
     assert {key: round(value, 6) for key, value in odds.items()} == {"A": 0.5, "B": 0.3, "Gold0": 0.1, "Gold1": 0.1}
 
