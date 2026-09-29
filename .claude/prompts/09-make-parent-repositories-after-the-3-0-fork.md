@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | 9 — Make parent repositories, following the 3.0 fork's lead |
+| **Task** | 9 — Make parent repositories after the 3.0 fork, and give loose section entries a home |
 | **Brief** | [`.claude/tasks/09-make-parent-repositories-after-the-3-0-fork.md`](../tasks/09-make-parent-repositories-after-the-3-0-fork.md) |
 | **Model** | **Opus** |
 | **Effort** | **`medium`**, with `ultrathink` as the prompt's first line — `/effort medium` |
@@ -25,7 +25,7 @@ ultrathink
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 9 — Make parent repositories, following the 3.0 fork's lead
+TASK: 9 — Make parent repositories after the 3.0 fork, and give loose section entries a home
 BRIEF: .claude/tasks/09-make-parent-repositories-after-the-3-0-fork.md
 
 1. READ your brief and the files it names. That list is complete.

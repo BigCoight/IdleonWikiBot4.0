@@ -1,4 +1,4 @@
-# Task 9 — Make parent repositories, following the 3.0 fork's lead
+# Task 9 — Make parent repositories after the 3.0 fork, and give loose section entries a home
 
 **Model:** Opus · **Effort:** `medium`, `ultrathink` first · **Size:** L ·
 **Touches:** `repos/`, `models/`, `overrides/names/renamed.toml`, imports in
@@ -32,10 +32,22 @@ pattern:
    `BubbaFillsRepo`, `OrionFillsRepo` and others) — candidates for a system's
    metadata repository. Worship is split across several of ours; the fork
    joins it.
-3. **Put the full list to the maintainer before building any**: each proposed
+3. **Give loose entries a home.** Several sections are grab-bags of unrelated
+   tables under one name. On 1.22: **`RANDOlist` 115 entries, `HolesInfo` 77,
+   `Research` 52, `NinjaInfo` 42, `RandoListo2` 15**, and smaller ones
+   (`SummonEnemies`, `CogMatrices`, `SkillDescriptions`, `PetStats`). For each
+   entry: which repository reads it, if any, and which system it belongs to —
+   from its name in `overrides/names/section_indexes/`, the rules that read it,
+   and the code that draws it. An entry that belongs to a system goes into that
+   system's repository, as a field, a child list or its metadata row — the way
+   Task 1 put `Research[44]` into `JellyUpgradeRepo` as the buying order. An entry
+   whose system cannot be shown stays out and on the developer list, with its
+   section. **Re-take `reports/unread-sections.md` and `reports/unknown-indexes.md`
+   first**: both were last measured on 1.20c, before Tasks 5 to 8.
+4. **Put the full list to the maintainer before building any**: each proposed
    parent, what it absorbs, the reason, and what a consumer of the export sees
    change.
-4. **Build what is approved.**
+5. **Build what is approved.**
 
 **The trap: the fork's pairing is not evidence.** Task 1 declined to pair
 `Research[46]`, 72 bonus sentences, with `[47]`, 72 numbers, because the pairing
@@ -65,6 +77,8 @@ beats an invented value.
 
 - The fork's parents, joins and metadata repositories listed with their
   reasons, each mapped to ours, in `.claude/context/state/parent-repositories.md`.
+- Every entry of the grab-bag sections accounted for: read by a named
+  repository, given one, or on the developer list with its section.
 - The proposed list approved before any change, then built.
 - The changelog shows no merged repository as removed and added, 1.21 -> 1.22.
 - Tests, `ruff`, `mypy --strict` on what you touch.
