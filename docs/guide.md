@@ -459,6 +459,16 @@ Sends nothing; `wiki-files --generated` uploads what it writes.
 python -m idleonwikibot wiki-sailing-map --version 1.22
 ```
 
+### `wiki-world-maps`
+
+Writes the seven world maps (the game's own pictures, World 4 with The Rift's
+island on) and the two node glyphs the world map writes its areas in, into the
+export. Sends nothing; `wiki-files --generated` uploads what it writes.
+
+```bash
+python -m idleonwikibot wiki-world-maps --version 1.22
+```
+
 ### `wiki-sandbox`
 
 Lists the bot account's sandbox pages, and with `--delete` deletes the ones

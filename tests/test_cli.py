@@ -39,6 +39,7 @@ COMMANDS = (
     "wiki-item-migrate",
     "wiki-files",
     "wiki-sailing-map",
+    "wiki-world-maps",
     "wiki-sandbox",
     "logic",
     "sections",
@@ -92,10 +93,11 @@ READS_THE_EXPORT = (
     "images",
     "sprites",
     "sweep",
-    # Both read the `images` export: one uploads from it, one draws the
-    # Sailing map from it into `exported/<version>/wiki/files/`.
+    # All read the `images` export: one uploads from it, the others draw the
+    # Sailing map and the world maps from it into `exported/<version>/wiki/files/`.
     "wiki-files",
     "wiki-sailing-map",
+    "wiki-world-maps",
 )
 
 

@@ -233,6 +233,23 @@ def test_a_map_carries_its_world_map_label_position(build: Version) -> None:
     # 9999 marks a map the world map does not show; it is no coordinate.
     hidden = maps.require("3")
     assert (hidden.world_map_label_x, hidden.world_map_label_y) == (None, None)
+    # The world map draws a node only below y 800: The Royal Castle's (300, 900)
+    # is never drawn.
+    castle = maps.require("43")
+    assert (castle.world_map_label_x, castle.world_map_label_y) == (None, None)
+
+
+def test_a_map_says_whether_its_node_waits_for_the_unlock(build: Version) -> None:
+    maps = MapPortalRepo.load(build)
+    waiting = [
+        one.id
+        for one in maps.as_list
+        if one.world_map_unlock_only and one.world_map_label_x is not None
+    ]
+    # Of the maps the world map draws: the sewers, three colosseums, Grandfrog's
+    # Backyard and Gazebo, Grand Owl Perch, The Oasis, The Rift and The Hole.
+    assert waiting == [8, 9, 15, 36, 39, 40, 42, 68, 73, 166, 215, 216]
+    assert not maps.require("2").world_map_unlock_only
 
 
 def test_every_class_carries_its_own_family_bonus(build: Version) -> None:
