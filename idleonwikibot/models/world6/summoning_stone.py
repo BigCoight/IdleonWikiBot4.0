@@ -12,7 +12,9 @@ class SummoningStone(Model):
 
     Stone 0 fields the opponents from its first one on, as long as their ids
     share its stem (``Pet1``, ``Pet2`` ... ``Pet11``); stone ``k`` fields the
-    monsters of ``DeathNoteMobs[k - offset]``, in that list's order. The boss of
+    monsters of ``DeathNoteMobs[k - offset]``, in that list's order, up to the
+    count of fights the screen gives it (9 for stone 0, the constant
+    ``W7sumfightsunlocked`` for stone 7, the list's length otherwise). The boss of
     stone type ``t`` is the opponent the boss mode's first one plus ``t`` is, with
     ``SummonEnemies[13][t]`` and ``[14][t]`` as its damage and HP before the
     ``4000 ** round`` the game raises them by (``0.8 *`` and ``2 *`` the base).

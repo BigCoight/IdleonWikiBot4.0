@@ -13,7 +13,12 @@ ONLY = "minehead"
 
 
 class MineheadRulesRepo(Repository[MineheadRules]):
-    """`_customblocks` ``minehead_rules``: one row.
+    """The Research level each Minehead upgrade needs, from
+    ``_customBlock_Minehead("UpgLvREQ")``: one row, ``minehead``, from the
+    ``minehead_rules`` code fact.
+
+    Upgrade ``t`` needs ``base + step * t``, plus one for every ``every`` and
+    every ``every_2`` upgrades before it (``MineheadRules.research_level``).
 
     A build extracted before the fact existed holds nothing here.
     """

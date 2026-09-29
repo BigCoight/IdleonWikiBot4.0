@@ -7,7 +7,7 @@
   level 0; ``CauldronCosts`` raises it by the bubble's level).
 - **Charge** (`AlchemyRulesRepo`): what a cauldron's next bubble needs with
   0, 1, ... bubbles unlocked, as many as the longest cauldron has.
-- **Shop** (`AlchemyBubbleRepo`, `ShopRewardRepo`, `ItemRepo`): each Liquid Shop
+- **Shop** (`AlchemyBubbleRepo`, `AlchemyShopRewardRepo`, `ItemRepo`): each Liquid Shop
   purchase in the game's order (nine to a shop), its text, its base cost in
   each liquid and the growth per purchase (``CauldronCosts`` in shop mode:
   ``round(base * growth ** bought)``), and what it gives: an item and quantity,
@@ -19,7 +19,7 @@
   each level takes in the vial's item and its liquid.
 - **Sigils** (`AlchemySigilRepo`): each sigil's text, and its charge needed and bonus
   at each of its five levels.
-- **Gift** (`LevelUpGiftRepo`, `ItemRepo`, `NpcRepo`, `SkillRepo`): the Level
+- **Gift** (`AlchemyLevelUpGiftRepo`, `ItemRepo`, `NpcRepo`, `SkillRepo`): the Level
   Up Gift's bands in the game's order, each with its items (name and type), its
   threshold and its conditions (a skill by name: the game counts the class as
   level 0 and skill ``i`` as ``i + 1``), and the item every gift adds while a
@@ -39,9 +39,9 @@ from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_rules_repo import (
+    AlchemyLevelUpGiftRepo,
     AlchemyRulesRepo,
-    LevelUpGiftRepo,
-    ShopRewardRepo,
+    AlchemyShopRewardRepo,
 )
 from idleonwikibot.repos.world2.alchemy_sigil_repo import AlchemySigilRepo
 from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
@@ -107,7 +107,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
 
 def shop(source: Source) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo)
-    rewards = source.repo(ShopRewardRepo)
+    rewards = source.repo(AlchemyShopRewardRepo)
     rows = []
     for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron != "Liquid Shop":
@@ -210,7 +210,7 @@ def _band(items: ItemRepo, skills: list[str], band: dict[str, Any]) -> dict[str,
 
 
 def gift(source: Source) -> dict[str, Any] | None:
-    found = source.repo(LevelUpGiftRepo).get("alchemy")
+    found = source.repo(AlchemyLevelUpGiftRepo).get("alchemy")
     if found is None:
         return None
     items = source.repo(ItemRepo)

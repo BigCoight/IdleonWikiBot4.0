@@ -13,7 +13,13 @@ ONLY = "sneaking"
 
 
 class SneakingRulesRepo(Repository[SneakingRules]):
-    """`_customblocks` ``sneaking_charm_rule``: one row.
+    """Sneaking's growth constants, from ``_customBlock_Ninja``: one row,
+    ``sneaking``, from the ``sneaking_charm_rule`` code fact.
+
+    ``first_half`` and ``second_half`` are the levels at which a Pristine
+    Charm's two growing terms reach half its growth: a charm gives its base at
+    level 0 and approaches twice its growth. ``gem_half`` is the number of
+    gemstones collected at which a gemstone's bonus reaches half its scale.
 
     A build extracted before the fact existed holds nothing here.
     """

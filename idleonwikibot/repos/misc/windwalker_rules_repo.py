@@ -13,7 +13,16 @@ ONLY = "windwalker"
 
 
 class WindwalkerRulesRepo(Repository[WindwalkerRules]):
-    """`_customblocks` ``windwalker_rules``: one row.
+    """The Wind Walker's constants: one row, ``windwalker``, from the
+    ``windwalker_rules`` code fact.
+
+    The ``hp_*`` values are an abomination's HP by its position
+    (``WindwalkerRules.hp``). ``weakness_below`` are the map ranges and the
+    element each is weak to, ``weakness_column`` the monster column the rest
+    read, and ``elements`` the four elements in the game's order. The
+    ``surplus_*``, ``dust_floor``, ``cost_divisor`` and ``group_*`` values price
+    a Compass upgrade's next level from its base cost, growth, group and
+    position (``WindwalkerRules.cost``).
 
     A build extracted before the fact existed holds nothing here.
     """
