@@ -136,6 +136,10 @@ class SneakingGemstone(SneakingItem):
     description: DisplayText = column(4)
     #: The most levelling can add, approached as ``value * n / (1000 + n)``.
     scale: Numeric = column(5)
+    #: What the gemstone boosts, as the collection screen says it with
+    #: `Ninja("GemstoneBonus", n)` for gemstone `NjGem<n>` (`RANDOlist[102]`).
+    #: `description` is the item's own text, which says how to collect it.
+    bonus: DisplayText | None = None
 
 
 class SneakingSymbol(SneakingItem):

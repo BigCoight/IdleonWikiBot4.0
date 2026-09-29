@@ -6,6 +6,10 @@ from typing import Any
 
 from idleonwikibot.models.enemy.monster import Monster
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import listed
+
+#: The `RANDOlist` entry naming the monsters drawn with a boss health bar.
+BOSS_BARS = "monsters_boss_hp_bar"
 
 #: The registration key the shims add; not part of the monster.
 REGISTERED_BY = "registeredBy"
@@ -45,6 +49,8 @@ class MonsterRepo(Repository[Monster]):
     category = "Enemies"
 
     def build(self) -> None:
+        found = listed(self, BOSS_BARS)
+        bars = None if found is None else set(found)
         for key, entry in self.section().items():
             unknown = set(entry) - set(FIELDS) - {REGISTERED_BY}
             if unknown:
@@ -57,7 +63,13 @@ class MonsterRepo(Repository[Monster]):
                 field: entry[game] for game, field in FIELDS.items() if game in entry
             }
             try:
-                monster = Monster.model_validate({"internal_name": key, **values})
+                monster = Monster.model_validate(
+                    {
+                        "internal_name": key,
+                        **values,
+                        "boss_hp_bar": None if bars is None else key in bars,
+                    }
+                )
             except ValueError as error:
                 self.version.problem(f"Monster {key}: {error}")
                 continue

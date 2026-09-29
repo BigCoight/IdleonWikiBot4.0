@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.models.world3.worship_trial import WorshipTrial
 from idleonwikibot.models.world3.worship_wave import WorshipWave
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.misc.rando_list_repo import listed
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
 
@@ -33,7 +33,6 @@ class WorshipTrialRepo(Repository[WorshipTrial]):
 
     totems: WorshipTotemRepo
     waves: WorshipWaveRepo
-    rando: RandoListRepo
 
     def build(self) -> None:
         paths: list[Any] = self.section()
@@ -73,10 +72,4 @@ class WorshipTrialRepo(Repository[WorshipTrial]):
 
     def _names(self) -> list[str]:
         """The totems' names, or none where the build has no such entry."""
-        entry = self.rando.get(TOTEM_NAMES)
-        if entry is None:
-            self.version.problem(
-                f"RANDOlist has no entry named {TOTEM_NAMES!r}; the trials are unnamed"
-            )
-            return []
-        return list(entry.elements)
+        return listed(self, TOTEM_NAMES) or []

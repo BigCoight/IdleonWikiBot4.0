@@ -23,6 +23,11 @@ class ConstructionBuilding(Model):
     cost_increment: Numeric
     bonus_increment: list[Numeric] = []
     misc: Count
+    #: The build requirement's base: `TowerBuildReq` is this times
+    #: `cost_increment` to the building's level (`RANDOlist[13]`).
+    build_requirement_base: Numeric | None = None
+    #: What the building says before it is built (`RANDOlist[14]`).
+    unbuilt_description: DisplayText | None = None
 
     class Meta:
         match_on = "name"

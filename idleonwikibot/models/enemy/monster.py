@@ -41,6 +41,9 @@ class Monster(Model):
     defence: Count
     move_speed: Count
     damages: list[int] = []
+    #: Whether the game draws a boss health bar over it (`RANDOlist[65]`).
+    #: `None` on a build that has no such list.
+    boss_hp_bar: bool | None = None
 
     class Meta:
         match_on = "internal_name"

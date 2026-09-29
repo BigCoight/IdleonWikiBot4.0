@@ -174,3 +174,73 @@ class TestEntriesReadInStep:
             "SummoningWinBonusRepo": 32,
             "FarmingCropScientistRepo": 10,
         }
+
+
+class TestEntriesJoinedOntoRows:
+    def test_keychain_tiers(self, v122: Version) -> None:
+        keychains = by_name("DungeonKeychainBonusRepo").load(v122)
+        assert keychains.require("EquipmentKeychain0").tier == 1
+        assert keychains.require("EquipmentKeychain8").tier == 2
+        assert keychains.require("EquipmentKeychain24").tier == 3
+
+    def test_boss_health_bars(self, v122: Version) -> None:
+        monsters = by_name("MonsterRepo").load(v122)
+        assert monsters.require("babayaga").boss_hp_bar is True
+        assert monsters.require("mushG").boss_hp_bar is False
+
+    def test_talent_library_books_and_dungeon_attacks(self, v122: Version) -> None:
+        talents = by_name("TalentRepo").load(v122).as_list
+        assert sum(1 for t in talents if t.library_book is False) == 12
+        # Only a talent with an attack move can be greyed out in a dungeon.
+        assert all(t.usable_in_dungeons is None for t in talents if t.active is None)
+
+    def test_a_building_before_it_is_built(self, v122: Version) -> None:
+        library = by_name("ConstructionBuildingRepo").load(v122).require(
+            "Talent Book Library"
+        )
+        assert library.build_requirement_base == 200
+        assert str(library.unbuilt_description).startswith("Build this space")
+
+    def test_a_pets_breed_chance_divisor_follows_its_unlock_order(
+        self, v122: Version
+    ) -> None:
+        mushroom = by_name("BreedingPetStatRepo").load(v122).require("mushG")
+        assert (mushroom.unlock_order, mushroom.breed_chance_divisor) == (1, 3)
+
+    def test_a_glimbo_trade_raises_a_vault_upgrade(self, v122: Version) -> None:
+        # `Research[26]` has the Glimbo trades' length, and `VaultUpgMaxLV`
+        # multiplies the raise by the trades made of the same position.
+        first = by_name("MineheadGlimboTradeRepo").load(v122).require("0")
+        assert (first.vault_upgrade, first.vault_raise_boosted) == (2, True)
+
+    def test_a_gemstone_carries_its_bonus_text(self, v122: Version) -> None:
+        gem = by_name("SneakingItemRepo").load(v122).require("NjGem0")
+        assert str(gem.bonus) == "{}% Stealth @ for all Ninjas"
+
+    def test_world_4_tasks_carry_their_targets(self, v122: Version) -> None:
+        tasks = by_name("TaskRepo").load(v122)
+        assert tasks.require("Cracking Eggs").targets[:2] == ["Pet0", "Pet1"]
+        assert [t.name for t in tasks.as_list if t.targets] == [
+            "Dishin' Out Some Meals",
+            "Cracking Eggs",
+        ]
+
+    def test_the_respawn_merits_name_their_monsters(self, v122: Version) -> None:
+        merits = by_name("TaskShopUpgradeRepo").load(v122)
+        assert "respawn" in str(merits.require("0:1").description_1)
+        assert merits.require("0:1").monsters[:2] == ["mushG", "frogG"]
+        assert [key for key, m in merits.items() if m.monsters] == ["0:1", "1:1", "2:1"]
+
+    def test_maps_without_arcane_energy(self, v122: Version) -> None:
+        rules = by_name("TesseractRulesRepo").load(v122).require("tesseract")
+        assert rules.maps_without_arcane_energy[0] == "ForestBOSS"
+
+    def test_gem_p19_gives_a_boss_obol(self, v122: Version) -> None:
+        pool = by_name("ItemUseOutcomeRepo").load(v122).require("GemP19:0").item_pool
+        assert pool[0] == "ObolAmarokA"
+
+    def test_item_coupons(self, v122: Version) -> None:
+        coupons = by_name("ItemCouponRepo").load(v122)
+        first = coupons.require("ItemsCoupon1:0")
+        assert (first.item, first.quantity) == ("Iron", 75)
+        assert len(coupons) == 18

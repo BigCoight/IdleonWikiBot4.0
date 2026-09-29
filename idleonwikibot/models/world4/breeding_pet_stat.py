@@ -38,6 +38,9 @@ Four of the five unnamed columns are answered by the developer's own
     world: Count
     #: The monster's shipped name.
     display_name: ShippedName = None
+    #: What `BaseBreedChance` divides the pet's base chance by:
+    #: `RANDOlist[54][unlock_order]`. `None` past the end of that list.
+    breed_chance_divisor: float | None = None
 
     class Meta:
         width = 6

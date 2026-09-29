@@ -18,6 +18,12 @@ class MineheadGlimboTrade(Model):
     item: str
     #: The cost's base, raised to the trades made.
     cost_growth: Numeric
+    #: The vault upgrade whose max level each trade made raises
+    #: (`Research[26]`).
+    vault_upgrade: Count
+    #: Whether that raise is multiplied by one plus Research grid bonus 169 and
+    #: event-shop bonus 40 (`Research[29]` is 1).
+    vault_raise_boosted: bool
 
     class Meta:
         match_on = "index"
