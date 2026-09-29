@@ -54,7 +54,7 @@ def spelunking_haul_rows(source: Source) -> list[dict[str, Any]]:
             "name": str(one.name),
             "nameKey": name_key(str(one.name)),
             "colour": str(one.colour),
-            "x1": whole(one.x1),
+            "x1": whole(one.uses_per_run),
         }
         for _key, one in source.repo(SpelunkingHaulRepo).items()
     ]

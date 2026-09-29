@@ -101,9 +101,6 @@ reason = "The fork keeps the `製` the game writes into the name column, and the
 # nothing to say so; `null` and `""` cannot be read arithmetically at all.
 # ======================================================================
 
-[changed.EquinoxUpgradeRepo.x2]
-reason = "The fork writes `-1` where the column is empty. One row of 14."
-
 [changed.EnemyNavRepo.next]
 reason = "The fork writes `\"Blank\"` for the last enemy in a chain; there is no next enemy and `null` says so. 6 of 146."
 
@@ -134,15 +131,6 @@ reason = "**The fork's number is the loss here, not ours.** Six of the 41 rows h
 
 [changed.OrionFeatherRepo.x3]
 reason = "Same shape as `BribeRepo.amount`: the column holds `Nah` on some rows and a number on others, and the fork's coercion publishes `-1` for the word. A string keeps both."
-
-[changed.SneakingItemRepo.x1]
-reason = "Two different columns wearing one name. Ours is `NjEQ` column 1, which is the hat's picture number and the glove-or-weapon flag; theirs is column 3, which the `ItemStat` rule uses as the bonus's base value. We now name column 3 per kind -- `base_value`, `bonus_value` -- so the collision is only in the neutral name."
-
-[changed.SneakingItemRepo.x2]
-reason = "As `x1`: our column 3 against their column 4, and only on the kinds where both sides emit an `x2` at all. Ours is `null` on the kinds whose model does not declare one, which is the point of splitting the table into six."
-
-[changed.SneakingItemRepo.x3]
-reason = "As `x1`: our column 4 against their column 5."
 
 [changed.SneakingItemRepo.bonus]
 reason = "The fork puts the gemstone's `Hold down to add this Gemstone...` sentence in a field called `bonus`; it is a description and we publish it as one. Our `bonus` is the charm and pristine-charm bonus text, which is a different column."
@@ -276,12 +264,6 @@ reason = "One row of 171. `Ricecake` was `Not officially in the game and may nev
 [changed.CompanionRepo.desc]
 reason = "The same row as `CompanionRepo.bonus`."
 
-[changed.CompanionRepo.x1]
-reason = "The same row as `CompanionRepo.bonus`."
-
-[changed.CompanionRepo.x3]
-reason = "The same row as `CompanionRepo.bonus`."
-
 [changed.CompanionRepo.desc2]
 reason = "The same row as `CompanionRepo.bonus`, and see `CompanionRepo.x6`. The fork's build had `Ricecake` as an unreleased placeholder."
 
@@ -293,12 +275,6 @@ reason = "One row of 12. `World 7 Stuff` is now `World_7_Watsinames`."
 
 [changed.LampWishRepo.desc]
 reason = "5 of 12. The lamp's wishes were rewritten after the fork's build; World 7 shipped in between."
-
-[changed.LampWishRepo.x1]
-reason = "One row of 12, the row `LampWishRepo.name` names."
-
-[changed.LampWishRepo.x2]
-reason = "One row of 12, the row `LampWishRepo.name` names."
 
 [changed.MapNameRepo.name]
 reason = "One row of 165. Map 176 was `fillername` in the fork's build and is `Ancient Fissure` now."
@@ -351,18 +327,6 @@ reason = "Three tables list card drops and they disagree on 38 cards. The fork k
 
 [changed.SpecificItemRepo.dropChance]
 reason = "The same rule as `CardDropChanceRepo.dropChance`, seen from the item side. 80 of 2,419."
-
-[changed.CompassUpgradeRepo.x2]
-reason = "A collision between two numbering schemes, not a difference in the data. Both sides read `CompassUpg` columns 6 to 10 and neither has a name for any of them; the fork numbers them `x2`-`x6` and we number them `x1`-`x5`, so their `x2` is our `x1`. Every value is the same and shifted one name along. The columns are in `reports/questions-for-the-developer.md`."
-
-[changed.CompassUpgradeRepo.x3]
-reason = "As `CompassUpgradeRepo.x2`."
-
-[changed.CompassUpgradeRepo.x4]
-reason = "As `CompassUpgradeRepo.x2`."
-
-[changed.CompassUpgradeRepo.x5]
-reason = "As `CompassUpgradeRepo.x2`."
 
 # ======================================================================
 # `gone` -- a field of theirs our rows carry under no name at all.
@@ -651,9 +615,6 @@ reason = "**Not emitted anywhere.** The one field of the fork's item hierarchy t
 [gone.CompassUpgradeRepo.upgradeType]
 reason = "Our `group`, derived the same way -- from the five `RANDOlist` entries that hold each group's upgrade indices. The fork writes `Unknown` for the 8 upgrades in no group; ours writes an empty string."
 
-[gone.CompassUpgradeRepo.x6]
-reason = "Our `x5`. The fork numbers `CompassUpg` columns 6 to 10 as `x2`-`x6` and we number them `x1`-`x5`, so the last of theirs falls off the end of ours by name while holding the same values."
-
 [gone.CosmoUpgradeRepo.cosmoType]
 reason = "Our `group`, the same column read the same way. The fork resolves it to a word -- `Hole` -- from a hand-written table; ours keeps the index the game writes, and the words are the consumer's to choose."
 
@@ -701,3 +662,30 @@ The same bubbles either way. A consumer wanting the fork's shape groups ours by 
 reason = """Ours is 46 rows, one per tree, carrying `name`, `special` and `talents`. Theirs is 35 rows keyed by class name, each holding a `talents` list.
 
 Ours carries the five special tabs alongside the class ones -- `special` marks a tab that is not a class at all -- and splits where theirs groups, which is where the eleven come from. As with `AlchemyBubbleRepo`, the rows cannot pair, so nothing in this repository is checked against the fork."""
+
+[gone.CompanionRepo.x3]
+reason = """Ours is `spriteOffsetX`, named from what the game does with the column. The same row as `CompanionRepo.bonus`."""
+
+[gone.CompanionRepo.x1]
+reason = """Ours is `spriteOffsetY`, named from what the game does with the column. The same row as `CompanionRepo.bonus`."""
+
+[gone.LampWishRepo.x1]
+reason = """Ours is `baseCost`, named from what the game does with the column. One row of 12, the row `LampWishRepo.name` names."""
+
+[gone.LampWishRepo.x2]
+reason = """Ours is `costIncrement`, named from what the game does with the column. One row of 12, the row `LampWishRepo.name` names."""
+
+[gone.SneakingItemRepo.x1]
+reason = """Ours names the column per kind of item -- `charmNumber`, `particleHue`, `equippedValue`, `unreadColumn5` -- by what the game does with it on that kind. Two different columns wearing one name. Ours is `NjEQ` column 1, which is the hat's picture number and the glove-or-weapon flag; theirs is column 3, which the `ItemStat` rule uses as the bonus's base value. We now name column 3 per kind -- `base_value`, `bonus_value` -- so the collision is only in the neutral name."""
+
+[gone.SneakingItemRepo.x3]
+reason = """Ours names the column per kind of item -- `charmNumber`, `particleHue`, `equippedValue`, `unreadColumn5` -- by what the game does with it on that kind. As `x1`: our column 4 against their column 5."""
+
+[changed.SpelunkingChapterRepo.bonuses]
+reason = "Ours holds each bonus's curve as one `scaling` object and names the columns beside it -- `artifactBoosted`, `particleHue`, `unreadColumn7` -- from what the game does with them; the fork spreads the curve over `x1`, `x2` and `func` and numbers the rest."
+
+[changed.SpelunkingTunnelRepo.discoveries]
+reason = "Ours names each rock a tunnel turns up; the rocks themselves are `SpelunkingDiscoveryRepo`, keyed by name. The fork embeds a copy of every discovery row in every tunnel."
+
+[gone.SpelunkingElixirRepo.index]
+reason = "Ours is `position`, the elixir's number counted from 1, as the rack numbers it; the fork's `index` is the same row counted from 0."

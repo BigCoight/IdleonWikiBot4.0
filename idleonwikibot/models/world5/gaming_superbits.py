@@ -10,8 +10,10 @@ class GamingSuperbit(Model):
     """One GamingSuperbits row."""
 
     description: DisplayText = column(0)
-    x1: Count = column(1)
-    x2: Count = column(2)
+    #: `SuperbitCost = this * 10 ** cost_exponent`.
+    cost_mantissa: Count = column(1)
+    #: The power of ten in the cost.
+    cost_exponent: Count = column(2)
     name: DisplayText = column(3)
 
     class Meta:

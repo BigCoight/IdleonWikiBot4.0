@@ -29,8 +29,12 @@ def renamed_repositories() -> dict[str, str]:
     return dict(_record().get("repositories", {}))
 
 
-def renamed_fields() -> dict[str, dict[str, str]]:
-    """Current repository class name -> {old field path: current key}."""
+def renamed_fields() -> dict[str, dict[str, Any]]:
+    """Current repository class name -> {old field path: current key}.
+
+    A value that is itself a table holds the renames for one kind of row, keyed
+    ``field=value``: ``{"kind=charm": {"x1": "charmNumber"}}``.
+    """
     return {repo: dict(fields) for repo, fields in _record().get("fields", {}).items()}
 
 
@@ -58,6 +62,8 @@ def current_keyed(keyed: Mapping[str, Any]) -> dict[str, Any]:
         ValueError: If two of the capture's repositories arrive at one current
             name. Keeping either would silently drop the other's rows.
     """
+    renames = renamed_repositories()
+    fields = renamed_fields()
     out: dict[str, Any] = {}
     for key, rows in keyed.items():
         current = current_key(key)
@@ -67,44 +73,79 @@ def current_keyed(keyed: Mapping[str, Any]) -> dict[str, Any]:
                 f"{current!r}. `overrides/names/renamed.toml` renames one onto the other."
             )
         name = current.rpartition("/")[2]
-        out[current] = _current_rows(rows, renamed_fields().get(name, {}))
+        out[current] = _current_values(_current_rows(rows, fields.get(name, {})), renames)
     return out
 
 
-def _current_rows(rows: Any, fields: Mapping[str, str]) -> Any:
-    """Every row with its renamed fields under their current keys."""
-    if not fields or not isinstance(rows, dict):
-        return rows
-    return {key: _rename_path(row, fields) for key, row in rows.items()}
+def _current_values(value: Any, renames: Mapping[str, str]) -> Any:
+    """``value`` with every string that is exactly an old repository's name renamed.
 
-
-def _rename_path(value: Any, fields: Mapping[str, str]) -> Any:
-    for path, new in fields.items():
-        value = _renamed(value, path.split("."), new)
+    Rows name repositories as data -- an item's source says which repository
+    it came from -- and a capture stored before a rename says the old name. A
+    string equal to an old class name is taken to be that repository: the names
+    all end in ``Repo`` and are the game's words run together, so a value that
+    happens to equal one by accident is not a case that arises.
+    """
+    if isinstance(value, str):
+        return renames.get(value, value)
+    if isinstance(value, dict):
+        return {key: _current_values(item, renames) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_current_values(item, renames) for item in value]
     return value
 
 
-def _renamed(value: Any, steps: list[str], new: str) -> Any:
-    """``value`` with the field at ``steps`` under ``new``, wherever it occurs.
+def _current_rows(rows: Any, fields: Mapping[str, Any]) -> Any:
+    """Every row with its renamed fields under their current keys."""
+    if not fields or not isinstance(rows, dict):
+        return rows
+    return {key: _rename_path(row, _for_row(row, fields)) for key, row in rows.items()}
 
-    A step ending ``[]`` descends into each element of a list. A step that
-    finds nothing to descend into leaves the value as it is: a capture stored
-    before a field existed has nothing to rename.
+
+def _for_row(row: Any, fields: Mapping[str, Any]) -> dict[str, str]:
+    """The renames that apply to one row: the plain ones and its kind's."""
+    plain = {path: new for path, new in fields.items() if isinstance(new, str)}
+    if not isinstance(row, dict):
+        return plain
+    for condition, renames in fields.items():
+        if isinstance(renames, dict):
+            field, _, value = condition.partition("=")
+            if str(row.get(field)) == value:
+                plain.update(renames)
+    return plain
+
+
+def _rename_path(value: Any, fields: Mapping[str, str]) -> Any:
+    """``value`` with every renamed field under its current key.
+
+    The renames at one level are applied together, not one after another, so a
+    swap reads correctly: ``x1 -> x`` beside ``x -> y`` moves both, where
+    applying them in turn would move ``x1`` onto ``x`` and then carry it on to
+    ``y``.
     """
+    here: dict[str, str] = {}
+    deeper: dict[str, dict[str, str]] = {}
+    for path, new in fields.items():
+        step, _, rest = path.partition(".")
+        if rest:
+            deeper.setdefault(step, {})[rest] = new
+        else:
+            here[step] = new
     if not isinstance(value, dict):
         return value
-    step, rest = steps[0], steps[1:]
-    if not rest:
-        if step not in value or new in value:
-            return value
-        return {(new if key == step else key): item for key, item in value.items()}
-    listed = step.endswith("[]")
-    name = step.removesuffix("[]")
-    if name not in value:
-        return value
-    inner = value[name]
-    if listed and isinstance(inner, list):
-        inner = [_renamed(item, rest, new) for item in inner]
-    elif not listed:
-        inner = _renamed(inner, rest, new)
-    return {**value, name: inner}
+    # Both sides of a comparison are read through here, so a row already under
+    # today's names must come through untouched. Which it is shows in whether it
+    # still holds a name that only the old side uses: with a swap, the names
+    # that are also a new name prove nothing either way.
+    stale = set(here) - set(here.values())
+    if not stale & set(value):
+        here = {}
+    out: dict[str, Any] = {}
+    for key, item in value.items():
+        name = str(key)
+        if f"{name}[]" in deeper and isinstance(item, list):
+            item = [_rename_path(one, deeper[f"{name}[]"]) for one in item]
+        elif name in deeper:
+            item = _rename_path(item, deeper[name])
+        out[here.get(name, name)] = item
+    return out

@@ -10,25 +10,36 @@ from idleonwikibot.models.types import Count, Numeric
 class WorshipTotem(Model):
     """A totem: the monster it summons, and the numbers around it.
 
-    Seven of the nine columns have no name anybody has worked out. Column 2 is
-    plainly a monster -- its values are registration keys the monster table
-    holds -- and the map comes from `WorshipMapType`, which says which map each
-    totem is on. The rest are asked about.
+    Column 2 is the monster -- its values are registration keys the monster
+    table holds -- and the map comes from `WorshipMapType`, which says which map
+    each totem is on. The other columns are named from the code that runs a
+    trial: what starting one costs and requires, and how its monster and
+    portal are made.
     """
 
     index: Count
     #: The map this totem stands on, from `WorshipMapType`.
     map_index: Count = 0
 
-    x1: Numeric = at(0)
-    x2: Numeric = at(1)
+    #: The trial monster's HP is this times the wave's base HP.
+    monster_hp_multiplier: Numeric = at(0)
+    #: The trial monster is drawn through `createHueFilter(k - hue)`.
+    monster_hue: Numeric = at(1)
     monster: str = at(2)
-    x3: Numeric = at(3)
-    x4: Numeric = at(4)
-    x5: Numeric = at(5)
-    x6: Numeric = at(6)
-    x7: Numeric = at(7)
-    x8: Numeric = at(8)
+    #: The animation frame the totem is drawn with.
+    totem_frame: Numeric = at(3)
+    #: Where the trial's exit portal is created, across.
+    portal_x: Numeric = at(4)
+    #: Where the trial's exit portal is created, down.
+    portal_y: Numeric = at(5)
+    #: Worship charge a trial needs to start, and spends.
+    charge_cost: Numeric = at(6)
+    #: Worship efficiency below this gives no efficiency bonus; above it the bonus is
+    #: `floor(100 * (efficiency / (10 * this)) ** 0.25)`.
+    efficiency_requirement: Numeric = at(7)
+    #: The Worship level a character needs: the totem says *Return when any character
+    #: has Lv. {this}*.
+    level_requirement: Numeric = at(8)
 
     class Meta:
         width = 9

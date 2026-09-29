@@ -10,10 +10,9 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 class TaskShopEntry(Model):
     """A purchasable task-shop bonus, described over two lines.
 
-    Six of the twelve columns are unnamed and nothing in the bundle names them.
-    Names like `number1, number2, number3, text1, text2, extraStr` say the same
-    thing at more length. They keep neutral names and are asked about in
-    `reports/questions-for-the-developer.md`, addressed as `TaskShopDesc` columns.
+    The columns are named from the shop's own code: what it checks before a
+    purchase, what it deducts, and what it writes into the two description
+    lines.
 
     Columns 7 and 8 are the constants `bonusGiven` and `BonusPerLv` on all 48
     rows, so they say nothing about the row and are not carried.
@@ -21,21 +20,25 @@ class TaskShopEntry(Model):
 
     description_1: DisplayText = at(0)
     description_2: DisplayText = at(1)
-    x1: Numeric = at(2)
-    x2: Numeric = at(3)
-    x3: Numeric = at(4)
-    x4: Numeric = at(5)
-    #: A string, deliberately: a number on all 43 finished rows and the literal
-    #: word `cost` on the five the game has not filled in yet, whose other
-    #: columns read `IDK_YET`, `Descline2` and `Blank`. Coercing `cost` to
-    #: nothing would need it in `types.BLANK_WORDS`, which every model shares.
-    x5: DisplayText = at(6)
-    #: `B|C|E|F|H`-style letters on some rows and the game's `Blank420q` on
-    #: others. Nothing says what it is for.
-    x6: DisplayText = at(9)
+    #: `0` when the purchase has no task requirement; otherwise `required_task` must be
+    #: completed `required_task_count` times.
+    requires_task: Numeric = at(2)
+    #: Which of the shop's world's tasks must be completed: the shop writes *Complete
+    #: {that task}*.
+    required_task: Numeric = at(3)
+    #: Completions of `required_task` needed at level 0; each level bought adds one.
+    required_task_count: Numeric = at(4)
+    #: The purchase is offered while its level is below this.
+    max_level: Numeric = at(5)
+    #: Merits the purchase costs; the unfinished rows hold the word `cost` here.
+    cost: DisplayText = at(6)
+    #: `|`-separated words, one per level, written where the description has `}`.
+    #: `Blank420q` is none.
+    level_text: DisplayText = at(9)
     #: What the purchase gives -- an item name, `TalentBook1`, or `Blank`.
     reward: str = at(10)
-    x7: Numeric = at(11)
+    #: What each level adds: written where the description has `{`, times the level.
+    bonus_per_level: Numeric = at(11)
 
     #: Which of the six shops the row sits in.
     shop: Count = 0

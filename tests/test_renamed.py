@@ -51,10 +51,17 @@ def test_every_renamed_field_is_one_its_repository_now_carries() -> None:
     for repo, fields in renamed.renamed_fields().items():
         assert repo in current, f"[fields.{repo}] names no repository"
         keys = _exported_keys(current[repo])
-        for path, new in fields.items():
+        flat = {
+            path: one
+            for path, new in fields.items()
+            for path, one in (new.items() if isinstance(new, dict) else [(path, new)])
+        }
+        for path, new in flat.items():
             if "." in path:
                 continue
-            assert path not in keys, f"{repo}.{path} is renamed but still exported"
+            # A swap leaves an old name exported as another field's new one.
+            still = path in keys and path not in flat.values()
+            assert not still, f"{repo}.{path} is renamed but still exported"
             assert new in keys, f"{repo}.{path} is renamed to {new}, which is not exported"
 
 
@@ -103,3 +110,41 @@ def test_1_21_against_1_22_reports_no_repository_removed_for_a_rename() -> None:
     gone = [one.name for one in result.repos if one.only_in == "1.21"]
     assert not set(gone) & set(renamed.renamed_repositories().values())
     assert not set(gone) & set(renamed.renamed_repositories())
+
+
+def test_a_swap_of_two_fields_moves_both() -> None:
+    # A column found to be misnamed moves its name to the right column, and
+    # the right column's name on again. Applied in turn, `x1 -> x` would land
+    # on `x` and then be carried on to `y` with it.
+    row = {"x1": 908, "x": 21, "y": 30}
+    moved = renamed._rename_path(row, {"x1": "x", "x": "y", "y": "requirementMin"})
+    assert moved == {"x": 908, "y": 21, "requirementMin": 30}
+
+
+def test_a_kind_of_row_gets_its_own_renames() -> None:
+    # One key, two meanings: on a charm `x1` is the charm's number and on a
+    # gemstone the hue of its sparkles. Renaming by key alone would call one
+    # of them by the other's name.
+    fields = {"kind=charm": {"x1": "charmNumber"}, "kind=gemstone": {"x1": "particleHue"}}
+    rows = {"a": {"kind": "charm", "x1": "3"}, "b": {"kind": "gemstone", "x1": "130"}}
+    assert renamed._current_rows(rows, fields) == {
+        "a": {"kind": "charm", "charmNumber": "3"},
+        "b": {"kind": "gemstone", "particleHue": "130"},
+    }
+
+
+def test_a_row_naming_a_renamed_repository_reads_unchanged() -> None:
+    # An item's source records which repository it came from. A capture stored
+    # before the rename says the old name, and every such row -- 6,097 of them
+    # in 1.22 -- would otherwise read as changed.
+    old_name, new_name = next(iter(renamed.renamed_repositories().items()))
+    old = {"Item/ItemRepo": {"Copper": {"sources": [{"origin": old_name}]}}}
+    new = {"Item/ItemRepo": {"Copper": {"sources": [{"origin": new_name}]}}}
+    assert not diff_keyed(old, new).repos[0].touched
+
+
+def test_a_row_already_under_todays_names_is_left_alone() -> None:
+    # Both sides of a comparison go through the record. Applying a swap to the
+    # side that is already current would swap it back.
+    current = {"x": 908, "y": 21, "requirementMin": 30}
+    assert renamed._rename_path(current, {"x1": "x", "x": "y", "y": "requirementMin"}) == current

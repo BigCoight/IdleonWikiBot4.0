@@ -14,9 +14,8 @@ LISTS = 3
 class MainQuestRepo(Repository[MainQuestLine]):
     """`MainQuests`, keyed by the NPC.
 
-    Fifty-six NPCs, each with three lists of numbers, and nothing had read it.
-    What the three are is not stated anywhere, so they are carried as they are
-    and asked about rather than guessed at.
+    Fifty-six NPCs, each with three lists of numbers, named by what the game
+    draws from them: see :class:`MainQuestLine`.
     """
 
     sections = ("MainQuests",)

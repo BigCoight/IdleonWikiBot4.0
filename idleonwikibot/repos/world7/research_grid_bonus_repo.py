@@ -13,9 +13,8 @@ class ResearchGridBonusRepo(Repository[ResearchGridBonus]):
     def build(self) -> None:
         for index, row in enumerate(self.section()):
             try:
-                # The square number is the row's position, prepended so the model
-                # can carry it like any other column.
-                bonus = ResearchGridBonus.from_row([str(index), *row])
+                # The square number is the row's position, not a column of it.
+                bonus = ResearchGridBonus.from_row(row, square=index)
             except ValueError as error:
                 self.version.problem(f"ResGridSquares row {index}: {error}")
                 continue

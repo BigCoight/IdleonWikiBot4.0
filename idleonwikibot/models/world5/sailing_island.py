@@ -31,10 +31,8 @@ class SailingIsland(Model):
     relic_2: Count = at(3)
     relic_3: Count = at(4)
     unlock_quantity: Count = at(5)
-    #: A string, deliberately. Two of the 17 rows read `4.6.3` and `9.11`, which
-    #: are not numbers, so a numeric type swallows them. What they are is on the
-    #: developer question list.
-    x1: DisplayText = at(6)
+    #: The map clouds this island lifts once found, `.`-separated.
+    clouds_revealed: DisplayText = at(6)
     #: An `x,y` pair the interface points at, as one string.
     position: DisplayText = at(7)
     exp_per_trip: Count = at(8)

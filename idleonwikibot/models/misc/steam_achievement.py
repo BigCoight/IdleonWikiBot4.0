@@ -29,22 +29,29 @@ class SteamAchievement(Model):
 
 
 class SteamAchievementReward(Model):
-    """One row of `SteamAchieves`.
+    """One row of `SteamAchieves`: what a Steam achievement asks and pays.
 
-    Sixty-one rows of four numbers, none of them named anywhere and none of them
-    the same length as the Steam mapping beside it, so the two are not joined.
-    All four columns are asked about.
+    Sixty-one rows of four numbers, read by the game where it marks a Steam
+    achievement done and drops its reward. The table is not the same length as
+    the Steam mapping beside it, so the two are not joined.
     """
 
     index: Count
-    x1: Count = at(0)
-    x2: Count = at(1)
-    x3: Count = at(2)
-    x4: Count = at(3)
+    #: Progress at which the Steam achievement is marked done.
+    requirement: Count = at(0)
+    #: Gems dropped when it is done.
+    gem_drops: Count = at(1)
+    #: Time candies dropped when it is done.
+    time_candy_drops: Count = at(2)
+    #: Which time candy drops: the item is `Timecandy{this}`.
+    time_candy_tier: Count = at(3)
 
     class Meta:
         width = 4
         match_on = "index"
 
     def render(self) -> str:
-        return f"{self.index}: {self.x1}, {self.x2}, {self.x3}, {self.x4}"
+        return (
+            f"{self.index}: {self.requirement}, {self.gem_drops}, "
+            f"{self.time_candy_drops}, {self.time_candy_tier}"
+        )

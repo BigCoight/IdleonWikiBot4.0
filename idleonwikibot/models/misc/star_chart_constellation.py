@@ -22,11 +22,18 @@ class StarChartConstellation(Model):
     #: Which map the constellation sits above. Its world is this divided by the
     #: game's fixed maps-per-world.
     map_index: Count = at(0)
-    x1: Numeric = at(1)
-    x: Count = at(2)
-    y: Count = at(3)
-    x2: Numeric = at(4)
-    x3: Numeric = at(5)
+    #: Where the star is drawn, across: the game places it at (`x` - 8, `y` - 40).
+    x: Numeric = at(1)
+    #: Where the star is drawn, down.
+    y: Count = at(2)
+    #: The smallest progress that completes it; for kind 0 progress must also be at
+    #: most `requirement_max`.
+    requirement_min: Count = at(3)
+    #: The largest progress that completes a kind-0 constellation.
+    requirement_max: Numeric = at(4)
+    #: Characters that must complete it before it counts: the chart says *Not done by
+    #: this player yet* until this many have.
+    players_required: Numeric = at(5)
     star_chart_points: Count = at(6)
     requirement: DisplayText = at(7)
     kind: Count = at(8)

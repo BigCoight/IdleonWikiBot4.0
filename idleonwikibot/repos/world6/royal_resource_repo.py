@@ -10,9 +10,7 @@ class RoyalResourceRepo(Repository[RoyalResource]):
     """`RoyalResources`, keyed by position.
 
     Eighty rows of four numbers and not one word anywhere in the table, so
-    nothing here can be named from the data. Catalogued rather than left out --
-    a table nobody has read is worse than one read and admittedly not understood
-    -- and every column asked about.
+    every column is named from the code that draws and fills the node.
     """
 
     sections = ("RoyalResources",)

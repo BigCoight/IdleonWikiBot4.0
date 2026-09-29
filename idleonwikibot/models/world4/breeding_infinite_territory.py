@@ -19,9 +19,8 @@ class BreedingInfiniteTerritory(Model):
     """
 
     enemies: list[BreedingTerritoryEnemy] = []
-    #: Column 20. Unlabelled: `0` on every wave, and the wave setup does not
-    #: read it.
-    x1: Numeric = column(20)
+    #: Unread: nothing in the game reads column 20, which is `0` in all 50 rows.
+    unread_column_20: Numeric = column(20, asked=True)
 
     def render(self) -> str:
         return ", ".join(enemy.render() for enemy in self.enemies)

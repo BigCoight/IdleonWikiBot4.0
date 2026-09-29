@@ -40,7 +40,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
                     for enemy in enemies_from_row(row, 0)
                     if not str(enemy.id).startswith(EMPTY_SLOT)
                 ]
-                wave = BreedingInfiniteTerritory(enemies=enemies, x1=row[X1])
+                wave = BreedingInfiniteTerritory(enemies=enemies, unread_column_20=row[X1])
             except (ValueError, IndexError) as error:
                 self.version.problem(f"TerritoryINF row {index}: {error}")
                 continue

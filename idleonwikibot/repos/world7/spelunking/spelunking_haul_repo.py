@@ -29,7 +29,7 @@ class SpelunkingHaulRepo(Repository[SpelunkingHaul]):
 
     sections = ("Spelunky",)
     category = "Worlds/7"
-    #: `x1` comes from entry 3, one value per drop -- not a column of a row,
+    #: `uses_per_run` comes from entry 3, one value per drop -- not a column of a row,
     #: because no entry here holds a whole row.
     row_path = (NUMBERS, "")
 
@@ -62,7 +62,7 @@ class SpelunkingHaulRepo(Repository[SpelunkingHaul]):
                     position=index + 1,
                     name=names[index],
                     colour=colours[index],
-                    x1=numbers[index],
+                    uses_per_run=numbers[index],
                 )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{NAMES}][{index}]: {error}")

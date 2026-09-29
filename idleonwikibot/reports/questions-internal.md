@@ -140,331 +140,112 @@ Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
 
 ## Unnamed columns still open
 
-**114** placeholder fields across **39** repositories, on **109** distinct columns of **36** sections. Asked per column, because a column two models both read is one question and not two.
+**27** placeholder fields across **16** repositories, on **27** distinct columns of **16** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
-### `AccountWideQuests`
-
-- `AccountWideQuests` column 1 -- AccountWideQuest.x1 (AccountWideQuestRepo)
-- `AccountWideQuests` column 2 -- AccountWideQuest.x2 (AccountWideQuestRepo)
-
 ### `BubbaUpg`
 
-- `BubbaUpg` column 1 -- BubbaUpgrade.x0 (BubbaUpgradeRepo)
-  - `1`, `1`, `.6`, `1`, `1`, `1.3`
-- `BubbaUpg` column 5 -- BubbaUpgrade.x2 (BubbaUpgradeRepo)
+- `BubbaUpg` column 5 -- BubbaUpgrade.unread_column_5 (BubbaUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `BubbaUpg` column 6 -- BubbaUpgrade.x3 (BubbaUpgradeRepo)
+- `BubbaUpg` column 6 -- BubbaUpgrade.unread_column_6 (BubbaUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `ClassFamilyBonuses`
-
-- `ClassFamilyBonuses` column 1 -- GameClass.x1 (GameClassRepo)
-  - `_`, `0`, `1`, `6`, `5`, `1`
-- `ClassFamilyBonuses` column 2 -- GameClass.x2 (GameClassRepo)
-  - `_`, `0`, `5`, `100`, `250`, `0`
-- `ClassFamilyBonuses` column 4 -- GameClass.x3 (GameClassRepo)
-  - `_`, `_`, `_`, `_`, `_`, `_`
-- `ClassFamilyBonuses` column 5 -- GameClass.x4 (GameClassRepo)
-  - `_`, `_`, `_`, `_`, `_`, `_`
-- `ClassFamilyBonuses` column 6 -- GameClass.x5 (GameClassRepo)
-  - `txt`, `txt`, `txt`, `txt`, `txt`, `txt`
-
-### `CompanionDB`
-
-- `CompanionDB` column 3 -- Companion.x1 (CompanionRepo)
-  - `-66`, `-31`, `-26`, `-19`, `-6`, `0`
-- `CompanionDB` column 4 -- Companion.x2 (CompanionRepo)
-  - `-22`, `6`, `16`, `20`, `0`, `0`
-- `CompanionDB` column 5 -- Companion.x3 (CompanionRepo)
-  - `-14`, `-14`, `-19`, `-8`, `-11`, `-5`
 
 ### `CompassUpg`
 
-- `CompassUpg` column 6 -- CompassUpgrade.x1 (CompassUpgradeRepo)
+- `CompassUpg` column 6 -- CompassUpgrade.unread_column_6 (CompassUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `CompassUpg` column 7 -- CompassUpgrade.x2 (CompassUpgradeRepo)
-  - `693`, `581`, `525`, `443`, `406`, `297`
-- `CompassUpg` column 8 -- CompassUpgrade.x3 (CompassUpgradeRepo)
-  - `540`, `470`, `377`, `444`, `347`, `385`
-- `CompassUpg` column 9 -- CompassUpgrade.x4 (CompassUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `CompassUpg` column 10 -- CompassUpgrade.x5 (CompassUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `DreamUpg`
-
-- `DreamUpg` column 2 -- DreamUpgrade.x1 (DreamUpgradeRepo)
-  - `5`, `4`, `3`, `4`, `8`, `5`
-- `DreamUpg` column 3 -- DreamUpgrade.x2 (DreamUpgradeRepo)
-  - `0`, `0`, `0`, `9`, `10`, `1`
-
-### `DungPlatforms`
-
-- `DungPlatforms` column 0 -- DungeonRoom.x1 (DungeonRoomRepo)
-  - `407,566,183,65,400,229,564,907,…`, `514,1039,184,43,512,237,1039,13…`, `527,1053,163,13,223,230,1270,17…`, `60,929,268,623,887,446,31,256,5…`, `5,297,276,485,822,277,1048,1353…`, `19,166,259,175,1581,294,1313,15…`
-- `DungPlatforms` column 1 -- DungeonRoom.x2 (DungeonRoomRepo)
-  - `1;0,3;3;1,2,5;5;3,4;`, `1,2;0,5;0,4;5;2,6;1,3;4;5;6;`, `3;3;3;0,1,2;`, `1,3;0;3;	0,2;`, `3;3,4;4,5;0,1,9;1,2;2,6;5,11;9;…`, `1,3;0,2;1,5;0,4;3,5;2,4;`
-- `DungPlatforms` column 2 -- DungeonRoom.x3 (DungeonRoomRepo)
-  - `0;0,1;0;1,0,1;0;1,0;`, `0,0;0,1;0,1;0;1,0;1,0;0;0;0;`, `1;1;1;1,1,1;`, `1,1;1;0;	1,0;`, `0;0,0;0,1;0,0,1;0,0;1,1;1,1;0;0…`, `0,1;0,1;1,1;1,0;0,0;1,0;`
-- `DungPlatforms` column 3 -- DungeonRoom.x4 (DungeonRoomRepo)
-  - `0;0,127;0;127,0,447;0;447,0;`, `0,0;0,240;0,1345;0;1345,0;240,0…`, `814;144;1424;814,144,1424;`, `733,449;733;0;449,0;`, `0;0,0;0,1211;	0,0,397;0,0;1211,…`, `0,56;0,1548;1548,1338;56,0;0,0;…`
-- `DungPlatforms` column 4 -- DungeonRoom.x5 (DungeonRoomRepo)
-  - `31,1280,800,300,5,9`, `44,1408,736,80,3,11`, `43,1920,544,656,0,11`, `41,960,704,820,3,0`, `42,1376,800,700,8,0`, `76,1600,750,64,0,11`
-- `DungPlatforms` column 7 -- DungeonRoom.x6 (DungeonRoomRepo)
-  - `5,538,1,458,0,5,650`, `2,1164,1,728,6,0,850`, `0,900,1,44,1,0,650`, `1,800,1,870,0,1,640`, `4,900,1,1285,2,0,750`, `2,1390,1,1474,5,2,1480`
 
 ### `Dungeon3Jobs`
 
-- `Dungeon3Jobs` column 2 -- DungeonJob.x1 (DungeonJobRepo)
+- `Dungeon3Jobs` column 2 -- DungeonJob.unread_column_2 (DungeonJobRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `GamingUpg`
-
-- `GamingUpg` column 1 -- GamingSuperbit.x1 (GamingSuperbitsRepo)
-  - `1`, `3`, `2`, `5`, `1`, `3`
-- `GamingUpg` column 2 -- GamingSuperbit.x2 (GamingSuperbitsRepo)
-  - `9`, `10`, `12`, `16`, `22`, `44`
 
 ### `GamingUpgrades`
 
-- `GamingUpgrades` column 1 -- GamingUpgrade.x1 (GamingUpgradeRepo)
+- `GamingUpgrades` column 1 -- GamingUpgrade.unread_column_1 (GamingUpgradeRepo)
   - `1`, `1`, `1`
-- `GamingUpgrades` column 2 -- GamingUpgrade.x2 (GamingUpgradeRepo)
+- `GamingUpgrades` column 2 -- GamingUpgrade.unread_column_2 (GamingUpgradeRepo)
   - `1`, `1`, `1`
-- `GamingUpgrades` column 3 -- GamingUpgrade.x3 (GamingUpgradeRepo)
+- `GamingUpgrades` column 3 -- GamingUpgrade.unread_column_3 (GamingUpgradeRepo)
   - `1`, `1`, `1`
-- `GamingUpgrades` column 4 -- GamingUpgrade.x4 (GamingUpgradeRepo)
+- `GamingUpgrades` column 4 -- GamingUpgrade.unread_column_4 (GamingUpgradeRepo)
   - `1`, `1`, `1`
 
 ### `GrimoireUpg`
 
-- `GrimoireUpg` column 3 -- GrimoireUpgrade.x1 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 7 -- GrimoireUpgrade.unread_column_7 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `GrimoireUpg` column 7 -- GrimoireUpgrade.x2 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 8 -- GrimoireUpgrade.unread_column_8 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `GrimoireUpg` column 8 -- GrimoireUpgrade.x3 (GrimoireUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `HoleFountUPG`
-
-- `HoleFountUPG` column 2 -- FountainUpgrade.x1 (FountainUpgradeRepo)
-  - `85,169`, `171,145`, `390,86`, `301,161`, `229,171`, `326,223`
 
 ### `HolesInfo`
 
-- `HolesInfo[67]`, `|`-separated, value 2 -- JarCollectible.x1 (JarCollectibleRepo)
+- `HolesInfo[67]`, `|`-separated, value 2 -- JarCollectible.unread_value_2 (JarCollectibleRepo)
   - `Filler`, `Filler`, `Filler`, `Filler`, `Filler`, `Filler`
-
-### `IslandInfo`
-
-- `IslandInfo` column 6 -- IslandInfo.x1 (IslandInfoRepo)
-  - `1.2`, `3.5`, `4.6.3`, `5`, `1`, `7`
 
 ### `LampWishes`
 
-- `LampWishes` column 1 -- LampWish.x1 (LampWishRepo)
-  - `1`, `6`, `2`, `2`, `1`, `2`
-- `LampWishes` column 2 -- LampWish.x2 (LampWishRepo)
-  - `3`, `0`, `2`, `0`, `.2`, `.5`
-- `LampWishes` column 3 -- LampWish.x3 (LampWishRepo)
+- `LampWishes` column 3 -- LampWish.unread_column_3 (LampWishRepo)
   - `1`, `0`, `1`, `0`, `1`, `1`
 
 ### `LegendTalents`
 
-- `LegendTalents` column 3 -- LegendTalent.x3 (LegendTalentRepo)
+- `LegendTalents` column 3 -- LegendTalent.unread_column_3 (LegendTalentRepo)
   - `filler`, `filler`, `filler`, `filler`, `filler`, `filler`
-
-### `MTXinfo`
-
-- `MTXinfo` column 4 -- GemShopItem.x1 (GemShopRepo)
-  - `0`, `1`, `2`, `3`, `4`, `5`
 
 ### `MainQuests`
 
-- `MainQuests` column 2 -- MainQuestLine.x3 (MainQuestRepo)
+- `MainQuests` column 2 -- MainQuestLine.blue_marker_from (MainQuestRepo)
 
 ### `MarketExoticInfo`
 
-- `MarketExoticInfo` column 2 -- ExoticMarketUpgrade.x1 (ExoticMarketRepo)
-  - `3`, `5`, `6`, `7`, `9`, `11`
-- `MarketExoticInfo` column 3 -- ExoticMarketUpgrade.x2 (ExoticMarketRepo)
-  - `500`, `600`, `700`, `800`, `6`, `12`
-- `MarketExoticInfo` column 4 -- ExoticMarketUpgrade.x3 (ExoticMarketRepo)
-  - `1`, `1`, `1`, `1`, `1`, `1`
-- `MarketExoticInfo` column 5 -- ExoticMarketUpgrade.x4 (ExoticMarketRepo)
+- `MarketExoticInfo` column 5 -- ExoticMarketUpgrade.unread_column_5 (ExoticMarketUpgradeRepo)
   - `2`, `2`, `2`, `2`, `2`, `2`
 
 ### `NjEQ`
 
-- `NjEQ` column 1 -- NinjaCharm.x1 (NinjaItemRepo), NinjaPristineCharm.x1 (NinjaItemRepo), NinjaGemstone.x1 (NinjaItemRepo), NinjaSymbol.x1 (NinjaItemRepo)
-- `NjEQ` column 3 -- NinjaSymbol.x2 (NinjaItemRepo)
-- `NjEQ` column 4 -- NinjaHandItem.x1 (NinjaItemRepo)
-- `NjEQ` column 5 -- NinjaSymbol.x3 (NinjaItemRepo)
-
-### `Owlz`
-
-- `Owlz` column 6 -- Feather.x4 (FeatherRepo), OwlUpgrade.x2 (OrionUpgradeRepo), OwlUpgrade.x2 (PoppyUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `PetGenes`
-
-- `PetGenes` column 2 -- PetGene.x2 (PetGeneRepo)
-  - `5`, `10`, `12`, `13`, `17`, `15`
+- `NjEQ` column 4 -- SneakingHandItem.equipped_value (SneakingItemRepo)
+- `NjEQ` column 5 -- SneakingSymbol.unread_column_5 (SneakingItemRepo)
 
 ### `ResGridSquares`
 
-- `ResGridSquares` column 2 -- ResearchGridBonus.x1 (ResearchGridBonusRepo)
-  - `1`, `1`, `1`, `1`, `1`, `1`
-- `ResGridSquares` column 3 -- ResearchGridBonus.x2 (ResearchGridBonusRepo)
+- `ResGridSquares` column 3 -- ResearchGridBonus.unread_column_3 (ResearchGridBonusRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `ResGridSquares` column 4 -- ResearchGridBonus.x3 (ResearchGridBonusRepo)
+- `ResGridSquares` column 4 -- ResearchGridBonus.unread_column_4 (ResearchGridBonusRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `ResGridSquares` column 5 -- ResearchGridBonus.x4 (ResearchGridBonusRepo)
-  - `desc`, `desc`, `desc`, `desc`, `desc`, `desc`
-
-### `RoyalResources`
-
-- `RoyalResources` column 0 -- RoyalResource.x1 (RoyalResourceRepo)
-  - `93`, `197`, `327`, `343`, `467`, `395`
-- `RoyalResources` column 1 -- RoyalResource.x2 (RoyalResourceRepo)
-  - `361`, `151`, `115`, `281`, `403`, `198`
-- `RoyalResources` column 2 -- RoyalResource.x3 (RoyalResourceRepo)
-  - `1000000`, `15000`, `1500`, `50000`, `50000`, `30000`
-- `RoyalResources` column 3 -- RoyalResource.x4 (RoyalResourceRepo)
-  - `5`, `3`, `3`, `3`, `5`, `0`
-
-### `SigilDesc`
-
-- `SigilDesc` column 7 -- Sigil.x1 (SigilRepo)
-  - `50000`, `60000`, `70000`, `90000`, `100000`, `130000`
-- `SigilDesc` column 8 -- Sigil.x2 (SigilRepo)
-  - `40`, `40`, `40`, `40`, `1000`, `30`
-- `SigilDesc` column 9 -- Sigil.x3 (SigilRepo)
-  - `250000`, `300000`, `400000`, `500000`, `600000`, `700000`
-- `SigilDesc` column 10 -- Sigil.x4 (SigilRepo)
-  - `100`, `100`, `100`, `100`, `5000`, `50`
-- `SigilDesc` column 11 -- Sigil.x5 (SigilRepo)
-  - `10000000`, `20000000`, `30000000`, `50000000`, `60000000`, `100000000`
-- `SigilDesc` column 12 -- Sigil.x6 (SigilRepo)
-  - `200`, `200`, `200`, `200`, `10000`, `60`
 
 ### `SpelunkUpg`
 
-- `SpelunkUpg` column 5 -- SpelunkingUpgrade.x1 (UpgradeRepo)
+- `SpelunkUpg` column 5 -- SpelunkingUpgrade.unread_column_5 (SpelunkingUpgradeRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
-- `SpelunkUpg` column 9 -- SpelunkingUpgrade.x3 (UpgradeRepo)
+- `SpelunkUpg` column 9 -- SpelunkingUpgrade.max_level_unrounded (SpelunkingUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `Spelunky`
-
-- `Spelunky[3]`, one value per row -- SpelunkingHaul.x1 (HaulRepo)
-  - `2`, `10`, `2`, `1`, `2`, `3`
-- `Spelunky[18]`, comma-separated, value 2 -- BigFishBonus.x0 (BigFishBonusRepo)
-- `Spelunky[18]`, comma-separated, value 3 -- BigFishBonus.x1 (BigFishBonusRepo)
-
-### `StarQuests`
-
-- `StarQuests` column 1 -- Constellation.x1 (ConstellationRepo)
-  - `908`, `827`, `575`, `387`, `296`, `653`
-- `StarQuests` column 4 -- Constellation.x2 (ConstellationRepo)
-  - `99`, `99`, `99`, `99`, `99`, `30`
-- `StarQuests` column 5 -- Constellation.x3 (ConstellationRepo)
-  - `4`, `1`, `4`, `3`, `3`, `1`
-
-### `SteamAchieves`
-
-- `SteamAchieves` column 0 -- SteamAchieveRow.x1 (SteamAchieveRepo)
-  - `1`, `1`, `1`, `20`, `40`, `60`
-- `SteamAchieves` column 1 -- SteamAchieveRow.x2 (SteamAchieveRepo)
-  - `10`, `18`, `25`, `8`, `12`, `16`
-- `SteamAchieves` column 2 -- SteamAchieveRow.x3 (SteamAchieveRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `SteamAchieves` column 3 -- SteamAchieveRow.x4 (SteamAchieveRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `TDtraits`
-
-- `TDtraits` column 1 -- TowerTrait.x1 (TowerTraitRepo)
-  - `25`, `15`, `50`, `15`, `200`, `25`
-- `TDtraits` column 2 -- TowerTrait.x2 (TowerTraitRepo)
-  - `3`, `4`, `4`, `4`, `4`, `0`
-- `TDtraits` column 4 -- TowerTrait.x3 (TowerTraitRepo)
-  - `5`, `25`, `2`, `2`, `20`, `15`
-- `TDtraits` column 5 -- TowerTrait.x4 (TowerTraitRepo)
-  - `5`, `5`, `5`, `5`, `1`, `9`
-
-### `TaskDescriptions`
-
-- `TaskDescriptions` column 2 -- TaskDescription.x1 (TaskDescriptionRepo)
-  - `broken_homes|more_widows|sad_ch…`, `Blank420q`, `Blank420q`, `Bored_Bean|Slime|Carrotman|Giga…`, `Blank420q`, `Blank420q`
-- `TaskDescriptions` column 3 -- TaskDescription.x2 (TaskDescriptionRepo)
-  - `5`, `5`, `5`, `5`, `5`, `5`
-
-### `TaskShopDesc`
-
-- `TaskShopDesc` column 2 -- TaskShopEntry.x1 (TaskShopDescRepo)
-  - `0`, `0`, `0`, `0`, `0`, `1`
-- `TaskShopDesc` column 3 -- TaskShopEntry.x2 (TaskShopDescRepo)
-  - `0`, `0`, `0`, `0`, `0`, `6`
-- `TaskShopDesc` column 4 -- TaskShopEntry.x3 (TaskShopDescRepo)
-  - `0`, `0`, `0`, `0`, `0`, `2`
-- `TaskShopDesc` column 5 -- TaskShopEntry.x4 (TaskShopDescRepo)
-  - `5`, `10`, `12`, `10`, `10`, `5`
-- `TaskShopDesc` column 6 -- TaskShopEntry.x5 (TaskShopDescRepo)
-  - `1`, `1`, `1`, `2`, `1`, `2`
-- `TaskShopDesc` column 9 -- TaskShopEntry.x6 (TaskShopDescRepo)
-  - `B|C|E|F|H|BCEFH`, `Blank420q`, `Blank420q`, `Blank420q`, `Blank420q`, `Shoes|Pants|Torso|Helmet|Pendan…`
-- `TaskShopDesc` column 11 -- TaskShopEntry.x7 (TaskShopDescRepo)
-  - `0`, `2`, `4`, `5`, `7`, `0`
 
 ### `TerritoryINF`
 
-- `TerritoryINF` column 20 -- InfiniteTerritory.x1 (InfiniteTerritoryRepo)
+- `TerritoryINF` column 20 -- BreedingInfiniteTerritory.unread_column_20 (BreedingInfiniteTerritoryRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `Titans`
 
-- `Titans` column 5 -- Titan.x5 (TitanRepo)
+- `Titans` column 5 -- CompassTitan.unused_resistance_1 (CompassTitanRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
-- `Titans` column 6 -- Titan.x6 (TitanRepo)
+- `Titans` column 6 -- CompassTitan.unused_resistance_2 (CompassTitanRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
-- `Titans` column 7 -- Titan.x7 (TitanRepo)
+- `Titans` column 7 -- CompassTitan.unused_resistance_3 (CompassTitanRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
-- `Titans` column 8 -- Titan.x8 (TitanRepo)
+- `Titans` column 8 -- CompassTitan.unused_resistance_4 (CompassTitanRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
 
 ### `TrappingInfo`
 
-- `TrappingInfo` column 1 -- Critter.x1 (CritterRepo)
-  - `1`, `2`, `6`, `8`, `8`, `1`
-- `TrappingInfo` column 3 -- Critter.x2 (CritterRepo)
+- `TrappingInfo` column 3 -- TrappingCritter.unread_column_3 (TrappingCritterRepo)
   - `8`, `8`, `7`, `10`, `9`, `8`
-
-### `WorshipBASEinfos`
-
-- `WorshipBASEinfos` column 0 -- WorshipTotem.x1 (WorshipRepo)
-  - `3`, `5`, `9`, `15`, `30`, `55`
-- `WorshipBASEinfos` column 1 -- WorshipTotem.x2 (WorshipRepo)
-  - `130`, `70`, `40`, `190`, `300`, `45`
-- `WorshipBASEinfos` column 3 -- WorshipTotem.x3 (WorshipRepo)
-  - `0`, `21`, `38`, `56`, `74`, `91`
-- `WorshipBASEinfos` column 4 -- WorshipTotem.x4 (WorshipRepo)
-  - `170`, `42`, `655`, `42`, `2`, `158`
-- `WorshipBASEinfos` column 5 -- WorshipTotem.x5 (WorshipRepo)
-  - `570`, `357`, `200`, `357`, `493`, `362`
-- `WorshipBASEinfos` column 6 -- WorshipTotem.x6 (WorshipRepo)
-  - `25`, `40`, `60`, `90`, `120`, `250`
-- `WorshipBASEinfos` column 7 -- WorshipTotem.x7 (WorshipRepo)
-  - `60`, `250`, `1000`, `3000`, `8000`, `20000`
-- `WorshipBASEinfos` column 8 -- WorshipTotem.x8 (WorshipRepo)
-  - `1`, `10`, `30`, `40`, `50`, `60`
 
 ### Not asked about
 
-**10** more placeholder fields sit on **3** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
+**3** more placeholder fields sit on **2** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
 
-- `ChapterBonus`: x3, x5, x6
-- `PostOfficeExtra`: x1, x2, x3, x4, x5
 - `Scaling`: x1, x2
+- `SpelunkingChapterBonus`: unread_column_7

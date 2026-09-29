@@ -12,7 +12,9 @@ class BreedingGene(Model):
 
     name: DisplayText = column(0)
     ability_type: AbilityType = column(1)
-    x2: Numeric = column(2)
+    #: Seconds the gene's ability charges for at the base fill rate: the meter fills by
+    #: 1/60 of the fill rate a frame and the ability fires once it reaches this.
+    ability_cooldown: Numeric = column(2)
     lower_letter: str = column(3)
     upper_letter: str = column(4)
     description: DisplayText = column(5)

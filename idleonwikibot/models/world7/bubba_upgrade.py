@@ -10,12 +10,15 @@ class BubbaUpgrade(Model):
     """One row of the game's BubbaUpg data."""
 
     name: DisplayText = column(0)
-    x0: Numeric = column(1)
+    #: The cost formula's last factor: `(...) * this`.
+    cost_multiplier: Numeric = column(1)
     cost_exponent: Numeric = column(2)
     bonus: Count = column(3)
     max_level: Count = column(4)
-    x2: Count = column(5)
-    x3: Count = column(6)
+    #: Unread: nothing in the game reads column 5, which is `0` in all 28 rows.
+    unread_column_5: Count = column(5, asked=True)
+    #: Unread: nothing in the game reads column 6, which is `0` in all 28 rows.
+    unread_column_6: Count = column(6, asked=True)
     description: DisplayText = column(7)
 
     class Meta:

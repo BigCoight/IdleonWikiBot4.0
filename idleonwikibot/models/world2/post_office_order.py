@@ -29,23 +29,30 @@ class PostOfficePart(Model):
 class PostOfficeExtra(Model):
     """The one row in each box's reward group that is five wide, not three.
 
-    Not a reward line -- it has two values too many and its first is always 1.
-    Nothing in the bundle says what it is, so the five values keep neutral names
-    and are asked about as columns of
-    `PostOfficePossibleOrders`.
+    Not a reward line: it is the box's pacing. The game reads it when a box
+    changes order -- how many of the orders and rewards are on offer, and how
+    many deliveries widen each -- and when an order completes.
     """
 
-    x1: Numeric = at(0)
-    x2: Numeric = at(1)
-    x3: Numeric = at(2)
-    x4: Numeric = at(3)
-    x5: Numeric = at(4)
+    #: Delivery boxes a completed order adds.
+    boxes_per_order: Numeric = at(0)
+    #: How many of the box's orders are on offer at first.
+    starting_orders: Numeric = at(1)
+    #: How many of the box's rewards are on offer at first.
+    starting_rewards: Numeric = at(2)
+    #: Deliveries it takes to put one more order on offer.
+    deliveries_per_order: Numeric = at(3)
+    #: Half the deliveries it takes to put one more reward on offer.
+    deliveries_per_reward: Numeric = at(4)
 
     class Meta:
         width = 5
 
     def render(self) -> str:
-        return f"{self.x1}, {self.x2}, {self.x3}, {self.x4}, {self.x5}"
+        return (
+            f"{self.boxes_per_order}, {self.starting_orders}, {self.starting_rewards}, "
+            f"{self.deliveries_per_order}, {self.deliveries_per_reward}"
+        )
 
 
 class PostOfficeOrder(Model):

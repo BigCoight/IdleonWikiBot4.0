@@ -23,7 +23,9 @@ class OrionFeather(Model):
     feather_requirement: DisplayText = column(3)
     bonus1: DisplayText = column(4)
     bonus2: DisplayText = column(5)
-    x4: Numeric | None = column(6, default=None)
+    #: What each level adds: Poppy's panel writes `level * this` where the description
+    #: has `{`. Orion's rows hold `0`.
+    bonus_per_level: Numeric | None = column(6, default=None)
 
     class Meta:
         width = 7

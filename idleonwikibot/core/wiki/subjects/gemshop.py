@@ -83,7 +83,7 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "maxPurchases": _limit(one.max_purchases),
                 "quantity": one.quantity,
                 "costIncrement": whole(one.cost_increment),
-                "no": whole(one.x1),
+                "no": whole(one.purchase_index),
             }
         )
     return rows

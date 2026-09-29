@@ -18,8 +18,10 @@ class BigFishBonus(Model):
 
     name: DisplayText = column(0)
     description: DisplayText = column(1)
-    x0: Numeric = column(2)
-    x1: Numeric = column(3)
+    #: The bonus approaches this: `level / (100 + level) * this`.
+    max_bonus: Numeric = column(2)
+    #: `BigFishCost = 1.15 ** level * 10.01 ** this`.
+    cost_exponent: Numeric = column(3)
 
     class Meta:
         width = 5

@@ -21,10 +21,8 @@ class SpelunkingHaul(Model):
     into a hex code: nothing here knows what a page wants, and the three numbers
     are what the bundle holds.
 
-    ``x1`` keeps a neutral name. It is 1 on seven of the twelve and 2, 3, 4 or
-    10 on the rest, which is the shape of a weight or a tier, and **nothing
-    states which** -- no rule reads it under a name and the wiki has never
-    published it. A guessed label here would be read as a fact.
+    :attr:`uses_per_run` is read by the rack the player fills before a run,
+    indexed by the item chosen for a slot, exactly as the colour is.
     """
 
     #: Which drop this is, from 1. The identity, since the game gives the slot
@@ -33,9 +31,9 @@ class SpelunkingHaul(Model):
     name: DisplayText
     #: The three numbers the game draws this drop's text in, comma-separated.
     colour: DisplayText
-    #: Position 0 of its own entry, which is a plain list of one value per
-    #: drop rather than a row. `SpelunkingHaulRepo.row_path` names the entry.
-    x1: Numeric = at(0)
+    #: How many times this can be used in one run: a rack slot holding it
+    #: starts with this many and spends one per use.
+    uses_per_run: Numeric = at(0)
 
     class Meta:
         match_on = "name"

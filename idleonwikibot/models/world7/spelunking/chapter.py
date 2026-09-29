@@ -22,13 +22,17 @@ class SpelunkingChapterBonus(Model):
     #: row. One of them is now named -- the wiki's table says what it is -- and
     #: the others stay as they are until something says what they are.
     scaling: Scaling | None = held(x1=1, x2=2, func=3)
-    x3: Numeric = at(4)
+    #: `1` when the bonus is multiplied by the artifact bonus that boosts chapter
+    #: bonuses.
+    artifact_boosted: Numeric = at(4)
     #: How many pages of the chapter this bonus needs. The wiki's own table
     #: prints it as *Required pages*, and agrees with this column on all
     #: twenty bonuses it lists.
     required_pages: Numeric = at(5)
-    x5: Numeric = at(6)
-    x6: Numeric = at(7)
+    #: The hue of the sparkles drawn when the bonus is bought.
+    particle_hue: Numeric = at(6)
+    #: Unread: nothing in the game reads column 7, which is `0`.
+    unread_column_7: Numeric = at(7, asked=True)
 
     class Meta:
         width = 8

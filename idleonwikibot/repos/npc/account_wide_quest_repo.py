@@ -13,7 +13,7 @@ class AccountWideQuestRepo(Repository[AccountWideQuest]):
 
     The key reads like a quest's internal name and is not one: it counts the
     NPC's quests, where the internal name counts differently again. `NpcRepo`
-    joins on the `npc` and `x1` columns instead -- the NPC and the dialogue
+    joins on the `npc` and `quest_index` columns instead -- the NPC and the dialogue
     index -- which reaches a carried quest for all 96 rows.
     """
 

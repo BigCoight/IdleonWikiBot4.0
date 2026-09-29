@@ -21,9 +21,12 @@ class TrappingCritter(Model):
     """
 
     map_index: Count = at(0)
-    x1: Numeric = at(1)
+    #: The spot on the map a trap is set: the player must stand on `map_index` at this
+    #: node.
+    map_node: Numeric = at(1)
     internal_name: str = at(2)
-    x2: Numeric = at(3)
+    #: Unread: nothing in the game reads column 3, which varies between 7 and 10.
+    unread_column_3: Numeric = at(3, asked=True)
     #: Trapping efficiency needed for the bonus.
     efficiency_for_bonus: Count = at(4)
     base_exp: Count = at(5)

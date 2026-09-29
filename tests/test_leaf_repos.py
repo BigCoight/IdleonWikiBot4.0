@@ -78,7 +78,7 @@ class TestColumnsAreInherited:
         assert TesseractUpgrade.columns["cost_type"] == 3
         assert ArmoryUpgrade.columns["cost_type"] == 3
         assert VaultUpgrade.columns["filler_1"] == 3
-        assert GrimoireUpgrade.columns["x1"] == 3
+        assert GrimoireUpgrade.columns["cost_type"] == 3
 
     def test_the_tooltip_marker_is_not_part_of_the_name(
         self, build: BuildVersion

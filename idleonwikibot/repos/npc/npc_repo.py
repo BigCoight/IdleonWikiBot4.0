@@ -268,7 +268,7 @@ class NpcRepo(Repository[Npc]):
         wide: set[tuple[str, int]] = set()
         if self.account_wide.sections_present():
             wide = {
-                (str(row.npc), int(row.x1)) for _key, row in self.account_wide.items()
+                (str(row.npc), int(row.quest_index)) for _key, row in self.account_wide.items()
             }
         story: set[tuple[str, int]] = set()
         if self.main_quests.sections_present():

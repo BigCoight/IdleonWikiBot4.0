@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import Model, held
 from idleonwikibot.models.base import column as at
-from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
+from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.types import Count, DisplayText
 
 
 class GameClass(Model):
@@ -23,18 +24,18 @@ class GameClass(Model):
     name: DisplayText
 
     #: What every character gains when one of this class exists in the family.
-    #: The seven columns below are `ClassFamilyBonuses`; the two after them come
-    #: from other tables and have no column here.
+    #: The seven columns of `ClassFamilyBonuses` are this and the two curves
+    #: below; the fields after them come from other tables.
     family_bonus: DisplayText = at(0)
-    #: Numeric on the classes that have a family bonus and the game's blank `_`
-    #: on the ones that do not, so `None` says which.
-    x1: MaybeNumeric = at(1)
-    x2: MaybeNumeric = at(2)
-    #: `add`, `txt` and friends -- the game's word for how the bonus scales.
-    family_scaling: DisplayText = at(3)
-    x3: DisplayText = at(4)
-    x4: DisplayText = at(5)
-    x5: DisplayText = at(6)
+    #: How the bonus grows with the family's level: the game fills the `{` of
+    #: `family_bonus` with `FormatBonuses(level, func, x1, x2)` over columns 3,
+    #: 1 and 2. A class with no family bonus has the game's blank `_` for both
+    #: arguments.
+    family_scaling: Scaling | None = held(x1=1, x2=2, func=3)
+    #: The second curve, which fills the `}` of `family_bonus` the same way
+    #: from columns 6, 4 and 5. It is `txt` with blank arguments on every class
+    #: today.
+    second_family_scaling: Scaling | None = held(x1=4, x2=5, func=6)
 
     #: The account-wide bonus and the level at which it arrives.
     account_bonus: DisplayText = ""

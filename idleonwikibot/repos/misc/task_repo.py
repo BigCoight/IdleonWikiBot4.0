@@ -44,14 +44,14 @@ class TaskRepo(Repository[Task]):
                 group=group,
                 name=row[NAME],
                 description=row[DESCRIPTION],
-                x1=row[EXTRA],
-                x2=row[NUMBER],
+                level_text=row[EXTRA],
+                points_base=row[NUMBER],
                 second_line=row[SECOND_LINE],
                 thresholds=list(row[SECOND_LINE + 1 :]),
             )
         if len(row) == FULL_WIDTH - 1:
             # `Achievement_Hunter` has no third column. Reading the row as if it
-            # did would put its threshold count in `x1` and its second line in a
+            # did would put its threshold count in `level_text` and its second line in a
             # number field -- plausible-looking values in the wrong places.
             self.version.problem(
                 f"TaskDescriptions[{group}] row {position} ({row[NAME]!r}) is "
@@ -62,8 +62,8 @@ class TaskRepo(Repository[Task]):
                 group=group,
                 name=row[NAME],
                 description=row[DESCRIPTION],
-                x1="",
-                x2=row[EXTRA],
+                level_text="",
+                points_base=row[EXTRA],
                 second_line=row[NUMBER],
                 thresholds=list(row[SECOND_LINE:]),
             )

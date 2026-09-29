@@ -150,7 +150,7 @@ class TestPostOffice:
         )
         box = PostOfficeOrderRepo.load(version).require("Simple Shippin")
         assert box.extra is not None
-        assert (box.extra.x2, box.extra.x5) == (14, 10)
+        assert (box.extra.starting_orders, box.extra.deliveries_per_reward) == (14, 10)
         assert [part.item for part in box.rewards] == ["StoneA1"]
 
 
@@ -166,8 +166,8 @@ class TestTaskDescriptions:
         short = ["Short", "Desc", "5", "line2"] + [str(n) for n in range(10)]
         version = build(TaskDescriptions=[[full, short]])
         entry = TaskRepo.load(version).require("Short")
-        assert entry.x1 == ""
-        assert entry.x2 == 5
+        assert entry.level_text == ""
+        assert entry.points_base == 5
         assert str(entry.second_line) == "line2"
         assert len(entry.thresholds) == 10
         assert any("14 wide" in problem for problem in version.warnings)

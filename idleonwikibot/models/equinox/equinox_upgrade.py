@@ -11,8 +11,10 @@ class EquinoxUpgrade(Model):
 
     name: DisplayText = column(0)
     upgrade: DisplayText = column(1)
-    x1: Count = column(2)
-    x2: MaybeNumeric = column(3)
+    #: `UpgMaxLV` is this plus the cloud and other bonuses to it.
+    max_level: Count = column(2)
+    #: What each level adds: written as `level * this` where the description has `}`.
+    bonus_per_level: MaybeNumeric = column(3)
 
     class Meta:
         width = 4

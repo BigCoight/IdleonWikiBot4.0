@@ -92,15 +92,17 @@ class SneakingHandItem(SneakingItem):
     hand_kind: Count = column(1)
     #: What the stat is worth before levelling.
     base_value: Numeric = column(3)
-    #: Read by nothing in the deciphered logic. ``0`` or ``1``.
-    x1: str = column(4)
+    #: Copied into the equipped actor's own state when the item is put on; what that
+    #: state is for is not settled.
+    equipped_value: str = column(4, asked=True)
 
 
 class SneakingCharm(SneakingItem):
     """A charm: a base value, and a per-level term the stat rule adds to it."""
 
-    #: Read by nothing in the deciphered logic.
-    x1: str = column(1)
+    #: The charm's own number, the one in its key (`NjTr{n}`); bonuses are gathered by
+    #: it.
+    charm_number: str = column(1)
     base_value: Numeric = column(3)
     #: The bonus, as the game words it.
     bonus: DisplayText = column(4)
@@ -116,8 +118,8 @@ class SneakingPristineCharm(SneakingItem):
     and there is nothing for a growth column to hold.
     """
 
-    #: Read by nothing in the deciphered logic.
-    x1: str = column(1)
+    #: The charm's own number, the one in its key (`NjTrP{n}`).
+    charm_number: str = column(1)
     bonus_value: Numeric = column(3)
     #: The same sentence on every pristine charm: how to collect it.
     description: DisplayText = column(4)
@@ -128,8 +130,8 @@ class SneakingPristineCharm(SneakingItem):
 class SneakingGemstone(SneakingItem):
     """A gemstone, whose bonus rises towards a ceiling with the count owned."""
 
-    #: Read by nothing in the deciphered logic.
-    x1: str = column(1)
+    #: The hue of the sparkles drawn when the gemstone is used.
+    particle_hue: str = column(1)
     base_value: Numeric = column(3)
     description: DisplayText = column(4)
     #: The most levelling can add, approached as ``value * n / (1000 + n)``.
@@ -139,16 +141,20 @@ class SneakingGemstone(SneakingItem):
 class SneakingSymbol(SneakingItem):
     """A symbol, which upgrades the charm slot it sits in.
 
-    **Nothing in the deciphered logic reads its columns**, so both numbers keep
-    their neutral names. The charms' shape would fit them, and fitting is not
+    Its columns are named from the code that boosts a slot, not from the
+    charms' shape: the charms' shape would fit them, and fitting is not
     evidence.
     """
 
-    #: Read by nothing in the deciphered logic.
-    x1: str = column(1)
-    x2: str = column(3)
+    #: The hue of the sparkles drawn when the symbol is used.
+    particle_hue: str = column(1)
+    #: Boosting a slot succeeds when a random number is below `SneakSymbolChanceBase`
+    #: times this.
+    chance_multiplier: str = column(3)
     description: DisplayText = column(4)
-    x3: str = column(5)
+    #: Unread: nothing in the game reads column 5 of a symbol, which is `1` on all
+    #: three.
+    unread_column_5: str = column(5, asked=True)
 
 
 #: Which model each kind builds. A kind with no entry is a kind the game has

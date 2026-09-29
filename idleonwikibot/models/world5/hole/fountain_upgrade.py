@@ -34,9 +34,8 @@ class FountainUpgrade(Model):
     #: ``-1`` where nothing does.
     unlocked_by: Count = column(1)
 
-    #: Two comma-separated numbers, unique to every row. Nothing in the bundle
-    #: reads it, so it is carried under a neutral name rather than a guessed one.
-    x1: str = column(2)
+    #: Where the upgrade's icon is drawn and clicked, as `x,y`.
+    position: str = column(2)
 
     #: Which currency pays for it: the cost is taken from
     #: ``save.Holes[9][30 + this]``.

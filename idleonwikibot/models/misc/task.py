@@ -21,10 +21,12 @@ class Task(Model):
 
     name: DisplayText = at(0)
     description: DisplayText = at(1)
-    #: `Blank420q` on most rows, and a `|`-separated list of joke nouns on the
-    #: rest. Nothing says what it is for.
-    x1: DisplayText = at(2)
-    x2: Numeric = at(3)
+    #: `|`-separated words, one per level, written where the description has `}`.
+    #: `Blank420q` is none.
+    level_text: DisplayText = at(2)
+    #: Completing the task adds `floor(this + (world + 1) * level)` to the account's
+    #: task points (`Tasks[4][0]`).
+    points_base: Numeric = at(3)
     #: A second line of text, itself `|`-packed.
     second_line: DisplayText = at(4)
     #: The thresholds the task steps through, in order. A task with fewer steps

@@ -28,11 +28,11 @@ class Companion(Model):
     `Abacus Frog` and `Bin Goosey` as having no shipped name.
 
     **The row is twelve columns wide and this once declared eight**, so the
-    second bonus went unread on all 175 companions. Nothing in the deciphered
-    logic reads `CompanionDB` at all, so :attr:`desc2` and :attr:`bonus2` are
-    named from what they hold: a second sentence beside the first, and a second
-    number beside the first number. The two between them are the unnamed pair
-    that parallels ``x4`` and ``x5``, and they keep neutral names.
+    second bonus went unread on all 175 companions. No rule the logic export
+    deciphers reads `CompanionDB`, so :attr:`desc2` and :attr:`bonus2` are named
+    from what they hold: a second sentence beside the first, and a second
+    number beside the first number. Columns 3 to 5 are read by the screens that
+    draw a companion, as the offsets its sprite is drawn at.
 
     **Four of the twelve arrived with 1.20.** `CompanionDB` is eight columns in
     1.19 and twelve in 1.20 -- the upgraded copy, what it costs, and what it
@@ -44,9 +44,12 @@ class Companion(Model):
     id: str = column(0)
     desc: DisplayText = column(1)
     bonus: Numeric = column(2)
-    x1: Count = column(3)
-    x2: Count = column(4)
-    x3: Count = column(5)
+    #: How far down the companion's sprite is drawn from its anchor.
+    sprite_offset_y: Count = column(3)
+    #: How far down the sprite is drawn when shown enlarged three times.
+    large_sprite_offset_y: Count = column(4)
+    #: How far across the companion's sprite is drawn from its anchor.
+    sprite_offset_x: Count = column(5)
     #: What recycling a spare copy returns, in Pet Crystals. Confirmed against
     #: the wiki's own table -- 2000 for King Doot, 450 for Rift Slug, 150 for
     #: Dedotated Ram and Crystal Custard -- and it falls with the rarity band,

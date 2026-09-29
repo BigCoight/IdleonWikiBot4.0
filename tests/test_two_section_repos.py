@@ -98,7 +98,7 @@ class TestIslands:
             IslandInfobox=[[0, 0, 0]],
             SailingMapPaths=[[[195, 111]]],
         )
-        assert SailingIslandRepo.load(version).require("Safari Island").x1 == "4.6.3"
+        assert SailingIslandRepo.load(version).require("Safari Island").clouds_revealed == "4.6.3"
 
 
     def test_the_map_centre_and_the_dock_come_from_the_other_two_sections(

@@ -162,7 +162,7 @@ the extractor to reach it."""
 ItemRepo = """Decision 56 ports it as a real repository. It will build without \
 `notes` and without the wiki `itemSet`: both come from repositories decision 3 \
 drops. The absence is recorded on the row, not filled with a blank."""
-ItemSourceRepo = """The largest port on the list: 347 lines and 16 dependencies, not \
+SourceRepo = """The largest port on the list: 347 lines and 16 dependencies, not \
 the eight the brief first claimed. Late work whatever else is done first."""
 SpecificItemRepo = """Decision 57 keeps all 20 `typeGen` subtypes, one model per \
 file, as a discriminated union."""

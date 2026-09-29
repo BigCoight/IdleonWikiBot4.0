@@ -45,7 +45,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import ASKED_KEY, Model
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.registry import all_repositories
 
@@ -181,8 +181,20 @@ class SectionColumns:
 
 
 def _model_placeholders(model: type[Model]) -> list[str]:
-    """The placeholder-named fields declared directly on a model."""
-    return [name for name in model.model_fields if PLACEHOLDER.fullmatch(name)]
+    """The fields declared directly on a model whose column is asked about.
+
+    Two kinds: a field still named for its position, and a field the model marks
+    ``asked`` -- named, but with nothing the game does settling what it is.
+    """
+    return [
+        name
+        for name, field in model.model_fields.items()
+        if PLACEHOLDER.fullmatch(name) or _asked(field.json_schema_extra)
+    ]
+
+
+def _asked(extra: Any) -> bool:
+    return isinstance(extra, dict) and bool(extra.get(ASKED_KEY))
 
 
 def _every_model() -> list[type[Model]]:

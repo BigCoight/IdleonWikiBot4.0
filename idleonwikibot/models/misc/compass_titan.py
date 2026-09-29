@@ -11,12 +11,11 @@ class CompassTitan(Model):
 
 Row, thirteen columns wide. The developer's own notes name nine of them.
 
-    **Columns 5 to 8 stay unnamed, and the author is why.** Their note against
-    those four reads *"none of these were used, they were gonna be for elemental
-    resistence"*, and then *"huh i guess i went with something else, i thought
-    they had elemental resistence"*. That is the author not remembering, which
-    is not the same as the author answering -- and the measurement here agrees
-    with the first half and settles nothing: all four are `1` on all 35 rows.
+    **Columns 5 to 8 are named for what they were meant to be.** The author's
+    note against those four reads *"none of these were used, they were gonna be
+    for elemental resistence"*. The game agrees that they are unused: nothing
+    reads them, and all four are `1` on all 35 rows. Which element each was
+    for is not said, so they are numbered in row order.
     """
 
     monster: DisplayText = column(0)
@@ -28,10 +27,14 @@ Row, thirteen columns wide. The developer's own notes name nine of them.
     node: Count = column(3)
     #: The developer's notes: `Xpos`.
     x_position: Count = column(4)
-    x5: Count = column(5)
-    x6: Count = column(6)
-    x7: Count = column(7)
-    x8: Count = column(8)
+    #: Unused: nothing in the game reads column 5, which is `1` on all 35 rows.
+    unused_resistance_1: Count = column(5, asked=True)
+    #: Unused: nothing in the game reads column 6, which is `1` on all 35 rows.
+    unused_resistance_2: Count = column(6, asked=True)
+    #: Unused: nothing in the game reads column 7, which is `1` on all 35 rows.
+    unused_resistance_3: Count = column(7, asked=True)
+    #: Unused: nothing in the game reads column 8, which is `1` on all 35 rows.
+    unused_resistance_4: Count = column(8, asked=True)
     #: The developer's notes: `Attack type`. `0` on all 35 rows.
     attack_type: Count = column(9)
     #: The developer's notes: `Attack DMG`.

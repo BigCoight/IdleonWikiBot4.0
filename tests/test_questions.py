@@ -14,7 +14,10 @@ from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.tools.reports import question_finders as finders
 from idleonwikibot.core.tools.reports import question_renderers as renderers
 from idleonwikibot.core.tools.reports import questions
+from idleonwikibot.core.tools.reports import unnamed_columns as sweep
 from idleonwikibot.core.tools.reports.unnamed_columns import (
+    FieldSite,
+    UnnamedColumn,
     field_sites,
     nested_placeholders,
     unnamed_columns,
@@ -285,13 +288,28 @@ def test_every_placeholder_field_says_which_column_it_reads() -> None:
     assert field_sites()
 
 
-def test_one_column_read_twice_is_one_question(tmp_path: Path) -> None:
-    # `Owlz` is read by Feather and by OwlUpgrade, and their placeholder fields
-    # sit on the same columns. Asked per field that is the same question twice
-    # over; the developer should see it once.
-    #
-    # Column 6 rather than column 1: the developer's notes name six things
-    # against a row seven wide, so 1 has an answer now and 6 is what is left.
+def _asked(monkeypatch: pytest.MonkeyPatch, *sites: FieldSite) -> None:
+    """The sweep's fields, as a test wants them.
+
+    Built by hand rather than taken from the tree: a column leaving this report
+    because it was named is what the report is for, so a test anchored to one
+    the tree still asks about would need a new anchor every time.
+    """
+    monkeypatch.setattr(sweep, "field_sites", lambda: list(sites))
+
+
+def _site(section: str, column: int, model: str = "M", name: str = "x1") -> FieldSite:
+    return FieldSite(repo=f"{model}Repo", model=model, name=name, section=section,
+                     column=column, row_path=None)
+
+
+def test_one_column_read_twice_is_one_question(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Two models reading the same column of one section -- `Owlz` column 6 was,
+    # for Feather and for OwlUpgrade -- is one question. Asked per field it is
+    # the same question twice over; the developer should see it once.
+    _asked(monkeypatch, _site("Owlz", 6, "Feather"), _site("Owlz", 6, "OwlUpgrade"))
     columns = unnamed_columns("nonexistent", tmp_path)
     owlz = next(one for one in columns if one.section == "Owlz")
     shared = next(one for one in owlz.columns if one.column == 6)
@@ -300,19 +318,12 @@ def test_one_column_read_twice_is_one_question(tmp_path: Path) -> None:
 
 
 def test_a_column_reached_through_a_row_path_is_not_called_a_column() -> None:
-    # BigFishBonusRepo's rows are the comma-separated pieces of `Spelunky[18]`,
-    # so `Spelunky` column 2 names a column that section has not got.
-    #
-    # Found by index once, which broke the day a second repository read the same
-    # section: the shape being tested is the address, so the address is what it
-    # is looked up by.
-    columns = unnamed_columns("nonexistent", Path("no-such-tree"))
-    spelunky = next(one for one in columns if one.section == "Spelunky")
-    delimited = next(
-        one for one in spelunky.columns if "comma-separated" in one.address
-    )
-    assert delimited.address.startswith("`Spelunky[18]`, comma-separated,")
-    assert "value" in delimited.address
+    # A repository whose rows are the separated pieces of one entry --
+    # `HolesInfo[67]`, split on `|` -- addresses a value of that entry, and
+    # `HolesInfo` column 2 would name a column that section has not got.
+    column = UnnamedColumn(section="HolesInfo", column=2, row_path=(67, "|"))
+    assert column.address.startswith("`HolesInfo[67]`, `|`-separated,")
+    assert "value" in column.address
 
 
 def test_a_row_taking_one_value_from_a_list_has_no_column_to_number() -> None:
@@ -320,17 +331,13 @@ def test_a_row_taking_one_value_from_a_list_has_no_column_to_number() -> None:
     # numbers and the colours -- so no entry holds a row. "column 0" of a list
     # of twelve numbers is a number that means nothing to whoever is asked, so
     # the address stops at the entry.
-    columns = unnamed_columns("nonexistent", Path("no-such-tree"))
-    spelunky = next(one for one in columns if one.section == "Spelunky")
-    listed = next(
-        one for one in spelunky.columns if "one value per row" in one.address
-    )
+    listed = UnnamedColumn(section="Spelunky", column=0, row_path=(3, ""))
     assert listed.address == "`Spelunky[3]`, one value per row"
     assert "column" not in listed.address
 
 
 def test_a_grouping_level_is_unwrapped_before_a_column_is_sampled(
-    project: Path,
+    project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # `TaskDescriptions` is a list of task groups, each a list of tasks.
     # Sampling the outer level would show a whole group where a value belongs.
@@ -339,8 +346,9 @@ def test_a_grouping_level_is_unwrapped_before_a_column_is_sampled(
     # `CardStuff` was the first, until the wiki's own `InfoCard` settled what a
     # card's two numbers are; `SpelunkRocks` was the second, until the wiki's
     # own headings named five of its columns and the developer's notes named the
-    # sixth. A section leaving this report is what the report is for, so a test
-    # anchored to one will keep needing a new one.
+    # sixth. A section leaving this report is what the report is for, so the
+    # column asked about is declared here rather than found in the tree.
+    _asked(monkeypatch, _site("TaskDescriptions", 2))
     write_section(project, "TaskDescriptions", [[["0", "1", "2", "3"]]])
     columns = unnamed_columns("1.19", project / "sections")
     tasks = next(one for one in columns if one.section == "TaskDescriptions")
@@ -371,7 +379,7 @@ def test_models_no_repository_declares_are_counted_not_asked_about() -> None:
     # but neither is one column of a section's rows. Counting them keeps them
     # visible without inventing an address for them.
     nested = nested_placeholders()
-    assert "PostOfficeExtra" in nested
+    assert "SpelunkingChapterBonus" in nested
     assert all(name not in {site.model for site in field_sites()} for name in nested)
 
 
@@ -384,14 +392,13 @@ def test_the_stamp_is_no_longer_one_of_them() -> None:
 
 
 def test_a_column_holding_one_value_throughout_says_so_in_the_public_question(
-    project: Path,
+    project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # Told that a position is `0` in all 63 rows, the person who wrote the table
     # answers "reserved" or "left over" in a word. Asked what it holds, they have
     # to go and look. The two are different questions and only one of them is
     # answerable quickly.
-    # `TaskDescriptions` columns 2 and 3 are the ones still unnamed, so the
-    # constant is written at position 2.
+    _asked(monkeypatch, _site("TaskDescriptions", 2))
     write_section(
         project,
         "TaskDescriptions",
@@ -484,7 +491,7 @@ def test_the_unnamed_row_question_names_the_table_not_the_repository() -> None:
 
 
 def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
-    project: Path,
+    project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # The two documents are written for two different readers. The person the
     # public one is for wrote these tables, so naming a table and pointing at a
@@ -497,6 +504,7 @@ def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
     # sample: it changes the question rather than illustrating it. This fixture
     # writes a single row, where nothing is constant in any useful sense, so no
     # such value reaches the public document here.
+    _asked(monkeypatch, _site("TaskDescriptions", 2))
     write_section(project, "TaskDescriptions", [[["0", "1", "2", "3"]]])
     columns = unnamed_columns("1.19", project / "sections")
     sampled = [
