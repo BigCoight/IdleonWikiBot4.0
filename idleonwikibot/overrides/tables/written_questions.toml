@@ -404,3 +404,102 @@ end at w7b6: w7b7 and w7b8 have an id and no opponent. The opponents
 SummonEnemies names for World 7 are w7a1 to w7a12 and w7b1 to w7b6, eighteen
 in all, of which w7b5 and w7b6 fall after the 18th fight."""
 underived = "which opponent the game means where its list names one it has not written is a design question, not in the bundle"
+
+[[question]]
+about = "HolesInfo"
+ask = "What were HolesInfo entries 5 to 19, 43 and 74 for, given that nothing in the game reads them?"
+known = """Entries 5, 6 and 7 are copies of entries 2, 3 and 4, the positions the
+Caverns' cosmic screen draws at. Entries 8 to 19 are twelve short lists of
+small numbers (`12,21`; `12,11,12,32`; `12,2,12,21`), four of each length 2, 4,
+6 and 8. Entry 43 is the single word `lol`; entry 74 is 44 numbers like entries
+72 and 73, which a minigame shuffles, but no code reads 74."""
+underived = "the entries are read nowhere, so no rule or function names them, and whether they are leftovers or waiting for content is not in the bundle"
+
+[[question]]
+about = "RANDOlist"
+ask = "What are RANDOlist entries 39, 52, 56 and 97 for, given that nothing in the game reads them?"
+known = """Entry 39 is `DungCredits1, DungCredits2`, the same as entry 28, which the
+inventory reads to use a stack whole. Entry 52 is twelve map numbers
+(`1, 16, 28, 51`). Entry 56 is 61 small numbers (`0, 2, 7, 0`). Entry 97 is
+nine durations (`9999999, 172800, 86400, 57600`), whole days and parts of days
+in seconds."""
+underived = "the entries are read nowhere, so no rule or function names them, and whether they are leftovers is not in the bundle"
+
+[[question]]
+about = "Research[31], NinjaInfo[0], Spelunky[1]"
+ask = "Are Research entry 31, NinjaInfo entry 0 and Spelunky entry 1 placeholders, given that nothing in the game reads them?"
+known = """`Research[31]` is the single word `lol`. `NinjaInfo[0]` is twelve zeroes.
+`Spelunky[1]` is twelve copies of `Name0`."""
+underived = "the entries are read nowhere, so no rule or function names them"
+
+[[question]]
+about = "RandoListo2[8], RandoListo2[9], RandoListo2[10]"
+ask = "What is the system called whose six flavours are SALTY, SPICY, SWEET, SMOKY, SOUR and SAVORY, and whose save attribute is CookMaster?"
+known = """`RandoListo2[9]` names the six flavours, drawn beside `CookMaster[2][i]`.
+`Summoning2("BonusAmountcook", t)` is `RandoListo2[8][t] * CookMaster[2][t]`,
+so entry 8 (`200, 1, 30, 10, 2, 20`) is each flavour's bonus per level.
+Entry 10 holds twelve glyphs drawn on the same screen. The flavours are not the
+Cooking skill's spices, which are a different list."""
+underived = "a system's name as players know it is not in the bundle; the code calls the save attribute CookMaster and nothing else names the screen"
+
+[[question]]
+about = "WorshipNODESnETC"
+ask = "In each Worship trial's path, what does a node flagged 0 in WorshipNODESnETC's second list do, where a node flagged 1 makes the enemy walk to the node's far end?"
+known = """`WorshipNODESnETC[trial]` is two lists of the same length: the map nodes
+the enemies walk, in order, and a 0 or 1 for each. Where the flag is 1 the game
+tests the enemy's position against `NodeLength` of that node before moving it
+on (`x > -80 + NodeLength[node]`). Trial 0's path is nodes 4, 3, 5 with flags
+0, 0, 1."""
+underived = "the flag is read by movement code whose effect on the screen is not a value; the derived questions ask about table columns that a rule names"
+
+[[question]]
+about = "Spelunky[11]"
+ask = "What does a Spelunking tool's second number, in Spelunky entry 11, do to the rock it hits?"
+known = """For the selected tool, `Spelunky[10]` is how near a rock must be to be
+hit, `Spelunky[12]` the stamina a swing costs and `Spelunky[13]` the tool's
+name (Hammer, Mace, Mallet, Flail, Warhammer, Scepter, Mjolnir). `Spelunky[11]`
+(`1, 2, 4, 7, 15, 50, 250`) is handed to what the swing hits and fills the `#`
+of the shop's best-tool line, and reads as the tool's strength."""
+underived = "the value is pushed into an object the cave code reads by position, and what the rock does with it is not a named rule"
+
+[[question]]
+about = "NinjaInfo[29]"
+ask = "In NinjaInfo entry 29, what are the two numbers before each golden food?"
+known = """The entry is read in threes: `41, 6, PeanutG, 12, 292, ButterBar, ...`.
+`Ninja("EmporiumBonus", 1)` loops over it and reads the third of each three as
+a golden food item. The first two numbers of each three are not read by that
+loop."""
+underived = "no rule reads the two numbers, so nothing names them"
+
+[[question]]
+about = "Research[50]"
+ask = "What do the three numbers of each Jelly operation slot unlock in Research entry 50 mean?"
+known = """Each value is three numbers split on commas (`0,5,1`, `5,4,1`, `9,4,1`,
+`13,3,1`). `JellyOperation("SlotUnlocked")` loops the second number and the
+third, pushing slot numbers, for each unlock the save holds."""
+underived = "the loop builds slot numbers from the three values and no rule names what each one is"
+
+[[question]]
+about = "RANDOlist[76]"
+ask = "What do the Breeding genes listed in RANDOlist entry 76 have in common?"
+known = """When a pet's friendly effect is active, a stored pet whose gene is in the
+list has a 30% chance to trigger. The list is 16 gene numbers (`0, 1, 6, 7`)."""
+underived = "the list is tested against a gene and no rule names what the genes share"
+
+[[question]]
+about = "RANDOlist[22], RANDOlist[23]"
+ask = "Which item or event rolls the obol tables in RANDOlist entries 22 and 23?"
+known = """Each entry is pairs of an obol and a threshold (`ObolSilver0, 7,
+ObolSilver1, 14`); a roll between 67 or 65 and 100 takes the first obol whose
+threshold it is under. The code that rolls them sits beside the other item-use
+outcomes but is reached through a condition that names no item."""
+underived = "the roll's trigger is a condition on a state value, not an item or a table the derived questions follow"
+
+[[question]]
+about = "RANDOlist[104], NinjaInfo[30]"
+ask = "What do the monster lists RANDOlist entry 104 and NinjaInfo entry 30 track?"
+known = """`RANDOlist[104]` is 78 monsters in world order; killing the one at the
+position `OptionsListAccount[336]` holds advances it, beside achievement 239.
+`NinjaInfo[30]` is ten bosses (`slimeB, poopBig, babayaga, babaHour`) that the
+`OverkillQTY` rule of the workbench tests a kill against."""
+underived = "both lists are tested against a monster, and what the test grants is held in save values nothing names"

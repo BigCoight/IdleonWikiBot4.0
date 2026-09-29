@@ -101,6 +101,8 @@ Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
   - w20: `THE_WELL, MOTHERLODE, THE_DEN, BRAVERY, THE_BELL, THE_HARP, …`
 - `HolesInfo[69]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
   - w18: `You_only_lose_25%_sediment_when_bar_exp…, Every_layer_destroyed_lowers_the_resour…, Defeating_the_Golden_Hound_gives_a_}x_s…, Minimum_DMG_is_at_least_{%_of_Max,_and_…, Every_20th_Bell_Ring_gives_a_random_bon…, All_strings_give_2x_EXP,_and_have_a_1%_…, …`
+- `NinjaInfo[33]` -- unblocks EventShopBonusRepo, MeritocratyBonusRepo, VoteBonusRepo
+  - w6: `+{%_DMG, +{%_Skill_Eff, +{%_Drop_Rate, +{%_STR, +{%_AGI, +{%_WIS`
 - `NinjaInfo[37]` -- unblocks EventShopBonusRepo, MeritocratyBonusRepo, VoteBonusRepo
   - w20: `1, 5, 20, 30, 60, 80, …`
 - `NinjaInfo[39]` -- unblocks EventShopBonusRepo, MeritocratyBonusRepo, VoteBonusRepo
@@ -109,6 +111,18 @@ Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
   - w40: `["0", "1", "InvBag1"], ["1", "1", "InvBag2"], ["2", "1", "InvBag3"], ["3", "1", "InvBag4"], ["4", "1", "InvBag5"], ["5", "1", "InvBag6"], …`
 - `PlayerCapacities[1]` -- unblocks StorageOrderRepo
   - w50: `["0", "1", "InvStorage1"], ["1", "1", "InvStorage2"], ["2", "1", "InvStorage3"], ["3", "1", "InvStorage4"], ["4", "1", "InvStorage5"], ["5", "1", "InvStorage6"], …`
+- `Research[15]` -- unblocks SushiRepo
+  - w32: `first, second, third, fourth, fifth, sixth, …`
+- `Research[16]` -- unblocks SushiRepo
+  - w32: `the_honorable, the_honorable, the_honorable, the_honorable, the_honorable, the_honorable, …`
+- `Research[19]` -- unblocks SushiRepo
+  - w32: `}x_Total_Damage_and_}x_Drop_Rate!_@_(NO…, +{%_AFK_gains_for_Research!_This_affect…, +{_new_Research_Magnifier_to_study_your…, Increases_the_Max_LV_of_'Blooming_Axe'_…, +{%_Damage_per_Weapon_POW._Based_on_you…, All_of_Bubba_the_Seal's_upgrades_are_}x…, …`
+- `Research[46]` -- unblocks SushiRepo
+  - w72: `}x_multiplier_to_Research_EXP_gain_@_Al…, All_Rank_EXP_gain_is_}x_higher_for_all_…, All_forms_of_Clearing_Mobs_in_order_to_…, All_Royal_Guardian_Outposts_in_World_1_…, +{_Research_Point, +{_Yellow_PTS_for_Cooking_Mastery, …`
+- `RiftStuff[0]`
+  - w16: `DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU…, KILL_200000_MONSTERS_WHILE_AFK._YOU'VE_…, COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WIT…, DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_H…, DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_…, KILL_A_LAVA_SKULL_MONSTER_ON_2_CHARS._S…, …`
+- `RiftStuff[1]`
+  - w65: `336, 421, Trap_Box_Vacuum, Filler, Filler, 505, …`
 - `Spelunky[16]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
   - w12: `For_the_current_player,_{%_of_all_stami…, Highlights_an_area_on_the_floor._@_The_…, Gives_the_current_player_a_50%_chance_t…, Boosts_your_amber_gain_by_+{%_per_10_st…, Boosts_POW_to_5x_your_normal_amount._@_…, For_the_next_2_depths,_whenever_an_obje…, …`
 - `Spelunky[23]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
@@ -135,6 +149,14 @@ Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
   - w133: `Jonesy_and_his_Lil_Mushies, Lex_and_her_Hoppy_Frogs, _, _, TP_Pete_Jr_and_his_Battle_Poops, _, …`
 - `SummonEnemies[6]` -- unblocks SummonEnemyBonusRepo, SummonEnemyRepo
   - w32: `<x_Total_DMG, <x_Jade_Gain, <x_Farming_SPD, <x_Artifact_Find, +{_Lab_Con_Range, <x_All_Essence, …`
+- `TournyStuff[13]`
+  - w8: `Bronze, Silver, Gold, Diamond, Master, _, …`
+- `TournyStuff[17]`
+  - w8: `200, 200, 180, 170, 160, 200, …`
+- `TournyStuff[41]`
+  - w8: `Blunder_Hills_Meadow, Smolderin'_Plateau_Ridge, Mysterious_Unknown_Land, Mysterious_Unknown_Land, Mysterious_Unknown_Land, Mysterious_Unknown_Land, …`
+- `TournyStuff[42]`
+  - w9: `6, 24, 6, 6, 6, 6, …`
 - `WeeklySHOP[0]` -- unblocks WeeklyShopRepo
   - w12: `["Galaxy_UI", "50", "UImain_a", "filler…, ["Hardwood_UI", "15", "UImain_b", "fill…, ["Deadwood_UI", "15", "UImain_c", "fill…, ["Corkboard_UI", "25", "UImain_d", "fil…, ["Catacomb_UI", "40", "UImain_e", "fill…, ["Rift_UI", "35", "UImain_f", "filler",…, …`
 

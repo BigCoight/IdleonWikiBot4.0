@@ -33,8 +33,23 @@ verdict are in `context/state/parent-repositories.md`.
 
 **A system's constants and loose entries go in one metadata row: its
 `<System>RulesRepo`.** *(The maintainer approved the list that said so.)*
-- An existing `<System>RulesRepo` gains the fields; a system with none gets a
-  new one-row `<System>RulesRepo`. W6's names are kept, so nothing is renamed.
+- An existing one-row repository of the system's code facts gains the fields
+  (`MineheadRulesRepo`, `TesseractRulesRepo`, and `BubbaFillsRepo`, Bubba's
+  only one); a system with none gets a new one-row `<System>RulesRepo`. W6's
+  names are kept, so nothing is renamed.
+
+**A joined `RANDOlist` entry is read through `RandoListRepo` by its name, and
+is optional.** `rando_list_repo.listed` returns nothing for a build without
+`RANDOlist` and reports a build that has it without the entry. Declaring
+`RandoListRepo` as a dependency instead makes every repository joining one
+entry fail to build wherever `RANDOlist` is absent -- 35 tests' fixtures on
+1.22's code -- for a field that is only one part of its row.
+
+**Entries of one ragged list are one table only where the code reads them at
+one index** (`repos/entries.py`). Measured corrections of the proposal, each
+from reading the code: `RANDOlist[2]`, `[3]` are a save migration, not retired
+recipes; `[66]`, `[67]` are a screen's skip list holding released classes, not
+unreleased classes; `Research[26]`, `[29]` are Glimbo's, not the vault's.
 
 **Interface layout is documented, not exported.** *(The maintainer.)*
 - Positions, sprite frames, glyph strings, animation ids and screen headings

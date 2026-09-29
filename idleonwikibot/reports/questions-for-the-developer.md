@@ -102,10 +102,17 @@ the number of values in that entry.
 - `HolesInfo[60]` w6. Same width (w6) as `[61 = BellMethodsQTY]` -- the same kind of table?
 - `HolesInfo[68]` w20. Same width (w20) as `[70 = StudyBolaiaBonuses]` -- the same kind of table?
 - `HolesInfo[69]` w18
+- `NinjaInfo[33]` w6
 - `NinjaInfo[37]` w20. Same width (w20) as `[36 = LankRankUpgBonus]` -- the same kind of table?
 - `NinjaInfo[39]` w112
 - `PlayerCapacities[0]` w40
 - `PlayerCapacities[1]` w50
+- `Research[15]` w32. Same width (w32) as `[10 = MineheadID]` -- the same kind of table?
+- `Research[16]` w32. Same width (w32) as `[10 = MineheadID]` -- the same kind of table?
+- `Research[19]` w32. Same width (w32) as `[10 = MineheadID]` -- the same kind of table?
+- `Research[46]` w72. Same width (w72) as `[47 = RoG_BonusQTY]` -- the same kind of table?
+- `RiftStuff[0]` w16. Same width (w16) as `[5 = RiftCompleted]` -- the same kind of table?
+- `RiftStuff[1]` w65
 - `Spelunky[16]` w12. Same width (w12) as `[17 = ElixirEffectQTY]` -- the same kind of table?
 - `Spelunky[23]` w9. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
 - `Spelunky[27]` w9. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
@@ -119,6 +126,10 @@ the number of values in that entry.
 - `SummonEnemies[3]` w133. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[4]` w133. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[6]` w32
+- `TournyStuff[13]` w8
+- `TournyStuff[17]` w8
+- `TournyStuff[41]` w8
+- `TournyStuff[42]` w9
 - `WeeklySHOP[0]` w12
 
 
@@ -427,7 +438,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**29** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**44** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -653,6 +664,22 @@ The status block returns `On` while the server's `EventActive` names the event a
 
 Why this one is written out rather than found: which time the server treats as the start is a server setting, not in the bundle.
 
+### Does Research have a Skill Mastery in the Rift, and if so, what are its seven lines?
+
+*About `scripts.ActorEvents_481`.*
+
+The Rift's mastery screen clamps the selected skill with `Math.min(18, ...)` on `_GenINFO[92]`, so it selects skills 0 to 18: the eighteen words in `_GenINFO[96]` (MINING to SUMMONING) and skill 18, whose lines are the screen's own Spelunking list. Entries 19 to 23 of `_GenINFO[96]` are FILLER. The same holds in all 53 builds examined. If a twentieth skill were selectable, the screen would draw the general lines of `_GenINFO[95]` with its word: +25% EXP GAIN, +10% EFFICIENCY, +5% TOTAL DAMAGE, +10% ALL SKILL EXP, +5% ALL SKILL EFFICIENCY, +1% PRINTER OUTPUT, +25% ALL SKILL EXP.
+
+Why this one is written out rather than found: whether a skill the screen cannot select still has a mastery is a design question, not in the bundle.
+
+### In the Sneak Mastery line +30_Max_LV_for_Sneaking_Items_{_1.10#_DMG_MULTI, is the # drawn as a multiplication sign?
+
+*About `RANDOlist[101]`.*
+
+The entry holds eight lines, each split in two by `{`: the sneaking bonus and the account bonus. This is the only one with `#`. Elsewhere in the game's text `#` is replaced by a count the player has, and nothing replaces it in this line.
+
+Why this one is written out rather than found: what a character looks like in the game's font is not in the bundle.
+
 ### What are these 13 server variables for, given that the game's code in 1.22 never reads them: A_empoExpon, CompBatch, EventOddz, EventVal1, LetIOSin, PristineCharm, RandomTest, RemoveVials, Test, TestData, WhateverKeyYouWant, tgt_RPid and tgt_req?
 
 *About `_vars`.*
@@ -660,3 +687,107 @@ Why this one is written out rather than found: which time the server treats as t
 The `_vars` document held 78 variables on 2026-09-28. The 1.22 code reads 65 of them, every one by a literal name through `getServerVarLoad`, `getServerVarLoadString` or `getServerVarLoadList` -- 321 reads in all -- and none of these 13. `tgt_req` is `[0, 150, 300, 400, 500, 600, 700, 99999]` and `tgt_RPid` is `[3, 1, 0]`; `tgt_EoS` and `tgt_season`, which the code does read, sit beside them. Whether the others are retired, reserved for a coming update, or read by something other than the game is not in the data.
 
 Why this one is written out rather than found: the variables live on the server, not in the bundle, and the bundle only shows which of them it reads.
+
+### Is the World 7 map uAquaB10, named fillername, a map still to come, and what will it be called?
+
+*About `MapName`.*
+
+Map 324 is `uAquaB10`, and `MapName` gives it the name `fillername`. Its `MapDetails` row places a world-map node at (729, 213), between Ancient Fissure and Pirate Mess Hall, with the third label value 0, so the world map draws it even while it is locked. The other 23 World 7 maps have real names; `uAquaA13` and `uAquaA14` are named `Unused` and have no node. The wiki leaves map 324 off its map until it has a name.
+
+Why this one is written out rather than found: the name is a placeholder in the data, and whether a map is planned for the slot is not in the bundle.
+
+### Which opponents does the World 7 summoning stone field in its 16th and 17th fights, given that DeathNoteMobs[6] names w7b11 and w7b12 there and SummonEnemies has no opponent for either?
+
+*About `DeathNoteMobs[6]`.*
+
+The summoning screen gives the World 7 stone 18 fights (`W7sumfightsunlocked` returns 18) and picks fight `p` as `SummonEnemies[0].indexOf(DeathNoteMobs[6][p])`. DeathNoteMobs[6] lists w7a1 to w7a12, w7b1, w7b2, w7b3, w7b11, w7b12, w7b4 to w7b10, in that order, so its first 18 entries end at w7b4. SummonEnemies[0] ends at w7b8 and holds neither w7b11 nor w7b12, so `indexOf` returns -1 for fights 16 and 17. Its other lists end at w7b6: w7b7 and w7b8 have an id and no opponent. The opponents SummonEnemies names for World 7 are w7a1 to w7a12 and w7b1 to w7b6, eighteen in all, of which w7b5 and w7b6 fall after the 18th fight.
+
+Why this one is written out rather than found: which opponent the game means where its list names one it has not written is a design question, not in the bundle.
+
+### What were HolesInfo entries 5 to 19, 43 and 74 for, given that nothing in the game reads them?
+
+*About `HolesInfo`.*
+
+Entries 5, 6 and 7 are copies of entries 2, 3 and 4, the positions the Caverns' cosmic screen draws at. Entries 8 to 19 are twelve short lists of small numbers (`12,21`; `12,11,12,32`; `12,2,12,21`), four of each length 2, 4, 6 and 8. Entry 43 is the single word `lol`; entry 74 is 44 numbers like entries 72 and 73, which a minigame shuffles, but no code reads 74.
+
+Why this one is written out rather than found: the entries are read nowhere, so no rule or function names them, and whether they are leftovers or waiting for content is not in the bundle.
+
+### What are RANDOlist entries 39, 52, 56 and 97 for, given that nothing in the game reads them?
+
+*About `RANDOlist`.*
+
+Entry 39 is `DungCredits1, DungCredits2`, the same as entry 28, which the inventory reads to use a stack whole. Entry 52 is twelve map numbers (`1, 16, 28, 51`). Entry 56 is 61 small numbers (`0, 2, 7, 0`). Entry 97 is nine durations (`9999999, 172800, 86400, 57600`), whole days and parts of days in seconds.
+
+Why this one is written out rather than found: the entries are read nowhere, so no rule or function names them, and whether they are leftovers is not in the bundle.
+
+### Are Research entry 31, NinjaInfo entry 0 and Spelunky entry 1 placeholders, given that nothing in the game reads them?
+
+*About `Research[31], NinjaInfo[0], Spelunky[1]`.*
+
+`Research[31]` is the single word `lol`. `NinjaInfo[0]` is twelve zeroes. `Spelunky[1]` is twelve copies of `Name0`.
+
+Why this one is written out rather than found: the entries are read nowhere, so no rule or function names them.
+
+### What is the system called whose six flavours are SALTY, SPICY, SWEET, SMOKY, SOUR and SAVORY, and whose save attribute is CookMaster?
+
+*About `RandoListo2[8], RandoListo2[9], RandoListo2[10]`.*
+
+`RandoListo2[9]` names the six flavours, drawn beside `CookMaster[2][i]`. `Summoning2("BonusAmountcook", t)` is `RandoListo2[8][t] * CookMaster[2][t]`, so entry 8 (`200, 1, 30, 10, 2, 20`) is each flavour's bonus per level. Entry 10 holds twelve glyphs drawn on the same screen. The flavours are not the Cooking skill's spices, which are a different list.
+
+Why this one is written out rather than found: a system's name as players know it is not in the bundle; the code calls the save attribute CookMaster and nothing else names the screen.
+
+### In each Worship trial's path, what does a node flagged 0 in WorshipNODESnETC's second list do, where a node flagged 1 makes the enemy walk to the node's far end?
+
+*About `WorshipNODESnETC`.*
+
+`WorshipNODESnETC[trial]` is two lists of the same length: the map nodes the enemies walk, in order, and a 0 or 1 for each. Where the flag is 1 the game tests the enemy's position against `NodeLength` of that node before moving it on (`x > -80 + NodeLength[node]`). Trial 0's path is nodes 4, 3, 5 with flags 0, 0, 1.
+
+Why this one is written out rather than found: the flag is read by movement code whose effect on the screen is not a value; the derived questions ask about table columns that a rule names.
+
+### What does a Spelunking tool's second number, in Spelunky entry 11, do to the rock it hits?
+
+*About `Spelunky[11]`.*
+
+For the selected tool, `Spelunky[10]` is how near a rock must be to be hit, `Spelunky[12]` the stamina a swing costs and `Spelunky[13]` the tool's name (Hammer, Mace, Mallet, Flail, Warhammer, Scepter, Mjolnir). `Spelunky[11]` (`1, 2, 4, 7, 15, 50, 250`) is handed to what the swing hits and fills the `#` of the shop's best-tool line, and reads as the tool's strength.
+
+Why this one is written out rather than found: the value is pushed into an object the cave code reads by position, and what the rock does with it is not a named rule.
+
+### In NinjaInfo entry 29, what are the two numbers before each golden food?
+
+*About `NinjaInfo[29]`.*
+
+The entry is read in threes: `41, 6, PeanutG, 12, 292, ButterBar, ...`. `Ninja("EmporiumBonus", 1)` loops over it and reads the third of each three as a golden food item. The first two numbers of each three are not read by that loop.
+
+Why this one is written out rather than found: no rule reads the two numbers, so nothing names them.
+
+### What do the three numbers of each Jelly operation slot unlock in Research entry 50 mean?
+
+*About `Research[50]`.*
+
+Each value is three numbers split on commas (`0,5,1`, `5,4,1`, `9,4,1`, `13,3,1`). `JellyOperation("SlotUnlocked")` loops the second number and the third, pushing slot numbers, for each unlock the save holds.
+
+Why this one is written out rather than found: the loop builds slot numbers from the three values and no rule names what each one is.
+
+### What do the Breeding genes listed in RANDOlist entry 76 have in common?
+
+*About `RANDOlist[76]`.*
+
+When a pet's friendly effect is active, a stored pet whose gene is in the list has a 30% chance to trigger. The list is 16 gene numbers (`0, 1, 6, 7`).
+
+Why this one is written out rather than found: the list is tested against a gene and no rule names what the genes share.
+
+### Which item or event rolls the obol tables in RANDOlist entries 22 and 23?
+
+*About `RANDOlist[22], RANDOlist[23]`.*
+
+Each entry is pairs of an obol and a threshold (`ObolSilver0, 7, ObolSilver1, 14`); a roll between 67 or 65 and 100 takes the first obol whose threshold it is under. The code that rolls them sits beside the other item-use outcomes but is reached through a condition that names no item.
+
+Why this one is written out rather than found: the roll's trigger is a condition on a state value, not an item or a table the derived questions follow.
+
+### What do the monster lists RANDOlist entry 104 and NinjaInfo entry 30 track?
+
+*About `RANDOlist[104], NinjaInfo[30]`.*
+
+`RANDOlist[104]` is 78 monsters in world order; killing the one at the position `OptionsListAccount[336]` holds advances it, beside achievement 239. `NinjaInfo[30]` is ten bosses (`slimeB, poopBig, babayaga, babaHour`) that the `OverkillQTY` rule of the workbench tests a kill against.
+
+Why this one is written out rather than found: both lists are tested against a monster, and what the test grants is held in save values nothing names.
