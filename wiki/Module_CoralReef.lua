@@ -44,7 +44,7 @@ function p.fish(frame)
         rows[#rows + 1] = { key = key, cells = {
             image = FISH_FILES[one.index] and ('[[File:' .. FISH_FILES[one.index] .. '|100px|link=]]') or '',
             coral = (CORAL_FILES[one.index] and ('[[File:' .. CORAL_FILES[one.index] .. '|40px|link=]]') or '') .. name,
-            place = one.place or '', pow = T.amount(one.pow),
+            place = T.area(one.place), pow = T.amount(one.pow),
         } }
     end
     return T.draw(frame, { name = 'fish', notes = reader(), caption = frame.args.caption,

@@ -87,6 +87,13 @@ function p.base(value)
     }
 end
 
+--- A map's name as {{Area}} draws it: a link to its place on the Worlds page,
+--- with the world map on hover. Nothing for no name.
+function p.area(name)
+    if not name or name == '' then return '' end
+    return '{{Area|' .. name .. '}}'
+end
+
 --- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`.
 function p.perLevel(value)
     return '{' .. (string.format('%.10g', value)) .. ' per level}'

@@ -26,7 +26,7 @@ function p.observations(frame)
     for at, one in ipairs(data.observations) do
         rows[#rows + 1] = { key = one.name, cells = {
             name = '[[File:Research Observation ' .. at .. '.png|40px|link=]] ' .. one.name,
-            level = T.amount(one.level), roll = T.amount(one.roll), hint = T.text(one.hint), found = one.found or '',
+            level = T.amount(one.level), roll = T.amount(one.roll), hint = T.text(one.hint), found = T.area(one.found),
         } }
     end
     return T.draw(frame, { name = 'observations', notes = reader(), caption = frame.args.caption,
