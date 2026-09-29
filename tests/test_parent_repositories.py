@@ -244,3 +244,33 @@ class TestEntriesJoinedOntoRows:
         first = coupons.require("ItemsCoupon1:0")
         assert (first.item, first.quantity) == ("Iron", 75)
         assert len(coupons) == 18
+
+
+class TestMetadataRows:
+    def test_an_unreachable_prayer_slot_is_no_level(self, v122: Version) -> None:
+        # 999 and 9999 are the game's way of saying no level opens the slot;
+        # published as numbers they read as a very high requirement.
+        levels = by_name("WorshipRulesRepo").load(v122).require("worship").prayer_slot_levels
+        assert levels[:3] == [1, 60, 85]
+        assert levels[-1] is None
+
+    def test_the_first_of_each_new_metadata_row(self, v122: Version) -> None:
+        def row(name: str, key: str) -> object:
+            return by_name(name).load(v122).require(key)
+
+        assert row("ConstructionRulesRepo", "construction").cog_build_bases[0] == 30  # type: ignore[attr-defined]
+        assert row("RefineryRulesRepo", "refinery").power_caps[2] == 200  # type: ignore[attr-defined]
+        assert row("CookingRulesRepo", "cooking").new_recipe_odds[1] == 0.2  # type: ignore[attr-defined]
+        assert row("DungeonRulesRepo", "dungeon").equipment_families[0] == "DungWeaponPunch"  # type: ignore[attr-defined]
+        assert row("RandomEventRulesRepo", "random_events").world1_maps[0] == "GrasslandsA"  # type: ignore[attr-defined]
+        assert row("CompassRulesRepo", "compass").coin_monsters[0] == "mushG"  # type: ignore[attr-defined]
+        assert row("HoleRulesRepo", "hole").motherlode_drops[1] == "Bug14"  # type: ignore[attr-defined]
+        assert row("JadeEmporiumRulesRepo", "jade_emporium").golden_foods[0] == "PeanutG"  # type: ignore[attr-defined]
+        assert row("SlabRulesRepo", "slab").ignored_items[0] == "InvStorage31"  # type: ignore[attr-defined]
+        assert row("SpelunkingRulesRepo", "spelunking").character_slots[0] == 3  # type: ignore[attr-defined]
+
+    def test_rows_of_code_facts_gain_their_section_entries(self, v122: Version) -> None:
+        minehead = by_name("MineheadRulesRepo").load(v122).require("minehead")
+        assert minehead.board_sizes[0] == [3, 3]
+        bubba = by_name("BubbaFillsRepo").load(v122).require("bubba")
+        assert bubba.smoke_meat_multipliers == [2, 3, 4, 6, 10]

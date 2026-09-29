@@ -110,6 +110,7 @@ class TestWhereATableReadPoints:
             "JellyUpgradeRepo",
             "MineheadGlimboTradeRepo",
             "MineheadOpponentRepo",
+            "MineheadRulesRepo",
             "ResearchMagnifierRepo",
             "ResearchPostyNoteRepo",
             "ResearchShapeRepo",
