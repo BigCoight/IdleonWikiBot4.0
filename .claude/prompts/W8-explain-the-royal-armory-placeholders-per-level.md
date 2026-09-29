@@ -102,7 +102,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      on `main`; report your status and the architect updates it.
    - Subject names the task; body says what changed and what was measured. End
      with `Co-Authored-By:` naming your model.
-   - **You cannot merge and must not try.** Commit, report, stop.
+   - **Merge `main` into your own branch** whenever `main` has moved, and
+     before adding code on top of it; resolve the conflicts in your
+     worktree. **Never merge your branch into `main`** or any other
+     branch: the architect does that. Commit, report, stop.
    - **Never push.**
 
 SCOPE. The brief is the whole task. A request in this session that goes
