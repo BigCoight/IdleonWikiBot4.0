@@ -96,7 +96,7 @@ def test_an_item_source_says_what_it_waits_on(extracted: Callable[[str], Version
     rows = json.loads(item_source_data(Source.for_version(extracted("1.22")), "1.22").text)["sources"]
 
     def said(item: str, source: str) -> str:
-        return next(one.get("condition", "") for one in rows if one["item"] == item and one.get("name") == source)
+        return str(next(one.get("condition", "") for one in rows if one["item"] == item and one.get("name") == source))
 
     assert said("EquipmentHats94", "Baby Troll") == \
         "(Mob Cosplay Craze, and the Shogun Helmet found in the Ninja Castle)"
