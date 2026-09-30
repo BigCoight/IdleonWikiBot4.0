@@ -13,11 +13,11 @@ import pathlib
 WIKI = pathlib.Path("wiki")
 
 ENEMY = ["Id", "Page", "PageKey", "Name", "TitledBy", "Category", "World", "Area", "AreaKey", "AlsoAreas",
-         "Where", "PlacedBy", "Speed", "Respawn", "Attack", "Health", "Defence", "Exp", "Accuracy5",
+         "AlsoFound", "PlacedBy", "Speed", "Respawn", "Attack", "Health", "Defence", "Exp", "Accuracy5",
          "Accuracy100", "Defence0", "Scaled", "Coins", "Weakness", "CardItem", "CardName", "CardEffect",
          "CardChance", "Prev", "Next", "CrystalId", "CrystalPage", "CrystalAttack", "CrystalHealth",
          "CrystalDefence", "CrystalExp", "CrystalAccuracy5", "CrystalAccuracy100", "CrystalDefence0"]
-ENEMY_TYPES = {"AlsoAreas": "List (;) of String", "Where": "Wikitext"}
+ENEMY_TYPES = {"AlsoAreas": "List (;) of String", "AlsoFound": "Wikitext"}
 DROPS = ["Source", "SourceKind", "Ordering", "Kind", "Class", "Item", "Name", "Tab", "Quantity", "Most", "Chance",
          "SubTable", "Rolls", "GateNpc", "GateQuest", "GateCondition", "GateText"]
 DROP_TYPES = {"Ordering": "Integer", "GateText": "Wikitext"}
@@ -32,7 +32,7 @@ BOX = """{{MessageBox
 ENEMY_DOC = """One row of the '''EnemyData''' Cargo table: one fighting monster.
 
 Every value is the game's, from [[Module:Enemy/data.json]], except where
-<code>PlacedBy</code> is <code>wiki</code>: the area, world and <code>Where</code>
+<code>PlacedBy</code> is <code>wiki</code>: the area, world and <code>AlsoFound</code>
 of a monster the game places on no map are the wiki's answer.
 [[Template:EnemyNote]] on the monster's article overrides those three.
 

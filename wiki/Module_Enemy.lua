@@ -105,7 +105,7 @@ local function enemyArgs(one)
         Id = one.id, Page = text(one.page), PageKey = key(text(one.page)), Name = one.name,
         TitledBy = text(one.titledBy), Category = text(one.category), World = text(one.world),
         Area = text(one.area), AreaKey = key(text(one.area)), AlsoAreas = table.concat(also, ';'),
-        Where = text(one.where), PlacedBy = text(one.placedBy),
+        AlsoFound = text(one.where), PlacedBy = text(one.placedBy),
         Speed = text(one.speed), Respawn = text(one.respawn), Attack = text(one.attack),
         Health = text(one.health), Defence = text(one.defence), Exp = text(one.exp),
         Accuracy5 = text(accuracy[1]), Accuracy100 = text(accuracy[2]), Defence0 = text(one.defence0),
@@ -176,7 +176,7 @@ end
 -- Reading, from Cargo
 -- ---------------------------------------------------------------------------
 
-local ENEMY_FIELDS = 'Id,Page,Name,Category,World,Area,AlsoAreas,Where,PlacedBy,Speed,Respawn,Attack,Health,'
+local ENEMY_FIELDS = 'Id,Page,Name,Category,World,Area,AlsoAreas,AlsoFound,PlacedBy,Speed,Respawn,Attack,Health,'
     .. 'Defence,Exp,Accuracy5,Accuracy100,Defence0,Scaled,Coins,Weakness,CardItem,CardName,CardEffect,'
     .. 'CardChance,Prev,Next,CrystalId,CrystalPage,CrystalAttack,CrystalHealth,CrystalDefence,CrystalExp,'
     .. 'CrystalAccuracy5,CrystalAccuracy100,CrystalDefence0'
@@ -195,14 +195,14 @@ local function enemy(title)
         { where = 'PageKey="' .. key(title) .. '"', limit = 1 })
     if not found[1] then return nil end
     local one = decoded(found[1])
-    local note = mw.ext.cargo.query('EnemyNotes', 'Area,World,Where',
+    local note = mw.ext.cargo.query('EnemyNotes', 'Area,World,AlsoFound',
         { where = 'EnemyKey="' .. key(one.Page) .. '"', limit = 1 })[1]
     if note then
         note = decoded(note)
         one.Area = note.Area or one.Area
         one.World = note.World or one.World
-        one.Where = note.Where or one.Where
-        if note.Area or note.World or note.Where then one.PlacedBy = 'note' end
+        one.AlsoFound = note.AlsoFound or one.AlsoFound
+        if note.Area or note.World or note.AlsoFound then one.PlacedBy = 'note' end
     end
     return one
 end
@@ -370,7 +370,7 @@ function p.infobox(frame)
     elseif one.Scaled == 'crystal' and one.World then
         out[#out + 1] = data_row('Area', 'Any ' .. worldLink(one.World) .. ' map')
     end
-    out[#out + 1] = data_row('Also found', one.Where)
+    out[#out + 1] = data_row('Also found', one.AlsoFound)
     out[#out + 1] = '</infobox>'
     local after = { nav(one), masterClasses(dropsOf(one.Id, 'Enemy')) }
     after[#after + 1] = '{{#seo:|image=' .. page .. ' Idle.gif|description=Attack: '

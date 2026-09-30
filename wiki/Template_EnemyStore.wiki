@@ -9,7 +9,7 @@
 One row of the '''EnemyData''' Cargo table: one fighting monster.
 
 Every value is the game's, from [[Module:Enemy/data.json]], except where
-<code>PlacedBy</code> is <code>wiki</code>: the area, world and <code>Where</code>
+<code>PlacedBy</code> is <code>wiki</code>: the area, world and <code>AlsoFound</code>
 of a monster the game places on no map are the wiki's answer.
 [[Template:EnemyNote]] on the monster's article overrides those three.
 
@@ -30,7 +30,7 @@ apostrophes, for matching.
  |Area=String
  |AreaKey=String
  |AlsoAreas=List (;) of String
- |Where=Wikitext
+ |AlsoFound=Wikitext
  |PlacedBy=String
  |Speed=String
  |Respawn=String
@@ -70,7 +70,7 @@ apostrophes, for matching.
  |Area={{{Area|}}}
  |AreaKey={{{AreaKey|}}}
  |AlsoAreas={{{AlsoAreas|}}}
- |Where={{{Where|}}}
+ |AlsoFound={{{AlsoFound|}}}
  |PlacedBy={{{PlacedBy|}}}
  |Speed={{{Speed|}}}
  |Respawn={{{Respawn|}}}

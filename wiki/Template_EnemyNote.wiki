@@ -42,12 +42,12 @@ A sandbox page stores nothing.
  |Area=String
  |AreaKey=String
  |World=String
- |Where=Wikitext
+ |AlsoFound=Wikitext
 }}</noinclude><includeonly>{{#ifeq:{{NAMESPACE}}||{{#cargo_store:_table=EnemyNotes
  |Enemy={{{enemy|{{PAGENAME}}}}}
  |EnemyKey={{#replace:{{#replace:{{{enemy|{{PAGENAME}}}}}|&#39;|}}|'|}}
  |Area={{{area|}}}
  |AreaKey={{#replace:{{#replace:{{{area|}}}|&#39;|}}|'|}}
  |World={{{world|}}}
- |Where={{{where|}}}
+ |AlsoFound={{{where|}}}
 }}}}</includeonly>
