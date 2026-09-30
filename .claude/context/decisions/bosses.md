@@ -116,3 +116,4 @@ the wiki matches:
 | Mutated Mush | `OptionsListAccount[98]` | 0.5 | 8 | @8521513 |
 | Domeo Magmus | `OptionsListAccount[225]` | 0.5 | 6 | @22892379 |
 | Demented Spiritlord | `OptionsListAccount[226]` | 0.5 | 6 | @18935034 |
+- **The showdown table starts collapsed**, as the table it replaces did (the maintainer's choice).

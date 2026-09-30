@@ -247,7 +247,7 @@ end
 function p.showdowns(frame)
     local showdowns = data().showdowns
     if not showdowns then return failure('Module:Bosses/data.json holds no showdowns.') end
-    local out = { '<table class="wikitable mw-collapsible">',
+    local out = { '<table class="wikitable mw-collapsible mw-collapsed">',
         string.format('<caption>The first %s showdowns</caption>', #showdowns.rows),
         '<tr><th>Showdown</th><th>Health</th><th>Reward</th></tr>' }
     for _, row in ipairs(showdowns.rows) do
