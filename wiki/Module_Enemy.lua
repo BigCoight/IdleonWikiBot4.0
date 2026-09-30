@@ -28,11 +28,15 @@ local WORLD_NUMBER = {
 local RECIPE_TIER = { 'Beginner', 'Novice', 'Apprentice', 'Journeyman', 'Adept', 'Master', 'Virtuoso' }
 local MEGA_PREFIX = 'Super'
 --- How each class's header is drawn in the Master Classes table.
+--- The Master Classes, each with its colour: a tint behind its rows, the solid
+--- colour as the bar down their left edge.
 local CLASSES = {
-    { name = 'Death Bringer', colour = 'rgb(252, 173, 76)', link = 'Death_Bringer#Wraith Form', form = 'Wraith Form' },
-    { name = 'Wind Walker', colour = 'rgb(143, 207, 255)', link = 'Wind_Walker#Tempest Form', form = 'Tempest Mode' },
-    { name = 'Arcane Cultist', colour = 'rgb(218, 105, 255)', link = 'Arcane Cultist#Arcane Form', form = 'Arcane Form' },
+    { name = 'Death Bringer', colour = '252, 173, 76', link = 'Death_Bringer#Wraith Form', form = 'Wraith Form' },
+    { name = 'Wind Walker', colour = '143, 207, 255', link = 'Wind_Walker#Tempest Form', form = 'Tempest Mode' },
+    { name = 'Arcane Cultist', colour = '218, 105, 255', link = 'Arcane Cultist#Arcane Form', form = 'Arcane Form' },
 }
+--- The largest an item's icon is drawn in the Master Classes table, either way.
+local ICON = '36x36px'
 
 local function given(value)
     if value == nil or value == '' then return nil end
@@ -303,21 +307,23 @@ local function masterClasses(rows)
     for _, class in ipairs(CLASSES) do
         local list = byClass[class.name]
         if list then
-            out[#out + 1] = string.format('<tr><th colspan="4" style="background-color: %s; text-align: center; '
-                .. 'color: #fff; text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;">'
-                .. '[[File:%s_Class_Icon.png|link=]] %s Info (In [[%s|<span class="whitelink">%s</span>]])</th></tr>',
-                class.colour, class.name:gsub(' ', '_'), class.name, class.link, class.form)
+            local bar = string.format('border-left: 4px solid rgb(%s);', class.colour)
+            out[#out + 1] = string.format('<tr><th colspan="4" style="%s background: rgba(%s, 0.35); text-align: left;">'
+                .. '[[File:%s_Class_Icon.png|28x28px|link=%s]] %s <small>(in [[%s|%s]])</small></th></tr>',
+                bar, class.colour, (class.name:gsub(' ', '_')), class.link, class.name, class.link, class.form)
             for _, row in ipairs(list) do
                 local quantity = row.Quantity and amount(row.Quantity) or '1'
                 if row.Most then quantity = quantity .. ' ×1–' .. row.Most end
-                out[#out + 1] = string.format('<tr><td>[[File:%s.png|link=%s]]</td><td>[[%s]]</td>'
-                    .. '<td style="text-align:center;">%s</td><td>%s</td></tr>',
-                    row.Name, row.Name, row.Name, quantity, chance(row.Chance))
+                out[#out + 1] = string.format('<tr style="background: rgba(%s, 0.12);">'
+                    .. '<td style="%s text-align: center; width: 44px;">[[File:%s.png|%s|link=%s]]</td>'
+                    .. '<td>[[%s]]</td><td style="text-align: center;">%s</td><td>%s</td></tr>',
+                    class.colour, bar, row.Name, ICON, row.Name, row.Name, quantity, chance(row.Chance))
             end
         end
     end
     if #out == 0 then return '' end
-    return '<table class="wikitable mw-collapsible mw-collapsed"><caption>Master Classes\' Related Info</caption>'
+    return '<table class="wikitable mw-collapsible mw-collapsed" style="min-width: 60%;">'
+        .. "<caption>Master Classes' Related Info</caption>"
         .. '<tr><th>Icon</th><th>Item</th><th>Amount</th><th>Chance</th></tr>' .. table.concat(out) .. '</table>'
 end
 
