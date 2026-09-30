@@ -8,7 +8,7 @@ Template:EnemyInfobox, Template:EnemyDropTable, Template:EnemyNote) and one
 sandbox page per sample article, holding that article as the migration would
 write it, with `enemy=` naming the monster. Every title must be free at the
 moment it is written: a page that exists is refused, never overwritten.
-`Module:Enemy/data.json` goes up separately, through `wiki-data`.
+`Module:Enemy/data.json` goes first, built from 1.22 under the JSON content model.
 """
 
 from __future__ import annotations
@@ -22,11 +22,19 @@ sys.argv, go = sys.argv[:1], "--go" in sys.argv
 sys.path.insert(0, ".claude/scratch")
 import enemy_migrate as mig  # noqa: E402  (its main() runs a dry run on import)
 from idleonwikibot.core.wiki import upload  # noqa: E402
+from idleonwikibot.core.wiki.source import Source  # noqa: E402
+from idleonwikibot.core.wiki.subjects.enemy import enemy_data  # noqa: E402
+from idleonwikibot.repos.version import Version  # noqa: E402
 
 SANDBOX = "User:BigCoight/sandbox/Enemy/"
-SAMPLES = ["Frog", "Baba Yaga", "Crystal Carrot", "Crystal Glunko", "King Doot", "Baby Troll", "Trench Fish", "Rift Slug", "Snowman"]
+#: One article of each kind: type, scaled, condition on a drop, title, name clash.
+SAMPLES = ["Frog", "Baba Yaga", "King Doot", "Fallen Meteor", "Shell Snake", "Ghost (Event)", "Purple Mushroom",
+           "Rift Slug", "Ancientfish", "Crystal Carrot", "Crystal Glunko", "Pincermin", "Baby Troll", "Trench Fish",
+           "Snowman"]
+#: Monsters with no article yet, drawn as the page Part 3 creates.
+NEW = ["Verminous"]
 PAGES = [
-    ("Module:Enemy", "wiki/Module_Enemy.lua", "scribunto"),
+    ("Module:Enemy", "wiki/Module_Enemy.lua", ""),
     ("Template:EnemyInfobox", "wiki/Template_EnemyInfobox.wiki", ""),
     ("Template:EnemyDropTable", "wiki/Template_EnemyDropTable.wiki", ""),
     ("Template:EnemyNote", "wiki/Template_EnemyNote.wiki", ""),
@@ -36,7 +44,11 @@ DRAFTS = pathlib.Path(".claude/scratch/enemy_sandbox")
 DRAFTS.mkdir(exist_ok=True)
 
 rows = mig.rows_by_page()
-plan = [(title, pathlib.Path(path).read_text(encoding="utf-8"), model) for title, path, model in PAGES]
+# The data page, built from 1.22 alone. `wiki-data` builds every subject first,
+# and one of them reads builds this worktree does not hold.
+DATA_PAGE = enemy_data(Source.for_version(Version("1.22", sections_root=pathlib.Path("generated/sections"))), "1.22")
+plan = [(DATA_PAGE.title, DATA_PAGE.text, DATA_PAGE.content_model)]
+plan += [(title, pathlib.Path(path).read_text(encoding="utf-8"), model) for title, path, model in PAGES]
 for title in SAMPLES:
     new, _, problems = mig.build(title, mig.w.read(title), rows[title], sandbox=True)
     if problems:
@@ -45,6 +57,11 @@ for title in SAMPLES:
     new = re.sub(r"\[\[\s*Category:[^\]]*\]\]\n?", "", new)
     (DRAFTS / (re.sub(r"[^\w]+", "_", title) + ".wiki")).write_text(new, encoding="utf-8")
     plan.append((SANDBOX + title, new, ""))
+
+for title in NEW:
+    draft = f"{{{{EnemyInfobox|enemy={title}}}}}\n{{{{EnemyDropTable|enemy={title}}}}}\n"
+    (DRAFTS / (re.sub(r"[^\w]+", "_", title) + ".wiki")).write_text(draft, encoding="utf-8")
+    plan.append((SANDBOX + title, draft, ""))
 
 for title, text, _ in plan:
     state = "free" if mig.w.read(title) is None else "EXISTS -- refused"

@@ -137,7 +137,13 @@ end
 local function nav(one)
     local left, right = '', ''
     local function side(name)
-        return string.format('[[File:%s_icon.png|16px|link=%s]] [[%s]]', name, name, name)
+        -- Not every monster has an icon uploaded; a missing one is left out
+        -- rather than drawn as a broken link.
+        local icon = mw.title.new('File:' .. name .. '_icon.png')
+        if icon and icon.file and icon.file.exists then
+            return string.format('[[File:%s_icon.png|16px|link=%s]] [[%s]]', name, name, name)
+        end
+        return string.format('[[%s]]', name)
     end
     if one.prev then left = string.format('[[File:ArrowLeft.png|15px|link=%s]]', one.prev) .. side(one.prev) end
     if one.next then right = side(one.next) .. string.format('[[File:ArrowRight.png|15px|link=%s]]', one.next) end
