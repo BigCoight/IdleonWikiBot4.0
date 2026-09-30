@@ -1042,5 +1042,9 @@
  {
   "file": "Data_Enemy_Drops.wiki",
   "title": "Data:Enemy Drops"
+ },
+ {
+  "file": "Template_SharedDropTable.wiki",
+  "title": "Template:SharedDropTable"
  }
 ]

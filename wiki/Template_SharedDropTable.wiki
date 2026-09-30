@@ -1,0 +1,29 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''EnemyDrops''' Cargo table, which [[Data:Enemy Drops]] fills from [[Module:Enemy/data.json]]; IdleonWikiBot writes that data from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
+}}
+
+A shared drop table's page: what the table drops, and everything that rolls it.
+Replaces the hand-typed <code>{{tl|RareDropTable}}</code> rows and the query
+beside them.
+
+=== Usage ===
+On the table's own page (<code>DropTable1</code>, <code>SuperDropTable1</code>):
+<pre>{{SharedDropTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>table</code> || The table, as the game names it. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== What it draws ===
+* '''Sources Using This Table''' — every monster, skill node and chest that rolls the table, with how many times and at what chance; a mega-rare table lists the rare tables that roll it, each with its monsters under it.
+* '''The table''' — its rows at their own chances, a table it rolls expanded in place.
+
+It stores nothing.
+</noinclude><includeonly>{{#invoke:Enemy|sources|table={{{table|{{PAGENAME}}}}}}}{{EnemyDropTable|table={{{table|{{PAGENAME}}}}}}}</includeonly>
