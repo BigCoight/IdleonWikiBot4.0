@@ -1010,5 +1010,41 @@
  {
   "file": "Help_Bot_Data_Tables.wiki",
   "title": "Help:Bot Data/Tables"
+ },
+ {
+  "file": "Module_Enemy.lua",
+  "title": "Module:Enemy"
+ },
+ {
+  "file": "Template_EnemyInfobox.wiki",
+  "title": "Template:EnemyInfobox"
+ },
+ {
+  "file": "Template_EnemyDropTable.wiki",
+  "title": "Template:EnemyDropTable"
+ },
+ {
+  "file": "Template_EnemyNote.wiki",
+  "title": "Template:EnemyNote"
+ },
+ {
+  "file": "Template_EnemyStore.wiki",
+  "title": "Template:EnemyStore"
+ },
+ {
+  "file": "Template_EnemyDropStore.wiki",
+  "title": "Template:EnemyDropStore"
+ },
+ {
+  "file": "Data_Enemies.wiki",
+  "title": "Data:Enemies"
+ },
+ {
+  "file": "Data_Enemy_Drops.wiki",
+  "title": "Data:Enemy Drops"
+ },
+ {
+  "file": "Template_SharedDropTable.wiki",
+  "title": "Template:SharedDropTable"
  }
 ]

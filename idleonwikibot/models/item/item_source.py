@@ -59,6 +59,10 @@ class ItemSource(Model):
     #: chance already accounts for it.
     rolls: Numeric | None = None
 
+    #: What the source waits on: a quest's internal name, or the game's own
+    #: words for a condition (`(Enter World 4)`, a Ninja Castle hat's). Empty
+    #: for a source that waits on nothing.
+    condition: str = ""
     #: The repository this was read out of. **Every source names one**, so a
     #: wrong source is traced back to the route that produced it rather than
     #: argued about, and a route that starts producing nonsense can be found by

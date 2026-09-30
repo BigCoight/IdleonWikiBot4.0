@@ -228,3 +228,10 @@ def test_an_npc_is_published_under_its_pages_title(extracted: Callable[[str], Ve
     assert "Dog Bone" not in {row.get("reference") for row in sources if row.get("kind") == "Quest"}
     uses = json.loads(item_uses.item_uses_data(source, "1.22").text)["uses"]
     assert not [row for row in uses if str(row.get("key")).startswith("Dog Bone: ")]
+
+
+def test_only_bandit_bob_hands_over_cards_at_the_first_meeting(extracted: Callable[[str], Version]) -> None:
+    rows = npc.npc_rows(Source.for_version(extracted("1.22")))
+    granted = {row["name"]: row["cardGrant"] for row in rows if "cardGrant" in row}
+    assert granted == {"Bandit Bob": {"card": "Bandit Bob Card", "quantity": 10.0,
+                                      "condition": "first_meeting", "platform": 0}}

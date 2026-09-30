@@ -277,6 +277,7 @@ checked rather than rewriting eight nobody has looked at.
 |---|---|
 | `Module:Arcade/data.json` | `ArcadeShop` |
 | `Module:Companion/data.json` | `Companions` |
+| `Module:Enemy/data.json` | `EnemyData`, `EnemyDrops` |
 | `Module:Gemshop/data.json` | `GemShop` |
 | `Module:Item/data.json` | `ItemData` |
 | `Module:ItemSource/data.json` | `ItemSourceData` |
@@ -303,7 +304,7 @@ and the page is the bot's own business.
 These are editors' and no run touches them. They are listed so that a table
 going empty is traced to the right place:
 
-`AutolinkTerms`, `CompanionNotes`, `GemShopNotes`, `NPCNotes`, `QuestNotes`,
+`AutolinkTerms`, `CompanionNotes`, `EnemyNotes`, `GemShopNotes`, `NPCNotes`, `QuestNotes`,
 `SpelunkingNotes`, `TalentNotes`, `TomeNotes`.
 
 `WrittenSourceData` is not fed by a `Data:` page either, but it is not an

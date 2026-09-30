@@ -35,6 +35,7 @@ SOURCE_FIELDS: tuple[str, ...] = (
     "namedBy",
     "origin",
     "runtime",
+    "condition",
 )
 
 
@@ -114,6 +115,21 @@ def _source_name(source: Source, one: Any) -> str:
     return f"{skill[1]} {found}" if skill and found else found
 
 
+def _condition(source: Source, condition: str) -> str:
+    """What a source waits on, as the page shows it.
+
+    A quest is linked to the NPC's section that offers it, as the enemy pages
+    link it; the game's own words for any other condition are kept as they are.
+    """
+    if not condition:
+        return ""
+    found = source.quest(condition)
+    if found is None:
+        return condition
+    npc, title = found
+    return f"([[{npc}#{title}|{npc}]])"
+
+
 #: Kinds the bot works out but does not publish. A `Code` source names the
 #: handler that granted the item, which reads as `Killing a monster` at best and
 #: as nothing at all on a third of them.
@@ -168,6 +184,7 @@ def item_source_data(source: Source, version: str) -> DataPage:
             skill = _skilling(source, one)
             if skill and not said.get("page"):
                 said["page"] = skill[0]
+            said["condition"] = _condition(source, one.condition)
             row: dict[str, Any] = {"item": item, "ordering": at}
             for field in SOURCE_FIELDS:
                 row.update(item_field(field, said.get(field)))

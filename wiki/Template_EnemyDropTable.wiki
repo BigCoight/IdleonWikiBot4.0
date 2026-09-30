@@ -1,0 +1,33 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''EnemyDrops''' Cargo table, which [[Data:Enemy Drops]] fills from [[Module:Enemy/data.json]]; IdleonWikiBot writes that data from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
+}}
+
+A monster's drop table: every drop the game gives it, in the game's order, with
+each shared table it rolls expanded in place under a separator. Replaces
+<code>{{tl|DropTable/head}}</code> and its <code>{{tl|DropTable}}</code> rows.
+
+=== Usage ===
+<pre>{{EnemyDropTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>enemy</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== What each row says ===
+* '''Chance''' — through [[Template:Chancedisplay]]. A shared table's rows show the chance of the monster dropping the item: the table's chance times the row's, the same figure the item's own page gives.
+* '''Quantity''' — through [[Template:Numdisplay]].
+* A drop the game gates on a quest links the NPC's quest; one it gates on a condition says so.
+* The separator gives how many times the table is rolled, and the chance of reaching it.
+
+=== Stores ===
+On an article, one '''NormalDropTables''' row per drop and per shared table, as
+[[Template:MainDrops]] did: the DropTable pages, [[Module:SourcesQuery]] and
+the Weakness line still read it.
+</noinclude><includeonly>{{#invoke:Enemy|drops}}</includeonly>

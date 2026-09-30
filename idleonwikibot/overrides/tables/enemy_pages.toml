@@ -1,0 +1,217 @@
+# The wiki's article title for a monster, where it is not the game's name.
+#
+# `Module:Enemy/data.json` gives every monster the page it is drawn on. The
+# default is the name the game shows. These are the monsters whose article the
+# wiki titled otherwise, measured on the live wiki 2026-09-30 (task W15):
+#
+#   * `ghost` -- the Giftmas 2020 monster. `Ghost` is the item's page.
+#   * `slimeR` -- the game spells it `Valenslime`; the article is `Valentslime`.
+#   * `mushPtutorial`, `demonPtutorial` -- the tutorial monsters, which the game
+#     gives no name at all.
+#
+# **Only a monster in the card order has an article by default.** One outside
+# it has an article only where this file names it: the titles of dungeon
+# monsters, skill nodes, event boxes and pets belong to other pages, and "The
+# Rift" is the area's. The ten below keep the game's name as their title.
+#
+# A title that is not the game's name is the wiki's answer, and the data says
+# so (`titledBy`).
+#
+# WRITTEN BY CODE: no.
+
+[[page]]
+monster = "ghost"
+title = "Ghost (Event)"
+
+[[page]]
+monster = "slimeR"
+title = "Valentslime"
+
+[[page]]
+monster = "mushPtutorial"
+title = "Purple Mushroom"
+
+[[page]]
+monster = "demonPtutorial"
+title = "Purple Demon"
+
+
+[[page]]
+monster = "rift1"
+title = "Rift Spooker"
+
+[[page]]
+monster = "rift2"
+title = "Rift Slug"
+
+[[page]]
+monster = "rift3"
+title = "Rift Jocund"
+
+[[page]]
+monster = "rift4"
+title = "Rift Hivemind"
+
+[[page]]
+monster = "rift5"
+title = "Rift Stalker"
+
+[[page]]
+monster = "Meteor"
+title = "Fallen Meteor"
+
+[[page]]
+monster = "sheepB"
+title = "Floofie"
+
+[[page]]
+monster = "snakeY"
+title = "Shell Snake"
+
+[[page]]
+monster = "crabcakeB"
+title = "Mr Blueberry"
+
+[[page]]
+monster = "shovelY"
+title = "Plasti Doug"
+
+# Where a monster is, as the wiki has it, for the monsters the game places on
+# no map: the minibosses, the Rift's and the Caverns' monsters, and the event
+# monsters are spawned by their maps' own scripts, which no table records.
+# Taken from the articles' `{{InfoEnemy}}` on 2026-09-30 (task W15).
+#
+#   * `area` -- a map name, exactly as the game's map table spells it.
+#   * `world` -- only where the game gives none, in the game's spelling.
+#   * `where` -- the article's own words (`customarea`), word for word.
+#
+# Left out, as no place: `area=fillername` (Magni Pufferfin), `TutorialA` and
+# `TutorialB`, and `world=Any`, `Random Event`, `Tutorial`. A crystal's "Any
+# ... Area" is the game's rule and is drawn from it. Crystal Glunko's The Hole
+# is the maintainer's, like Ancient Golem's.
+#
+# The data says whose each value is (`placedBy`).
+
+[[place]]
+monster = "caveC"
+area = "The Hole"
+
+[[place]]
+monster = "caveB"
+area = "The Hole"
+
+[[place]]
+monster = "caveD"
+area = "The Hole"
+
+[[place]]
+monster = "babayaga"
+area = "Birch Enclave"
+world = "Blunder Hills"
+where = "[[Colosseum/Dewdrop|Dewdrop Colosseum]]"
+
+[[place]]
+monster = "babaHour"
+area = "The Mimic Hole"
+world = "Yum-Yum Desert"
+where = "[[Colosseum/Sandstone|Sandstone Colosseum]]"
+
+[[place]]
+monster = "mini6a"
+area = "Troll Broodnest"
+world = "Spirited Valley"
+where = "[[Colosseum/Whimsical|Whimsical Colosseum]]"
+
+[[place]]
+monster = "shovelR"
+where = "[[Colosseum|Sandstone Colosseum]]"
+
+[[place]]
+monster = "mini3a"
+area = "Refrigeration Station"
+world = "Frostbite Tundra"
+where = "[[Colosseum/Chillsnap|Chillsnap Colosseum]]"
+
+[[place]]
+monster = "mini5a"
+area = "The Killer Roundabout"
+world = "Smolderin' Plateau"
+where = "[[Colosseum/Molten|Molten Colosseum]]"
+
+[[place]]
+monster = "poopBig"
+area = "The Office"
+world = "Blunder Hills"
+
+[[place]]
+monster = "Meteor"
+where = "[[Random Events|Meteorite Event]]"
+
+[[place]]
+monster = "sheepB"
+where = "Spawned from {{ItemDisplay|Gummy Bunny}}"
+
+[[place]]
+monster = "ghost"
+where = "Spawned from killing monsters during the [[Events|Giftmas Event]]"
+
+[[place]]
+monster = "slimeB"
+area = "Jungle Perimeter"
+world = "Blunder Hills"
+
+[[place]]
+monster = "babaMummy"
+world = "Yum-Yum Desert"
+where = "[[Secrets]]"
+
+[[place]]
+monster = "crabcakeB"
+where = "Spawned from {{ItemDisplay|Beach Oyster}}"
+
+[[place]]
+monster = "mini4a"
+area = "Spaceway Raceway"
+world = "Hyperion Nebula"
+where = "[[Colosseum/Astro|Astro Colosseum]]"
+
+[[place]]
+monster = "shovelY"
+where = "Spawned from {{ItemDisplay|Beach Oyster}}"
+
+[[place]]
+monster = "rift1"
+area = "The Rift"
+world = "Hyperion Nebula"
+
+[[place]]
+monster = "rift2"
+area = "The Rift"
+world = "Hyperion Nebula"
+
+[[place]]
+monster = "rift3"
+area = "The Rift"
+world = "Hyperion Nebula"
+
+[[place]]
+monster = "rift4"
+area = "The Rift"
+world = "Hyperion Nebula"
+
+[[place]]
+monster = "rift5"
+area = "The Rift"
+world = "Hyperion Nebula"
+
+[[place]]
+monster = "snakeY"
+where = "Spawned from {{ItemDisplay|Gummy Bunny}}"
+
+[[place]]
+monster = "slimeR"
+where = "Spawned from using {{ItemDisplay|Lovey Dovey Letter}}"
+
+[[place]]
+monster = "skele"
+where = "[[Colosseum/Chillsnap|Chillsnap Colosseum]]"

@@ -127,15 +127,28 @@ local function mapHtml(area)
     return string.format(TEMPLATE_MAP, area.title, svg)
 end
 
+--- A name as the enemy tables key it: the apostrophe in either spelling removed.
+local function enemyKey(name)
+    return (mw.text.decode(name or ''):gsub("'", ''))
+end
+
+--- The monsters whose main area this is: EnemyData's (Module:Enemy), with an
+--- area an EnemyNote gives on the monster's article taking its place.
 local function enemyHtml(area)
     local out = {}
+    local keys = string.format('"%s","%s"', enemyKey(area.name), enemyKey(area.title))
     local results = mw.ext.cargo.query(
-        'Enemies',
-        '_pageName=Enemy, Image=EnemyImage',
-        { where = 'Areas HOLDS LIKE "' .. mw.text.nowiki(area.title) .. '"' }
+        'EnemyData, EnemyNotes',
+        'EnemyData.Page=Enemy',
+        {
+            join = 'EnemyData.PageKey=EnemyNotes.EnemyKey',
+            where = 'EnemyData.Page<>"" AND (EnemyNotes.AreaKey IN (' .. keys .. ') OR ('
+                .. '(EnemyNotes.AreaKey IS NULL OR EnemyNotes.AreaKey="") AND EnemyData.AreaKey IN (' .. keys .. ')))',
+        }
     )
     for _, record in ipairs(results) do
-        out[#out + 1] = string.format(TEMPLATE_ENEMY, record.Enemy, record.EnemyImage)
+        local page = mw.text.decode(record.Enemy)
+        out[#out + 1] = string.format(TEMPLATE_ENEMY, page, page .. ' Idle.gif')
     end
     return table.concat(out)
 end

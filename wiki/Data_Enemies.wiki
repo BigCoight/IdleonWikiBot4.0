@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores the '''EnemyData''' Cargo table from the data [[Module:Enemy/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Module:Enemy]].<br/>Blanking this page empties the EnemyData table, and every enemy page goes blank with it.
+}}
+
+{{#invoke:Enemy|store}}

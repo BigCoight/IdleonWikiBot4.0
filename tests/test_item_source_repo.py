@@ -66,7 +66,7 @@ class _Rows:
 
 
 def _drop(item: str, kind: str = "Item", chance: float = 0.5, quantity: int = 1) -> Any:
-    return SimpleNamespace(item=item, kind=kind, chance=chance, quantity=quantity)
+    return SimpleNamespace(item=item, kind=kind, chance=chance, quantity=quantity, quest_link=None)
 
 
 def _repo() -> ItemSourceRepo:
