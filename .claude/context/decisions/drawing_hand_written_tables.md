@@ -1,0 +1,85 @@
+# Drawing the hand-written tables (W16) -- decisions awaiting numbers
+
+Settled by the maintainer on 2026-09-30, in W16's question round, on the
+design in [`state/hand-written-tables-part1.md`](../state/hand-written-tables-part1.md).
+Other workers were live, so these carry no numbers; the architect assigns them
+at the merge.
+
+## Families are drawn by rows
+
+**The Button first, then Post Office, Colosseum, the dialogue on free pages,
+the dungeon subpages, the card packs, Events/Shop, then the rest by rows.**
+W13's and W18's pages wait until each merges.
+
+- **Why:** the largest pages first, and the first four were paired before the
+  question round (The Button 490 of 500, Post Office orders 118 of 118 and
+  rewards 88 of 88, Colosseum waves on all six pages).
+- **Rejected:** by readers; by the maintainer's own use.
+
+## The event tables are this task's
+
+**The 48 event tables (547 held rows on the `Events/*` pages) are drawn by
+W16, as its last family of Part 2, extending W3's events subject.**
+
+- **Why:** the maintainer's choice; the brief left it open between W16 and
+  W3's follow-up.
+
+## A row template's reader is repointed, in this task
+
+**Where a drawn table stops calling a row template that fills a Cargo store,
+the store's readers are pointed at the bot's data instead, in this task.**
+`Orders/rowR` fills `PORewards`; `Module:SourcesQuery` reads it for the item
+infoboxes (`InfoItem`, `InfoCard`, `ItemInfoboxLayout`, `EnemyDropTable`).
+`Module:SourcesQuery` is repointed at `Module:ItemSource/data.json`'s
+`PostOffice` sources, then `PORewards` is left to empty. Each edit is shown
+for the maintainer's go.
+
+- **Why:** the maintainer widened the brief to include it rather than file a
+  separate task. The architect records the widening in W16's brief.
+- **Rejected:** keeping the store filled from the module; leaving the
+  templates and listing them only.
+- **Consequence:** Post Office is published after, or with, the repoint.
+  Templates left with no caller are not deleted by the bot (it deletes only
+  its own sandbox); they are listed in the report.
+
+## This task builds the repositories its tables need
+
+**A gap one table needs is built here, from the game's own code or list, with
+a test against the wiki row**, as W6, W13 and W15 may. A value written in the
+game's code is captured as a `_customblocks` fact first, as Task 10 does.
+
+- **Found so far:** The Button's bonus per press (`Button_BonusPerTime`, the
+  nine on-screen labels), the Colosseum chest thresholds (bronze
+  `c6 * s^5`, silver `c7 * (s+1)^4`, gold `c8 * (s+1)^2`), Keychains (no
+  repository; the inventory's `KeychainBonusRepo` does not exist).
+- **Rejected:** sending every gap to the Master Architect.
+
+## The game's value is published where it contradicts the wiki
+
+**Where the game and a hand-written value disagree, the game's value is
+published, and the report lists every changed cell, the wiki's value against
+the game's.** Divinity's sacrifice cost row 0: wiki 50 and 100, game 49 and 97.
+
+- **Rejected:** a note on each changed row; a stop per table.
+
+## Events/Shop's Source column is the wiki's, carried as notes
+
+**Name, price and description come from `EventShopHistoryRepo`; the Source
+cell is the wiki's text, carried word for word as a `{{TableNote}}` per
+upgrade.** The repository's upgrades the page lacks are added with an empty
+Source.
+
+- **Why:** the repository holds only the editions archived builds captured.
+  Golden Tome: the wiki lists Summer Break (2024), Anniversary (2025) and
+  Valenslimes Day (2026); the repository holds `1.06 LovelyDovey` and
+  `1.19 SummerFunner`.
+- **Rejected:** the repository's editions alone; both, with the wiki's
+  remainder as a note.
+
+## The wiki's correction of a game typo is carried as a note
+
+**The game's text is published and the wiki's correction overrides the cell
+as a `{{TableNote}}`.** The Button, 10 rows: the game writes "the 4rd type of
+Arcane Cultist Tachyon", the wiki "4th".
+
+- **Rejected:** publishing the typo with no note.
