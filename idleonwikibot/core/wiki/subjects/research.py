@@ -27,15 +27,18 @@ from idleonwikibot.core.wiki.subjects.shared import (
     per_level,
     without_phrases,
 )
+from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
-from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world5.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
-from idleonwikibot.repos.world7.research_grid_fills_repo import ONLY, ResearchGridFillsRepo
+from idleonwikibot.repos.world7.research_grid_fills_repo import (
+    ONLY,
+    ResearchGridFillsRepo,
+)
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 
