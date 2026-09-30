@@ -82,7 +82,9 @@ Office orders, card packs, flags, forge, Worship, and the boss lines
 ## Open questions
 
 1. **Order**: families by rows (The Button first), by readers, or by what the
-   maintainer uses most?
+   maintainer uses most? Fixed already: W13 and W18 run alongside this task,
+   so the pages and modules they own wait until each merges (the prompt lists
+   them).
 2. **Events**: 48 event tables (547 rows held) are still hand-written after
    W3. In this task, or W3's own follow-up?
 3. **Row templates and Cargo stores** a converted table used (`Colosseumwave/row`,

@@ -71,6 +71,19 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
      counts.
+   - **W13 and W18 run at the same time as this task.** Until each merges
+     into `main`, do not edit the pages or modules they own:
+     - W13: Research, Farming, Cooking, Breeding, the `Dungeons` page, Gaming,
+       Royal Guardian, `Module:Item/data.json`, `Module:ItemBox`, and those
+       pages' `Module:<Page>`/`data.json` and subject modules;
+     - W18: the six `{{Boss}}` pages (Amarok, Efaunt, Chizoar, Massive Troll,
+       Kattlekruk, Emperor), the four world bosses (Dilapidated Slush, Mutated
+       Mush, Demented Spiritlord, Domeo Magmus), `Template:Boss`,
+       `Module:Enemy` and `core/wiki/subjects/enemy.py`.
+     Start with families on other pages: The Button, Colosseum, Post Office,
+     the dungeon subpages, dialogue, Gem Shop, the card packs, Events/Shop.
+     The `{{Area}}` sweep skips `Module:Enemy` until W18 merges. When one of
+     them merges, merge `main` into this branch before touching its pages.
    - **Part 1 is read-only and a stop**: per family, its tables, the
      repository for each, the rows paired against it, the wiki-only rows and
      notes to carry, and the module and data page it would use, with the
