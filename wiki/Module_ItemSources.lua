@@ -67,7 +67,7 @@ local ANCHOR = 'ItemSources'
 -- explains the number rather than correcting it.
 local function route(one)
     -- What the source waits on, as ItemSourceData holds it ready to show.
-    local waits = (one.Condition or '') ~= '' and (' ' .. one.Condition) or ''
+    local waits = (one.WaitsOn or '') ~= '' and (' ' .. one.WaitsOn) or ''
     local table_name = one.SharedTable or ''
     if table_name == '' then return waits end
     local rolls = tonumber(one.Rolls)
@@ -467,7 +467,7 @@ function p.render(frame)
     if problem then return problem end
     local rows = mw.ext.cargo.query(
         'ItemSourceData',
-        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls,Condition',
+        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls,WaitsOn',
         {
             where = 'Item="' .. one.InternalName .. '"',
             orderBy = 'Ordering',
@@ -500,7 +500,7 @@ function p.render(frame)
                 Kind = row.Kind,
                 SharedTable = row.SharedTable,
                 Rolls = row.Rolls,
-                Condition = row.Condition,
+                WaitsOn = row.WaitsOn,
                 Chance = measured(mine.Chance) ~= '' and mine.Chance or row.Chance,
                 Quantity = (mine.Quantity or '') ~= '' and mine.Quantity
                     or row.Quantity,

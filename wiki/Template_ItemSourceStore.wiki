@@ -64,7 +64,7 @@ Set where the game works the source out while running rather than holding it in
 a table. '''Absent means false''': a flag with nothing to say is left off rather
 than written as 0.
 
-=== Condition ===
+=== WaitsOn ===
 What the source waits on, ready to show: a quest as a link to the NPC's
 section that offers it (<code>([[Picnic Stowaway#Beating Up Frogs for some Sauce|Picnic Stowaway]])</code>),
 or the game's own words for a condition (<code>(Enter World 4)</code>). Empty
@@ -85,7 +85,7 @@ for a source that waits on nothing.
  |NamedBy=String
  |Origin=String
  |Runtime=Integer
- |Condition=Wikitext
+ |WaitsOn=Wikitext
 }}</noinclude><includeonly>{{#cargo_store:_table=ItemSourceData
  |Item={{{item|}}}
  |Ordering={{{ordering|}}}
@@ -100,5 +100,5 @@ for a source that waits on nothing.
  |NamedBy={{{namedBy|}}}
  |Origin={{{origin|}}}
  |Runtime={{{runtime|}}}
- |Condition={{{condition|}}}
+ |WaitsOn={{{condition|}}}
 }}</includeonly>
