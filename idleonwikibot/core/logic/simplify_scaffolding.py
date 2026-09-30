@@ -543,6 +543,12 @@ def _split_chains(statements: list[Statement]) -> list[Statement]:
     Order preserved as the compiler wrote it -- the rightmost target is assigned
     first in JavaScript, but these values are constants or fresh reads, so the
     order is immaterial and source order reads more naturally.
+
+    **A value that acts is worked out once.** `this._DN5 = i = t++` steps `t`
+    one time; written as `this._DN5 = t++` and `i = t++` it steps it twice, and
+    the Lab's chip rotation read as drawing every other slot. Such a chain is
+    written the way JavaScript runs it: the rightmost target takes the value,
+    and each one to its left takes the target beside it.
     """
     out: list[Statement] = []
     for statement in statements:
@@ -553,10 +559,25 @@ def _split_chains(statements: list[Statement]) -> list[Statement]:
         if len(parts) >= 3:
             targets = [p.strip() for p in parts[:-1]]
             value = parts[-1].strip()
-            out.extend(Leaf(f"{target} = {value}") for target in targets)
+            if _ACTS.search(value):
+                out.append(Leaf(f"{targets[-1]} = {value}"))
+                out.extend(
+                    Leaf(f"{target} = {source}")
+                    for target, source in reversed(list(zip(targets[:-1], targets[1:], strict=True)))
+                )
+            else:
+                out.extend(Leaf(f"{target} = {value}") for target in targets)
         else:
             out.append(statement)
     return out
+
+
+#: A value whose working-out does something: a step, or a call that is not
+#: plain arithmetic.
+_ACTS = re.compile(
+    r"\+\+|--|(?<![\w.])(?!(?:min|max|floor|ceil|round|abs|pow|sqrt|log|str|len)\()"
+    r"[A-Za-z_][\w.]*\("
+)
 
 
 # -- pass 4: collapse an adjacent intermediate -------------------------------
