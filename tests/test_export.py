@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.export.json_export import compact, export_repository
 from idleonwikibot.core.export import run
+from idleonwikibot.core.export.json_export import compact, export_repository
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText
