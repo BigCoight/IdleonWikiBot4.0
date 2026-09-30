@@ -253,10 +253,11 @@ class Effects(NodeRenderer):
             if loop is not None
             else []
         )
+        scope = self._scope_of(place, name)
         for one in _walk(self._root):
             if one.type != "identifier" or one == place or self.text(one) != name:
                 continue
-            if _engine_member(one, self.text):
+            if _engine_member(one, self.text) or self._scope_of(one, name) != scope:
                 continue
             if node.end_byte <= one.start_byte < end:
                 return False

@@ -285,10 +285,10 @@ class Statements(Returns):
         # container's own spelling -- the source carries the engine's `.h` and
         # its casts, and this is the rendered one.
         self._lifted[_span(inner)] = container
-        return (
-            f"{bound} = {container}\n"
-            f"{self._node(left)} = {self._node(right)}"
-        )
+        write = f"{self._node(left)} = {self._node(right)}"
+        if self._idle_engine_binding(inner):
+            return write
+        return f"{bound} = {container}\n{write}"
 
     def _statement(self, node: Node) -> str:
         """Render a node that stands in statement position.

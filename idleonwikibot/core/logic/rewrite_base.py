@@ -202,8 +202,8 @@ class NodeRenderer:
             return None
         return self._inlined[name]
 
-    def _shadowed(self, node: Node, name: str) -> bool:
-        """Whether a function between this node and the rewritten root declares the name."""
+    def _scope_of(self, node: Node, name: str) -> Node | None:
+        """The function whose parameter this name is here, or None for the body's own."""
         current = node.parent
         while current is not None and current != self._root:
             if current.type in ("function_expression", "arrow_function"):
@@ -211,12 +211,16 @@ class NodeRenderer:
                 if parameters is not None and any(
                     self.text(one) == name for one in parameters.named_children
                 ):
-                    return True
+                    return current
                 single = current.child_by_field_name("parameter")
                 if single is not None and self.text(single) == name:
-                    return True
+                    return current
             current = current.parent
-        return False
+        return None
+
+    def _shadowed(self, node: Node, name: str) -> bool:
+        """Whether a function between this node and the rewritten root declares the name."""
+        return self._scope_of(node, name) is not None
 
     def _engine_class(self, node: Node | None) -> str | None:
         """The fully qualified engine class this receiver is, or None."""

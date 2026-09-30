@@ -756,3 +756,93 @@ not -- `AchBallzBonuses`, `ClassStatTypes`, `FlagReqs`, `NonAFKscreens`,
 `RG_KillReq`, `RandoListo2`, `RandoMap`, `SummonEnemies`. Those are the only
 rows of the unread-table subject with anything behind them; the other 132 have a
 width match, which is not a route.
+
+## The handlers that read the game's tables (Task 11, 2026-10-01, on 1.22)
+
+Decision 257 reopened on the maintainer's go; the decisions are in
+`decisions/logic.md`. Measured on `49a106e5ea60` (1.22) against the archived
+bundle, and on `47a60ba994e6` (1.21) for the changelog count.
+
+| | 1.22 |
+| --- | ---: |
+| Non-returning bodies (`_event_`, `_customEvent_`, non-returning `_customBlock_`) | 1,463, 702 names |
+| Of them reading `CustomLists` | 415 (297 / 93 / 25) |
+| `init` bodies reading `CustomLists` | 52 (62 columns read only there) |
+| `update` / `draw` bodies reading `CustomLists` | 0 |
+| **Handlers rendered** | **462**: 297 `_event_`, 93 `_customEvent_`, 52 `init`, 20 `_customBlock_` |
+| Blocks left out because the rule corpus renders them | 5: `ActionBlock`, `AFKcode`, `performETCaction`, `OfficeboxOrders`, `KilledMonsterType` |
+| Behaviour classes unresolved | 0 |
+| Render time | 261-359 s |
+| Rendered | 7.9 M characters, 133,034 lines |
+
+**The Chip Repository rotation is in `ActorEvents_548.init`**, the Lab's
+setup code, and in no handler. Today's renderer printed it wrong four ways
+before this task: the repeated `this._DN2 = floor(1000 * getRandom())` named
+and moved above the `makeRandom` that seeds it, each of its lines left a bare
+`value`; `len(ChipDesc) - 10` substituted into `len - 10 * (1 - d)`, printing
+`(len - 10) * (1 - d)`; and `this._DN5 = i = t++` split into two steps.
+
+### The statement renderer, re-taken
+
+A117's two figures, on the old renderer and the new. The malformed-line test is
+an assignment not set off by its own bracket or comma (`if null == r = ... :`,
+`A and x = v`); an annotation's `N = Name` and the `with e = v` header are not
+counted.
+
+| | Old renderer | New |
+| --- | ---: | ---: |
+| Handlers with a malformed line (415 old / 462 new) | 316 | **0** |
+| Raw JavaScript left in a callback | 584 lines in 148 | 0 |
+| Lines where a compiler temporary is a receiver | 14,919 in 353 | 2,259 in 216 |
+| Lines holding `e.gameAttributes` / `e = Engine.engine` | 5,512 | 519 |
+| Rule corpus: rules with a malformed line (1,722) | 50 | 0 |
+
+The 2,259 left are locals that hold game objects -- an array being filled
+(`r.push`), a tween (`n.tween`, `n.value`), an actor (`o.dead`), the key event
+(`e.keyCode`) -- which the rule corpus also leaves as the compiler named them.
+`var e = this` is `this` and a write through the engine is `save.X`. The 519
+engine bindings kept are ones whose letter is read some other way within
+reach of the binding -- `_customBlock_initialize3` keeps 64 of 164, a loop
+round each read counted -- which the rule declines rather than guesses.
+
+### The rule corpus
+
+**165 of 1,722 rules move on 1.22**, each accounted for by the change that
+moved it, measured one change at a time (a rule can move under more than one):
+
+| Change | Rules |
+| --- | ---: |
+| The value-naming pass stops at an effect (below) | 12 |
+| The statement renderer: an assignment used as a value lifted or bracketed (110), an engine-alias write read as `save.` (54), a guard's effects as statements (10), a stepping chain written once (10), the `AddChatMessage` fold (1) | 160 |
+| A leading comma list whose test folds statements, unfolded | 4 |
+| An engine binding nothing reads dropped (5 of the 24 a follow-on: a dead store, an alias resolved, a loop letter freed; the last 4 a `x = []` that then collapses) | 24 + 10 + 4 |
+
+`calls` and `params` do not move; `state` gains attributes in 23 rules, each a
+read through the engine alias. The one line the malformed test still flags,
+`createPolygon.MbsWireframe`'s `new IntMap()[0] = temp`, is a statement.
+
+The value-naming pass was unsound on two rules before this task:
+`RoyalG.OutpostROGbon` printed `(1 + X) * 10` for `1 + X * 10`, and
+`AFKfoodsTimeRedux` defined a name above the name it reads. Five more had named
+an assignment or a `createRecycledActor` call.
+
+### What the changelog would gain
+
+1.21 -> 1.22: **458 -> 462 handlers**; 4 new (`ActorEvents_741`, the Jelly
+Operation: `_customEvent_JellyStuff`, `_event_14`, `_event_15`, `_event_Jelly`),
+none gone, **78 changed**. One changes the columns it reads
+(`ActorEvents_741._event_pressed` gains `Research[49][*]`). The largest:
+`ActorEvents_623._customEvent_SummonStuff` (283 lines), `ActorEvents_713._event_4`
+(112), `ActorEvents_741.init` (96), `ActorEvents_498._event_4` (92),
+`ActorEvents_29.init` (90). Not built: whether the changelog compares handlers
+is the maintainer's decision.
+
+### Worked checks
+
+- The rotation, from `logic/_handlers.json`: three seeded draws in order, the
+  re-draw of a slot that repeats one, and the correction over all three slots
+  (`18..23` pulled back by 10 unless Emporium bonus 37).
+- Task 8's columns by column: `TaskShopDesc[*][*][5]` (the task board's
+  purchase check, `ActorEvents_312._event_`, read through `this._DummyList`),
+  `WorshipBASEinfos[*][6]` (`ActorEvents_340._event_3`, the trial's start),
+  `CompanionDB[*][5]` (`ActorEvents_577._customEvent_CompStuff`, the sprite).
