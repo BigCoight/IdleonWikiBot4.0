@@ -26,6 +26,13 @@ still says where a list of sources links it (``link``, ``label``):
 - **Class drops**: what a kill gives the Death Bringer, the Wind Walker and the
   Arcane Cultist, by the game's rules (`ClassDropsRepo`, `TempestDropsRepo`),
   only where the game gives them.
+- **Bosses**: a boss monster's health, defence and EXP are the fight's
+  (`BossDetailRepo`, `BossRulesRepo`), not ``MonsterDefinitions``', which no
+  fight reads; the Emperor's health is its first showdown's (``scaled``
+  ``showdowns``), and his defence and EXP, which the fight takes from
+  Kattlekruk's slot, are left out. A boss's hits are not one attack, so it has
+  none. A difficulty the door does not offer has no row. The items a kill adds
+  once, after rolling its list, are gated ``per_kill``.
 
 **The article** is the game's name for a monster in the card order, or the
 title `overrides/tables/enemy_pages.toml` gives; a monster outside the card
@@ -55,6 +62,7 @@ from idleonwikibot.models.enemy.enemy_rules import EnemyRules
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.class_drops_repo import ClassDropsRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
@@ -64,6 +72,7 @@ from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
 from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
 from idleonwikibot.repos.overrides import (
+    bosses,
     crystals,
     difficulties,
     load,
@@ -295,7 +304,9 @@ def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
     return out
 
 
-def _stats(attack: float, health: float, defence: float, exp: float, source: Source) -> dict[str, Any]:
+def _stats(
+    attack: float | None, health: float, defence: float | None, exp: float | None, source: Source
+) -> dict[str, Any]:
     tempest = source.repo(TempestDropsRepo).get("tempest")
     rules = source.repo(EnemyRulesRepo).rules()
     return {
@@ -305,10 +316,53 @@ def _stats(attack: float, health: float, defence: float, exp: float, source: Sou
         "exp": exp,
         "accuracy": (
             [defence / float(tempest.accuracy_low_divide), defence * float(tempest.accuracy_high_times)]
-            if tempest is not None else None
+            if tempest is not None and defence is not None else None
         ),
-        "defence0": rules.damage.defence_for_no_damage(attack) if rules is not None else None,
+        "defence0": (
+            rules.damage.defence_for_no_damage(attack) if rules is not None and attack is not None else None
+        ),
     }
+
+
+#: Why a boss monster's row differs from ``MonsterDefinitions``.
+BossFacts = dict[str, Any]
+
+
+def boss_facts(source: Source) -> tuple[dict[str, BossFacts], set[str]]:
+    """Each fought boss monster's stats at the fight and the items its kill adds once,
+    and the boss monsters no fight uses.
+
+    Empty where the build predates the boss rules.
+    """
+    rules = source.repo(BossRulesRepo).rules()
+    if rules is None:
+        return {}, set()
+    details = source.repo(BossDetailRepo)
+    letters = difficulties()
+    found: dict[str, BossFacts] = {}
+    unfought: set[str] = set()
+    for fight in rules.fights:
+        if fight.boss >= len(bosses()):
+            continue
+        prefix = bosses()[fight.boss]
+        unfought |= {f"{prefix}{letter}" for letter in letters[fight.difficulties:]}
+        for difficulty, letter in enumerate(letters[:fight.difficulties]):
+            monster = f"{prefix}{letter}"
+            row = details.get(monster)
+            if row is None:
+                continue
+            showdowns = fight.health.kind == "showdowns"
+            handled = rules.kill(monster) or next(
+                ((one, 0) for one in rules.kills if one.monsters[0].startswith(prefix)), None)
+            found[monster] = {
+                "health": fight.health.at(float(row.health), difficulty),
+                # The Emperor's fight reads Kattlekruk's slot for both: left out.
+                "defence": None if showdowns else float(row.defence),
+                "exp": None if showdowns else float(row.exp),
+                "scaled": "showdowns" if showdowns else None,
+                "once": {one.item for one in handled[0].splices} if handled else set(),
+            }
+    return found, unfought
 
 
 def _weakness(coins: float | None, source: Source) -> str | None:
@@ -340,6 +394,8 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
     code = _code_drops(rules, source)
     enemies = source.repo(EnemyRepo)
     player_scaled = set(rules.player_scaled.monsters) if rules else set()
+    fights, unfought = boss_facts(source)
+    fought = [enemy for enemy in fought if str(enemy.internal_name) not in unfought]
 
     def page_of(key: str | None, step: str) -> str | None:
         """The nearest neighbour with an article, walking the card order."""
@@ -374,6 +430,18 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             "crystal" if rules and key.startswith(rules.crystal.prefix)
             else "player" if key in player_scaled else None
         )
+        boss = fights.get(key)
+        stats = (
+            _stats(None, boss["health"], boss["defence"], boss["exp"], source) if boss is not None
+            else _stats(attack, float(details.monster_hp_total), float(details.defence),
+                        float(details.exp_given), source)
+        )
+        drops = _drops(enemy.drops.drops if enemy.drops else [], source) + code.get(key, [])
+        if boss is not None:
+            scaled = boss["scaled"]
+            for drop in drops:
+                if drop.get("item") in boss["once"]:
+                    drop["gate"] = {**drop.get("gate", {}), "condition": "per_kill"}
         title = pages.get(key)
         row: dict[str, Any] = {
             "id": key,
@@ -390,8 +458,7 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             "placedBy": "wiki" if placed and not places and (placed.get("area") or not world) else "game",
             "speed": float(details.move_speed),
             "respawn": float(details.respawn_time),
-            **_stats(attack, float(details.monster_hp_total), float(details.defence),
-                     float(details.exp_given), source),
+            **stats,
             "scaled": scaled,
             "coins": coins,
             "weakness": _weakness(coins, source),
@@ -402,7 +469,7 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             ),
             "prev": page_of(walk.prev, "prev") if walk is not None else None,
             "next": page_of(walk.next, "next") if walk is not None else None,
-            "drops": _drops(enemy.drops.drops if enemy.drops else [], source) + code.get(key, []),
+            "drops": drops,
             # A kill: skill nodes and chests are not killed.
             "classDrops": class_drops(enemy, source) if str(details.afk_type) == FIGHTING else [],
         }
