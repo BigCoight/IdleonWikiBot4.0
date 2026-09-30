@@ -486,8 +486,7 @@ function p.drops(frame)
         rows(frame, dropsOf(args.table, 'Table'), 1, out, 0, args.table, false)
         out[#out + 1] = '</table>'
         if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
-        return frame:preprocess(table.concat(out, '
-'))
+        return frame:preprocess(table.concat(out, '\n'))
     end
     local title = given(args.enemy) or mw.title.getCurrentTitle().text
     local one = enemy(title)
@@ -502,8 +501,7 @@ function p.drops(frame)
     rows(frame, dropsOf(one.Id, 'Enemy'), 1, out, 0, one.Page, true)
     out[#out + 1] = '</table>'
     if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
-    return frame:preprocess(table.concat(out, '
-'))
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 --- Everything that rolls a shared table: each monster, at its chance and rolls,
@@ -551,8 +549,7 @@ function p.sources(frame)
     end
     if count == 0 then out[#out + 1] = '<tr><td colspan="3">No sources.</td></tr>' end
     out[#out + 1] = '</table>'
-    return frame:preprocess(table.concat(out, '
-'))
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 --- Template:DropTable/append, on the pages not drawn from the data yet: a shared
@@ -561,8 +558,7 @@ function p.appendRows(frame)
     local args = arguments(frame)
     local out = {}
     rows(frame, dropsOf(args.table or '', 'Table'), tonumber(args.rate) or 1, out, 1, args.table or '', false)
-    return frame:preprocess(table.concat(out, '
-'))
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 return p
