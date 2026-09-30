@@ -25,5 +25,5 @@ On the table's own page (<code>DropTable1</code>, <code>SuperDropTable1</code>):
 * '''Sources Using This Table''' — every monster, skill node and chest that rolls the table, with how many times and at what chance; a mega-rare table lists the rare tables that roll it, each with its monsters under it.
 * '''The table''' — its rows at their own chances, a table it rolls expanded in place.
 
-It stores nothing.
-</noinclude><includeonly>{{#invoke:Enemy|sources|table={{{table|{{PAGENAME}}}}}}}{{EnemyDropTable|table={{{table|{{PAGENAME}}}}}}}</includeonly>
+It stores nothing. An article is filed under [[:Category:Rare Tables]], as the typed rows filed it.
+</noinclude><includeonly>{{#invoke:Enemy|sources|table={{{table|{{PAGENAME}}}}}}}{{EnemyDropTable|table={{{table|{{PAGENAME}}}}}}}{{#ifeq:{{NAMESPACE}}||[[Category:Rare Tables]]}}</includeonly>
