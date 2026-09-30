@@ -848,8 +848,15 @@ def game_index(version: str, sections: Path) -> dict[str, GameRepo]:
     v = Version(version, sections_root=sections)
     loader = Loader.for_version(v)
     out: dict[str, GameRepo] = {}
+    from idleonwikibot.core.extract.errors import SectionNotFound
+
     for cls in all_repositories():
-        repo = loader.get(cls)
+        # A server repository reads a section only the server pass writes;
+        # without it the repository holds no rows to match.
+        try:
+            repo = loader.get(cls)
+        except SectionNotFound:
+            continue
         rows: list[list[str]] = []
         labels: list[str] = []
         words: list[set[str]] = []
@@ -1083,8 +1090,41 @@ def match_table(t: Table, idx: dict[str, list[tuple[str, int]]],
 # page). Rules are tried in order; the first that matches is used.
 
 
+# Repositories built since a ``needs`` label was written, by that label. A rule
+# naming one of these needs is read as naming the repository, and the row
+# pairing then measures the table against it.
+NOW_HELD = {
+    "colosseum waves": "ColosseumRepo",
+    "post office orders": "PostOfficeOrderRepo",
+    "card pack odds": "CardPackRepo",
+    "anvil points": "AnvilPointCostRepo",
+    "gaming imports": "GamingImportRepo",
+    "gaming plants": "GamingMutationRepo",
+    "palette messages": "GamingPaletteTipRepo",
+    "dungeon rooms": "DungeonRoomRepo",
+    "dungeon jobs": "DungeonJobRepo",
+    "flags": "ConstructionFlagRequirementRepo",
+    "Minehead opponents": "MineheadOpponentRepo",
+    "worship enemy traits": "WorshipWaveRepo",
+    "tome bonuses": "TomeBonusRepo",
+    "clamworks": "ClamworksUpgradeRepo",
+    "VIP library": "TalentLibraryVipRepo",
+    "character slot unlocks": "CharacterSlotRepo",
+    "forge upgrades": "ForgeUpgradeRepo",
+    "boss dialogue": "DialogueLineRepo",
+    "family bonuses": "GameClassRepo",
+    "summoning battles": "SummoningBattleRepo",
+    "Coral Kid upgrades": "CoralKidUpgradeRepo",
+    "coral reef fish": "CoralReefFishRepo",
+    "Dancing Coral upgrades": "DancingCoralUpgradeRepo",
+    "coral reef levels": "TomeEpilogueBonusRepo",
+}
+
+
 def J(kind: int, subject: str, repo: str | None = None, needs: str | None = None,
       **match: Any) -> dict[str, Any]:
+    if needs in NOW_HELD:
+        repo, needs = NOW_HELD[needs], None
     return {"kind": kind, "subject": subject, "repo": repo, "needs": needs, **match}
 
 

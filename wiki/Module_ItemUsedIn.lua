@@ -1,6 +1,8 @@
 local p = {}
 
 local Lookup = require('Module:ItemLookup')
+local T = require('Module:GameTable')
+local Alchemy = mw.loadJsonData('Module:Alchemy/data.json')
 
 -- The words the Type column uses, as `Module:Usedin` and `UsedinExtraData`
 -- spell them.
@@ -25,6 +27,29 @@ local BY_ITEM = { Recipe = true, Refinery = true }
 -- Where a vial is written up, and the picture the editors' vial rows use.
 local VIAL_PAGE = 'Alchemy/Vials'
 local VIAL_ICON = 'Vial-level-1'
+
+-- A vial takes its item at every level up to the last, so its quantity is the
+-- sum of the Required Material column of the Vial Upgrades table: the last
+-- level's running total. Walked with `ipairs`: `#` on a `mw.loadJsonData`
+-- table is 0.
+local VIAL_TOTAL = (function()
+    local last
+    for _, level in ipairs(Alchemy.vialLevels or {}) do last = level end
+    return last and string.format('%.0f', last.totalMaterial) or nil
+end)()
+
+-- Each cauldron's page, and the colour its bubble pictures
+-- (<Colour>Bubble<number>.png) are named after, as `Module:Alchemy` draws them.
+local CAULDRON_PAGE = 'Alchemy/'
+local COLOURS = { ['Power Cauldron'] = 'Orange', ['Quicc Cauldron'] = 'Green',
+    ['High-IQ Cauldron'] = 'Purple', ['Kazam Cauldron'] = 'Yellow' }
+
+--- The bubble a `Cauldron: NAME` reference names, from `Module:Alchemy/data.json`.
+local function bubble(cauldron, name)
+    for _, one in ipairs(Alchemy.cauldrons[cauldron] or {}) do
+        if one.name == name then return one end
+    end
+end
 
 --- The game's upper-case name as the wiki titles it: `CANTEEN READ` is the
 --- `Canteen Read` section of the vials page.
@@ -191,6 +216,17 @@ function p.render(frame)
             shown = titled(reference)
             label = '[[' .. VIAL_PAGE .. '#' .. shown .. '|' .. shown .. ']]'
             icon = VIAL_ICON
+        elseif row.Kind == 'Bubble' then
+            -- A bubble links its row on its cauldron's page, under the name
+            -- that page gives it (`BUG]` is `Bug²`), with its picture.
+            local cauldron, name = reference:match('^(.-): (.*)$')
+            local found = cauldron and bubble(cauldron, name)
+            if found then
+                shown = (T.name(name):gsub('%]', '²'))
+                label = '[[' .. CAULDRON_PAGE .. cauldron .. '#' .. shown .. '|' .. shown .. ']]'
+                icon = (COLOURS[cauldron] or 'Orange') .. 'Bubble' ..
+                    string.format('%.0f', found.number)
+            end
         elseif row.Kind == 'Quest' then
             local who, what = reference:match('^(.-): (.*)$')
             if who then
@@ -212,13 +248,15 @@ function p.render(frame)
         local plain = shown:match('^.*: (.*)$') or shown
         local mine = extra[mw.ustring.lower(plain)]
         local amount = quantity(row.Quantity, row.Kind)
+        if row.Kind == 'Vial' and amount == UNCOUNTED and VIAL_TOTAL then
+            amount = VIAL_TOTAL
+        end
         if mine then
             seen[mine] = true
             label = '[[' .. mine.Source .. ']]'
             icon = mine.Icon or icon
             kind = mine.Type or kind
-            -- Their number where the game gives none. A vial says what it is
-            -- brewed from and never how many, and an editor has counted it.
+            -- Their number where the game gives none.
             if amount == UNCOUNTED and (mine.Amount or '') ~= '' then
                 amount = mine.Amount
             end
