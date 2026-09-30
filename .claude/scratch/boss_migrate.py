@@ -49,6 +49,13 @@ REMOVED = {
     ("Amarok", "{{DropTable/append|DropTable2|chance=2|source=Radiant Amarok}}"),
     ("Chizoar", "{{DropTable|Mystery Upgrade Stone I|0.03|1|source=Blighted Chizoar}}"),
 }
+#: The notes page the typed attack names are carried to.
+NOTES_PAGE = pathlib.Path("wiki/Data_Boss_Notes.wiki")
+#: Typed attack names with nothing in the game to name, and why.
+NOT_CARRIED = {
+    ("Efaunt", "Kick"): "the game ships seven damage values; the page typed an eighth, blank on Normal",
+    ("Emperor", "NULL"): "a placeholder, not a name",
+}
 DROPS = re.compile(r"\{\{\s*(DropTable(?:/(?:head|coin|card|talent|append|recipe))?)\s*[|}\n]")
 STORES = re.compile(r"\{\{\s*(Sources/datarow|ItemWrittenSourceStore|\w+Store|#cargo_store)", re.I)
 #: A line between the typed drop rows that is only tab markup or a table's closing tag.
@@ -166,6 +173,17 @@ def build(title: str, text: str, boss: dict[str, Any] | None, rows: list[dict[st
         if unknown:
             problems.append(f"the box holds parameters this does not know: {unknown}")
         report += box_report(named, boss)
+        # The typed attack names are the wiki's: each is carried to Data:Boss Notes, word for word.
+        carried_names = set(re.findall(r"\|name=([^}]*)\}\}", NOTES_PAGE.read_text(encoding="utf-8")))
+        for name in (one.strip() for one in named.get("attacklist", "").split(",")):
+            if not name:
+                continue
+            if name in carried_names:
+                continue
+            if (title, name) in NOT_CARRIED:
+                report.append(f"attack name not carried: {name!r} ({NOT_CARRIED[(title, name)]})")
+            else:
+                problems.append(f"the attack name {name!r} is not on Data:Boss Notes")
         edits.append((box[0][0], box[0][1], "{{BossInfobox" + arg + "}}"))
 
         spans = [(m.group(1), m.start(), closes_at(text, m.start())) for m in DROPS.finditer(text)

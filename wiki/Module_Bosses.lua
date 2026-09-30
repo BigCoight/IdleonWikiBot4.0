@@ -108,26 +108,78 @@ local function zero(defence0)
         .. 'Defence for no damage">(' .. amount(defence0) .. ')</span>'
 end
 
+-- ---------------------------------------------------------------------------
+-- The wiki's names: Data:Boss Notes
+-- ---------------------------------------------------------------------------
+
+--- The game ships a boss's damage without names. The names are the editors',
+--- one {{TableNote|attacks|<boss> <n>|name=...}} per attack on Data:Boss Notes
+--- (<n> the attack's position, or "hit" for a boss that hits by a rule).
+local NOTES = 'Data:Boss Notes'
+local notes
+
+local function noted()
+    if not notes then
+        notes = {}
+        for _, one in ipairs(require('Module:Notes').read(NOTES, 'TableNote').notes) do
+            if one.args[1] == 'attacks' and given(one.args[2]) then notes[mw.text.trim(one.args[2])] = one.args end
+        end
+    end
+    return notes
+end
+
+--- The wiki's name for one of a boss's attacks, or nil.
+local function named(boss, row)
+    local args = noted()[boss.page .. ' ' .. row]
+    return args and given(args.name) or nil
+end
+
+--- A red line for each of this boss's notes that names no attack it has.
+local function strays(boss)
+    local rows, out = { hit = boss.hit ~= nil }, {}
+    for _, difficulty in ipairs(boss.difficulties) do
+        for number, _ in ipairs(difficulty.attacks) do rows[tostring(number)] = true end
+    end
+    local prefix = boss.page .. ' '
+    for key, _ in pairs(noted()) do
+        if key:sub(1, #prefix) == prefix and not rows[key:sub(#prefix + 1)] then
+            out[#out + 1] = '<span class="error">' .. NOTES .. ': TableNote attacks|' .. mw.text.nowiki(key)
+                .. ' matches no attack</span>'
+        end
+    end
+    table.sort(out)
+    return table.concat(out, '<br>')
+end
+
 --- The attacks group: each attack's damage from the game's list, or the rule
---- a boss hits by where it has no list.
+--- a boss hits by where it has no list, under the wiki's name where a note gives one.
 local function attacks(boss, difficulty, index)
     local out = { '<group><header>{{Icons|Attack Icon|17|text=Attacks}}</header>' }
+    local wiki = false
+    local function label(row, fallback)
+        local name = named(boss, row)
+        if name then wiki = true end
+        return name or fallback
+    end
     for number, attack in ipairs(difficulty.attacks) do
-        out[#out + 1] = data_row(attack.name or ('Attack ' .. number), amount(attack.damage) .. zero(attack.defence0))
+        out[#out + 1] = data_row(label(number, 'Attack ' .. number), amount(attack.damage) .. zero(attack.defence0))
     end
     local hit = boss.hit
     if hit and hit.kind == 'round' then
-        out[#out + 1] = data_row(boss.attackNames[1] or 'Hit', 'A hit ends the round')
+        out[#out + 1] = data_row(label('hit', 'Hit'), 'A hit ends the round')
     elseif hit and hit.kind == 'minions' then
-        out[#out + 1] = data_row('[[' .. hit.name .. ']]', amount(hit.damage) .. zero(hit.defence0))
+        out[#out + 1] = data_row(label('hit', 'Minions'),
+            '[[' .. hit.name .. ']] ' .. amount(hit.damage) .. zero(hit.defence0))
         out[#out + 1] = data_row('Healing', string.format('A %s alive %s seconds heals the boss %s%% of its health',
             hit.name, amount(hit.seconds), amount(hit.heal[index])))
     elseif hit and hit.kind == 'share' then
-        local names = {}
-        for _, name in ipairs(boss.attackNames) do names[#names + 1] = name end
-        out[#out + 1] = data_row(#names > 0 and table.concat(names, '<br>') or 'Hits',
+        out[#out + 1] = data_row(label('hit', 'Hits'),
             string.format('%s%% of your max HP (at most %s), whatever your defence; each hit heals the boss %s%%',
                 amount(hit.share * 100), amount(hit.cap), amount(hit.heal * 100)))
+    end
+    if wiki then
+        out[#out + 1] = '<data><default><small>Attack names are the wiki\'s, from [[' .. NOTES
+            .. ']]; the game ships the damage alone.</small></default></data>'
     end
     out[#out + 1] = '</group>'
     return table.concat(out)
@@ -197,7 +249,7 @@ function p.infobox(frame)
     out[#out + 1] = data_row('Area', boss.area and ('{{Area|' .. boss.area .. '}}') or nil)
     out[#out + 1] = '</group></infobox>'
     local first = boss.difficulties[1]
-    local after = { nav(first.id) }
+    local after = { nav(first.id), strays(boss) }
     after[#after + 1] = '{{#seo:|image=' .. first.image .. '|description=Health: ' .. positional(first.health)
         .. '&#10;World: ' .. (boss.world or '') .. '}}'
     if onArticle() then after[#after + 1] = '[[Category:World Bosses]]' end

@@ -27,7 +27,7 @@ Anything written about the boss, as plain text.
 === What the game says, and how it is drawn ===
 * '''Health, Experience, Keys''' — what the fight sets at that difficulty. Kattlekruk's health is its row's times the game's multiplier for the difficulty; the Emperor's is his first showdown's, rising with each showdown won.
 * '''5% and 100% Accuracy''' — the boss's defence halved, and times 1.5: the game's own reading.
-* '''Attacks''' — the game's damage for each attack, before the player's defence; in brackets, the least defence at which the hit does nothing. The attack names are the wiki's: the game ships the numbers without them.
+* '''Attacks''' — the game's damage for each attack, before the player's defence; in brackets, the least defence at which the hit does nothing. The game ships the numbers without names: an attack is ''Attack 1'', ''Attack 2''… unless [[Data:Boss Notes]] gives the wiki's name for it.
 * A boss whose hits are not a damage list says how it hits instead: the Massive Troll's hit ends the round, Kattlekruk's damage is its minions', and the Emperor's hits take a share of your health.
 * '''Card''' — the card that difficulty drops, at the chance its kill rolls.
 * The Emperor has no defence, experience or keys line: his fight reads them from Kattlekruk's, and he is fought without keys.

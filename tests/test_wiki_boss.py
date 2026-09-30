@@ -46,7 +46,9 @@ def test_amarok_s_normal_difficulty_is_the_fight_s(data: dict[str, Any]) -> None
     normal = boss(data, "Amarok")["difficulties"][0]
     assert (normal["health"], normal["defence"], normal["exp"], normal["keys"]) == (60000, 5, 15000, 1)
     assert [one["damage"] for one in normal["attacks"]] == [50, 70, 50, 35, 100, 150, 90]
-    assert normal["attacks"][0]["name"] == "Fireball"
+    # The game ships no attack names; the wiki's are notes on Data:Boss Notes.
+    assert all("name" not in attack for attack in normal["attacks"])
+    assert "attackNames" not in boss(data, "Amarok")
     assert boss(data, "Amarok")["keyItem"] == {"item": "Key1", "name": "Forest Villa Key"}
 
 

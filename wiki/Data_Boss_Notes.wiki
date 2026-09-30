@@ -1,0 +1,47 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the boss pages need that the game does not state. [[Module:Bosses]] reads this page's text: saving it updates every boss page that draws the row.
+}}
+
+The game ships each boss's attack damage as a list with no names. The names
+are the wiki's: one <code>{{tl|TableNote}}</code> per line, naming one attack
+of one boss. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|attacks|Boss attack|name=Name}}</nowiki></code>.
+# Save. The boss's infobox shows the name for that attack at every difficulty.
+
+The table and its rows:
+* <code>attacks</code>: row = the boss's page and the attack's position in the game's damage list (<code>Amarok 1</code> to <code>Amarok 7</code>), or the boss's page and <code>hit</code> for a boss that hits by a rule rather than a list (<code>Massive Troll hit</code>, <code>Kattlekruk hit</code>, <code>Emperor hit</code>); column <code>name</code>
+
+A line that matches no attack, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the boss's infobox.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+<!-- Carried from the AttackList each boss page typed before it was drawn from data. -->
+{{TableNote|attacks|Amarok 1|name=Fireball}}
+{{TableNote|attacks|Amarok 2|name=Stomp}}
+{{TableNote|attacks|Amarok 3|name=Rock Spikes}}
+{{TableNote|attacks|Amarok 4|name=Spike Traps}}
+{{TableNote|attacks|Amarok 5|name=Sword Swing}}
+{{TableNote|attacks|Amarok 6|name=Uppercut}}
+{{TableNote|attacks|Amarok 7|name=Rocketfist}}
+{{TableNote|attacks|Efaunt 1|name=Hammer}}
+{{TableNote|attacks|Efaunt 2|name=Scimitar}}
+{{TableNote|attacks|Efaunt 3|name=Fire Column}}
+{{TableNote|attacks|Efaunt 4|name=Purple Psionic Hoops}}
+{{TableNote|attacks|Efaunt 5|name=Finger Gun}}
+{{TableNote|attacks|Efaunt 6|name=Headpat}}
+{{TableNote|attacks|Efaunt 7|name=Blue Psionic Hoops}}
+{{TableNote|attacks|Chizoar 1|name=Front Stomp}}
+{{TableNote|attacks|Chizoar 2|name=Back Stomp}}
+{{TableNote|attacks|Chizoar 3|name=Frozen Spikes}}
+{{TableNote|attacks|Chizoar 4|name=Falling Icicles}}
+{{TableNote|attacks|Chizoar 5|name=Tusk Swipe}}
+{{TableNote|attacks|Massive Troll hit|name=Talk no Jutsu}}
+{{TableNote|attacks|Kattlekruk hit|name=Defend me My minions!}}
+|}

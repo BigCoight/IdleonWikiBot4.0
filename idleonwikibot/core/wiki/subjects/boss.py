@@ -5,11 +5,12 @@
   EXP are the fight's: the row's, times Kattlekruk's multiplier, or the
   Emperor's first showdown. The Emperor's defence and EXP, which his fight
   takes from Kattlekruk's slot, and his keys, from a row no fight reads, are
-  left out. Attacks carry the game's damage and the wiki's names
-  (``boss_attacks``); a boss whose scene loads another boss's list, or whose
-  hits are a rule rather than a list, has a ``hit`` instead: the Troll's ends
-  the round, Kattlekruk's are its minions', the Emperor's take a share of the
-  player's health. ``rolls`` is how many times a kill rolls the drop list.
+  left out. Attacks carry the game's damage by position, and no names: the game
+  ships none, and the wiki's are the editors' notes on ``Data:Boss Notes``. A
+  boss whose scene loads another boss's list, or whose hits are a rule rather
+  than a list, has a ``hit`` instead: the Troll's ends the round, Kattlekruk's
+  are its minions', the Emperor's take a share of the player's health.
+  ``rolls`` is how many times a kill rolls the drop list.
 - **Labels**: the Chaotic and third difficulties are named as the game names
   their monsters (``Chaotic Amarok``, ``Radiant Amarok``); the first is the
   wiki's ``Normal``. Images are the wiki's files.
@@ -42,7 +43,6 @@ from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
 from idleonwikibot.repos.overrides import (
-    boss_attacks,
     bosses,
     difficulties,
     maps_per_world,
@@ -137,7 +137,7 @@ def _boss(fight: BossFight, rules: BossRules, source: Source) -> dict[str, Any] 
             "exp": None if showdowns else float(row.exp),
             "keys": None if showdowns else float(row.keys),
             "attacks": [
-                {"name": attack.name, "damage": float(attack.damage),
+                {"damage": float(attack.damage),
                  "defence0": _defence0(source, float(attack.damage))}
                 for attack in row.attacks
             ] if own_list else [],
@@ -156,7 +156,6 @@ def _boss(fight: BossFight, rules: BossRules, source: Source) -> dict[str, Any] 
         else None,
         "keyItem": {"item": key, "name": source.item_name(key)} if key and not showdowns else None,
         "rolls": kill[0].rolls if kill else None,
-        "attackNames": [] if own_list else _attack_names(prefix),
         "hit": None if own_list else _hit(fight, rules, source),
         "difficulties": out,
     }
@@ -167,11 +166,6 @@ def _card_chance(source: Source, monster: str, card: str) -> float | None:
     table = source.repo(MonsterDropRepo).get(monster)
     found = next((one for one in table.drops if one.item == card), None) if table is not None else None
     return float(found.chance) if found is not None else None
-
-
-def _attack_names(prefix: str) -> list[str]:
-    """The wiki's names for a boss's attacks where the game ships no list for them."""
-    return list(boss_attacks().get(prefix, ()))
 
 
 def _reward(text: str, value: float) -> str:
