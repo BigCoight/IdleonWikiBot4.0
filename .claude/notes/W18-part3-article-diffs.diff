@@ -1,0 +1,498 @@
+--- Amarok
++++ Amarok (new)
+@@ -1,23 +1,4 @@
+-{{Boss
+-|def1=5
+-|def2=1350
+-|def3=8000
+-|1health=30000
+-|2health=8000000
+-|3health=100000000
+-|1exp=15000
+-|2exp=400000
+-|3exp=50000000
+-|AttackList=Fireball, Stomp, Rock Spikes, Spike Traps, Sword Swing, Uppercut, Rocketfist
+-|NormalDamages=29, 50, 32, 35, 40, 100, 35
+-|ChaoticDamages=650, 1500, 800, 675, 1500, 3000, 1000
+-|NightmareDamages=3650, 5500, 3800, 3675, 5500, 8000, 5000
+-|3rdName=Radiant
+-|world=Blunder Hills
+-|area=Amarok Arena
+-|hascard=yes
+-|prevenemy=Dr Defecaus
+-|nextenemy=Biggie Hours}}
++{{BossInfobox}}
+ ''In the depths of World 1, past the Encroaching Villa, one can reach and fight the Beast of Blunder Hills, the Fright in the Forest, the 30 foot scourge of Dog Bone, the 'Terror who has not returned his 1997 Blockbuster copy of Mighty Ducks 3', Amarok.''
+ 
+ When killed, Amarok drops the {{ItemDisplay|Desert Topaz}} that allows you to open the portal to [[Worlds#World_2|World 2 - Yum-Yum Desert]].
+@@ -56,47 +37,4 @@
+ Archers and Mages do well on the upper platform. Generally, they won't get hit by the uppercut and only have to avoid fireballs and the sword swing, which hits the entire platform and a bit farther.
+ 
+ ==Drops==
+-<tabber>
+-Normal Difficulty=
+-{{DropTable/head}}
+-{{DropTable/coin|500|1}}
+-{{DropTable|Magic Meatloaf|0.05|1}}
+-{{DropTable/card|0.04}}
+-{{DropTable|Grandma Disguise|0.001|1}}
+-{{DropTable|Granite Obol of Amarok's Stare|0.0007|1}}
+-{{DropTable|Amarok Slab|0.3|1}}
+-{{DropTable/append|DropTable1|chance=2}}
+-{{DropTable/append|DropTable2|chance=2}}
+-{{DropTable/append|DropTable3|chance=2}}
+-</table>
+-|-|
+-Chaotic Difficulty=
+-{{DropTable/head|Droptable for Chaotic Amarok}}
+-{{DropTable/coin|500|1|source=Chaotic Amarok}}
+-{{DropTable|Magic Meatloaf|0.10|3|source=Chaotic Amarok}}
+-{{DropTable/card|0.02|source=Chaotic Amarok}}
+-{{DropTable|Grandma Disguise|0.004|1|source=Chaotic Amarok}}
+-{{DropTable|Granite Obol of Amarok's Stare|0.0033|1|source=Chaotic Amarok}}
+-{{DropTable|Amarok Slab|0.4|3|source=Chaotic Amarok}}
+-{{DropTable|Chaotic Amarok Slab|0.2|1|source=Chaotic Amarok}}
+-{{DropTable/append|DropTable1|chance=4|source=Chaotic Amarok}}
+-{{DropTable/append|DropTable2|chance=4|source=Chaotic Amarok}}
+-{{DropTable/append|DropTable3|chance=4|source=Chaotic Amarok}}
+-</table>
+-|-|
+-Nightmare Difficulty=
+-{{DropTable/head|Droptable for Radiant Amarok}}
+-{{DropTable/coin|500|1|source=Radiant Amarok}}
+-{{DropTable|Magic Meatloaf|0.05|10|source=Radiant Amarok}}
+-{{DropTable/card|0.02|source=Radiant Amarok}}
+-{{DropTable|Grandma Disguise|0.012|1|source=Radiant Amarok}}
+-{{DropTable|Granite Obol of Amarok's Stare|0.0085|1|source=Radiant Amarok}}
+-{{DropTable|Radiant Amarok Backstabber|0.001|1|source=Radiant Amarok}}
+-{{DropTable|Mystery Upgrade Stone I|0.25|1|source=Radiant Amarok}}
+-{{DropTable|Amarok Slab|0.5|6|source=Radiant Amarok}}
+-{{DropTable|Chaotic Amarok Slab|0.5|2|source=Radiant Amarok}}
+-{{DropTable/append|DropTable2|chance=2|source=Radiant Amarok}}
+-{{DropTable/append|DropTable3|chance=2|source=Radiant Amarok}}
+-</table>
+-</tabber>
+-{{Sources/datarow|Item=Desert Topaz|SpecialText=Any Difficulty|Category=Custom Drops}}+{{BossDropTable}}
+--- Efaunt
++++ Efaunt (new)
+@@ -1,27 +1,4 @@
+-{{Boss
+-|1health=1000000
+-|2health=30000000
+-|3health=400000000
+-|1exp=100000
+-|2exp=2000000
+-|3exp=100000000
+-|def1=150
+-|def2=3000
+-|def3=15000
+-|AttackList=Hammer, Scimitar, Fire Column, Purple Psionic Hoops, Finger Gun, Headpat, Blue Psionic Hoops, Kick
+-|NormalDamages=1250, 300, 350, 450, 5000, 10000, 400, <!-- Kick entry left blank for unknown or n/a values -->
+-|ChaoticDamages=1800, 4000, 2000, 1500, 2500, 5000, 3300, 4000
+-|NightmareDamages=18000, 40000, 20000, 15000, 25000, 50000, 33000, 40000
+-|3rdName=Gilded
+-|hascard=yes
+-|category=Bosses
+-|1order=5
+-|1effect=+% Exp from monsters
+-|1bonus=5
+-|world=Yum Yum Desert 
+-|area=Efaunts Tomb
+-|prevenemy=King Doot
+-|nextenemy=Dilapidated Slush}}
++{{BossInfobox}}
+ Keys to enter the Efaunt boss arena come from [[Djonnut]], [[Post Office]] shipments, or [[Colosseum|Sandstone Colosseum]] chests. When killed, Efaunt drops the {{ItemDisplay|Glacier Quartz}} that allows you to open the portal to [[Worlds#World_3|World 3 - Frostbite Tundra]].
+ 
+ Keys required to enter Boss Room:
+@@ -120,45 +97,4 @@
+ If you have a Shaman with a leveled Crazy Concoctions talent, you can cheese your way through this boss.  The Bottom Left Arm can be attacked by standing on the platform below and throwing the potion above.  You can also stand at the back of most of the Platforms and attack all arms.
+ </tabber>
+ ==Efaunt Drops==
+-<tabber>
+-Normal Difficulty=
+-{{DropTable/head}}
+-{{DropTable/coin|4000|1}}
+-{{DropTable/card|0.025}}
+-{{DropTable|Midnight Cookie|0.07|1}}
+-{{DropTable|Skeletal Obol of Efaunt's Gaze|0.001|1}}
+-{{DropTable|Royal Turban|0.000667|1}}
+-{{DropTable/recipe|2|Star Talent Reset Potion|0.04}}
+-{{DropTable|Ripped Tunic|0.3|1}}
+-{{DropTable/append|DropTable6|chance=2}}
+-{{DropTable/append|DropTable7|chance=2}}
+-{{DropTable/append|DropTable8|chance=2}}
+-</table>
+-|-|
+-Chaotic Difficulty=
+-{{DropTable/head|Droptable for Chaotic Efaunt}}
+-{{DropTable/coin|4000|1|source=Chaotic Efaunt}}
+-{{DropTable/card|0.016|source=Chaotic Efaunt}}
+-{{DropTable|Midnight Cookie|0.07|1|source=Chaotic Efaunt}}
+-{{DropTable|Skeletal Obol of Efaunt's Gaze|0.003|1|source=Chaotic Efaunt}}
+-{{DropTable|Royal Turban|0.002|1|source=Chaotic Efaunt}}
+-{{DropTable|Ripped Tunic|0.4|1|source=Chaotic Efaunt}}
+-{{DropTable|Ribbed Tunic|0.2|1|source=Chaotic Efaunt}}
+-{{DropTable/append|DropTable7|chance=2|source=Chaotic Efaunt}}
+-{{DropTable/append|DropTable8|chance=2|source=Chaotic Efaunt}}
+-</table>
+-|-|
+-Nightmare Difficulty=
+-{{DropTable/head|Droptable for Gilded Efaunt}}
+-{{DropTable/coin|4000|1|source=Gilded Efaunt}}
+-{{DropTable/card|0.02|source=Gilded Efaunt}}
+-{{DropTable|Midnight Cookie|0.07|1|source=Gilded Efaunt}}
+-{{DropTable|Skeletal Obol of Efaunt's Gaze|0.018|1|source=Gilded Efaunt}}
+-{{DropTable|Royal Turban|0.015|1|source=Gilded Efaunt}}
+-{{DropTable|Ripped Tunic|0.9|12|source=Gilded Efaunt}}
+-{{DropTable|Ribbed Tunic|0.5|4|source=Gilded Efaunt}}
+-{{DropTable|Gilded Efaunt Dislodged Tusks|0.0007|1|source=Gilded Efaunt}}
+-{{DropTable/append|DropTable8|chance=2|source=Gilded Efaunt}}
+-</table>
+-</tabber>
+-{{Sources/datarow|Item=Glacier Quartz|SpecialText=Any Difficulty|Category=Custom Drops}}+{{BossDropTable}}
+--- Chizoar
++++ Chizoar (new)
+@@ -1,24 +1,4 @@
+-{{Boss
+-|1health=20000000
+-|2health=250000000
+-|3health=2000000000
+-|1exp=750000
+-|2exp=10000000
+-|3exp=500000000
+-|def1=1250
+-|def2=7500
+-|def3=25000
+-|AttackList=Front Stomp,Back Stomp,Frozen Spikes,Falling Icicles,Tusk Swipe
+-|NormalDamages=3200,3600,2500,2100,3500
+-|ChaoticDamages=6000,9000,5000,4000,6000
+-|NightmareDamages=18000, 40000, 20000, 15000, 25000
+-|3rdName=Blighted
+-|hascard=yes
+-|category=Bosses
+-|world=Frostbite Tundra 
+-|area=Chizoar's Cavern
+-|prevenemy=Dilapidated Slush
+-|nextenemy=Mutated Mush}}
++{{BossInfobox}}
+ Keys to enter the Chizoar boss arena come from [[Bellows]], [[Post Office]] shipments, [[Colosseum|Chillsnap Colosseum]] chests, and [[Dilapidated Slush]] miniboss drops.
+ 
+ Keys required to enter Boss Room:
+@@ -43,43 +23,5 @@
+ '''Shielding Crystals:''' Chizoar swings the crystal on its head to summon several crystals, generating a shield. All of the crystals must be destroyed to break the shield. 
+ 
+ ==Drops==
+-<tabber>
+-Normal Difficulty=
+-{{DropTable/head}}
+-{{DropTable/coin|4000|1.0}}
+-{{DropTable/card|0.007}}
+-{{DropTable|Frozen Obol of Chizoar's Rage|0.0008|1}}
+-{{DropTable|Chizoars Blankie|0.001|1}}
+-{{DropTable|Chizoar Spike|0.3|1}}
+-{{DropTable/append|DropTable14|2}}
+-{{DropTable/append|DropTable15|2}}
+-{{DropTable/append|DropTable16|2}}
+-</table>
+-|-|
+-Chaotic Difficulty=
+-{{DropTable/head|Droptable for Chaotic Chizoar}}
+-{{DropTable/coin|4000|1.0|source=Chaotic Chizoar}}
+-{{DropTable/card|0.004|source=Chaotic Chizoar}}
+-{{DropTable|Frozen Obol of Chizoar's Rage|0.002|1|source=Chaotic Chizoar}}
+-{{DropTable|Chizoars Blankie|0.0032|1|source=Chaotic Chizoar}}
+-{{DropTable|Chizoar Spike|0.4|3|source=Chaotic Chizoar}}
+-{{DropTable|Chizoar Stalagmite|0.2|1|source=Chaotic Chizoar}}
+-{{DropTable/append|DropTable15|2|source=Chaotic Chizoar}}
+-{{DropTable/append|DropTable16|2|source=Chaotic Chizoar}}
+-</table>
+-|-|
+-Nightmare Difficulty=
+-<sup>* Yes, it is dropping World 2 rare drop tables.</sup>
+-{{DropTable/head|Droptable for Blighted Chizoar}}
+-{{DropTable/coin|4000|1.0|source=Blighted Chizoar}}
+-{{DropTable/card|0.002|source=Blighted Chizoar}}
+-{{DropTable|Frozen Obol of Chizoar's Rage|0.01|1|source=Blighted Chizoar}}
+-{{DropTable|Chizoars Blankie|0.014|1|source=Blighted Chizoar}}
+-{{DropTable|Blighted Chizoar Shard Cape|0.0003|1|source=Blighted Chizoar}}
+-{{DropTable|Chizoar Spike|0.5|7|source=Blighted Chizoar}}
+-{{DropTable|Chizoar Stalagmite|0.5|2|source=Blighted Chizoar}}
+-{{DropTable|Mystery Upgrade Stone I|0.03|1|source=Blighted Chizoar}}
+-{{DropTable/append|DropTable16|2|source=Blighted Chizoar}}
+-</table>
+-</tabber>
+-{{Sources/datarow|Item=Galaxial Amethyst|SpecialText=Any Difficulty|Category=Custom Drops}}+{{BossDropTable}}
++<sup>* Yes, it is dropping World 2 rare drop tables.</sup>
+--- Massive Troll
++++ Massive Troll (new)
+@@ -1,24 +1,4 @@
+-{{Boss
+-|def1=2500
+-|def2=5
+-|def3=25
+-|1health=80000000
+-|2health=350000000
+-|3health=2000000000
+-|1exp=750000
+-|2exp=30000000
+-|3exp=1000000000
+-|AttackList=Talk no Jutsu
+-|NormalDamages=0
+-|ChaoticDamages=0
+-|NightmareDamages=0
+-|3rdName=Blitzkrieg
+-|nameOverride=Troll<!-- Only needed because Normal has 'Massive' -->
+-|world=Hyperion Nebula
+-|area=Enclave of Eyes
+-|hascard=yes
+-|prevenemy=Mutated Mush
+-|nextenemy=Domeo Magmus}}
++{{BossInfobox}}
+ 
+ Keys to enter the Massive Troll boss arena come from [[Stilted Seeker]]s, [[Mutated Mush]], [[Colosseum|Astro Colosseum]] chests, or [[Post Office]] shipments (in World 2).
+ 
+@@ -133,40 +113,4 @@
+ After completing the 3rd Troll-kill Task, the one that requires you kill him without failing one of his minigames, he will start vulnerable for 5 attacks whenever you fight him in the future.
+ 
+ ==Drops==
+-<tabber>
+-Normal Difficulty=
+-{{DropTable/head|Droptable for Normal Troll}}
+-{{DropTable/coin|1000000|1}}
+-{{DropTable/card|0.004}}
+-{{DropTable|Jagged Obol of Massive Trolling|0.0002|1}}
+-{{DropTable|Troll Scales|0.13|1}}
+-{{DropTable/append|DropTable19|1|2}}
+-{{DropTable/append|DropTable20|1|2}}
+-{{DropTable/append|DropTable21|1|2}}
+-</table>
+-|-|
+-Chaotic Difficulty=
+-{{DropTable/head|Droptable for Chaotic Troll}}
+-{{DropTable/coin|5000000|1|source=Chaotic Troll}}
+-{{DropTable/card|0.002|source=Chaotic Troll}}
+-{{DropTable|Jagged Obol of Massive Trolling|0.0008|1|source=Chaotic Troll}}
+-{{DropTable|Troll Scales|0.3|2|source=Chaotic Troll}}
+-{{DropTable/append|DropTable19|1|2|source=Chaotic Troll}}
+-{{DropTable/append|DropTable20|1|2|source=Chaotic Troll}}
+-{{DropTable/append|DropTable21|1|2|source=Chaotic Troll}}
+-</table>
+-|-|
+-Nightmare Difficulty=
+-{{DropTable/head|Droptable for Blitzkrieg Troll}}
+-{{DropTable/coin|20000000|1|source=Blitzkrieg Troll}}
+-{{DropTable/card|0.003|source=Blitzkrieg Troll}}
+-{{DropTable|Jagged Obol of Massive Trolling|0.007|1|source=Blitzkrieg Troll}}
+-{{DropTable|Troll Scales|0.5|4|source=Blitzkrieg Troll}}
+-{{DropTable|Cascading Scaled Cape of Krieg|0.00025|1|source=Blitzkrieg Troll}}
+-{{DropTable|Mystery Upgrade Stone II|0.03|1|source=Blitzkrieg Troll}}
+-{{DropTable/append|DropTable19|1|2|source=Blitzkrieg Troll}}
+-{{DropTable/append|DropTable20|1|2|source=Blitzkrieg Troll}}
+-{{DropTable/append|DropTable21|1|2|source=Blitzkrieg Troll}}
+-</table>
+-</tabber>
+-{{Sources/datarow|Item=Magma Geode|SpecialText=Any Difficulty|Category=Custom Drops}}+{{BossDropTable}}
+--- Kattlekruk
++++ Kattlekruk (new)
+@@ -1,25 +1,4 @@
+-{{Boss
+-|def1=2500
+-|def2=5
+-|def3=25
+-|1health=100000000000
+-|2health=2500000000000
+-|3health=1000000000000000
+-|1exp=20000000
+-|2exp=700000000
+-|3exp=2000000000
+-|AttackList=Defend me My minions!
+-|NormalDamages=25000<!-- The Attack of a Biggole Mole. -->
+-|ChaoticDamages=25000
+-|NightmareDamages=25000
+-|3rdName=Sacrilegious
+-|nameOverride=Kattlekruk
+-|world=Smoulderin' Plateau
+-|area=Kattlekruk's Volcano
+-|hascard=yes
+-|prevenemy=Domeo Magmus
+-|nextenemy=Demented Spiritlord
+-}}
++{{BossInfobox}}
+ 
+ Keys to enter the Kattlekruk boss arena come from [[Biggole Mole]], [[Crawler]], [[Tremor Wurm]] and [[Domeo Magmus]].
+ 
+@@ -33,48 +12,7 @@
+ Throughout the fight, [[Biggole Mole]]s will continuously spawn at the cave entrances on either side of the arena and walk towards Kattlekruk. If they are not killed in time, the boss will be healed by a small amount. Be aware that the trigger for heals is based on how long the mole has been alive, rather than its position in the arena. Consequentially, using skills like [[Stop Right There]] and [[Kung Fu Kick]] will cause moles to heal the boss while far away.
+ 
+ ==Drops==
+-<tabber>
+-Normal Difficulty=
+-{{DropTable/head|Droptable for Kattlekruk}}
+-{{DropTable/coin|1000000|1}}
+-{{DropTable|Kruk Tooth|0.04|1}}
+-{{DropTable/card|0.0008}}
+-{{DropTable|Strung Tooth of the Divine|0.00001|1}}
+-{{DropTable|Molten Obol of Dead Divine|0.00005|1}}
+-{{DropTable|Armor Upgrade Stone SK|0.05|3}}
+-{{DropTable/append|DropTable25|1|2}}
+-{{DropTable/append|DropTable26|1|2}}
+-{{DropTable/append|DropTable27|1|2}}
+-</table>
+-|-|
+-Chaotic Difficulty=
+-{{DropTable/head|Droptable for Chaotic Kattlekruk}}
+-{{DropTable/coin|5000000|1|source=Chaotic Kattlekruk}}
+-{{DropTable|Kruk Tooth|0.1|1|source=Chaotic Kattlekruk}}
+-{{DropTable|Kruk Cavity Tooth|0.01|1|source=Chaotic Kattlekruk}}
+-{{DropTable|Strung Tooth of the Divine|0.000035|1|source=Chaotic Kattlekruk}}
+-{{DropTable|Molten Obol of Dead Divine|0.00022|1|source=Chaotic Kattlekruk}}
+-{{DropTable|Tool Upgrade Stone SK|0.05|2|source=Chaotic Kattlekruk}}
+-{{DropTable/card|0.0008|source=Chaotic Kattlekruk}}
+-{{DropTable/append|DropTable25|1|2|source=Chaotic Kattlekruk}}
+-{{DropTable/append|DropTable26|1|2|source=Chaotic Kattlekruk}}
+-{{DropTable/append|DropTable27|1|2|source=Chaotic Kattlekruk}}
+-</table>
+-|-|
+-Nightmare Difficulty=
+-{{DropTable/head|Droptable for Sacrilegious Kattlekruk}}
+-{{DropTable/coin|20000000|1|source=Sacrilegious Kattlekruk}}
+-{{DropTable|Kruk Tooth|0.4|2|source=Sacrilegious Kattlekruk}}
+-{{DropTable|Kruk Cavity Tooth|0.08|1|source=Sacrilegious Kattlekruk}}
+-{{DropTable|Strung Tooth of the Divine|0.0004|1|source=Sacrilegious Kattlekruk}}
+-{{DropTable|Molten Obol of Dead Divine|0.0014|1|source=Sacrilegious Kattlekruk}}
+-{{DropTable|Weapon Upgrade Stone SK|0.05|2|source=Sacrilegious Kattlekruk}}
+-{{DropTable|Helmet Upgrade Stone SK|0.05|1|source=Sacrilegious Kattlekruk}}
+-{{DropTable/card|0.0008|source=Sacrilegious Kattlekruk}}
+-{{DropTable|Eternal Flames of The Divine|0.0003|1|source=Sacrilegious Kattlekruk}}
+-{{DropTable/append|DropTable25|1|2|source=Sacrilegious Kattlekruk}}
+-</table>
+-</tabber>
++{{BossDropTable}}
+ {{dialogue/head}}
+ {{dialogue/row|text=Aaaaarrggggghhgghgghhg....}}
+ {{dialogue/row|text=You snuck up on me... in my own dojo...}}
+@@ -92,5 +30,4 @@
+ {{dialogue/row|text=You too shall meet an end one day...}}
+ {{dialogue/row|text=I've been dead before, what's a 2nd time to a divinity like myself?}}
+ {{dialogue/row|text=It's only a matter of time before I add your skull to my pile...}}
+-|}
+-{{Sources/datarow|Item=Spirit Diamond|SpecialText=Any Difficulty|Category=Custom Drops}}+|}
+--- Emperor
++++ Emperor (new)
+@@ -1,16 +1,4 @@
+-{{Boss
+-|def1=600
+-|1health=200000000000000
+-|1exp=12000
+-|AttackList=NULL
+-|NormalDamages=0
+-|3rdName=Sovereign
+-|world=Spirited Valley
+-|area=Emperor's Castle Doorstep
+-|hascard=yes
+-|prevenemy=NULL
+-|nextenemy=NULL
+-}}
++{{BossInfobox}}
+ 
+ Attempts for the fight are given once a day, however certain purchases in the limited time shop can increase the daily attempts, and give one time attempts.
+ 
+@@ -23,21 +11,10 @@
+ ==Bonuses==
+ Unlike other bosses which are one-time fights, the Emperor can be fought in increasing rounds, called showdowns, each showdown the Emperor's HP will increase and will do more damage. Each showdown beaten provides a stacking bonus. These bonuses repeat every 48 showdowns. <br>
+ There is a reset button available that will remove one showdown level and its associated bonus. This allows the Emperor to be farmable, akin to other bosses, when the HP scaling becomes too large. The reset button has confirmation dialogue and can be reset as many times as desired.
+-{{#invoke:Emperor_Bonuses_Table|generate_table}}
++{{EmperorShowdowns}}
+ 
+ ==Drops==
+-{{DropTable/head|Droptable for Emperor}}
+-{{DropTable/coin|1000000|1}}
+-{{DropTable|Emperor Ribbon|0.04|1}}
+-{{DropTable/card|0.001}}
+-{{DropTable|Chaotic Emperor Card|0.001|1}}
+-{{DropTable|Sovereign Emperor Card|0.001|1}}
+-{{DropTable|Gilded Emperor Wings|0.000025|1}}
+-{{DropTable|Gilded Obol of the Emperor|0.00004|1}}
+-{{DropTable/append|DropTable30|1|2}}
+-{{DropTable/append|DropTable31|1|2}}
+-{{DropTable/append|DropTable32|1|2}}
+-</table>
++{{BossDropTable}}
+ ==Dialogue==
+ {| class="wikitable mw-collapsible mw-collapsed"
+ |+ Attacks
+
+--- Dilapidated Slush
++++ Dilapidated Slush (new)
+@@ -14,17 +14,5 @@
+ 
+ Dilapidated Slush also appears in the 15th wave of the [[Colosseum/Chillsnap|Chillsnap Colosseum]].
+ 
+-<table class="wikitable">
+- <tr><th>Bosses</th><th>Days</th><th>Days per Spawn</th></tr>
+- <tr><td>1</td><td>4</td><td>4</td></tr>
+- <tr><td>2</td><td>7</td><td>3.5</td></tr>
+- <tr><td>3</td><td>11</td><td>3.7</td></tr>
+- <tr><td>4</td><td>16</td><td>4</td></tr>
+- <tr><td>5</td><td>22</td><td>4.4</td></tr>
+- <tr><td>6</td><td>29</td><td>4.8</td></tr>
+- <tr><td>7</td><td>38</td><td>5.4</td></tr>
+- <tr><td>8</td><td>47</td><td>5.9</td></tr>
+- <tr><td>9</td><td>58</td><td>6.4</td></tr>
+- <tr><td>10</td><td>69</td><td>6.9</td></tr>
+-</table></onlyinclude>
++{{BossSpawnTable|boss=Dilapidated Slush}}</onlyinclude>
+ {{EnemyDropTable}}
+--- Mutated Mush
++++ Mutated Mush (new)
+@@ -5,15 +5,5 @@
+ 
+ Mutated Mush also appears in the 15th wave of the [[Colosseum/Astro|Astro Colosseum]].
+ 
+-<table class="wikitable">
+- <tr><th>Spawns</th><th>Days</th><th>Days per Spawn</th></tr>
+- <tr><td>1</td><td>4</td><td>4</td></tr>
+- <tr><td>2</td><td>7</td><td>3.5</td></tr>
+- <tr><td>3</td><td>12</td><td>4</td></tr>
+- <tr><td>4</td><td>19</td><td>4.75</td></tr>
+- <tr><td>5</td><td>28</td><td>5.6</td></tr>
+- <tr><td>6</td><td>39</td><td>6.5</td></tr>
+- <tr><td>7</td><td>52</td><td>7.4</td></tr>
+- <tr><td>8</td><td>67</td><td>8.4</td></tr>
+-</table></onlyinclude>
++{{BossSpawnTable|boss=Mutated Mush}}</onlyinclude>
+ {{EnemyDropTable}}
+--- Domeo Magmus
++++ Domeo Magmus (new)
+@@ -3,13 +3,5 @@
+ You can amass great amount of kills on the [[Divine Knight|Divine Knight's]] [[File:Orb_Of_Remembrance.png|32px]][[Divine_Knight#Orb_Of_Remembrance|Orb Of Remembrance]] talent by using the [[File:Daggerang.png|32px]][[Divine_Knight#Daggerang|Daggerang Talent]] on the platform to the right of the [[Domeo Magmus]] Spawn Point.
+ 
+ Domeo Magmus also appears in the 25th wave of the [[Colosseum/Molten|Molten Colosseum]].
+-<table class="wikitable">
+- <tr><th>Spawns</th><th>Days</th><th>Days per Spawn</th></tr>
+- <tr><td>1</td><td>4</td><td>4</td></tr>
+- <tr><td>2</td><td>7</td><td>3.5</td></tr>
+- <tr><td>3</td><td>12</td><td>4</td></tr>
+- <tr><td>4</td><td>19</td><td>4.75</td></tr>
+- <tr><td>5</td><td>28</td><td>5.6</td></tr>
+- <tr><td>6</td><td>39</td><td>6.5</td></tr>
+-</table></onlyinclude>
++{{BossSpawnTable|boss=Domeo Magmus}}</onlyinclude>
+ {{EnemyDropTable}}
+--- Demented Spiritlord
++++ Demented Spiritlord (new)
+@@ -4,13 +4,5 @@
+ 
+ Demented Spiritlord also appears in the 50th wave of the [[Colosseum/Whimsical|Whimsical Colosseum]].
+ 
+-<table class="wikitable">
+- <tr><th>Spawns</th><th>Days</th><th>Days per Spawn</th></tr>
+- <tr><td>1</td><td>4</td><td>4</td></tr>
+- <tr><td>2</td><td>7</td><td>3.5</td></tr>
+- <tr><td>3</td><td>12</td><td>4</td></tr>
+- <tr><td>4</td><td>19</td><td>4.75</td></tr>
+- <tr><td>5</td><td>28</td><td>5.6</td></tr>
+- <tr><td>6</td><td>39</td><td>6.5</td></tr>
+-</table></onlyinclude>
++{{BossSpawnTable|boss=Demented Spiritlord}}</onlyinclude>
+ {{EnemyDropTable}}
