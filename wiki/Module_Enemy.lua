@@ -46,11 +46,15 @@ local function positional(value)
     if value == math.floor(value) and math.abs(value) < 1e15 then
         return string.format('%d', value)
     end
-    if math.abs(value) >= 1e15 then
-        return (string.format('%.15g', value):gsub('e%+', 'e'))
-    end
-    local text = string.format('%.20f', value):gsub('0+$', ''):gsub('%.$', '')
-    return text
+    -- Fifteen significant figures: what a double holds, without its noise.
+    local text = string.format('%.15g', value)
+    local mantissa, exponent = text:match('^(-?[%d%.]+)e([-+]%d+)$')
+    if not mantissa then return text end
+    exponent = tonumber(exponent)
+    if exponent > 0 then return (text:gsub('e%+', 'e')) end
+    local sign = mantissa:sub(1, 1) == '-' and '-' or ''
+    local digits = mantissa:gsub('^-', ''):gsub('%.', '')
+    return sign .. '0.' .. string.rep('0', -exponent - 1) .. digits
 end
 
 local function amount(value)
