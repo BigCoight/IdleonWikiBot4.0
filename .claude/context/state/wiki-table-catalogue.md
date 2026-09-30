@@ -1257,7 +1257,7 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | 12 | Builder Bird | Quest name, Dialogue | 1 | Game data, repository held: `QuestNameRepo` |
 | 13 | Stiltzcho | Quest name, Dialogue | 3 | Game data, repository held: `QuestNameRepo` |
 | 14 | Funguy | Quest name, Difficulty | 5 | Game data, repository held: `QuestNameRepo` |
-| 15 | Tiki Chief | Quest name, Difficulty | 4 | Game data, repository held: `QuestNameRepo` |
+| 15 | Tiki Chief | Quest name, Difficulty | 4 | Game data, repository held: `GamingSnailRankRepo` |
 | 16 | Sprout | Quest name, Difficulty | 2 | Game data, repository held: `QuestNameRepo` |
 | 17 | Dog Bone | Quest name, Difficulty | 1 | Game data, repository held: `QuestNameRepo` |
 | 18 | Cowbo Jones | Quest name, Dialogue | 9 | Game data, repository held: `QuestNameRepo` |

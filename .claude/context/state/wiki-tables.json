@@ -2,8 +2,8 @@
  "measured": "2026-09-30",
  "build": "1.22",
  "counts": {
-  "articles_listed": 4048,
-  "articles_read": 4048,
+  "articles_listed": 4049,
+  "articles_read": 4049,
   "articles_with_a_table": 1131,
   "articles_with_patch_notes_only": 847,
   "articles_with_a_data_table": 270,
@@ -718,7 +718,7 @@
     "1": 13
    },
    "readers": {
-    "linked_from": 496,
+    "linked_from": 497,
     "transcluded_in": 0
    }
   },
@@ -2376,7 +2376,7 @@
     "3": 29
    },
    "readers": {
-    "linked_from": 1,
+    "linked_from": 2,
     "transcluded_in": 0
    }
   },
@@ -16802,7 +16802,7 @@
    "note": "the tables hold under half of every group; gaps not claimed"
   },
   "DetDropsRepo": {
-   "game_rows": 826,
+   "game_rows": 840,
    "articles": {
     "Its a Girl Celebration": 1,
     "Valentslime Card": 1
@@ -17334,6 +17334,21 @@
    "in_comments_only": [],
    "unpaired_by_words": []
   },
+  "GamingSnailRankRepo": {
+   "game_rows": 56,
+   "articles": {
+    "Quests/dialogue": 3
+   },
+   "articles_checked": [
+    "Quests/dialogue"
+   ],
+   "held_in_tables": 3,
+   "coverage": 0.054,
+   "method": "names",
+   "groups": null,
+   "absent": null,
+   "note": "the tables hold under half of every group; gaps not claimed"
+  },
   "GamingSuperbitRepo": {
    "game_rows": 67,
    "articles": {
@@ -17407,7 +17422,7 @@
    "note": "the tables hold under half of every group; gaps not claimed"
   },
   "ItemSourceRepo": {
-   "game_rows": 1950,
+   "game_rows": 1964,
    "articles": {
     "Events/Anniversary/2025": 41,
     "Events/Anniversary/2024": 39,
@@ -17439,7 +17454,7 @@
     "Twitch Prizes"
    ],
    "held_in_tables": 105,
-   "coverage": 0.054,
+   "coverage": 0.053,
    "method": "names",
    "groups": null,
    "absent": null,
@@ -17549,13 +17564,13 @@
   "QuestNameRepo": {
    "game_rows": 348,
    "articles": {
-    "Quests/dialogue": 58
+    "Quests/dialogue": 55
    },
    "articles_checked": [
     "Quests/dialogue"
    ],
-   "held_in_tables": 58,
-   "coverage": 0.167,
+   "held_in_tables": 55,
+   "coverage": 0.158,
    "method": "words",
    "groups": null,
    "absent": null,
@@ -17846,8 +17861,8 @@
     "Data:ItemExtras": 273
    },
    "queried_by": {
-    "Module:CardTable": 2274,
-    "Module:ItemBox": 2273
+    "Module:CardTable": 2275,
+    "Module:ItemBox": 2274
    }
   },
   "Cards": {
@@ -17924,7 +17939,7 @@
     "Data:Enemies": 396
    },
    "queried_by": {
-    "Module:Area": 337,
+    "Module:Area": 336,
     "Module:Enemy": 263,
     "Module:SourcesQuery": 82
    }
@@ -17947,7 +17962,7 @@
     "Verminous": 1
    },
    "queried_by": {
-    "Module:Area": 337,
+    "Module:Area": 336,
     "Module:Enemy": 263
    }
   },
@@ -18054,13 +18069,13 @@
     "Data:Item 4": 64
    },
    "queried_by": {
-    "Module:CardTable": 2274,
-    "Module:ItemBox": 2273,
-    "Module:ItemLookup": 3175,
-    "Module:ItemRecipeTable": 2272,
-    "Module:ItemSections": 2272,
+    "Module:CardTable": 2275,
+    "Module:ItemBox": 2274,
+    "Module:ItemLookup": 3176,
+    "Module:ItemRecipeTable": 2273,
+    "Module:ItemSections": 2273,
     "Module:ItemTable": 30,
-    "Module:ItemUsedIn": 2272,
+    "Module:ItemUsedIn": 2273,
     "Module:SetTable": 1,
     "Template:SlabGrid/Cell": 1,
     "Template:SlabGrid/cell": 0,
@@ -18074,8 +18089,8 @@
     "Data:ItemRecipe": 3404
    },
    "queried_by": {
-    "Module:ItemBox": 2273,
-    "Module:ItemRecipeTable": 2272
+    "Module:ItemBox": 2274,
+    "Module:ItemRecipeTable": 2273
    }
   },
   "ItemRecipes": {
@@ -18093,7 +18108,7 @@
     "Data:ItemExtras": 192
    },
    "queried_by": {
-    "Module:ItemBox": 2273,
+    "Module:ItemBox": 2274,
     "Module:ItemTable": 30,
     "Module:SetTable": 1
    }
@@ -18107,7 +18122,7 @@
     "Data:ItemSource 3": 1898
    },
    "queried_by": {
-    "Module:ItemSources": 2303
+    "Module:ItemSources": 2304
    }
   },
   "ItemSources": {
@@ -18143,7 +18158,7 @@
     "Data:ItemUses": 1752
    },
    "queried_by": {
-    "Module:ItemUsedIn": 2272
+    "Module:ItemUsedIn": 2273
    }
   },
   "Items": {
@@ -18471,7 +18486,7 @@
     "Data:ItemExtras": 128
    },
    "queried_by": {
-    "Module:ItemUsedIn": 2272
+    "Module:ItemUsedIn": 2273
    }
   },
   "Stamps": {
@@ -18483,7 +18498,7 @@
    },
    "queried_by": {
     "Data:SourcesGenerated\\Stamps Table": null,
-    "Module:ItemUsedIn": 2272,
+    "Module:ItemUsedIn": 2273,
     "Module:Usedin": 75
    }
   },
@@ -18568,7 +18583,7 @@
     "Data:ItemExtras": 56
    },
    "queried_by": {
-    "Module:ItemSections": 2272
+    "Module:ItemSections": 2273
    }
   },
   "UsedinExtraData": {
@@ -18610,7 +18625,7 @@
     "Woodular Shrine": 2
    },
    "queried_by": {
-    "Module:ItemUsedIn": 2272,
+    "Module:ItemUsedIn": 2273,
     "Module:Usedin": 75,
     "Template:TypeUsedIn": 9,
     "User:Hascat/sandbox/Template:TwoTypeUsedIn": null
@@ -18645,7 +18660,7 @@
    "pages": 808,
    "stored_from": {},
    "queried_by": {
-    "Module:ItemSources": 2303
+    "Module:ItemSources": 2304
    }
   },
   "item_sources": {
@@ -20270,7 +20285,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -20652,7 +20667,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -25509,7 +25524,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -26109,7 +26124,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -26535,7 +26550,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -27980,7 +27995,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -28485,7 +28500,7 @@
     "Bubbulyte Card",
     "Spring Splendor Card"
    ],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 39
@@ -28609,7 +28624,7 @@
     "Egggulyte Card",
     "IdleOn 4th Anniversary Card"
    ],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 41
@@ -29174,7 +29189,7 @@
    "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 12
@@ -29256,7 +29271,7 @@
    "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 14
@@ -29456,7 +29471,7 @@
    "rows_not_in_game": [
     "Golden Gift"
    ],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 35
@@ -29716,7 +29731,7 @@
    "rows_not_in_game": [
     "Smol Arcade Balls Arcade Arcade Balls x750"
    ],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 10
@@ -29858,7 +29873,7 @@
     "Bubbulyte Card",
     "Spring Splendor Card"
    ],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 34
@@ -30015,7 +30030,7 @@
    "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 10
@@ -30133,7 +30148,7 @@
    "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 32
@@ -30240,7 +30255,7 @@
    "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 33
@@ -30391,7 +30406,7 @@
     "Golden Oyster",
     "Golden Oyster"
    ],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": "W3",
    "family": "Events (W3)",
    "game_rows_on_table": 36
@@ -32519,7 +32534,13 @@
    "subject": "snail log",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "GamingSnailRankRepo",
+    "column": 0,
+    "rows_named": 51,
+    "reference": false,
+    "game_rows_named": 51
+   },
    "needs": "gaming snail",
    "scope": null,
    "family": "World 5 skills",
@@ -32926,7 +32947,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -33842,7 +33863,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -34366,7 +34387,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -35268,7 +35289,13 @@
    "subject": "island expeditions",
    "repository": null,
    "store": null,
-   "match": null,
+   "match": {
+    "repository": "IslandExpeditionRepo",
+    "column": 0,
+    "rows_named": 6,
+    "reference": false,
+    "game_rows_named": 6
+   },
    "needs": "island expeditions",
    "scope": null,
    "family": "Account upgrades and minigame shops",
@@ -35377,7 +35404,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -35407,7 +35434,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -35451,7 +35478,7 @@
     "Catching Firefly 0.000012 1",
     "Catching Litterbug 0.000012 1"
    ],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": 1
@@ -36551,7 +36578,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -37082,7 +37109,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -38271,7 +38298,13 @@
      }
     }
    },
-   "match": null,
+   "match": {
+    "repository": "IslandExpeditionRepo",
+    "column": 0,
+    "rows_named": 2,
+    "reference": false,
+    "game_rows_named": 1
+   },
    "scope": null,
    "family": "Store rows on single pages",
    "game_rows_on_table": null
@@ -38301,7 +38334,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -38432,7 +38465,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -39625,7 +39658,7 @@
     },
     "queried_by": {
      "UsedinExtraData": {
-      "Module:ItemUsedIn": 2272,
+      "Module:ItemUsedIn": 2273,
       "Module:Usedin": 75,
       "Template:TypeUsedIn": 9,
       "User:Hascat/sandbox/Template:TwoTypeUsedIn": null
@@ -40504,30 +40537,24 @@
    "inside_template": null,
    "class": "class=\"wikitable\"",
    "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "quest dialogue",
-   "repository": "QuestNameRepo",
+   "reason": "a column names the repository's rows",
+   "subject": "Tiki Chief",
+   "repository": "GamingSnailRankRepo",
    "store": null,
    "match": {
-    "repository": "QuestNameRepo",
-    "column": 0,
+    "repository": "GamingSnailRankRepo",
+    "column": 1,
     "rows_named": 2,
-    "reference": true,
-    "game_rows_named": 2
+    "reference": false,
+    "game_rows_named": 3
    },
-   "needs": null,
    "method": "names",
-   "rows_spelt_otherwise": [
-    {
-     "wiki": "Blame it on the Goblins",
-     "game": "Blame it on the Glublins",
-     "similarity": 0.936
-    }
-   ],
+   "rows_spelt_otherwise": [],
    "rows_not_in_game": [
-    "???"
+    "\"Invite someone rich to help with business, someone whose totally chillin' to se",
+    "\"Well at least we've got you, soon to be Valued Customer! Wink Wink! Sorry I had"
    ],
-   "repository_rows": 348,
+   "repository_rows": 56,
    "scope": null,
    "family": "Boss and NPC dialogue",
    "game_rows_on_table": 3
@@ -41027,7 +41054,7 @@
     "Random Statue x5~20",
     "Random Statue x5~20"
    ],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": null,
    "family": "Maps and mechanics",
    "game_rows_on_table": 12
@@ -41531,7 +41558,7 @@
     },
     "queried_by": {
      "UsedinExtraData": {
-      "Module:ItemUsedIn": 2272,
+      "Module:ItemUsedIn": 2273,
       "Module:Usedin": 75,
       "Template:TypeUsedIn": 9,
       "User:Hascat/sandbox/Template:TwoTypeUsedIn": null
@@ -41673,7 +41700,7 @@
     },
     "queried_by": {
      "UsedinExtraData": {
-      "Module:ItemUsedIn": 2272,
+      "Module:ItemUsedIn": 2273,
       "Module:Usedin": 75,
       "Template:TypeUsedIn": 9,
       "User:Hascat/sandbox/Template:TwoTypeUsedIn": null
@@ -42271,7 +42298,7 @@
     },
     "queried_by": {
      "UsedinExtraData": {
-      "Module:ItemUsedIn": 2272,
+      "Module:ItemUsedIn": 2273,
       "Module:Usedin": 75,
       "Template:TypeUsedIn": 9,
       "User:Hascat/sandbox/Template:TwoTypeUsedIn": null
@@ -42328,7 +42355,7 @@
     },
     "queried_by": {
      "UsedinExtraData": {
-      "Module:ItemUsedIn": 2272,
+      "Module:ItemUsedIn": 2273,
       "Module:Usedin": 75,
       "Template:TypeUsedIn": 9,
       "User:Hascat/sandbox/Template:TwoTypeUsedIn": null
@@ -43147,7 +43174,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -45177,7 +45204,7 @@
    "method": "names",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 1950,
+   "repository_rows": 1964,
    "scope": null,
    "family": "Maps and mechanics",
    "game_rows_on_table": 5
@@ -45295,7 +45322,7 @@
     "Loveulyte 0.05 1",
     "Chocco Box 0.05 1"
    ],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": 1
@@ -45331,7 +45358,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -45966,7 +45993,7 @@
     },
     "queried_by": {
      "EnemyNotes": {
-      "Module:Area": 337,
+      "Module:Area": 336,
       "Module:Enemy": 263
      }
     }
@@ -46319,7 +46346,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
@@ -50131,7 +50158,7 @@
    "method": "unpaired",
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
-   "repository_rows": 826,
+   "repository_rows": 840,
    "scope": null,
    "family": "Item pages: enemies that drop them",
    "game_rows_on_table": null
