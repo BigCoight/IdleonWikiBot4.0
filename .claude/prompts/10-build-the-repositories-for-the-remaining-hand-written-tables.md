@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Waits on the wiki agent committing `hand-written-tables-plan.md` to main**; the brief reads it and a worktree cannot see an uncommitted file. Then take a worktree. |
+| **Status** | **Ready.** Take a worktree. Don't run beside Task 2 or Task 8's follow-up: all three change `repos/`. |
 
 **Why this model.** Most of it is tracing values through the game's code family by family, as Task 6 did, with the same trap (`_GenINFO[132]` is a scratch list until its writer is proved), and the formula repositories have to take each formula from the game's own rule rather than retype it. Long code-tracing stays on Opus.
 
