@@ -44,8 +44,8 @@ carries all three Emperor cards, as the game gives them.
 
 **Defence and EXP** are read from Kattlekruk's slot: `BossInfo[4][2]` and
 `BossDetails[4][2][BossInfo[4][0]]`, Kattlekruk's at the difficulty last chosen
-at its door (2,500 / 5 / 25; 20 M / 700 M / 2 B). Pending the maintainer's
-answer.
+at its door (2,500 / 5 / 25; 20 M / 700 M / 2 B). **They are left out** of
+the infobox, and the slot-sharing goes to the developer list.
 
 **Showdowns are drawn from the game**, folded into W18: showdown, health
 (135e12 × 1.52^(n−1)) and reward (`EmperorBonusRepo`, `EmperorBon[2][(n−1) mod
@@ -61,6 +61,23 @@ the drops in code are drop rows, every difficulty, quantity 1: Galaxial
 Amethyst (Chizoar), Magma Geode (Massive Troll), Spirit Diamond (Kattlekruk),
 Gem to W7 (the Emperor, as the game names it). They replace the articles'
 `{{Sources/datarow}}` lines.
+
+**A kill rolls the drop list three times** (`GenerateMonsterDrops(1, key)`
+three times in each kill handler), then adds the crystal once. Rows keep the
+game's per-roll chance, the figure the item pages show; each tab's caption says
+the list is rolled three times per kill, and the crystal is a row "once per
+kill".
+
+**The Emperor's kill rolls `MonsterDrops.Boss6`**, not `Boss6A`: Chaotic
+Emperor Card 0.0005 and Sovereign Emperor Card 0.0001. A code fact records the
+key each kill rolls, and the Emperor's drops and the cards' item sources use it.
+
+**Merit-gated extras are conditional rows**, once per kill: the boss's key at
+World 1 merit 5 ("Bosses can now drop Boss Keys") level ÷ 25, bosses 1–5; a
+gem at World 2 merit 5 ("World bosses can now drop gems") level ÷ 12, while
+`OptionsListAccount[195]` is under 600, all six. The kill's second gem roll
+needs level ÷ 12 above a random number plus 0.85, which the merit's maximum
+level cannot reach.
 
 ## Where it lives
 

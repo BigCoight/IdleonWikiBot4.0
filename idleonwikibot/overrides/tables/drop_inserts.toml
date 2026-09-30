@@ -3,9 +3,8 @@
 # `DropTables` and `MonsterDrops` are shipped as data and extracted as data, but
 # the engine then splices further rows into `CustomMaps.DropTables` and
 # `CustomMaps.MonsterDrops` at run time. Those rows are in no section, so
-# without this file the exported tables disagree with the game by 26 drops --
-# every obol, both boss crystals at all three difficulties, and the two DNA
-# guns.
+# without this file the exported tables disagree with the game by 20 drops --
+# every obol and the two DNA guns.
 #
 # ## What evidence a new entry needs
 #
@@ -190,51 +189,5 @@ quantity = 54
 condition = "(Enter World 4)"
 evidence = "N.js 6399758, spliced into MonsterDrops.thermostat the same way, under the same gate."
 
-# The two boss crystals. Guaranteed: the engine pushes the row with no chance
-# value at all and splices it into the drop list unconditionally, so the chance
-# is 1 rather than a number read out of the code.
-#
-# 3.0 attached these to `wolfA` and `Boss2A` only. The bundle chooses the
-# monster by difficulty -- `wolfA`/`wolfB`/`wolfC` -- and splices the crystal
-# after that choice, so all three drop it. Decision 112.
-[[insert]]
-monster = "wolfA"
-item = "Crystal1"
-chance = 1.0
-quantity = 1
-evidence = "N.js 4734577: DummyText3 is wolfA/B/C by BossInfo[0][0], then `_DummyList3.push(\"Crystal1\"), push(1)` and an unconditional splice."
-
-[[insert]]
-monster = "wolfB"
-item = "Crystal1"
-chance = 1.0
-quantity = 1
-evidence = "Same splice; BossInfo[0][0] == 1."
-
-[[insert]]
-monster = "wolfC"
-item = "Crystal1"
-chance = 1.0
-quantity = 1
-evidence = "Same splice; BossInfo[0][0] > 1."
-
-[[insert]]
-monster = "Boss2A"
-item = "Crystal2"
-chance = 1.0
-quantity = 1
-evidence = "N.js 4744839: DummyText3 is Boss2A/B/C by BossInfo[1][0], then the same unconditional splice."
-
-[[insert]]
-monster = "Boss2B"
-item = "Crystal2"
-chance = 1.0
-quantity = 1
-evidence = "Same splice; BossInfo[1][0] == 1."
-
-[[insert]]
-monster = "Boss2C"
-item = "Crystal2"
-chance = 1.0
-quantity = 1
-evidence = "Same splice; BossInfo[1][0] > 1."
+# The boss crystals are not here: `BossRules`' kills read every boss's crystal
+# splice from the kill handlers, and `MonsterDropRepo` adds them.
