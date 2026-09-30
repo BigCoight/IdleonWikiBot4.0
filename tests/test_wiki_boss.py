@@ -28,7 +28,8 @@ def test_a_reward_is_filled_as_the_game_s_screen_fills_it() -> None:
 
 @pytest.fixture(scope="module")
 def data(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    return json.loads(boss_data(Source.for_version(extracted("1.22")), "1.22").text)
+    built: dict[str, Any] = json.loads(boss_data(Source.for_version(extracted("1.22")), "1.22").text)
+    return built
 
 
 def boss(data: dict[str, Any], page: str) -> dict[str, Any]:
