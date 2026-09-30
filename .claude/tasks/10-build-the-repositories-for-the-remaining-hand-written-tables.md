@@ -1,4 +1,4 @@
-# Task 10 — Build the repositories for the wiki's remaining hand-written tables
+# Task 10 — Build the repositories for the wiki's remaining hand-written tables, and an event shop history
 
 **Model:** Opus · **Effort:** `high` · **Size:** L · **Touches:** `repos/`,
 `models/`, `core/extract/` (code facts), `overrides/`
@@ -39,6 +39,20 @@ predate Task 8: use the current ones (`renamed.toml`).
    rule or code and named with it, so a patch that changes the rule is caught.
    Divinity reads `DivCostAfter3` through `ServerVarRepo`, not raw.
 
+4. **An event shop history kept across builds** (added 2026-09-30, the
+   maintainer through the wiki agent). The wiki's `Events/Shop` is to list every
+   item any event's shop has sold, with the event and the build it came from —
+   45 hand-typed rows today. `EventShopUpgradeRepo` reads the current build's
+   `NinjaInfo[39]`, and Task 6's `EventShopLineupRepo` each build's lineup from
+   code; neither remembers a past event. Build a stored history, **filled once
+   from the archived builds and then extended when a capture adds an event —
+   never re-read from scratch.** Where it is stored, what keys a row, and how
+   `update` appends to it are the question round's to settle; show the options
+   on the real editions (1.00, 1.02, 1.04c, 1.07, 1.09a, 1.14a, 1.19b, 1.22). An
+   item that returns in a later event is one item with both events, not two rows.
+   It reaches the wiki through a repository, like everything else. W16 draws the
+   page.
+
 **Not this task's: crops and Cooking's ribbons.** W13 builds them
 (`tasks/W13-draw-more-page-tables-from-game-data.md`): check its branch, and
 build neither.
@@ -57,6 +71,8 @@ count is not evidence.
 
 ## Acceptance
 
+- The event shop history filled from the archive, extended by `update`, and
+  exported as a repository; its storage and keys as the maintainer approved.
 - Each row of the plan's parts 1 to 3 built, found already built, or reported
   with what blocks it, in `.claude/context/state/hand-written-tables-plan.md`'s
   own terms, so W16 can read which it can draw.

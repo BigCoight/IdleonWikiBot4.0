@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | 10 — Build the repositories for the wiki's remaining hand-written tables |
+| **Task** | 10 — Build the repositories for the wiki's remaining hand-written tables, and an event shop history |
 | **Brief** | [`.claude/tasks/10-build-the-repositories-for-the-remaining-hand-written-tables.md`](../tasks/10-build-the-repositories-for-the-remaining-hand-written-tables.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
@@ -23,7 +23,7 @@ Template from `MASTER_STATE.md` with its fields filled and no step removed.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 10 — Build the repositories for the wiki's remaining hand-written tables
+TASK: 10 — Build the repositories for the wiki's remaining hand-written tables, and an event shop history
 BRIEF: .claude/tasks/10-build-the-repositories-for-the-remaining-hand-written-tables.md
 
 1. READ your brief and the files it names. That list is complete.
