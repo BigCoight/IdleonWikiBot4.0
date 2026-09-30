@@ -42,8 +42,7 @@ for title in SAMPLES:
     if problems:
         raise SystemExit(f"{title}: {problems}")
     # A sandbox page is filed under no category; the article's own links stay on the article.
-    new = re.sub(r"\[\[\s*Category:[^\]]*\]\]
-?", "", new)
+    new = re.sub(r"\[\[\s*Category:[^\]]*\]\]\n?", "", new)
     (DRAFTS / (re.sub(r"[^\w]+", "_", title) + ".wiki")).write_text(new, encoding="utf-8")
     plan.append((SANDBOX + title, new, ""))
 
