@@ -24,7 +24,7 @@ import enemy_migrate as mig  # noqa: E402  (its main() runs a dry run on import)
 from idleonwikibot.core.wiki import upload  # noqa: E402
 
 SANDBOX = "User:BigCoight/sandbox/Enemy/"
-SAMPLES = ["Frog", "Baba Yaga", "Crystal Carrot", "King Doot", "Baby Troll", "Trench Fish", "Rift Slug", "Snowman"]
+SAMPLES = ["Frog", "Baba Yaga", "Crystal Carrot", "Crystal Glunko", "King Doot", "Baby Troll", "Trench Fish", "Rift Slug", "Snowman"]
 PAGES = [
     ("Module:Enemy", "wiki/Module_Enemy.lua", "scribunto"),
     ("Template:EnemyInfobox", "wiki/Template_EnemyInfobox.wiki", ""),

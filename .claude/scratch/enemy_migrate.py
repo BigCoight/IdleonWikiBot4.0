@@ -44,6 +44,18 @@ GAME = {"image", "attack", "health", "defence", "speed", "exp", "respawn", "defe
         "hascard", "nextenemy", "prevenemy", "order", "category", "effect", "bonus", "bones"}
 #: The wiki's own answers the box keeps.
 KEPT = ("type", "idleonly", "customarea")
+#: Rows only the wiki had, which the maintainer ruled removed (decisions/enemies.md,
+#: "Part 2 answers"): the game's current lists do not hold them.
+REMOVED = {
+    ("Crystal Glunko", "{{DropTable/coin|1|0}}"),
+    ("Floofie", "{{DropTable|Egg Capsule|0.1|1}}"),
+    ("Floofie", "{{DropTable|Goldegg Capsule|0.02|}}"),
+    ("Shell Snake", "{{DropTable|Gem|0.05|1}}"),
+    ("Shell Snake", "{{DropTable|Egg Capsule|0.1|1}}"),
+    ("Shell Snake", "{{DropTable|Goldegg Capsule|0.02|1}}"),
+}
+#: The wiki's answer for a page whose article did not give one, by the maintainer's word.
+ADDED = {"Crystal Glunko": [("area", "{{Areas|The Hole}}")]}
 DROPS = re.compile(r"\{\{\s*(DropTable(?:/(?:head|coin|card|talent|append|recipe))?)\s*[|}\n]")
 
 w = Wiki(DEFAULT_API)
@@ -150,6 +162,9 @@ def build(title: str, text: str, row: dict, sandbox: bool = False) -> tuple[str,
             kept.append(("area", "{{Areas|" + named["area"] + "}}"))
         elif named.get("customarea"):
             kept.append(("area", named["customarea"]))
+    for key, value in ADDED.get(title, []):
+        if key not in {one for one, _ in kept}:
+            kept.append((key, value))
     new_box = "{{EnemyInfobox" + arg + "".join(f"|{key}={value}" for key, value in kept) + "}}"
     note = named.get("notes", "")
     if note:
@@ -169,7 +184,7 @@ def build(title: str, text: str, row: dict, sandbox: bool = False) -> tuple[str,
         for template, s, e in spans:
             positional, row_named = split(text[s:e])
             key = row_key(template, positional, row_named)
-            if key is not None and (key[0], html.unescape(key[1])) not in wanted:
+            if key is not None and (key[0], html.unescape(key[1])) not in wanted                     and (title, text[s:e]) not in REMOVED:
                 problems.append(f"a wiki-only drop row: {text[s:e]}")
         for _, s, e in sorted(spans, key=lambda one: one[1], reverse=True):
             inside = inside[:s - start] + inside[e - start:]

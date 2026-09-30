@@ -117,3 +117,28 @@ Both were requests beyond the brief, and the maintainer folded both into W15:
   `Module:ItemSource/data.json` from 1.22, which moves every item source to
   1.22. That republish is a wiki write of its own and is shown before it is
   sent.
+
+## Part 2 answers
+
+**Rows only the wiki has are removed** where the game's current list does not
+hold them: Floofie's Egg Capsule and Goldegg Capsule, Shell Snake's Gem, Egg
+Capsule and Goldegg Capsule (old event rows), and Crystal Glunko's coin row,
+which the game gives a chance of 0 and which renders `1 in INF` today.
+
+**Crystal Glunko is drawn like Ancient Golem.** It is an ordinary Caverns
+monster (`caveD`), in the same card set, and like Ancient Golem and Gloomie
+Mushroom the AFK target of no map. Its article gains Ancient Golem's area, The
+Hole, as the wiki's answer (`area=` on the infobox).
+
+**Near-zero chances are shown.** Rift Tear at 1e-9 and Aegean Coral at 2e-9 are
+what the game says, and the item pages already show them. Near zero is not
+zero.
+
+**Accuracy is the game's figure**: defence halved, and times 1.5, unrounded.
+
+**Item sources gain a condition column.** ItemSourceData carries what gates a
+source for every source the game gives: a quest gate (resolved to the NPC and
+quest), a code condition (Dootophone, the Ninja Castle hats). The
+hand-written sources in WrittenSourceData already carry theirs as
+`SpecialText`; Module:ItemSources draws both the same way. Needs Recreate data
+on ItemSourceData, which the maintainer runs.
