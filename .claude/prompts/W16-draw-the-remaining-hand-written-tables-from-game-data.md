@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready for parts 1 and 2.** Part 3 waits on Task 10 merging into `main`. |
+| **Status** | **Ready, all three parts.** Task 10 is merged (`9c8d835`); its blocked rows (cogs, obol rerolling) are not drawn. |
 
 **Why this model.** Opus: about 150 articles owned by editors, each table paired row for row against a repository, wiki-only rows and notes carried word for word, and several matches that are candidates until drawn.
 
@@ -82,9 +82,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **Part 2, family by family**: the held tables on the sandbox beside the
      live page, row for row, then published with the maintainer's go; every
      wiki-only fact carried word for word, counted before and after.
-   - **Part 3 waits** for Task 10 (the repositories) to merge into
-     `main`; merge `main` into this branch, then draw those tables the same
-     way.
+   - **Part 3** draws the tables Task 10 built (merged into `main` at
+     `9c8d835`), the same way, after merging `main` into this branch.
    - **Repositories**: whether this task may build its own is the brief's
      question 5; until answered, gaps go to the Master Architect.
    - A behaviour the guide does not cover: state it in the report as a rule,

@@ -13,7 +13,7 @@ bot. [`context/state/wiki-table-catalogue.md`](../context/state/wiki-table-catal
 lists every hand-written table, and
 [`context/state/hand-written-tables-plan.md`](../context/state/hand-written-tables-plan.md)
 names what each one needs. Repositories for the rows the bot does not read yet
-are built by **Task 10** ([`10-build-the-repositories-for-the-remaining-hand-written-tables.md`](10-build-the-repositories-for-the-remaining-hand-written-tables.md)), from the same plan. Task 10 reports each plan row as built, already built or blocked; W16 draws what it reports built. This task
+are built by **Task 10** ([`10-build-the-repositories-for-the-remaining-hand-written-tables.md`](done/10-build-the-repositories-for-the-remaining-hand-written-tables.md)), from the same plan. Task 10 reports each plan row as built, already built or blocked; W16 draws what it reports built. This task
 draws the tables.
 
 ## What there is, measured 2026-09-30 on 1.22 and the live wiki
@@ -23,7 +23,7 @@ draws the tables.
 | Where the rows stand | Rows | This task |
 | --- | ---: | --- |
 | Game data, repository held | 3,359 | Part 2 |
-| Game data, repository built by Task 10 | about 1,160 | Part 3, once Task 10 merges |
+| Game data, repository built by Task 10 (merged `9c8d835`) | about 1,160 | Part 3 |
 | Stays hand-written (plan part 4) | about 65 | untouched |
 | The wiki's own | 501 | untouched |
 
@@ -55,8 +55,8 @@ Office orders, card packs, flags, forge, Worship, and the boss lines
   shop has sold, with its events and builds, filled once from the archived
   builds and extended by `update`, reached through a repository. It builds on
   `EventShopUpgradeRepo` (`NinjaInfo[39]`) and `EventShopLineupRepo` (each
-  build's lineup from code). This task draws the table from it once Task 10
-  merges.
+  build's lineup from code). It is built: `EventShopHistoryRepo`, one row per
+  upgrade with every edition that sold it (8 editions, 88 sales, 56 upgrades).
 - **Tables written as HTML tags**, which the first inventory did not read: the
   card pack pages (`CardPackRepo`), Guild Giftbox (Task 10's giftbox rolls), and
   the rest the regenerated catalogue lists. Cooking's Unlocking Recipes is
@@ -72,9 +72,12 @@ Office orders, card packs, flags, forge, Worship, and the boss lines
 2. **Part 2: the held tables, family by family.** Each family on the sandbox
    beside the live page, row for row, then published with the maintainer's go.
    Every wiki-only fact carried word for word, counted before and after.
-3. **Part 3: the tables whose repositories Task 10 builds**, in
-   the same way, after Task 10 merges into `main`. Crops and Cooking's ribbons
-   are W13's, not Task 10's.
+3. **Part 3: the tables whose repositories Task 10 built** (merged into `main`
+   at `9c8d835`: 35 repositories, 21 of them running the game's own rule
+   expressions through `core/logic/run_rule.py`), in the same way. Each plan
+   row's state (built, already built, blocked) is in `hand-written-tables-plan.md`.
+   **Blocked, not drawn:** cog names and roll odds, and obol rerolling. Crops
+   and Cooking's ribbons are W13's.
 
 ## Open questions
 
