@@ -8,6 +8,8 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.export.json_export import compact, export_repository
+from idleonwikibot.core.export import run
+from idleonwikibot.core.export.run import export_all
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText
 from idleonwikibot.repos.base import Repository
@@ -109,6 +111,64 @@ class TestExport:
         root = tmp_path / "out"
         written = export_repository(WidgetRepo.load(version), root)
         assert all("Worlds" in str(p) and "6" in str(p) for p in written)
+
+
+class TestReplacement:
+    """A full export replaces ``repo/``, ``list/`` and ``ts/``; it never merges."""
+
+    @staticmethod
+    def _earlier_run(root: Path) -> dict[str, Path]:
+        """Files an earlier export left, and files other commands keep beside them."""
+        files = {
+            folder: root / folder / "Worlds" / "OldName.json"
+            for folder in ("repo", "list", "ts", "changelog", "logic", "wikitext")
+        }
+        for path in files.values():
+            path.parent.mkdir(parents=True)
+            path.write_text("earlier", encoding="utf-8")
+        return files
+
+    @pytest.fixture(autouse=True)
+    def only_widgets(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """The registry, for these tests, is the one repository they build."""
+        monkeypatch.setattr(run, "all_repositories", lambda: [WidgetRepo])
+        monkeypatch.setattr(run, "by_name", lambda name: WidgetRepo)
+
+    def test_a_file_from_an_earlier_export_does_not_survive(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "1.19"
+        files = self._earlier_run(root)
+        export_all(version, root)
+        for folder in ("repo", "list", "ts"):
+            assert not files[folder].exists(), folder
+        assert (root / "repo/Worlds/6/WidgetRepo.json").is_file()
+
+    def test_what_other_commands_write_is_left_alone(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "1.19"
+        files = self._earlier_run(root)
+        export_all(version, root)
+        for folder in ("changelog", "logic", "wikitext"):
+            assert files[folder].read_text(encoding="utf-8") == "earlier", folder
+
+    def test_without_typescript_the_ts_folder_is_not_touched(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "1.19"
+        files = self._earlier_run(root)
+        export_all(version, root, typescript=False)
+        assert files["ts"].exists()
+        assert not files["repo"].exists()
+
+    def test_one_repository_replaces_nothing(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "1.19"
+        files = self._earlier_run(root)
+        export_all(version, root, only="WidgetRepo")
+        assert all(path.exists() for path in files.values())
 
 
 def _archived_labels() -> list[str]:

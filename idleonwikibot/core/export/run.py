@@ -11,6 +11,7 @@ it is going to standard output or into a capture's index entry.
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -31,6 +32,11 @@ class RepoExport:
     rows: int
     keyed: int
 
+
+#: The folders of a version's directory that an export writes, and so the ones a
+#: full export replaces. `changelog/`, `logic/`, `new/`, `wiki/`, `wikitext/` and
+#: `images/` beside them are written by other commands and are left alone.
+REPLACED = ("repo", "list", "ts")
 
 #: Called with how many repositories are done, how many there are, and the name
 #: of the one just finished.
@@ -64,7 +70,12 @@ def export_all(
 
     Args:
         version: The version to build from.
-        root: Where the ``repo/``, ``list/`` and ``ts/`` trees go.
+        root: Where the ``repo/``, ``list/`` and ``ts/`` trees go. A full
+            export replaces them rather than merging into them, so a file from
+            an earlier run -- a model under a name it has since lost -- does
+            not survive. ``ts/`` is replaced only when the TypeScript is
+            written, and nothing is replaced for ``only``, which writes a
+            fraction of what is there.
         only: Build just this repository, by class name.
         typescript: Whether to write the TypeScript interfaces and data.
         progress: Called with ``(done, total, name)`` as each repository
@@ -76,6 +87,11 @@ def export_all(
     total = len(classes)
     summary = ExportSummary(root=root)
     built: list[Repository[Any]] = []
+
+    if only is None:
+        for folder in REPLACED:
+            if folder != "ts" or typescript:
+                _remove(root / folder)
 
     for repo_class in classes:
         if not repo_class(version).sections_present():
@@ -93,3 +109,11 @@ def export_all(
     if typescript:
         summary.files += len(export_typescript(built, root))
     return summary
+
+
+def _remove(folder: Path) -> None:
+    """Delete a folder an export is about to rewrite, following no link."""
+    if folder.is_symlink():
+        folder.unlink()
+    elif folder.exists():
+        shutil.rmtree(folder)

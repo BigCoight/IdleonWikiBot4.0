@@ -110,9 +110,6 @@ reason = "The fork writes `-1` where the game has not priced a row -- the ones w
 [changed.GemShopItemRepo.section]
 reason = "The fork writes the game's own `\"Blank\"` padding through to the export. 32 of 144."
 
-[changed.BreedingPetStatRepo.x1]
-reason = "The fork writes `-1` for an unfilled column. 12 of 69."
-
 [changed.BreedingUpgradeRepo.cost]
 reason = "The fork writes `-1` for the upgrade the game has not priced. One row of 13."
 
@@ -129,14 +126,8 @@ reason = "The fork publishes the column as a string. It is a number in every row
 [changed.BribeRepo.amount]
 reason = "**The fork's number is the loss here, not ours.** Six of the 41 rows hold `6&7`, `13&7`, `20&7`, `27&7` or `34&7` -- two indices in one cell -- and the fork's `Integer` type turns each into `-1`. A column that is mostly numeric and sometimes not is a string."
 
-[changed.OrionFeatherRepo.x3]
-reason = "Same shape as `BribeRepo.amount`: the column holds `Nah` on some rows and a number on others, and the fork's coercion publishes `-1` for the word. A string keeps both."
-
 [changed.SneakingItemRepo.bonus]
 reason = "The fork puts the gemstone's `Hold down to add this Gemstone...` sentence in a field called `bonus`; it is a description and we publish it as one. Our `bonus` is the charm and pristine-charm bonus text, which is a different column."
-
-[changed.VaultUpgradeRepo.x2]
-reason = "The fork publishes column 8 as a string. It is a number in all 90 rows."
 
 [changed.AnvilRecipeRepo.sellPrice]
 reason = "One row of 410, and the difference is how large a float is written: `6e+34`. Ours now writes it the same way -- above 2^53 an integer rendering prints binary noise as digits -- so this entry stands only for the fork's own `6e+34` against our `6.0000000000000002e+34`, which are the same float."
@@ -227,7 +218,7 @@ reason = "`shinyBonusDesc` is `description`, `shinyIndex` is `index`, `bonusPerL
 reason = "The bonus rows carry the same four facts under the same names; what differs is that ours keeps the game's text as it ships it, with the leading separator, and the fork trimmed it."
 
 [changed.SpecificItemRepo.cardData]
-reason = "The card carries `displayName` and `monster`, which the fork's `cardData` did not, and `bonus`/`cardID` are `x2`/`id`."
+reason = "The card carries `displayName` and `monster`, which the fork's `cardData` did not, and the fork's `cardID` is `id`."
 
 [changed.SpecificItemRepo.stampData]
 reason = "`cCostExp` is `coinCostExponent` and `mCostExp` is `materialCostExponent`: an abbreviation that has to be decoded is not a saving."
@@ -429,9 +420,6 @@ reason = "As `VaultUpgradeRepo.tooltip_text`."
 [gone.ItemRepo.item]
 reason = "The fork's row embeds the whole `ItemDetail` under `item`; ours carries `internalName` and `displayName` and leaves the rest to `ItemDetailRepo`, which the consumer already has. An aggregator carries references, not copies."
 
-[gone.ItemRepo.itemSet]
-reason = "The set is `setName` on our row and the whole set in `EquipmentSetMemberRepo`. The fork embedded the set object in every member of it."
-
 [gone.ItemRepo.detDrops]
 reason = "In `sources`, as a reference to `DetDropsRepo`. The fork embedded the drop table."
 
@@ -618,23 +606,14 @@ reason = "Our `group`, derived the same way -- from the five `RANDOlist` entries
 [gone.CosmoUpgradeRepo.cosmoType]
 reason = "Our `group`, the same column read the same way. The fork resolves it to a word -- `Hole` -- from a hand-written table; ours keeps the index the game writes, and the words are the consumer's to choose."
 
-[gone.CosmoUpgradeRepo.maxEnhance]
-reason = "**Not read.** `CosmoUpgrades` is three parallel lists of differing width and we read the three the game's rules reach; the fork reads a fourth. It is named in the report as a column to look at, not covered over."
-
 [gone.ArcadeBonusRepo.barType]
 reason = "**Not read.** The fork publishes `-1` on every row of it, which is its own sentinel for a column it could not fill, so there is nothing here to carry."
 
 [gone.HoleBuildingRepo.costType]
-reason = "Our `x2`. The fork resolves the number to a sediment name from a hand-written table; the number is what the game writes and `WellSedimentRepo` is what names it."
-
-[gone.HoleBuildingRepo.costCalcType]
-reason = "Our `x3`. The fork publishes it as a boolean; the game writes a number and nothing in the deciphered logic reads the column, so calling it a flag is a reading rather than a fact."
+reason = "Our `costResource`. The fork resolves the number to a sediment name from a hand-written table; the number is what the game writes, and it is the sediment's position in `WellSedimentRepo`."
 
 [gone.SailingIslandRepo.cloudsUnlocked]
-reason = "Our `x1`. Nothing in the deciphered logic reads `IslandInfo` column 6, so `cloudsUnlocked` is the fork's reading of a value that is `1.2` on the first island -- and a count of clouds is not fractional."
-
-[gone.FountainUpgradeRepo.marbleizeEligible]
-reason = "**Not read.** `HoleFountUPG` is one list per water and we read the six the fountain rules name; the fork reads a seventh as a flag. Named in the report."
+reason = "Our `cloudsRevealed`. Nothing in the deciphered logic reads `IslandInfo` column 6, so `cloudsUnlocked` is the fork's reading of a value that is `1.2` on the first island -- and a count of clouds is not fractional."
 
 [gone.TaskShopUpgradeRepo.meritCost]
 reason = "Our `cost`. The column holds the word `cost` on the five rows the game has not written yet, so it is a string here rather than a number the fork turns into `-1`."
@@ -689,3 +668,96 @@ reason = "Ours names each rock a tunnel turns up; the rocks themselves are `Spel
 
 [gone.SpelunkingElixirRepo.index]
 reason = "Ours is `position`, the elixir's number counted from 1, as the rack numbers it; the fork's `index` is the same row counted from 0."
+
+
+# --- Columns that Task 8 folded, renamed or re-read; each entry says where the value went. ---
+
+[changed.ItemRepo.itemSet]
+reason = "The fork's `itemSet` is `{set: <name>}` and is on 666 items. Ours is the item's `EquipmentSetMemberRepo` row -- `setName`, `slot`, `members` and the set's bonus -- and is on 189 items."
+
+[changed.BubbaMegafleshRepo.name]
+reason = "The fork writes `Glazed Ham`; the game writes `GLAZED_HAM` and ours keeps it. All 12."
+
+[changed.GambitBonusRepo.description]
+reason = "Different columns under one name. The game's order is `value|grows|note|description`, and the field it calls `description` is the bonus's title. Ours keeps that; the fork's `description` is the long explanation, which is our `note`. Ours also carries the game's `梦` mark on the titles that have one. All 19."
+
+[changed.HoleMeasurementRepo.description]
+reason = "The fork strips the game's `|` line-break marks and the glyphs beside them; ours keeps the text as the game ships it. All 17."
+
+[changed.MonumentRepo.unlocks]
+reason = "Each unlock carries the `monument` and `monumentName` it belongs to and its `position`, where the fork numbered it by `index`, and `hoursRequired` is camelCase where the fork's `hours_required` was snake_case. The rows are `MonumentUnlockRepo`'s, grouped by monument. Ours has six monuments to the fork's three: the fork's and `Compassion`, `Type5` and `Type6`."
+
+[gone.MonumentRepo.bonuses]
+reason = "Ours is `rewards`: `MonumentRewardRepo`'s rows grouped by monument, each carrying its `monument`, `monumentName` and `position` where the fork numbered them by `index`, and calling the number `value` where the fork calls it `multiplier`."
+
+[gone.ArcadeBonusRepo.x1]
+reason = "Ours is `scaling.x1`. The bonus's curve is one object of the game's function and its two arguments, because what an argument means depends on the function beside it."
+
+[gone.ArcadeBonusRepo.x2]
+reason = "Ours is `scaling.x2`, as `ArcadeBonusRepo.x1`."
+
+[gone.ArcadeBonusRepo.func]
+reason = "Ours is `scaling.func`, as `ArcadeBonusRepo.x1`."
+
+[gone.GuildBonusRepo.x1]
+reason = "Ours is `scaling.x1`. The bonus's curve is one object of the game's function and its two arguments."
+
+[gone.GuildBonusRepo.x2]
+reason = "Ours is `scaling.x2`, as `GuildBonusRepo.x1`."
+
+[gone.GuildBonusRepo.func]
+reason = "Ours is `scaling.func`, as `GuildBonusRepo.x1`."
+
+[gone.ButtonTaskRepo.baseRequirement]
+reason = "Ours is `scaling.x1`. The base, the function and its coefficient are one `Scaling`, the task's target after a number of button clicks; the fork kept them as three fields."
+
+[gone.ButtonTaskRepo.scalingType]
+reason = "Ours is `scaling.func`, as `ButtonTaskRepo.baseRequirement`."
+
+[gone.ButtonTaskRepo.scalingValue]
+reason = "Ours is `scaling.x2`, as `ButtonTaskRepo.baseRequirement`."
+
+[gone.GambitBonusRepo.name]
+reason = "Ours is `description`, which holds the bonus's title; see `GambitBonusRepo.description`."
+
+[gone.GambitBonusRepo.x1]
+reason = "Ours is `growsWithPoints`, a boolean. The fork publishes the game's `1` or `0` as a number; the game's rule reads it as a yes or no."
+
+[gone.BubbaGiftRepo.desc]
+reason = "Ours is `description`. The game writes two parts around an `@` line break and a mark of its own, the passive bonus and then what the gift does when triggered, and ours keeps all of it; the fork replaces them with a full stop. All 6."
+
+[gone.HoleBuildingRepo.order]
+reason = "Ours is `position`, and it is the inverse. The fork writes on row *i* the building that the game's list `HolesInfo[40]` names at place *i*; ours writes on each building the place at which that list names it. Measured: 106 of 106 rows agree under the inverse and 7 agree unchanged. Ours has no position for the one building the list does not place."
+
+[gone.HoleMeasurementRepo.itemRequirement]
+reason = "Ours is `costResource`, the number the game writes. The fork publishes `{id, name}`, with the name from a hand-written table."
+
+[gone.HoleMeasurementRepo.measurementType]
+reason = "Ours is `statIndex`, the number the game writes, and `stat`, its name as the game spells it (`TOME_SCORE`). The fork publishes `{type, name}` with a hand-written label."
+
+[gone.HoleMeasurementRepo.formula]
+reason = "Ours is `baseBonus`, the number. The fork publishes the game's text, `45TOT`, with the number and the kind run together."
+
+[gone.HoleMeasurementRepo.formulaType]
+reason = "Ours is `approachesCap`, a boolean in place of the game's word `TOT` or `REGULAR`."
+
+[gone.SushiRepo.knowledgeBonusBase]
+reason = "Ours is `knowledgeBase`. The five sushi past the end of the game's category list have no value in the fork and feed category 0 in ours, 20 on each, and those five rows are enough to hide the rename from the matcher."
+
+[gone.SushiRepo.knowledgeBonusCategory]
+reason = "Ours is `knowledgeLabel`, with `knowledgeCategory` the number beside it. The fork's text is the label; hidden from the matcher by the same five sushi as `SushiRepo.knowledgeBonusBase`."
+
+[gone.TaskRepo.number1]
+reason = "Ours is `pointsBase`. The two agree on 115 of 116 rows; the odd one is `Achievement_Hunter`, which is a column short in the game and which ours reads by its width instead of shifting the row left."
+
+[gone.TaskRepo.numbers]
+reason = "Ours is `thresholds`. The fork pads a task with fewer steps than the row has room for with `-1`; ours leaves it `null`, a threshold that is not there rather than one of minus one. 68 of 116 rows, plus `Achievement_Hunter` as `TaskRepo.number1`."
+
+[gone.OrionFeatherRepo.x3]
+reason = "Ours is `featherRequirement`, a string. The same shape as `BribeRepo.amount`: the column holds `Nah` on some rows and a number on others, the fork's coercion publishes `-1` for the word, and a string keeps both."
+
+[gone.VaultUpgradeRepo.x2]
+reason = "Ours is `filler3`, a number in all 90 rows; the fork publishes column 8 as the string `\"0\"`."
+
+[gone.WellSedimentRepo.name]
+reason = "**Not read, because the game has no text to read.** A sediment's name is one glyph of `HolesInfo[29][0]` and the position is its identity. The fork's names come from a hand-written table."
