@@ -3,36 +3,51 @@
 | label = PEOPLE
 | class = info
 | title = Editor-maintained. IdleonWikiBot never writes these.
-| content = The bot supplies a monster's stats, places and drops. This supplies the prose: how to summon it, where it hides, what to watch for.
+| content = The bot supplies a monster's stats, places and drops. This overrides where the wiki places a monster the game places on no map.
 }}
 
-Stores one note about a monster, into the '''EnemyNotes''' Cargo table, and
-shows it where the call sits.
+Overrides the wiki's answer for where a monster is, on the monster's own page.
+Stores one row in the '''EnemyNotes''' Cargo table and shows nothing.
 
-'''This goes on the monster's own page.''' It replaces
-<code>{{tl|InfoEnemy}}</code>'s <code>notes</code> parameter, which rendered in
-the same place: under the box, as prose. [[Data:Enemy Notes]] lists every note
-by querying them back.
+The game places minibosses, the Rift's and the Caverns' monsters and the event
+monsters on no map. For those, [[Module:Enemy/data.json]] carries the wiki's
+area, world and a line for where else they appear. A value given here is shown
+instead, on the monster's infobox and on the area pages ([[Module:Area]]). A
+value the game gives is not overridden.
+
+A note about the monster is plain text on its page, under the infobox.
 
 === Usage ===
-<pre>{{EnemyNote|note=To summon this boss, you must craft {{ItemDisplay|Googley Eyes}}.}}</pre>
+<pre>{{EnemyNote|area=Birch Enclave|world=Blunder Hills|where=[[Colosseum/Dewdrop|Dewdrop Colosseum]]}}</pre>
 
 === Parameters ===
 {| class="wikitable"
-! Parameter !! Required !! Notes
+! Parameter !! Notes
 |-
-| <code>note</code> || yes || Free text. Wikitext, so links and templates work.
+| <code>area</code> || A map, as the area pages name it.
 |-
-| <code>enemy</code> || no || The monster, if the note is not on its own page. Defaults to <code>{{PAGENAME}}</code>.
+| <code>world</code> || A world.
+|-
+| <code>where</code> || Where else it appears. Wikitext.
+|-
+| <code>enemy</code> || The monster's article, if the call is not on it. Defaults to <code>{{PAGENAME}}</code>.
 |}
 
-A sandbox page shows the note and stores nothing.
+A sandbox page stores nothing.
 
 ### Cargo Declare ###
 {{#cargo_declare:_table=EnemyNotes
  |Enemy=String
- |Note=Wikitext (size=5000)
+ |EnemyKey=String
+ |Area=String
+ |AreaKey=String
+ |World=String
+ |Where=Wikitext
 }}</noinclude><includeonly>{{#ifeq:{{NAMESPACE}}||{{#cargo_store:_table=EnemyNotes
  |Enemy={{{enemy|{{PAGENAME}}}}}
- |Note={{{note|}}}
-}}}}{{{note|}}}</includeonly>
+ |EnemyKey={{#replace:{{#replace:{{{enemy|{{PAGENAME}}}}}|&#39;|}}|'|}}
+ |Area={{{area|}}}
+ |AreaKey={{#replace:{{#replace:{{{area|}}}|&#39;|}}|'|}}
+ |World={{{world|}}}
+ |Where={{{where|}}}
+}}}}</includeonly>

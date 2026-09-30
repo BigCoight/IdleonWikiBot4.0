@@ -1,0 +1,54 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template stores bot-written data.
+| content = Called by [[Module:Enemy]] from [[Data:Enemy Drops]], which reads [[Module:Enemy/data.json]]. The parameters are the '''EnemyDrops''' columns; renaming one means renaming it in the module too.
+}}
+
+One row of the '''EnemyDrops''' Cargo table: one drop, in the game's order.
+
+* <code>SourceKind</code> <code>Enemy</code>: a monster's own drop; <code>Source</code> is the monster's id (<code>frogG</code>). <code>Kind</code> <code>Class</code> is a Master Class drop, the class in <code>Class</code>.
+* <code>SourceKind</code> <code>Table</code>: a row of a shared table; <code>Source</code> is the table (<code>DropTable1</code>).
+* <code>Kind</code> <code>SubTable</code>: the monster or table rolls the shared table <code>SubTable</code>, <code>Rolls</code> times.
+* <code>Chance</code> is the row's own chance; a page multiplies a shared table's rows by the chance of reaching it.
+* A quest gate is <code>GateNpc</code> and <code>GateQuest</code>; a condition the game's code sets is <code>GateCondition</code> or <code>GateText</code>.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=EnemyDrops
+ |Source=String
+ |SourceKind=String
+ |Ordering=Integer
+ |Kind=String
+ |Class=String
+ |Item=String
+ |Name=String
+ |Tab=String
+ |Quantity=String
+ |Most=String
+ |Chance=String
+ |SubTable=String
+ |Rolls=String
+ |GateNpc=String
+ |GateQuest=String
+ |GateCondition=String
+ |GateText=Wikitext
+}}</noinclude><includeonly>{{#cargo_store:_table=EnemyDrops
+ |Source={{{Source|}}}
+ |SourceKind={{{SourceKind|}}}
+ |Ordering={{{Ordering|}}}
+ |Kind={{{Kind|}}}
+ |Class={{{Class|}}}
+ |Item={{{Item|}}}
+ |Name={{{Name|}}}
+ |Tab={{{Tab|}}}
+ |Quantity={{{Quantity|}}}
+ |Most={{{Most|}}}
+ |Chance={{{Chance|}}}
+ |SubTable={{{SubTable|}}}
+ |Rolls={{{Rolls|}}}
+ |GateNpc={{{GateNpc|}}}
+ |GateQuest={{{GateQuest|}}}
+ |GateCondition={{{GateCondition|}}}
+ |GateText={{{GateText|}}}
+}}</includeonly>

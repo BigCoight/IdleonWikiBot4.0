@@ -1,0 +1,102 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template stores bot-written data.
+| content = Called by [[Module:Enemy]] from [[Data:Enemies]], which reads [[Module:Enemy/data.json]]. The parameters are the '''EnemyData''' columns; renaming one means renaming it in the module too.
+}}
+
+One row of the '''EnemyData''' Cargo table: one fighting monster.
+
+Every value is the game's, from [[Module:Enemy/data.json]], except where
+<code>PlacedBy</code> is <code>wiki</code>: the area, world and <code>Where</code>
+of a monster the game places on no map are the wiki's answer.
+[[Template:EnemyNote]] on the monster's article overrides those three.
+
+Numbers are stored as the text the bot writes, not as Cargo numbers, so a
+value such as 1e+19 reaches [[Template:Numdisplay]] in a form it takes.
+<code>PageKey</code> and <code>AreaKey</code> are the page and area without
+apostrophes, for matching.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=EnemyData
+ |Id=String
+ |Page=String
+ |PageKey=String
+ |Name=String
+ |TitledBy=String
+ |Category=String
+ |World=String
+ |Area=String
+ |AreaKey=String
+ |AlsoAreas=List (;) of String
+ |Where=Wikitext
+ |PlacedBy=String
+ |Speed=String
+ |Respawn=String
+ |Attack=String
+ |Health=String
+ |Defence=String
+ |Exp=String
+ |Accuracy5=String
+ |Accuracy100=String
+ |Defence0=String
+ |Scaled=String
+ |Coins=String
+ |Weakness=String
+ |CardItem=String
+ |CardName=String
+ |CardEffect=String
+ |CardChance=String
+ |Prev=String
+ |Next=String
+ |CrystalId=String
+ |CrystalPage=String
+ |CrystalAttack=String
+ |CrystalHealth=String
+ |CrystalDefence=String
+ |CrystalExp=String
+ |CrystalAccuracy5=String
+ |CrystalAccuracy100=String
+ |CrystalDefence0=String
+}}</noinclude><includeonly>{{#cargo_store:_table=EnemyData
+ |Id={{{Id|}}}
+ |Page={{{Page|}}}
+ |PageKey={{{PageKey|}}}
+ |Name={{{Name|}}}
+ |TitledBy={{{TitledBy|}}}
+ |Category={{{Category|}}}
+ |World={{{World|}}}
+ |Area={{{Area|}}}
+ |AreaKey={{{AreaKey|}}}
+ |AlsoAreas={{{AlsoAreas|}}}
+ |Where={{{Where|}}}
+ |PlacedBy={{{PlacedBy|}}}
+ |Speed={{{Speed|}}}
+ |Respawn={{{Respawn|}}}
+ |Attack={{{Attack|}}}
+ |Health={{{Health|}}}
+ |Defence={{{Defence|}}}
+ |Exp={{{Exp|}}}
+ |Accuracy5={{{Accuracy5|}}}
+ |Accuracy100={{{Accuracy100|}}}
+ |Defence0={{{Defence0|}}}
+ |Scaled={{{Scaled|}}}
+ |Coins={{{Coins|}}}
+ |Weakness={{{Weakness|}}}
+ |CardItem={{{CardItem|}}}
+ |CardName={{{CardName|}}}
+ |CardEffect={{{CardEffect|}}}
+ |CardChance={{{CardChance|}}}
+ |Prev={{{Prev|}}}
+ |Next={{{Next|}}}
+ |CrystalId={{{CrystalId|}}}
+ |CrystalPage={{{CrystalPage|}}}
+ |CrystalAttack={{{CrystalAttack|}}}
+ |CrystalHealth={{{CrystalHealth|}}}
+ |CrystalDefence={{{CrystalDefence|}}}
+ |CrystalExp={{{CrystalExp|}}}
+ |CrystalAccuracy5={{{CrystalAccuracy5|}}}
+ |CrystalAccuracy100={{{CrystalAccuracy100|}}}
+ |CrystalDefence0={{{CrystalDefence0|}}}
+}}</includeonly>

@@ -3,33 +3,22 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The values come from [[Module:Enemy/data.json]], which IdleonWikiBot writes from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
+| content = The values come from the '''EnemyData''' and '''EnemyDrops''' Cargo tables, which [[Data:Enemies]] and [[Data:Enemy Drops]] fill from [[Module:Enemy/data.json]]; IdleonWikiBot writes that data from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
 }}
 
 The block at the top of a monster's page: its stats, card, crystal and location,
 the navigation bar under it, and the Master Classes table. Replaces
-<code>{{tl|InfoEnemy}}</code>. Every number is the game's; the page gives only
-what the game does not say.
+<code>{{tl|InfoEnemy}}</code>. Every number is the game's.
 
 === Usage ===
 On the monster's own page:
 <pre>{{EnemyInfobox}}
-{{EnemyNote|note=...}}
+Anything written about the monster, as plain text.
 {{EnemyDropTable}}</pre>
-
-A monster the game places on no map (a miniboss, a Rift or event monster) keeps
-the wiki's answer:
-<pre>{{EnemyInfobox|world=Blunder Hills|area=[[Worlds#G4 - Birch Enclave|Birch Enclave]]|type=Boss}}</pre>
 
 === Parameters ===
 {| class="wikitable"
 ! Parameter !! Notes
-|-
-| <code>area</code> || The wiki's answer, shown only where the game places the monster on no map. Wikitext.
-|-
-| <code>world</code> || The same, for the world.
-|-
-| <code>customarea</code> || Stored with the monster's row for [[Module:Area]]; not shown.
 |-
 | <code>type</code> || <code>Boss</code>, <code>Rift</code>, <code>Event</code>… Shown as the type and files the page under <code>Category:''type'' Enemy</code>.
 |-
@@ -46,9 +35,14 @@ the wiki's answer:
 * '''Variable''' — a crystal or an event monster whose stats the game sets when it spawns it.
 * '''Crystal Stats''' — the crystal this monster can spawn, at the game's multiples of the monster's own stats.
 * '''Area''' — the first map the game makes the monster the AFK target of; the others follow as ''Also the AFK target on''.
+* '''Master Classes''' — what a kill gives the Death Bringer, the Wind Walker and the Arcane Cultist, only where the game gives it.
 
-=== Stores ===
-On an article, the monster's row in the '''Enemies''' table, which
-[[Template:InfoEnemy]] filled and [[Module:Area]] reads. A crystal stores
-nothing, as before.
+=== Where the game places nothing ===
+The game places minibosses, the Rift's and the Caverns' monsters and the event
+monsters on no map. Their area, world and '''Also found''' line are the wiki's
+answer, published with the data; [[Template:EnemyNote]] on the article
+overrides them.
+
+=== It stores nothing ===
+The rows are stored centrally, by [[Data:Enemies]] and [[Data:Enemy Drops]].
 </noinclude><includeonly>{{#invoke:Enemy|infobox}}</includeonly>

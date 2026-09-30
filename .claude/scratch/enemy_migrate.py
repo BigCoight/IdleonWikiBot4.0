@@ -2,12 +2,12 @@
 
 On each page two blocks are rebuilt and nothing else is touched:
 
-    {{InfoEnemy ...}}                    -> {{EnemyInfobox ...}} and {{EnemyNote|note=...}}
+    {{InfoEnemy ...}}                    -> {{EnemyInfobox ...}} and the note as plain text
     {{DropTable/head}} {{DropTable...}}  -> {{EnemyDropTable}}
 
-The infobox keeps only what the game does not say: `type`, `idleonly`,
-`customarea`, and `area` and `world` where the game places the monster on no
-map. A page is refused, and left as it is, if the box holds a parameter this
+The infobox keeps only `type` and `idleonly`. The article's area, world and
+`customarea` must be what the data holds, from the game or from
+`enemy_pages.toml`; a page whose place the data does not hold is refused. A page is refused, and left as it is, if the box holds a parameter this
 does not know, if a note is not in the result verbatim, if the drop block holds
 anything but drop rows, if a drop row names something the game's list for the
 monster does not hold (a wiki-only row), if the number of Cargo store calls
@@ -34,7 +34,7 @@ from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki, WikiError  # noqa: E402
 
 SUMMARY = ("Enemy page on the enemy templates: {{InfoEnemy}} and its {{DropTable}} rows become "
-           "EnemyInfobox and EnemyDropTable, drawn from the game's data; the note kept as EnemyNote")
+           "EnemyInfobox and EnemyDropTable, drawn from the game's data; the note kept as text")
 DIFFS = pathlib.Path(".claude/scratch/enemy_diffs")
 DATA = pathlib.Path(".claude/scratch/enemy_renders/Enemy-data.json")
 #: Templates that store Cargo rows outside the two blocks; their count must not change.
@@ -43,7 +43,13 @@ STORES = re.compile(r"\{\{\s*(Sources/datarow|ItemWrittenSourceStore|\w+Store|#c
 GAME = {"image", "attack", "health", "defence", "speed", "exp", "respawn", "defence0", "crystal", "crystalname",
         "hascard", "nextenemy", "prevenemy", "order", "category", "effect", "bonus", "bones"}
 #: The wiki's own answers the box keeps.
-KEPT = ("type", "idleonly", "customarea")
+KEPT = ("type", "idleonly")
+#: Where the monster is: the data holds these now, from the game or `enemy_pages.toml`.
+PLACE = {"area", "world", "customarea"}
+#: What the article wrote that is no place, and is dropped (decisions/enemies.md).
+NO_PLACE = {"fillername", "TutorialA", "TutorialB", "Any", "Random Event", "Tutorial"}
+#: The worlds as the wiki spells some of them, to the game's spelling.
+SPELLING = {"Yum Yum Desert": "Yum-Yum Desert"}
 #: Rows only the wiki had, which the maintainer ruled removed (decisions/enemies.md,
 #: "Part 2 answers"): the game's current lists do not hold them.
 REMOVED = {
@@ -54,8 +60,6 @@ REMOVED = {
     ("Shell Snake", "{{DropTable|Egg Capsule|0.1|1}}"),
     ("Shell Snake", "{{DropTable|Goldegg Capsule|0.02|1}}"),
 }
-#: The wiki's answer for a page whose article did not give one, by the maintainer's word.
-ADDED = {"Crystal Glunko": [("area", "{{Areas|The Hole}}")]}
 DROPS = re.compile(r"\{\{\s*(DropTable(?:/(?:head|coin|card|talent|append|recipe))?)\s*[|}\n]")
 
 w = Wiki(DEFAULT_API)
@@ -151,25 +155,17 @@ def build(title: str, text: str, row: dict, sandbox: bool = False) -> tuple[str,
     if len(box) != 1:
         return text, notes, [f"{len(box)} {{{{InfoEnemy}}}} calls"]
     _, named = split(text[box[0][0]:box[0][1]])
-    unknown = sorted(set(named) - GAME - set(KEPT) - {"area", "world", "notes"})
+    unknown = sorted(set(named) - GAME - set(KEPT) - PLACE - {"notes"})
     if unknown:
         problems.append(f"the box holds parameters this does not know: {unknown}")
+    problems += placed(named, row)
     kept = [(key, named[key]) for key in KEPT if named.get(key)]
-    if not row.get("world") and named.get("world"):
-        kept.append(("world", named["world"]))
-    if not row.get("area") and row.get("scaled") != "crystal":
-        if named.get("area"):
-            kept.append(("area", "{{Areas|" + named["area"] + "}}"))
-        elif named.get("customarea"):
-            kept.append(("area", named["customarea"]))
-    for key, value in ADDED.get(title, []):
-        if key not in {one for one, _ in kept}:
-            kept.append((key, value))
     new_box = "{{EnemyInfobox" + arg + "".join(f"|{key}={value}" for key, value in kept) + "}}"
     note = named.get("notes", "")
     if note:
+        # A note is prose on the page, under the box, where {{InfoEnemy}} drew it.
         notes.append(note)
-        new_box += "\n{{EnemyNote" + arg + "|note=" + note + "}}"
+        new_box += "\n" + note
     edits.append((box[0][0], box[0][1], new_box))
 
     spans = []
@@ -207,6 +203,20 @@ def build(title: str, text: str, row: dict, sandbox: bool = False) -> tuple[str,
     if len(STORES.findall(new)) != len(STORES.findall(text)):
         problems.append("the number of Cargo store calls changes")
     return new, notes, problems
+
+
+def placed(named: dict[str, str], row: dict) -> list[str]:
+    """Each place the article gives that the data does not hold, as a refusal."""
+    problems = []
+    area, world, where = named.get("area"), named.get("world"), named.get("customarea")
+    if area and area not in NO_PLACE and area != row.get("area"):
+        problems.append(f"area {area!r} is not the data's {row.get('area')!r}")
+    if world and world not in NO_PLACE and SPELLING.get(world, world) != row.get("world"):
+        problems.append(f"world {world!r} is not the data's {row.get('world')!r}")
+    crystal_any = row.get("scaled") == "crystal" and where and where.startswith("Any ")
+    if where and not crystal_any and where != row.get("where"):
+        problems.append(f"customarea {where!r} is not the data's where {row.get('where')!r}")
+    return problems
 
 
 def rows_by_page() -> dict[str, dict]:

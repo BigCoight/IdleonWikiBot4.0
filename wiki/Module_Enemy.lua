@@ -1,21 +1,22 @@
--- A monster's page: its infobox, its navigation bar and its drop table.
+-- A monster's page: its infobox, its navigation bar, its Master Classes table
+-- and its drop table, and the Cargo tables they are drawn from.
 --
 -- The data lives at Module:Enemy/data.json and is written by IdleonWikiBot from
 -- the game's own files. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. What only the wiki knows about
--- a monster is on its own page: the infobox's area, world and type parameters,
--- and Template:EnemyNote.
+-- module is safe to edit -- it is presentation and glue.
 --
--- p.infobox  Template:EnemyInfobox: the box, the navigation bar and the
---            Master Classes table; stores the monster's Enemies row
--- p.drops    Template:EnemyDropTable: every drop, shared tables expanded;
---            stores the NormalDropTables rows
+-- p.store       Data:Enemies: one EnemyStore per monster (the EnemyData table)
+-- p.storeDrops  Data:Enemy Drops: one EnemyDropStore per drop of each monster
+--               and of each shared table (the EnemyDrops table); part=/of=
+--               split the rows across pages
+-- p.infobox     Template:EnemyInfobox: the box, the navigation bar and the
+--               Master Classes table, from EnemyData and EnemyDrops
+-- p.drops       Template:EnemyDropTable: every drop, shared tables expanded in
+--               place; on an article, also the NormalDropTables rows
+--               Template:MainDrops stored, for the pages that still read them
 --
--- Both store only on an article. Enemies and NormalDropTables are the tables
--- Template:InfoEnemy and Template:DropTable filled, kept filled for the pages
--- that still read them (Module:Area, Module:SourcesQuery, the DropTable pages).
-
-local data = mw.loadJsonData('Module:Enemy/data.json')
+-- Where the game places a monster on no map, EnemyData holds the wiki's answer;
+-- an EnemyNote on the monster's article (the EnemyNotes table) overrides it.
 
 local p = {}
 
@@ -26,22 +27,16 @@ local WORLD_NUMBER = {
 }
 local RECIPE_TIER = { 'Beginner', 'Novice', 'Apprentice', 'Journeyman', 'Adept', 'Master', 'Virtuoso' }
 local MEGA_PREFIX = 'Super'
+--- How each class's header is drawn in the Master Classes table.
+local CLASSES = {
+    { name = 'Death Bringer', colour = 'rgb(252, 173, 76)', link = 'Death_Bringer#Wraith Form', form = 'Wraith Form' },
+    { name = 'Wind Walker', colour = 'rgb(143, 207, 255)', link = 'Wind_Walker#Tempest Form', form = 'Tempest Mode' },
+    { name = 'Arcane Cultist', colour = 'rgb(218, 105, 255)', link = 'Arcane Cultist#Arcane Form', form = 'Arcane Form' },
+}
 
 local function given(value)
     if value == nil or value == '' then return nil end
     return value
-end
-
-local byPage
---- The row drawn on a page, by its article title.
-local function find(title)
-    if not byPage then
-        byPage = {}
-        for _, one in ipairs(data.enemies) do
-            if one.page then byPage[one.page] = one end
-        end
-    end
-    return byPage[title]
 end
 
 --- A number written out in full: Numdisplay and Chancedisplay refuse an
@@ -59,11 +54,16 @@ local function positional(value)
 end
 
 local function amount(value)
-    return '{{Numdisplay|' .. positional(value) .. '}}'
+    return '{{Numdisplay|' .. value .. '}}'
 end
 
 local function chance(value)
-    return '{{Chancedisplay|' .. positional(value) .. '}}'
+    return '{{Chancedisplay|' .. value .. '}}'
+end
+
+--- A name as a Cargo key: the apostrophe in either spelling removed.
+local function key(name)
+    return (mw.text.decode(name or ''):gsub("'", ''))
 end
 
 --- The template's arguments, with any given to the #invoke itself on top.
@@ -71,18 +71,155 @@ local function arguments(frame)
     local out = {}
     local parent = frame:getParent()
     if parent then
-        for key, value in pairs(parent.args) do out[key] = value end
+        for name, value in pairs(parent.args) do out[name] = value end
     end
-    for key, value in pairs(frame.args) do out[key] = value end
+    for name, value in pairs(frame.args) do out[name] = value end
     return out
 end
 
-local function current()
-    return mw.title.getCurrentTitle()
+local function onArticle()
+    return mw.title.getCurrentTitle().namespace == 0
 end
 
-local function onArticle()
-    return current().namespace == 0
+-- ---------------------------------------------------------------------------
+-- Storing, from the JSON
+-- ---------------------------------------------------------------------------
+
+local function text(value)
+    if value == nil then return '' end
+    if type(value) == 'number' then return positional(value) end
+    return tostring(value)
+end
+
+--- One monster's EnemyData row, as EnemyStore's parameters.
+local function enemyArgs(one)
+    local card, crystal = one.card or {}, one.crystal or {}
+    local accuracy, crystalAccuracy = one.accuracy or {}, crystal.accuracy or {}
+    local cardChance
+    for _, drop in ipairs(one.drops) do
+        if drop.kind == 'Card' then cardChance = drop.chance end
+    end
+    local also = {}
+    for _, name in ipairs(one.alsoAreas) do also[#also + 1] = name end
+    return {
+        Id = one.id, Page = text(one.page), PageKey = key(text(one.page)), Name = one.name,
+        TitledBy = text(one.titledBy), Category = text(one.category), World = text(one.world),
+        Area = text(one.area), AreaKey = key(text(one.area)), AlsoAreas = table.concat(also, ';'),
+        Where = text(one.where), PlacedBy = text(one.placedBy),
+        Speed = text(one.speed), Respawn = text(one.respawn), Attack = text(one.attack),
+        Health = text(one.health), Defence = text(one.defence), Exp = text(one.exp),
+        Accuracy5 = text(accuracy[1]), Accuracy100 = text(accuracy[2]), Defence0 = text(one.defence0),
+        Scaled = text(one.scaled), Coins = text(one.coins), Weakness = text(one.weakness),
+        CardItem = text(card.item), CardName = text(card.name),
+        CardEffect = card.effect and (card.effect:gsub('{', positional(card.bonus))) or '',
+        CardChance = text(cardChance), Prev = text(one.prev), Next = text(one.next),
+        CrystalId = text(crystal.id), CrystalPage = text(crystal.page), CrystalAttack = text(crystal.attack),
+        CrystalHealth = text(crystal.health), CrystalDefence = text(crystal.defence),
+        CrystalExp = text(crystal.exp), CrystalAccuracy5 = text(crystalAccuracy[1]),
+        CrystalAccuracy100 = text(crystalAccuracy[2]), CrystalDefence0 = text(crystal.defence0),
+    }
+end
+
+--- One drop's EnemyDrops row, as EnemyDropStore's parameters.
+local function dropArgs(source, kind, ordering, drop)
+    local gate = drop.gate or {}
+    return {
+        Source = source, SourceKind = kind, Ordering = tostring(ordering),
+        Kind = drop.class and 'Class' or drop.kind, Class = text(drop.class), Item = text(drop.item),
+        Name = text(drop.name), Tab = text(drop.tab), Quantity = text(drop.quantity), Most = text(drop.most),
+        Chance = text(drop.chance), SubTable = text(drop.table), Rolls = text(drop.rolls),
+        GateNpc = text(gate.npc), GateQuest = text(gate.quest), GateCondition = text(gate.condition),
+        GateText = text(gate.text),
+    }
+end
+
+function p.store(frame)
+    local data = mw.loadJsonData('Module:Enemy/data.json')
+    for _, one in ipairs(data.enemies) do
+        frame:expandTemplate { title = 'EnemyStore', args = enemyArgs(one) }
+    end
+    return ''
+end
+
+function p.storeDrops(frame)
+    local data = mw.loadJsonData('Module:Enemy/data.json')
+    local part, of = tonumber(frame.args.part) or 1, tonumber(frame.args.of) or 1
+    local at = 0
+    local function mine()
+        at = at + 1
+        return (at - 1) % of == part - 1
+    end
+    for _, one in ipairs(data.enemies) do
+        if mine() then
+            local ordering = 0
+            for _, drop in ipairs(one.drops) do
+                ordering = ordering + 1
+                frame:expandTemplate { title = 'EnemyDropStore', args = dropArgs(one.id, 'Enemy', ordering, drop) }
+            end
+            for _, drop in ipairs(one.classDrops) do
+                ordering = ordering + 1
+                frame:expandTemplate { title = 'EnemyDropStore', args = dropArgs(one.id, 'Enemy', ordering, drop) }
+            end
+        end
+    end
+    for name, list in pairs(data.tables) do
+        if mine() then
+            for ordering, drop in ipairs(list) do
+                frame:expandTemplate { title = 'EnemyDropStore', args = dropArgs(name, 'Table', ordering, drop) }
+            end
+        end
+    end
+    return ''
+end
+
+-- ---------------------------------------------------------------------------
+-- Reading, from Cargo
+-- ---------------------------------------------------------------------------
+
+local ENEMY_FIELDS = 'Id,Page,Name,Category,World,Area,AlsoAreas,Where,PlacedBy,Speed,Respawn,Attack,Health,'
+    .. 'Defence,Exp,Accuracy5,Accuracy100,Defence0,Scaled,Coins,Weakness,CardItem,CardName,CardEffect,'
+    .. 'CardChance,Prev,Next,CrystalId,CrystalPage,CrystalAttack,CrystalHealth,CrystalDefence,CrystalExp,'
+    .. 'CrystalAccuracy5,CrystalAccuracy100,CrystalDefence0'
+local DROP_FIELDS = 'Kind,Class,Item,Name,Tab,Quantity,Most,Chance,SubTable,Rolls,GateNpc,GateQuest,'
+    .. 'GateCondition,GateText'
+
+local function decoded(row)
+    local out = {}
+    for name, value in pairs(row) do out[name] = given(mw.text.decode(value)) end
+    return out
+end
+
+--- The monster drawn on a page, with any EnemyNote on its article on top.
+local function enemy(title)
+    local found = mw.ext.cargo.query('EnemyData', ENEMY_FIELDS,
+        { where = 'PageKey="' .. key(title) .. '"', limit = 1 })
+    if not found[1] then return nil end
+    local one = decoded(found[1])
+    local note = mw.ext.cargo.query('EnemyNotes', 'Area,World,Where',
+        { where = 'EnemyKey="' .. key(one.Page) .. '"', limit = 1 })[1]
+    if note then
+        note = decoded(note)
+        one.Area = note.Area or one.Area
+        one.World = note.World or one.World
+        one.Where = note.Where or one.Where
+        if note.Area or note.World or note.Where then one.PlacedBy = 'note' end
+    end
+    return one
+end
+
+local stored = {}
+--- A monster's or a shared table's rows, in the game's order.
+local function dropsOf(source, kind)
+    local cached = stored[kind .. ':' .. source]
+    if cached then return cached end
+    local rows = {}
+    for _, row in ipairs(mw.ext.cargo.query('EnemyDrops', DROP_FIELDS, {
+        where = 'Source="' .. source .. '" AND SourceKind="' .. kind .. '"',
+        orderBy = 'Ordering', limit = 500 })) do
+        rows[#rows + 1] = decoded(row)
+    end
+    stored[kind .. ':' .. source] = rows
+    return rows
 end
 
 -- ---------------------------------------------------------------------------
@@ -94,9 +231,9 @@ local function data_row(label, value)
     return '<data><label>' .. label .. '</label><default>' .. value .. '</default></data>'
 end
 
-local function stat(one, field)
-    if one.scaled then return 'Variable' end
-    return amount(one[field])
+local function stat(one, value)
+    if one.Scaled then return 'Variable' end
+    return value and amount(value) or nil
 end
 
 local function worldLink(world)
@@ -106,10 +243,19 @@ local function worldLink(world)
     return '[[Worlds#World ' .. number .. ' - ' .. world .. '|' .. world .. ']]'
 end
 
-local function areas(list)
+local function areaList(list)
     local out = {}
     for _, name in ipairs(list) do out[#out + 1] = '{{Area|' .. name .. '}}' end
     return table.concat(out, ', ')
+end
+
+local function split(list)
+    local out = {}
+    for name in mw.text.gsplit(list or '', '[;,]') do
+        name = mw.text.trim(name)
+        if name ~= '' then out[#out + 1] = name end
+    end
+    return out
 end
 
 local function gallery(page, idleOnly)
@@ -123,17 +269,6 @@ local function gallery(page, idleOnly)
     return '{{#tag:gallery|' .. table.concat(lines, '\n'):gsub('|', '{{!}}') .. '}}'
 end
 
-local function cardDrop(one)
-    for _, drop in ipairs(one.drops) do
-        if drop.kind == 'Card' then return drop.chance end
-    end
-    return nil
-end
-
-local function cardEffect(card)
-    return (card.effect:gsub('{', positional(card.bonus)))
-end
-
 local function nav(one)
     local left, right = '', ''
     local function side(name)
@@ -145,112 +280,106 @@ local function nav(one)
         end
         return string.format('[[%s]]', name)
     end
-    if one.prev then left = string.format('[[File:ArrowLeft.png|15px|link=%s]]', one.prev) .. side(one.prev) end
-    if one.next then right = side(one.next) .. string.format('[[File:ArrowRight.png|15px|link=%s]]', one.next) end
+    if one.Prev then left = string.format('[[File:ArrowLeft.png|15px|link=%s]]', one.Prev) .. side(one.Prev) end
+    if one.Next then right = side(one.Next) .. string.format('[[File:ArrowRight.png|15px|link=%s]]', one.Next) end
     return string.format("<div class='EnemyNav'><div class='EnemyNavLeft'>%s</div>"
         .. "<div class='EnemyNavCenter'>Enemies</div><div class='EnemyNavRight'>%s</div></div>", left, right)
 end
 
-local function store(frame, one, args)
-    if not onArticle() or one.scaled == 'crystal' then return '' end
-    frame:callParserFunction('#cargo_store', {
-        '',
-        _table = 'Enemies',
-        Image = one.page .. ' Idle.gif',
-        Attack = positional(one.attack),
-        Accuracy5 = positional(math.ceil(one.defence * 0.5)),
-        Accuracy100 = positional(math.ceil(one.defence * 1.5)),
-        Health = positional(one.health),
-        Defence = positional(one.defence),
-        Speed = positional(one.speed),
-        World = one.world or args.world or '',
-        Areas = one.area or args.area or '',
-        SpecialAreas = args.customarea or '',
-        EXP = positional(one.exp),
-        RespawnTime = positional(one.respawn),
-        Defence0 = positional(one.defence0),
-    })
-    return ''
+--- The Master Classes table: what a kill gives each class, from the class rows.
+local function masterClasses(rows)
+    local byClass = {}
+    for _, row in ipairs(rows) do
+        if row.Kind == 'Class' then
+            byClass[row.Class] = byClass[row.Class] or {}
+            table.insert(byClass[row.Class], row)
+        end
+    end
+    local out = {}
+    for _, class in ipairs(CLASSES) do
+        local list = byClass[class.name]
+        if list then
+            out[#out + 1] = string.format('<tr><th colspan="4" style="background-color: %s; text-align: center; '
+                .. 'color: #fff; text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;">'
+                .. '[[File:%s_Class_Icon.png|link=]] %s Info (In [[%s|<span class="whitelink">%s</span>]])</th></tr>',
+                class.colour, class.name:gsub(' ', '_'), class.name, class.link, class.form)
+            for _, row in ipairs(list) do
+                local quantity = row.Quantity and amount(row.Quantity) or '1'
+                if row.Most then quantity = quantity .. ' ×1–' .. row.Most end
+                out[#out + 1] = string.format('<tr><td>[[File:%s.png|link=%s]]</td><td>[[%s]]</td>'
+                    .. '<td style="text-align:center;">%s</td><td>%s</td></tr>',
+                    row.Name, row.Name, row.Name, quantity, chance(row.Chance))
+            end
+        end
+    end
+    if #out == 0 then return '' end
+    return '<table class="wikitable mw-collapsible mw-collapsed"><caption>Master Classes\' Related Info</caption>'
+        .. '<tr><th>Icon</th><th>Item</th><th>Amount</th><th>Chance</th></tr>' .. table.concat(out) .. '</table>'
 end
 
 function p.infobox(frame)
     local args = arguments(frame)
-    local title = given(args.enemy) or current().text
-    local one = find(title)
+    local title = given(args.enemy) or mw.title.getCurrentTitle().text
+    local one = enemy(title)
     if not one then
-        return '<strong class="error">No monster in Module:Enemy/data.json has the article "'
-            .. title .. '".</strong>'
+        return '<strong class="error">No monster in the EnemyData table has the article "' .. title .. '".</strong>'
     end
-    local page = one.page
+    local page = one.Page
     local out = { '<infobox><title><default>' .. page .. '</default></title>' }
-    out[#out + 1] = '<panel><section><image><default>' .. gallery(page, given(args.idleonly)) .. '</default></image></section></panel>'
+    out[#out + 1] = '<panel><section><image><default>' .. gallery(page, given(args.idleonly))
+        .. '</default></image></section></panel>'
     out[#out + 1] = '<header>Information</header><panel><section><label>Monster Stats</label><group row-items="2">'
-    out[#out + 1] = data_row('{{Icons|Attack Icon|17|text=Attack}}', stat(one, 'attack'))
-    out[#out + 1] = data_row('{{Icons|HP Icon|18|text=Health}}', stat(one, 'health'))
-    if one.accuracy then
-        out[#out + 1] = data_row('{{Icons|Accuracy Icon|15|text=5% Accuracy}}',
-            one.scaled and 'Variable' or amount(one.accuracy[1]))
-        out[#out + 1] = data_row('100% Accuracy', one.scaled and 'Variable' or amount(one.accuracy[2]))
-    end
-    out[#out + 1] = data_row('Experience', stat(one, 'exp'))
-    out[#out + 1] = data_row('Def for 0', one.scaled and 'Variable' or amount(one.defence0))
+    out[#out + 1] = data_row('{{Icons|Attack Icon|17|text=Attack}}', stat(one, one.Attack))
+    out[#out + 1] = data_row('{{Icons|HP Icon|18|text=Health}}', stat(one, one.Health))
+    out[#out + 1] = data_row('{{Icons|Accuracy Icon|15|text=5% Accuracy}}', stat(one, one.Accuracy5))
+    out[#out + 1] = data_row('100% Accuracy', stat(one, one.Accuracy100))
+    out[#out + 1] = data_row('Experience', stat(one, one.Exp))
+    out[#out + 1] = data_row('Def for 0', stat(one, one.Defence0))
     out[#out + 1] = '</group>'
-    out[#out + 1] = data_row('Respawn', one.scaled == 'crystal' and '' or amount(one.respawn))
-    if one.weakness then
+    out[#out + 1] = data_row('Respawn', one.Scaled ~= 'crystal' and one.Respawn and amount(one.Respawn) or nil)
+    if one.Weakness then
         out[#out + 1] = data_row('Weakness', string.format('[[File:Weakness_%s.png|link=]] <b>%s</b>',
-            one.weakness, one.weakness))
+            one.Weakness, one.Weakness))
     end
     if given(args.type) then out[#out + 1] = data_row('Type', args.type .. ' Monster') end
     out[#out + 1] = '</section>'
-    local crystal = one.crystal
-    if crystal and crystal.page then
+    if one.CrystalPage then
         out[#out + 1] = '<section><label>Crystal Stats</label><group row-items="2">'
-        out[#out + 1] = data_row('{{Icons|Attack Icon|17|text=Attack}}', amount(crystal.attack))
-        out[#out + 1] = data_row('{{Icons|HP Icon|18|text=Health}}', amount(crystal.health))
-        out[#out + 1] = data_row('{{Icons|Accuracy Icon|15|text=5% Accuracy}}', amount(crystal.accuracy[1]))
-        out[#out + 1] = data_row('100% Accuracy', amount(crystal.accuracy[2]))
-        out[#out + 1] = data_row('Experience', amount(crystal.exp))
-        out[#out + 1] = data_row('Def for 0', amount(crystal.defence0))
-        out[#out + 1] = '</group>' .. data_row('Name', '[[' .. crystal.page .. ']]') .. '</section>'
+        out[#out + 1] = data_row('{{Icons|Attack Icon|17|text=Attack}}', amount(one.CrystalAttack))
+        out[#out + 1] = data_row('{{Icons|HP Icon|18|text=Health}}', amount(one.CrystalHealth))
+        out[#out + 1] = data_row('{{Icons|Accuracy Icon|15|text=5% Accuracy}}', amount(one.CrystalAccuracy5))
+        out[#out + 1] = data_row('100% Accuracy', amount(one.CrystalAccuracy100))
+        out[#out + 1] = data_row('Experience', amount(one.CrystalExp))
+        out[#out + 1] = data_row('Def for 0', amount(one.CrystalDefence0))
+        out[#out + 1] = '</group>' .. data_row('Name', '[[' .. one.CrystalPage .. ']]') .. '</section>'
     end
     out[#out + 1] = '</panel>'
-    if one.card then
+    if one.CardName then
         out[#out + 1] = '<group><header>Card Info</header>'
-        out[#out + 1] = data_row('Card', '{{ItemDisplay|' .. one.card.name .. '|24px}}')
-        out[#out + 1] = data_row('Effect', cardEffect(one.card))
-        local dropped = cardDrop(one)
-        if dropped then out[#out + 1] = data_row('Dropchance', chance(dropped)) end
+        out[#out + 1] = data_row('Card', '{{ItemDisplay|' .. one.CardName .. '|24px}}')
+        out[#out + 1] = data_row('Effect', one.CardEffect)
+        if one.CardChance then out[#out + 1] = data_row('Dropchance', chance(one.CardChance)) end
         out[#out + 1] = '</group>'
     end
     out[#out + 1] = '<header>Location</header>'
-    local world = one.world or given(args.world)
-    out[#out + 1] = data_row('World', worldLink(world))
-    if one.area then
-        out[#out + 1] = data_row('Area', areas({ one.area }))
-        if #one.alsoAreas > 0 then
-            out[#out + 1] = data_row('Also the AFK target on', areas(one.alsoAreas))
-        end
-    elseif one.scaled == 'crystal' and world then
-        out[#out + 1] = data_row('Area', 'Any ' .. worldLink(world) .. ' map')
-    elseif given(args.area) then
-        out[#out + 1] = data_row('Area', args.area)
+    out[#out + 1] = data_row('World', worldLink(one.World))
+    if one.Area then
+        out[#out + 1] = data_row('Area', areaList({ one.Area }))
+        local also = split(one.AlsoAreas)
+        if #also > 0 then out[#out + 1] = data_row('Also the AFK target on', areaList(also)) end
+    elseif one.Scaled == 'crystal' and one.World then
+        out[#out + 1] = data_row('Area', 'Any ' .. worldLink(one.World) .. ' map')
     end
+    out[#out + 1] = data_row('Also found', one.Where)
     out[#out + 1] = '</infobox>'
-    local text = table.concat(out)
-    if world then frame:callParserFunction('#vardefine', { 'World', world }) end
-    local after = { nav(one) }
-    if one.coins and not one.scaled then
-        after[#after + 1] = frame:expandTemplate { title = 'MasterClassesMisc', args = { Amount = positional(one.coins) } }
-    end
+    local after = { nav(one), masterClasses(dropsOf(one.Id, 'Enemy')) }
     after[#after + 1] = '{{#seo:|image=' .. page .. ' Idle.gif|description=Attack: '
-        .. positional(one.attack) .. '&#10;Health: ' .. positional(one.health)
-        .. '&#10;World: ' .. (world or '') .. '}}'
+        .. (one.Attack or '') .. '&#10;Health: ' .. (one.Health or '') .. '&#10;World: ' .. (one.World or '') .. '}}'
     if onArticle() then
         after[#after + 1] = '[[Category:Enemies]]'
         if given(args.type) then after[#after + 1] = '[[Category:' .. args.type .. ' Enemy]]' end
     end
-    store(frame, one, args)
-    return frame:preprocess(text .. table.concat(after, '\n'))
+    return frame:preprocess(table.concat(out) .. table.concat(after, '\n'))
 end
 
 -- ---------------------------------------------------------------------------
@@ -258,13 +387,11 @@ end
 -- ---------------------------------------------------------------------------
 
 local function gate(drop)
-    local found = drop.gate
-    if not found then return '' end
-    if found.npc then
-        return string.format(' ([[%s#%s|%s]])', found.npc, found.quest, found.npc)
+    if drop.GateNpc then
+        return string.format(' ([[%s#%s|%s]])', drop.GateNpc, drop.GateQuest or '', drop.GateNpc)
     end
-    if found.condition == 'none_held' then return ' (If none in inventory)' end
-    return ' ' .. (found.text or '')
+    if drop.GateCondition == 'none_held' then return ' (If none in inventory)' end
+    return drop.GateText and (' ' .. drop.GateText) or ''
 end
 
 local function tooltip(name)
@@ -273,53 +400,56 @@ local function tooltip(name)
 end
 
 --- The icon, the name and the quantity of one drop.
-local function cells(drop, page)
-    if drop.kind == 'Coin' then
-        return '[[File:Coins.gif|link=Coins]]', 'Coin', amount(drop.quantity)
-    elseif drop.kind == 'Card' then
-        return '[[File:' .. drop.name .. '.png|link=Cards]]', '[[' .. drop.name .. ']]', '1'
-    elseif drop.kind == 'Talent' then
+local function cells(drop)
+    if drop.Kind == 'Coin' then
+        return '[[File:Coins.gif|link=Coins]]', 'Coin', amount(drop.Quantity)
+    elseif drop.Kind == 'Card' then
+        return '[[File:' .. drop.Name .. '.png|link=Cards]]', '[[' .. drop.Name .. ']]', '1'
+    elseif drop.Kind == 'Talent' then
         return '[[File:Special Talent Book.png|link=Special Talents]]',
-            string.format('[[Special Talents#%s|%s (Special Talent Book)]]', drop.name, drop.name), '1'
-    elseif drop.kind == 'Recipe' then
-        local tier = RECIPE_TIER[drop.tab] or 'Unknown'
-        return '[[File:' .. tier .. '_Recipe.png|link=' .. drop.name .. ']]', tooltip(drop.name), '1'
+            string.format('[[Special Talents#%s|%s (Special Talent Book)]]', drop.Name, drop.Name), '1'
+    elseif drop.Kind == 'Recipe' then
+        local tier = RECIPE_TIER[tonumber(drop.Tab)] or 'Unknown'
+        return '[[File:' .. tier .. '_Recipe.png|link=' .. drop.Name .. ']]', tooltip(drop.Name), '1'
     end
-    return '[[File:' .. drop.name .. '.png|link=' .. drop.name .. ']]', tooltip(drop.name), amount(drop.quantity)
+    return '[[File:' .. drop.Name .. '.png|link=' .. drop.Name .. ']]', tooltip(drop.Name), amount(drop.Quantity)
 end
 
 local function separator(drop, effective)
-    local mega = mw.ustring.sub(drop.table, 1, #MEGA_PREFIX) == MEGA_PREFIX
+    local mega = mw.ustring.sub(drop.SubTable, 1, #MEGA_PREFIX) == MEGA_PREFIX
     local arrow = mega and 'Magenta' or 'Blue'
     local label = mega and 'Mega Rare Drops' or 'Rare Drops'
     return string.format('<tr><td colspan="4" class="drop-separator" style="text-align:center;">'
         .. '[[File:Arrow Down %s.png|link=]][[File:%s.png|link=%s]][[File:Arrow Down %s.png|link=]]<br/>'
         .. '{{Tooltip|text=[[File:Dungeon Loot Dice.png|18px|link=]]x%s:|Rolls x times}} %s - [[%s]]</td></tr>',
-        arrow, label, drop.table, arrow, positional(drop.rolls), chance(effective), drop.table)
+        arrow, label, drop.SubTable, arrow, drop.Rolls or '1', chance(positional(effective)), drop.SubTable)
 end
 
 local function mainDrops(frame, name, source, rate, quantity, recipe)
     if not onArticle() then return end
     frame:expandTemplate { title = 'MainDrops', args = {
-        name, source, positional(rate), positional(quantity), recipe = recipe and 'y' or nil } }
+        name, source, rate, quantity or '1', recipe = recipe and 'y' or nil } }
 end
 
 --- Rows for a list of drops at a multiplier, expanding each shared table in place.
 local function rows(frame, list, times, out, depth, page, storing)
     for _, drop in ipairs(list) do
-        local effective = drop.chance * times
-        if drop.kind == 'SubTable' then
-            out[#out + 1] = separator(drop, effective)
-            if storing then mainDrops(frame, drop.table, page, drop.chance, drop.rolls) end
-            local nested = data.tables[drop.table]
-            if nested and depth < 3 then rows(frame, nested, effective, out, depth + 1, page, false) end
-        else
-            local icon, name, quantity = cells(drop, page)
-            out[#out + 1] = string.format('<tr><td>%s</td><td>%s%s</td><td style="text-align:center;">%s</td>'
-                .. '<td>%s</td></tr>', icon, name, gate(drop), quantity, chance(effective))
-            if storing then
-                local stored = drop.kind == 'Coin' and 'Coin' or drop.name
-                mainDrops(frame, stored, page, drop.chance, drop.quantity or 1, drop.kind == 'Recipe')
+        if drop.Kind ~= 'Class' then
+            local effective = tonumber(drop.Chance) * times
+            if drop.Kind == 'SubTable' then
+                out[#out + 1] = separator(drop, effective)
+                if storing then mainDrops(frame, drop.SubTable, page, drop.Chance, drop.Rolls) end
+                if depth < 3 then
+                    rows(frame, dropsOf(drop.SubTable, 'Table'), effective, out, depth + 1, page, false)
+                end
+            else
+                local icon, name, quantity = cells(drop)
+                out[#out + 1] = string.format('<tr><td>%s</td><td>%s%s</td><td style="text-align:center;">%s</td>'
+                    .. '<td>%s</td></tr>', icon, name, gate(drop), quantity, chance(positional(effective)))
+                if storing then
+                    mainDrops(frame, drop.Kind == 'Coin' and 'Coin' or drop.Name, page, drop.Chance, drop.Quantity,
+                        drop.Kind == 'Recipe')
+                end
             end
         end
     end
@@ -327,18 +457,17 @@ end
 
 function p.drops(frame)
     local args = arguments(frame)
-    local title = given(args.enemy) or current().text
-    local one = find(title)
+    local title = given(args.enemy) or mw.title.getCurrentTitle().text
+    local one = enemy(title)
     if not one then
-        return '<strong class="error">No monster in Module:Enemy/data.json has the article "'
-            .. title .. '".</strong>'
+        return '<strong class="error">No monster in the EnemyData table has the article "' .. title .. '".</strong>'
     end
     local out = {
         '<table class="wikitable mw-collapsible CenterColumn1Image" style="min-width:60%">',
-        '<caption class="nowrap">Droptable for ' .. one.page .. '</caption>',
+        '<caption class="nowrap">Droptable for ' .. one.Page .. '</caption>',
         '<tr><th>Icon</th><th>Item</th><th>Quantity</th><th>Chance</th></tr>',
     }
-    rows(frame, one.drops, 1, out, 0, one.page, true)
+    rows(frame, dropsOf(one.Id, 'Enemy'), 1, out, 0, one.Page, true)
     out[#out + 1] = '</table>'
     if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
     return frame:preprocess(table.concat(out, '\n'))

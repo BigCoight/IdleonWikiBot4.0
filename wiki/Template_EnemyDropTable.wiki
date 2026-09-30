@@ -3,7 +3,7 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The rows come from [[Module:Enemy/data.json]], which IdleonWikiBot writes from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
+| content = The rows come from the '''EnemyDrops''' Cargo table, which [[Data:Enemy Drops]] fills from [[Module:Enemy/data.json]]; IdleonWikiBot writes that data from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
 }}
 
 A monster's drop table: every drop the game gives it, in the game's order, with
