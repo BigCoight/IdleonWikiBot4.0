@@ -8,11 +8,11 @@ from idleonwikibot.models.world5.divinity_offering_cost import DivinityOfferingC
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS
 from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules
-from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
+from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 
 FACT, COST, ODDS = "divinity_rules", "OfferingCost", "OfferingOdds"
 
-#: The server variable past the third divine, and the term the rule reads it by.
+#: The server variable the cost reads past the second divine.
 SERVER_VAR = "DivCostAfter3"
 
 #: The divines pleased the table holds: the wiki's range. The rule has no ceiling.
@@ -30,12 +30,13 @@ PLEASED_SLOT, TIER_SLOT, SLOTS = 25, 26, 40
 class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
     """``Divinity("OfferingCost")`` per divines pleased and tier, keyed by the divines pleased.
 
-    **The cost past the third divine reads the server's ``DivCostAfter3``,**
-    through `ServerVarRepo`; a build whose server pass holds no such variable
-    has no rows past the second divine, and says so.
+    **The cost past the second divine reads the server's ``DivCostAfter3``,**
+    through `ServerVarRepo`, so the server's section is one this repository
+    needs: a build extracted without a server pass has no rows. One whose
+    server holds no such variable has none past the second divine, and says so.
     """
 
-    sections = (FACTS,)
+    sections = (FACTS, VARS)
     category = "Worlds/5"
 
     server: ServerVarRepo

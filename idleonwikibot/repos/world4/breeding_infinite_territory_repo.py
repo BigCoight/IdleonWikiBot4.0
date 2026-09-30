@@ -47,6 +47,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
     """
 
     sections = ("TerritoryINF", FACTS)
+    columns_from = "TerritoryINF"
     category = "Worlds/4"
 
     def build(self) -> None:

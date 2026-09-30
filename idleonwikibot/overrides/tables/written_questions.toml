@@ -491,9 +491,9 @@ about = "DungAction(\"ChopTree\")"
 ask = "In Grandfrog's Gazebo, what does chopping compare with the number that rises from 7 to 26 by stage before it summons a frog?"
 known = """`_customBlock_DungAction("ChopTree", 1, i)` sets `DungActDN` to 7, 10, 18
 or 26 by the stage (`_DungINFO[0]`) and summons the stage's frog when
-`i >= DungActDN`. The popup beside it asks for a copper, iron, platinum or
-void imperium hatchet."""
-underived = "the number is compared with the action's third argument, which every caller passes computed, and no table names it"
+`i >= DungActDN`. The popup beside it names the hatchet by the keys `copper`,
+`iron`, `plat` and `void_imperium`."""
+underived = "the number is compared with the action's third argument, and no table or rule names what that argument counts"
 
 [[question]]
 about = "RunCodeOfType(\"COMP_foodtypeOdds\")"
@@ -502,7 +502,7 @@ known = """For Legacy the rule answers one multiplier per tier (1, 1.25, 1.6, 2,
 the other banner it answers twelve numbers per tier: tier 0 is
 `0.2,0.4,0.4,1.33,1.33,1.33,5,5,5,26.66,26.66,26.66`, tier 1
 `0.6,0.7,0.7,2.66,...`. They repeat in threes."""
-underived = "the list is split and read by a pull whose bands are held on the screen actor, and nothing names what a position stands for"
+underived = "the rule returns the twelve as one string, and no table names what a position stands for"
 
 [[question]]
 about = "Breeding[0]"
@@ -512,7 +512,7 @@ EXP it gives by `1.85^rarity` and its pet's power by
 `.2*rarity + .3*floor((rarity+1)/4) + 1`. `Breeding("3rdMulti")` gives
 `1 + .25*r^1.4 + (r/3)^6` from the first slot's rarity, which is
 1.25, 1.75 and 3.16 for rarities 1 to 3."""
-underived = "no rule that reads the rarity gives a next-mob chance, so there is nothing to derive the question from"
+underived = "no rule located that reads the rarity gives a chance of the next mob, so there is nothing to derive the question from"
 
 [[question]]
 about = "ObolRerollCostFrag, ObolRerollCostMoney"
@@ -520,4 +520,4 @@ ask = "When an obol is rerolled, how are its new stats chosen?"
 known = """The reroll's costs are `RunCodeOfTypeXforThingY("ObolRerollCostFrag")`,
 `ceil(.8 * sellPrice)` fragments, and `("ObolRerollCostMoney")` coins. Combining
 two obols succeeds on `1 == randomInt(1, round(4 + ID))`."""
-underived = "the call sites of both costs were read and none draws the stats; the draw is not in a place the sweep reaches"
+underived = "neither cost's call site draws the stats, and nothing that names the reroll does"

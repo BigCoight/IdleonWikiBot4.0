@@ -62,7 +62,7 @@ holds the game's value.
 | Coins #1 | **built** | `DropCountRepo` | average drops per kill, chance 0.5 and 1 |
 | Construction #1 | **built** | `RefinerySaltRankRepo` | ranks 1-24 (the cap list's bound) |
 | Cooking #2 | **built** | `CookingMealLevelCostRepo` | levels 0-109, no reductions |
-| Divinity #1 | **built** | `DivinityOfferingCostRepo` | row 0 is 49 and 97, not 50 and 100 |
+| Divinity #1 | **built** | `DivinityOfferingCostRepo` | row 0 is 49 and 97, not 50 and 100; a build extracted without a server pass has no rows (the cost reads `DivCostAfter3`) |
 | Dungeons #0 | **built** | `DungeonPartyDropRepo` | the per-member multiplier; effective = size x it |
 | Elemental Sorcerer #0 | **built** | `FamilyBonusBreakpointRepo` | every `decay` family bonus; 20 is never reached |
 | Gaming #2 | **built** | `GamingSeashellRankRepo` | |

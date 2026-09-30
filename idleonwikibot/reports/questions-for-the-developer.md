@@ -432,7 +432,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**43** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**47** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -777,3 +777,35 @@ Why this one is written out rather than found: both lists are tested against a m
 Row 32 of `JellyUPG`, Cell_Metabolism, reads `Boost_the_DMG_of_all_cells_by_+{%_for_every_10_combined_LVs_of_all_Cells!_@_Total_bonus:_+$%_all_Cell_DMG`, and the upgrade screen fills its `$` with `UpgradeQTY(32) * floor(CellLV_tot / 10)`. `CellDMG`, which the cells' damage is multiplied by, applies it as `1 + UpgradeQTY(32) * floor(CellLV_tot / 100) / 100`: one step per 100 combined levels, so the damage is a tenth of what the screen's total shows.
 
 Why this one is written out rather than found: the text and the rule disagree, and which one is meant is a design question the bundle cannot settle.
+
+### In Grandfrog's Gazebo, what does chopping compare with the number that rises from 7 to 26 by stage before it summons a frog?
+
+*About `DungAction("ChopTree")`.*
+
+`_customBlock_DungAction("ChopTree", 1, i)` sets `DungActDN` to 7, 10, 18 or 26 by the stage (`_DungINFO[0]`) and summons the stage's frog when `i >= DungActDN`. The popup beside it names the hatchet by the keys `copper`, `iron`, `plat` and `void_imperium`.
+
+Why this one is written out rather than found: the number is compared with the action's third argument, and no table or rule names what that argument counts.
+
+### What does each of the twelve numbers of a food tier's odds weigh on the companion banner that is not Legacy?
+
+*About `RunCodeOfType("COMP_foodtypeOdds")`.*
+
+For Legacy the rule answers one multiplier per tier (1, 1.25, 1.6, 2, 3). For the other banner it answers twelve numbers per tier: tier 0 is `0.2,0.4,0.4,1.33,1.33,1.33,5,5,5,26.66,26.66,26.66`, tier 1 `0.6,0.7,0.7,2.66,...`. They repeat in threes.
+
+Why this one is written out rather than found: the rule returns the twelve as one string, and no table names what a position stands for.
+
+### Does an egg's rarity change which mob hatches next, and by how much?
+
+*About `Breeding[0]`.*
+
+An egg's rarity (`Breeding[0][slot]`, 1 to 11) multiplies the Breeding EXP it gives by `1.85^rarity` and its pet's power by `.2*rarity + .3*floor((rarity+1)/4) + 1`. `Breeding("3rdMulti")` gives `1 + .25*r^1.4 + (r/3)^6` from the first slot's rarity, which is 1.25, 1.75 and 3.16 for rarities 1 to 3.
+
+Why this one is written out rather than found: no rule located that reads the rarity gives a chance of the next mob, so there is nothing to derive the question from.
+
+### When an obol is rerolled, how are its new stats chosen?
+
+*About `ObolRerollCostFrag, ObolRerollCostMoney`.*
+
+The reroll's costs are `RunCodeOfTypeXforThingY("ObolRerollCostFrag")`, `ceil(.8 * sellPrice)` fragments, and `("ObolRerollCostMoney")` coins. Combining two obols succeeds on `1 == randomInt(1, round(4 + ID))`.
+
+Why this one is written out rather than found: neither cost's call site draws the stats, and nothing that names the reroll does.

@@ -2163,3 +2163,21 @@ shape = "prose"
 rows = 32
 marked = 14
 reason = "what the victories' bonus boosts, `{` and `<` its amount; counted on 1.22"
+
+[[field]]
+repository = "IslandExpeditionRepo"
+path = "description"
+verdict = "Flavour"
+shape = "prose"
+rows = 6
+marked = 0
+reason = "what the island is for (\"Trade garbage that washs up each day for items\"); what it grants is its shop or its upgrades; counted on 1.22"
+
+[[field]]
+repository = "MinigameUpgradeRepo"
+path = "text"
+verdict = "Effect"
+shape = "prose"
+rows = 8
+marked = 8
+reason = "the upgrade's bonus, its level at `{` (\"+{% Damage to Monsters\") and a multiplier at `}` for one Darts upgrade; counted on 1.22"
