@@ -117,3 +117,23 @@ the wiki matches:
 | Mutated Mush | `OptionsListAccount[98]` | 0.5 | 8 | @8521513 |
 | Domeo Magmus | `OptionsListAccount[225]` | 0.5 | 6 | @22892379 |
 | Demented Spiritlord | `OptionsListAccount[226]` | 0.5 | 6 | @18935034 |
+
+## Attack names are the wiki's notes
+
+The game ships each boss's damage as a list with no names; no attack name of
+Amarok, Efaunt, Chizoar, the Troll or Kattlekruk occurs in the code, and which
+position a name belongs to is the editors' identification. **The bot publishes
+the damage by position alone**; the names are notes on `Data:Boss Notes`
+(`{{TableNote|attacks|<boss> <n>|name=...}}`, or `<boss> hit` for a boss that
+hits by a rule), which `Module:Bosses` shows in place of "Attack N" and says
+are the wiki's. The page is seeded word for word from each article's typed
+`AttackList`; Efaunt's "Kick" (no eighth value in the game) and the Emperor's
+"NULL" are not carried. The Emperor's five attack lines are the game's own
+shouts, and the Emperor article's Dialogue section keeps them.
+
+## Beyond the brief
+
+**A new Bestiary** (confirmed by the maintainer, filed by the architect, not
+built in W18): `Bestiary/Table` draws its rows by DPL from `{{InfoEnemy}}` and
+`{{Boss}}`, which W15 and W18 retire; it would be rebuilt from `EnemyData` and
+`Module:Bosses/data.json`.
