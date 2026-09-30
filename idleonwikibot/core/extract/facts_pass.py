@@ -27,6 +27,7 @@ from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
+from idleonwikibot.core.extract.enemy_rules import ENEMY_RULES
 from idleonwikibot.core.extract.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
 from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
@@ -100,6 +101,7 @@ FACTS: tuple[Fact, ...] = (
     CLAMWORKS_CLASS_EXP,
     WINDWALKER_RULES,
     TEMPEST_DROPS,
+    ENEMY_RULES,
 )
 
 
