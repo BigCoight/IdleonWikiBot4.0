@@ -476,8 +476,11 @@ function p.auto(frame)
 end
 
 -- When Auto uses each elixir, one row per elixir the game lists.
-local function elixirIcon(position)
-    return '[[File:Spelunking Elixir ' .. position .. '.png|link=]]'
+--
+-- The pictures are 92 px, so a size is given: held to a height, which keeps
+-- each picture's own shape, and smaller where one sits inside a sentence.
+local function elixirIcon(position, size)
+    return '[[File:Spelunking Elixir ' .. position .. '.png|' .. (size or 'x40px') .. '|link=]]'
 end
 
 local function autoRule(one)
@@ -498,7 +501,7 @@ local function autoRule(one)
     elseif when == 'flag' and one.source == 'new_depth' then
         local said = 'Once on each new depth.'
         if one.notWhile then
-            said = said .. ' Not while ' .. elixirIcon(one.notWhile) .. "'s effect is running."
+            said = said .. ' Not while ' .. elixirIcon(one.notWhile, 'x20px') .. "'s effect is running."
         end
         return said
     elseif when == 'flag' and one.source == 'new_depth_chance' then
