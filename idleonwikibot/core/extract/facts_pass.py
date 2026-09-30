@@ -19,6 +19,7 @@ from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.clamworks_class_exp import CLAMWORKS_CLASS_EXP
+from idleonwikibot.core.extract.class_drops import CLASS_DROPS
 from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
@@ -106,6 +107,7 @@ FACTS: tuple[Fact, ...] = (
     JELLY_RULES,
     JELLY_SCREEN,
     ENEMY_RULES,
+    CLASS_DROPS,
 )
 
 

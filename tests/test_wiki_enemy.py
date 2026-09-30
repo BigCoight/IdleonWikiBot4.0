@@ -76,3 +76,16 @@ def test_the_shared_tables_are_published_once(page: dict[str, Any]) -> None:
     first = page["tables"]["DropTable1"]
     assert first[0] == {"kind": "Recipe", "chance": 0.008, "tab": 1, "name": "Copper Band"}
     assert first[-1] == {"kind": "SubTable", "chance": 0.004, "table": "SuperDropTable1", "rolls": 1.0}
+
+
+def test_class_drops_follow_the_game_s_rules(page: dict[str, Any]) -> None:
+    def said(title: str) -> list[tuple[str, str]]:
+        return [(one["class"], one["name"]) for one in by_page(page, title)["classDrops"]]
+
+    assert said("Frog") == [("Death Bringer", "Femur"), ("Wind Walker", "Stardust"),
+                            ("Wind Walker", "Commemorative Coin"), ("Wind Walker", "Novadust"),
+                            ("Arcane Cultist", "Singulon")]
+    # A miniboss: bones, but no Wind Walker dust and no tachyons.
+    assert said("Baba Yaga") == [("Death Bringer", "Cranium"), ("Wind Walker", "Novadust")]
+    # A crystal's coins follow its spawner, so only Novadust is fixed.
+    assert said("Crystal Carrot") == [("Wind Walker", "Novadust")]

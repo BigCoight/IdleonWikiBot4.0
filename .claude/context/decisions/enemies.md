@@ -142,3 +142,45 @@ quest), a code condition (Dootophone, the Ninja Castle hats). The
 hand-written sources in WrittenSourceData already carry theirs as
 `SpecialText`; Module:ItemSources draws both the same way. Needs Recreate data
 on ItemSourceData, which the maintainer runs.
+
+## Cargo tables of their own
+
+**New tables, filled centrally, and the enemy page reads them.** The
+maintainer chose, over the JSON-only draw:
+
+- `EnemyData`, one row per fighting monster, stored by `Data:Enemies`
+  (`{{#invoke:Enemy|store}}` calling `{{EnemyStore}}` per row).
+- `EnemyDrops`, one row per drop of each monster and of each shared table,
+  stored by `Data:Enemy Drops` (`{{#invoke:Enemy|storeDrops}}` calling
+  `{{EnemyDropStore}}` per row). A shared table's rows are stored once, under
+  the table; the page multiplies them through.
+- `{{EnemyInfobox}}` and `{{EnemyDropTable}}` query them (`mw.ext.cargo.query`
+  in `Module:Enemy`), as `{{NPCInfobox}}` queries `NPCData`. The JSON is what
+  the Data pages store from.
+- A new build refreshes the rows by re-saving the two Data pages, which
+  `wiki-data` does after writing `Module:Enemy/data.json`.
+- Numbers are stored as the text the bot writes, never as Cargo floats:
+  `1e+19` read back from a Float column is not a number `Numdisplay` takes.
+
+The old tables are still filled from each article (`Enemies` by the infobox,
+`NormalDropTables` by the drop table), as agreed: `Module:Area` links each
+enemy by the `_pageName` of the page that stored it, which only an article can
+give.
+
+## Follow-up answers
+
+1. **The Master Classes rows are the game's rules, published by the bot**: the
+   Death Bringer bones, the Wind Walker dust, bow, ring, medallion and stones,
+   and the Arcane Cultist tachyons, each only where the game gives that class's
+   drops, as `EnemyDrops` rows with a class. The wiki's `Module:BoneType`,
+   `Module:TempestForm` and `Module:TachyonType` are no longer used on enemy
+   pages.
+2. **Verminous gets no location**: the game places it on no map.
+3. **Missing pictures are uploaded in W15**: Verminous's sprites and card, and
+   the sprites and cards the articles lack. Each file is found by SHA-1 first
+   and uploaded only with a go.
+4. **`Module:Area` reads `EnemyData`**, so articles stop storing `Enemies`.
+5. **Notes are plain wikitext on the page**, as on item pages: the old
+   `notes=` text goes under `{{EnemyInfobox}}` word for word. No
+   `{{EnemyNote}}` and no `EnemyNotes` table; `Template:EnemyNote`, already
+   created, is listed for the maintainer to delete.

@@ -21,6 +21,9 @@ internal id, and the shared drop tables once each:
 - **Drops**: the monster's list as the game splices it, with each quest gate
   resolved to the NPC and quest that offer it; a shared table is a reference
   into ``tables`` with its chance and rolls.
+- **Class drops**: what a kill gives the Death Bringer, the Wind Walker and the
+  Arcane Cultist, by the game's rules (`ClassDropsRepo`, `TempestDropsRepo`),
+  only where the game gives them.
 
 **The article** is the game's name, or the title in
 `overrides/tables/enemy_pages.toml`. A monster outside the card order whose
@@ -48,11 +51,13 @@ from idleonwikibot.models.enemy.enemy_rules import EnemyRules
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemy.class_drops_repo import ClassDropsRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
 from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
 from idleonwikibot.repos.overrides import (
@@ -195,6 +200,69 @@ def _code_drops(rules: EnemyRules | None, source: Source) -> dict[str, list[dict
     return found
 
 
+#: The Master Classes, as the page names them.
+BONES, TEMPEST, ARCANE = "Death Bringer", "Wind Walker", "Arcane Cultist"
+
+
+def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
+    """What a kill of this monster gives each Master Class, by the game's rules.
+
+    Every roll needs the monster's first drop to be its coins, and the amounts
+    are before the player's own bonuses. `ClassDropsRepo` says who each class's
+    roll skips; `TempestDropsRepo` holds the Wind Walker's dust, bow, ring and
+    medallion rules.
+    """
+    classes = source.repo(ClassDropsRepo).rules()
+    tempest = source.repo(TempestDropsRepo).get("tempest")
+    rules = source.repo(EnemyRulesRepo).rules()
+    coins = _coins(enemy)
+    if classes is None or tempest is None or coins is None:
+        return []
+    key = str(enemy.internal_name)
+    # A crystal's coins are rewritten to a multiple of its spawner's when it
+    # appears, so only what does not follow the coins can be said of it.
+    crystal = rules is not None and key.startswith(rules.crystal.prefix)
+    place = enemy.map_data
+    map_id = int(place.map.id) if place is not None else None
+    out: list[dict[str, Any]] = []
+
+    def add(kind: str, item: str, chance: float, quantity: float | None, most: int = 1) -> None:
+        row: dict[str, Any] = {"class": kind, "item": item, "name": source.item_name(item), "chance": chance}
+        if quantity is not None:
+            row["quantity"] = quantity
+        if most > 1:
+            row["most"] = most
+        out.append(row)
+
+    def rolls(roll: Any) -> bool:
+        return bool(roll.gives(key)) and (roll.excluded_map is None or map_id != roll.excluded_map)
+
+    if crystal:
+        add(TEMPEST, classes.novadust_item, float(tempest.novadust_chance), None)
+        return out
+    bones = classes.bones
+    if rolls(bones) and bones.item(coins):
+        add(BONES, str(bones.item(coins)), float(bones.chance), bones.quantity(coins), bones.most)
+    dust = classes.dust
+    if rolls(dust):
+        add(TEMPEST, f"{dust.item_prefix}{tempest.dust_type(coins)}", float(dust.chance),
+            tempest.dust_quantity(coins), dust.most)
+    weapon, ring = tempest.weapon(coins), tempest.ring(coins)
+    if weapon is not None:
+        add(TEMPEST, f"EquipmentBowsTempest{weapon}", float(tempest.weapon_chance), None)
+    if ring is not None:
+        add(TEMPEST, f"EquipmentRingsTempest{ring}", float(tempest.ring_chance), None)
+    medallions = source.repo(RandoListRepo).as_list
+    listed = medallions[classes.medallion_list].elements if classes.medallion_list < len(medallions) else []
+    if key in listed and map_id is not None:
+        add(TEMPEST, classes.medallion_item, tempest.medallion(map_id), None)
+    add(TEMPEST, classes.novadust_item, float(tempest.novadust_chance), None)
+    tachyons = classes.tachyons
+    if rolls(tachyons) and tachyons.item(coins):
+        add(ARCANE, str(tachyons.item(coins)), float(tachyons.chance), tachyons.quantity(coins), tachyons.most)
+    return out
+
+
 def _stats(attack: float, health: float, defence: float, exp: float, source: Source) -> dict[str, Any]:
     tempest = source.repo(TempestDropsRepo).get("tempest")
     rules = source.repo(EnemyRulesRepo).rules()
@@ -292,6 +360,7 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             "prev": page_of(walk.prev, "prev") if walk is not None else None,
             "next": page_of(walk.next, "next") if walk is not None else None,
             "drops": _drops(enemy.drops.drops if enemy.drops else [], source) + code.get(key, []),
+            "classDrops": class_drops(enemy, source),
         }
         if rules is not None and walk is not None and walk.has_crystal and crystal_id:
             rule = rules.crystal

@@ -19,6 +19,7 @@ from idleonwikibot.core.extract.enemy_rules import (
 )
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.models.enemy.enemy_rules import DamageRule
+from idleonwikibot.repos.enemy.class_drops_repo import ClassDropsRepo
 from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.version import Version
@@ -161,3 +162,16 @@ def test_build_122_splices_each_hat_onto_its_world_6_monster(extracted: Callable
     spliced = [one for _, table in drops.items() for one in table.drops
                if str(one.item).startswith("EquipmentHats") and one.quest_link]
     assert len(spliced) == 15
+
+
+def test_build_122_reads_the_class_drop_rules(extracted: Callable[[str], Version]) -> None:
+    classes = ClassDropsRepo.load(extracted("1.22")).rules()
+    assert classes is not None
+    assert (classes.bones.chance, classes.bones.most, classes.bones.excluded) == (0.25, 2, ["Crystal", "Chest"])
+    assert (classes.dust.excluded, classes.dust.excluded_map) == (["mini", "baba", "Crystal", "Chest"], 216)
+    # Frog's 35 coins: the first bone and the first tachyon, (35) ** 0.9 and (35 / 2) ** 0.9 of them.
+    assert (classes.bones.item(35), round(classes.bones.quantity(35) or 0, 2)) == ("Bone0", 24.53)
+    assert (classes.tachyons.item(35), round(classes.tachyons.quantity(35) or 0, 2)) == ("Tach0", 13.14)
+    # A coin amount the game lists outright: 1,850 coins is the fourth tachyon, forty of it.
+    assert (classes.tachyons.item(1850), classes.tachyons.quantity(1850)) == ("Tach3", 40.0)
+    assert (classes.medallion_list, classes.medallion_item, classes.novadust_item) == (112, "WWcoin", "Dust4")
