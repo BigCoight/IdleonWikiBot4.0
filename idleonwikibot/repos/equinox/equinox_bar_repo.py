@@ -1,0 +1,37 @@
+"""The Equinox bar's fill requirement, run from the game's own rule."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.equinox.equinox_bar_step import EquinoxBarStep
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS
+from idleonwikibot.repos.code_rules import RuleRefused, game_rules
+
+#: The record, and the rule in it.
+FACT, RULE = "equinox_bar_rule", "BarFillReq"
+
+#: The totals the table holds: the wiki's range. The rule has no ceiling.
+LEVELS = range(1, 11)
+
+
+class EquinoxBarRepo(Repository[EquinoxBarStep]):
+    """``Dreamstuff("BarFillReq")`` at each total of upgrade levels, keyed by the total.
+
+    The branch sums ``Dream[2]`` to ``Dream[15]`` into ``DNSM.DreamDN1`` and
+    returns a formula of the sum; the sum is what is bound here.
+    """
+
+    sections = (FACTS,)
+    category = "Misc/Equinox"
+
+    def build(self) -> None:
+        rules = game_rules(self, FACT)
+        if rules is None:
+            return
+        for total in LEVELS:
+            try:
+                fill = rules[RULE].run(0, bindings={"DNSM": {"h": {"DreamDN1": total}}})
+            except RuleRefused as error:
+                self.version.problem(f"{FACT}: {error}")
+                return
+            self.add(str(total), EquinoxBarStep(upgrade_levels=total, fill_required=fill))

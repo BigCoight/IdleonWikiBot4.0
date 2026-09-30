@@ -1,0 +1,50 @@
+{
+ "event": "WeeklyDealz",
+ "name": null,
+ "epochs": [
+  1763971197000,
+  1763971197000
+ ],
+ "lineup": [
+  {
+   "index": 24,
+   "name": "Bonus_Points",
+   "price": 20
+  },
+  {
+   "index": 5,
+   "name": "Sleepy_Joe_Armstrong",
+   "price": 25
+  },
+  {
+   "index": 9,
+   "name": "Coin_Stacking",
+   "price": 15
+  },
+  {
+   "index": 22,
+   "name": "Friendly_Slot",
+   "price": 12
+  },
+  {
+   "index": 23,
+   "name": "Fossil_Meritocracy",
+   "price": 45
+  },
+  {
+   "index": 4,
+   "name": "Supreme_Wiring",
+   "price": 45
+  },
+  {
+   "index": 25,
+   "name": "Coolral",
+   "price": 30
+  },
+  {
+   "index": 26,
+   "name": "Plain_Showcase",
+   "price": 35
+  }
+ ]
+}

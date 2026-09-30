@@ -1,0 +1,70 @@
+{
+ "event": "SummerSummer",
+ "name": null,
+ "epochs": [
+  1764600471000,
+  1767192471000
+ ],
+ "lineup": [
+  {
+   "index": 3,
+   "name": "Equinox_Enhancement",
+   "price": 15
+  },
+  {
+   "index": 14,
+   "name": "Golden_Square",
+   "price": 23
+  },
+  {
+   "index": 12,
+   "name": "Secret_Pouch",
+   "price": 27
+  },
+  {
+   "index": 7,
+   "name": "Gilded_Vote_Button",
+   "price": 35
+  },
+  {
+   "index": 15,
+   "name": "Summoning_Star",
+   "price": 30
+  },
+  {
+   "index": 16,
+   "name": "Royal_Vote_Button",
+   "price": 25
+  },
+  {
+   "index": 30,
+   "name": "King_of_the_Rack",
+   "price": 30
+  },
+  {
+   "index": 32,
+   "name": "Plain_Showcase",
+   "price": 25
+  },
+  {
+   "index": 27,
+   "name": "Singed_Tome",
+   "price": 125
+  },
+  {
+   "index": 28,
+   "name": "Higgs_Boson",
+   "price": 150
+  },
+  {
+   "index": 29,
+   "name": "Worldclass_Showcase",
+   "price": 180
+  },
+  {
+   "index": 31,
+   "name": "Omega_Bubble",
+   "price": 75
+  }
+ ]
+}

@@ -1,9 +1,10 @@
 """``archive`` -- inspect and fill the version archive.
 
-Five subcommands. Four are over the one directory that cannot be rebuilt from
+Six subcommands. Five are over the one directory that cannot be rebuilt from
 anything: ``list`` says what is held, ``capture`` files a version that has
-already been extracted and exported, ``relabel`` renames one and ``forget``
-removes it from the register.
+already been extracted and exported, ``relabel`` renames one, ``forget``
+removes it from the register, and ``event-shop`` writes the event shop edition
+of the captures filed before editions were kept.
 
 ``rederived`` is the odd one out and sits here because it is read against the
 same register. It is over ``generated/cache/rederived/``, which is regenerable
@@ -22,6 +23,7 @@ import argparse
 import json
 from pathlib import Path
 
+from idleonwikibot.core.cli.archive_event_shop import add_event_shop
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -56,6 +58,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     _add_relabel(inner)
     _add_forget(inner)
     _add_rederived(inner)
+    add_event_shop(inner)
 
 
 def _add_capture(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

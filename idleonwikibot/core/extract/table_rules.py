@@ -1,0 +1,303 @@
+"""The rules behind the tables the game derives by formula, one fact per system.
+
+Each fact stores the game's own expressions (:mod:`core.extract.rule_expressions`)
+for a repository to run (:mod:`repos.code_rules`). A rule is one of three
+shapes:
+
+- **a dispatch branch**, ``if ("NewCaptBoatSlot" == e) return ...``, read by
+  :func:`~core.extract.rule_expressions.rules_fact`;
+- **a whole function**, ``_customBlock_getLOG = function (e) { return ... }``,
+  read by :func:`function_rule`;
+- **one sub-expression of a larger one**, where the table is a single term of
+  what the game computes -- the egg's ``Math.pow(1.85, Breeding[0][0])`` inside
+  the Breeding EXP it gives -- read by :func:`sub_expression`, which names the
+  term by what it reads and refuses unless exactly one expression matches.
+"""
+
+from __future__ import annotations
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.code_literals import matches, text_of, text_of_bytes
+from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.rule_expressions import branch_rule, rules_fact
+
+
+def function_rule(body: Node, source: bytes) -> dict[str, object]:
+    """``{"inputs", "statements", "expression"}`` for a function that returns one value.
+
+    Raises:
+        FactNotFound: If the function's last statement is not a ``return`` of a value.
+    """
+    function = body.parent
+    parameters = function.child_by_field_name("parameters") if function else None
+    parts = body.named_children
+    last = parts[-1] if parts else None
+    if parameters is None or last is None or last.type != "return_statement" or not last.named_children:
+        raise FactNotFound("the function does not end in a return of a value")
+    return {
+        "inputs": [text_of(one, source) for one in parameters.named_children],
+        "statements": [text_of(one, source) for one in parts[:-1]],
+        "expression": text_of(last.named_children[0], source),
+    }
+
+
+def sub_expression(
+    root: Node, source: bytes, what: str, pattern: str, kind: str = "call_expression"
+) -> str:
+    """The one ``kind`` of expression under ``root`` whose text matches ``pattern``.
+
+    ``pattern`` is a tree-sitter ``#match?`` regular expression over the node's
+    own text -- it names the term by what it reads. Nested matches keep the
+    innermost: the term, not the formula around it.
+
+    Raises:
+        FactNotFound: If no expression matches, or two different ones do.
+    """
+    found = {
+        text_of(one["call"], source)
+        for one in matches(root, f'(({kind}) @call (#match? @call "{pattern}"))')
+    }
+    innermost = {one for one in found if not any(other != one and other in one for other in found)}
+    if len(innermost) != 1:
+        raise FactNotFound(f"{what}: {len(innermost)} expressions match, not one")
+    return innermost.pop()
+
+
+def function_body(root: Node, source: bytes, block: str) -> Node:
+    """The body of ``_customBlock_<block> = function (...) {...}``; the longest if several.
+
+    Raises:
+        FactNotFound: If no such function is defined.
+    """
+    found = matches(
+        root,
+        "((assignment_expression left: (member_expression property: (property_identifier) @name)"
+        " right: (function_expression body: (statement_block) @body))"
+        f' (#eq? @name "_customBlock_{block}"))',
+    )
+    if not found:
+        raise FactNotFound(f"_customBlock_{block} is not defined as a function")
+    return max((one["body"] for one in found), key=lambda body: body.end_byte - body.start_byte)
+
+
+def _functions(name: str, blocks: tuple[str, ...], about: str) -> Fact:
+    """A fact holding whole functions, read out of the whole bundle."""
+
+    def read(root: Node, source: bytes) -> Record:
+        rules = {block: function_rule(function_body(root, source, block), source) for block in blocks}
+        return {"block": "", "rules": rules}
+
+    return Fact(name=name, block=None, about=about, read=read)
+
+
+EQUINOX_BAR = rules_fact(
+    "equinox_bar_rule", "Dreamstuff", ("BarFillReq",),
+    "the Equinox bar's fill requirement by total upgrade levels",
+)
+GAMING_RULES = rules_fact(
+    "gaming_rules", "GamingStatType", ("ShellRankREQ",),
+    "the evolutions each Elegant Seashell rank needs",
+)
+SAILING_RULES = rules_fact(
+    "sailing_rules", "Sailing", ("NewCaptBoatSlot", "BoatFrame"),
+    "a captain or ship slot's cost, and the frame a ship's level draws",
+)
+DIVINITY_RULES = rules_fact(
+    "divinity_rules", "Divinity", ("OfferingCost", "OfferingOdds"),
+    "an offering's cost and odds by divines pleased",
+)
+ARCANE_RULES = rules_fact(
+    "arcane_rules", "ArcaneType", ("ArcaneMapMulti",),
+    "the Arcane Cultist crystal's bonus by kills on the map",
+)
+LOG_RULES = _functions(
+    "log_rules", ("getLOG", "Log2"),
+    "the game's base-10 and base-2 logarithms, which its rules call",
+)
+CAULDRON_COSTS = rules_fact(
+    "cauldron_cost_rule", "CauldronStats", ("CauldronCosts",),
+    "a cauldron upgrade's or Liquid Shop purchase's cost",
+)
+GIANT_MOB = rules_fact(
+    "giant_mob_rule", "ArbitraryCode", ("GiantMob",),
+    "the chance a giant monster spawns by giants spawned",
+)
+COOKING_RULES = rules_fact(
+    "cooking_rules", "CookingR",
+    ("CookingMenuMealCosts", "CookingNewKitchenCoinCost", "CookingUpgSpiceCostType"),
+    "a meal's level-up cost, a kitchen's price and its upgrades' spices",
+)
+REFINERY_RULES = rules_fact(
+    "refinery_rules", "Refinery", ("PowerCAP", "CostsMulti", "PowerPerCycle"),
+    "a salt rank's power cap, cost multiplier and power per cycle",
+)
+DUNGEON_PARTY = rules_fact(
+    "dungeon_party_rule", "DungeonStat", ("DropRate_Adjust",),
+    "the dungeon drop rate by party size",
+)
+COIN_DROP = _functions(
+    "coin_drop_rule", ("DropOdds",),
+    "how many of a monster's drop one kill gives, by its chance and the drop rate",
+)
+ARCADE_COST = rules_fact(
+    "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
+    "an arcade bonus's cost in balls by its level",
+)
+
+
+def read_breeding_rules(root: Node, source: bytes) -> Record:
+    """Breedability's multiplier and heart, and the shiny level's day requirement.
+
+    ``SpecialPassives`` answers ``"REQ"`` with the days a shiny level needs,
+    given the level ``"Lv"`` counts; both are the one branch. ``heart`` is the
+    heart a pet's breedability draws, ``"PetBrd" + Math.min(9, Math.floor(
+    Math.pow(2ndMulti - 1, .8))) + ".png"``, taken at the breeding screen's
+    drawing (it reads the pet from ``_GenINFO[44]`` and ``[46]``). The Tome
+    counts hearts with a ``+1`` inside the cap, which is a different number.
+    """
+    body = function_body(root, source, "Breeding")
+    rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "SpecialPassives")}
+    heart = sub_expression(
+        root, source, "the breedability heart",
+        "^Math[.]min[(]9,Math[.]floor[(]Math[.]pow[(].*2ndMulti.*_GenINFO.44.*_GenINFO.46",
+    )
+    rules["heart"] = {"inputs": [], "statements": [], "expression": heart}
+    return {"block": "Breeding", "rules": rules}
+
+
+BREEDING_RULES = Fact(
+    name="breeding_rules",
+    block=None,
+    about="breedability's multiplier and the days each shiny level needs",
+    read=read_breeding_rules,
+)
+
+
+def read_egg_rules(root: Node, source: bytes) -> Record:
+    """The three terms an egg's rarity enters.
+
+    - ``exp``: ``Math.pow(1.85, Breeding[0][0])`` in ``ActionBlock("GiveBreedEXP")``,
+      the rarity of the egg in the first slot;
+    - ``rank_up``: ``Math.pow(.3 + .005*Breeding[2][5], 1 + Breeding[0][o])``,
+      the chance an egg in slot ``o`` rises a rarity when a new one is laid,
+      with the slot's variable as its input;
+    - ``power``: ``.2*i + .3*Math.floor((i+1)/4) + 1`` of
+      ``Breeding("PetQTYonBreed")``, where ``i``, the branch's second input, is
+      the rarity. The branch around it rolls a random factor, so the term is
+      stored alone.
+
+    Raises:
+        FactNotFound: If a term is not found exactly once.
+    """
+    action = function_body(root, source, "ActionBlock")
+    breeding = function_body(root, source, "Breeding")
+    exp = sub_expression(
+        action, source, "GiveBreedEXP's rarity term",
+        "^Math[.]pow[(]1[.]85,.*Breeding.{3}0.{2}0",
+    )
+    rank_up = sub_expression(
+        root, source, "the rarity rank-up chance",
+        "^Math[.]pow[(][.]3[+][.]005[*].*Breeding.{3}2.{2}5",
+    )
+    power = branch_rule(breeding, source, "PetQTYonBreed")
+    rarity = power["inputs"][1] if len(power["inputs"]) > 1 else "i"
+    factor = sub_expression(
+        breeding, source, "PetQTYonBreed's rarity factor",
+        f"^[(][.]2[*]{rarity}[+][.]3[*]Math[.]floor", kind="parenthesized_expression",
+    )
+    return {
+        "block": "Breeding",
+        "rules": {
+            "exp": {"inputs": [], "statements": [], "expression": exp},
+            "rank_up": {
+                "inputs": _indexes_of(rank_up, '"Breeding")[0]'),
+                "statements": [],
+                "expression": rank_up,
+            },
+            "power": {"inputs": power["inputs"], "statements": [], "expression": factor},
+        },
+    }
+
+
+def _indexes_of(expression: str, owner: str) -> list[str]:
+    """The locals ``expression`` indexes ``owner`` with, as ``owner[o]`` reads ``o``.
+
+    A term the facts pass cuts out of a loop reads the loop's variable, whose
+    name the minifier chose; the rule names it as an input so the repository
+    binds it by position.
+    """
+    tree = parse(f"({expression});".encode())
+    found: list[str] = []
+    for one in matches(tree.root_node, "(subscript_expression object: (_) @owner index: (identifier) @index)"):
+        name = text_of_bytes(one["index"])
+        if text_of_bytes(one["owner"]).endswith(owner) and name not in found:
+            found.append(name)
+    return found
+
+
+EGG_RULES = Fact(
+    name="egg_rules",
+    block=None,
+    about="the terms an egg's rarity enters: its EXP, its rank-up chance, its mob's power",
+    read=read_egg_rules,
+)
+
+
+def read_killroy_rule(body: Node, source: bytes) -> Record:
+    """``Math.floor(Math.pow(KilRoDmg, .4))``: Killroy Prime's damage percent from total kills.
+
+    The branch sums the kills into ``DNSM.KilRoDmg`` and replaces the sum with
+    this; the branch's return reads the result back, so the rule is this
+    expression and not the return.
+    """
+    rule = branch_rule(body, source, "KillroyDMG")
+    expression = sub_expression(
+        body, source, "KillroyDMG's rule", r"^Math[.]floor[(]Math[.]pow[(].*KilRoDmg"
+    )
+    return {
+        "block": "RiftStuff",
+        "rules": {"KillroyDMG": {**rule, "expression": expression}},
+    }
+
+
+def read_killroy_rules(root: Node, source: bytes) -> Record:
+    """Killroy Prime's percent, and the share of it damage takes.
+
+    ``damage`` is ``Math.min(2, RiftStuff("KillroyDMG", 0) / 100)``, which
+    ``DamageDealed`` adds to 1: the percent counts in damage up to 200.
+    """
+    found = read_killroy_rule(function_body(root, source, "RiftStuff"), source)
+    damage = sub_expression(root, source, "Killroy's damage term", "^Math[.]min[(]2,.*KillroyDMG")
+    found["rules"]["damage"] = {"inputs": [], "statements": [], "expression": damage}
+    return found
+
+
+KILLROY_RULE = Fact(
+    name="killroy_rule",
+    block=None,
+    about="Killroy Prime's damage percent by total kills, and its cap on damage",
+    read=read_killroy_rules,
+)
+
+#: Every table rule, in the order the facts pass writes them.
+TABLE_RULES: tuple[Fact, ...] = (
+    EQUINOX_BAR,
+    GAMING_RULES,
+    SAILING_RULES,
+    DIVINITY_RULES,
+    ARCANE_RULES,
+    LOG_RULES,
+    CAULDRON_COSTS,
+    GIANT_MOB,
+    COOKING_RULES,
+    REFINERY_RULES,
+    DUNGEON_PARTY,
+    ARCADE_COST,
+    COIN_DROP,
+    BREEDING_RULES,
+    EGG_RULES,
+    KILLROY_RULE,
+)
+
