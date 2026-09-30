@@ -16,6 +16,7 @@ from tree_sitter import Tree
 from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.clamworks_class_exp import CLAMWORKS_CLASS_EXP
@@ -26,6 +27,7 @@ from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_OD
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
 from idleonwikibot.core.extract.coral_rules import CORAL_RULES
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
+from idleonwikibot.core.extract.crop_rules import CROP_RULES
 from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
@@ -132,6 +134,8 @@ FACTS: tuple[Fact, ...] = (
     MASTER_CLASS_TASKS,
     OBOL_RULES,
     PET_ARENA_RULES,
+    ARMORY_FILLS,
+    CROP_RULES,
 )
 
 
