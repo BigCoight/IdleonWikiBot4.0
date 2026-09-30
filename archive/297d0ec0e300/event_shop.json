@@ -1,0 +1,70 @@
+{
+ "event": "EventioG",
+ "name": "Birthday_Ticket",
+ "epochs": [
+  1777878000000,
+  1777878000000
+ ],
+ "lineup": [
+  {
+   "index": 9,
+   "name": "Coin_Stacking",
+   "price": 15
+  },
+  {
+   "index": 22,
+   "name": "Friendly_Slot",
+   "price": 12
+  },
+  {
+   "index": 24,
+   "name": "Bonus_Points",
+   "price": 20
+  },
+  {
+   "index": 45,
+   "name": "Sushi_Stackz",
+   "price": 20
+  },
+  {
+   "index": 4,
+   "name": "Supreme_Wiring",
+   "price": 45
+  },
+  {
+   "index": 17,
+   "name": "Another_Page",
+   "price": 50
+  },
+  {
+   "index": 18,
+   "name": "Extra_Exaltedness",
+   "price": 35
+  },
+  {
+   "index": 44,
+   "name": "Minehead_Money",
+   "price": 35
+  },
+  {
+   "index": 36,
+   "name": "Shape_Obsession",
+   "price": 200
+  },
+  {
+   "index": 39,
+   "name": "Tiny_Cog_Twins",
+   "price": 175
+  },
+  {
+   "index": 46,
+   "name": "Research_Registrant",
+   "price": 150
+  },
+  {
+   "index": 47,
+   "name": "Monumental_Reverence",
+   "price": 100
+  }
+ ]
+}

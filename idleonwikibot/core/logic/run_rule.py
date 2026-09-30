@@ -222,6 +222,12 @@ class RuleRunner(Evaluator):
             return left
         return self.evaluate(self._field(node, "right"))
 
+    def _eval_this(self, node: Node) -> Any:
+        """The actor a rule is run on, bound as ``this``: its fields are read and set on it."""
+        if "this" not in self.bindings:
+            raise RuleRefused("`this` is not bound")
+        return self.bindings["this"]
+
     def _eval_identifier(self, node: Node) -> Any:
         found, value = self._bound(node)
         if found:
@@ -271,6 +277,10 @@ class RuleRunner(Evaluator):
                 return family(*arguments)
             raise RuleRefused(f"`{term_name(node)}` is not bound")
         target = self.evaluate(self._field(callee, "object"))
+        if isinstance(target, list) and method == "push":
+            # A rule that builds a list pushes onto a temporary it emptied first.
+            target.extend(arguments)
+            return len(target)
         if isinstance(target, str):
             if method == "indexOf":
                 return target.find(str(arguments[0]))

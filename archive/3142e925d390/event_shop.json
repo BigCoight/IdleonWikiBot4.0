@@ -1,0 +1,70 @@
+{
+ "event": "LovelyDovey",
+ "name": null,
+ "epochs": [
+  1773075600000,
+  1773075600000
+ ],
+ "lineup": [
+  {
+   "index": 0,
+   "name": "Golden_Tome",
+   "price": 25
+  },
+  {
+   "index": 34,
+   "name": "Magnifying_Glass",
+   "price": 25
+  },
+  {
+   "index": 21,
+   "name": "Automated_Mail",
+   "price": 15
+  },
+  {
+   "index": 10,
+   "name": "Storage_Chest",
+   "price": 15
+  },
+  {
+   "index": 35,
+   "name": "Keen_Observations",
+   "price": 33
+  },
+  {
+   "index": 33,
+   "name": "Kaleidoscope",
+   "price": 35
+  },
+  {
+   "index": 37,
+   "name": "Rift_Guy_Sticker",
+   "price": 75
+  },
+  {
+   "index": 38,
+   "name": "Glimbo_Coupon",
+   "price": 60
+  },
+  {
+   "index": 39,
+   "name": "Tiny_Cog_Twins",
+   "price": 175
+  },
+  {
+   "index": 36,
+   "name": "Shape_Obsession",
+   "price": 200
+  },
+  {
+   "index": 31,
+   "name": "Omega_Bubble",
+   "price": 75
+  },
+  {
+   "index": 28,
+   "name": "Higgs_Boson",
+   "price": 150
+  }
+ ]
+}

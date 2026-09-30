@@ -1,0 +1,70 @@
+{
+ "event": "SummerFunner",
+ "name": "Buried_Treasure",
+ "epochs": [
+  1783537200000,
+  1783537200000
+ ],
+ "lineup": [
+  {
+   "index": 0,
+   "name": "Golden_Tome",
+   "price": 35
+  },
+  {
+   "index": 1,
+   "name": "Stamp_Stack",
+   "price": 30
+  },
+  {
+   "index": 6,
+   "name": "Village_Encouragement",
+   "price": 40
+  },
+  {
+   "index": 12,
+   "name": "Secret_Pouch",
+   "price": 30
+  },
+  {
+   "index": 15,
+   "name": "Summoning_Star",
+   "price": 50
+  },
+  {
+   "index": 23,
+   "name": "Fossil_Meritocracy",
+   "price": 45
+  },
+  {
+   "index": 26,
+   "name": "Plain_Showcase",
+   "price": 35
+  },
+  {
+   "index": 48,
+   "name": "Noble_Sluggo",
+   "price": 90
+  },
+  {
+   "index": 28,
+   "name": "Higgs_Boson",
+   "price": 150
+  },
+  {
+   "index": 31,
+   "name": "Omega_Bubble",
+   "price": 90
+  },
+  {
+   "index": 49,
+   "name": "Doggie_Sticker",
+   "price": 250
+  },
+  {
+   "index": 50,
+   "name": "6_Star_Cardifiers",
+   "price": 200
+  }
+ ]
+}

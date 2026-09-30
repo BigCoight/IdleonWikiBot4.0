@@ -1,0 +1,50 @@
+{
+ "event": "SummerFRlessgo",
+ "name": null,
+ "epochs": [
+  1750924861000,
+  1750924861000
+ ],
+ "lineup": [
+  {
+   "index": 21,
+   "name": "Automated_Mail",
+   "price": 15
+  },
+  {
+   "index": 1,
+   "name": "Stamp_Stack",
+   "price": 30
+  },
+  {
+   "index": 10,
+   "name": "Storage_Chest",
+   "price": 15
+  },
+  {
+   "index": 19,
+   "name": "Smiley_Statue",
+   "price": 30
+  },
+  {
+   "index": 18,
+   "name": "Extra_Exaltedness",
+   "price": 35
+  },
+  {
+   "index": 2,
+   "name": "Bubble_Broth",
+   "price": 20
+  },
+  {
+   "index": 20,
+   "name": "Government_Subsidy",
+   "price": 17
+  },
+  {
+   "index": 17,
+   "name": "Extra_Page",
+   "price": 22
+  }
+ ]
+}
