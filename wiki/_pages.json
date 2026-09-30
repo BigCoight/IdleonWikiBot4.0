@@ -1026,5 +1026,21 @@
  {
   "file": "Template_EnemyNote.wiki",
   "title": "Template:EnemyNote"
+ },
+ {
+  "file": "Template_EnemyStore.wiki",
+  "title": "Template:EnemyStore"
+ },
+ {
+  "file": "Template_EnemyDropStore.wiki",
+  "title": "Template:EnemyDropStore"
+ },
+ {
+  "file": "Data_Enemies.wiki",
+  "title": "Data:Enemies"
+ },
+ {
+  "file": "Data_Enemy_Drops.wiki",
+  "title": "Data:Enemy Drops"
  }
 ]
