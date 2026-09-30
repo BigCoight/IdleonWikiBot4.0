@@ -36,6 +36,10 @@ class Task(Model):
 
     #: Which of the six groups the row sits in.
     group: Count = 0
+    #: What the task asks for at each of its levels, where the game keeps that
+    #: in a list rather than the text: World 4's pet and meal tasks read their
+    #: `RANDOlist` entry at the task's level. `None` for every other task.
+    targets: list[str] | None = None
 
     class Meta:
         match_on = "name"

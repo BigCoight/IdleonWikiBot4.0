@@ -4,6 +4,16 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.task_shop_entry import TaskShopEntry
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import listed
+
+#: The respawn merits, by shop and position, and the `RANDOlist` entry naming
+#: the monsters each covers. `MonsterRespawnTimeReset` divides those monsters'
+#: `RespawnTime` by one plus `TaskShopDesc[shop][1][11]` times the merit level.
+RESPAWN_MONSTERS = {
+    (0, 1): "monsters_in_grasslands",
+    (1, 1): "monsters_in_desert",
+    (2, 1): "monsters_in_snow",
+}
 
 
 class TaskShopUpgradeRepo(Repository[TaskShopEntry]):
@@ -32,6 +42,9 @@ class TaskShopUpgradeRepo(Repository[TaskShopEntry]):
                         f"TaskShopDesc[{shop}] row {position}: {error}"
                     )
                     continue
+                listing = RESPAWN_MONSTERS.get((shop, position))
+                if listing is not None:
+                    entry = entry.model_copy(update={"monsters": listed(self, listing)})
                 self.add(f"{shop}:{position}", entry)
 
     def is_placeholder(self, key: str, value: TaskShopEntry) -> bool:

@@ -36,6 +36,8 @@ from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
+from idleonwikibot.core.extract.jelly_rules import JELLY_RULES
+from idleonwikibot.core.extract.jelly_screen import JELLY_SCREEN
 from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
 from idleonwikibot.core.extract.minehead_rules import MINEHEAD_RULES
@@ -101,6 +103,8 @@ FACTS: tuple[Fact, ...] = (
     CLAMWORKS_CLASS_EXP,
     WINDWALKER_RULES,
     TEMPEST_DROPS,
+    JELLY_RULES,
+    JELLY_SCREEN,
     ENEMY_RULES,
 )
 

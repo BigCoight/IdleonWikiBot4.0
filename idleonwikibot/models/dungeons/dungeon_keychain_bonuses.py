@@ -24,6 +24,10 @@ class DungeonKeychainBonuses(Model):
     #: The keychain item's shipped name -- `EquipmentKeychain0` is
     #: `Simple Key Chain`. `name` above is the internal id.
     display_name: ShippedName = None
+    #: The keychain tier, 1 to 3, whose keychains can roll this one's bonuses:
+    #: `RANDOlist[45 + tier - 1]` lists the rows a tier draws from. `None`
+    #: where no tier's list names it.
+    tier: int | None = None
 
 
     class Meta:

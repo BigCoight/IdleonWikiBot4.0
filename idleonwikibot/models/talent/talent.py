@@ -40,6 +40,13 @@ class Talent(Model):
 
     #: What the talent's enhancement does, on the eleven the game ships one for.
     enhancement: DisplayText = ""
+    #: Whether the Talent Book Library carries a book for it: the library says
+    #: "This Book is not Available" for the ids `RANDOlist[16]` lists.
+    library_book: bool | None = None
+    #: For an attack move, whether it can be used inside a dungeon: the hotbar
+    #: greys out every attack `RANDOlist[43]` does not list. `None` for a
+    #: talent with no move.
+    usable_in_dungeons: bool | None = None
 
     class Meta:
         match_on = "name"

@@ -7,6 +7,7 @@ from typing import Any
 
 from idleonwikibot.models.misc.task import Task
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import listed
 
 #: The five columns before the run of thresholds.
 NAME, DESCRIPTION, LEVEL_TEXT, POINTS_BASE, SECOND_LINE = range(5)
@@ -17,6 +18,12 @@ FULL_WIDTH = 15
 
 #: The leading number of a text, as the game's number conversion takes it
 #: (``2|0|Filler_lol`` is 2).
+#: The tasks whose target at each level is a `RANDOlist` entry, by group and
+#: position, and the entry by its name in `overrides/tables/randolist.toml`.
+#: `TaskProgress(3, 2)` compares the pet bred against `RANDOlist[62]` at the
+#: task's level, and `TaskProgress(3, 1)` the meal against `RANDOlist[63]`.
+TARGETS = {(3, 2): "pets_for_task_w4_i_d2", (3, 1): "meals_for_task_w4_i_d0"}
+
 LEADING_NUMBER = re.compile(r"^-?\d+(?:\.\d+)?")
 
 
@@ -40,8 +47,16 @@ class TaskRepo(Repository[Task]):
                         f"TaskDescriptions[{group}] row {position}: {error}"
                     )
                     continue
-                if entry is not None:
-                    self.add(str(entry.name), entry)
+                if entry is None:
+                    continue
+                listing = TARGETS.get((group, position))
+                if listing is not None:
+                    entry = entry.model_copy(update={"targets": self._targets(listing)})
+                self.add(str(entry.name), entry)
+
+    def _targets(self, listing: str) -> list[str] | None:
+        """A task's targets per level, or ``None`` with a problem recorded."""
+        return listed(self, listing)
 
     def _read(self, group: int, position: int, row: Any) -> Task | None:
         """One row, with the short row reported rather than silently shifted."""

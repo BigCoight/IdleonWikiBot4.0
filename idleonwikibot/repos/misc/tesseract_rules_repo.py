@@ -11,6 +11,9 @@ FACT = "tesseract_rules"
 #: The one row: the screen has one set of rules.
 ONLY = "tesseract"
 
+#: The `NinjaInfo` entry listing the scenes that give no arcane energy.
+NO_ENERGY = 40
+
 
 class TesseractRulesRepo(Repository[TesseractRules]):
     """The Tesseract's constants, from ``_customBlock_ArcaneType`` and its screen:
@@ -27,14 +30,19 @@ class TesseractRulesRepo(Repository[TesseractRules]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    sections = ("_customblocks",)
+    sections = ("_customblocks", "NinjaInfo")
+    columns_from = "_customblocks"
     category = "Misc"
 
     def build(self) -> None:
         if not self.sections_present():
             return
-        found = self.section().get(FACT)
+        found = self.section("_customblocks").get(FACT)
         if found is None:
             self.version.problem(f"{FACT} is not in _customblocks; the Tesseract's rules were not read")
             return
-        self.add(ONLY, TesseractRules(**found))
+        barred = self.section("NinjaInfo")
+        maps = [str(one) for one in barred[NO_ENERGY]] if len(barred) > NO_ENERGY else []
+        if not maps:
+            self.version.problem(f"NinjaInfo has no entry {NO_ENERGY}; no map is barred")
+        self.add(ONLY, TesseractRules(**found, maps_without_arcane_energy=maps))

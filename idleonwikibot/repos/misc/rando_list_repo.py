@@ -133,3 +133,24 @@ def _find(sample: list[str], rows: list[list[str]]) -> int | None:
         if score > best_score:
             best_index, best_score = index, score
     return best_index
+
+
+def listed(repo: Repository[Any], name: str) -> list[str] | None:
+    """The elements of the `RANDOlist` entry called ``name``, for another repository.
+
+    For a repository that joins one entry onto rows of its own. Read through
+    `RandoListRepo`, so the entry is found by its checked name rather than by
+    position. Returns ``None`` where the build has no `RANDOlist` at all, and
+    ``None`` with a problem recorded where it has one without that entry: the
+    joined field is then absent rather than wrong.
+    """
+    if not repo.version.has_section(RandoListRepo.sections[0]):
+        return None
+    entry = RandoListRepo.load(repo.version).get(name)
+    if entry is None:
+        repo.version.problem(
+            f"{type(repo).__name__}: RANDOlist has no entry named {name!r}; see "
+            f"overrides/tables/{RandoListRepo.names_override}.toml"
+        )
+        return None
+    return list(entry.elements)

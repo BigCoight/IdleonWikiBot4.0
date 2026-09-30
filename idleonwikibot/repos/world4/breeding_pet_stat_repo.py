@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models.world4.breeding_pet_stat import BreedingPetStat
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import listed
 from idleonwikibot.repos.names import NameSource
+
+#: The `RANDOlist` entry `BaseBreedChance` reads at a pet's unlock order.
+DIVISORS = "base_chance_breeding_id"
 
 #: Groups of `PetStats` that are worlds. Named rather than left as a bare
 #: `break` at group seven, which says where to stop and not why.
@@ -25,11 +29,15 @@ class BreedingPetStatRepo(Repository[BreedingPetStat]):
     names_from = NameSource.MONSTER
 
     def build(self) -> None:
+        divisors = listed(self, DIVISORS) or []
         groups = self.section()
         for world, rows in enumerate(groups[:WORLD_GROUPS]):
             for position, row in enumerate(rows):
                 try:
                     pet = BreedingPetStat.from_row(row, world=world)
+                    order = int(pet.unlock_order)
+                    if 0 <= order < len(divisors):
+                        pet.breed_chance_divisor = float(divisors[order])
                 except ValueError as error:
                     self.version.problem(f"PetStats[{world}] row {position}: {error}")
                     continue

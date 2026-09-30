@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.dungeons.dungeon_item import DungeonItem
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 
 #: The row stores rarity as an index into this.
 RARITIES = ("Common", "Uncommon", "Rare", "Epic", "Legendary")
@@ -12,18 +13,23 @@ NAME, BONUS, INCREMENT, RARITY, DESC, LEVEL_TEXT, BASE, MAX_LEVEL = range(8)
 
 
 class DungeonItemRepo(Repository[DungeonItem]):
-    """Dungeon RNG items.
+    """Dungeon RNG items, with the achievement that unlocks each.
 
-    Which achievement unlocks each item, and hence which world it belongs to,
-    would come from ``UnlockRNG``. That section is not in this version, so
-    neither field is invented.
+    `UnlockinRNGitems[i]` is the index of the achievement unlocking item `i`;
+    the game names it from `RegAchieves` only where the value is above 1, so 0
+    and 1 are no achievement rather than the first two. The achievement is
+    carried by name, taken from `AchievementRepo` so the two cannot disagree.
     """
 
-    sections = ("DungItems",)
+    sections = ("DungItems", "UnlockinRNGitems")
+    columns_from = "DungItems"
     category = "Dungeon"
 
+    achievements: AchievementRepo
+
     def build(self) -> None:
-        for key, row in self.section().items():
+        unlocks: list[object] = list(self.section("UnlockinRNGitems"))
+        for key, row in self.section("DungItems").items():
             try:
                 rarity = int(row[RARITY])
             except (ValueError, IndexError) as error:
@@ -46,9 +52,27 @@ class DungeonItemRepo(Repository[DungeonItem]):
                         "level_text": row[LEVEL_TEXT],
                         "base_value": row[BASE],
                         "max_level": row[MAX_LEVEL],
+                        "unlock_achievement": self._unlocker(key, unlocks),
                     }
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"DungItems[{key}]: {error}")
                 continue
             self.add(item.name, item)
+
+    def _unlocker(self, key: str, unlocks: list[object]) -> str | None:
+        """The name of the achievement unlocking item ``key``, if any."""
+        try:
+            which = int(str(unlocks[int(key)]))
+        except (IndexError, ValueError):
+            self.version.problem(f"UnlockinRNGitems has no index for DungItems[{key}]")
+            return None
+        if which <= 1:
+            return None
+        if which >= len(self.achievements):
+            self.version.problem(
+                f"UnlockinRNGitems[{key}] names achievement {which}, which "
+                f"AchievementRepo has not got"
+            )
+            return None
+        return str(self.achievements.at(which).name)

@@ -42,6 +42,10 @@ class TaskShopEntry(Model):
 
     #: Which of the six shops the row sits in.
     shop: Count = 0
+    #: The monsters the upgrade speeds the respawn of: each world's second
+    #: merit scales their respawn time by its bonus (`RANDOlist[0]`, `[1]`,
+    #: `[15]` for worlds 1 to 3). `None` for every other upgrade.
+    monsters: list[str] | None = None
 
     class Meta:
         width = 12

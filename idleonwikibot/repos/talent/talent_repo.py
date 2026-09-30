@@ -4,9 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.models.talent.talent import Talent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import listed
 from idleonwikibot.repos.talent.active_talent_repo import ActiveTalentRepo, move_key
 from idleonwikibot.repos.talent.talent_detail_repo import TalentDetailRepo
 from idleonwikibot.repos.talent.talent_enhancement_repo import TalentEnhancementRepo
+
+#: The `RANDOlist` entries listing talents without a library book, and attacks
+#: usable in a dungeon, by their names in `overrides/tables/randolist.toml`.
+NO_BOOK, DUNGEON_ATTACKS = "talent_ids_not_in_lib", "id_attacks_party_dungeons"
 
 
 class TalentRepo(Repository[Talent]):
@@ -38,6 +43,8 @@ class TalentRepo(Repository[Talent]):
     enhancements: TalentEnhancementRepo
 
     def build(self) -> None:
+        no_book = self._ids(NO_BOOK)
+        in_dungeons = self._ids(DUNGEON_ATTACKS)
         claimed: set[str] = set()
         for key, detail in self.details.items():
             key_for_move = move_key(detail.name)
@@ -53,9 +60,20 @@ class TalentRepo(Repository[Talent]):
                     detail=detail,
                     active=move,
                     enhancement="" if enhancement is None else enhancement.description,
+                    library_book=None if no_book is None else detail.id not in no_book,
+                    usable_in_dungeons=(
+                        None
+                        if move is None or in_dungeons is None
+                        else detail.id in in_dungeons
+                    ),
                 ),
             )
         self._report_unclaimed(claimed)
+
+    def _ids(self, listing: str) -> set[int] | None:
+        """The talent ids a `RANDOlist` entry lists, or ``None`` without it."""
+        found = listed(self, listing)
+        return None if found is None else {int(one) for one in found}
 
     def _report_unclaimed(self, claimed: set[str]) -> None:
         """Attack moves no talent is named after.

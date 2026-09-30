@@ -1,0 +1,38 @@
+"""One of Bubba's megaflesh."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world7.bubba_megaflesh import BubbaMegaflesh
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.entries import in_step
+
+#: The entries of `Spelunky` read in step.
+NAME, DESCRIPTION = 42, 38
+
+
+class BubbaMegafleshRepo(Repository[BubbaMegaflesh]):
+    """`Spelunky[42]` and `[38]`, keyed by the megaflesh's position.
+
+    The screen draws both at the selected megaflesh, so entry `n` of each is
+    the same one. `Spelunky[37]` and `[41]` are not these: they are the charisma
+    and gift bonuses.
+    """
+
+    sections = ("Spelunky",)
+    category = "Worlds/7"
+
+    def build(self) -> None:
+        found = in_step(self, "Spelunky", NAME, DESCRIPTION)
+        if found is None:
+            return
+        for index, (name, description) in enumerate(zip(*found, strict=True)):
+            try:
+                row = BubbaMegaflesh(
+                    index=index,
+                    name=name,
+                    description=description,
+                )
+            except ValueError as error:
+                self.version.problem(f"Spelunky[{NAME}][{index}]: {error}")
+                continue
+            self.add(str(index), row)

@@ -27,6 +27,9 @@ class TesseractRules(Model):
     charge_bonus_cap: Numeric
     tenteyecle_talent: Count
     cosmos_base: Numeric
+    #: The maps, by internal scene name, where kills give no arcane energy:
+    #: the game shows "no arcane energy here" on a scene `NinjaInfo[40]` lists.
+    maps_without_arcane_energy: list[str] = []
 
     def render(self) -> str:
         return f"prisma 1 in {self.prisma_base}"

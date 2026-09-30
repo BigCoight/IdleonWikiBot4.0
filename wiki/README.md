@@ -163,6 +163,18 @@ built rather than restore that. Nothing here blocks it: the quest rows already
 carry requirements and rewards, and a later run can add the item lists a real
 join needs.
 
+## Help pages
+
+| File | Page | Written by |
+|---|---|---|
+| `Help_Bot_Data.wiki` | `Help:Bot Data` | a person |
+| `Help_Bot_Data_Notes.wiki` | `Help:Bot Data/Notes` | a person, index rows by `.claude/scratch/w5_help_index.py` |
+| `Help_Bot_Data_Sources.wiki` | `Help:Bot Data/Sources` | a person |
+| `Help_Bot_Data_Tables.wiki` | `Help:Bot Data/Tables` | a person |
+
+`.claude/scratch/w5_check_help.py` compares every documented parameter with the live
+template. Run it before a change to these pages is written to the wiki.
+
 ## Keeping these in step
 
 A copy here is not the wiki. An editor changing a page on the wiki does not
@@ -195,7 +207,7 @@ next run replaces the page, which is true of `Module:X/data.json` and false of
 everything here.
 
 **Nothing in this folder may be an article.** Every title is under `Template:`,
-`Module:` or `Data:`, and `wiki-pages` refuses any other namespace. That is what
+`Module:`, `Data:` or `Help:`, and `wiki-pages` refuses any other namespace. That is what
 bounds `--overwrite`: these pages carry no marker, so the marker guard is not
 what protects an article from being rewritten from here — the namespace is.
 

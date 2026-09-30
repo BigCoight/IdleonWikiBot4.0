@@ -1,0 +1,67 @@
+{{MessageBox
+| label = HELP
+| class = info
+| title = Tables drawn from game data
+| content = A bot called IdleonWikiBot writes many tables on this wiki from the game's own files. This page tells you which pages are the bot's and which are yours. It also explains why an edit may not show at once and what to do when a value is wrong.
+}}
+
+'''Pages:''' [[Help:Bot Data/Notes|Adding a note]], [[Help:Bot Data/Sources|Correcting an item's source]], [[Help:Bot Data/Tables|Placing a table, and numbers]]
+
+== What to do ==
+{| class="wikitable"
+! You want to !! Do this
+|-
+| Add a link, a remark, a picture or a clearer wording to a row of a generated table || Write a note. See [[Help:Bot Data/Notes]].
+|-
+| Say where an item comes from, or correct a source shown for it || Write a source on the item's page. See [[Help:Bot Data/Sources]].
+|-
+| Put a generated table on a page || Write one call of its template. See [[Help:Bot Data/Tables]].
+|-
+| Change how a generated table looks || Edit the table's template or module. See the table below.
+|-
+| Fix a number or a name that does not match the game || See [[#A value looks wrong|A value looks wrong]].
+|}
+
+== What the bot writes and what is yours ==
+After each game update the bot rewrites its own pages from the game's files. If you edit one of them, your edit is lost.
+
+{| class="wikitable"
+! Page !! Who writes it !! What to do
+|-
+| <code>Module:X/data.json</code>, for example [[Module:Companion/data.json]] || The bot. It is rewritten on every update. || '''Do not edit.''' The next run replaces it.
+|-
+| <code>Data:X</code>, for example [[Data:Companions]] || The bot. It saves the game's rows into a Cargo table. || '''Do not edit or blank it.''' If it is blanked the table is emptied and every page that reads the table goes blank.
+|-
+| <code>Template:XStore</code>, for example [[Template:CompanionStore]] || Created by the bot. || '''Do not call it by hand.''' A row saved from anywhere else is a copy that the queries cannot tell from a real row.
+|-
+| <code>Template:XTable</code> and <code>Module:X</code>, for example [[Template:CompanionTable]] || Created by the bot, then shared with editors. || '''These are yours to change.''' They control how a table looks. A change applies to every page that uses the template, so use ''Show preview'' first.
+|-
+| <code>Data:X Notes</code> and the note templates, for example [[Data:Bubba Notes]] and [[Template:TableNote]] || Editors. || '''These are yours.''' Notes go here. See [[Help:Bot Data/Notes]].
+|-
+| Articles || Editors. || '''These are yours.''' An article holds one call, such as <code><nowiki>{{ItemTable|type=Helmet}}</nowiki></code>. It does not hold the rows.
+|}
+
+An article has no rows to edit. To change what a generated table shows, change the call that draws it, write a note, or change the bot.
+
+== Why a change does not show yet ==
+How soon a change shows depends on how the note or source is kept.
+
+'''A note that is kept on a page and read from it.''' These are the notes made with [[Template:TableNote]] and the notes for Sailing, Skill Mastery, Tasks and the Caverns. When you save the notes page, every page that reads it is redrawn. If a page still shows the old text, use ''Purge Cache'' in the sidebar.
+
+'''A note or source that is stored.''' These are [[Template:NPCNote]], [[Template:QuestNote]], the companion, gem shop, talent, tome and spelunking notes, and [[Template:ItemWrittenSourceStore]]. The row is stored when the page that holds the call is saved.
+* A purge redraws a page. It does not store the row again.
+* A page's own tables do not see a row it has just stored until the page is parsed again. Save the page, then purge it.
+* To store a page's rows again without changing the page, open it for editing and save it with no change. This is called a null edit. It makes no new revision.
+* If the columns of a store template change, an administrator must run ''Recreate data'' for that table. Ask an administrator. Every page that calls the template then needs a null edit.
+
+'''Where the stored rows are.''' [[Special:CargoTables]] lists every table. Open one to see its columns and rows. [[Special:CargoQuery]] lets you run a query on a table.
+
+== A value looks wrong ==
+The bot writes every value the game states, such as a cost, a name, a level or a chance. A wrong value is fixed in the bot. It cannot be fixed on the page. If you changed it on the page, the next bot run would bring the wrong value back.
+
+Follow these steps.
+# Check the wording first. If only the words are wrong or unclear, write a note with <code>display=</code> or <code>note=</code>. See [[Help:Bot Data/Notes]].
+# Flag the article. Put a reason at the top of the article. Say which table and row is wrong and what the game shows.
+#: <pre>{{Outdated|The Upgrades table shows a different Cost to Max for Row Name than the game does.}}</pre>
+#: The article is then listed in [[:Category:Outdated pages]]. Wrong values are collected there.
+# Post the value in the wiki channel on Discord. [[Help:Editing]] explains how to get access to it.

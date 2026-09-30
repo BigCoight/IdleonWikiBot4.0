@@ -7,6 +7,10 @@ from typing import Any
 from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
 from idleonwikibot.models.world6.sneaking_item import FOR_KIND, SHORT_ROW, SneakingItem
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import listed
+
+#: The `RANDOlist` entry holding each gemstone's bonus text, in gemstone order.
+GEMSTONE_BONUSES = "ninja_upgrade_bonus_desc"
 
 
 class SneakingItemRepo(Repository[SneakingItem]):
@@ -38,6 +42,7 @@ class SneakingItemRepo(Repository[SneakingItem]):
                 f"this repository reads"
             )
             return
+        bonuses = self._gemstone_bonuses()
         for key, raw in rows.items():
             row = list(raw)
             if len(row) == SHORT_ROW:
@@ -46,11 +51,19 @@ class SneakingItemRepo(Repository[SneakingItem]):
             if kind is None:
                 continue
             try:
-                item = FOR_KIND[kind].from_row(row, internal_name=str(key), kind=kind)
+                extra = {"bonus": bonuses[str(key)]} if str(key) in bonuses else {}
+                item = FOR_KIND[kind].from_row(
+                    row, internal_name=str(key), kind=kind, **extra
+                )
             except ValueError as error:
                 self.version.problem(f"NjEQ[{key}]: {error}")
                 continue
             self.add(str(key), item)
+
+    def _gemstone_bonuses(self) -> dict[str, str]:
+        """Gemstone `NjGem<n>` to its bonus text, entry `n` of the list."""
+        found = listed(self, GEMSTONE_BONUSES) or []
+        return {f"NjGem{number}": text for number, text in enumerate(found)}
 
     def _kind_of(self, key: str, row: list[Any]) -> NinjaItemKind | None:
         """The row's kind, or nothing with a problem recorded."""

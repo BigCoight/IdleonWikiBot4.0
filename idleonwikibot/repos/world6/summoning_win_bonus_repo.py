@@ -1,0 +1,36 @@
+"""One of the bonuses Summoning victories add to."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world6.summoning_win_bonus import SummoningWinBonus
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.entries import in_step
+
+#: The entries of `SummonEnemies` read in step.
+DESCRIPTION = 6
+
+
+class SummoningWinBonusRepo(Repository[SummoningWinBonus]):
+    """`SummonEnemies[6]`, keyed by the bonus's number.
+
+    The screen fills the `{` and `<` of entry `s` with `Summoning("WinBonus", s)`,
+    the total the player's victories have added to bonus `s`.
+    """
+
+    sections = ("SummonEnemies",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        found = in_step(self, "SummonEnemies", DESCRIPTION)
+        if found is None:
+            return
+        for index, (description,) in enumerate(zip(*found, strict=True)):
+            try:
+                row = SummoningWinBonus(
+                    index=index,
+                    description=description,
+                )
+            except ValueError as error:
+                self.version.problem(f"SummonEnemies[{DESCRIPTION}][{index}]: {error}")
+                continue
+            self.add(str(index), row)

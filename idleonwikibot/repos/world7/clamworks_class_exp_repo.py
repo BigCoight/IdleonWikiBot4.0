@@ -13,7 +13,14 @@ ONLY = "clamworks"
 
 
 class ClamworksClassExpRepo(Repository[ClamworksClassExp]):
-    """`_customblocks` ``clamworks_class_exp``: one row.
+    """The Clamworks' class EXP multiplier, from the class EXP calculation and
+    the promotions screen: one row, ``clamworks``, from the
+    ``clamworks_class_exp`` code fact.
+
+    With ``P`` promotions won (`OptionsListAccount[464]`), class EXP is
+    multiplied by ``1 + max(0, per * (P - above)) / 100``: every promotion past
+    ``above`` adds ``per`` per cent. The promotions screen fills the ``}`` of its
+    line with that multiplier to two decimals.
 
     A build extracted before the fact existed holds nothing here.
     """

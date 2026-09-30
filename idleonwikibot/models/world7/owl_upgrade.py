@@ -48,19 +48,41 @@ class OwlUpgrade(Model):
         return self.name
 
 
+class OrionUpgrade(OwlUpgrade):
+    """One of Orion's upgrades, with the number its text is filled with.
+
+    Orion's rows hold `0` in the per-level column; what fills an upgrade's `}`
+    is kept in the game's code, and `OrionFillsRepo` reads it (`perLevel`, one
+    per upgrade in row order). Joined here onto the upgrade it fills.
+    """
+
+    #: What one level adds where the description has `}`, from the game's code.
+    #: `None` on a build extracted before that code fact existed.
+    fill_per_level: Numeric | None = None
+
+
 def upgrade_from_row(row: list[str]) -> OwlUpgrade:
     """One upgrade from one ``Owlz`` row.
 
     Every value here is a string straight out of the row, and the model's
     validators are what turn them into numbers. The two that need work first are
-    passed in; the rest come from the columns the model declares.
+    passed in by :func:`reworked`; the rest come from the columns the model
+    declares.
 
     Raises:
         ValueError, IndexError: If the row is short or a column will not coerce.
     """
-    return OwlUpgrade.from_row(
-        row,
+    return OwlUpgrade.from_row(row, **reworked(row))
+
+
+def reworked(row: list[str]) -> dict[str, object]:
+    """The two columns of an ``Owlz`` row that need work before a model reads them.
+
+    Raises:
+        IndexError: If the row is too short to hold them.
+    """
+    return {
         # The name column joins two parts with a pipe.
-        name=row[0].replace("|", " "),
-        unlock=0 if row[3] == NO_UNLOCK else row[3],
-    )
+        "name": row[0].replace("|", " "),
+        "unlock": 0 if row[3] == NO_UNLOCK else row[3],
+    }

@@ -22,5 +22,9 @@ class MineheadRules(Model):
         """The Research level upgrade ``position`` needs."""
         return self.base + self.step * position + position // self.every + position // self.every_2
 
+    #: Each floor's board, rows then columns: `Minehead("Tiles_RowCol")` splits
+    #: `Research[9][floor]` on `,` (`TotalTiles` is their product).
+    board_sizes: list[list[int]] = []
+
     def render(self) -> str:
         return f"Minehead upgrades from Research level {self.base}"
