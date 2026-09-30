@@ -38,7 +38,8 @@ pattern:
 3. **Give loose entries a home.** Several sections are grab-bags of unrelated
    tables under one name. On 1.22: **`RANDOlist` 115 entries, `HolesInfo` 77,
    `Research` 52, `NinjaInfo` 42, `RandoListo2` 15**, and smaller ones
-   (`SummonEnemies`, `CogMatrices`, `SkillDescriptions`, `PetStats`). For each
+   (`SummonEnemies`, `CogMatrices`, `SkillDescriptions`, `PetStats`) —
+   `Research[44..51]` are already done, by Task 1 and W14. For each
    entry: which repository reads it, if any, and which system it belongs to —
    from its name in `overrides/names/section_indexes/`, the rules that read it,
    and the code that draws it. An entry that belongs to a system goes into that
@@ -52,13 +53,15 @@ pattern:
    change.
 5. **Build what is approved.**
 
-**The trap: the fork's pairing is not evidence.** Task 1 declined to pair
-`Research[46]`, 72 bonus sentences, with `[47]`, 72 numbers, because the pairing
-rested on matching width (decision 24), and sent 45, 46, 48, 49 and 51 to the
-developer list. The fork pairs 45–47 as Jelly obstructions. A join is built
-where a rule, the game's drawing code or the data itself proves the rows belong
-together — and the fork's code is a place to find that proof, not a substitute
-for it. Where the fork is right and we were cautious, say so and build it.
+**The rule: the fork's pairing is not evidence; the game's code is.** A join is
+built where a rule, the game's drawing code or the data itself proves the rows
+belong together, and the fork's code is a place to find that proof, not a
+substitute for it. **The worked example is already settled:** Task 1 declined to
+pair `Research[46]` with `[47]` on matching width alone (decision 24); W14 then
+found the Jelly Operator's bonus page drawing `Research[46][t]` beside
+`Research[45][t]` and built `JellyObstructionRepo` on that proof (`84388b7`), and
+`Research[45]`, `[46]`, `[48]`, `[49]` and `[51]` are now named. Where the fork
+is right and we were cautious, say so and build it — on the same kind of proof.
 
 ## What a merge moves
 
