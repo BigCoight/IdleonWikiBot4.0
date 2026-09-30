@@ -274,18 +274,19 @@ class Decipherer:
             # arithmetic without the assignment that set up one of its terms;
             # see `logic.dispatch._effects_and_test`.
             prelude = [
-                self.rewriter.rewrite(effect, inputs.shown) for effect in branch.prelude
+                self.rewriter.rewrite(effect, inputs.shown, position="statement")
+                for effect in branch.prelude
             ]
-            rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
             # A ternary arm is an expression, and it is the function's value for
             # this key. Saying `return` puts it in the same shape as every rule
             # the game wrote as `if (...) return ...`, which is what keeps the
             # value check able to run it.
-            text = (
-                f"return {rewritten.text}"
-                if branch.returns_expression
-                else rewritten.text
+            rewritten = self.rewriter.rewrite(
+                branch.body,
+                inputs.shown,
+                position="returned" if branch.returns_expression else "value",
             )
+            text = rewritten.text
             if prelude:
                 text = "\n".join([*(piece.text for piece in prelude), text])
             simplified, spans = simplify_counted(text)

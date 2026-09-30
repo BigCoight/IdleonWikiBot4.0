@@ -32,6 +32,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from typing import Literal
 
 from tree_sitter import Node
 
@@ -40,9 +41,14 @@ from idleonwikibot.core.logic.rewrite_base import (
     MAX_INLINED,
     MAX_READS,
     MAX_TEMPORARY_NAME,
+    _unwrap,
 )
 from idleonwikibot.core.logic.rewrite_expressions import Expressions
 from idleonwikibot.core.logic.rewrite_statements import Statements
+
+
+#: Where a node being rewritten stands: see :meth:`Rewriter.rewrite`.
+Position = Literal["value", "statement", "returned"]
 
 
 @dataclass
@@ -88,7 +94,13 @@ class Rewriter(Expressions, Statements):
     point and the inliner. Construction is :class:`NodeRenderer`'s.
     """
 
-    def rewrite(self, node: Node, inputs: dict[str, str] | None = None) -> Rewritten:
+    def rewrite(
+        self,
+        node: Node,
+        inputs: dict[str, str] | None = None,
+        *,
+        position: Position = "value",
+    ) -> Rewritten:
         """Rewrite one expression or statement.
 
         Args:
@@ -96,12 +108,27 @@ class Rewriter(Expressions, Statements):
             inputs: What to print for this rule's own inputs, minified name to
                 shown name. Empty for every rule nobody has named an input of,
                 which on 1.20a is 1,050 of the 1,070.
+            position: Where the node stands. ``"value"`` prints an expression
+                as one; ``"statement"`` prints it as the statements it makes, the
+                way a guard's folded-in effects are run; ``"returned"`` prints it
+                as the function's value, after whatever it assigns first.
         """
         self.calls, self.state, self.unknown = set(), set(), set()
         self.inputs = inputs or {}
         self._inlined = {}
-        self._inlined = self._collect_inlinable(node) if self.inline else {}
-        body = self._node(node)
+        self._lifted = {}
+        self._block_arguments = set()
+        # One effect of a guard, printed alone, cannot tell which of its
+        # temporaries the rest of the rule reads: `s = []` is read two effects
+        # later. So nothing in it is substituted away.
+        inlining = self.inline and position != "statement"
+        self._inlined = self._collect_inlinable(node) if inlining else {}
+        if position == "statement":
+            body = self._statement(node)
+        elif position == "returned":
+            body = self._returned_value(node)
+        else:
+            body = self._node(node)
         return Rewritten(body, set(self.calls), set(self.state), set(self.unknown))
 
     def _collect_inlinable(self, root: Node) -> dict[str, str]:
@@ -117,9 +144,21 @@ class Rewriter(Expressions, Statements):
         times is load-bearing; a long value makes the formula worse, not better.
         """
         uses = self._uses(root)
+        # A callback's parameter shares its letter with the temporaries around
+        # it, and is none of them: `function(e) {...}` inside a body that set
+        # `e = cache.DNSM` reads the timer event, not the cache.
+        parameters = _nested_parameters(root, self.text)
         out: dict[str, str] = {}
         for variable, count in uses.writes.items():
             if count != 1 or len(variable) > MAX_TEMPORARY_NAME:
+                continue
+            if variable in parameters:
+                continue
+            if _unwrap(uses.values[variable]).type == "this":
+                # `var e = this` is how the compiler lets a callback reach the
+                # behaviour it was written in. It is the behaviour however
+                # often it is read, and `this` is its name.
+                out[variable] = "this"
                 continue
             if uses.reads.get(variable, 0) > MAX_READS:
                 continue
@@ -339,3 +378,21 @@ def _shared_loop(use: Node, definition: Node) -> bool:
             return True
         scope = scope.parent
     return False
+
+
+
+def _nested_parameters(root: Node, text: Callable[[Node], str]) -> set[str]:
+    """The parameter names of every function defined inside this subtree."""
+    names: set[str] = set()
+    for node in _walk(root):
+        if node is root or node.type not in ("function_expression", "arrow_function"):
+            continue
+        parameters = node.child_by_field_name("parameters")
+        if parameters is not None:
+            names.update(
+                text(one) for one in parameters.named_children if one.type == "identifier"
+            )
+        single = node.child_by_field_name("parameter")
+        if single is not None:
+            names.add(text(single))
+    return names

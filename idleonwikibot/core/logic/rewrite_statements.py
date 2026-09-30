@@ -12,23 +12,17 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.logic.blocks import _assignment
 from idleonwikibot.core.logic.blocks import negated as _negated
-from idleonwikibot.core.logic.rewrite_base import NodeRenderer, _indent, _unwrap
-
-#: How many arms a returned ternary ladder needs before it is written as
-#: if/elif instead of shown as one value. Two is a choice between two values
-#: and reads fine on a line; three is where the line stops being one.
-_LADDER = 3
-
-
-#: What a step does to the counter it steps. Which side the operator sits on
-#: decides the *expression's* value and not the effect, and only the effect
-#: survives when the step is a statement of its own.
-_STEPS = {"++": "+", "--": "-"}
+from idleonwikibot.core.logic.rewrite_base import _indent, _span, _unwrap
+from idleonwikibot.core.logic.rewrite_effects import (
+    _STEPS,
+    _and_operands,
+    _plain_place,
+)
+from idleonwikibot.core.logic.rewrite_returns import Returns, _writes_nothing
 
 
-class Statements(NodeRenderer):
+class Statements(Returns):
     """How each kind of statement node is printed."""
 
     def _n_statement_block(self, node: Node) -> str:
@@ -39,8 +33,14 @@ class Statements(NodeRenderer):
         condition = self._field(node, "condition")
         consequence = self._field(node, "consequence")
         alternative = self._field(node, "alternative")
-        prefix, head = self._condition(condition)
         body = _indent(self._node(consequence)) if consequence is not None else ""
+        if alternative is None and condition is not None:
+            unfolded = self._unfolded_if(_and_operands(condition), body)
+            if unfolded is not None:
+                return unfolded
+        lifted = self._lift_first(condition)
+        prefix, head = self._condition(condition)
+        prefix = lifted + prefix
         out = f"if {head}:\n{body}"
         if alternative is not None:
             inner = alternative.named_children[0] if alternative.named_children else None
@@ -162,9 +162,30 @@ class Statements(NodeRenderer):
             if self.text(name) in self._inlined:
                 continue
             if value is None:
-                out.append(f"{self._node(name)} = undefined")
-            else:
-                out.append(f"{self._node(name)} = {self._node(value)}")
+                # `var s;` assigns nothing: the compiler hoists the name, and a
+                # `var` inside a loop does not clear it on the next pass.
+                # `s = undefined` said it did.
+                if node.type == "lexical_declaration":
+                    out.append(f"{self._node(name)} = undefined")
+                continue
+            inner = _unwrap(value)
+            stored = inner
+            while stored.type == "assignment_expression":
+                right = self._field(stored, "right")
+                if right is None:
+                    break
+                stored = _unwrap(right)
+            # From what the chain stores, as for a statement: `var s = X.P = 0`
+            # lifted `X.P = 0` and left `s = X.P`, which reads as an alias of
+            # the field where the game copies a number.
+            lifted = self._lift_first(stored) if stored is not inner else self._lift_first(value)
+            shown = (
+                self._assignment_text(inner)
+                if inner.type == "assignment_expression"
+                and _span(inner) not in self._lifted
+                else self._node(value)
+            )
+            out.append(f"{lifted}{self._node(name)} = {shown}")
         return "\n".join(out)
 
     def _n_empty_statement(self, node: Node) -> str:
@@ -223,7 +244,7 @@ class Statements(NodeRenderer):
         return ", ".join(
             rendered
             for rendered in (
-                self._node(child)
+                self._element(child)
                 for child in node.named_children
                 if not self._is_dead_assignment(child)
             )
@@ -260,17 +281,13 @@ class Statements(NodeRenderer):
         if target is None or value is None:
             return None
         bound, container = self._target(target), self._node(value)
-        # The path with the binding still in it, so the tail can be taken off
-        # it rather than rebuilt from source -- the source carries the engine's
-        # `.h` and its casts, and this is the rendered spelling.
-        rendered = self._node(left)
-        prefix = f"{bound} = {container}"
-        if not rendered.startswith(prefix):
-            return None
-        tail = rendered[len(prefix) :]
+        # The binding prints as the container it binds, so the path is the
+        # container's own spelling -- the source carries the engine's `.h` and
+        # its casts, and this is the rendered one.
+        self._lifted[_span(inner)] = container
         return (
             f"{bound} = {container}\n"
-            f"{container}{tail} = {self._node(right)}"
+            f"{self._node(left)} = {self._node(right)}"
         )
 
     def _statement(self, node: Node) -> str:
@@ -309,7 +326,14 @@ class Statements(NodeRenderer):
                 and right is not None
                 and self.text(op) == "&&"
             ):
-                return f"if {self._node(left)}:\n{_indent(self._block_body(right))}"
+                folded = self._dead_guard(left)
+                if folded is not None:
+                    return folded
+                lifted = self._lift_first(left)
+                return (
+                    f"{lifted}if {self._node(left)}:"
+                    f"\n{_indent(self._block_body(right))}"
+                )
             # `a || b` in statement position is the same guard negated: the game
             # runs the right side only when the left is *false*. Handling `&&`
             # and not this prints `cache.DNSM.TotKngdSt is set or (e = ..., ...)`
@@ -322,18 +346,38 @@ class Statements(NodeRenderer):
                 and right is not None
                 and self.text(op) == "||"
             ):
+                lifted = self._lift_first(left)
                 return (
-                    f"if {_negated(self._node(left))}:"
+                    f"{lifted}if {_negated(self._node(left))}:"
                     f"\n{_indent(self._block_body(right))}"
                 )
         if node.type == "ternary_expression":
+            lifted = self._lift_first(self._field(node, "condition"))
             rendered = self._ternary_statement(node)
             if rendered is not None:
-                return rendered
+                return lifted + rendered
         stepped = self._counter_step(node)
         if stepped is not None:
             return stepped
-        return self._node(node)
+        blocks = self._call_with_blocks(node)
+        if blocks is not None:
+            return blocks
+        if node.type == "assignment_expression":
+            # From the value the whole chain stores: `a = b = v` is one
+            # statement, and only what `v` assigns on the way is lifted.
+            value, places = node, []
+            while value.type == "assignment_expression":
+                places.append(self._field(value, "left"))
+                right = self._field(value, "right")
+                if right is None:
+                    break
+                value = _unwrap(right)
+            plain = all(place is not None and _plain_place(place) for place in places)
+            lifted = self._lift_first(value) if plain else ""
+            return lifted + self._assignment_text(node)
+        if node.type == "augmented_assignment_expression":
+            return self._augmented_text(node)
+        return self._lift_first(node) + self._node(node)
 
     def _counter_step(self, node: Node) -> str | None:
         """``e++`` standing alone, as the ``e += 1`` the page's language spells.
@@ -395,122 +439,6 @@ class Statements(NodeRenderer):
         """
         return self._statement(_unwrap(node))
 
-    def _n_return_statement(self, node: Node) -> str:
-        if not node.named_children:
-            return "return"
-        child = node.named_children[0]
-        # `return (a, b, c)` runs a and b for their effects and returns c. The
-        # comma operator is the compiler welding statements onto the returned
-        # value; splitting them back out is the same lift as a sequence condition.
-        if child.type == "sequence_expression":
-            return self._returned(child)
-        if child.type == "ternary_expression" and self._unfolds(child):
-            return self._returned_branches(child)
-        return f"return {self._node(child)}"
-
-    def _branch_runs_statements(self, node: Node) -> bool:
-        """Whether either arm of a `?:` is a comma list rather than a value.
-
-        `return x ? (a, b, v) : w` is an if/else the compiler wrote inline, and
-        printing it inline puts *statements* after the word `then` -- an
-        indented block inside a bracket opened on the `return` line, which is a
-        shape a reader cannot follow at all. Measured on 1.20b: **11 rules**,
-        and it is where every surviving `cache.DNSM = cache.DNSM` lived, because
-        a statement stranded inside an expression never reaches the peephole
-        that drops one.
-        """
-        for label in ("consequence", "alternative"):
-            branch = self._field(node, label)
-            if branch is None:
-                continue
-            if _unwrap(branch).type == "sequence_expression":
-                return True
-            if branch.type == "ternary_expression" and self._branch_runs_statements(
-                branch
-            ):
-                return True
-        return False
-
-    def _unfolds(self, node: Node) -> bool:
-        """Whether a returned `?:` should be written as if/elif rather than shown.
-
-        Two reasons, and either is enough. An arm that runs statements has to
-        be unfolded whatever its length, because printing it inline puts an
-        indented block inside a bracket opened on the `return` line
-        (:meth:`_branch_runs_statements`). A ladder of three or more arms is
-        unfolded because of what it does to the line: `Minehead.Button_uHave`
-        chains 59 of them and came out as a single 2,568-character line reading
-        `if t == 0 then ... else if t == 1 then ... else if t == 2 then ...`.
-
-        Two arms are left alone. `if x then a else b` is a choice between two
-        values, it fits on a line, and unfolding it into four would be spending
-        a reader's attention to say less.
-        """
-        return self._branch_runs_statements(node) or _ladder_arms(node) >= _LADDER
-
-    def _returned_branches(self, node: Node) -> str:
-        """One `?:` whose arms run statements, as the if/else it always was.
-
-        Each arm keeps its own statements and ends in its own `return`, so the
-        value is where a reader looks for it. An arm that is itself such a `?:`
-        chains to `elif`, the way :meth:`_statement` already flattens one.
-        """
-        condition = self._field(node, "condition")
-        consequence = self._field(node, "consequence")
-        alternative = self._field(node, "alternative")
-        if condition is None or consequence is None or alternative is None:
-            return f"return {self._node(node)}"
-        out = f"if {self._node(condition)}:\n{_indent(self._returned(consequence))}"
-        # Once a ladder is being unfolded, the whole of it unfolds. Chaining
-        # only the arms that themselves qualify would open a ladder at the top
-        # and leave the remaining 58 arms inline on one line below it, which is
-        # the shape this is here to get rid of.
-        if alternative.type == "ternary_expression":
-            return out + "\nel" + self._returned_branches(alternative)
-        return out + f"\nelse:\n{_indent(self._returned(alternative))}"
-
-    def _returned(self, node: Node) -> str:
-        """What a `return` reaches: its statements, then the value.
-
-        Called for the whole returned expression and again for each arm of a
-        `?:`, which is what lets `return (a, b, x ? (c, v) : w)` come out as
-        three statements and an if/else rather than as a bracket opened on the
-        `return` line and closed six lines below it.
-        """
-        inner = _unwrap(node)
-        if inner.type == "ternary_expression" and self._unfolds(inner):
-            return self._returned_branches(inner)
-        if inner.type != "sequence_expression":
-            return f"return {self._node(inner)}"
-        *lifted, last = inner.named_children
-        prefix = "".join(
-            f"{rendered}\n"
-            for rendered in (self._statement(one) for one in lifted)
-            if rendered and not _writes_nothing(rendered)
-        )
-        return f"{prefix}{self._returned(last)}"
-
-
-
-def _ladder_arms(node: Node) -> int:
-    """How many choices this returned expression makes, wherever they sit.
-
-    Counted over the whole subtree rather than down the else side alone,
-    because the compiler nests them either way. `Holes.WellOpal_cost` is
-    `A ? (B ? 6 : C ? 60 : X) : Y` -- two arms on the else side, so an else-side
-    count says "leave it", and the ladder it is hiding renders as 190
-    characters on one line. Three choices is three choices whichever arm they
-    are written into.
-    """
-    arms = 0
-    pending = [node]
-    while pending:
-        current = pending.pop()
-        if current.type == "ternary_expression":
-            arms += 1
-        pending.extend(current.named_children)
-    return arms
-
 
 def _receiver_assignment(node: Node) -> Node | None:
     """The assignment a place is written *through*, if there is one.
@@ -528,13 +456,3 @@ def _receiver_assignment(node: Node) -> Node | None:
         return None
     inner = current.named_children[0]
     return inner if inner.type == "assignment_expression" else None
-
-def _writes_nothing(rendered: str) -> bool:
-    """Whether a rendered statement is `X = X`, which writes nothing.
-
-    One line, because it is asked in two places -- a sequence used as a value
-    and the prefix lifted out of `return (a, b, c)` -- and two spellings of "is
-    this a no-op" is one more than the number that can be right.
-    """
-    assignment = _assignment(rendered)
-    return assignment is not None and assignment[0] == assignment[1]

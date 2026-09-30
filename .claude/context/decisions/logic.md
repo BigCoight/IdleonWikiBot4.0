@@ -1082,8 +1082,8 @@ filter to keep decision 257.
   is `save.X = v`.
 - **A guard that tests an assignment of a number literal folds away.**
   `null == (r = _ = e = 0) && (r = 0)` is `r = _ = e = 0`: the value is never
-  null, so the guard never fires. `_` is printed under the rule's own name for
-  it, never as `temp`.
+  null, so the guard never fires. `_` keeps `temp`, the name the rule gives the
+  compiler's scratch register everywhere else it appears.
 
 **A column read through a field is findable by that column.** Each handler
 carries a list of the `Section[column]` pairs it reads, following an alias set

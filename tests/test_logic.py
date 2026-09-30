@@ -561,6 +561,17 @@ class TestAgainstTheRealBundle:
         result = real_decipherer.decipher("ArbitraryCode", "QuestEXP")
         assert result.formula == 'return 1 + StampBonus("QuestExp") / 100'
 
+    def test_the_default_argument_guard_is_folded(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # Printed as `if null == r = temp = e = 0:` six times; the guard never
+        # fires, so the statement is the assignment.
+        formula = real_decipherer.decipher("ArbitraryCode", "AddChatMessage").formula
+        lines = [line.strip() for line in formula.split("\n")]
+        assert not any(line.startswith("if null == r") for line in lines)
+        at = lines.index("r = 0")
+        assert lines[at : at + 3] == ["r = 0", "temp = 0", "e = 0"]
+
     def test_a_rule_reports_the_inputs_it_reads(
         self, real_decipherer: Decipherer
     ) -> None:
@@ -1174,6 +1185,62 @@ class TestAnOrChainOfEqualityTests:
             b"1 == save.T && save.U == 1 || 2 == save.T || 3 == save.T || 4 == save.T"
         )
         assert " in (" not in out
+
+
+class TestAStatementTheCompilerFoldedIntoAnExpression:
+    """Statements the minifier wrote inside a value, printed as statements.
+
+    Printed inline they gave lines that are not valid -- `if null == r = temp =
+    e = 0:` -- or that put a statement inside a test. Each shape here is from the
+    bundle.
+    """
+
+    def test_the_dead_default_argument_guard_folds_to_its_assignment(self) -> None:
+        # `ArbitraryCode.AddChatMessage`, six times. A number is never null, so
+        # the guard never fires and the statement is the assignment.
+        assert rewrite_body(b"null==(r=_=o=0)&&(r=0);") == "r = _ = o = 0"
+
+    def test_statements_folded_into_a_condition_unfold(self) -> None:
+        # `_event_007sec`: `if (A && (s1, s2, B)) body` is `if A: s1; s2; if B`.
+        assert rewrite_body(b"if(t<1&&(s.x=0,s.y=1,s.z>2))q.w=1;") == (
+            "if t < 1:\n    s.x = 0\n    s.y = 1\n    if s.z > 2:\n        q.w = 1"
+        )
+
+    def test_an_assignment_that_runs_first_is_lifted(self) -> None:
+        # `_event_Quests`: the `108` in front reads nothing `s` could change.
+        assert rewrite_body(b"if(108+(s=o++)<=109||q.x)q.w=1;") == (
+            "s = o\no += 1\nif (108 + s <= 109 or q.x):\n    q.w = 1"
+        )
+
+    def test_an_assignment_that_may_not_run_keeps_its_brackets(self) -> None:
+        assert rewrite_body(b"if(q.x||(s=q.y)>2)q.w=1;") == (
+            "if (q.x or (s = q.y) > 2):\n    q.w = 1"
+        )
+
+    def test_a_returned_assignment_is_made_then_returned(self) -> None:
+        # `AFKcode.Cauldron`.
+        assert rewrite_body(b"return q.x=q.x+t;") == "q.x = q.x + t\nreturn q.x"
+
+    def test_a_callback_is_a_block_under_its_call(self) -> None:
+        # `_event_KILL`.
+        assert rewrite_body(
+            b"var r=this;c.runLater(700,function(o){r.actor.growTo(2)},this.actor);"
+        ) == "c.runLater(700, this.actor):\n    this.actor.growTo(2)"
+
+    def test_a_callback_parameter_is_not_the_temporary_of_the_same_letter(self) -> None:
+        body = rewrite_body(b"var o=q.x;c.runLater(9,function(o){o.stop()});q.y=o;")
+        assert "o.stop()" in body
+        assert "given o" in body
+
+    def test_an_engine_alias_write_is_a_save_write(self) -> None:
+        assert (
+            rewrite_body(b"var n=a.engine;n.gameAttributes.h.DummyNumber4=5;")
+            == "save.DummyNumber4 = 5"
+        )
+
+    def test_a_var_with_no_value_assigns_nothing(self) -> None:
+        # A `var` inside a loop does not clear the name on the next pass.
+        assert rewrite_body(b"var s;q.x=1;") == "q.x = 1"
 
 
 class TestAnAssignmentUsedAsAReceiver:

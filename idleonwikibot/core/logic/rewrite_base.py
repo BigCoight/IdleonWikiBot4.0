@@ -143,6 +143,13 @@ class NodeRenderer:
         #: rule by :meth:`Rewriter.rewrite`, because a name belongs to one rule
         #: -- `t` is the atom in one branch and something else in the next.
         self.inputs: dict[str, str] = {}
+        #: Assignments a statement has already printed on a line of its own,
+        #: by their span in the bundle, to the target each now prints as. See
+        #: :meth:`Statements._lift_first`.
+        self._lifted: dict[tuple[int, int], str] = {}
+        #: Functions passed to a call being printed as a block under it, by
+        #: span. Each prints as nothing inside the call's own argument list.
+        self._block_arguments: set[tuple[int, int]] = set()
 
     def text(self, node: Node) -> str:
         return self.source[node.start_byte : node.end_byte].decode("utf-8", "replace")
@@ -169,6 +176,17 @@ class NodeRenderer:
         the plain rendering it falls back to.
         """
         return self._node(node)
+
+    def _assignment_text(self, node: Node) -> str:
+        """`a = b = v` as one chain, however deep the compiler nested it."""
+        left = self._field(node, "left")
+        right = self._field(node, "right")
+        if left is None or right is None:
+            return " ".join(self.text(node).split())
+        inner = _unwrap(right)
+        if inner.type == "assignment_expression" and _span(inner) not in self._lifted:
+            return f"{self._target(left)} = {self._assignment_text(inner)}"
+        return f"{self._target(left)} = {self._node(right)}"
 
     def _engine_class(self, node: Node | None) -> str | None:
         """The fully qualified engine class this receiver is, or None."""
@@ -218,7 +236,10 @@ def _is_atomic(text: str) -> bool:
 
 _OPERATORS = frozenset(
     {"+", "-", "*", "/", "%", "==", "!=", "<", ">", "<=", ">=",
-     "&&", "||", "and", "or", "in", "not", "if", "then", "else"}
+     "&&", "||", "and", "or", "in", "not", "if", "then", "else",
+     # An assignment is never a whole value on its own: bracketed, it reads as
+     # one; bare, `A and x = v` reads as a comparison followed by a write.
+     "=", "+=", "-=", "*=", "/="}
 )
 
 #: How a comparison flips when its literal operand is moved to the right. `a < b`
@@ -294,3 +315,8 @@ def plain_number(text: str) -> str:
     if "." in rendered:
         rendered = rendered.rstrip("0").rstrip(".")
     return rendered or text
+
+
+def _span(node: Node) -> tuple[int, int]:
+    """Where a node is in the bundle, which is what identifies it across passes."""
+    return (node.start_byte, node.end_byte)
