@@ -13,10 +13,12 @@ import pytest
 from idleonwikibot.core.extract.enemy_rules import (
     _code_drops,
     _crystal,
+    _damage,
     _ninja_hats,
     _player_scaled,
 )
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.models.enemy.enemy_rules import DamageRule
 from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.version import Version
@@ -72,6 +74,26 @@ MEETING = (
     'a.engine.getGameAttribute("NPCdialogue").h.Bandit_Bob=2,'
     'q._customBlock_DropSomething("CardsB14",10,0,0,0,1,0,204,1)}),null):0}'
 )
+
+
+REDUX = 'c.asNumber(a.engine.getGameAttribute("DNSM").h.MonsterDmgRedux'
+DAMAGE = (
+    'q._customBlock_MonsterDamage=function(e){var t=a.engine.getGameAttribute("DNSM"),'
+    'i=x._customBlock_TotalStats("Defence");t.h.MonsterDmgRedux2=i,t=a.engine.getGameAttribute("DNSM"),'
+    f"i=e-2.5*Math.pow({REDUX}2),.8);var n=Math.pow({REDUX}2),1.5)/100,s={REDUX}2);"
+    "return t.h.MonsterDmgRedux=i/Math.max(1+s/Math.max(e,1)*n,1),"
+    f'.5>{REDUX})&&(a.engine.getGameAttribute("DNSM").h.MonsterDmgRedux=0),0}}'
+)
+
+
+def test_the_damage_rule_is_read_and_solves_for_no_damage() -> None:
+    record = _damage(DAMAGE)
+    assert record == {"defence_times": 2.5, "defence_power": 0.8, "scale_power": 1.5, "scale_divide": 100.0,
+                      "zero_below": 0.5}
+    rule = DamageRule(**record)
+    # Baby Troll: 80,000 attack. A monster that does not attack needs no defence.
+    assert (rule.defence_for_no_damage(80000), rule.defence_for_no_damage(0)) == (63171.25, 0.0)
+    assert rule.damage(80000, 63171.25) < 0.5 <= rule.damage(80000, 63171.24)
 
 
 def test_the_crystal_copies_its_spawner_at_the_game_s_multipliers() -> None:

@@ -32,8 +32,9 @@ def test_frog_is_the_game_s_answer_row_for_row(page: dict[str, Any]) -> None:
         0.0, 120.0, 1.0, 4.0, 10.0, 16.0)
     assert (frog["area"], frog["alsoAreas"][0], frog["world"]) == ("Froggy Fields", "Dewdrop Colosseum",
                                                                     "Blunder Hills")
+    # No attack, so no defence is needed: the game's damage is below its 0.5 floor at once.
     assert (frog["prev"], frog["next"], frog["weakness"], frog["defence0"]) == (
-        "Red Mushroom", "Bored Bean", "Grass", 0.22)
+        "Red Mushroom", "Bored Bean", "Grass", 0.0)
     ketchup = next(one for one in frog["drops"] if one.get("name") == "Ketchup Bottle")
     assert ketchup["gate"] == {"npc": "Picnic Stowaway", "quest": "Beating Up Frogs for some Sauce"}
     assert frog["drops"][-1] == {"kind": "SubTable", "chance": 0.0038, "table": "DropTable1", "rolls": 1.0}

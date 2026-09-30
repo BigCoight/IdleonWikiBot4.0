@@ -1,6 +1,13 @@
 """What the game's code decides about a monster that its tables do not say.
 
-Four rules, each read where the engine applies it:
+Five rules, each read where the engine applies it:
+
+**Damage** (``MonsterDamage``). A monster with attack ``A`` hitting a player
+with defence ``D`` deals::
+
+    (A - defence_times * D ** defence_power) / max(1 + D / max(A, 1) * D ** scale_power / scale_divide, 1)
+
+and nothing at all below ``zero_below``; the rest is rounded up.
 
 **Crystals** (``MonsterKill``). A crystal spawned on map ``M`` is
 ``"Crystal" + ⌊M / per_world⌋``, and its definition is rewritten from the monster
@@ -138,14 +145,35 @@ def _code_drops(text: str) -> list[dict[str, Any]]:
     return drops
 
 
+def _damage(text: str) -> dict[str, float]:
+    start = text.find("q._customBlock_MonsterDamage=function(e)")
+    if start < 0:
+        raise FactNotFound("damage: no MonsterDamage")
+    body = text[start:start + 1500]
+    redux = r'c\.asNumber\(a\.engine\.getGameAttribute\("DNSM"\)\.h\.MonsterDmgRedux2\)'
+    shape = re.search(
+        r"i=e-" + NUMBER + r"\*Math\.pow\(" + redux + "," + NUMBER + r"\);var n=Math\.pow\(" + redux + ","
+        + NUMBER + r"\)/" + NUMBER + r",s=" + redux + r";return t\.h\.MonsterDmgRedux=i/Math\.max\(1\+s/Math\.max\(e,1\)\*n,1\)",
+        body,
+    )
+    floor = re.search(NUMBER + r'>c\.asNumber\(a\.engine\.getGameAttribute\("DNSM"\)\.h\.MonsterDmgRedux\)&&'
+                      r'\(a\.engine\.getGameAttribute\("DNSM"\)\.h\.MonsterDmgRedux=0\)', body)
+    if shape is None or floor is None:
+        raise FactNotFound("damage: MonsterDamage is not the shape it was")
+    times, power, scale, divide = shape.groups()
+    return {"defence_times": float(times), "defence_power": float(power), "scale_power": float(scale),
+            "scale_divide": float(divide), "zero_below": float(floor.group(1))}
+
+
 def read_enemy_rules(root: Node, source: bytes) -> Record:
-    """The four rules above.
+    """The five rules above.
 
     Raises:
         FactNotFound: If any rule is missing or not the shape above.
     """
     text = text_of(root, source)
     return {
+        "damage": _damage(text),
         "crystal": _crystal(text),
         "player_scaled": _player_scaled(text),
         "ninja_hats": _ninja_hats(text),
@@ -156,6 +184,6 @@ def read_enemy_rules(root: Node, source: bytes) -> Record:
 ENEMY_RULES = Fact(
     name="enemy_rules",
     block=None,
-    about="crystal and player-scaled monster stats, the ninja-hat drops, and drops handed over by code",
+    about="the damage a monster deals, crystal and player-scaled monster stats, the ninja-hat drops, and drops handed over by code",
     read=read_enemy_rules,
 )

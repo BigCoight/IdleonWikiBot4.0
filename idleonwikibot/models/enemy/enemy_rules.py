@@ -8,6 +8,46 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.types import Numeric
 
 
+class DamageRule(Model):
+    """The damage a monster with attack ``A`` deals a player with defence ``D``::
+
+        (A - defence_times * D ** defence_power) / max(1 + D / max(A, 1) * D ** scale_power / scale_divide, 1)
+
+    and none below ``zero_below``.
+    """
+
+    defence_times: Numeric
+    defence_power: Numeric
+    scale_power: Numeric
+    scale_divide: Numeric
+    zero_below: Numeric
+
+    def damage(self, attack: float, defence: float) -> float:
+        """The damage before rounding and before the player's own bonuses."""
+        raw = attack - float(self.defence_times) * defence ** float(self.defence_power)
+        spread = 1 + defence / max(attack, 1) * defence ** float(self.scale_power) / float(self.scale_divide)
+        return raw / max(spread, 1)
+
+    def defence_for_no_damage(self, attack: float) -> float:
+        """The least defence at which the monster's hit does nothing, to two places.
+
+        The damage falls as defence rises, and is below zero once
+        ``defence_times * D ** defence_power`` passes the attack, so the answer
+        lies between 0 and that point and is found by halving.
+        """
+        zero = float(self.zero_below)
+        if self.damage(attack, 0.0) < zero:
+            return 0.0
+        low, high = 0.0, (attack / float(self.defence_times)) ** (1 / float(self.defence_power))
+        for _ in range(200):
+            middle = (low + high) / 2
+            if self.damage(attack, middle) < zero:
+                high = middle
+            else:
+                low = middle
+        return round(high, 2)
+
+
 class CrystalRule(Model):
     """A crystal's stats, copied from the monster that spawned it.
 
@@ -99,8 +139,9 @@ class CodeDrop(Model):
 
 
 class EnemyRules(Model):
-    """The four rules ``core.extract.enemy_rules`` reads."""
+    """The five rules ``core.extract.enemy_rules`` reads."""
 
+    damage: DamageRule
     crystal: CrystalRule
     player_scaled: PlayerScaledRule
     ninja_hats: NinjaHatRule

@@ -5,7 +5,9 @@ internal id, and the shared drop tables once each:
 
 - **Stats** (`EnemyRepo`): attack, health, defence, speed, EXP, respawn; the
   accuracy it takes to hit it 5% and 100% of the time, and its Weakness, both
-  by the game's rules (`TempestDropsRepo`, `WindwalkerRulesRepo`).
+  by the game's rules (`TempestDropsRepo`, `WindwalkerRulesRepo`); and the
+  defence at which its hit does nothing, by the game's damage rule
+  (`EnemyRulesRepo`).
 - **Scaled**: ``crystal`` or ``player`` where the game rewrites the stats when
   it spawns the monster (`EnemyRulesRepo`); the numbers are then the base.
 - **Places**: the first map the game names the monster the AFK target of is
@@ -38,7 +40,6 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki import drops as drop_rows
-from idleonwikibot.core.wiki.enemy import defence_for_no_damage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.enemy.drop import Drop
@@ -196,6 +197,7 @@ def _code_drops(rules: EnemyRules | None, source: Source) -> dict[str, list[dict
 
 def _stats(attack: float, health: float, defence: float, exp: float, source: Source) -> dict[str, Any]:
     tempest = source.repo(TempestDropsRepo).get("tempest")
+    rules = source.repo(EnemyRulesRepo).rules()
     return {
         "attack": attack,
         "health": health,
@@ -205,7 +207,7 @@ def _stats(attack: float, health: float, defence: float, exp: float, source: Sou
             [defence / float(tempest.accuracy_low_divide), defence * float(tempest.accuracy_high_times)]
             if tempest is not None else None
         ),
-        "defence0": defence_for_no_damage(int(attack)),
+        "defence0": rules.damage.defence_for_no_damage(attack) if rules is not None else None,
     }
 
 
