@@ -631,17 +631,22 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `MineheadOpponentRepo` is keyed by position because a name is not
     # unique: `Brainhead` is opponents 20 and 21.
     #
+    # `JellyCellRepo`, `JellyFeverRepo` and `JellyObstructionRepo` are keyed
+    # by the index the game's lists share, so a changed row would be headed
+    # `3` rather than `Organelle`.
+    #
     # `MonumentRepo`, `WorshipTrialRepo` and the repositories read from several
-    # entries of one ragged list (`JellyObstructionRepo`, `ResearchMagnifierRepo`,
-    # `BubbaCharismaRepo`, `BubbaMegafleshRepo`, `SpelunkingToolRepo`) are keyed
-    # by the index the game reads them at, and each carries the name a player
-    # knows the row by.
+    # entries of one ragged list (`ResearchMagnifierRepo`, `BubbaCharismaRepo`,
+    # `BubbaMegafleshRepo`, `SpelunkingToolRepo`) are keyed by the index the
+    # game reads them at, and each carries the name a player knows the row by.
     assert declared == [
         "AlchemyBubbleRepo",
         "BubbaCharismaRepo",
         "BubbaMegafleshRepo",
         "EquinoxUpgradeRepo",
         "HarpNoteRepo",
+        "JellyCellRepo",
+        "JellyFeverRepo",
         "JellyObstructionRepo",
         "MapRepo",
         "MineheadOpponentRepo",

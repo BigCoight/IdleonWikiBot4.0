@@ -1226,6 +1226,33 @@ marked = 2
 reason = "what the reef upgrade grants"
 
 [[field]]
+repository = "JellyCellRepo"
+path = "special"
+verdict = "Effect"
+shape = "prose"
+rows = 3
+marked = 1
+reason = "what the cell does besides attacking; the Organelle's `{` is its neighbour speed"
+
+[[field]]
+repository = "JellyFeverRepo"
+path = "effect[]"
+verdict = "Effect"
+shape = "prose"
+rows = 13
+marked = 1
+reason = "one screen line of the fever's bonus each, read joined; the first fever's `{` is filled with nothing"
+
+[[field]]
+repository = "JellyObstructionRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 72
+marked = 60
+reason = "what removing the obstruction grants for the rest of the game; eight say Nothing_yet..."
+
+[[field]]
 repository = "JellyUpgradeRepo"
 path = "description"
 verdict = "Effect"
@@ -2073,15 +2100,6 @@ shape = "prose"
 rows = 8
 marked = 0
 reason = "a villager's name and what levelling them does, with the screen's instructions; counted on 1.22"
-
-[[field]]
-repository = "JellyObstructionRepo"
-path = "description"
-verdict = "Effect"
-shape = "prose"
-rows = 72
-marked = 60
-reason = "what clearing the obstruction gives, `{` filled by `bonus`; counted on 1.22"
 
 [[field]]
 repository = "MonumentRepo"

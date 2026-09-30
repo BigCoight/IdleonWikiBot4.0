@@ -110,7 +110,6 @@ the number of values in that entry.
 - `Research[15]` w32. Same width (w32) as `[10 = MineheadID]` -- the same kind of table?
 - `Research[16]` w32. Same width (w32) as `[10 = MineheadID]` -- the same kind of table?
 - `Research[19]` w32. Same width (w32) as `[10 = MineheadID]` -- the same kind of table?
-- `Research[46]` w72. Same width (w72) as `[47 = RoG_BonusQTY]` -- the same kind of table?
 - `RiftStuff[0]` w16. Same width (w16) as `[5 = RiftCompleted]` -- the same kind of table?
 - `RiftStuff[1]` w65
 - `Spelunky[16]` w12. Same width (w12) as `[17 = ElixirEffectQTY]` -- the same kind of table?
@@ -333,7 +332,7 @@ A sentence on where that choice is made would settle every map at once:
 
 ## 9. What is in these entries that nothing reads?
 
-**65** entries across **8** ragged sections that no
+**60** entries across **8** ragged sections that no
 formula reads and that hold only numbers, so there is nothing to go on but
 the numbers themselves. They are printed below. A ladder of costs, a run of
 levels, a list of ids into another table -- any of those would be an answer.
@@ -384,13 +383,8 @@ levels, a list of ids into another table -- any of those would be an answer.
 - `[7]` w12: 0, 2, 3, 4, 4, 5, 6, 6, 6, 7, 10, 11
 - `[24]` w50: 0, 12, 5, 8, 22, 27, 18, 1, 17, 24, 19, 25, 13, 16, 26, 7, …
 
-### `RANDOlist` -- 6 entries
+### `RANDOlist` -- 1 entry
 
-- `[88]` w74: 6, 7, 5, 6, 6, 3, 10, 15, 8, 5, 7, 6, 6, 0, 9, 0, …
-- `[89]` w74: 7, 6, 4, -1, 9, 4, 3, 5, 6, 9, 5, 1, 7, 0, 2, 0, …
-- `[94]` w10: 42, 318, 497, 79, 146, 362, 43, 536, 165, 35
-- `[95]` w26: 30, 185, 237, 346, 238, 414, 398, 412, 178, 660, 879, 889, 731, 867, 724, 500, …
-- `[96]` w26: 113, 208, 113, 89, 23, 191, 229, 212, 172, 64, 119, 88, 185, 22, 155, 145, …
 - `[97]` w9: 9999999, 172800, 86400, 57600, 43200, 28800, 14400, 7200, 3600
 
 ### `RandoListo2` -- 1 entry
@@ -438,7 +432,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**44** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**43** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -479,14 +473,6 @@ Why this one is written out rather than found: the same shape as the GuildBonuse
 These four tables are stored the other way up from the rest: the table is a list of purposes and each purpose is a whole list of sentences, so `NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their descriptions. Six of the twenty purposes that carry a substitution mark are identified from the rule that reads them -- `NinjaInfo[38]` is read by `VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by `KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by `LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. Seven more are identified from the screens that draw them: `Research[4]` is the research shapes' effects, `Research[24]` the stickers', `Spelunky[23]` the Dancing Coral's, `Spelunky[25]` the Coral Kid's upgrades, `Spelunky[27]` and `Spelunky[30]` the Clamworks upgrades and promotions, and `Spelunky[40]` Bubba's gifts. The eight listed here are read by no rule and were matched to no screen.
 
 Why this one is written out rather than found: an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking.
-
-### What does each of Research 45, 46, 48, 49 and 51 hold, and what in the Jelly Operation reads it?
-
-*About `Research`.*
-
-All five arrived with the Jelly Operation, and no rule anywhere in the game reads them. Their neighbours are read: `Research[44]` is the order the `JellyUPG` upgrades are bought in (`CanWeBuyUpg`, `UpgCost`), `Research[47]` the 72 values `RoG_BonusQTY` returns, and `Research[50]` the 40 slot regions `SlotUnlocked` opens, each a start, a width and a height on a grid 18 wide. `[45]` holds 72 names, `Longbone`, `Jawbone`, `Spine` through `Eloquent_Rapier` and `Centurion_Helmet`. `[46]` holds 72 bonus sentences, the first `}x_multiplier_to_Research_EXP_gain_@_Also,_+2_Jelly_Operator_slots!`; that is the same count as `[47]`'s values, which by itself does not say they belong together. `[48]` holds 9 single characters. `[49]` holds 9 lists of offsets -- `0`, `0,1`, `0,18,36`, `0,1,-1,18,-18`, `0,1,18,19`, `0`, a 4 by 4 block, a 13-cell diamond and `0` -- which, read against the grid 18 wide, look like the cells a unit covers. `[51]` holds 9 triples: `0,0,15`, `1,0,13`, `0,2,13`, `0,0,20`, `1,1,15`, `0,0,15`, `3,3,60`, `0,0,40`, `0,0,0`. Nine is the number of cells `MainAtkCD` and `MainAtkDMG` list values for.
-
-Why this one is written out rather than found: an entry is normally named from the rule that reads it, and no rule reads these. The entries holding only numbers are asked about on their own; these hold names, sentences, single characters and comma-joined lists, so nothing asks about them unless it is written here.
 
 ### What takes the Clown off GrasslandaTown, given that nothing on the map does?
 
@@ -760,14 +746,6 @@ The entry is read in threes: `41, 6, PeanutG, 12, 292, ButterBar, ...`. `Ninja("
 
 Why this one is written out rather than found: no rule reads the two numbers, so nothing names them.
 
-### What do the three numbers of each Jelly operation slot unlock in Research entry 50 mean?
-
-*About `Research[50]`.*
-
-Each value is three numbers split on commas (`0,5,1`, `5,4,1`, `9,4,1`, `13,3,1`). `JellyOperation("SlotUnlocked")` loops the second number and the third, pushing slot numbers, for each unlock the save holds.
-
-Why this one is written out rather than found: the loop builds slot numbers from the three values and no rule names what each one is.
-
 ### What do the Breeding genes listed in RANDOlist entry 76 have in common?
 
 *About `RANDOlist[76]`.*
@@ -791,3 +769,11 @@ Why this one is written out rather than found: the roll's trigger is a condition
 `RANDOlist[104]` is 78 monsters in world order; killing the one at the position `OptionsListAccount[336]` holds advances it, beside achievement 239. `NinjaInfo[30]` is ten bosses (`slimeB, poopBig, babayaga, babaHour`) that the `OverkillQTY` rule of the workbench tests a kill against.
 
 Why this one is written out rather than found: both lists are tested against a monster, and what the test grants is held in save values nothing names.
+
+### Should Cell Metabolism boost Cell DMG for every 10 combined Cell LVs, as its text and its total say, or for every 100, as the damage rule applies it?
+
+*About `JellyUPG`.*
+
+Row 32 of `JellyUPG`, Cell_Metabolism, reads `Boost_the_DMG_of_all_cells_by_+{%_for_every_10_combined_LVs_of_all_Cells!_@_Total_bonus:_+$%_all_Cell_DMG`, and the upgrade screen fills its `$` with `UpgradeQTY(32) * floor(CellLV_tot / 10)`. `CellDMG`, which the cells' damage is multiplied by, applies it as `1 + UpgradeQTY(32) * floor(CellLV_tot / 100) / 100`: one step per 100 combined levels, so the damage is a tenth of what the screen's total shows.
+
+Why this one is written out rather than found: the text and the rule disagree, and which one is meant is a design question the bundle cannot settle.

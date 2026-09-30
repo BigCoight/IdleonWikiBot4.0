@@ -1,0 +1,169 @@
+# Which event editions are drawn from the game, from which build, and how the
+# wiki shows the account prizes an event minigame pays.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
+# NOTHING IN THE GAME DATES AN EDITION. Every event's code sits at one site per
+# kind (the box's open branch, the minigame's prize chain, the shop lineup),
+# and the next edition rewrites that site in place. A build therefore holds the
+# edition it ran, and an older edition is read from the archived build that
+# shipped it -- never from the current one, whose prices and odds are another
+# edition's. `Module:Events/data.json` holds one entry per [[edition]] below,
+# each read from its own `build`.
+#
+#   event      the hub's title under `Events/`, exactly as the wiki writes it.
+#   year       the edition's year; with `event` it names the subpage
+#              (`Events/Cropfall/2026`).
+#   build      the archive's label of the build the edition is read from: the
+#              last archived build of a version released on or before the
+#              edition's end. It must be extracted, facts included.
+#   minigame   true to publish the live minigame's prize tiers and odds.
+#   shop       true to publish the shop lineup at this build's prices.
+#   boxes      item ids of the boxes whose loot is published, each read from
+#              the code that opens it in this build.
+#   uses       item ids of items whose own use rolls, published from this
+#              build's inventory code (the Skeleton Key).
+#   why        the evidence for `build`: the edition's dates and the builds
+#              that hold its state. An entry without one is refused.
+#
+# ADDING AN EDITION: extract its build (`extract --version <label>`), add an
+# entry, and regenerate `Module:Events/data.json`. The entries already here
+# never change with a new build.
+#
+# [[currency]] maps an account slot a prize tier raises to what the page shows.
+# `name` is the game's own word for it, `evidence` quotes where the game says
+# so; `icon` is the wiki's file (without `File:`), `item` the wiki's item page
+# where one exists, and `link` the page the icon links to otherwise.
+
+[[edition]]
+event = "Summer Break"
+year = 2025
+build = "1.00"
+minigame = true
+shop = false
+boxes = []
+uses = []
+why = """Ran 2025-06-07 to 06-26; the build's event status ends 2025-06-26 08:01:01 \
+UTC under server key `SummerFRlessgo`. 1.00 is the oldest archived build and \
+postdates the edition, so only the Buried Treasure odds and prizes, absent from \
+the wiki, are drawn; the rest of the edition is the wiki's text."""
+
+[[edition]]
+event = "Cropfall"
+year = 2025
+build = "1.02"
+minigame = true
+shop = true
+boxes = ["Quest109"]
+uses = []
+why = """Ran 2025-11-09 to 11-24; server key `WeeklyDealz`, end 2025-11-24 \
+07:59:57 UTC. Its state is in 1.00e to 1.03c; 1.02 is the last build of a \
+version released before the end."""
+
+[[edition]]
+event = "Giftmas"
+year = 2025
+build = "1.04c"
+minigame = true
+shop = true
+boxes = ["Quest113"]
+uses = []
+why = """Ran 2025-12-08 to 12-31; server key `SummerSummer`, end 2025-12-31 \
+14:47:51 UTC. Its state is in 1.04 to 1.05a."""
+
+[[edition]]
+event = "Valenslimes Day"
+year = 2026
+build = "1.07"
+minigame = true
+shop = true
+boxes = ["Quest40"]
+uses = []
+why = """Ran 2026-02-26 to 03-09; server key `LovelyDovey`, end 2026-03-09 17:00 \
+UTC. Its state is in 1.06 to 1.08."""
+
+[[edition]]
+event = "Goldrush"
+year = 2026
+build = "1.09a"
+minigame = true
+shop = true
+boxes = ["Quest117"]
+uses = []
+why = """Ran 2026-03-17 to 03-27; server key `NowayyyYes`, end 2026-03-27 07:00 \
+UTC. Its state is in 1.09 to 1.12a."""
+
+[[edition]]
+event = "Anniversary"
+year = 2026
+build = "1.14a"
+minigame = true
+shop = true
+boxes = ["Quest85"]
+uses = []
+why = """The 5th anniversary, ran 2026-04-17 to 05-04; server key `EventioG`, end \
+2026-05-04 07:00 UTC. Its state is in 1.13 to 1.18c."""
+
+[[edition]]
+event = "Summer Break"
+year = 2026
+build = "1.19b"
+minigame = true
+shop = true
+boxes = ["Quest49", "Quest88"]
+uses = ["Quest120"]
+why = """Ran 2026-06-21 to 07-08; server key `SummerFunner`, end 2026-07-08 \
+19:00 UTC. Its state is in 1.19 to 1.20b; the Skeleton Key (`Quest120`) is \
+first opened in 1.19."""
+
+[[edition]]
+event = "Cropfall"
+year = 2026
+build = "1.22"
+minigame = true
+shop = true
+boxes = ["Quest109"]
+uses = []
+why = """Ran 2026-08-26 to 09-21; server key `CropFun`, end 2026-09-21 07:00 UTC. \
+Its state is in 1.20c to 1.22."""
+
+[[currency]]
+slot = 310
+name = "Event Points"
+icon = "Event Point"
+item = "Event Point"
+evidence = """`Get_Event_Points_by_playing_High_Low!` and \
+`Unspent_Event_Points_stay_for_next_event!` on the event screen (1.22)."""
+
+[[currency]]
+slot = 324
+name = "Cosmic Balls"
+icon = "Cosmic Ball"
+link = "Arcade"
+evidence = """The Skeleton Key raises the slot by one with \
+`You_got_a_Cosmic_Ball!_Check_it_in_Arcade_Shop` (1.22)."""
+
+[[currency]]
+slot = 75
+name = "Gold Balls"
+icon = "Arcade Gold Ball"
+link = "Arcade"
+evidence = """The Skeleton Key raises the slot with \
+`You_got_..._Gold_Balls_for_the_Arcade!` (1.22)."""
+
+[[currency]]
+slot = 74
+name = "Arcade Balls"
+icon = "Smol Arcade Balls"
+link = "Arcade"
+evidence = """`Arcade_SecPerBall` times the slot's refill; the game's text names \
+them `Arcade_Balls`. The wiki writes them as Arcade Balls on the Idle Skilling \
+Crossover page."""
+
+[[currency]]
+slot = 383
+name = "Prisma Bubbles"
+icon = "Prisma Bubble"
+link = "Prisma Bubble"
+evidence = """The Daily Dig raises the slot with \
+`The_treasure_was_Prisma_Bubbles_for_Alchemy!` (1.22)."""

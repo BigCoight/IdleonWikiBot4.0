@@ -1,0 +1,322 @@
+{{MessageBox
+| label = HELP
+| class = info
+| title = Adding a note
+| content = A note is your own text on one row of a table that the bot draws from game data. It can be a link, a remark, a picture or a clearer wording. The row belongs to the bot. The note belongs to you. The bot never writes it.
+}}
+
+'''Pages:''' [[Help:Bot Data|Overview]], '''Notes''', [[Help:Bot Data/Sources|Sources]], [[Help:Bot Data/Tables|Tables and numbers]]
+
+== Before you write a note ==
+* A note adds to a row or replaces its wording. It cannot add a row. If the game does not list a purchase, talent or quest, there is no row to attach a note to.
+* If a row needs no note, do not write one.
+* Write the row's name as the game spells it. Keep the apostrophes. The tables match on that name.
+* A <code>|</code> inside a link such as <code><nowiki>[[Page|label]]</nowiki></code> is fine. Links and templates are kept whole.
+* A note is wikitext. Links, italics and <code><nowiki>{{Tooltip|...}}</nowiki></code> all work.
+* A template call inside a note keeps its own pipes. Write <code><nowiki>display=Req{{Tooltip|text|*}}</nowiki></code>. Do not write <code><nowiki>{{Tooltip{{!}}text{{!}}*}}</nowiki></code>. That is read as one template name, no call is made, and the text and <code><nowiki>|*}}</nowiki></code> print on the page.
+* Do not use a note to fix a wrong number. See [[Help:Bot Data#A value looks wrong|A value looks wrong]].
+
+== The three kinds of note ==
+The kinds differ in where the call goes and when the change shows.
+
+{| class="wikitable"
+! Kind !! Where the call goes !! Stored? !! When it shows
+|-
+| '''On the thing's own page.''' [[Template:NPCNote]] and [[Template:QuestNote]] || On the NPC's article || Yes, in a Cargo table || After you save the page and it is parsed again. Save, then purge.
+|-
+| '''On a notes page, stored.''' [[Template:CompanionNote]], [[Template:GemShopNote]], [[Template:TalentNote]], [[Template:TomeNote]] and [[Template:SpelunkingNote]] || On the one notes page for the subject || Yes, in a Cargo table || After you save the notes page and the article is parsed again. Save, then purge.
+|-
+| '''On a notes page, read from the page.''' [[Template:TableNote]], [[Template:SailingNote]], [[Template:SkillMasteryNote]], [[Template:TasksNote]] and [[Template:CavernsNote]] || On the one notes page for the subject || No || When you save the notes page. Every page that draws the row is redrawn. Purge a page that still shows the old text.
+|}
+
+[[Help:Bot Data#Why a change does not show yet|The overview]] explains why a change can wait.
+
+== Notes on the thing's own page ==
+Write these on the NPC's article, next to the NPC's quests. The examples are shown as code. Do not copy a call onto a page that is not the NPC's own page.
+
+=== {{tl|NPCNote}} ===
+This writes a paragraph about the NPC. The paragraph is shown under the NPC's box, where the call sits. It is also stored.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>note</code> || The text. It is wikitext, so links work.
+|-
+| <code>npc</code> || The NPC, if the call is not on that NPC's own page. The default is the page name.
+|-
+| <code>world</code>, <code>location</code>, <code>type</code> || These correct the world, the map location or the NPC type that the bot publishes. The type is <code>Secret</code>, <code>Event</code> or <code>PC</code>. They are stored but not shown yet. The NPC's box shows only the bot's values. A wrong world or area is fixed in the bot.
+|}
+
+This is a real call from the page of [[Bill Brr]].
+<pre>{{NPCNote|note=[[Bill Brr]] is located in the [[Worlds#Overpass of Sound|Overpass of Sound]].}}</pre>
+
+=== {{tl|QuestNote}} ===
+This attaches a note to one quest of an NPC. The call draws nothing. The NPC's quest table shows the note in its Notes column. The call can sit anywhere on the page.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || Required. The quest's number on this page, counting from one. It is the number the quest table shows.
+|-
+| <code>note</code> || The text. It is shown in the quest's Notes column.
+|-
+| <code>npc</code> || The NPC, if the call is not on that NPC's own page. The default is the page name.
+|}
+
+The number is a position. If a game update adds a quest in the middle of an NPC's list, the notes after it point at the wrong quests. Check the notes after an update that adds quests.
+
+This is a real call from the page of [[Bill Brr]]. It is for the first quest.
+<pre>{{QuestNote|1|note=This is easily done in [[Worship]] where your character attacks all do only 1 damage.}}</pre>
+
+== Notes on a notes page, stored ==
+Each subject has one notes page. The index at the end of this page lists them. Add a line inside the table on that page, before the closing <code><nowiki>|}</nowiki></code>. Each call writes one row of the table and stores it. A call outside the table gives stray pipe marks.
+
+{| class="wikitable"
+! Template !! Notes page !! Parameters !! Shown in
+|-
+| {{tl|CompanionNote}}
+| [[Data:Companion notes]]
+| <code>1</code> The companion's name. Required.<br><code>note</code> A remark under the effect.<br><code>source</code> Where it is obtained.<br><code>image</code> A different file.<br><code>colour</code> The row colour. Use it only for a companion the game gives no rarity band. Values are <code>Blue</code>, <code>Yellow</code>, <code>Purple</code>, <code>Green</code> or a CSS colour.<br><code>hasUpgrade</code>, <code>inPetMart</code>, <code>petMartPrice</code> The upgrade and Pet Mart columns.<br><code>page</code> Limits the note to one page.
+| The companion tables on [[Pets]]
+|-
+| {{tl|GemShopNote}}
+| [[Data:Gem shop notes]]
+| <code>1</code> The purchase's name. Required.<br><code>note</code> A remark under the description.<br><code>source</code> Where or when it was offered.<br><code>image</code> A different file. Give the full file name.<br><code>hide</code> Keeps the purchase out of the table.<br><code>page</code> Limits the note to one page.
+| The gem shop tables on [[Gem Shop]]
+|-
+| {{tl|TalentNote}}
+| [[Data:Talent notes]]
+| <code>1</code> The talent's name. Required.<br><code>note</code> The text.<br><code>max</code> A level cap that the talent's data does not have.<br><code>source</code> Where it is obtained.<br><code>page</code> Limits the note to one page.
+| The talent tables on the class pages
+|-
+| {{tl|TomeNote}}
+| [[Data:Tome notes]]
+| <code>1</code> The metric's name as the game writes it. Required.<br><code>display</code> What the Metric column shows instead. Links go here.<br><code>note</code> The text in the Notes column.<br><code>source</code> Where the metric comes from.<br><code>hide</code> Keeps the line out of the table.<br><code>page</code> Limits the note to one page.
+| The metrics table on [[The Tome]]
+|-
+| {{tl|SpelunkingNote}}
+| [[Data:Spelunking Notes]]
+| <code>1</code> The rock's name as the game spells it. Required.<br><code>display</code> Shown instead of the game's text. On an ordinary rock it replaces the name. On a lore boss it replaces the bonus.<br><code>note</code> A remark, for a table that shows one.<br><code>hide</code> Drops the row.
+| The tables on [[Spelunking]]
+|}
+
+The <code>page</code> parameter limits a note to one page. If you leave it out, the note applies wherever the row is drawn. A note that names a page wins on that page.
+
+This is a real line from [[Data:Tome notes]].
+<pre>{{TomeNote|Best Bravery Monument Round|display=Best [[Bravery Monument]] Round|note=Bravery Monument is the 4th Cavern in The Hole. The Hole is found in World 5.}}</pre>
+
+== Notes on a notes page, read from the page ==
+Nothing is stored. The subject's table reads the text of the notes page. When you save the page, every table that draws the row is updated. Add one line inside the table on the notes page, before the closing <code><nowiki>|}</nowiki></code>.
+
+=== {{tl|TableNote}} ===
+Most subjects use this one.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || Required. The table, named as the notes page lists it. For example <code>upgrades</code> or <code>gifts</code>.
+|-
+| <code>2</code> || Required. The row. Write its name as the game spells it, or its number, as the notes page says.
+|-
+| A column's id || The text to show in that column instead of the game's text. The notes page lists the columns of each table.
+|-
+| <code>note</code> || The Notes cell, on a table that has one.
+|}
+
+This is a real line from [[Data:Bubba Notes]].
+<pre>{{TableNote|upgrades|More Sides|effect=Increase the number of sides of each Dice by +{1 per level}, so your highest possible dice roll is now higher!}}</pre>
+
+=== The subject templates ===
+These four take the table and the row as the first two parameters. Their other parameters are their own.
+
+{| class="wikitable"
+! Template !! Notes page !! Parameters
+|-
+| {{tl|SailingNote}}
+| [[Data:Sailing Notes]]
+| <code>1</code> The table. It is <code>Islands</code>, <code>Artifacts</code> or <code>Captains</code>. Required.<br><code>2</code> The row. It is an island or artifact name, or a captain bonus number from 0 to 4. Use <code>after</code> for a row under the captains table. Required.<br><code>display</code> Shown instead of the game's text.<br><code>note</code> Artifacts only. A remark after the main bonus.
+|-
+| {{tl|SkillMasteryNote}}
+| [[Data:Skill Mastery Notes]]
+| <code>1</code> A skill name, <code>Construct</code> or <code>Sneak</code>. Required.<br><code>2</code> The total level. For Sneak it is the rank. Required.<br><code>display</code> Shown instead of the game's text. For Sneak it is the account bonus.<br><code>skill</code> Sneak only. The sneaking skill bonus.<br><code>note</code> A remark after the bonus.
+|-
+| {{tl|TasksNote}}
+| [[Data:Tasks Notes]]
+| <code>1</code> The world, named as its Tasks page is named. Required.<br><code>2</code> The task's name, a daily task's name, or <code>Merit Shop</code>. Required.<br><code>3</code> The tier from 1 to 10. Use <code>1</code> for a daily task. For the merit shop it is the place of the purchase. Required.<br><code>note</code> The Notes cell.<br><code>image</code> Merit Shop only. The picture's file name without <code>.png</code>.
+|-
+| {{tl|CavernsNote}}
+| [[Data:Caverns Notes]]
+| <code>1</code> The table. It is <code>Bell</code>, <code>Justice</code>, <code>JusticeNpc</code> or <code>Gambit</code>. Required.<br><code>2</code> The row. It is the number of a Bell action (0 is Ring), the number of a Justice case, the number of the person who brings cases, or the name of a Gambit challenge. Required.<br><code>display</code> Bell and JusticeNpc. Shown instead of the game's text.<br><code>text</code>, <code>approve</code>, <code>reject</code> Justice. Shown instead of that cell.<br><code>note</code> Justice, the Notes cell. Bell, shown after the action's text.<br><code>description</code>, <code>challenge</code> Gambit. The cells of the row.
+|}
+
+These are real lines.
+<pre>{{SailingNote|Captains|after|display=The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance}}
+{{TasksNote|Blunder Hills|Faceless Deathmachine|1|note=Kill 2,000 Monsters}}</pre>
+
+== If a note does not show ==
+* A line that matches no row is shown in red under the tables that read the notes page. So is a call with no closing <code><nowiki>}}</nowiki></code>.
+* A stored note shows only after the page is saved and the article is parsed again. See [[Help:Bot Data#Why a change does not show yet|Why a change does not show yet]].
+* Check that the name or number is the same as the game's. Copy it from the table.
+
+== The notes pages ==
+The box at the top of an article names the notes page that its tables read. Every notes page is called <code>Data:Subject Notes</code>. [[Special:PrefixIndex/Data:]] lists them with the bot's other <code>Data:</code> pages.
+
+{| class="wikitable sortable"
+! Notes page !! Template !! Drawn on
+|-
+| [[Data:Alchemy Notes]]
+| {{tl|TableNote}}
+| [[Alchemy]], [[Alchemy/Power Cauldron]], [[Alchemy/Quicc Cauldron]] and 3 more
+|-
+| [[Data:Area Notes]]
+| {{tl|TableNote}}
+| [[Worlds]]
+|-
+| [[Data:Bonus Ballot Notes]]
+| {{tl|TableNote}}
+| [[Bonus Ballot]]
+|-
+| [[Data:Breeding Notes]]
+| {{tl|TableNote}}
+| [[Breeding]]
+|-
+| [[Data:Bubba Notes]]
+| {{tl|TableNote}}
+| [[Bubba the Chonky Seal's Arctic Market of Meats]]
+|-
+| [[Data:Caverns Notes]]
+| {{tl|CavernsNote}}
+| [[The Caverns/Shallow Caverns]], [[The Caverns/Glowshroom Tunnels]], [[The Caverns/Underground Overgrowth]]
+|-
+| [[Data:Clamworks Notes]]
+| {{tl|TableNote}}
+| [[The Clamworks]]
+|-
+| [[Data:Companion notes]]
+| {{tl|CompanionNote}}
+| [[Pets]]
+|-
+| [[Data:Cooking Notes]]
+| {{tl|TableNote}}
+| [[Cooking]]
+|-
+| [[Data:Coral Reef Notes]]
+| {{tl|TableNote}}
+| [[Coral Kid]], [[Coral Reef]], [[Dancing Coral]]
+|-
+| [[Data:Dungeon Items Notes]]
+| {{tl|TableNote}}
+| [[RNG Items (Grey)]], [[RNG Items (Green)]], [[RNG Items (Blue)]] and 2 more
+|-
+| [[Data:Equinox Notes]]
+| {{tl|TableNote}}
+| [[Equinox]]
+|-
+| [[Data:Farming Notes]]
+| {{tl|TableNote}}
+| [[Farming]]
+|-
+| [[Data:Gem shop notes]]
+| {{tl|GemShopNote}}
+| [[Gem Shop]]
+|-
+| [[Data:Grimoire Notes]]
+| {{tl|TableNote}}
+| [[Death Bringer]]
+|-
+| [[Data:Guilds Notes]]
+| {{tl|TableNote}}
+| [[Guild Bonuses]]
+|-
+| [[Data:Jelly Operator Notes]]
+| {{tl|TableNote}}
+| [[Jelly]]
+|-
+| [[Data:Laboratory Notes]]
+| {{tl|TableNote}}
+| [[Laboratory]]
+|-
+| [[Data:Legend Talents Notes]]
+| {{tl|TableNote}}
+| [[Legend Talents]]
+|-
+| [[Data:Minehead Notes]]
+| {{tl|TableNote}}
+| [[Mr Minehead's Depth Charge]]
+|-
+| [[Data:Multi Meritocracy Notes]]
+| {{tl|TableNote}}
+| [[Multi Meritocracy]]
+|-
+| [[Data:Orion Notes]]
+| {{tl|TableNote}}
+| [[Orion the Great Horned Owl's Feather Enterprise]]
+|-
+| [[Data:Poppy Notes]]
+| {{tl|TableNote}}
+| [[Poppy the Kangaroo Mouse's Fish Pond]]
+|-
+| [[Data:Research Notes]]
+| {{tl|TableNote}}
+| [[Research]]
+|-
+| [[Data:Sailing Notes]]
+| {{tl|SailingNote}}
+| [[Sailing]]
+|-
+| [[Data:Skill Mastery Notes]]
+| {{tl|SkillMasteryNote}}
+| [[Alchemy]], [[Mining]], [[Choppin]] and 18 more
+|-
+| [[Data:Sneaking Notes]]
+| {{tl|TableNote}}
+| [[Farming]], [[Sneaking]]
+|-
+| [[Data:Spelunking Notes]]
+| {{tl|SpelunkingNote}}
+| [[Spelunking]]
+|-
+| [[Data:Star Signs Notes]]
+| {{tl|TableNote}}
+| [[Star Signs]]
+|-
+| [[Data:Summoning Notes]]
+| {{tl|TableNote}}
+| [[Summoning]]
+|-
+| [[Data:Talent notes]]
+| {{tl|TalentNote}}
+| the class pages, such as [[Warrior]]
+|-
+| [[Data:Tasks Notes]]
+| {{tl|TasksNote}}
+| [[Tasks/Blunder Hills]], [[Tasks/Yum Yum Desert]], [[Tasks/Frostbite Tundra]] and 4 more
+|-
+| [[Data:Tesseract Notes]]
+| {{tl|TableNote}}
+| [[Arcane Cultist]]
+|-
+| [[Data:Tome notes]]
+| {{tl|TomeNote}}
+| [[The Tome]]
+|-
+| [[Data:Upgrade Vault Notes]]
+| {{tl|TableNote}}
+| [[Upgrade Vault]]
+|-
+| [[Data:Weekly Battles Notes]]
+| {{tl|TableNote}}
+| [[Weekly Battles]]
+|-
+| [[Data:Wind Walker Notes]]
+| {{tl|TableNote}}
+| [[Wind Walker]]
+|-
+| [[Data:Worship Notes]]
+| {{tl|TableNote}}
+| [[Worship]]
+|-
+| [[Data:Zenith Market Notes]]
+| {{tl|TableNote}}
+| [[Zenith Market]]
+|}

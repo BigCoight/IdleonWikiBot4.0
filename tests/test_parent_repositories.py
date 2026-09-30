@@ -132,7 +132,7 @@ class TestEntriesReadInStep:
         # `Research[47][t]` for the `{` of `Research[46][t]` -- a rule, not a width.
         first = by_name("JellyObstructionRepo").load(v122).require("0")
         assert first.name == "Longbone"
-        assert first.bonus == 50
+        assert first.bonus_amount == 50
         assert len(by_name("JellyObstructionRepo").load(v122)) == 72
 
     def test_a_royal_statue_grows_from_its_base(self, v122: Version) -> None:

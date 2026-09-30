@@ -312,6 +312,10 @@
   "title": "Module:DungeonItems"
  },
  {
+  "file": "Module_Events.lua",
+  "title": "Module:Events"
+ },
+ {
   "file": "Module_Equinox.lua",
   "title": "Module:Equinox"
  },
@@ -972,6 +976,10 @@
   "title": "Module:AreaMapDisplay"
  },
  {
+  "file": "Module_JellyOperator.lua",
+  "title": "Module:JellyOperator"
+ },
+ {
   "file": "Template_AreaSection.wiki",
   "title": "Template:AreaSection"
  },
@@ -980,7 +988,27 @@
   "title": "Data:Area Notes"
  },
  {
+  "file": "Data_Jelly_Operator_Notes.wiki",
+  "title": "Data:Jelly Operator Notes"
+ },
+ {
   "file": "Template_AreaMapDisplay_styles.css",
   "title": "Template:AreaMapDisplay/styles.css"
+ },
+ {
+  "file": "Help_Bot_Data.wiki",
+  "title": "Help:Bot Data"
+ },
+ {
+  "file": "Help_Bot_Data_Notes.wiki",
+  "title": "Help:Bot Data/Notes"
+ },
+ {
+  "file": "Help_Bot_Data_Sources.wiki",
+  "title": "Help:Bot Data/Sources"
+ },
+ {
+  "file": "Help_Bot_Data_Tables.wiki",
+  "title": "Help:Bot Data/Tables"
  }
 ]

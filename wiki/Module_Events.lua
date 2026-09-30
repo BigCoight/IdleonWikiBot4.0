@@ -1,0 +1,234 @@
+-- Draws an event edition's tables from the data IdleonWikiBot publishes.
+--
+-- The data lives at Module:Events/data.json and is written by the bot from the
+-- game's own code, each edition read from the build that ran it. Do not edit
+-- that page: the next run replaces it. This module is safe to edit -- it is
+-- presentation.
+--
+-- Every function takes edition=<Event> <Year>, as the data names it
+-- (edition=Cropfall 2026):
+--
+-- p.prizes  the minigame's prize tiers, best first, with the chance the game
+--           shows for each
+-- p.shop    the shop lineup in the game's order, four upgrades to a page, at
+--           the edition's prices; |dividers=no leaves out the rows between pages
+-- p.box     one box's loot for an ordinary box (box=<item name or id>, the
+--           first box when omitted), with any milestone prize above it
+-- p.uses    what an item's own use hands out (item=<item name or id>)
+
+local data = mw.loadJsonData('Module:Events/data.json')
+local T = require('Module:GameTable')
+
+local p = {}
+
+--- The account prizes by slot. A list in the data: a JSON object keyed by
+--- numbers reaches Lua with its keys turned into numbers.
+local CURRENCIES = {}
+for _, one in ipairs(data.currencies) do CURRENCIES[tostring(one.slot)] = one end
+
+--- The wiki's colours for the six prize tiers, best first.
+local TIER_COLOURS = {
+    'rgba(27, 255, 252, 0.5)', 'rgba(222, 76, 220, 0.5)', 'rgba(255, 74, 70, 0.5)',
+    'rgba(242, 156, 29, 0.5)', 'rgba(160, 224, 38, 0.5)', 'rgba(238, 189, 189, 0.5)',
+}
+
+--- The rows written between shop pages: what buying out a page unlocks. The
+--- page names are the wiki's.
+local SHOP_DIVIDERS = {
+    [2] = 'Obtaining all bonuses from regular shop unlocks Blackmarket',
+    [3] = 'Obtaining all bonuses from Blackmarket unlocks Forbidden Aisle',
+}
+
+local function edition(frame)
+    local wanted = mw.text.trim(frame.args.edition or '')
+    for _, one in ipairs(data.editions) do
+        if one.key == wanted then return one end
+    end
+    error('Module:Events: no edition "' .. wanted .. '" in Module:Events/data.json')
+end
+
+--- An exact figure in full, with separators: a price the reader pays.
+local function exact(value)
+    return mw.getContentLanguage():formatNum(value)
+end
+
+local function item(name) return '{{ItemDisplay|' .. name .. '}}' end
+
+--- How many entries a list from the data holds. The data is a read-only proxy,
+--- on which # is 0.
+local function size(list)
+    local n = 0
+    for _ in ipairs(list) do n = n + 1 end
+    return n
+end
+
+--- An account prize (Event Points, Cosmic Balls) by its slot.
+local function currency(slot, quantity)
+    local shown = CURRENCIES[tostring(slot)]
+    local label
+    if shown.item then
+        label = item(shown.item) .. 's'
+    else
+        label = '{{Icons|' .. shown.icon .. '|link=' .. (shown.link or '') .. '|text=' .. shown.name .. '}}'
+    end
+    return label .. ' ' .. T.amount(quantity) .. 'x'
+end
+
+--- `12`, or `12-15` for a range, as amounts.
+local function amount(entry)
+    if entry.computed then return 'Varies' end
+    if entry.low then return T.amount(entry.low) .. '&ndash;' .. T.amount(entry.high) end
+    return T.amount(entry.quantity)
+end
+
+local function ordinal(n)
+    local last, lastTwo = n % 10, n % 100
+    if lastTwo >= 11 and lastTwo <= 13 then return n .. 'th' end
+    return n .. (({ 'st', 'nd', 'rd' })[last] or 'th')
+end
+
+--- A band of box counts: "Boxes 1&ndash;150", "Box 500", "After the 400th".
+local function counts(band)
+    local parts = {}
+    for _, span in ipairs(band.counts) do
+        if span.after then
+            parts[#parts + 1] = 'after the ' .. ordinal(span.after)
+        elseif span.to == nil then
+            parts[#parts + 1] = ordinal(span.from) .. ' on'
+        elseif span.to == span.from then
+            parts[#parts + 1] = ordinal(span.from)
+        else
+            parts[#parts + 1] = ordinal(span.from) .. '&ndash;' .. ordinal(span.to)
+        end
+    end
+    local text = table.concat(parts, ', ')
+    return text:sub(1, 1):upper() .. text:sub(2)
+end
+
+function p.prizes(frame)
+    local one = edition(frame)
+    local rows = {}
+    for _, tier in ipairs(one.minigame.tiers) do
+        local prizes = {}
+        for _, rank in ipairs(tier.ribbons) do
+            prizes[#prizes + 1] = '{{Icons|Ribbon Rank ' .. rank .. '|text=Ribbon Rank ' .. rank .. '}} 1x'
+        end
+        for _, paid in ipairs(tier.currencies) do
+            prizes[#prizes + 1] = currency(paid.slot, paid.quantity)
+        end
+        for _, given in ipairs(tier.items) do
+            prizes[#prizes + 1] = item(given.name) .. ' ' .. T.amount(given.quantity) .. 'x'
+        end
+        rows[#rows + 1] = {
+            key = tier.tier,
+            line = " style='background-color: " .. (TIER_COLOURS[tier.tier] or 'transparent') .. "'",
+            cells = { prize = table.concat(prizes, ', '), chance = T.chance(tier.chance) },
+        }
+    end
+    return T.draw(frame, {
+        caption = frame.args.caption or one.minigame.name or 'Prizes',
+        columns = { { id = 'prize', head = 'Prize' }, { id = 'chance', head = 'Chance' } },
+        rows = rows,
+    })
+end
+
+function p.shop(frame)
+    local one = edition(frame)
+    local dividers = frame.args.dividers ~= 'no'
+    local rows, page = {}, 1
+    for _, upgrade in ipairs(one.shop) do
+        if upgrade.page ~= page then
+            page = upgrade.page
+            if dividers and SHOP_DIVIDERS[page] then
+                rows[#rows + 1] = { raw = "|colspan='3' style='text-align: center'|'''" .. SHOP_DIVIDERS[page] .. "'''" }
+            end
+        end
+        rows[#rows + 1] = { key = upgrade.name, cells = {
+            name = '[[File:' .. upgrade.name .. '.png|40px|link=]] ' .. upgrade.name,
+            price = exact(upgrade.price),
+            description = T.text(upgrade.description),
+        } }
+    end
+    return T.draw(frame, {
+        caption = frame.args.caption or 'Shop',
+        columns = { { id = 'name', head = 'Upgrade' },
+            { id = 'price', head = '{{Icons|Event Point|18}} Price' },
+            { id = 'description', head = 'Description' } },
+        rows = rows,
+    })
+end
+
+local function chosen(list, wanted, name, id)
+    wanted = mw.text.trim(wanted or '')
+    for _, entry in ipairs(list) do
+        if wanted == '' or entry[name] == wanted or entry[id] == wanted then return entry end
+    end
+    return nil
+end
+
+function p.box(frame)
+    local one = edition(frame)
+    local box = chosen(one.boxes, frame.args.box, 'box', 'boxId')
+    if not box then error('Module:Events: no box "' .. (frame.args.box or '') .. '" in ' .. one.key) end
+    local out = {}
+    for _, milestone in ipairs(box.milestones) do
+        local given = {}
+        for _, entry in ipairs(milestone.items) do given[#given + 1] = item(entry.name) end
+        local at = milestone.to == milestone.from and ordinal(milestone.from)
+            or (ordinal(milestone.from) .. (milestone.once and '' or ('&ndash;' .. ordinal(milestone.to))))
+        out[#out + 1] = frame:preprocess('The ' .. at .. ' ' .. item(box.box) .. ' opened gives ' ..
+            table.concat(given, ', ') .. ' in place of the roll' .. (milestone.once and ', once.' or '.'))
+    end
+    local rows = {}
+    for _, row in ipairs(box.rows) do
+        -- A family (one of several cards) is one row per member, each its share.
+        local share = row.chance and row.chance / size(row.items) or nil
+        local cell = amount(row)
+        if row.byCount then
+            local lines = {}
+            for _, band in ipairs(row.byCount) do lines[#lines + 1] = counts(band) .. ': ' .. amount(band) end
+            cell = table.concat(lines, '<br>')
+        end
+        for _, entry in ipairs(row.items) do
+            rows[#rows + 1] = { key = entry.name, cells = {
+                item = item(entry.name), chance = T.chance(share), amount = cell,
+            } }
+        end
+    end
+    out[#out + 1] = T.draw(frame, {
+        class = frame.args.class or 'wikitable',
+        caption = frame.args.caption,
+        columns = { { id = 'item', head = 'Item' }, { id = 'chance', head = 'Chance' },
+            { id = 'amount', head = 'Amount' } },
+        rows = rows,
+    })
+    return table.concat(out, '\n\n')
+end
+
+function p.uses(frame)
+    local one = edition(frame)
+    local use = chosen(one.uses, frame.args.item, 'item', 'itemId')
+    if not use then error('Module:Events: no item use "' .. (frame.args.item or '') .. '" in ' .. one.key) end
+    local rows = {}
+    for at, row in ipairs(use.rows) do
+        local what
+        if row.slot then
+            local shown = CURRENCIES[tostring(row.slot)]
+            what = shown.item and item(shown.item)
+                or ('{{Icons|' .. shown.icon .. '|link=' .. (shown.link or '') .. '|text=' .. shown.name .. '}}')
+        else
+            what = item(row.name)
+        end
+        rows[#rows + 1] = { key = at, cells = {
+            item = what, chance = T.chance(row.chance), amount = amount(row),
+        } }
+    end
+    return T.draw(frame, {
+        caption = frame.args.caption,
+        columns = { { id = 'item', head = 'Outcome' }, { id = 'chance', head = 'Chance' },
+            { id = 'amount', head = 'Amount' } },
+        rows = rows,
+    })
+end
+
+return p

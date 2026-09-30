@@ -117,8 +117,6 @@ Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
   - w32: `the_honorable, the_honorable, the_honorable, the_honorable, the_honorable, the_honorable, …`
 - `Research[19]` -- unblocks SushiRepo
   - w32: `}x_Total_Damage_and_}x_Drop_Rate!_@_(NO…, +{%_AFK_gains_for_Research!_This_affect…, +{_new_Research_Magnifier_to_study_your…, Increases_the_Max_LV_of_'Blooming_Axe'_…, +{%_Damage_per_Weapon_POW._Based_on_you…, All_of_Bubba_the_Seal's_upgrades_are_}x…, …`
-- `Research[46]` -- unblocks SushiRepo
-  - w72: `}x_multiplier_to_Research_EXP_gain_@_Al…, All_Rank_EXP_gain_is_}x_higher_for_all_…, All_forms_of_Clearing_Mobs_in_order_to_…, All_Royal_Guardian_Outposts_in_World_1_…, +{_Research_Point, +{_Yellow_PTS_for_Cooking_Mastery, …`
 - `RiftStuff[0]`
   - w16: `DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU…, KILL_200000_MONSTERS_WHILE_AFK._YOU'VE_…, COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WIT…, DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_H…, DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_…, KILL_A_LAVA_SKULL_MONSTER_ON_2_CHARS._S…, …`
 - `RiftStuff[1]`

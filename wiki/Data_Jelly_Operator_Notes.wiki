@@ -1,0 +1,28 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Jelly Operator tables need that the game does not state. [[Module:JellyOperator]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>upgrades</code>: row = the upgrade's name; columns <code>order</code>, <code>image</code>, <code>name</code>, <code>max</code>, <code>effect</code>, <code>research</code>, <code>first</code>, <code>growth</code>, <code>total</code>
+* <code>tiers</code>: row = the upgrade's name and the level (<code>Feverizer 3</code>); columns <code>level</code>, <code>effect</code>, <code>fever</code>, <code>cost</code>, <code>total</code>
+* <code>obstructions</code>: row = the obstruction's name; columns <code>number</code>, <code>image</code>, <code>name</code>, <code>hp</code>, <code>seconds</code>, <code>kill</code>, <code>bonus</code>
+* <code>cells</code>: row = the cell's name; columns <code>image</code>, <code>name</code>, <code>upgrade</code>, <code>slots</code>, <code>damage</code>, <code>attack</code>, <code>dps</code>, <code>passive</code>, <code>special</code>
+* <code>cellLevels</code>: row = the level; columns <code>level</code>, <code>next</code>, <code>total</code>, <code>damage</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+|}

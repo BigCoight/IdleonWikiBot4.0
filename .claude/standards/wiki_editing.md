@@ -174,6 +174,12 @@ cap.
   `Category:Pages where template include size is exceeded`. Draw repeated rows
   from one module call. A module that stores rows calls
   `frame:expandTemplate` per row rather than preprocessing one big string.
+- **`{{!}}` is a literal pipe, never a nested call's separator.** Inside a
+  template or `#invoke` argument, a nested call keeps its own `|`:
+  `head3=Req{{Tooltip|text|*}}`. Written `{{Tooltip{{!}}text{{!}}*}}`, the
+  whole string is read as a template name, no call forms, and its text and
+  `|*}}` print on the page. Scan a render for leaked `{{`, `}}` or `|*}}`, not
+  only for `class="error"`.
 - `frame:expandTemplate` passes arguments verbatim; nothing in them is expanded.
 - `frame:callParserFunction('#seo', {'', image = ...})` needs the empty unnamed
   argument.

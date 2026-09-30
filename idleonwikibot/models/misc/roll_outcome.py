@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.enums.slot_comparison import SlotComparison
 from idleonwikibot.models.types import Count, Numeric
 
 
@@ -21,6 +22,27 @@ class RollRange(Model):
     start: Numeric | None
     #: `None` where the range runs to the draw's high bound.
     stop: Numeric | None
+
+
+class AccountTest(Model):
+    """A state test on an account slot: ``slot <comparison> value``.
+
+    Read from the code's text of the same test, which stays in ``states``. The
+    slot is always on the left, and a test the path failed is written negated.
+    """
+
+    #: The slot of ``OptionsListAccount``.
+    slot: Count
+    comparison: SlotComparison
+    value: Numeric
+
+
+class AccountSetting(Model):
+    """An account slot the outcome's path sets to a literal."""
+
+    #: The slot of ``OptionsListAccount``.
+    slot: Count
+    value: Numeric
 
 
 class RollOutcome(Model):
@@ -63,6 +85,11 @@ class RollOutcome(Model):
     states: list[str] = []
     #: Items the path hands out by name besides this outcome.
     grants: list[str] = []
+    #: The ``states`` that compare an account slot with a number, as fields.
+    #: A state of any other shape has no entry here.
+    account_tests: list[AccountTest] = []
+    #: Account slots the path sets to a literal.
+    account_settings: list[AccountSetting] = []
 
     class Meta:
         match_on = "index"
@@ -80,6 +107,8 @@ def outcome_fields(leaf: dict[str, Any]) -> dict[str, Any]:
         "picks": list(leaf.get("picks", [])),
         "states": list(leaf.get("states", [])),
         "grants": list(leaf.get("effects", [])),
+        "account_tests": list(leaf.get("account_tests", [])),
+        "account_settings": list(leaf.get("account_settings", [])),
         "ranges": [
             {
                 "draw_low": span["draw"]["low"],

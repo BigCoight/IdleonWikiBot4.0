@@ -1,0 +1,178 @@
+"""``Module:Events/data.json``: each edition on the build that ran it.
+
+The expected values are the game's, quoted in the events finding's spot checks
+(the build, the code site and the literal), not computed by the code under test.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.events import counts
+from idleonwikibot.core.wiki.subjects.events import page as events
+from idleonwikibot.core.wiki.subjects.events.boxes import box_table
+from idleonwikibot.models.enums.slot_comparison import SlotComparison
+from idleonwikibot.models.misc.roll_outcome import AccountTest
+from idleonwikibot.repos.version import Version
+
+
+def test_the_page_is_listed_once() -> None:
+    assert data_pages.BUILDERS.count(events.events_data) == 1
+
+
+def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
+    found = events.editions()
+    assert [f"{one['event']} {one['year']}" for one in found] == [
+        "Summer Break 2025",
+        "Cropfall 2025",
+        "Giftmas 2025",
+        "Valenslimes Day 2026",
+        "Goldrush 2026",
+        "Anniversary 2026",
+        "Summer Break 2026",
+        "Cropfall 2026",
+    ]
+
+
+def test_every_prize_slot_the_editions_pay_has_a_name() -> None:
+    assert set(events.currencies()) == {"310", "324", "75", "74", "383"}
+
+
+def on_counter(comparison: str, value: float) -> AccountTest:
+    return AccountTest(slot=25, comparison=SlotComparison(comparison), value=value)
+
+
+def test_a_count_band_is_whole_boxes_from_the_first() -> None:
+    # `400<slot` is the 401st box on; `slot<=100` the first hundred. A band
+    # starting at 0 would print "boxes 0-100".
+    assert counts.of_test(on_counter(">", 400)) == [(401, None)]
+    assert counts.of_test(on_counter("<=", 100)) == [(1, 101)]
+    assert counts.of_test(on_counter("!=", 500)) == [(1, 500), (501, None)]
+
+
+def test_contradictory_tests_leave_no_count() -> None:
+    # The code nests `400<slot` inside `!(400<=slot)`; that leaf is never reached.
+    assert counts.intersect(counts.of_test(on_counter(">", 400)), counts.of_test(on_counter("<", 400))) == []
+
+
+def test_a_skipped_stretch_is_taken_out() -> None:
+    assert counts.subtract(counts.EVERY, [(400, 1002)]) == [(1, 400), (1002, None)]
+
+
+# ----------------------------------------------------------------------
+# Each edition on its own build
+
+
+@pytest.fixture(scope="module")
+def names(extracted: Callable[..., Version]) -> Source:
+    return Source.for_version(extracted("1.22"))
+
+
+def edition(extracted: Callable[..., Version], names: Source, key: str) -> dict[str, Any]:
+    entry = next(one for one in events.editions() if f"{one['event']} {one['year']}" == key)
+    built = Source.for_version(extracted(entry["build"]))
+    return events._edition(entry, built, names, events.currencies(), [])
+
+
+def test_summer_break_2025_buried_treasure_from_1_00(
+    extracted: Callable[..., Version], names: Source
+) -> None:
+    one = edition(extracted, names, "Summer Break 2025")
+    best = one["minigame"]["tiers"][0]
+    assert best["shown"] == "1.108%"
+    assert [item["id"] for item in best["items"]] == ["EquipmentNametag20"]
+    assert best["currencies"] == [{"slot": "310", "quantity": 15}, {"slot": "383", "quantity": 20}]
+    assert "shop" not in one and one["boxes"] == []
+
+
+def test_cropfall_2025_from_1_02(extracted: Callable[..., Version], names: Source) -> None:
+    one = edition(extracted, names, "Cropfall 2025")
+    best = one["minigame"]["tiers"][0]
+    assert best["chance"] == pytest.approx(0.017)
+    assert best["currencies"] == [{"slot": "310", "quantity": 10}, {"slot": "324", "quantity": 10}]
+    assert [item["id"] for item in best["items"]] == ["EquipmentNametag30"]
+    assert [(up["name"], up["price"]) for up in one["shop"][:4]] == [
+        ("Bonus Points", 20), ("Sleepy Joe Armstrong", 25), ("Coin Stacking", 15), ("Friendly Slot", 12),
+    ]
+    [basket] = one["boxes"]
+    [milestone] = basket["milestones"]
+    assert (milestone["items"][0]["id"], milestone["from"], milestone["once"]) == ("EquipmentNametag9", 400, True)
+
+
+def test_giftmas_2025_from_1_04c(extracted: Callable[..., Version], names: Source) -> None:
+    one = edition(extracted, names, "Giftmas 2025")
+    tiers = one["minigame"]["tiers"]
+    assert [tier["shown"] for tier in tiers] == ["2.50%", "2.65%", "5.85%", "14.30%", "34.50%", "40.20%"]
+    assert tiers[0]["ribbons"] == [15] and tiers[0]["items"][0]["id"] == "EquipmentNametag31"
+    # Secret Pouch was 27 in the edition; 1.22 sells it at 30.
+    assert {up["name"]: up["price"] for up in one["shop"]}["Secret Pouch"] == 27
+    [gift] = one["boxes"]
+    coupon = next(row for row in gift["rows"] if row["items"][0]["id"] == "GfoodcouponS")
+    assert coupon["chance"] == pytest.approx(35 / 99)
+    assert (coupon["low"], coupon["high"]) == (5, 50)
+
+
+def test_valenslimes_day_2026_from_1_07(extracted: Callable[..., Version], names: Source) -> None:
+    one = edition(extracted, names, "Valenslimes Day 2026")
+    assert one["minigame"]["tiers"][0]["shown"] == "1.962%"
+    assert one["minigame"]["tiers"][1]["items"][0]["id"] == "EquipmentNametag32"
+    # The wiki's 200 is not the edition's price.
+    assert {up["name"]: up["price"] for up in one["shop"]}["Higgs Boson"] == 150
+
+
+def test_goldrush_2026_from_1_09a(extracted: Callable[..., Version], names: Source) -> None:
+    one = edition(extracted, names, "Goldrush 2026")
+    tiers = one["minigame"]["tiers"]
+    assert tiers[0]["shown"] == "1.804%"
+    # The wiki's 12000 is not the game's.
+    assert {"slot": "75", "quantity": 12500} in tiers[1]["currencies"]
+    assert {up["name"]: up["price"] for up in one["shop"]}["Glimbo VIP Pass"] == 199
+
+
+def test_anniversary_2026_from_1_14a(extracted: Callable[..., Version], names: Source) -> None:
+    one = edition(extracted, names, "Anniversary 2026")
+    best = one["minigame"]["tiers"][0]
+    assert best["shown"] == "2.037%"
+    assert best["items"][0]["id"] == "EquipmentNametag36"
+    assert {up["name"]: up["price"] for up in one["shop"]}["Monumental Reverence"] == 100
+    assert [box["boxId"] for box in one["boxes"]] == ["Quest85"]
+
+
+def test_summer_break_2026_from_1_19b(extracted: Callable[..., Version], names: Source) -> None:
+    one = edition(extracted, names, "Summer Break 2026")
+    assert one["minigame"]["tiers"][0]["shown"] == "1.776%"
+    cooler = next(box for box in one["boxes"] if box["boxId"] == "Quest49")
+    # 1.19 moved the cooler's milestone from the 700th to the 500th.
+    assert [milestone["from"] for milestone in cooler["milestones"]] == [500]
+    [key] = one["uses"]
+    assert sum(row["chance"] for row in key["rows"]) == pytest.approx(1)
+
+
+def test_cropfall_2026_from_1_22(extracted: Callable[..., Version], names: Source) -> None:
+    one = edition(extracted, names, "Cropfall 2026")
+    best = one["minigame"]["tiers"][0]
+    assert best["chance"] == pytest.approx(0.01318)
+    assert best["items"][0]["id"] == "EquipmentNametag42"
+    assert one["minigame"]["name"] == "Singed Cards"
+    assert one["ends"] == "2026-09-21 07:00 UTC"
+    assert len(one["shop"]) == 12 and one["shop"][-1]["page"] == 3
+
+
+def test_a_box_folds_its_counts_on_1_22(extracted: Callable[..., Version], names: Source) -> None:
+    basket = box_table(Source.for_version(extracted("1.22")), names, "Quest109")
+    gem = next(row for row in basket["rows"] if row["items"][0]["id"] == "PremiumGem")
+    assert gem["chance"] == pytest.approx(19 / 99)
+    # 12-15 for the first hundred, 3-4 to the 399th, 1-2 once the 400th has
+    # moved the counter past its band.
+    assert [(band["counts"], band["low"], band["high"]) for band in gem["byCount"]] == [
+        ([{"from": 1, "to": 100}], 12, 15),
+        ([{"from": 101, "to": 399}], 3, 4),
+        ([{"after": 400, "to": None}], 1, 2),
+    ]
+    # Every ordinary draw range sums to the whole draw.
+    assert sum(row["chance"] for row in basket["rows"]) == pytest.approx(1)

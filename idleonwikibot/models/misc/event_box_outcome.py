@@ -2,7 +2,19 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.base import Model
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
+from idleonwikibot.models.types import Count
+
+
+class BoxCounter(Model):
+    """The account slot a box raises by one each time one is opened."""
+
+    #: The slot of ``OptionsListAccount``.
+    slot: Count
+    #: Whether the raise comes before the roll, so a test of the slot in an
+    #: outcome's path counts the box being opened.
+    before_roll: bool
 
 
 class EventBoxOutcome(RollOutcome):
@@ -17,3 +29,5 @@ class EventBoxOutcome(RollOutcome):
     box: str
     trigger: str
     opens_with: str
+    #: The box's counter; None where its statements raise no single slot by one.
+    counter: BoxCounter | None = None

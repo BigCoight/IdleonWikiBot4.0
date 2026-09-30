@@ -1,0 +1,216 @@
+{{MessageBox
+| label = HELP
+| class = info
+| title = Placing a table, and numbers
+| content = A generated table is drawn by a template. You place it by writing one call where the table should go. The rows come from the bot's data, so there is nothing in the article to edit.
+}}
+
+'''Pages:''' [[Help:Bot Data|Overview]], [[Help:Bot Data/Notes|Notes]], [[Help:Bot Data/Sources|Sources]], '''Tables and numbers'''
+
+== Placing a table ==
+# Write the call on its own line where the table should go.
+# Delete the hand-written table it replaces.
+# Use ''Show preview'' to check it.
+
+Each template has a page of its own that lists its parameters. This page names the templates and gives their parameters. If a page and a template disagree, the template's own page is right.
+
+Some tables have no template. The article calls a module directly. This is a real call from [[Tasks/Blunder Hills]].
+<pre>{{#invoke:Tasks|task|world=0|position=0|caption=Faceless Deathmachine}}</pre>
+The notes page for that subject lists what the call takes. The index at the end of [[Help:Bot Data/Notes]] gives the notes page of each subject.
+
+Three parameters have the same meaning in most templates.
+* <code>caption</code> is the table's title.
+* <code>collapsed</code> starts the table closed. Any value turns it on.
+* <code>where</code> adds a Cargo condition. Use it only where a template lists it.
+
+== Item lists ==
+=== {{tl|ItemTable}} ===
+This lists the items of one type in tables. Some are for items that can be obtained. Some are for items that cannot. A column is drawn only if some item in the list has something to put in it. You do not choose the columns unless you want to.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>type</code> || One or more item types, separated by commas. For example <code>type=Bow, Wand</code>.
+|-
+| <code>where</code> || An extra condition. For example <code>where=Skill="Mining"</code>.
+|-
+| <code>caption</code> || The name of the tables. Each table adds ''obtainable'' or ''not obtainable'' after it.
+|-
+| <code>columns</code> || The columns to draw, separated by commas. Only these are drawn. Name, Image and Source are always drawn.
+|-
+| <code>sort</code> || The column to order the list by. The default is <code>Name</code>. Add <code>desc</code> to reverse it. Separate several with commas, for example <code>sort=type, level desc</code>.
+|-
+| <code>groups</code> || Which tables to draw, separated by commas. The default is all of them. The names are <code>main</code>, <code>event</code>, <code>dungeon</code> and <code>unobtainable</code>.
+|-
+| <code>hidecolumn</code> || Columns to leave out, separated by commas. The column is left out even if it is full. Write its name or its heading. <code>weaponpower</code> and <code>WP</code> mean the same.
+|-
+| <code>collapsed</code> || Any value starts the table closed. It is open if you leave it out.
+|-
+| <code>merge</code> || Any value draws the chosen groups as one table. An event item then sits among the plain ones and the columns line up.
+|}
+
+These are real calls from the pages [[Armor]] and [[Food]].
+<pre>{{ItemTable|type=Helmet|caption=Helmets|merge=y}}
+{{ItemTable|type=Health Food|caption=Health Food|groups=main}}</pre>
+
+The table an item goes in depends on its sources. See [[Help:Bot Data/Sources#Which table an item goes in|Which table an item goes in]].
+
+=== {{tl|CardTable}} ===
+This lists the cards of one set.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>category</code> || One or more card categories, separated by commas. Required unless you give <code>where</code>.
+|-
+| <code>caption</code> || The name of the table. It is also the anchor other pages link to. To link to <code>#Blunder Hills</code>, use <code>caption=Blunder Hills</code>. The default is the category.
+|-
+| <code>where</code> || An extra condition for a table that a category does not describe.
+|}
+
+This is a real call from the page [[Cards]].
+<pre>{{CardTable|category=Blunder Hills}}</pre>
+
+=== {{tl|SetTable}} ===
+This draws one equipment set as a block. The block has the armour, the weapons, the tools and the effect of the set.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>set</code> || Required. The name of the set, spelled as the data spells it. For example <code>Copper</code>.
+|-
+| <code>image</code> || The item whose icon is at the top of the block. Write the name without <code>.png</code>. The default is the first armour piece of the set.
+|-
+| <code>collapsed</code> || Any value starts the block closed.
+|}
+
+This is a real call from the page [[Equipment Sets]].
+<pre>{{SetTable|set=Copper|image=Copper Platebody|collapsed=y}}</pre>
+
+== NPCs and quests ==
+Put these on the NPC's own page. They read the NPC's name from the page name.
+
+=== {{tl|NPCQuestTable}} ===
+This draws every quest an NPC gives.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>npc</code> || Whose quests to show. The default is the page name.
+|-
+| <code>caption</code> || The title of the table. The default is ''Quest Information for'' and the NPC's name.
+|-
+| <code>where</code> || A Cargo condition on the quests. It replaces the NPC. Each quest then shows the name of its NPC. The condition cannot contain <code>|</code> or <code>}}</code>.
+|-
+| <code>collapsed</code> || Any value starts the table closed.
+|}
+
+The template also accepts the word <code>collapsed</code> as a second unnamed parameter. Older pages use that form.
+
+If an NPC has no quests, no table is drawn. Notes on a quest are written with [[Template:QuestNote]]. See [[Help:Bot Data/Notes]].
+
+These are real calls. The first is on an NPC's page. The second is from the page [[Mining]].
+<pre>{{NPCQuestTable}}
+{{NPCQuestTable|where=Rewards LIKE '%Mining Experience%'}}</pre>
+
+=== {{tl|NPCDialogueTable}} ===
+This draws everything an NPC says, in the order the game holds it.
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>npc</code> || Whose dialogue to show. The default is the page name.
+|-
+| <code>description</code> || The title of the table. The default is ''Dialogue Table for'' and the NPC's name.
+|-
+| <code>expanded</code> || Any value starts the table open. It is closed if you leave it out.
+|}
+
+This is a real call from the page [[Scripticus]].
+<pre>{{NPCDialogueTable}}</pre>
+
+== Tables with no parameters ==
+These take no parameters. Write the call alone.
+
+{| class="wikitable"
+! Template !! What it draws !! Used on
+|-
+| {{tl|RoyalArmoryTable}} || The shelves of the Royal Armory, in the order the game draws them. || [[Royal Guardian]]
+|-
+| {{tl|SushiTable}} || Every sushi the Sushi Station can make, by tier. || [[Sushi Station]]
+|-
+| {{tl|SushiUpgradeTable}} || Every upgrade of the Sushi Station, in the order the game lists them. || [[Sushi Station]]
+|}
+
+In a description, the letter X stands for a number that the game fills in from a save file. A save file is not available to the wiki, so the X stays.
+
+== Other tables ==
+{| class="wikitable"
+! Template !! What it draws !! Parameters !! Used on
+|-
+| {{tl|GemShopTable}} || One section of the gem shop, or a whole tab. || <code>section</code> The section to show.<br><code>tab</code> A whole tab instead of one section.<br><code>caption</code> The title of the table.<br><code>noheading</code> Any value drops the heading above the table. || [[Gem Shop]]
+|-
+| {{tl|CompanionTable}} || One banner of companions. || <code>group</code> The banner. Required.<br><code>also</code> A second banner to add to the same table. || [[Pets]]
+|-
+| {{tl|ArcadeShopTable}} || Every bonus of the Gold Ball Shop in one table. || <code>purchasable</code> The numbers of the bonuses on offer now.<br><code>caption</code> A title over the table. || [[Arcade]]
+|-
+| {{tl|ArcadeShop}} || A set of Gold Ball Shop bonuses as a grid. || <code>ids</code> The numbers of the bonuses to show. Required.<br><code>caption</code> A title over the grid.<br><code>collapsed</code> Any value starts the grid closed. || [[Arcade/Gold Ball Shop Rotations]]
+|-
+| {{tl|TomeTable}} || The metrics of the Tome. || <code>caption</code> The title of the table.<br><code>limit</code> How many rows to fetch. || [[The Tome]]
+|-
+| {{tl|SkillMasteryTable}} || One of the Rift's mastery tables. || <code>1</code> A skill name, <code>Construct</code>, <code>Sneak</code> or <code>all</code>. Required.<br><code>caption</code> A new title.<br><code>collapsed</code> Any value starts the table closed. || The skill pages, such as [[Mining]]
+|-
+| {{tl|TalentTable}} || One talent tab. || <code>class</code> The tab name. The default is the page name.<br><code>from</code>, <code>to</code> A range of tab positions.<br><code>title</code> The heading text.<br><code>noheading</code> Drops the heading.<br><code>noicons</code> Drops the icon grid.<br><code>iconsonly</code> Draws only the icon grid.<br><code>bare</code> Drops both, so that several calls can share one block. || The class pages, such as [[Warrior]]
+|-
+| {{tl|AreaSection}} || The heading of an area and the start of its table. || <code>Area</code> The map's name as the game spells it. Required. || [[Worlds]]
+|-
+| {{tl|ItemSources}} || Where an item comes from. || <code>1</code> The item's internal name. Leave it out on an item's own page. || Item pages
+|-
+| {{tl|ItemUsedIn}} || What an item is spent on. || <code>1</code> The item's internal name. Leave it out on an item's own page. || Item pages
+|-
+| {{tl|ItemRecipe}} || The crafting recipe of an item. || <code>1</code> The item's internal name. Leave it out on an item's own page. || Item pages
+|-
+| {{tl|ItemSections}} || The extra section of a stamp, statue, golden food or trap box. || <code>1</code> The item's internal name. Leave it out on an item's own page. || Item pages
+|-
+| {{tl|SpelunkingTable}} || The objects of one tunnel. || <code>tunnel</code> The tunnel's name as the game spells it. Required.<br><code>caption</code> The title. Use the wiki's own spelling.<br><code>limit</code> How many rows to fetch.<br><code>bosses</code> The value <code>yes</code> puts the tunnel's lore boss back in. || [[Spelunking]]
+|-
+| {{tl|SpelunkingBossTable}} || The spelunking lore bosses, one to a row. || <code>caption</code> The title of the table.<br><code>limit</code> How many rows to fetch. || [[Spelunking]]
+|-
+| {{tl|SpelunkingHaulTable}} || The twelve things a spelunking object can drop. || <code>caption</code> The title of the table.<br><code>limit</code> How many rows to fetch. || No page yet
+|-
+| {{tl|SpelunkingShopTable}} || The spelunking shop. || <code>caption</code> The title of the table.<br><code>limit</code> How many rows to fetch. || [[Spelunking]]
+|-
+| {{tl|SpelunkingAmberTable}} || The amber ladder. || <code>base</code> What to call the bottom tier. The default is <code>Orange</code>. || [[Spelunking]]
+|-
+| {{tl|SpelunkingChapterTable}} || The chapters of the lore journal. || <code>caption</code> The title of the table. || [[Spelunking]]
+|-
+| {{tl|SpelunkingElixirTable}} || The twelve elixirs as a grid. || <code>caption</code> The title of the table. || [[Spelunking]]
+|}
+
+== Numbers ==
+A number in a table you write by hand should go through one of two templates. The generated tables already do this. The templates write a number as the game does. They keep three significant figures and use the letters K, M, B and T for large values. The full number shows when you hover over it.
+
+* {{tl|Numdisplay}} is for amounts. Costs, bonuses, levels, quantities and requirements are all amounts.
+* {{tl|Chancedisplay}} is for probabilities. Give it a number from 0 to 1. It writes ''1 in N'' and shows the percentage when you hover over it.
+
+These are live examples. The left column is what you write. The right column is what it shows.
+
+{| class="wikitable"
+! You write !! It shows
+|-
+| <code><nowiki>{{Numdisplay|999}}</nowiki></code> || {{Numdisplay|999}}
+|-
+| <code><nowiki>{{Numdisplay|9999}}</nowiki></code> || {{Numdisplay|9999}}
+|-
+| <code><nowiki>{{Numdisplay|3e35}}</nowiki></code> || {{Numdisplay|3e35}}
+|-
+| <code><nowiki>{{Chancedisplay|0.05}}</nowiki></code> || {{Chancedisplay|0.05}}
+|-
+| <code><nowiki>{{Chancedisplay|0.00025}}</nowiki></code> || {{Chancedisplay|0.00025}}
+|}
+
+Follow these rules.
+* '''Choose the template by what the field is, not by the value.''' A value of <code>0.5</code> that means half a level is an amount. If you give it to <code>Chancedisplay</code> it is drawn as ''1 in 2''. A field called ''chance'' may not be a probability at all.
+* '''Write the number without commas.''' Write <code>2000</code>. If you write <code>2,000</code>, <code>Numdisplay</code> shows an error and the page is added to the category ''Error Template NumberFormater''.
+* '''Do not give <code>Chancedisplay</code> a chance of zero.''' Zero is not a chance. Leave the cell empty or write a dash.
+* '''Write an exact price in full.''' <code>Numdisplay</code> rounds. The prices 261,725 and 261,410 both show as <code>262 K</code>. When the reader pays a price or compares a count exactly, write it in full with commas as plain text.

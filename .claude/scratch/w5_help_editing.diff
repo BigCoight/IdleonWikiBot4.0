@@ -1,0 +1,11 @@
+--- Help:Editing (live)
++++ Help:Editing (new)
+@@ -1,6 +1,8 @@
+ == Important note ==
+ 
+ After updates we generally update a lot of things via script, like droptables, npcs, enemies, and items. Other things are done manually.
++
++'''Tables drawn from game data.''' A bot writes many tables on this wiki from the game's files. [[Help:Bot Data]] says which pages the bot writes and which are yours. It also says how to add a note and how to correct an item's source.
+ 
+ '''Do NOT add unreleased, alpha content OR Treasure hunt walkthroughs (Lavas request).'''
+ 

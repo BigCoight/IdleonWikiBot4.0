@@ -106,6 +106,7 @@ class TestWhereATableReadPoints:
             "ArmoryUpgradeRepo",
             "ButtonTaskRepo",
             "FarmingStickerRepo",
+            "JellyCellRepo",
             "JellyObstructionRepo",
             "JellyUpgradeRepo",
             "MineheadGlimboTradeRepo",

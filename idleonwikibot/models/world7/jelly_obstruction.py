@@ -1,4 +1,4 @@
-"""An obstruction of the Jelly operation, and the bonus clearing it gives."""
+"""One of the Jelly Operator's obstructions."""
 
 from __future__ import annotations
 
@@ -7,22 +7,28 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
 class JellyObstruction(Model):
-    """An obstruction of the Jelly operation, and the bonus clearing it gives.
+    """An obstruction, in the order they are operated on, and what removing it gives.
 
-    Read from entries 45, 46, 47 of the ragged ``Research`` list, in step.
+    ``Research[45]``, ``[46]`` and ``[47]`` run one entry per obstruction,
+    indexed by the place in the fight order: ``Research[7][9]``, the count
+    removed so far, is the one operated on next, and ``RoG_BonusQTY(t)`` pays
+    ``Research[47][t]`` once that count passes ``t``.
+
+    HP, the time limit and the kill interval are not carried: the game computes
+    them from the position (``JellyRules``).
     """
 
-    #: The position within each entry, from 0.
-    index: Count
-    #: The obstruction's name.
+    #: The place in the fight order, from 0.
+    position: Count
     name: DisplayText
-    #: The bonus clearing it gives; `{` is `bonus`.
-    description: DisplayText
-    #: What fills the description's `{`.
-    bonus: Numeric
+    #: What removing it grants, for the rest of the game. ``{`` is the amount,
+    #: rounded; ``}`` is ``1 + amount / 100`` as a multiplier.
+    #: ``Nothing_yet...`` is the game's word for none.
+    bonus: DisplayText
+    bonus_amount: Numeric
 
     class Meta:
-        match_on = "index"
+        match_on = "position"
         title = "name"
 
     def render(self) -> str:

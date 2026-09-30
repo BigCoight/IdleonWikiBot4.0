@@ -55,6 +55,7 @@ from idleonwikibot.core.wiki.subjects import (
     item_recipe,
     item_source,
     item_uses,
+    jelly_operator,
     laboratory,
     legend_talents,
     minehead,
@@ -84,6 +85,7 @@ from idleonwikibot.core.wiki.subjects import (
     zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
+from idleonwikibot.core.wiki.subjects.events import page as events_page
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.subjects.spelunking import page as spelunking_page
 
@@ -147,6 +149,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     poppy.poppy_data,
     orion.orion_data,
     minehead.minehead_data,
+    jelly_operator.jelly_operator_data,
     coral_reef.coral_reef_data,
     legend_talents.legend_talents_data,
     zenith_market.zenith_market_data,
@@ -172,6 +175,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     alchemy.alchemy_data,
     windwalker.windwalker_data,
     area.area_data,
+    events_page.events_data,
 )
 
 
