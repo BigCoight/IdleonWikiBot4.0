@@ -35,7 +35,7 @@ local CLASSES = {
     { name = 'Wind Walker', colour = '143, 207, 255', link = 'Wind_Walker#Tempest Form', form = 'Tempest Mode' },
     { name = 'Arcane Cultist', colour = '218, 105, 255', link = 'Arcane Cultist#Arcane Form', form = 'Arcane Form' },
 }
---- The largest an item's icon is drawn in the Master Classes table, either way.
+--- The largest an item's icon is drawn, either way, in the drop and Master Classes tables.
 local ICON = '36x36px'
 
 local function given(value)
@@ -411,18 +411,21 @@ end
 
 --- The icon, the name and the quantity of one drop.
 local function cells(drop)
+    local function icon(file, link)
+        return string.format('[[File:%s|%s|link=%s]]', file, ICON, link)
+    end
     if drop.Kind == 'Coin' then
-        return '[[File:Coins.gif|link=Coins]]', 'Coin', amount(drop.Quantity)
+        return icon('Coins.gif', 'Coins'), 'Coin', amount(drop.Quantity)
     elseif drop.Kind == 'Card' then
-        return '[[File:' .. drop.Name .. '.png|link=Cards]]', '[[' .. drop.Name .. ']]', '1'
+        return icon(drop.Name .. '.png', 'Cards'), '[[' .. drop.Name .. ']]', '1'
     elseif drop.Kind == 'Talent' then
-        return '[[File:Special Talent Book.png|link=Special Talents]]',
+        return icon('Special Talent Book.png', 'Special Talents'),
             string.format('[[Special Talents#%s|%s (Special Talent Book)]]', drop.Name, drop.Name), '1'
     elseif drop.Kind == 'Recipe' then
         local tier = RECIPE_TIER[tonumber(drop.Tab)] or 'Unknown'
-        return '[[File:' .. tier .. '_Recipe.png|link=' .. drop.Name .. ']]', tooltip(drop.Name), '1'
+        return icon(tier .. '_Recipe.png', drop.Name), tooltip(drop.Name), '1'
     end
-    return '[[File:' .. drop.Name .. '.png|link=' .. drop.Name .. ']]', tooltip(drop.Name), amount(drop.Quantity)
+    return icon(drop.Name .. '.png', drop.Name), tooltip(drop.Name), amount(drop.Quantity)
 end
 
 local function separator(drop, effective)
