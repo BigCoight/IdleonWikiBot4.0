@@ -62,6 +62,7 @@ from idleonwikibot.core.extract.snail_ranks import SNAIL_RANKS
 from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
+from idleonwikibot.core.extract.sticker_depot import STICKER_DEPOT
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
 from idleonwikibot.core.extract.table_rules import TABLE_RULES
@@ -136,6 +137,7 @@ FACTS: tuple[Fact, ...] = (
     PET_ARENA_RULES,
     ARMORY_FILLS,
     CROP_RULES,
+    STICKER_DEPOT,
 )
 
 
