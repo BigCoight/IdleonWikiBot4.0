@@ -1080,6 +1080,16 @@ class TestTheFolderOfPagesWrittenOnce:
         with pytest.raises(handover.NotHandedOver, match="not in Template:"):
             handover.read(tmp_path)
 
+    def test_a_help_page_is_handed_over(self, tmp_path: Path) -> None:
+        # The reference pages for editors are written once and are theirs
+        # after; they are not articles, so the folder may hold them.
+        (tmp_path / "_pages.json").write_text(
+            json.dumps([{"file": "Help_Bot_Data.wiki", "title": "Help:Bot Data"}]),
+            encoding="utf-8",
+        )
+        (tmp_path / "Help_Bot_Data.wiki").write_text("Text.", encoding="utf-8")
+        assert [one.title for one in handover.read(tmp_path)] == ["Help:Bot Data"]
+
     def test_a_subject_is_matched_on_its_title(self) -> None:
         titles = [one.title for one in handover.for_subject("tome")]
         assert "Template:TomeTable/row" in titles
