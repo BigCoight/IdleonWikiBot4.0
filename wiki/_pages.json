@@ -972,12 +972,20 @@
   "title": "Module:AreaMapDisplay"
  },
  {
+  "file": "Module_JellyOperator.lua",
+  "title": "Module:JellyOperator"
+ },
+ {
   "file": "Template_AreaSection.wiki",
   "title": "Template:AreaSection"
  },
  {
   "file": "Data_Area_Notes.wiki",
   "title": "Data:Area Notes"
+ },
+ {
+  "file": "Data_Jelly_Operator_Notes.wiki",
+  "title": "Data:Jelly Operator Notes"
  },
  {
   "file": "Template_AreaMapDisplay_styles.css",

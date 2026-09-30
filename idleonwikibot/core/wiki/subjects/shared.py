@@ -183,6 +183,18 @@ def price(value: Fraction) -> str:
     return str(whole) if part == 0 else f"{whole}.{part:02d}"
 
 
+def multiplier(value: float) -> str:
+    """A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it.
+
+    Two decimals always, rounded half up as the game's ``Math.round`` is, a
+    value past a million in ``M``: 2 is ``2.00``, 1.3 is ``1.30``. The game's
+    trailing ``#`` is dropped, as its screens drop it.
+    """
+    if value > 1e6:
+        return f"{math.floor(value / 1e6 * 100 + 0.5) / 100:.2f}M"
+    return f"{math.floor(value * 100 + 0.5) / 100:.2f}"
+
+
 def geometric(first: Fraction, ratio: Fraction, count: int) -> Fraction:
     """``first * ratio**level`` summed over levels 0 to ``count - 1``."""
     if count <= 0:

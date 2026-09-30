@@ -142,12 +142,47 @@ note = "`CanWeBuyUpg` lets position t be bought only when `save.Research[17][Res
 
 [[entry]]
 section = "Research"
+index = 45
+name = "JellyObstructionNames"
+evidence = "content"
+note = "72 names, `Longbone` to `Centurion_Helmet`. The Jelly Operator screen writes `Research[45][Research[7][9]]` into `The_operation_was_a_success!_The_..._obstruction_was_fully_removed` and into each box of its bonus page; `Research[7][9]` counts the obstructions removed. No named rule reads it."
+
+[[entry]]
+section = "Research"
+index = 46
+name = "JellyObstructionBonuses"
+evidence = "content"
+note = "72 bonus sentences, one per obstruction. The Jelly Operator bonus page draws `Research[46][t]` beside `Research[45][t]`, with `{` replaced by `RoG_BonusQTY(t)` rounded and `}` by `1 + RoG_BonusQTY(t)/100`, which returns `Research[47][t]`. No named rule reads it."
+
+[[entry]]
+section = "Research"
 index = 47
 name = "RoG_BonusQTY"
 evidence = "rule"
 
 [[entry]]
 section = "Research"
+index = 48
+name = "JellyCellGlyphs"
+evidence = "content"
+note = "9 single characters, one per cell: the font glyph the Jelly Operator screen draws for each owned cell in its list of cells, beside the cell's level. No named rule reads it."
+
+[[entry]]
+section = "Research"
+index = 49
+name = "JellyCellShapes"
+evidence = "content"
+note = "9 comma-joined offset lists, one per cell: the slots a cell covers, from its core, on the Jelly's grid 18 wide (`1` right, `18` below). The screen reads them to check a cell being placed fits unlocked slots (`SlotUnlocked`) and to find the cells on the slots the obstruction attacks. No named rule reads it."
+
+[[entry]]
+section = "Research"
 index = 50
 name = "SlotUnlocked"
 evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 51
+name = "JellyCellBulletOffsets"
+evidence = "content"
+note = "9 triples `x,y,spread`, one per cell: where the screen spawns the cell's attack picture relative to its core (`Research[51][cell].split(',')[0..2]`, the third times a random -1 to 1). Drawing only. No named rule reads it."

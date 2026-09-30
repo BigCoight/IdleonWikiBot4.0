@@ -1,0 +1,49 @@
+"""The Jelly Operator's obstructions."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world7.jelly_obstruction import JellyObstruction
+from idleonwikibot.repos.base import Repository
+
+#: The entries of `Research` describing the obstructions, one value each,
+#: indexed by the place in the fight order.
+NAMES, BONUSES, AMOUNTS = 45, 46, 47
+ENTRIES = (NAMES, BONUSES, AMOUNTS)
+
+
+class JellyObstructionRepo(Repository[JellyObstruction]):
+    """`Research[45..47]`, keyed by the obstruction's place in the fight order.
+
+    **Lists out of step would pair an obstruction with another's bonus**, so
+    lists of different lengths are reported and only the places all three
+    reach are read.
+    """
+
+    sections = ("Research",)
+    category = "Worlds/7"
+
+    def build(self) -> None:
+        section = self.section()
+        if len(section) <= max(ENTRIES):
+            self.version.problem(
+                f"Research has {len(section)} entries; the Jelly obstructions are at {ENTRIES}"
+            )
+            return
+        lengths = [len(section[entry]) for entry in ENTRIES]
+        reach = min(lengths)
+        if len(set(lengths)) > 1:
+            self.version.problem(
+                f"Research entries {ENTRIES} hold {lengths} values; only the first {reach} are read together"
+            )
+        for position in range(reach):
+            try:
+                one = JellyObstruction(
+                    position=position,
+                    name=section[NAMES][position],
+                    bonus=section[BONUSES][position],
+                    bonus_amount=section[AMOUNTS][position],
+                )
+            except ValueError as error:
+                self.version.problem(f"Research[{NAMES}] position {position}: {error}")
+                continue
+            self.add(str(position), one)
