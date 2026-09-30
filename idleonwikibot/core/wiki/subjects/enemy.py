@@ -31,8 +31,10 @@ still says where a list of sources links it (``link``, ``label``):
   fight reads; the Emperor's health is its first showdown's (``scaled``
   ``showdowns``), and his defence and EXP, which the fight takes from
   Kattlekruk's slot, are left out. A boss's hits are not one attack, so it has
-  none. A difficulty the door does not offer has no row. The items a kill adds
-  once, after rolling its list, are gated ``per_kill``.
+  none, and no coins, Weakness or Master Classes drops: its kill is its
+  handler's, never a monster's. A difficulty the door does not offer has no
+  row. The items a kill adds once, after rolling its list, are gated
+  ``per_kill``.
 
 **The article** is the game's name for a monster in the card order, or the
 title `overrides/tables/enemy_pages.toml` gives; a monster outside the card
@@ -439,6 +441,10 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
         drops = _drops(enemy.drops.drops if enemy.drops else [], source) + code.get(key, [])
         if boss is not None:
             scaled = boss["scaled"]
+            # A boss's reward is its kill handler's, never `MonsterKill`'s: the
+            # actors hit are its parts, so the Master Classes' roll and the
+            # Weakness, which read a killed monster's coins, never see it.
+            coins = None
             for drop in drops:
                 if drop.get("item") in boss["once"]:
                     drop["gate"] = {**drop.get("gate", {}), "condition": "per_kill"}
@@ -471,7 +477,7 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             "next": page_of(walk.next, "next") if walk is not None else None,
             "drops": drops,
             # A kill: skill nodes and chests are not killed.
-            "classDrops": class_drops(enemy, source) if str(details.afk_type) == FIGHTING else [],
+            "classDrops": class_drops(enemy, source) if str(details.afk_type) == FIGHTING and boss is None else [],
         }
         if rules is not None and walk is not None and walk.has_crystal and crystal_id:
             rule = rules.crystal

@@ -79,6 +79,12 @@ gem at World 2 merit 5 ("World bosses can now drop gems") level ÷ 12, while
 needs level ÷ 12 above a random number plus 0.85, which the merit's maximum
 level cannot reach.
 
+**A boss gives no Master Classes drops.** The class roll runs in the monster
+death path on the dying actor's own id, and in a boss fight the actors hit are
+the boss's parts (`BossPart`, `EfauntArm`); the reward is the kill handler's.
+The boss monsters' `EnemyData` rows carry no coins, Weakness or class drops
+(W15 gave Chizoar to the Emperor four class rows each).
+
 ## Where it lives
 
 - `core/wiki/subjects/boss.py` writes **`Module:Bosses/data.json`**: per boss,
