@@ -17,6 +17,7 @@ from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
+from idleonwikibot.core.extract.button_bonuses import BUTTON_BONUSES
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.core.extract.class_drops import CLASS_DROPS
@@ -132,6 +133,7 @@ FACTS: tuple[Fact, ...] = (
     MASTER_CLASS_TASKS,
     OBOL_RULES,
     PET_ARENA_RULES,
+    BUTTON_BONUSES,
 )
 
 

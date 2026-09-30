@@ -133,6 +133,10 @@ REFINERY_RULES = rules_fact(
     "refinery_rules", "Refinery", ("PowerCAP", "CostsMulti", "PowerPerCycle"),
     "a salt rank's power cap, cost multiplier and power per cycle",
 )
+BUTTON_RULES = rules_fact(
+    "button_rules", "Minehead", ("Button_Task", "Button_REQ", "Button_BonusPerTime"),
+    "the Button's task and requirement by presses made, and each bonus's amount per press",
+)
 DUNGEON_PARTY = rules_fact(
     "dungeon_party_rule", "DungeonStat", ("DropRate_Adjust",),
     "the dungeon drop rate by party size",
@@ -293,6 +297,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     GIANT_MOB,
     COOKING_RULES,
     REFINERY_RULES,
+    BUTTON_RULES,
     DUNGEON_PARTY,
     ARCADE_COST,
     COIN_DROP,

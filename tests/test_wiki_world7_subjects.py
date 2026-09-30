@@ -12,6 +12,7 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     bubba,
+    button,
     clamworks,
     coral_reef,
     legend_talents,
@@ -28,6 +29,7 @@ BUILDERS = [
     poppy.poppy_data,
     orion.orion_data,
     minehead.minehead_data,
+    button.button_data,
     coral_reef.coral_reef_data,
     legend_talents.legend_talents_data,
     zenith_market.zenith_market_data,
@@ -81,3 +83,14 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
     lab = _page(research.research_data, version)
     assert [len(lab[k]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]
+
+
+def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version]) -> None:
+    page = _page(button.button_data, extracted("1.22"))
+    assert [len(page[k]) for k in ("tasks", "bonuses", "presses")] == [57, 9, 500]
+    # The requirement as the panel rounds it, which the wiki's press 42 shows.
+    assert page["presses"][41]["requirement"] == 104_217
+    # The glyphs and line breaks of the panel's names are not a table's.
+    assert [one["label"] for one in page["bonuses"][:4]] == [
+        "}x Res. XP", "}x Minehead", "}x Sushi", "}x Arti. Odds",
+    ]

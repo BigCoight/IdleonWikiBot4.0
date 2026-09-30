@@ -25,6 +25,8 @@ from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
 )
 from idleonwikibot.repos.world5.gaming_snail_rank_repo import GamingSnailRankRepo
 from idleonwikibot.repos.world5.msa_bonus_repo import MsaBonusRepo
+from idleonwikibot.repos.world7.button_bonus_repo import ButtonBonusRepo
+from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
 from idleonwikibot.repos.world7.gallery_slot_grade_repo import GallerySlotGradeRepo
 from idleonwikibot.repos.world7.nametag_deposit_repo import NametagDepositRepo
 
@@ -124,3 +126,26 @@ def test_pet_arena_health_is_the_arenas_rule(v122: Version) -> None:
     # Wave 1's shipped health columns sum to 225, which the wiki prints; the
     # arena fights 273.
     assert round(waves.require("0").hp_by_cycle[0]) == 273
+
+
+def test_button_presses_run_the_games_rules(v122: Version) -> None:
+    presses = ButtonPressRepo.load(v122)
+    assert len(presses.as_list) == 500
+    first = presses.require("1")
+    # The wiki's press 1: "Find at least 500 items, as shown by the Slab".
+    assert (first.task, first.requirement, first.bonus) == (42, 500, 0)
+    # A step task is rounded up by the game: press 5 needs Spelunking LV 27,
+    # where the curve alone reads 26.
+    assert presses.require("5").requirement == 27
+    # An exponent task is not rounded: the panel rounds 104,217.09 to 104,217.
+    assert round(presses.require("42").requirement, 2) == 104_217.09
+    # Presses 491 to 495 raise Class EXP; press 500 wraps to Research XP.
+    assert (presses.require("491").bonus, presses.require("500").bonus) == (8, 0)
+
+
+def test_button_bonuses_are_the_panels_own(v122: Version) -> None:
+    bonuses = ButtonBonusRepo.load(v122)
+    assert [one.per_press for one in bonuses.as_list] == [2, 3, 2, 2, 4, 5, 4, 25, 5]
+    # The panel's names, glyphs and all; the wiki's are longer ("Research XP").
+    assert bonuses.require("0").label.raw == "}x_Res._XP割"
+    assert bonuses.require("8").label.raw == "+{%_Class_XP"

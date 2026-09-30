@@ -8,6 +8,10 @@
   "title": "Data:Arcade"
  },
  {
+  "file": "Data_Area_Notes.wiki",
+  "title": "Data:Area Notes"
+ },
+ {
   "file": "Data_Autolink.wiki",
   "title": "Data:Autolink"
  },
@@ -22,6 +26,10 @@
  {
   "file": "Data_Bubba_Notes.wiki",
   "title": "Data:Bubba Notes"
+ },
+ {
+  "file": "Data_Button_Notes.wiki",
+  "title": "Data:Button Notes"
  },
  {
   "file": "Data_Caverns_Notes.wiki",
@@ -50,6 +58,14 @@
  {
   "file": "Data_Dungeon_Items_Notes.wiki",
   "title": "Data:Dungeon Items Notes"
+ },
+ {
+  "file": "Data_Enemies.wiki",
+  "title": "Data:Enemies"
+ },
+ {
+  "file": "Data_Enemy_Drops.wiki",
+  "title": "Data:Enemy Drops"
  },
  {
   "file": "Data_Equinox_Notes.wiki",
@@ -118,6 +134,10 @@
  {
   "file": "Data_Item_4.wiki",
   "title": "Data:Item 4"
+ },
+ {
+  "file": "Data_Jelly_Operator_Notes.wiki",
+  "title": "Data:Jelly Operator Notes"
  },
  {
   "file": "Data_Laboratory_Notes.wiki",
@@ -248,12 +268,40 @@
   "title": "Data:Zenith Market Notes"
  },
  {
+  "file": "Help_Bot_Data.wiki",
+  "title": "Help:Bot Data"
+ },
+ {
+  "file": "Help_Bot_Data_Notes.wiki",
+  "title": "Help:Bot Data/Notes"
+ },
+ {
+  "file": "Help_Bot_Data_Sources.wiki",
+  "title": "Help:Bot Data/Sources"
+ },
+ {
+  "file": "Help_Bot_Data_Tables.wiki",
+  "title": "Help:Bot Data/Tables"
+ },
+ {
   "file": "Module_Alchemy.lua",
   "title": "Module:Alchemy"
  },
  {
   "file": "Module_Arcade.lua",
   "title": "Module:Arcade"
+ },
+ {
+  "file": "Module_Area.lua",
+  "title": "Module:Area"
+ },
+ {
+  "file": "Module_AreaMapDisplay.lua",
+  "title": "Module:AreaMapDisplay"
+ },
+ {
+  "file": "Module_Area_Notes.lua",
+  "title": "Module:Area/Notes"
  },
  {
   "file": "Module_Autolink.lua",
@@ -270,6 +318,10 @@
  {
   "file": "Module_Bubba.lua",
   "title": "Module:Bubba"
+ },
+ {
+  "file": "Module_Button.lua",
+  "title": "Module:Button"
  },
  {
   "file": "Module_CardTable.lua",
@@ -312,12 +364,16 @@
   "title": "Module:DungeonItems"
  },
  {
-  "file": "Module_Events.lua",
-  "title": "Module:Events"
+  "file": "Module_Enemy.lua",
+  "title": "Module:Enemy"
  },
  {
   "file": "Module_Equinox.lua",
   "title": "Module:Equinox"
+ },
+ {
+  "file": "Module_Events.lua",
+  "title": "Module:Events"
  },
  {
   "file": "Module_Farming.lua",
@@ -390,6 +446,10 @@
  {
   "file": "Module_ItemUses.lua",
   "title": "Module:ItemUses"
+ },
+ {
+  "file": "Module_JellyOperator.lua",
+  "title": "Module:JellyOperator"
  },
  {
   "file": "Module_Laboratory.lua",
@@ -536,6 +596,14 @@
   "title": "Template:ArcadeShopTable"
  },
  {
+  "file": "Template_AreaMapDisplay_styles.css",
+  "title": "Template:AreaMapDisplay/styles.css"
+ },
+ {
+  "file": "Template_AreaSection.wiki",
+  "title": "Template:AreaSection"
+ },
+ {
   "file": "Template_Autolink.wiki",
   "title": "Template:Autolink"
  },
@@ -590,6 +658,26 @@
  {
   "file": "Template_DialogueStore.wiki",
   "title": "Template:DialogueStore"
+ },
+ {
+  "file": "Template_EnemyDropStore.wiki",
+  "title": "Template:EnemyDropStore"
+ },
+ {
+  "file": "Template_EnemyDropTable.wiki",
+  "title": "Template:EnemyDropTable"
+ },
+ {
+  "file": "Template_EnemyInfobox.wiki",
+  "title": "Template:EnemyInfobox"
+ },
+ {
+  "file": "Template_EnemyNote.wiki",
+  "title": "Template:EnemyNote"
+ },
+ {
+  "file": "Template_EnemyStore.wiki",
+  "title": "Template:EnemyStore"
  },
  {
   "file": "Template_FishingToolkitStore.wiki",
@@ -784,6 +872,10 @@
   "title": "Template:SetTable"
  },
  {
+  "file": "Template_SharedDropTable.wiki",
+  "title": "Template:SharedDropTable"
+ },
+ {
   "file": "Template_SkillMasteryNote.wiki",
   "title": "Template:SkillMasteryNote"
  },
@@ -962,89 +1054,5 @@
  {
   "file": "Template_TrapBoxTierStore.wiki",
   "title": "Template:TrapBoxTierStore"
- },
- {
-  "file": "Module_Area.lua",
-  "title": "Module:Area"
- },
- {
-  "file": "Module_Area_Notes.lua",
-  "title": "Module:Area/Notes"
- },
- {
-  "file": "Module_AreaMapDisplay.lua",
-  "title": "Module:AreaMapDisplay"
- },
- {
-  "file": "Module_JellyOperator.lua",
-  "title": "Module:JellyOperator"
- },
- {
-  "file": "Template_AreaSection.wiki",
-  "title": "Template:AreaSection"
- },
- {
-  "file": "Data_Area_Notes.wiki",
-  "title": "Data:Area Notes"
- },
- {
-  "file": "Data_Jelly_Operator_Notes.wiki",
-  "title": "Data:Jelly Operator Notes"
- },
- {
-  "file": "Template_AreaMapDisplay_styles.css",
-  "title": "Template:AreaMapDisplay/styles.css"
- },
- {
-  "file": "Help_Bot_Data.wiki",
-  "title": "Help:Bot Data"
- },
- {
-  "file": "Help_Bot_Data_Notes.wiki",
-  "title": "Help:Bot Data/Notes"
- },
- {
-  "file": "Help_Bot_Data_Sources.wiki",
-  "title": "Help:Bot Data/Sources"
- },
- {
-  "file": "Help_Bot_Data_Tables.wiki",
-  "title": "Help:Bot Data/Tables"
- },
- {
-  "file": "Module_Enemy.lua",
-  "title": "Module:Enemy"
- },
- {
-  "file": "Template_EnemyInfobox.wiki",
-  "title": "Template:EnemyInfobox"
- },
- {
-  "file": "Template_EnemyDropTable.wiki",
-  "title": "Template:EnemyDropTable"
- },
- {
-  "file": "Template_EnemyNote.wiki",
-  "title": "Template:EnemyNote"
- },
- {
-  "file": "Template_EnemyStore.wiki",
-  "title": "Template:EnemyStore"
- },
- {
-  "file": "Template_EnemyDropStore.wiki",
-  "title": "Template:EnemyDropStore"
- },
- {
-  "file": "Data_Enemies.wiki",
-  "title": "Data:Enemies"
- },
- {
-  "file": "Data_Enemy_Drops.wiki",
-  "title": "Data:Enemy Drops"
- },
- {
-  "file": "Template_SharedDropTable.wiki",
-  "title": "Template:SharedDropTable"
  }
 ]
