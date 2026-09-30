@@ -68,7 +68,7 @@ def _add_root(parser: argparse.ArgumentParser) -> None:
         "--server-archive",
         type=Path,
         default=SERVER_ARCHIVE_ROOT,
-        help=f"Where snapshots are kept. Default: {SERVER_ARCHIVE_ROOT}",
+        help="Where snapshots are kept.",
     )
 
 

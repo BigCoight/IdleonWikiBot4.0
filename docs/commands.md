@@ -616,7 +616,7 @@ python -m idleonwikibot server fetch
 | `--credentials` | no | The server credentials file. Default: $IDLEON_SERVER_CREDENTIALS, else idleon-server-credentials.toml beside the checkout. |
 | `--anonymous` | no | Read without signing in. The server answers `_vars` and refuses `_TOURNAMENT`; the refusal is kept in the snapshot as the server gave it. |
 | `--game-dir` | no | The game's install directory. |
-| `--server-archive` | no | Where snapshots are kept. Default: C:\Users\AJZul\Desktop\IdleonWork\wt-08\archive-server Default `./archive-server`. |
+| `--server-archive` | no | Where snapshots are kept. Default `./archive-server`. |
 
 ### `server show`
 
@@ -629,7 +629,7 @@ python -m idleonwikibot server show
 | Argument | Required | What it is |
 | --- | --- | --- |
 | `--snapshot` | no | A snapshot file instead of the newest. |
-| `--server-archive` | no | Where snapshots are kept. Default: C:\Users\AJZul\Desktop\IdleonWork\wt-08\archive-server Default `./archive-server`. |
+| `--server-archive` | no | Where snapshots are kept. Default `./archive-server`. |
 
 ### `archive capture`
 
