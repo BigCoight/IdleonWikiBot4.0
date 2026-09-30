@@ -1,6 +1,7 @@
 # Parent repositories -- measurements
 
-Task 9. Build 1.22 (bundle `49a106e5ea60`), `main` at `b6eb0d9`. 2026-09-29.
+Task 9. Build 1.22 (bundle `49a106e5ea60`), `main` at `b6eb0d9`. 2026-09-29;
+re-measured after merging `main` at `f45bc4cd` (W3, W5, W14), 2026-09-30.
 The maintainer approved the whole proposal, with one change: a parent is added
 beside the repositories it joins and none is removed. What was built is listed
 under *Built*; the entry-by-entry verdicts are as built.
@@ -40,14 +41,14 @@ after a rule reading one of its rows -- `TaskShopDesc[0]`, `TaskShopDesc[2]`,
 
 | | Count |
 | --- | ---: |
-| Export files, `main` / branch | 1,171 / 1,268 |
-| Identical | 1,088 |
-| Only on the branch (JSON of the 24 new repositories, their lists and TypeScript) | 97 |
+| Export files, `main` / branch | 1,191 / 1,284 |
+| Identical | 1,108 |
+| Only on the branch (JSON of the 23 new repositories, their lists and TypeScript) | 93 |
 | Only on `main` | 0 |
 | Changed | 83 (22 repositories' JSON, with their lists and TypeScript) |
 
 Every changed repository file only gains: new keys on existing rows (21
-files), ten newly named `RandoListRepo` entries, and 23 grants on eight
+files), ten newly named `RandoListRepo` entries, and 16 grants on seven
 `StatBonusRepo` bonuses from the 13 newly classified text fields. No value on
 `main` changes and no key disappears.
 
@@ -81,7 +82,7 @@ differently from the fork.
 | Fork repository | Pattern | What it joins | Why, from the code | Ours | Status |
 | --- | --- | --- | --- | --- | --- |
 | `WorshipRepo` | parent over sections | `WorshipInfo` waves, `WorshipBASEinfos`, `WorshipNODESnETC`, per trial | all three indexed by `WorshipStuff("TrialType", CurrentMap)`, itself read from `WorshipMapType` | `WorshipTotemRepo` (`WorshipBASEinfos`, `WorshipMapType`), `WorshipWaveRepo` (`WorshipInfo`); `WorshipNODESnETC` unread | split |
-| `JellyObstructionRepo` | parent over one section's entries | `Research[45]`, `[46]`, `[47]` | `JellyOperation("RoG_BonusQTY", t)` returns `Research[47][t]` and fills the `{` of `Research[46][t]`; `Research[45][t]` is drawn as obstruction `t`'s name | none | split (proposed new) |
+| `JellyObstructionRepo` (built on `main` by W14, kept at the merge) | parent over one section's entries | `Research[45]`, `[46]`, `[47]` | `JellyOperation("RoG_BonusQTY", t)` returns `Research[47][t]` and fills the `{` of `Research[46][t]`; `Research[45][t]` is drawn as obstruction `t`'s name | none | split (proposed new) |
 | `AchievementMetadataRepo` | metadata | `AchieveOrderingz`, `AchSteam2Reg`, `AchBallzBonuses` | each is keyed by achievement: display order per world tab, the Steam achievement's in-game index, the arcade-ball bonus an achievement grants (`AchieveStatus(AchBallzBonuses[i][0])` adds `[i][1]`) | `SteamAchievementRepo` (`AchSteam2Reg`); the other two unread | split |
 | `DungItemRepo` | parent over sections | `DungItems`, `UnlockinRNGitems` | `UnlockinRNGitems[item]` is the achievement that unlocks dungeon item `item` ("Unlock this item by completing the '...' Achievement") | `DungeonItemRepo` (`DungItems` only) | split |
 | `FountainUpgradeRepo` | parent over sections | `HoleFountUPG`, `HolesInfo[76]` | `Holes2("CanWeBUY_Marbleize", t, i)` is 0 when `t_i` is in `HolesInfo[76]` | `FountainUpgradeRepo` (`HoleFountUPG` only) | split |
@@ -144,12 +145,13 @@ where a system's loose section entries would also go (a metadata row), and
 | Parent beside its children | `WorshipTrialRepo` (totem, 30 waves, path, name), `MonumentRepo` (unlocks, rewards) | 2 |
 | Table keyed by an entity, onto its rows | `AchievementRepo` (`steamIndex`, `arcadeBallBonus`, `displayOrder`), `DungeonItemRepo.unlockAchievement`, `FountainUpgradeRepo.canMarbleize` | 3 repositories |
 | Code fact onto the rows it describes | `OrionUpgradeRepo.fillPerLevel`, `CoralKidUpgradeRepo` (`costGrowth`, `bonus`, `unlockLevel`), `BubbaUpgradeRepo.discount` | 3 repositories |
-| New repository over entries read in step | `JellyObstructionRepo`, `RoyalStatueRepo`, `ResearchMagnifierRepo`, `MineheadGlimboTradeRepo`, `BubbaCharismaRepo`, `BubbaMegafleshRepo`, `SpelunkingToolRepo`, `SummoningWinBonusRepo`, `SummoningEndlessRoundRepo`, `FarmingCropScientistRepo`, `ItemCouponRepo` | 11 |
+| New repository over entries read in step | `RoyalStatueRepo`, `ResearchMagnifierRepo`, `MineheadGlimboTradeRepo`, `BubbaCharismaRepo`, `BubbaMegafleshRepo`, `SpelunkingToolRepo`, `SummoningWinBonusRepo`, `SummoningEndlessRoundRepo`, `FarmingCropScientistRepo`, `ItemCouponRepo` (`JellyObstructionRepo` was built here too, and replaced at the merge by W14's, which reads the same entries) | 10 |
 | Loose entry onto an existing repository's rows | keychain tier, boss health bar, talent library book and dungeon use, building requirement base and unbuilt text, breed-chance divisor, gemstone bonus text, World 4 task targets, respawn-merit monsters, GemP19's obol pool | 10 repositories |
 | New one-row metadata repository | `WorshipRulesRepo`, `ConstructionRulesRepo`, `RefineryRulesRepo`, `CookingRulesRepo`, `DungeonRulesRepo`, `RandomEventRulesRepo`, `CompassRulesRepo`, `HoleRulesRepo`, `JadeEmporiumRulesRepo`, `SlabRulesRepo`, `SpelunkingRulesRepo` | 11 |
 | Existing metadata row gains entries | `MineheadRulesRepo.boardSizes`, `BubbaFillsRepo.smokeMeatMultipliers`, `TesseractRulesRepo.mapsWithoutArcaneEnergy` | 3 |
 
-Repositories: 271 before, 295 after; none removed or renamed.
+Repositories: `main` 275, this branch 298 (+23: 2 parents, 10 repositories over
+entries read in step, 11 metadata rows); none removed or renamed.
 
 **Reclassified while building, because the code said otherwise than the
 proposal:** `RANDOlist[2]`, `[3]` are a one-time save migration, not retired
@@ -178,6 +180,11 @@ is: on the developer list (`overrides/tables/written_questions.toml`).
 | `RANDOlist` | 115 | 31 | 38 | 23 | 14 | 1 | 8 |
 | `HolesInfo` | 77 | 35 | 6 | 19 | 0 | 0 | 17 |
 | `Research` | 52 | 26 | 13 | 11 | 0 | 0 | 2 |
+
+After the merge of `main`, W14's `JellyCellRepo` reads `Research[49]` (counted
+interface above) and W14's text answers `Research[50]` (counted on the
+developer list above): a slot region's start, width and height on the grid 18
+wide. Its question is withdrawn; nothing exports `[50]` yet.
 | `NinjaInfo` | 42 | 35 | 3 | 2 | 0 | 0 | 2 |
 | `Spelunky` | 43 | 27 | 12 | 3 | 0 | 0 | 1 |
 | `RandoListo2` | 15 | 12 | 0 | 0 | 0 | 0 | 3 |
@@ -437,12 +444,12 @@ is: on the developer list (`overrides/tables/written_questions.toml`).
 | 42 | home | Royal Statues (Armory) | RoyalStatueRepo | rule RoyalG.StatueBon = [41][t] + [42][t] x (level-1), filling [40][t] |
 | 43 | read | ArmoryUpgradeRepo | | |
 | 44 | read | JellyUpgradeRepo | | |
-| 45 | home | Jelly operation | JellyObstructionRepo | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t] |
-| 46 | home | Jelly operation | JellyObstructionRepo | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t] |
-| 47 | home | Jelly operation | JellyObstructionRepo | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t] |
+| 45 | home | Jelly operation | JellyObstructionRepo (W14's, from the merge) | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t] |
+| 46 | home | Jelly operation | JellyObstructionRepo (W14's, from the merge) | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t] |
+| 47 | home | Jelly operation | JellyObstructionRepo (W14's, from the merge) | rule JellyOperation.RoG_BonusQTY(t) = [47][t] fills [46][t] |
 | 48 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
-| 49 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
-| 50 | dev | Jelly operation | -- | rule JellyOperation.SlotUnlocked loops the values' three numbers; what each is is not settled |
+| 49 | read | JellyCellRepo (W14's, from the merge) | | |
+| 50 | answered | Jelly operation | -- | W14: each slot region's start, width and height on the grid 18 wide (`SlotUnlocked`); not exported |
 | 51 | ui | Minehead / Jelly | -- | code: portrait offsets, scales, colours, glyphs, slot positions |
 
 ### `NinjaInfo` -- 42 entries
