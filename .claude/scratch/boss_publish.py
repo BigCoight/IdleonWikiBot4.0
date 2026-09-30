@@ -110,8 +110,8 @@ for title, (new, base) in articles.items():
     time.sleep(0.5)
 
 purge = list(articles) + TRANSCLUDERS + item_pages
-for at in range(0, len(purge), 40):
-    w._call({"action": "purge", "titles": "|".join(purge[at:at + 40]), "forcelinkupdate": "1"}, post=True)
+for at in range(0, len(purge), 10):
+    w._call({"action": "purge", "titles": "|".join(purge[at:at + 10])}, post=True)
 print(f"  purged {len(purge)} pages")
 for title in articles:
     parsed = w._call({"action": "parse", "page": title, "prop": "text|categories"}, post=True)["parse"]
