@@ -56,7 +56,10 @@ from idleonwikibot.core.extract.orion_fills import ORION_FILLS
 from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.core.extract.pet_arena_rules import PET_ARENA_RULES
 from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
+from idleonwikibot.core.extract.recipe_rules import RECIPE_RULES
 from idleonwikibot.core.extract.report import SectionResult
+from idleonwikibot.core.extract.research_grid_fills import RESEARCH_GRID_FILLS
+from idleonwikibot.core.extract.ribbon_rules import RIBBON_RULES
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.snail_ranks import SNAIL_RANKS
 from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
@@ -138,6 +141,9 @@ FACTS: tuple[Fact, ...] = (
     ARMORY_FILLS,
     CROP_RULES,
     STICKER_DEPOT,
+    RESEARCH_GRID_FILLS,
+    RIBBON_RULES,
+    RECIPE_RULES,
 )
 
 

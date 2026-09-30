@@ -27,24 +27,14 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
+from idleonwikibot.core.wiki.subjects.shared import figure, without_phrases
+from idleonwikibot.core.wiki.subjects.shared import per_level as per
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
 
 #: Phrases the screen fills from a save. Cut from where they start to the end
 #: of their line.
 SAVED = ("Total Bonus", "Currently giving", "Next Unit")
-
-
-def figure(value: float) -> str:
-    """A number as the per-level notation writes it: up to ten significant figures."""
-    return f"{float(value):.10g}"
-
-
-def per(value: float, base: float = 0) -> str:
-    """``{10 per level}``, or ``{50 + 10 per level}`` over a base."""
-    if base:
-        return "{" + f"{figure(base)} + {figure(value)} per level" + "}"
-    return "{" + f"{figure(value)} per level" + "}"
 
 
 def amount(value: float) -> str:
@@ -85,13 +75,7 @@ class Shelves:
 
 def without_saved(text: str) -> str:
     """The text with every save-filled phrase cut to the end of its line."""
-    lines = []
-    for line in text.split("@"):
-        cut = min((line.find(one) for one in SAVED if one in line), default=-1)
-        kept = line[:cut].rstrip() if cut >= 0 else line
-        if kept.strip():
-            lines.append(kept)
-    return "@".join(lines)
+    return without_phrases(text, SAVED)
 
 
 Rule = Callable[[ArmoryFills, Shelves, ArmoryUpgrade, int], Filled | str]
