@@ -1,12 +1,13 @@
 # Task 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots
 
-**Absorbs five residues**, each read in full:
+**Absorbs six residues**, each read in full:
 
 - `tasks/done/what-the-saved-1-21-corpus-is-behind-on.md` (from Task A118)
 - `tasks/done/sixty-one-files-are-over-the-four-hundred-line-cap.md` (from Task A116)
 - `tasks/done/render-an-assignment-used-as-an-expression-with-its-parentheses.md` (from Task A117)
 - `tasks/done/propose-names-for-the-jelly-operation-save-slots.md` (from Task 1)
 - `tasks/done/classify-the-text-fields-the-bonus-sweep-refuses.md` (from Task 6)
+- `tasks/done/index-atlas-names-world-groups-after-a-rule.md` (from Task 9)
 
 Unrelated to each other, merged because a worker reloads the project's context
 on every spawn.
@@ -103,7 +104,20 @@ header specifies; `gather(Version("1.22")).unclassified` empty.
 
 ---
 
-## Across all five
+## Part 6 — The index atlas names a world group after the rule inside it
+
+`python -m idleonwikibot.core.tools.reports.index_atlas --version 1.22` wrote
+three wrong names into `overrides/names/section_indexes/` on 2026-09-29:
+`TaskShopDesc[0]` and `[2]` (World 1's and World 3's merit shops) and
+`DeathNoteMobs[3]` (World 4's Death Note monsters) were named after a rule that
+reads *inside* them. Task 9 removed the three entries; the tool still does it.
+**Acceptance:** an outer index of a section grouped by world is never named after
+a rule reading one of its rows; a test on those three; the atlas re-run on 1.22
+writes no such name.
+
+---
+
+## Across all six
 
 Tests, `ruff`, `mypy --strict` clean; test count has not fallen. **Run the suite
 where the archive is, not in a worktree**, and say which you used — task A118
