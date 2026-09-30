@@ -27,6 +27,60 @@ Of 5,115 hand-written rows on 161 articles:
 
 The 1,250 split as below. About 65 stay hand-written (part 4).
 
+## Where each row of parts 1 to 3 stands (Task 10, 2026-09-30)
+
+Measured on 1.22. **Built** means a repository exports the rows and a test
+checks them against the wiki row named in `wiki-table-sources.md`. A formula
+table runs the game's own expression, stored in `_customblocks`
+(`repos/code_rules.py`); where the wiki differs from the game, the repository
+holds the game's value.
+
+| Plan row | Status | Repository | What W16 needs to know |
+| --- | --- | --- | --- |
+| Map labels | already built | `MapPortalRepo` | `world_map_label_x`, `_y` |
+| Skilling nodes | already built | `MonsterRepo` | filter on `afk_type` |
+| Pet Arena | **built** | `BreedingInfiniteTerritoryRepo` | `hp_by_cycle` (cycles 0-3); `Mob` slots already dropped; column 20 is read by nothing and stays `unread_column_20`. Wave 1's HP is 273, not the wiki's 225 (the shipped columns' sum) |
+| Obol level reqs | already built | `ObolSlotRepo` | |
+| Obol combining, fragmenting | **built** | `ObolRuleRepo` | per obol item; loss is 0 from tier 2 (the draw cannot hit) |
+| Obol rerolling | **blocked** | -- | the per-stat roll weights are not located |
+| Snail ranks | **built** | `GamingSnailRankRepo` | 56 levels; `_GenINFO[132]` of `ActorEvents_577`, proved by push count |
+| Island expeditions | **built** | `IslandExpeditionRepo` | names, descriptions, `costs[n]` by islands unlocked |
+| Shimmer challenges | **built** | `ShimmerChallengeRepo` | `score_for_most` is 15.21x the threshold (the game's `ceil`), not the wiki's 16x |
+| Guild giftboxes | already built | `ItemUseOutcomeRepo` | item `Quest38`, 20 outcomes |
+| Cogs (names, roll odds) | **blocked** | -- | the roll (`_customEvent_WorkbenchStuff2`, 9,809 characters) sets stats, tier, jewel and area from interleaved draws; the roll reader reads one item per draw. Boost areas are `ConstructionCogBoostAreaRepo` |
+| Hoops, Darts | **built** | `MinigameUpgradeRepo` | texts and level slots |
+| Pen Pals | already built | `PenPalsBonusRepo` | |
+| Frog cauldron | **built** | `FrogPartRepo`, `FrogCauldronStageRepo`, `FrogChopSummonRepo` | drop percents are the game's, not the wiki's shifted ones; `threshold` of a chop is unlabelled |
+| Pet food | **built** | `CompanionFoodRepo` | Legacy: cost, multiplier, boxes to reach; other banner: cost, treats to guarantee. The other banner's x1/x3/x7/x15 are **not found**; `band_odds` holds the game's list |
+| Gallery tables 1 and 4 | **built** | `GallerySlotGradeRepo`, `NametagDepositRepo` | grades by multiplier; the grade names are the wiki's |
+| MSA | **built** | `MsaBonusRepo` | 11 bonuses; text through `GamingSuperbitRepo` / `JadeUpgradeRepo` by `gate_index` |
+| Masterius | **built** | `MasterClassTaskRepo` | the Inner Voice's line per class; the "400 in 200 seconds" is `DialogueLineRepo`'s `SceneEvents_108.init` |
+| Alchemy #8-#12 | **built** | `AlchemyLiquidShopCostRepo` | every Liquid Shop row, purchases 0-19 |
+| Arcade #8 | **built** | `ArcadeBonusCostRepo` | reduced costs are the game's per-level rounding (19,472, wiki 19,475) |
+| Arcane Cultist #0 | **built** | `ArcaneCrystalStepRepo` | the game's `getLOG`: 2.000x at 172,380,090 |
+| Breeding #7 | **built** | `BreedingShinyLevelRepo` | days to **exceed** |
+| Coins #1 | **built** | `DropCountRepo` | average drops per kill, chance 0.5 and 1 |
+| Construction #1 | **built** | `RefinerySaltRankRepo` | ranks 1-24 (the cap list's bound) |
+| Cooking #2 | **built** | `CookingMealLevelCostRepo` | levels 0-109, no reductions |
+| Divinity #1 | **built** | `DivinityOfferingCostRepo` | row 0 is 49 and 97, not 50 and 100 |
+| Dungeons #0 | **built** | `DungeonPartyDropRepo` | the per-member multiplier; effective = size x it |
+| Elemental Sorcerer #0 | **built** | `FamilyBonusBreakpointRepo` | every `decay` family bonus; 20 is never reached |
+| Gaming #2 | **built** | `GamingSeashellRankRepo` | |
+| Gaming #3 | already built | `BogLogGuessRepo` | |
+| Giant Monsters #1, #2 | **built** | `GiantMonsterChanceRepo` | 0-30 spawned |
+| Killroy #3 | **built** | `KillroyPrimeRepo` | `damage_percent` caps at 200 |
+| Killroy #4 | not a formula | -- | item-source rows (`SkullShopRepo`) |
+| Sailing #0 | **built** | `SailingSlotCostRepo` | |
+| Upgrade Vault #2 | already built | `VaultUpgradeRepo` | `extra_levels`, `every_levels` |
+| Egg rarities | **built** | `BreedingEggRarityRepo` | EXP and power factors, rank-up base; **Next Mob Chance is not found** |
+| Breedability | **built** | `BreedingHeartRepo` | the game's heart index 0-9 (the wiki counts 1-10) |
+| Kitchens | **built** | `CookingKitchenRepo` | spice indexes; the names are the wiki's |
+| Equinox bar | **built** | `EquinoxBarRepo` | |
+| Post office streaks | **built** | `PostOfficeStreakRepo` | |
+| Sailing chests | **built** | `SailingChestTierRepo` | the game's thresholds, not the wiki's |
+| Ship tiers | **built** | `SailingShipFrameRepo` | 7 frames; the 7th waits on grid square 105 |
+| Event shop history | **built** | `EventShopHistoryRepo` | one row per upgrade index, every edition from 1.00 |
+
 ## 1. Fields on existing repositories (about 235 rows)
 
 | Repository | Change | Wiki tables | Rows | Evidence |

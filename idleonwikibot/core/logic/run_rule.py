@@ -19,7 +19,9 @@ call is ``m._customBlock_Companions(162)`` in one and ``x._customBlock_Companion
   to ``Companions(...)`` answers every call of that block (a block and a game
   attribute can share a name: ``Divinity`` is both);
 - ``u.getServerVarLoad("DivCostAfter3")`` is ``server.DivCostAfter3``;
-- ``c.randomFloat()`` is ``random.randomFloat()``;
+- ``c.randomFloat()`` is ``random.randomFloat()``, and any other call on a
+  module the minifier named, ``u.getTotalBoxesOpened()``, is
+  ``engine.getTotalBoxesOpened()``;
 - ``this._DN1`` stays ``this._DN1``;
 - ``c.asNumber(x)``, ``h.string(x)`` and ``n.__cast(x, T)`` are named as ``x``.
 
@@ -96,6 +98,10 @@ BLOCK = "_customBlock_"
 #: What follows a block's name where one binding answers every call of it.
 FAMILY = "(...)"
 
+#: The longest name the minifier gives a module: a call on one is named
+#: ``engine.<method>(...)``, whatever the module is called in this build.
+MODULE_ALIAS = 2
+
 
 def _number_text(value: Any) -> str:
     if isinstance(value, float) and value.is_integer():
@@ -171,6 +177,9 @@ def _call_name(node: Node) -> str | None:
     if method.startswith(BLOCK):
         return f"{method[len(BLOCK):]}({listed})"
     receiver = callee.child_by_field_name("object")
+    if receiver is not None and receiver.type == "identifier" and len(_text(receiver)) <= MODULE_ALIAS:
+        # `u.getTotalBoxesOpened()`: a module the minifier named, renamed next build.
+        return f"engine.{method}({listed})"
     owner = term_name(receiver) if receiver is not None else None
     return f"{owner}.{method}({listed})" if owner is not None else None
 

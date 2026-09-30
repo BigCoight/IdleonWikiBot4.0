@@ -63,6 +63,15 @@ def _rule(branch: Branch, statements: list[str], expression: str) -> dict[str, A
     return {"inputs": list(branch.params), "statements": statements, "expression": expression}
 
 
+def branch_node(body: Node, source: bytes, key: str) -> Node:
+    """The code of the branch ``key``, for a reader that wants more than its return.
+
+    Raises:
+        FactNotFound: If no branch has that key.
+    """
+    return _branch(body, source, key).body
+
+
 def _branch(body: Node, source: bytes, key: str) -> Branch:
     function = body.parent
     parameters = function.child_by_field_name("parameters") if function else None

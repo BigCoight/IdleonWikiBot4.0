@@ -1,0 +1,126 @@
+"""The tables read from values the game writes in its code, checked on build 1.22.
+
+Each expectation is a row of the wiki's hand-written table, checked against the
+game; where the two differ the game's value is asserted and the wiki's named.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.repos.dungeons.frog_cauldron_stage_repo import FrogCauldronStageRepo
+from idleonwikibot.repos.dungeons.frog_chop_summon_repo import FrogChopSummonRepo
+from idleonwikibot.repos.dungeons.frog_part_repo import FrogPartRepo
+from idleonwikibot.repos.misc.companion_food_repo import CompanionFoodRepo
+from idleonwikibot.repos.misc.master_class_task_repo import MasterClassTaskRepo
+from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
+from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world2.island_expedition_repo import IslandExpeditionRepo
+from idleonwikibot.repos.world2.shimmer_challenge_repo import ShimmerChallengeRepo
+from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
+    BreedingInfiniteTerritoryRepo,
+)
+from idleonwikibot.repos.world5.gaming_snail_rank_repo import GamingSnailRankRepo
+from idleonwikibot.repos.world5.msa_bonus_repo import MsaBonusRepo
+from idleonwikibot.repos.world7.gallery_slot_grade_repo import GallerySlotGradeRepo
+from idleonwikibot.repos.world7.nametag_deposit_repo import NametagDepositRepo
+
+
+@pytest.fixture(scope="module")
+def v122(extracted: Callable[..., Version]) -> Version:
+    return extracted("1.22")
+
+
+def test_snail_ranks_are_the_gaming_screens_own_list(v122: Version) -> None:
+    ranks = GamingSnailRankRepo.load(v122)
+    # The game names 56 levels; the wiki's table stops at 51.
+    assert len(ranks.as_list) == 56
+    assert ranks.require("1").name.raw == "Newbie"
+    assert ranks.require("55").name.raw == "beter_griffin"
+
+
+def test_island_costs_by_islands_unlocked(v122: Version) -> None:
+    islands = IslandExpeditionRepo.load(v122)
+    trash = islands.require("0")
+    assert (trash.name.raw, trash.costs) == ("TRASH", [10, 25, 55, 110, 210, 510])
+
+
+def test_shimmer_challenges_run_their_own_rule(v122: Version) -> None:
+    challenges = ShimmerChallengeRepo.load(v122)
+    strength = challenges.require("1")
+    assert (strength.threshold, strength.most_shimmers) == (15000, 40)
+    # The most Shimmers come at just past 15.21x the score, the game's `ceil`;
+    # the wiki's "Max" column is 16x.
+    assert strength.score_for_most == 228_151
+    assert len(challenges.as_list) == 22
+
+
+def test_minigame_upgrades(v122: Version) -> None:
+    upgrades = MinigameUpgradeRepo.load(v122)
+    assert upgrades.require("Darts:1").text.raw == "+{_Talent_PTS_for_the_first_page!"
+    assert upgrades.require("Hoops:0").level_slot == 419
+
+
+def test_frog_parts_and_stages(v122: Version) -> None:
+    parts = FrogPartRepo.load(v122)
+    first = parts.require("DungeonA1")
+    assert (first.source, first.percent, first.summons) == ("frogG", 40, "frogP")
+    stages = FrogCauldronStageRepo.load(v122)
+    assert [(one.item, one.count) for one in stages.require("0").ingredients] == [
+        ("DungeonA1", 15), ("DungeonA2", 5), ("DungeonA3", 1),
+    ]
+    # Slot 8 is part 7's at stage 2 and part 8's at stage 3.
+    assert [(one.item, one.count) for one in stages.require("3").ingredients] == [("DungeonA8", 30)]
+    chops = FrogChopSummonRepo.load(v122)
+    assert (chops.require("other").hatchet, chops.require("3").summons) == ("copper", "frogY")
+
+
+def test_companion_food(v122: Version) -> None:
+    food = CompanionFoodRepo.load(v122)
+    legacy = food.require("legacy:3")
+    assert (legacy.cost, legacy.multiplier, legacy.boxes_to_reach) == (180, 2, 23)
+    assert [food.require(f"other:{tier}").goal for tier in (1, 2, 3)] == [10, 20, 30]
+
+
+def test_gallery_grades_and_nametags(v122: Version) -> None:
+    grades = GallerySlotGradeRepo.load(v122)
+    assert [one.multiplier for one in grades.as_list] == [0.3, 1, 1.5, 2, 2.5]
+    nametags = NametagDepositRepo.load(v122)
+    assert nametags.require("2").multiplier == 1.6
+
+
+def test_msa_bonuses(v122: Version) -> None:
+    bonuses = MsaBonusRepo.load(v122)
+    meal = bonuses.require("1")
+    assert (meal.gate, meal.gate_index, meal.per_ten_waves) == ("superbit", 13, 13)
+    # Two bonuses the wiki's table has not got count from wave 300.
+    assert bonuses.require("9").waves_before == 300
+
+
+def test_master_class_tasks(v122: Version) -> None:
+    tasks = MasterClassTaskRepo.load(v122)
+    assert "DEFEAT_25_DIFFERENT_MONSTER_TYPES" in tasks.require("10").line.raw
+    assert tasks.require("other").class_id is None
+
+
+def test_obol_combining_and_fragmenting(v122: Version) -> None:
+    obols = ObolRuleRepo.load(v122)
+    chances = [round(obols.require(f"Obol{tier}0").combine_chance, 4) for tier in ("Bronze", "Silver", "Gold", "Platinum", "Pink")]
+    assert chances == [0.25, 0.2, 0.1667, 0.1429, 0.125]
+    gold = obols.require("ObolGold0")
+    assert (gold.fragments, gold.fragments_with_achievement) == (8, 9)
+    # From tier 2 the loss draw's floor is past 1, so a failed combine loses nothing.
+    assert gold.loss_chance == 0
+
+
+def test_pet_arena_health_is_the_arenas_rule(v122: Version) -> None:
+    waves = BreedingInfiniteTerritoryRepo.load(v122)
+    assert [round(one) for one in waves.require("1").hp_by_cycle] == [
+        271, 3_789_427, 6_115_852_635, 5_985_125_346_698,
+    ]
+    # Wave 1's shipped health columns sum to 225, which the wiki prints; the
+    # arena fights 273.
+    assert round(waves.require("0").hp_by_cycle[0]) == 273
