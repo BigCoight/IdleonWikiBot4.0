@@ -1,0 +1,96 @@
+# More page tables drawn from game data (W13)
+
+Read for task W13. Numbers are global across this directory. Measured on the
+live wiki and build 1.22, 2026-09-30.
+
+---
+
+## Measured
+
+**479. What the live tables hold against 1.22.**
+- Research's Grid: the game holds 60 named squares (`ResGridSquares`, 240
+  rows, the rest `Name`) in columns F to O and grid rows 1 to 9; square `n`
+  sits in column `n % 20` and row `n // 20`. The live table draws columns G to
+  O only and lacks 7 squares: Equinox Nightmares, Revival of the Undead
+  Battalion, Better Button, Insta Skips, Cellular Warfare, Daily Operating
+  Procedure, Jelly Operator Linguistics. The live row label is `12 - row`.
+- Crops: 330 (`SeedInfo` crop ids 0 to 329). **The game holds no crop name**:
+  `Gold_Blueberry`, `Dragon_Fruit`, `Red_Pear` and the rest occur nowhere in the
+  1.22 bundle or its sections. The names are the wiki's.
+- Crop evolution base: the game pushes `SeedInfo[0][5]` (0.3) once per seed
+  type as the base chance, so `SeedInfo[n][5]` for `n > 0` is not read.
+  `Module:CropCalcs`' flat 0.3 agrees; `Module:Farming/data.json`'s per-seed
+  `evolve` does not.
+- Stickers: the depot appends event-shop items 37 (Rift Guy Sticker) and 49
+  (Doggie Sticker) after the seven farmed stickers, drawn with
+  `FarmStickerSrift` and `FarmStickerSdog`; they add nothing to Total
+  Stickers. The wiki holds none of the `FarmStickerS<n>` sprites.
+- Item text: 22 `Module:Item/data.json` values across 8 bonus texts join a
+  number to a word with no space (`250Base Damage`): `_misc` passes the game's
+  leading `_` through `string.capwords`, which drops the space it stands for.
+- Dungeon ranks: the bundle ships `Dung_Rank0` to `Dung_Rank90`; the wiki
+  holds `Dung_Rank1` to `61`. The nameplate caps the icon at 75 and
+  `RANDOlist[24]` lists 0 to 60; no rank-threshold table was found.
+- Superbits: 71 rows, pages of 24 in a 6-wide grid, row-major. The last three
+  (`Not Happening`, `No Way`, `No How`, 2e150) are placeholders. Several live
+  costs are stale (Even Moar Bubbles 8e50 live, 4e45 in 1.22).
+- Palette: 37 colours; the live page is stale (Mossy Green "Nothing yet..."
+  where 1.22 has `+{% all Cell DMG in Jelly Operator`).
+- Ribbons: `RibbonBonus(r) = 1 + (floor(5r + floor(r/2)(4 + 6.5 floor(r/5)))
+  + floor(r/4) E/4 + floor(r/10) Q + floor(r/20) J) / 100`, E the Emperor
+  set's bonus (20), Q equinox dream 73 done (1), J Jelly Operator bonus 60 (5).
+
+## The maintainer's answers, 2026-09-30
+
+**480. Order.** Part C and the Item fix, then the Royal Armory, Farming
+(stickers, crops), the Research Grid, Breeding, Cooking (ribbons, recipes),
+Gaming, Dungeons.
+
+**481. The Item fix is made where the text is joined**, in
+`models/item/definition.py`'s `_misc`, so the export and the wiki both carry
+the space. The export's `misc1`/`misc2` values change for 22 items; its keys
+do not.
+
+**482. The Armory's explanations are the bot's**: one `explain` field per row
+in `Module:RoyalArmory/data.json`, from the game's strings and formulas.
+A `{` is filled `+{1 per level}`; a `<small>` line is added where a `$` needs a
+formula. Shelf 28's unit list is two string literals in the code and is
+published as a code fact. Save-dependent "Total Bonus" lines are dropped.
+
+**483. Every generated table writes a per-level fill as `{N per level}`**, the
+Module:GameTable convention, including where the live page wrote
+`'''(25/Lvl)'''` (Research's Grid). *The maintainer: "always use this
+convention".*
+
+**484. Crop names come from `Data:Farming Notes`.** The table stands on the
+crop's image and a label from the game (`Basic 1` ... `Medal 100`); the
+wiki's 330 names are carried word for word from the live calls into
+`TableNote` lines.
+
+**485. Sticker pictures**: the nine `FarmStickerS` sprites (seven farmed,
+`Srift`, `Sdog`) uploaded under the sticker's name after a SHA-1 check. Rift
+Guy and Doggie sit at the bottom, marked as not counted.
+
+**486. The Ribbons table adds four columns**: with the Emperor set, with the
+equinox dream, with both, and with all three (the Jelly Operator bonus too).
+"Bonus compared to rank before" and "Rank 1 ribbons required" are the base's.
+
+**487. Unlocking Recipes is computed**: the game's recipe rule
+(`PossibleRecipes2`), unlock chance and fire requirement are ported, every
+combination of up to four spices is searched, and the result is paired
+against the live 71 rows before publishing.
+
+**488. Dungeon ranks 1 to 90** from a code fact (the rank icons the build
+ships); `Dung_Rank62` to `90` uploaded after a SHA-1 check.
+
+**489. Superbits**: costs from the game through `{{Bitsdisplay}}`, names in
+Title Case for presentation (the data page keeps the game's spelling), the
+three placeholders left out.
+
+**490. The Palette's board position gets a repository** if the game holds it;
+bonuses are drawn from the formula (`level x value`, or
+`value x L / (L + 25)` where column 5 is 1).
+
+**491. The Breeding Upgrade Tab's per-level formulas come from the code**
+(`PetUpgBONUS`), the Gilded Shells multiplier included; the editors' copy of
+it is dropped.
