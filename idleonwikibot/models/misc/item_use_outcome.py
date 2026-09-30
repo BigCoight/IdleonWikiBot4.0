@@ -22,6 +22,9 @@ class ItemUseOutcome(RollOutcome):
     times_low: Numeric | None = None
     times_high: Numeric | None = None
     times_computed: str | None = None
+    #: Where the item given is one picked at random from a `RANDOlist` entry,
+    #: that entry's items: `item_computed` names the entry, this lists it.
+    item_pool: list[str] = []
 
     def render(self) -> str:
         if self.account_slot is not None:

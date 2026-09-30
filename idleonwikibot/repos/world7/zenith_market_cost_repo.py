@@ -13,7 +13,14 @@ ONLY = "zenith"
 
 
 class ZenithMarketCostRepo(Repository[ZenithMarketCost]):
-    """`_customblocks` ``zenith_market_cost``: one row.
+    """What a Zenith Market level costs, from
+    ``_customBlock_Thingies("ZenithMarketCost")``: one row, ``zenith``, from the
+    ``zenith_market_cost`` code fact.
+
+    Level ``LV`` of purchase ``t`` costs ``LV + base * growth ** LV``, where
+    ``base`` and ``growth`` are columns ``base_column`` and ``growth_column`` of
+    the purchase's `ZenithMarket` row, floored while the cost is below
+    ``floor_below`` (`ZenithMarketCost.level`, `ZenithMarketCost.to_max`).
 
     A build extracted before the fact existed holds nothing here.
     """

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
 class Achievement(Model):
@@ -18,6 +18,16 @@ class Achievement(Model):
     description: DisplayText
     rewards: DisplayText
     world: str
+    #: The Steam achievement this one is registered as (`AchSteam2Reg`). `None`
+    #: for an achievement Steam does not carry, and for one the table names more
+    #: than once, which is its padding.
+    steam_index: Count | None = None
+    #: What completing it adds to the arcade's balls per hour
+    #: (`AchBallzBonuses`); the `{` of its reward text. `None` where it adds none.
+    arcade_ball_bonus: Numeric | None = None
+    #: Where the achievements screen shows it within its world's tab, from 0
+    #: (`AchieveOrderingz`). `None` where the tab does not list it.
+    display_order: Count | None = None
 
     class Meta:
         match_on = "name"

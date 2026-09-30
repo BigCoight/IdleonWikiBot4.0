@@ -1,0 +1,45 @@
+"""Summoning's endless mode, round by round."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world6.summoning_endless_round import SummoningEndlessRound
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.entries import in_step
+
+#: The entries of `SummonEnemies` read at the round, and the one read at the
+#: modifier.
+BONUS, AMOUNT, MODIFIER, MODIFIERS = 9, 10, 11, 12
+
+
+class SummoningEndlessRoundRepo(Repository[SummoningEndlessRound]):
+    """`SummonEnemies[9..11]`, keyed by the round, with the modifier from `[12]`.
+
+    `Summoning("WinBonus")` adds `SummonEnemies[10][r]` to win bonus
+    `SummonEnemies[9][r] - 1` for each round `r` won, counting `r mod 40`;
+    `Summoning("EndlessModifierID")` is `SummonEnemies[11][r mod 40]`, and the
+    screen splits `SummonEnemies[12][id]` on `|` into the modifier's name and
+    its description.
+    """
+
+    sections = ("SummonEnemies",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        found = in_step(self, "SummonEnemies", BONUS, AMOUNT, MODIFIER)
+        if found is None:
+            return
+        modifiers = [str(one).split("|", 1) for one in self.section()[MODIFIERS]]
+        for index, (bonus, amount, modifier) in enumerate(zip(*found, strict=True)):
+            try:
+                name, said = modifiers[int(str(modifier))]
+                row = SummoningEndlessRound(
+                    index=index,
+                    win_bonus=int(str(bonus)) - 1,
+                    amount=amount,
+                    modifier=name,
+                    modifier_description=said.replace("|", " "),
+                )
+            except (IndexError, ValueError) as error:
+                self.version.problem(f"SummonEnemies[{BONUS}][{index}]: {error}")
+                continue
+            self.add(str(index), row)

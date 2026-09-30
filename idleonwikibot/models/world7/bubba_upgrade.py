@@ -20,6 +20,10 @@ class BubbaUpgrade(Model):
     #: Unread: nothing in the game reads column 6, which is `0` in all 28 rows.
     unread_column_6: Count = column(6, asked=True)
     description: DisplayText = column(7)
+    #: Whether the screen shows this upgrade's `$` as a discount: its position
+    #: is in `BubbaFills.discounts`, from the game's code. `None` on a build
+    #: extracted before that code fact existed.
+    discount: bool | None = None
 
     class Meta:
         width = 8

@@ -6,6 +6,11 @@ from typing import Any
 
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
+
+#: The `HolesInfo` entry listing the upgrades that cannot be marbleized, each
+#: written ``"<group>_<index>"``.
+NOT_MARBLEIZED = 76
 
 
 class FountainUpgradeRepo(Repository[FountainUpgrade]):
@@ -19,13 +24,18 @@ class FountainUpgradeRepo(Repository[FountainUpgrade]):
     Keyed by the pair and not by the name: `Currency Booster I` and its numbered
     siblings repeat across groups, and keying on the word would lose the repeats
     to a collision.
+
+    Whether an upgrade can be marbleized comes from `HolesInfo[76]`.
     """
 
-    sections = ("HoleFountUPG",)
+    sections = ("HoleFountUPG", SECTION)
+    columns_from = "HoleFountUPG"
     category = "Worlds/5/Hole"
 
     def build(self) -> None:
-        groups: Any = self.section()
+        groups: Any = self.section("HoleFountUPG")
+        found = entries(self, NOT_MARBLEIZED)
+        excluded = {str(one) for one in found[0]} if found else set()
         if not isinstance(groups, list):
             self.version.problem(
                 f"HoleFountUPG is a {type(groups).__name__}, not the one list "
@@ -35,7 +45,12 @@ class FountainUpgradeRepo(Repository[FountainUpgrade]):
         for group, upgrades in enumerate(groups):
             for index, raw in enumerate(upgrades):
                 try:
-                    upgrade = FountainUpgrade.from_row(raw, group=group, index=index)
+                    upgrade = FountainUpgrade.from_row(
+                        raw,
+                        group=group,
+                        index=index,
+                        can_marbleize=f"{group}_{index}" not in excluded,
+                    )
                 except ValueError as error:
                     self.version.problem(f"HoleFountUPG[{group}][{index}]: {error}")
                     continue

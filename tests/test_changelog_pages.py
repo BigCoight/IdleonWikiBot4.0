@@ -634,8 +634,15 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `JellyCellRepo`, `JellyFeverRepo` and `JellyObstructionRepo` are keyed
     # by the index the game's lists share, so a changed row would be headed
     # `3` rather than `Organelle`.
+    #
+    # `MonumentRepo`, `WorshipTrialRepo` and the repositories read from several
+    # entries of one ragged list (`ResearchMagnifierRepo`, `BubbaCharismaRepo`,
+    # `BubbaMegafleshRepo`, `SpelunkingToolRepo`) are keyed by the index the
+    # game reads them at, and each carries the name a player knows the row by.
     assert declared == [
         "AlchemyBubbleRepo",
+        "BubbaCharismaRepo",
+        "BubbaMegafleshRepo",
         "EquinoxUpgradeRepo",
         "HarpNoteRepo",
         "JellyCellRepo",
@@ -643,13 +650,17 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "JellyObstructionRepo",
         "MapRepo",
         "MineheadOpponentRepo",
+        "MonumentRepo",
         "OrionUpgradeRepo",
         "PoppyUpgradeRepo",
         "ResearchGridBonusRepo",
+        "ResearchMagnifierRepo",
+        "SpelunkingToolRepo",
         "StatBonusRepo",
         "StatueRepo",
         "TalentDetailRepo",
         "TalentRepo",
+        "WorshipTrialRepo",
     ]
     assert all(style.title_field == "name" for name, style in styles().items()
                if name in declared)

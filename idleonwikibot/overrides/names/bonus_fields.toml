@@ -2055,3 +2055,111 @@ shape = "prose"
 rows = 8
 marked = 5
 reason = "the rank's skill bonus, then after `{` the account bonus"
+
+[[field]]
+repository = "BubbaCharismaRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 6
+marked = 6
+reason = "what the Charisma attribute boosts, `{` and `}` filled by its bonus; counted on 1.22"
+
+[[field]]
+repository = "BubbaMegafleshRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 12
+marked = 2
+reason = "what owning the megaflesh does, mostly written out in full; counted on 1.22"
+
+[[field]]
+repository = "ConstructionBuildingRepo"
+path = "unbuiltDescription"
+verdict = "Flavour"
+shape = "prose"
+rows = 27
+marked = 0
+reason = "what an empty build space says -- `Build this space to unlock the 3D Printer.` -- not a bonus; counted on 1.22"
+
+[[field]]
+repository = "FarmingCropScientistRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 10
+marked = 10
+reason = "what the Crop Scientist bonus boosts, `{` its amount; counted on 1.22"
+
+[[field]]
+repository = "HoleRulesRepo"
+path = "villagerDescriptions[]"
+verdict = "Mixed"
+shape = "prose"
+rows = 8
+marked = 0
+reason = "a villager's name and what levelling them does, with the screen's instructions; counted on 1.22"
+
+[[field]]
+repository = "MonumentRepo"
+path = "rewards[].description"
+verdict = "Effect"
+shape = "prose"
+rows = 58
+marked = 30
+reason = "the same reward text `MonumentRewardRepo` carries, nested under its monument; counted on 1.22"
+
+[[field]]
+repository = "MonumentRepo"
+path = "unlocks[].description"
+verdict = "Effect"
+shape = "prose"
+rows = 46
+marked = 2
+reason = "the same unlock text `MonumentUnlockRepo` carries, nested under its monument; counted on 1.22"
+
+[[field]]
+repository = "ResearchMagnifierRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 3
+marked = 1
+reason = "what placing the tool on an observation does; counted on 1.22"
+
+[[field]]
+repository = "RoyalStatueRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 8
+marked = 4
+reason = "what the statue boosts; the four unmarked rows are the game's placeholder statues, a bare number; counted on 1.22"
+
+[[field]]
+repository = "SpelunkingRulesRepo"
+path = "runBonusTexts[]"
+verdict = "Effect"
+shape = "prose"
+rows = 13
+marked = 8
+reason = "a run's bonuses as the screen lists them, `$` the amount; `NA` is a slot the screen skips; counted on 1.22"
+
+[[field]]
+repository = "SummoningEndlessRoundRepo"
+path = "modifierDescription"
+verdict = "Flavour"
+shape = "prose"
+rows = 40
+marked = 0
+reason = "the opponent's rule for the round in their own voice, not a bonus to the player; counted on 1.22"
+
+[[field]]
+repository = "SummoningWinBonusRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 32
+marked = 14
+reason = "what the victories' bonus boosts, `{` and `<` its amount; counted on 1.22"

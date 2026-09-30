@@ -11,6 +11,9 @@ FACT = "bubba_fills"
 #: The one row.
 ONLY = "bubba"
 
+#: The `Spelunky` entry holding the smoke-meat multipliers.
+SMOKE_MEAT = 34
+
 
 class BubbaFillsRepo(Repository[BubbaFills]):
     """The numbers Bubba's upgrade texts are filled with, from
@@ -25,14 +28,22 @@ class BubbaFillsRepo(Repository[BubbaFills]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    sections = ("_customblocks",)
+    sections = ("_customblocks", "Spelunky")
+    columns_from = "_customblocks"
     category = "Worlds/7"
 
     def build(self) -> None:
         if not self.sections_present():
             return
-        found = self.section().get(FACT)
+        found = self.section("_customblocks").get(FACT)
         if found is None:
             self.version.problem(f"{FACT} is not in _customblocks; Bubba's upgrade texts were not read")
             return
-        self.add(ONLY, BubbaFills(**found))
+        spelunky = self.section("Spelunky")
+        multipliers = spelunky[SMOKE_MEAT] if len(spelunky) > SMOKE_MEAT else []
+        if not multipliers:
+            self.version.problem(f"Spelunky has no entry {SMOKE_MEAT}; no smoke-meat multipliers")
+        self.add(
+            ONLY,
+            BubbaFills(**found, smoke_meat_multipliers=[float(one) for one in multipliers]),
+        )

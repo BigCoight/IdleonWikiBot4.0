@@ -4,18 +4,24 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.coral_kid_upgrade import CoralKidUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world7.coral_rules_repo import CoralRulesRepo
 
 #: Which entry of `Spelunky` holds the upgrades' text.
 SPELUNKY_ROW = 25
 
 
 class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):
-    """`Spelunky[25]`, keyed by the upgrade's position."""
+    """`Spelunky[25]`, keyed by the upgrade's position, with each upgrade's
+    numbers from `CoralRulesRepo` joined on by position."""
 
     sections = ("Spelunky",)
     category = "Worlds/7"
 
+    rules: CoralRulesRepo
+
     def build(self) -> None:
+        facts = self.rules.as_list
+        rules = facts[0] if facts else None
         section = self.section()
         if len(section) <= SPELUNKY_ROW:
             self.version.problem(
@@ -23,10 +29,34 @@ class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):
                 f"at {SPELUNKY_ROW}. The list's layout may have changed."
             )
             return
-        for index, text in enumerate(section[SPELUNKY_ROW]):
+        texts = section[SPELUNKY_ROW]
+        if rules is not None and not (
+            len(texts)
+            == len(rules.kid_bonuses)
+            == len(rules.kid_level_growth)
+            == len(rules.kid_unlock_levels)
+        ):
+            self.version.problem(
+                f"Spelunky[{SPELUNKY_ROW}] holds {len(texts)} Coral Kid upgrades and "
+                f"the code {len(rules.kid_bonuses)} bonuses, "
+                f"{len(rules.kid_level_growth)} growths and "
+                f"{len(rules.kid_unlock_levels)} unlock levels; joined by position"
+            )
+        for index, text in enumerate(texts):
             try:
-                upgrade = CoralKidUpgrade(index=index, description=text)
+                upgrade = CoralKidUpgrade(
+                    index=index,
+                    description=text,
+                    cost_growth=_nth(rules.kid_level_growth, index) if rules else None,
+                    bonus=_nth(rules.kid_bonuses, index) if rules else None,
+                    unlock_level=_nth(rules.kid_unlock_levels, index) if rules else None,
+                )
             except ValueError as error:
                 self.version.problem(f"Spelunky[{SPELUNKY_ROW}][{index}]: {error}")
                 continue
             self.add(str(index), upgrade)
+
+
+def _nth[T](values: list[T], index: int) -> T | None:
+    """``values[index]``, or ``None`` past the end."""
+    return values[index] if index < len(values) else None

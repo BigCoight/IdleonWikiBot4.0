@@ -15,13 +15,13 @@ name = "JarBonuses"
 evidence = "wiki"
 ```
 
-**46 to identify.**
+**55 to identify.**
 
 The last column is the only thing a real cloud save can offer here, and
 it is weaker than it looks. It says a player's save holds a row of the
 same size, in a container whose name shares a word with this section --
 which is a candidate for *what indexes the row* and never a name for it.
-Empty for 43 of these, because a size match with no name test is twenty candidates apiece and says nothing at all.
+Empty for 52 of these, because a size match with no name test is twenty candidates apiece and says nothing at all.
 
 | Section | Index | Why | References in bundle | A save row of the same size |
 | --- | ---: | --- | ---: | --- |
@@ -40,14 +40,20 @@ Empty for 43 of these, because a size match with no name test is twenty candidat
 | `HolesInfo` | 63 | read by `Justice_EnemyName`, which reads several slots here | 1 | -- |
 | `HolesInfo` | 68 | read, but by nothing that carries a name | 2 | 20 entries; `save.Holes[19]`, `save.Holes[20]`, `save.Holes[31][0]`, `save.Holes[31][1]`, and 8 more |
 | `HolesInfo` | 69 | read, but by nothing that carries a name | 1 | -- |
+| `NinjaInfo` | 33 | read, but by nothing that carries a name | 3 | -- |
 | `NinjaInfo` | 37 | read, but by nothing that carries a name | 3 | 20 entries; `save.Ninja[102]` |
 | `NinjaInfo` | 39 | read, but by nothing that carries a name | 10 | -- |
 | `PlayerCapacities` | 0 | read, but by nothing that carries a name | 2 | -- |
 | `PlayerCapacities` | 1 | read, but by nothing that carries a name | 5 | -- |
-| `Research` | 30 | read, but by nothing that carries a name | 1 | -- |
+| `Research` | 15 | read, but by nothing that carries a name | 1 | -- |
+| `Research` | 16 | read, but by nothing that carries a name | 1 | -- |
+| `Research` | 19 | read, but by nothing that carries a name | 2 | -- |
 | `Research` | 33 | read by `KnowledgeBonusTOT`, which reads several slots here | 4 | -- |
 | `Research` | 34 | read by `KnowledgeBonusTOT`, which reads several slots here | 2 | -- |
 | `Research` | 36 | read, but by nothing that carries a name | 1 | -- |
+| `Research` | 46 | read, but by nothing that carries a name | 1 | -- |
+| `RiftStuff` | 0 | read, but by nothing that carries a name | 1 | -- |
+| `RiftStuff` | 1 | read, but by nothing that carries a name | 9 | -- |
 | `Spelunky` | 6 | read, but by nothing that carries a name | 2 | -- |
 | `Spelunky` | 7 | read, but by nothing that carries a name | 3 | -- |
 | `Spelunky` | 14 | read, but by nothing that carries a name | 1 | -- |
@@ -69,5 +75,8 @@ Empty for 43 of these, because a size match with no name test is twenty candidat
 | `SummonEnemies` | 5 | read by `WinBonus`, which reads several slots here | 2 | -- |
 | `SummonEnemies` | 6 | read, but by nothing that carries a name | 4 | -- |
 | `SummonEnemies` | 7 | read by `WinBonus`, which reads several slots here | 3 | -- |
-| `SummonEnemies` | 8 | read by `Summoning2`, which reads several slots here | 1 | -- |
+| `TournyStuff` | 13 | read, but by nothing that carries a name | 6 | -- |
+| `TournyStuff` | 17 | read, but by nothing that carries a name | 5 | -- |
+| `TournyStuff` | 41 | read, but by nothing that carries a name | 1 | -- |
+| `TournyStuff` | 42 | read, but by nothing that carries a name | 1 | -- |
 | `WeeklySHOP` | 0 | read, but by nothing that carries a name | 13 | -- |

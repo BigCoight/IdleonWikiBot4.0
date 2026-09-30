@@ -17,6 +17,14 @@
 #
 # Assigned against game 1.19, which has 115 entries.
 #
+# `system` and `interface = true` mark an entry that is interface layout --
+# positions, sprite frames, glyph strings, screen lists -- with the system whose
+# screen reads it where the code shows one; `engine = true` marks engine
+# plumbing, a save migration or test data. Such an entry is accounted for and
+# deliberately not joined onto any repository's rows. An entry without either
+# is data: a repository reads it, or it is on the developer's question list.
+# Where each entry went and why: .claude/context/state/parent-repositories.md.
+#
 # WRITTEN BY CODE: no. Nothing in this project writes this file; a
 # regeneration cannot touch what you type here.
 
@@ -34,36 +42,48 @@ sample = ["jarSand", "mimicA", "crabcake"]
 index = 2
 name = "no_items_remove_from_anv_tab1"
 sample = ["20", "24", "21"]
+system = "Smithing"
+engine = true
 
 [[entry]]
 index = 3
 name = "no_items_remove_from_anv_tab2"
 sample = ["5", "6", "7"]
+system = "Smithing"
+engine = true
 
 [[entry]]
 index = 4
 name = "types_of_helmet_stats"
 sample = ["STR", "AGI", "WIS"]
+system = "Items"
+engine = true
 
 [[entry]]
 index = 5
 name = "random_mobs_that_can_spawn"
 sample = ["bloque", "flake", "speaker"]
+engine = true
 
 [[entry]]
 index = 6
 name = "start_frame_box_trap"
 sample = ["0", "7", "14"]
+system = "Trapping"
+interface = true
 
 [[entry]]
 index = 7
 name = "box_trap_category"
 sample = ["Cardboard_Boxes", "Silkskin_Boxes", "Wooden_Crates"]
+system = "Trapping"
+interface = true
 
 [[entry]]
 index = 8
 name = "x_y_of_orbs"
 sample = ["310", "17", "394"]
+interface = true
 
 [[entry]]
 index = 9
@@ -144,26 +164,35 @@ sample = ["ObolGold0", "7", "ObolGold1"]
 index = 24
 name = "numbers"
 sample = ["0", "1", "2"]
+engine = true
 
 [[entry]]
 index = 25
 name = "types_of_items_in_account1"
 sample = ["Key1_x1.png", "Key2_x1.png", "Key3_x1.png"]
+system = "Storage"
+interface = true
 
 [[entry]]
 index = 26
 name = "types_of_items_in_account2"
 sample = ["NPCtoken5", "NPCtoken6", "NPCtoken4"]
+system = "Storage"
+interface = true
 
 [[entry]]
 index = 27
 name = "x_value_for_dungeons"
 sample = ["365", "232", "113"]
+system = "Dungeons"
+interface = true
 
 [[entry]]
 index = 28
 name = "items_hold_to_use_all"
 sample = ["DungCredits1", "DungCredits2"]
+system = "Dungeons"
+engine = true
 
 [[entry]]
 index = 29
@@ -174,36 +203,49 @@ sample = ["0", "4", "10"]
 index = 30
 name = "x_y_of_dung_locks"
 sample = ["51", "189", "5"]
+system = "Dungeons"
+interface = true
 
 [[entry]]
 index = 31
 name = "letters_recalibrate"
 sample = ["a", "b", "c"]
+engine = true
 
 [[entry]]
 index = 32
 name = "node_travel_info_for_mafioso_boss"
 sample = ["0", "1", "3"]
+system = "Dungeons"
+engine = true
 
 [[entry]]
 index = 33
 name = "random_order_of_gaps_fire_dungeon"
 sample = ["0", "1", "3"]
+system = "Dungeons"
+engine = true
 
 [[entry]]
 index = 34
 name = "x_y_of_arcade_lights"
 sample = ["897", "9", "918"]
+system = "Arcade"
+interface = true
 
 [[entry]]
 index = 35
 name = "x_y_of_arcade_spinners"
 sample = ["915", "59", "915"]
+system = "Arcade"
+interface = true
 
 [[entry]]
 index = 36
 name = "security_for_frog_dungeon"
 sample = ["1", "2", "3"]
+system = "Dungeons"
+engine = true
 
 [[entry]]
 index = 37
@@ -214,6 +256,7 @@ sample = ["DungWeaponPunch", "DungWeaponSword", "DungWeaponBow"]
 index = 38
 name = "id_attacks_others_can_see"
 sample = ["10", "11", "12"]
+engine = true
 
 [[entry]]
 index = 39
@@ -264,6 +307,8 @@ sample = ["17", "18", "19"]
 index = 48
 name = "id_arcade_rewards"
 sample = ["2", "7", "9"]
+system = "Arcade"
+interface = true
 
 [[entry]]
 index = 49
@@ -279,6 +324,7 @@ sample = ["1", ".20", ".10"]
 index = 51
 name = "bar_exp_bar_change"
 sample = ["_", "_", "_"]
+interface = true
 
 [[entry]]
 index = 52
@@ -333,6 +379,7 @@ sample = ["5", "5", "15"]
 index = 60
 name = "animations_for_popup"
 sample = ["105", "110", "111"]
+interface = true
 
 [[entry]]
 index = 61
@@ -354,6 +401,7 @@ sample = ["0", "2", "7"]
 index = 64
 name = "test_list_obj"
 sample = ["TestObj16", "TestObj5", "TestObj8"]
+engine = true
 
 [[entry]]
 index = 65
@@ -364,11 +412,15 @@ sample = ["babayaga", "babaHour", "poopBig"]
 index = 66
 name = "class_not_out"
 sample = ["BLOOD_BERSERKER", "DEATH_BRINGER", "DIVINE_KNIGHT"]
+system = "Classes"
+interface = true
 
 [[entry]]
 index = 67
 name = "class_not_out2"
 sample = ["_", "DEATH_BRINGER", "_"]
+system = "Classes"
+interface = true
 
 [[entry]]
 index = 68
@@ -424,6 +476,8 @@ sample = ["ObolAmarokA", "ObolEfauntA", "ObolChizoarA"]
 index = 78
 name = "x_y_of_mutation_display"
 sample = ["96", "137", "168"]
+system = "Research"
+interface = true
 
 [[entry]]
 index = 79
@@ -529,3 +583,70 @@ sample = ["EquipmentTools13"]
 index = 86
 name = "signature_items_grandfrogger"
 sample = ["ObolFrog"]
+
+[[entry]]
+index = 87
+name = "animation_list_w5"
+sample = ["w5a1", "w5a2", "w5a3"]
+engine = true
+
+[[entry]]
+index = 88
+name = "alchemy_description_x_offsets"
+sample = ["6", "7", "5"]
+system = "Alchemy"
+interface = true
+
+[[entry]]
+index = 89
+name = "alchemy_description_y_offsets"
+sample = ["7", "6", "4"]
+system = "Alchemy"
+interface = true
+
+[[entry]]
+index = 93
+name = "layers_removed_with_a_buff"
+sample = ["test2", "test2 Copy", "dez"]
+engine = true
+
+[[entry]]
+index = 94
+name = "talent_icon_order"
+sample = ["42", "318", "497"]
+system = "Talents"
+interface = true
+
+[[entry]]
+index = 95
+name = "equinox_bar_x_offsets"
+sample = ["30", "185", "237"]
+system = "Equinox"
+interface = true
+
+[[entry]]
+index = 96
+name = "equinox_bar_y_offsets"
+sample = ["113", "208", "113"]
+system = "Equinox"
+interface = true
+
+[[entry]]
+index = 100
+name = "glyphs_by_account_option"
+sample = ["Â", "â", "œ"]
+interface = true
+
+[[entry]]
+index = 110
+name = "tempest_weapon_glyphs"
+sample = ["拳", "拖", "拒"]
+system = "Tempest"
+interface = true
+
+[[entry]]
+index = 111
+name = "tempest_ring_glyphs"
+sample = ["抢", "抠", "扯"]
+system = "Tempest"
+interface = true

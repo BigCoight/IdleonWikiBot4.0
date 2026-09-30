@@ -19,6 +19,9 @@ class BubbaFills(Model):
     happiness_most: Numeric
     happiness_half: Numeric
     discounts: list[int]
+    #: `Bubbastuff("SmokeMeat_Multi")` multiplies Smoke Meat by these
+    #: (`Spelunky[34]`).
+    smoke_meat_multipliers: list[float] = []
 
     def render(self) -> str:
         return f"Bubba fills, discounts at {self.discounts}"
