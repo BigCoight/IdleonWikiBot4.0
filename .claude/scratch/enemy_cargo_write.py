@@ -30,6 +30,7 @@ go = "--go" in sys.argv
 sys.argv = sys.argv[:1]
 sys.path.insert(0, ".claude/scratch")
 import enemy_migrate as mig  # noqa: E402  (its main() runs a dry run on import)
+
 from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.source import Source  # noqa: E402
 from idleonwikibot.core.wiki.subjects.enemy import enemy_data  # noqa: E402
