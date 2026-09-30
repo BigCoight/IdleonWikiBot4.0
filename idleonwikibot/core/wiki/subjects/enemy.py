@@ -1,0 +1,333 @@
+"""``Module:Enemy/data.json``: every fighting monster, its stats, places and drops.
+
+One row per monster the game fights (``afkType`` FIGHTING), keyed by its
+internal id, and the shared drop tables once each:
+
+- **Stats** (`EnemyRepo`): attack, health, defence, speed, EXP, respawn; the
+  accuracy it takes to hit it 5% and 100% of the time, and its Weakness, both
+  by the game's rules (`TempestDropsRepo`, `WindwalkerRulesRepo`).
+- **Scaled**: ``crystal`` or ``player`` where the game rewrites the stats when
+  it spawns the monster (`EnemyRulesRepo`); the numbers are then the base.
+- **Places**: the first map the game names the monster the AFK target of is
+  its area, and the rest are ``alsoAreas``. A monster on no map takes its
+  world from its card set's crystal: ``Crystal<n>`` is world ``n``.
+- **Crystal**: for a monster whose world has one, the crystal it can spawn
+  and that crystal's stats, which are the monster's own times the game's
+  multipliers.
+- **Card**, and **navigation**: the card sets in the game's order, stepping
+  over any monster with no article.
+- **Drops**: the monster's list as the game splices it, with each quest gate
+  resolved to the NPC and quest that offer it; a shared table is a reference
+  into ``tables`` with its chance and rolls.
+
+**The article** is the game's name, or the title in
+`overrides/tables/enemy_pages.toml`. A monster outside the card order whose
+name is an item's has no article (the item holds the title), nor does a boss
+difficulty past the first (the bosses are drawn elsewhere); nor a second
+monster sharing a title, where the one in the card order keeps it.
+
+**A monster the game places on no map has no area here.** Minibosses, the
+Rift's monsters and the event monsters are spawned by their maps' own scripts,
+which no table records; the article keeps the wiki's area and world as
+parameters of its infobox.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki import drops as drop_rows
+from idleonwikibot.core.wiki.enemy import defence_for_no_damage
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.models.enemy.drop import Drop
+from idleonwikibot.models.enemy.enemy import Enemy
+from idleonwikibot.models.enemy.enemy_rules import EnemyRules
+from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
+from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
+from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
+from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
+from idleonwikibot.repos.overrides import (
+    crystals,
+    difficulties,
+    load,
+    placeholder_names,
+    worlds,
+)
+
+#: The only monsters with a row: the ones a player fights.
+FIGHTING = "FIGHTING"
+
+#: What the game names a monster's money drop.
+COIN = "COIN"
+
+
+def _titles() -> dict[str, str]:
+    """``enemy_pages.toml``: monster id to the wiki's article title."""
+    return {str(one["monster"]): str(one["title"]) for one in load("enemy_pages")["page"]}
+
+
+def _pages(source: Source, fought: list[Enemy]) -> dict[str, tuple[str, str]]:
+    """Each monster's article and who titled it, for the monsters that have one."""
+    titled = _titles()
+    items = {source.item_name(key) for key, _ in source.repo(ItemRepo).items()}
+    letters = difficulties()
+    later_bosses = {
+        key for key, _ in source.repo(BossDetailRepo).items() if letters and not key.endswith(letters[0])
+    }
+    pages: dict[str, tuple[str, str]] = {}
+    owner: dict[str, str] = {}
+    for enemy in fought:
+        key = str(enemy.internal_name)
+        if key in titled:
+            title, by = titled[key], "wiki"
+        else:
+            title, by = source.enemy_name(key), "game"
+            if key in later_bosses or title == key:
+                continue
+            # A name an item shares is the item's page, unless the monster is
+            # in the card order: `Snowman` is the enemy's article, and its hat
+            # is filed elsewhere.
+            if title in items and enemy.navigation is None:
+                continue
+        held = owner.get(title)
+        if held is not None:
+            # The one in the card order keeps the title.
+            holder = source.repo(EnemyRepo).get(held)
+            if enemy.navigation is None or (holder is not None and holder.navigation is not None):
+                continue
+            del pages[held]
+        owner[title] = key
+        pages[key] = (title, by)
+    return pages
+
+
+def _areas(source: Source) -> dict[str, list[str]]:
+    """Every map each monster is the AFK target of, in the game's map order."""
+    blank = placeholder_names()
+    found: dict[str, list[str]] = {}
+    for entry in source.repo(MonsterMapRepo).as_list:
+        name = str(entry.map.name)
+        if name.strip().lower() in blank or name in {"Unused", "fillername"}:
+            continue
+        listed = found.setdefault(str(entry.enemy), [])
+        if name not in listed:
+            listed.append(name)
+    return found
+
+
+def _world_of_crystal(crystal: str | None, rules: EnemyRules | None) -> str | None:
+    """The world a crystal stands for: ``Crystal<n>`` spawns on world ``n``'s maps."""
+    if crystal is None or rules is None:
+        return None
+    number = crystal.removeprefix(rules.crystal.prefix)
+    names = worlds()
+    return names[int(number)] if number.isdigit() and int(number) < len(names) else None
+
+
+def _coins(enemy: Enemy) -> float | None:
+    """The monster's coin drop, which the game's class drops and Weakness read."""
+    table = enemy.drops
+    if table is None or not table.drops or table.drops[0].item != COIN:
+        return None
+    return float(table.drops[0].quantity)
+
+
+def _gate(drop: Drop, source: Source) -> dict[str, str] | None:
+    """What a drop waits on: the NPC and quest that offer it, or the game's condition."""
+    if not drop.quest_link:
+        return None
+    found = source.quest(drop.quest_link)
+    if found is None:
+        return {"text": str(drop.quest_link)}
+    npc, title = found
+    return {"npc": npc, "quest": title}
+
+
+def drop_row(drop: Drop, source: Source) -> dict[str, Any] | None:
+    """One drop as the page draws it, or None for a row that never drops."""
+    chance = float(drop.chance)
+    if chance <= 0:
+        return None
+    row: dict[str, Any] = {"kind": str(drop.kind), "chance": chance}
+    if drop.kind is DropKind.SubTable:
+        row.update(table=str(drop.item), rolls=float(drop.quantity))
+    elif drop.kind is DropKind.Coin:
+        row.update(quantity=float(drop.quantity))
+    elif drop.kind is DropKind.Card:
+        row.update(item=str(drop.item), name=source.card_name(str(drop.item)))
+    elif drop.kind is DropKind.Talent:
+        row.update(name=source.talent_at(drop_rows._talent_index(int(drop.quantity))))
+    elif drop.kind is DropKind.Recipe:
+        tab = int(str(drop.item).removeprefix("SmithingRecipes") or 0)
+        row.update(tab=tab, name=source.recipe_at(tab, int(drop.quantity)))
+    else:
+        row.update(item=str(drop.item), name=source.item_name(str(drop.item)), quantity=float(drop.quantity))
+    gate = _gate(drop, source)
+    if gate is not None:
+        row["gate"] = gate
+    return row
+
+
+def _drops(drops: list[Drop], source: Source) -> list[dict[str, Any]]:
+    return [row for row in (drop_row(one, source) for one in drops) if row is not None]
+
+
+def _code_drops(rules: EnemyRules | None, source: Source) -> dict[str, list[dict[str, Any]]]:
+    """Drops the game's code hands over at a kill, by monster."""
+    found: dict[str, list[dict[str, Any]]] = {}
+    for one in rules.code_drops if rules else []:
+        if one.condition != "none_held":
+            continue
+        found.setdefault(one.monster, []).append(
+            {"kind": str(DropKind.Item), "chance": float(one.chance), "item": one.item,
+             "name": source.item_name(one.item), "quantity": float(one.quantity),
+             "gate": {"condition": one.condition}}
+        )
+    return found
+
+
+def _stats(attack: float, health: float, defence: float, exp: float, source: Source) -> dict[str, Any]:
+    tempest = source.repo(TempestDropsRepo).get("tempest")
+    return {
+        "attack": attack,
+        "health": health,
+        "defence": defence,
+        "exp": exp,
+        "accuracy": (
+            [defence / float(tempest.accuracy_low_divide), defence * float(tempest.accuracy_high_times)]
+            if tempest is not None else None
+        ),
+        "defence0": defence_for_no_damage(int(attack)),
+    }
+
+
+def _weakness(coins: float | None, source: Source) -> str | None:
+    tempest = source.repo(TempestDropsRepo).get("tempest")
+    rules = source.repo(WindwalkerRulesRepo).get("windwalker")
+    if coins is None or tempest is None or rules is None or not rules.elements:
+        return None
+    return str(rules.elements[tempest.weakness(coins) % len(rules.elements)])
+
+
+def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+    """Every fighting monster's row, and the shared tables' rows by table."""
+    rules_repo = source.repo(EnemyRulesRepo)
+    rules = rules_repo.rules()
+    fought = [
+        enemy for enemy in source.repo(EnemyRepo).as_list
+        if enemy.details is not None and (
+            str(enemy.details.afk_type) == FIGHTING or str(enemy.internal_name) in _titles()
+        )
+    ]
+    pages = _pages(source, fought)
+    areas = _areas(source)
+    cards = {str(card.monster): card for _, card in source.repo(CardRepo).items()}
+    by_set = crystals()
+    code = _code_drops(rules, source)
+    enemies = source.repo(EnemyRepo)
+    player_scaled = set(rules.player_scaled.monsters) if rules else set()
+
+    def page_of(key: str | None, step: str) -> str | None:
+        """The nearest neighbour with an article, walking the card order."""
+        seen: set[str] = set()
+        while key and key not in seen:
+            seen.add(key)
+            if key in pages:
+                return pages[key][0]
+            found = enemies.get(key)
+            walk = found.navigation if found is not None else None
+            key = getattr(walk, step) if walk is not None else None
+        return None
+
+    rows: list[dict[str, Any]] = []
+    for enemy in fought:
+        key = str(enemy.internal_name)
+        details = enemy.details
+        assert details is not None
+        walk = enemy.navigation
+        card = cards.get(key)
+        crystal_id = by_set.get(str(card.category)) if card is not None else None
+        places = areas.get(key, [])
+        coins = _coins(enemy)
+        attack = float(details.damages[0]) if details.damages else 0.0
+        scaled = (
+            "crystal" if rules and key.startswith(rules.crystal.prefix)
+            else "player" if key in player_scaled else None
+        )
+        title = pages.get(key)
+        row: dict[str, Any] = {
+            "id": key,
+            "name": source.enemy_name(key) if title is None or title[1] == "game" else title[0],
+            "page": title[0] if title else None,
+            "titledBy": title[1] if title else None,
+            "category": str(card.category) if card is not None else None,
+            "world": (
+                str(enemy.map_data.world) if enemy.map_data is not None
+                else _world_of_crystal(key if scaled == "crystal" else crystal_id, rules)
+            ),
+            "area": places[0] if places else None,
+            "alsoAreas": places[1:],
+            "speed": float(details.move_speed),
+            "respawn": float(details.respawn_time),
+            **_stats(attack, float(details.monster_hp_total), float(details.defence),
+                     float(details.exp_given), source),
+            "scaled": scaled,
+            "coins": coins,
+            "weakness": _weakness(coins, source),
+            "card": (
+                {"item": f"Cards{card.id}", "name": source.card_name(f"Cards{card.id}"),
+                 "effect": str(card.effect), "bonus": float(card.bonus)}
+                if card is not None else None
+            ),
+            "prev": page_of(walk.prev, "prev") if walk is not None else None,
+            "next": page_of(walk.next, "next") if walk is not None else None,
+            "drops": _drops(enemy.drops.drops if enemy.drops else [], source) + code.get(key, []),
+        }
+        if rules is not None and walk is not None and walk.has_crystal and crystal_id:
+            rule = rules.crystal
+            row["crystal"] = {
+                "id": crystal_id,
+                "page": pages.get(crystal_id, (None, None))[0],
+                **_stats(attack * float(rule.damage), row["health"] * float(rule.hp),
+                         row["defence"] * float(rule.defence), row["exp"] * float(rule.exp), source),
+                "expBonus": rule.exp_bonus,
+                "coins": coins * float(rule.coins) if coins is not None else None,
+            }
+        rows.append(row)
+    tables = {
+        str(name): _drops(list(table.drops), source)
+        for name, table in source.repo(DropTableRepo).items()
+    }
+    return rows, tables
+
+
+def enemy_data(source: Source, version: str) -> DataPage:
+    """The monsters and the shared drop tables."""
+    rows, tables = enemy_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "enemies": len(rows),
+            "pages": sum(1 for one in rows if one["page"]),
+            "tables": len(tables),
+        },
+        "enemies": rows,
+        "tables": tables,
+    }
+    text = json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False)
+    return DataPage(
+        title="Module:Enemy/data.json",
+        text=text + "\n",
+        content_model=JSON_MODEL,
+        filename="Enemy-data.json",
+    )

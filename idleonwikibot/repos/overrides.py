@@ -87,6 +87,7 @@ FOLDER_OF: dict[str, str] = {
     "randolisto2": "tables",
     "sailing_islands": "tables",
     "skill_drops": "tables",
+    "enemy_pages": "tables",
     "readouts": "tables",
     "spelunking_amber": "tables",
     "spelunking_chapters": "tables",

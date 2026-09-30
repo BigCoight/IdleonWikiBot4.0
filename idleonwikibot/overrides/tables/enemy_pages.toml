@@ -1,0 +1,31 @@
+# The wiki's article title for a monster, where it is not the game's name.
+#
+# `Module:Enemy/data.json` gives every monster the page it is drawn on. The
+# default is the name the game shows. These are the monsters whose article the
+# wiki titled otherwise, measured on the live wiki 2026-09-30 (task W15):
+#
+#   * `ghost` -- the Giftmas 2020 monster. `Ghost` is the item's page.
+#   * `slimeR` -- the game spells it `Valenslime`; the article is `Valentslime`.
+#   * `mushPtutorial`, `demonPtutorial` -- the tutorial monsters, which the game
+#     gives no name at all.
+#
+# A title here is the wiki's answer, not the game's, and the data says so
+# (`titledBy`).
+#
+# WRITTEN BY CODE: no.
+
+[[page]]
+monster = "ghost"
+title = "Ghost (Event)"
+
+[[page]]
+monster = "slimeR"
+title = "Valentslime"
+
+[[page]]
+monster = "mushPtutorial"
+title = "Purple Mushroom"
+
+[[page]]
+monster = "demonPtutorial"
+title = "Purple Demon"

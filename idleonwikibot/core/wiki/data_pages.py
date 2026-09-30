@@ -45,6 +45,7 @@ from idleonwikibot.core.wiki.subjects import (
     cooking,
     coral_reef,
     dungeon_items,
+    enemy,
     equinox,
     farming,
     gemshop,
@@ -172,6 +173,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     alchemy.alchemy_data,
     windwalker.windwalker_data,
     area.area_data,
+    enemy.enemy_data,
 )
 
 
