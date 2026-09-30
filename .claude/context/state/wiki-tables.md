@@ -151,25 +151,25 @@ The same real row in each form: Gem Shop/Limited Specials, table "September 18,
   queries and `AchievementRepo` holds all 268: it converts like kind 1.
 
 <!-- generated:start -->
-Measured 2026-09-28 on the live wiki through `api.php`, against build 1.22, by `.claude/scratch/w6_inventory.py`. Every main-namespace article that is not a redirect was read.
+Measured 2026-09-30 on the live wiki through `api.php`, against build 1.22, by `.claude/scratch/w6_inventory.py`. Every main-namespace article that is not a redirect was read.
 
 ## Counts
 
 | Measure | Count | Brief (2026-09-27) |
 | --- | ---: | ---: |
-| Main-namespace articles, not redirects | 4,023 (all read) | 4,014 |
-| Articles holding any table (patch notes included) | 1,306 | |
+| Main-namespace articles, not redirects | 4,047 (all read) | 4,014 |
+| Articles holding any table (patch notes included) | 1,299 | |
 | … of which only patch notes | 847 | |
-| Articles holding a table of kind 1, 2 or 3 | 451 | |
-| Articles holding a table of kind 1 or 2 | 171 | 174 |
-| … outside W2 and W3 | 155 | |
-| Done in W2 (The Caverns and its subpages, Sailing): articles / tables / rows | 4 / 14 / 213 | |
-| … of which kind 1 or 2, still typed: tables / rows | 13 / 213 | |
-| Tables, patch notes excluded | 1,266 | |
-| Typed wikitables (`{\|` with class `wikitable`) and their typed rows | 426 / 4,882 | 543 / 6,380 |
-| Rows typed as row-template calls | 6,813 | 4,686 |
+| Articles holding a table of kind 1, 2 or 3 | 442 | |
+| Articles holding a table of kind 1 or 2 | 161 | 174 |
+| … outside W2 and W3 | 128 | |
+| Done in W2 (The Caverns and its subpages, Sailing): articles / tables / rows | 2 / 7 / 15 | |
+| … of which kind 1 or 2, still typed: tables / rows | 6 / 15 | |
+| Tables, patch notes excluded | 1,074 | |
+| Typed wikitables (`{\|` with class `wikitable`) and their typed rows | 308 / 3,120 | 543 / 6,380 |
+| Rows typed as row-template calls | 4,920 | 4,686 |
 | Patch-note tables and rows (kind 4, counted apart) | 6,261 / 138,059 | |
-| Unclassified tables | 0 | |
+| Unclassified tables | 3 | |
 
 Differences from the brief follow from the definitions here: a table is any `{|` table, a table opened by a head template, a run of row-template calls, or a table inside a template argument; patch-note tables are counted apart; a row-template call with no arguments draws content kept in the template and is not a typed row; rows of per-entity stores (infoboxes, `NPCNote`, `QuestNote`, `ItemWrittenSourceStore`) are not table rows.
 
@@ -177,12 +177,12 @@ Differences from the brief follow from the definitions here: a table is any `{|`
 
 | Kind | Tables | Rows | Typed rows | Row-template rows |
 | --- | ---: | ---: | ---: | ---: |
-| 1 the game holds it | 708 | 8,087 | 4,691 | 3,396 |
-| 2 the game does not | 66 | 485 | 465 | 20 |
-| 3 already data | 404 | 3,448 | 51 | 3,397 |
-| 4 not data | 88 | 187 | 187 | 0 |
+| 1 the game holds it | 508 | 4,609 | 3,023 | 1,586 |
+| 2 the game does not | 73 | 501 | 481 | 20 |
+| 3 already data | 410 | 3,367 | 53 | 3,314 |
+| 4 not data | 80 | 163 | 163 | 0 |
 
-Kind 1 splits into **337 tables, 4,518 rows** whose repository the bot has, and **371 tables, 3,569 rows** that need one first.
+Kind 1 splits into **286 tables, 3,359 rows** whose repository the bot has, and **222 tables, 1,250 rows** that need one first.
 
 Rules of classification, in order: patch notes and `Changelog/` pages are kind 4; a table whose every row is drawn by a query, module or DPL is kind 3; a judgement naming the table (heading, columns or position) decides it; a table with no data rows is kind 4; rows that call a Cargo store template are kind 3; rows that call a judged row template take that template's kind; a table without the `wikitable` class is layout unless a repository names three of its rows; a column naming the rows of a repository makes it kind 1; a judgement for every other table on the page decides the rest. Judgements are `OVERRIDES`, `TEMPLATE_RULES`, `GLOBAL_RULES` and `PREFIX_RULES` in the script.
 
@@ -194,33 +194,33 @@ Rows kept by hand per family, kinds 1 and 2; *absent* is game rows missing from 
 
 | Family | Articles | Kind 1, repository held | Kind 1, needs one | Kind 2 | Kind 3 | Absent | Size (bytes) | Linked from | Scope |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| World 7 systems | 14 | 708 | 197 | 23 | 0 | 1 | 130,762 | 164 |  |
-| World 6 skills | 4 | 326 | 514 | 0 | 0 | 6 | 149,271 | 132 |  |
-| Tasks and merit shops | 9 | 775 | 0 | 0 | 0 | 2 | 86,422 | 90 |  |
-| Events (W3) | 12 | 121 | 536 | 60 | 405 | 10 | 137,026 | 295 | W3 |
-| Maps and mechanics | 11 | 120 | 561 | 7 | 47 | 0 | 112,406 | 465 |  |
-| Account upgrades and minigame shops | 12 | 390 | 247 | 17 | 60 | 0 | 132,761 | 247 |  |
-| World 4 skills | 4 | 402 | 153 | 2 | 0 | 9 | 155,128 | 231 |  |
-| Classes and class systems | 8 | 314 | 112 | 0 | 9 | 5 | 95,741 | 511 |  |
-| Gem Shop | 2 | 144 | 52 | 136 | 0 | 0 | 64,040 | 239 |  |
-| World 3 skills | 16 | 138 | 152 | 37 | 36 | 1 | 81,102 | 418 |  |
-| Dungeons | 14 | 201 | 117 | 0 | 18 | 4 | 52,342 | 225 |  |
-| Alchemy | 6 | 226 | 87 | 1 | 114 | 1 | 97,413 | 412 |  |
-| Stat sources across systems | 6 | 0 | 47 | 188 | 2 | 0 | 41,984 | 185 |  |
-| World 5 skills | 2 | 37 | 160 | 10 | 3 | 0 | 65,106 | 90 |  |
-| Boss and NPC dialogue | 10 | 122 | 75 | 0 | 69 | 0 | 79,405 | 192 |  |
-| Colosseum | 7 | 48 | 141 | 0 | 169 | 0 | 36,339 | 54 |  |
-| Post Office | 2 | 48 | 126 | 0 | 88 | 0 | 22,234 | 154 |  |
-| World 1-2 skills | 6 | 20 | 142 | 4 | 55 | 0 | 41,202 | 1,003 |  |
-| Star signs | 2 | 155 | 6 | 0 | 0 | 0 | 18,712 | 48 |  |
-| Sailing (done in W2) | 1 | 98 | 16 | 0 | 0 | 5 | 28,787 | 48 | done in W2 |
-| The Caverns (done in W2) | 3 | 10 | 89 | 0 | 0 | 0 | 57,028 | 18 | done in W2 |
-| Items, cards and obols | 13 | 50 | 39 | 0 | 244 | 1 | 71,469 | 659 | W1 |
+| World 7 systems | 8 | 591 | 23 | 23 | 0 | 0 | 90,196 | 118 |  |
+| Events (W3) | 32 | 547 | 3 | 83 | 405 | 12 | 130,622 | 320 | W3 |
+| World 6 skills | 4 | 83 | 330 | 0 | 0 | 0 | 57,294 | 76 |  |
+| Maps and mechanics | 11 | 149 | 191 | 0 | 47 | 0 | 109,227 | 464 |  |
+| Account upgrades and minigame shops | 9 | 167 | 155 | 17 | 60 | 0 | 67,852 | 202 |  |
+| Gem Shop | 2 | 196 | 0 | 136 | 0 | 0 | 64,040 | 239 |  |
+| World 4 skills | 4 | 207 | 116 | 2 | 0 | 5 | 115,744 | 228 |  |
+| World 3 skills | 16 | 166 | 77 | 37 | 36 | 0 | 75,917 | 412 |  |
+| Dungeons | 9 | 247 | 28 | 0 | 18 | 0 | 42,714 | 221 |  |
+| Stat sources across systems | 6 | 7 | 40 | 188 | 2 | 0 | 41,984 | 184 |  |
+| Boss and NPC dialogue | 10 | 216 | 0 | 0 | 69 | 0 | 79,405 | 200 |  |
+| World 5 skills | 2 | 64 | 119 | 10 | 3 | 0 | 64,612 | 87 |  |
+| Colosseum | 7 | 189 | 0 | 0 | 169 | 0 | 36,339 | 54 |  |
+| Post Office | 2 | 166 | 8 | 0 | 88 | 0 | 22,234 | 153 |  |
+| World 1-2 skills | 6 | 78 | 49 | 4 | 55 | 0 | 39,902 | 1,003 |  |
+| Classes and class systems | 6 | 56 | 64 | 0 | 9 | 3 | 44,918 | 223 |  |
+| Items, cards and obols | 13 | 55 | 34 | 0 | 244 | 0 | 71,368 | 658 | W1 |
 | Item pages: enemies that drop them | 21 | 65 | 0 | 0 | 0 | 0 | 8,458 | 184 |  |
+| Star signs | 2 | 64 | 0 | 0 | 3 | 0 | 13,203 | 47 |  |
+| Alchemy | 5 | 44 | 0 | 1 | 30 | 0 | 25,674 | 139 |  |
+| Sailing (done in W2) | 1 | 2 | 9 | 0 | 0 | 0 | 9,275 | 49 | done in W2 |
+| The Caverns (done in W2) | 1 | 0 | 4 | 0 | 0 | 0 | 8,114 | 5 | done in W2 |
 | Drop tables on enemy pages | 254 | 0 | 0 | 0 | 1,416 | 0 | 162,015 | 0 |  |
 | Store rows on single pages | 13 | 0 | 0 | 0 | 445 | 0 | 107,860 | 0 |  |
 | Achievements | 6 | 0 | 0 | 0 | 268 | 0 | 51,363 | 0 |  |
 | Other pages | 1 | 0 | 0 | 0 | 0 | 0 | 54 | 0 |  |
+| Tasks and merit shops | 1 | 0 | 0 | 0 | 0 | 0 | 6,098 | 0 |  |
 | Changelog (patch notes) | 847 | 0 | 0 | 0 | 0 | 0 | 5,719,885 | 0 | excluded by the maintainer |
 
 ## Articles ranked by rows
@@ -229,168 +229,158 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 
 | Rows | Tables | K1 | K2 | K3 | K4 | Article | Family | Size | Last edited | Editor | Linked from | Scope |
 | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | --- | --- | ---: | --- |
-| 500 | 5 | 500 | 0 | 0 | 0 | The Button | World 7 systems | 50,793 | 2026-07-05 | Rpgmakeracevx | 4 |  |
-| 481 | 133 | 481 | 0 | 0 | 0 | Worlds | Maps and mechanics | 43,223 | 2026-09-18 | Acecow | 367 |  |
-| 444 | 16 | 444 | 0 | 0 | 0 | Farming | World 6 skills | 45,260 | 2026-07-04 | Eleven | 39 |  |
-| 265 | 15 | 265 | 0 | 0 | 0 | Breeding | World 4 skills | 49,888 | 2026-09-13 | BigCoight | 52 |  |
-| 263 | 12 | 132 | 20 | 111 | 0 | Events/Giftmas | Events (W3) | 31,828 | 2026-02-27 | Crimsonfox | 69 | W3 |
+| 500 | 5 | 500 | 0 | 0 | 0 | The Button | World 7 systems | 50,793 | 2026-07-05 | Rpgmakeracevx | 3 |  |
+| 394 | 11 | 394 | 0 | 0 | 0 | Farming | World 6 skills | 39,860 | 2026-09-29 | BigCoight | 38 |  |
 | 251 | 14 | 196 | 55 | 0 | 2 | Gem Shop | Gem Shop | 43,700 | 2026-09-24 | Eleven | 238 |  |
-| 238 | 18 | 150 | 0 | 88 | 0 | Post Office | Post Office | 16,660 | 2025-05-16 | Candy | 153 |  |
-| 218 | 7 | 112 | 18 | 88 | 0 | Events/Anniversary | Events (W3) | 23,774 | 2026-04-21 | Crimsonfox | 59 | W3 |
-| 213 | 14 | 161 | 0 | 52 | 5 | Events/Summer Break | Events (W3) | 22,395 | 2025-07-19 | Yairzzz | 58 | W3 |
-| 208 | 20 | 208 | 0 | 0 | 0 | Summoning | World 6 skills | 38,380 | 2026-09-05 | M8theone | 38 |  |
-| 195 | 7 | 195 | 0 | 0 | 0 | Wind Walker | Classes and class systems | 29,538 | 2026-09-12 | M8theone | 144 |  |
-| 191 | 19 | 160 | 1 | 30 | 0 | Alchemy | Alchemy | 41,375 | 2026-09-08 | Ye Basteurd | 140 |  |
-| 184 | 13 | 184 | 0 | 0 | 0 | Sneaking | World 6 skills | 62,552 | 2026-03-01 | Acecow | 54 |  |
+| 238 | 18 | 150 | 0 | 88 | 0 | Post Office | Post Office | 16,660 | 2025-05-16 | Candy | 152 |  |
+| 156 | 10 | 156 | 0 | 0 | 0 | Breeding | World 4 skills | 33,526 | 2026-09-29 | BigCoight | 52 |  |
 | 155 | 10 | 6 | 0 | 149 | 0 | Vendors | Items, cards and obols | 17,475 | 2026-09-18 | Acecow | 31 |  |
-| 147 | 4 | 147 | 0 | 0 | 0 | Star Signs | Star signs | 15,369 | 2025-11-22 | WhallamusDream | 41 |  |
-| 134 | 9 | 70 | 11 | 53 | 0 | Events/Valenslimes Day | Events (W3) | 18,827 | 2026-03-26 | Crimsonfox | 5 | W3 |
-| 128 | 6 | 128 | 0 | 0 | 0 | Tasks/Unlocks | Tasks and merit shops | 6,652 | 2024-07-01 | Garthebarbarian | 16 |  |
-| 123 | 6 | 122 | 1 | 0 | 0 | Cooking | World 4 skills | 64,341 | 2026-09-02 | M8theone | 46 |  |
-| 122 | 16 | 119 | 0 | 3 | 3 | Gaming | World 5 skills | 41,201 | 2026-08-06 | Rpgmakeracevx | 48 |  |
-| 115 | 10 | 115 | 0 | 0 | 0 | Tasks/Blunder Hills | Tasks and merit shops | 17,482 | 2025-11-25 | NineOfStars | 10 |  |
-| 114 | 9 | 114 | 0 | 0 | 0 | Sailing | Sailing (done in W2) | 28,787 | 2026-09-27 | BigCoight | 48 | done in W2 |
+| 129 | 140 | 129 | 0 | 0 | 0 | Worlds | Maps and mechanics | 40,044 | 2026-09-29 | BigCoight | 365 |  |
+| 115 | 15 | 112 | 0 | 3 | 3 | Gaming | World 5 skills | 40,954 | 2026-09-28 | BigCoight | 47 |  |
+| 114 | 5 | 60 | 0 | 54 | 0 | Events/Giftmas/2024 | Events (W3) | 13,277 | 2026-09-29 | BigCoight | 1 | W3 |
 | 113 | 9 | 113 | 0 | 0 | 0 | Portal Requirements | Maps and mechanics | 17,213 | 2026-06-22 | WhallamusDream | 3 |  |
-| 109 | 2 | 109 | 0 | 0 | 0 | Arcane Cultist | Classes and class systems | 16,228 | 2026-09-03 | BigCoight | 143 |  |
-| 106 | 10 | 106 | 0 | 0 | 0 | Tasks/Yum Yum Desert | Tasks and merit shops | 13,775 | 2025-11-26 | Eleven | 22 |  |
-| 104 | 10 | 104 | 0 | 0 | 0 | Tasks/Frostbite Tundra | Tasks and merit shops | 10,807 | 2025-02-26 | Kiokurashi | 20 |  |
-| 102 | 10 | 77 | 0 | 25 | 0 | Arcade | Account upgrades and minigame shops | 12,927 | 2026-09-24 | Eleven | 71 |  |
-| 101 | 4 | 101 | 0 | 0 | 0 | Equinox | Account upgrades and minigame shops | 16,152 | 2026-09-27 | BigCoight | 17 |  |
-| 100 | 13 | 88 | 6 | 6 | 0 | Construction | World 3 skills | 23,818 | 2026-09-27 | BigCoight | 84 |  |
+| 102 | 10 | 77 | 0 | 25 | 0 | Arcade | Account upgrades and minigame shops | 12,927 | 2026-09-24 | Eleven | 78 |  |
 | 98 | 18 | 26 | 0 | 72 | 10 | Obols | Items, cards and obols | 20,656 | 2026-09-13 | Eleven | 97 |  |
-| 98 | 3 | 98 | 0 | 0 | 3 | Upgrade Vault | Account upgrades and minigame shops | 33,976 | 2026-09-08 | DUmbardacil | 12 |  |
-| 97 | 2 | 13 | 0 | 84 | 0 | Alchemy/Vials | Alchemy | 17,125 | 2025-12-02 | Ye Basteurd | 115 |  |
-| 97 | 10 | 97 | 0 | 0 | 6 | Dungeons | Dungeons | 14,424 | 2025-03-10 | Ye Basteurd | 104 |  |
-| 94 | 4 | 94 | 0 | 0 | 0 | The Rift | World 4 skills | 19,739 | 2026-09-25 | Eleven | 42 |  |
-| 89 | 10 | 89 | 0 | 0 | 0 | Tasks/Hyperion Nebula | Tasks and merit shops | 8,983 | 2025-02-12 | Kiokurashi | 7 |  |
-| 89 | 3 | 89 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels | The Caverns (done in W2) | 35,923 | 2026-09-27 | BigCoight | 6 | done in W2 |
-| 88 | 8 | 78 | 10 | 0 | 2 | Divinity | World 5 skills | 23,905 | 2026-09-26 | Acecow | 42 |  |
-| 88 | 10 | 88 | 0 | 0 | 0 | Tasks/Smolderin' Plateau | Tasks and merit shops | 8,520 | 2025-02-12 | Kiokurashi | 8 |  |
+| 97 | 10 | 97 | 0 | 0 | 6 | Dungeons | Dungeons | 14,424 | 2025-03-10 | Ye Basteurd | 103 |  |
+| 93 | 3 | 49 | 0 | 44 | 0 | Events/Anniversary/2025 | Events (W3) | 10,592 | 2026-09-29 | BigCoight | 1 | W3 |
 | 86 | 6 | 59 | 0 | 27 | 1 | Colosseum/Whimsical | Colosseum | 6,273 | 2025-08-28 | Drakedragon | 7 |  |
+| 86 | 11 | 74 | 6 | 6 | 0 | Construction | World 3 skills | 23,218 | 2026-09-28 | BigCoight | 82 |  |
+| 86 | 2 | 42 | 0 | 44 | 0 | Events/Anniversary/2024 | Events (W3) | 9,042 | 2026-09-29 | BigCoight | 1 | W3 |
 | 86 | 27 | 86 | 0 | 0 | 0 | Quests/dialogue | Boss and NPC dialogue | 51,760 | 2020-11-18 | imported>Bluejello | 0 |  |
-| 86 | 6 | 86 | 0 | 0 | 0 | Research | World 7 systems | 23,410 | 2026-09-18 | Pijng | 30 |  |
-| 86 | 9 | 86 | 0 | 0 | 0 | Tasks/Spirited Valley | Tasks and merit shops | 8,352 | 2025-05-31 | Yairzzz | 5 |  |
-| 82 | 10 | 59 | 1 | 22 | 8 | Smithing | World 1-2 skills | 15,057 | 2026-07-28 | Acecow | 514 |  |
-| 82 | 10 | 70 | 4 | 8 | 0 | Worship | World 3 skills | 15,442 | 2026-09-22 | Swix | 62 |  |
+| 81 | 7 | 71 | 10 | 0 | 2 | Divinity | World 5 skills | 23,658 | 2026-09-28 | BigCoight | 40 |  |
 | 81 | 12 | 0 | 81 | 0 | 0 | Gem Shop/Limited Specials | Gem Shop | 20,340 | 2026-09-24 | Eleven | 1 |  |
+| 78 | 2 | 78 | 0 | 0 | 0 | The Rift | World 4 skills | 12,431 | 2026-09-28 | BigCoight | 41 |  |
 | 77 | 5 | 58 | 0 | 19 | 0 | Guilds | Account upgrades and minigame shops | 9,645 | 2025-04-08 | Kiokurashi | 9 |  |
-| 77 | 5 | 61 | 0 | 16 | 0 | Killroy's Slaughterhouse | Account upgrades and minigame shops | 17,460 | 2026-08-26 | M8theone | 32 |  |
-| 76 | 12 | 0 | 74 | 2 | 0 | Drop Rate | Stat sources across systems | 14,046 | 2026-09-27 | BigCoight | 3 |  |
-| 75 | 5 | 74 | 1 | 0 | 0 | Laboratory | World 4 skills | 21,160 | 2026-03-23 | Acecow | 91 |  |
-| 74 | 8 | 74 | 0 | 0 | 0 | Weekly Battles | Account upgrades and minigame shops | 10,669 | 2026-04-10 | Hanakocz | 16 |  |
-| 73 | 7 | 67 | 0 | 6 | 0 | Dungeons/Crypt of Snakenhotep | Dungeons | 13,312 | 2025-02-24 | Matheod | 22 |  |
+| 77 | 5 | 61 | 0 | 16 | 0 | Killroy's Slaughterhouse | Account upgrades and minigame shops | 17,460 | 2026-08-26 | M8theone | 31 |  |
+| 76 | 12 | 0 | 74 | 2 | 0 | Drop Rate | Stat sources across systems | 14,046 | 2026-09-27 | BigCoight | 2 |  |
+| 75 | 7 | 44 | 1 | 30 | 0 | Alchemy | Alchemy | 21,193 | 2026-09-29 | BigCoight | 139 |  |
+| 75 | 9 | 52 | 1 | 22 | 7 | Smithing | World 1-2 skills | 14,811 | 2026-09-28 | BigCoight | 514 |  |
+| 73 | 7 | 67 | 0 | 6 | 0 | Dungeons/Crypt of Snakenhotep | Dungeons | 13,312 | 2025-02-24 | Matheod | 21 |  |
 | 69 | 2 | 34 | 0 | 35 | 0 | Events/Spring Splendor | Events (W3) | 7,894 | 2025-02-12 | Kiokurashi | 18 | W3 |
+| 65 | 4 | 36 | 0 | 29 | 0 | Events/Valenslimes Day/2025 | Events (W3) | 8,527 | 2026-09-29 | BigCoight | 1 | W3 |
 | 65 | 9 | 39 | 0 | 26 | 0 | Massive Troll | Boss and NPC dialogue | 7,216 | 2025-11-23 | Eleven | 55 |  |
 | 62 | 6 | 34 | 0 | 28 | 1 | Colosseum/Molten | Colosseum | 4,886 | 2025-11-26 | Eleven | 7 |  |
-| 62 | 2 | 62 | 0 | 0 | 0 | Mr Minehead's Depth Charge | World 7 systems | 9,959 | 2026-09-02 | M8theone | 3 |  |
-| 60 | 5 | 48 | 1 | 11 | 0 | Trapping | World 3 skills | 12,133 | 2026-09-13 | BigCoight | 77 |  |
-| 59 | 9 | 59 | 0 | 0 | 0 | Tasks/Shimmerfin Deep | Tasks and merit shops | 5,753 | 2026-09-07 | Eleven | 2 |  |
+| 62 | 4 | 62 | 0 | 0 | 0 | Events/Summer Break/2025 | Events (W3) | 6,057 | 2026-09-29 | BigCoight | 1 | W3 |
+| 57 | 2 | 0 | 5 | 52 | 0 | Events/Summer Break | Events (W3) | 7,313 | 2026-09-29 | BigCoight | 58 | W3 |
+| 56 | 8 | 44 | 4 | 8 | 0 | Worship | World 3 skills | 11,122 | 2026-09-29 | Eleven | 61 |  |
 | 55 | 6 | 24 | 0 | 31 | 1 | Colosseum/Sandstone | Colosseum | 4,775 | 2025-08-28 | Drakedragon | 10 |  |
-| 55 | 2 | 27 | 0 | 28 | 0 | Events/Falloween | Events (W3) | 6,480 | 2025-02-12 | Kiokurashi | 31 | W3 |
-| 53 | 4 | 53 | 0 | 0 | 0 | Bubba the Chonky Seal's Arctic Market of Meats | World 7 systems | 7,108 | 2025-12-03 | Ye Basteurd | 1 |  |
 | 53 | 6 | 24 | 0 | 29 | 1 | Colosseum/Dewdrop | Colosseum | 4,649 | 2025-08-28 | Drakedragon | 9 |  |
+| 53 | 3 | 53 | 0 | 0 | 0 | Events/Summer Break/2024 | Events (W3) | 5,480 | 2026-09-29 | BigCoight | 1 | W3 |
+| 53 | 4 | 50 | 0 | 3 | 0 | Star Signs | Star signs | 9,860 | 2026-09-29 | BigCoight | 40 |  |
+| 53 | 4 | 41 | 1 | 11 | 0 | Trapping | World 3 skills | 11,868 | 2026-09-28 | BigCoight | 76 |  |
 | 52 | 2 | 9 | 43 | 0 | 0 | Coins | Stat sources across systems | 9,003 | 2026-03-24 | Acecow | 153 |  |
 | 52 | 6 | 24 | 0 | 28 | 1 | Colosseum/Chillsnap | Colosseum | 4,786 | 2025-08-28 | Drakedragon | 12 |  |
-| 52 | 1 | 52 | 0 | 0 | 0 | Death Bringer | Classes and class systems | 10,234 | 2026-09-27 | BigCoight | 141 |  |
+| 50 | 1 | 50 | 0 | 0 | 0 | Arcane Cultist | Classes and class systems | 5,177 | 2026-09-29 | BigCoight | 140 |  |
 | 50 | 6 | 24 | 0 | 26 | 1 | Colosseum/Astro | Colosseum | 4,409 | 2025-08-28 | Drakedragon | 9 |  |
-| 48 | 8 | 35 | 0 | 13 | 4 | Events/Easter | Events (W3) | 5,644 | 2025-02-12 | Kiokurashi | 17 | W3 |
-| 48 | 4 | 16 | 0 | 32 | 0 | Kattlekruk | Boss and NPC dialogue | 4,540 | 2025-06-08 | SplatPixel9 | 44 |  |
+| 49 | 3 | 48 | 1 | 0 | 0 | Laboratory | World 4 skills | 15,793 | 2026-09-29 | BigCoight | 91 |  |
+| 48 | 4 | 16 | 0 | 32 | 0 | Kattlekruk | Boss and NPC dialogue | 4,540 | 2025-06-08 | SplatPixel9 | 45 |  |
+| 47 | 2 | 0 | 20 | 27 | 0 | Events/Giftmas/2025 | Events (W3) | 7,313 | 2026-09-29 | BigCoight | 1 | W3 |
 | 46 | 3 | 18 | 0 | 28 | 0 | Random Events | Maps and mechanics | 5,360 | 2026-03-22 | Hanakocz | 49 |  |
-| 45 | 1 | 45 | 0 | 0 | 0 | Events/Shop | Events (W3) | 8,448 | 2026-08-19 | Dancy29 | 6 | W3 |
-| 44 | 5 | 30 | 14 | 0 | 0 | Coral Reef | World 7 systems | 5,340 | 2026-09-25 | Eleven | 13 |  |
+| 45 | 1 | 45 | 0 | 0 | 0 | Events/Shop | Events (W3) | 8,448 | 2026-08-19 | Dancy29 | 12 | W3 |
 | 44 | 4 | 44 | 0 | 0 | 0 | Island Expeditions | Account upgrades and minigame shops | 8,793 | 2026-04-28 | Eleven | 43 |  |
 | 43 | 5 | 31 | 12 | 0 | 0 | Giant Monsters | Stat sources across systems | 5,612 | 2026-09-27 | BigCoight | 12 |  |
+| 42 | 4 | 41 | 1 | 0 | 0 | Cooking | World 4 skills | 53,994 | 2026-09-29 | BigCoight | 44 |  |
 | 41 | 1 | 0 | 41 | 0 | 0 | Gold Pocketwatch/Applications | Stat sources across systems | 5,003 | 2026-03-30 | Acecow | 0 |  |
-| 40 | 1 | 40 | 0 | 0 | 0 | Legend Talents | World 7 systems | 6,897 | 2026-09-27 | BigCoight | 13 |  |
-| 39 | 4 | 39 | 0 | 0 | 0 | Poppy the Kangaroo Mouse's Fish Pond | World 7 systems | 5,440 | 2025-02-12 | Kiokurashi | 8 |  |
-| 37 | 2 | 23 | 14 | 0 | 0 | The Tome | Account upgrades and minigame shops | 7,430 | 2026-09-04 | BigCoight | 10 |  |
-| 36 | 4 | 36 | 0 | 0 | 0 | Emperor | Boss and NPC dialogue | 3,059 | 2026-01-26 | Acecow | 44 |  |
-| 36 | 5 | 20 | 0 | 16 | 0 | Fishing | World 1-2 skills | 10,389 | 2025-11-29 | Eleven | 93 |  |
-| 35 | 2 | 35 | 0 | 0 | 9 | Alchemy/High-IQ Cauldron | Alchemy | 9,510 | 2025-12-27 | Rpgmakeracevx | 34 |  |
-| 35 | 2 | 35 | 0 | 0 | 8 | Alchemy/Kazam Cauldron | Alchemy | 10,087 | 2026-03-31 | Acecow | 50 |  |
-| 35 | 2 | 35 | 0 | 0 | 9 | Alchemy/Power Cauldron | Alchemy | 9,671 | 2025-12-27 | Rpgmakeracevx | 34 |  |
-| 35 | 2 | 35 | 0 | 0 | 9 | Alchemy/Quicc Cauldron | Alchemy | 9,645 | 2025-12-27 | Rpgmakeracevx | 39 |  |
-| 34 | 1 | 34 | 0 | 0 | 0 | Bonus Ballot | Account upgrades and minigame shops | 4,699 | 2026-03-24 | Acecow | 15 |  |
-| 33 | 4 | 33 | 0 | 0 | 0 | Dungeons/Glacial Basement | Dungeons | 5,037 | 2023-02-27 | Wekhter | 10 |  |
-| 33 | 6 | 33 | 0 | 0 | 0 | Dungeons/Grandfrog's Gazebo | Dungeons | 6,244 | 2025-02-12 | Kiokurashi | 19 |  |
-| 32 | 5 | 30 | 1 | 1 | 0 | Choppin | World 1-2 skills | 4,661 | 2026-09-27 | BigCoight | 146 |  |
-| 32 | 3 | 21 | 11 | 0 | 0 | Events/Goldrush | Events (W3) | 4,317 | 2026-03-29 | Crimsonfox | 1 | W3 |
+| 40 | 4 | 26 | 14 | 0 | 0 | Coral Reef | World 7 systems | 4,976 | 2026-09-29 | BigCoight | 12 |  |
+| 37 | 2 | 23 | 14 | 0 | 0 | The Tome | Account upgrades and minigame shops | 7,430 | 2026-09-04 | BigCoight | 9 |  |
+| 36 | 4 | 36 | 0 | 0 | 0 | Emperor | Boss and NPC dialogue | 3,059 | 2026-01-26 | Acecow | 43 |  |
+| 33 | 4 | 33 | 0 | 0 | 0 | Dungeons/Glacial Basement | Dungeons | 5,037 | 2023-02-27 | Wekhter | 9 |  |
+| 33 | 6 | 33 | 0 | 0 | 0 | Dungeons/Grandfrog's Gazebo | Dungeons | 6,244 | 2025-02-12 | Kiokurashi | 18 |  |
+| 33 | 3 | 16 | 0 | 17 | 0 | Events/Giftmas/2021 | Events (W3) | 3,751 | 2026-09-29 | BigCoight | 1 | W3 |
+| 32 | 2 | 32 | 0 | 0 | 0 | Events/Summer Break/2023 | Events (W3) | 2,628 | 2026-09-29 | BigCoight | 1 | W3 |
 | 32 | 4 | 32 | 0 | 0 | 0 | Keychains | Dungeons | 1,607 | 2026-09-13 | BigCoight | 50 |  |
-| 29 | 10 | 29 | 0 | 0 | 23 | Classes | Classes and class systems | 27,336 | 2026-09-03 | Eleven | 29 |  |
-| 28 | 2 | 17 | 0 | 11 | 0 | King Doot | Boss and NPC dialogue | 4,047 | 2025-02-12 | Kiokurashi | 45 |  |
+| 32 | 1 | 32 | 0 | 0 | 0 | Mr Minehead's Depth Charge | World 7 systems | 5,571 | 2026-09-29 | BigCoight | 3 |  |
+| 30 | 2 | 0 | 2 | 28 | 0 | Events/Falloween | Events (W3) | 3,847 | 2026-09-29 | BigCoight | 31 | W3 |
+| 29 | 10 | 29 | 0 | 0 | 23 | Classes | Classes and class systems | 27,336 | 2026-09-03 | Eleven | 28 |  |
+| 29 | 4 | 13 | 0 | 16 | 0 | Fishing | World 1-2 skills | 10,126 | 2026-09-28 | BigCoight | 93 |  |
+| 28 | 2 | 17 | 0 | 11 | 0 | King Doot | Boss and NPC dialogue | 4,047 | 2025-02-12 | Kiokurashi | 46 |  |
+| 27 | 1 | 27 | 0 | 0 | 0 | Events/Falloween/2023 | Events (W3) | 2,566 | 2026-09-29 | BigCoight | 1 | W3 |
 | 27 | 5 | 13 | 0 | 14 | 0 | Forging | World 1-2 skills | 3,442 | 2026-01-03 | Badgehunter | 30 |  |
-| 27 | 1 | 27 | 0 | 0 | 0 | Multi Meritocracy | Account upgrades and minigame shops | 4,273 | 2026-03-24 | Acecow | 5 |  |
-| 27 | 3 | 18 | 9 | 0 | 0 | The Clamworks | World 7 systems | 4,166 | 2026-03-31 | Crimsonfox | 8 |  |
+| 27 | 4 | 27 | 0 | 0 | 0 | Weekly Battles | Account upgrades and minigame shops | 5,054 | 2026-09-29 | BigCoight | 15 |  |
+| 25 | 4 | 23 | 1 | 1 | 0 | Choppin | World 1-2 skills | 4,396 | 2026-09-28 | BigCoight | 146 |  |
+| 25 | 2 | 12 | 0 | 13 | 0 | Events/Giftmas/2020 | Events (W3) | 3,718 | 2026-09-29 | BigCoight | 1 | W3 |
 | 25 | 2 | 22 | 3 | 0 | 0 | Glimbo's Swap Meet | Account upgrades and minigame shops | 3,982 | 2026-04-05 | Eleven | 1 |  |
-| 25 | 3 | 25 | 0 | 0 | 0 | Orion the Great Horned Owl's Feather Enterprise | World 7 systems | 3,832 | 2024-10-11 | Rpgmakeracevx | 8 |  |
-| 24 | 10 | 0 | 23 | 1 | 0 | 3D Printer | World 3 skills | 6,760 | 2025-12-30 | Acecow | 8 |  |
+| 24 | 10 | 0 | 23 | 1 | 0 | 3D Printer | World 3 skills | 6,760 | 2025-12-30 | Acecow | 7 |  |
 | 24 | 3 | 10 | 0 | 14 | 5 | Events/iOS Release | Events (W3) | 3,126 | 2025-02-12 | Kiokurashi | 15 | W3 |
 | 24 | 2 | 24 | 0 | 0 | 0 | Post Office/calculator | Post Office | 5,574 | 2025-03-06 | Rpgmakeracevx | 1 |  |
-| 23 | 4 | 21 | 1 | 1 | 0 | Catching | World 1-2 skills | 3,727 | 2026-09-27 | BigCoight | 118 |  |
 | 23 | 1 | 23 | 0 | 0 | 0 | Game Mechanics | Maps and mechanics | 12,107 | 2025-12-24 | Acecow | 4 |  |
 | 23 | 1 | 23 | 0 | 0 | 0 | Game Mechanics AFK | Maps and mechanics | 4,925 | 2025-04-26 | Acecow | 1 |  |
-| 21 | 4 | 19 | 1 | 1 | 0 | Mining | World 1-2 skills | 3,926 | 2026-09-27 | BigCoight | 102 |  |
 | 20 | 2 | 10 | 0 | 10 | 0 | Salt Lick | World 3 skills | 2,961 | 2025-03-12 | Rpgmakeracevx | 27 |  |
-| 19 | 2 | 16 | 3 | 0 | 0 | Atom Collider | World 3 skills | 7,332 | 2026-09-24 | Acecow | 16 |  |
+| 19 | 2 | 16 | 3 | 0 | 0 | Atom Collider | World 3 skills | 7,332 | 2026-09-24 | Acecow | 15 |  |
 | 19 | 2 | 10 | 0 | 9 | 0 | Events/Idle Skilling Crossover | Events (W3) | 3,301 | 2025-02-12 | Kiokurashi | 16 | W3 |
-| 19 | 1 | 19 | 0 | 0 | 0 | RNG Items (Grey) | Dungeons | 3,650 | 2025-03-10 | Kiokurashi | 0 |  |
 | 18 | 1 | 18 | 0 | 0 | 0 | Codex | Classes and class systems | 6,138 | 2026-03-25 | Crimsonfox | 5 |  |
-| 18 | 1 | 18 | 0 | 0 | 0 | Guild Bonuses | Account upgrades and minigame shops | 2,755 | 2025-03-04 | Kiokurashi | 16 |  |
+| 18 | 1 | 0 | 18 | 0 | 0 | Events/Anniversary/2026 | Events (W3) | 1,851 | 2026-09-29 | BigCoight | 1 | W3 |
+| 18 | 3 | 18 | 0 | 0 | 2 | Events/Easter/2022 | Events (W3) | 2,249 | 2026-09-29 | BigCoight | 1 | W3 |
 | 18 | 2 | 9 | 0 | 9 | 0 | Journeyman | Classes and class systems | 3,520 | 2026-09-03 | BigCoight | 25 |  |
 | 18 | 1 | 18 | 0 | 0 | 0 | Set Bonuses | Items, cards and obols | 4,171 | 2025-05-31 | Yairzzz | 0 |  |
+| 18 | 2 | 9 | 9 | 0 | 0 | The Clamworks | World 7 systems | 3,897 | 2026-09-29 | BigCoight | 7 |  |
+| 17 | 4 | 17 | 0 | 0 | 2 | Events/Easter/2021 | Events (W3) | 1,959 | 2026-09-29 | BigCoight | 1 | W3 |
 | 17 | 5 | 15 | 0 | 2 | 0 | Minigames | Maps and mechanics | 2,283 | 2026-07-15 | M8theone | 4 |  |
-| 17 | 5 | 17 | 0 | 0 | 0 | The Gallery | World 7 systems | 2,442 | 2026-01-21 | NineOfStars | 9 |  |
+| 17 | 5 | 17 | 0 | 0 | 0 | The Gallery | World 7 systems | 2,442 | 2026-01-21 | NineOfStars | 8 |  |
+| 16 | 3 | 14 | 1 | 1 | 0 | Catching | World 1-2 skills | 3,462 | 2026-09-28 | BigCoight | 118 |  |
+| 16 | 2 | 0 | 4 | 12 | 0 | Events/Valenslimes Day | Events (W3) | 2,271 | 2026-09-29 | BigCoight | 5 | W3 |
+| 15 | 2 | 0 | 2 | 13 | 0 | Events/Easter | Events (W3) | 1,788 | 2026-09-29 | BigCoight | 17 | W3 |
+| 15 | 3 | 15 | 0 | 0 | 0 | Summoning | World 6 skills | 6,360 | 2026-09-29 | BigCoight | 37 |  |
 | 14 | 2 | 14 | 0 | 0 | 0 | Automation Arm | World 3 skills | 2,177 | 2025-05-13 | Acecow | 10 |  |
 | 14 | 4 | 14 | 0 | 0 | 0 | Character Creation | Star signs | 3,343 | 2026-05-30 | Eleven | 7 |  |
+| 14 | 4 | 14 | 0 | 0 | 5 | Events/Summer Break/2021 | Events (W3) | 1,830 | 2026-09-29 | BigCoight | 1 | W3 |
+| 14 | 3 | 12 | 1 | 1 | 0 | Mining | World 1-2 skills | 3,665 | 2026-09-28 | BigCoight | 102 |  |
 | 14 | 2 | 7 | 7 | 0 | 0 | Talent Book Library | Stat sources across systems | 5,006 | 2026-03-22 | Eleven | 7 |  |
-| 13 | 13 | 13 | 0 | 0 | 0 | Cards | Items, cards and obols | 5,543 | 2026-09-13 | BigCoight | 494 |  |
-| 13 | 3 | 13 | 0 | 0 | 0 | Pets | Items, cards and obols | 3,481 | 2026-09-25 | Eleven | 31 | W1 |
-| 13 | 2 | 13 | 0 | 0 | 0 | Spelunking | World 7 systems | 6,945 | 2026-09-06 | BigCoight | 57 |  |
-| 13 | 2 | 0 | 7 | 6 | 0 | Twitch Prizes | Maps and mechanics | 1,677 | 2025-02-12 | Kiokurashi | 9 |  |
+| 13 | 13 | 13 | 0 | 0 | 0 | Cards | Items, cards and obols | 5,543 | 2026-09-13 | BigCoight | 493 |  |
+| 13 | 2 | 13 | 0 | 0 | 0 | Events/Valenslimes Day/2021 | Events (W3) | 1,578 | 2026-09-29 | BigCoight | 1 | W3 |
+| 13 | 3 | 13 | 0 | 0 | 0 | Pets | Items, cards and obols | 3,380 | 2026-09-28 | Eleven | 31 | W1 |
+| 13 | 2 | 7 | 0 | 6 | 0 | Twitch Prizes | Maps and mechanics | 1,677 | 2025-02-12 | Kiokurashi | 9 |  |
+| 12 | 1 | 12 | 0 | 0 | 0 | Bubba the Chonky Seal's Arctic Market of Meats | World 7 systems | 2,239 | 2026-09-29 | BigCoight | 0 |  |
+| 12 | 2 | 12 | 0 | 0 | 0 | Research | World 7 systems | 13,613 | 2026-09-29 | Eleven | 31 |  |
 | 11 | 2 | 0 | 11 | 0 | 0 | Crystal Monster | Stat sources across systems | 3,314 | 2025-12-13 | WhallamusDream | 10 |  |
-| 11 | 1 | 11 | 0 | 0 | 0 | RNG Items (Green) | Dungeons | 2,309 | 2025-03-10 | Kiokurashi | 0 |  |
+| 11 | 1 | 0 | 11 | 0 | 0 | Events/Goldrush/2026 | Events (W3) | 1,771 | 2026-09-29 | BigCoight | 1 | W3 |
+| 11 | 1 | 0 | 11 | 0 | 0 | Events/Valenslimes Day/2026 | Events (W3) | 2,671 | 2026-09-29 | BigCoight | 1 | W3 |
+| 11 | 5 | 11 | 0 | 0 | 0 | Sailing | Sailing (done in W2) | 9,275 | 2026-09-28 | BigCoight | 49 | done in W2 |
 | 10 | 1 | 10 | 0 | 0 | 0 | Elemental Sorcerer | Classes and class systems | 1,297 | 2026-09-03 | BigCoight | 14 |  |
+| 10 | 1 | 10 | 0 | 0 | 0 | Equinox | Account upgrades and minigame shops | 1,802 | 2026-09-29 | BigCoight | 16 |  |
 | 10 | 4 | 8 | 0 | 2 | 0 | Secrets | Maps and mechanics | 16,152 | 2026-09-02 | Zoromarimo | 28 |  |
 | 10 | 1 | 10 | 0 | 0 | 0 | Wiener Links | Item pages: enemies that drop them | 748 | 2025-07-07 | Rpgmakeracevx | 15 |  |
-| 10 | 1 | 10 | 0 | 0 | 0 | Zenith Market | World 7 systems | 989 | 2026-03-01 | Crimsonfox | 3 |  |
 | 9 | 1 | 9 | 0 | 0 | 0 | Crash Box | Item pages: enemies that drop them | 682 | 2025-07-07 | Rpgmakeracevx | 13 |  |
 | 9 | 1 | 9 | 0 | 0 | 0 | Massless Unit for Physics Questions | Item pages: enemies that drop them | 610 | 2025-07-07 | Rpgmakeracevx | 14 |  |
 | 8 | 2 | 5 | 0 | 3 | 0 | Forlorn Grandfrogger | Dungeons | 602 | 2025-02-12 | Kiokurashi | 5 |  |
 | 8 | 1 | 8 | 0 | 0 | 0 | Its a Girl Celebration | Item pages: enemies that drop them | 740 | 2025-11-21 | Rpgmakeracevx | 9 |  |
-| 7 | 1 | 7 | 0 | 0 | 0 | RNG Items (Blue) | Dungeons | 1,739 | 2025-03-10 | Kiokurashi | 0 |  |
+| 7 | 6 | 7 | 0 | 0 | 8 | Bosses | Boss and NPC dialogue | 3,544 | 2026-02-06 | Acecow | 7 |  |
 | 7 | 2 | 4 | 0 | 3 | 0 | Rotting Grandfrogger | Dungeons | 552 | 2025-02-12 | Kiokurashi | 5 |  |
+| 6 | 4 | 6 | 0 | 0 | 4 | Bosses/en | Boss and NPC dialogue | 1,957 | 2023-03-03 | FuzzyBot | 0 |  |
+| 6 | 4 | 6 | 0 | 0 | 4 | Bosses/fr | Boss and NPC dialogue | 2,466 | 2023-03-03 | Wekhter | 0 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | Containment of the Zrgyios | World 3 skills | 1,937 | 2026-03-06 | Rpgmakeracevx | 15 |  |
-| 6 | 1 | 6 | 0 | 0 | 0 | Coral Kid | World 7 systems | 1,623 | 2026-09-27 | BigCoight | 5 |  |
-| 6 | 1 | 6 | 0 | 0 | 0 | Dancing Coral | World 7 systems | 1,818 | 2026-09-27 | BigCoight | 2 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | Forbidden Traps | World 3 skills | 1,758 | 2026-03-06 | Rpgmakeracevx | 13 |  |
 | 6 | 2 | 3 | 0 | 3 | 0 | Grandfrogger | Dungeons | 492 | 2025-02-12 | Kiokurashi | 5 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | Prehistoric Traps | World 3 skills | 2,101 | 2026-03-06 | Rpgmakeracevx | 10 |  |
-| 6 | 1 | 6 | 0 | 0 | 0 | The Caverns/Underground Overgrowth | The Caverns (done in W2) | 12,283 | 2026-09-27 | BigCoight | 7 | done in W2 |
+| 6 | 1 | 6 | 0 | 0 | 0 | Spelunking | World 7 systems | 6,665 | 2026-09-28 | BigCoight | 54 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | Valve Patented Circle Thingies | Item pages: enemies that drop them | 526 | 2025-07-07 | Rpgmakeracevx | 12 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | World Crystals | Items, cards and obols | 602 | 2026-03-19 | Crimsonfox | 1 |  |
 | 5 | 1 | 5 | 0 | 0 | 0 | Silkskin Traps | World 3 skills | 660 | 2025-07-07 | Rpgmakeracevx | 9 |  |
 | 5 | 1 | 5 | 0 | 0 | 0 | Wooden Traps | World 3 skills | 700 | 2025-07-07 | Rpgmakeracevx | 19 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Cardboard Traps | World 3 skills | 424 | 2025-07-07 | Rpgmakeracevx | 9 |  |
+| 4 | 1 | 0 | 4 | 0 | 0 | Events/Giftmas | Events (W3) | 774 | 2026-09-29 | BigCoight | 69 | W3 |
 | 4 | 2 | 4 | 0 | 0 | 0 | Farming/Market | World 6 skills | 3,079 | 2025-05-11 | Butt Toast | 1 |  |
-| 4 | 1 | 4 | 0 | 0 | 0 | Masterius | Classes and class systems | 1,450 | 2026-09-27 | BigCoight | 10 |  |
+| 4 | 1 | 4 | 0 | 0 | 0 | Game Mechanics Stats | Maps and mechanics | 1,434 | 2023-02-09 | TerraSleet | 1 |  |
+| 4 | 1 | 4 | 0 | 0 | 0 | Masterius | Classes and class systems | 1,450 | 2026-09-27 | BigCoight | 11 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Meaty Traps | World 3 skills | 1,156 | 2026-03-06 | Rpgmakeracevx | 17 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Natural Traps | World 3 skills | 762 | 2025-11-21 | Rpgmakeracevx | 20 |  |
-| 4 | 1 | 4 | 0 | 0 | 0 | RNG Items (Purple) | Dungeons | 1,177 | 2025-03-10 | Kiokurashi | 0 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Steel Traps | World 3 skills | 981 | 2026-03-06 | Rpgmakeracevx | 22 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Storage | Items, cards and obols | 2,443 | 2026-09-20 | BigCoight | 5 |  |
-| 4 | 1 | 4 | 0 | 0 | 0 | The Caverns/Shallow Caverns | The Caverns (done in W2) | 8,822 | 2026-09-27 | BigCoight | 5 | done in W2 |
+| 4 | 2 | 4 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels | The Caverns (done in W2) | 8,114 | 2026-09-29 | BigCoight | 5 | done in W2 |
 | 4 | 1 | 4 | 0 | 0 | 0 | Valentslime Card | Item pages: enemies that drop them | 318 | 2025-07-07 | Rpgmakeracevx | 6 |  |
 | 4 | 2 | 1 | 0 | 3 | 0 | Vengeful Grandfrogger | Dungeons | 444 | 2025-02-12 | Kiokurashi | 5 |  |
 | 3 | 1 | 3 | 0 | 0 | 0 | Dualhook Prongs | Item pages: enemies that drop them | 457 | 2025-07-07 | Rpgmakeracevx | 9 |  |
+| 3 | 1 | 0 | 3 | 0 | 0 | Events/Anniversary | Events (W3) | 638 | 2026-09-29 | BigCoight | 59 | W3 |
 | 3 | 1 | 3 | 0 | 0 | 0 | Experience pearls | Items, cards and obols | 562 | 2025-11-05 | Acecow | 0 |  |
 | 3 | 1 | 3 | 0 | 0 | 0 | Platinum Twine | Item pages: enemies that drop them | 501 | 2025-07-07 | Rpgmakeracevx | 10 |  |
 | 2 | 1 | 2 | 0 | 0 | 0 | Architect Toucan | Boss and NPC dialogue | 462 | 2025-02-12 | Kiokurashi | 4 |  |
-| 2 | 1 | 2 | 0 | 0 | 0 | RNG Items (Orange) | Dungeons | 753 | 2025-03-10 | Kiokurashi | 0 |  |
+| 2 | 1 | 0 | 2 | 0 | 0 | Events/Cropfall | Events (W3) | 795 | 2026-09-29 | BigCoight | 1 | W3 |
 | 1 | 1 | 1 | 0 | 0 | 0 | Basic Bobber | Item pages: enemies that drop them | 313 | 2025-07-07 | Rpgmakeracevx | 8 |  |
 | 1 | 1 | 1 | 0 | 0 | 0 | Birthday Candle | Item pages: enemies that drop them | 159 | 2025-07-07 | Rpgmakeracevx | 4 |  |
-| 1 | 1 | 1 | 0 | 0 | 0 | Dog Bone | Item pages: enemies that drop them | 334 | 2024-05-27 | BigCoight | 8 |  |
+| 1 | 1 | 1 | 0 | 0 | 0 | Dog Bone | Item pages: enemies that drop them | 334 | 2024-05-27 | BigCoight | 5 |  |
 | 1 | 1 | 1 | 0 | 0 | 0 | Eldritch Froggore | Item pages: enemies that drop them | 185 | 2022-09-08 | Nano | 3 |  |
-| 1 | 2 | 1 | 0 | 0 | 5 | Gem Envelope | Item pages: enemies that drop them | 700 | 2025-11-02 | Yairzzz | 19 |  |
+| 1 | 1 | 0 | 1 | 0 | 0 | Events/Goldrush | Events (W3) | 435 | 2026-09-29 | BigCoight | 1 | W3 |
+| 1 | 2 | 1 | 0 | 0 | 5 | Gem Envelope | Item pages: enemies that drop them | 700 | 2025-11-02 | Yairzzz | 22 |  |
 | 1 | 1 | 1 | 0 | 0 | 0 | Gem to W7 Card | Item pages: enemies that drop them | 242 | 2026-03-06 | Rpgmakeracevx | 2 |  |
 | 1 | 1 | 1 | 0 | 0 | 0 | Gold Twine | Item pages: enemies that drop them | 315 | 2025-07-07 | Rpgmakeracevx | 17 |  |
 | 1 | 1 | 1 | 0 | 0 | 0 | Its Alright Celebration | Item pages: enemies that drop them | 304 | 2025-07-07 | Rpgmakeracevx | 6 |  |
@@ -405,124 +395,76 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 
 | Repository | Game rows | On tables | Coverage | Paired by | Absent | Only in a comment | Unpaired (words) | Spelt otherwise | Articles |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| `CompassUpgradeRepo` | 172 | 159 | 92% | names | 2 | 11 | 0 | 0 | Wind Walker (159) |
-| `BubbleRepo` | 229 | 141 | 62% | names | 1 | 0 | 0 | 1 | Alchemy/High-IQ Cauldron (33), Alchemy/Kazam Cauldron (33), Alchemy/Power Cauldron (33), Alchemy/Quicc Cauldron (33) |
-| `UpgradeVaultRepo` | 90 | 90 | 100% | names | 0 | 0 | 0 | 0 | Upgrade Vault (90), Glimbo's Swap Meet (22) |
-| `StarSignRepo` | 81 | 81 | 100% | names | 0 | 0 | 0 | 0 | Star Signs (81), Character Creation (4) |
-| `DreamChallengeRepo` | 77 | 77 | 100% | words | 0 | 0 | 0 | 0 | Equinox (77) |
-| `QuestNameRepo` | 348 | 77 | 22% | words | not claimed |  |  | 0 | Quests/dialogue (77) |
-| `SummonUpgradeRepo` | 81 | 76 | 94% | names | 4 | 0 | 0 | 0 | Summoning (76) |
-| `NinjaItemRepo` | 86 | 75 | 87% | names | 0 | 0 | 0 | 0 | Sneaking (75) |
-| `TaskDescriptionRepo` | 120 | 72 | 60% | names | 2 | 0 | 0 | 2 | Tasks/Blunder Hills (28), Tasks/Yum Yum Desert (20), Tasks/Frostbite Tundra (17), Tasks/Hyperion Nebula (5) |
-| `MealRepo` | 74 | 71 | 96% | names | 2 | 0 | 0 | 0 | Cooking (71) |
-| `ExoticMarketRepo` | 60 | 60 | 100% | names | 0 | 0 | 0 | 0 | Farming (60) |
-| `TesseractUpgradeRepo` | 60 | 58 | 97% | names | 2 | 0 | 0 | 0 | Arcane Cultist (58) |
+| `SlabItemOrderRepo` | 1917 | 211 | 11% | names | not claimed |  |  | 0 | Set Bonuses (75), Events/Falloween/2023 (27), Events/Valenslimes Day/2025 (27), Glimbo's Swap Meet (23) |
+| `ItemSourceRepo` | 1950 | 105 | 5% | names | not claimed |  |  | 0 | Events/Anniversary/2025 (41), Events/Anniversary/2024 (39), Events/Summer Break/2025 (36), Events/Giftmas/2024 (35) |
+| `BreedingPetStatRepo` | 68 | 65 | 96% | names | 2 | 0 | 1 | 0 | Breeding (65) |
+| `ExoticMarketUpgradeRepo` | 60 | 60 | 100% | names | 0 | 0 | 0 | 0 | Farming (60) |
+| `QuestNameRepo` | 348 | 58 | 17% | words | not claimed |  |  | 0 | Quests/dialogue (58) |
 | `ButtonTaskRepo` | 57 | 57 | 100% | words | 0 | 0 | 0 | 0 | The Button (57) |
-| `RiftMonsterRepo` | 60 | 57 | 95% | names | 3 | 0 | 0 | 0 | The Rift (57) |
-| `GrimoireUpgradeRepo` | 53 | 52 | 98% | names | 1 | 0 | 0 | 0 | Death Bringer (52) |
-| `ConstellationRepo` | 49 | 46 | 94% | words | 0 | 0 | 3 | 0 | Star Signs (46) |
-| `EventShopRepo` | 56 | 46 | 82% | names | 10 | 0 | 0 | 0 | Events/Shop (44), Events/Giftmas (15), Events/Valenslimes Day (15), Events/Anniversary (13) |
-| `JadeUpgradeRepo` | 47 | 45 | 96% | names | 2 | 0 | 0 | 0 | Sneaking (45), Farming (9) |
-| `DungeonItemRepo` | 48 | 43 | 90% | names | 0 | 0 | 0 | 0 | RNG Items (Grey) (19), RNG Items (Green) (11), RNG Items (Blue) (7), RNG Items (Purple) (4) |
-| `OccurrenceRepo` | 43 | 43 | 100% | names | 0 | 0 | 0 | 0 | Research (43) |
-| `LegendTalentRepo` | 40 | 40 | 100% | names | 0 | 0 | 0 | 0 | Legend Talents (40) |
-| `ArtifactRepo` | 41 | 37 | 90% | names | 4 | 0 | 0 | 0 | Sailing (37) |
-| `TaskShopDescRepo` | 49 | 36 | 74% | words | 0 | 0 | 9 | 0 | Tasks/Blunder Hills (14), Tasks/Yum Yum Desert (13), Tasks/Smolderin' Plateau (11), Tasks/Frostbite Tundra (10) |
-| `PetGeneRepo` | 34 | 33 | 97% | names | 0 | 0 | 0 | 0 | Breeding (33) |
-| `MineheadUpgradeRepo` | 30 | 30 | 100% | names | 0 | 0 | 0 | 0 | Mr Minehead's Depth Charge (30) |
-| `BubbaUpgradeRepo` | 28 | 28 | 100% | names | 0 | 0 | 0 | 0 | Bubba the Chonky Seal's Arctic Market of Meats (28) |
-| `NinjaUpgradeRepo` | 28 | 28 | 100% | names | 0 | 0 | 0 | 0 | Sneaking (28) |
-| `TerritoryFightRepo` | 27 | 26 | 96% | names | 1 | 0 | 0 | 0 | Breeding (26) |
-| `TitanRepo` | 35 | 26 | 74% | words | 0 | 0 | 0 | 2 | Wind Walker (26) |
-| `WeeklyTaskRepo` | 25 | 25 | 100% | words | 0 | 0 | 0 | 0 | Weekly Battles (25) |
-| `JewelRepo` | 24 | 24 | 100% | names | 0 | 0 | 0 | 0 | Laboratory (24) |
-| `PostOfficeUpgradesRepo` | 24 | 24 | 100% | names | 0 | 0 | 0 | 0 | Post Office (24), Post Office/calculator (24) |
-| `SigilRepo` | 24 | 24 | 100% | names | 0 | 0 | 0 | 0 | Alchemy (24) |
-| `ChipRepo` | 22 | 22 | 100% | names | 0 | 0 | 0 | 0 | Laboratory (22) |
-| `WeeklyActionRepo` | 22 | 22 | 100% | words | 0 | 0 | 0 | 0 | Weekly Battles (22) |
-| `ItemRepo` | 2323 | 21 | 1% | names | not claimed |  |  | 0 | Forging (7), World Crystals (7), Character Creation (4), Experience pearls (3) |
-| `WeeklyShopRepo` | 21 | 21 | 100% | names | 0 | 0 | 0 | 0 | Weekly Battles (21) |
+| `DialogueLineRepo` | 326 | 50 | 15% | words | 0 | 0 | 11 | 0 | Massive Troll (30), Dungeons/Crypt of Snakenhotep (9), Emperor (7), Dungeons/Grandfrog's Gazebo (4) |
+| `EventShopUpgradeRepo` | 56 | 44 | 79% | names | 12 | 0 | 0 | 0 | Events/Shop (44), Events/Summer Break/2025 (8), Events/Giftmas/2024 (4), Events/Summer Break/2024 (4) |
+| `DungeonRoomRepo` | 42 | 39 | 93% | words | 0 | 0 | 3 | 0 | Dungeons/Crypt of Snakenhotep (39) |
+| `MineheadOpponentRepo` | 31 | 31 | 100% | names | 0 | 0 | 0 | 0 | Mr Minehead's Depth Charge (31) |
+| `RiftMonsterRepo` | 60 | 28 | 47% | words | not claimed |  |  | 0 | The Rift (28) |
+| `LabJewelRepo` | 24 | 24 | 100% | names | 0 | 0 | 0 | 0 | Laboratory (24) |
+| `PostOfficeBoxUpgradeRepo` | 24 | 24 | 100% | names | 0 | 0 | 0 | 0 | Post Office (24), Post Office/calculator (24) |
+| `LabChipRepo` | 22 | 22 | 100% | names | 0 | 0 | 0 | 0 | Laboratory (22) |
 | `GuildTaskRepo` | 20 | 19 | 95% | names | 0 | 0 | 0 | 1 | Guilds (19) |
-| `PoppyUpgradeRepo` | 20 | 19 | 95% | names | 0 | 0 | 0 | 0 | Poppy the Kangaroo Mouse's Fish Pond (19) |
-| `PrayerRepo` | 19 | 19 | 100% | names | 0 | 0 | 0 | 0 | Worship (19) |
-| `EquipmentSetRepo` | 19 | 18 | 95% | names | 1 | 0 | 0 | 0 | Set Bonuses (18) |
-| `GuildBonusRepo` | 18 | 18 | 100% | names | 0 | 0 | 0 | 0 | Guild Bonuses (18) |
-| `LabBonusRepo` | 18 | 18 | 100% | names | 0 | 0 | 0 | 0 | Laboratory (18) |
-| `SkullShopRepo` | 20 | 18 | 90% | words | 0 | 0 | 2 | 0 | Killroy's Slaughterhouse (18) |
-| `ArenaBonusRepo` | 16 | 16 | 100% | words | 0 | 0 | 0 | 0 | Breeding (16) |
+| `DungeonJobRepo` | 18 | 18 | 100% | words | 0 | 0 | 0 | 0 | Dungeons/Glacial Basement (18) |
+| `GameClassRepo` | 28 | 18 | 64% | words | 3 | 0 | 0 | 0 | Classes (18), Codex (14) |
 | `AtomColliderRepo` | 16 | 16 | 100% | names | 0 | 0 | 0 | 0 | Atom Collider (16) |
-| `IslandInfoRepo` | 17 | 16 | 94% | names | 1 | 0 | 0 | 0 | Sailing (16) |
-| `DreamUpgradeRepo` | 14 | 13 | 93% | names | 0 | 0 | 0 | 0 | Equinox (13) |
+| `MonsterDropRepo` | 345 | 14 | 4% | names | not claimed |  |  | 0 | Bosses (8), Bosses/en (7), Bosses/fr (7), Events/Easter/2022 (6) |
 | `DungeonEnemyRepo` | 48 | 13 | 27% | words | not claimed |  |  | 0 | Dungeons/Crypt of Snakenhotep (6), Dungeons/Grandfrog's Gazebo (5), Dungeons/Glacial Basement (2) |
+| `SummoningUpgradeRepo` | 81 | 13 | 16% | names | not claimed |  |  | 0 | Summoning (13) |
 | `RiftBonusRepo` | 13 | 12 | 92% | names | 1 | 0 | 0 | 0 | The Rift (12) |
+| `BreedingUpgradeRepo` | 13 | 11 | 85% | names | 2 | 0 | 0 | 0 | Breeding (11) |
 | `CardSetRepo` | 13 | 11 | 85% | words | 0 | 0 | 0 | 0 | Cards (11) |
-| `GamingSuperbitsRepo` | 67 | 11 | 16% | names | 0 | 0 | 0 | 0 | Gaming (11) |
-| `PetUpgradeRepo` | 13 | 11 | 85% | names | 2 | 0 | 0 | 0 | Breeding (11) |
+| `GamingSuperbitRepo` | 67 | 11 | 16% | names | 0 | 0 | 0 | 0 | Gaming (11) |
+| `ItemRepo` | 2323 | 11 | 0% | words | not claimed |  |  | 0 | Forging (7), Character Creation (4) |
 | `DungeonEnhancementRepo` | 14 | 10 | 71% | words | 0 | 0 | 1 | 0 | Dungeons (10) |
-| `FlurboShopRepo` | 15 | 10 | 67% | names | 4 | 0 | 0 | 0 | Dungeons (10) |
-| `GodInfoRepo` | 10 | 10 | 100% | names | 0 | 0 | 0 | 0 | Divinity (10) |
-| `ResearchGridBonusRepo` | 60 | 10 | 17% | names | not claimed |  |  | 0 | Research (10) |
-| `ZenithMarketRepo` | 11 | 10 | 91% | names | 1 | 0 | 0 | 0 | Zenith Market (10) |
-| `BuildingRepo` | 27 | 9 | 33% | names | not claimed |  |  | 0 | Worship (9) |
+| `ClamworksUpgradeRepo` | 9 | 9 | 100% | words | 0 | 0 | 0 | 0 | The Clamworks (9) |
+| `ConstructionBuildingRepo` | 27 | 9 | 33% | names | not claimed |  |  | 0 | Worship (9) |
 | `DungeonTraitRepo` | 9 | 9 | 100% | words | 0 | 0 | 0 | 0 | Dungeons (9) |
-| `OrionUpgradeRepo` | 9 | 9 | 100% | names | 0 | 0 | 0 | 0 | Orion the Great Horned Owl's Feather Enterprise (9) |
+| `GamingImportRepo` | 9 | 9 | 100% | names | 0 | 0 | 0 | 0 | Gaming (9) |
+| `GamingMutationRepo` | 9 | 9 | 100% | words | 0 | 0 | 0 | 0 | Gaming (9) |
+| `StatBonusRepo` | 33 | 9 | 27% | names | not claimed |  |  | 0 | Keychains (5), Quests/dialogue (4), Game Mechanics Stats (3) |
 | `DivinityStyleRepo` | 8 | 8 | 100% | names | 0 | 0 | 0 | 0 | Divinity (8) |
+| `GamingPaletteTipRepo` | 8 | 8 | 100% | words | 0 | 0 | 0 | 0 | Gaming (8) |
+| `ResearchGridBonusRepo` | 60 | 8 | 13% | names | not claimed |  |  | 0 | Research (8) |
 | `BigFishBonusRepo` | 7 | 7 | 100% | names | 0 | 0 | 0 | 0 | Secrets (7) |
-| `SeedInfoRepo` | 7 | 7 | 100% | names | 0 | 0 | 0 | 0 | Farming (7) |
-| `TrapBoxRepo` | 7 | 7 | 100% | words | 0 | 0 | 0 | 0 | Trapping (7) |
+| `TalentLibraryVipRepo` | 7 | 7 | 100% | words | 0 | 0 | 0 | 0 | Talent Book Library (7) |
 | `AchievementRepo` | 268 | 6 | 2% | names | not claimed |  |  | 0 | Vendors (6) |
-| `SummoningBattleRepo` | 128 | 6 | 5% | names | not claimed |  |  | 0 | The Caverns/Underground Overgrowth (6) |
-| `CaptainBonusRepo` | 5 | 5 | 100% | words | 0 | 0 | 0 | 0 | Sailing (5) |
+| `FarmingMarketUpgradeRepo` | 16 | 5 | 31% | names | not claimed |  |  | 0 | Farming (5), Farming/Market (5) |
 | `GamingPaletteRepo` | 37 | 5 | 14% | names | not claimed |  |  | 0 | Gaming (5) |
-| `MarketInfoRepo` | 16 | 5 | 31% | names | not claimed |  |  | 0 | Farming (5), Farming/Market (5) |
-| `SaltLickRepo` | 6 | 5 | 83% | names | 1 | 0 | 0 | 0 | Salt Lick (5) |
-| `BellActionRepo` | 4 | 4 | 100% | names | 0 | 0 | 0 | 0 | The Caverns/Shallow Caverns (4) |
-| `CoralReefUpgradeRepo` | 6 | 4 | 67% | words | 0 | 0 | 2 | 0 | Coral Reef (4) |
-| `KeychainBonusRepo` | 25 | 3 | 12% | names | not claimed |  |  | 0 | Dungeons (3) |
+| `StarSignRepo` | 81 | 4 | 5% | names | not claimed |  |  | 0 | Character Creation (4) |
+| `EquipmentSetMemberRepo` | 19 | 3 | 16% | names | 0 | 0 | 0 | 0 | Obols (3) |
+| `ResearchMagnifierRepo` | 3 | 3 | 100% | names | 0 | 0 | 0 | 0 | Research (3) |
+| `TomeEpilogueBonusRepo` | 10 | 3 | 30% | words | not claimed |  |  | 0 | Coral Reef (3) |
 | `DetDropsRepo` | 826 | 2 | 0% | words | not claimed |  |  | 0 | Its a Girl Celebration (1), Valentslime Card (1) |
 
 ### Absent from the page, per repository
 
 Game rows named nowhere in the text of the articles holding the repository, each with the closest phrase and its similarity. A similarity near 0.85 is usually an older name the page still carries.
 
-- `ArtifactRepo` (4, by names): Fang of the Gods (closest *and 1 of them world*, 0.686); Nomenclature (closest *enclave*, 0.632); Me First Dollar (closest *the first one*, 0.643); Enigma Fragment (closest *garage*, 0.571)
-- `BubbleRepo` (1, by names): ROYAL RICHES (closest *of all kitchen*, 0.615)
-- `CompassUpgradeRepo` (2, by names): Stop Drop and Roll (closest *stone drop all*, 0.75); Grumblo's Guarantee (closest *be granted*, 0.571)
-- `EquipmentSetRepo` (1, by names): PREHISTORIC SET (closest *emperor geta*, 0.519)
-- `EventShopRepo` (10, by names): Coolral (closest *cooler*, 0.769); Legend Scroll (closest *legend*, 0.632); Noble Sluggo (closest *more slot*, 0.571); Doggie Sticker (closest *guy sticker*, 0.72); 6 Star Cardifiers (closest *6 star talent reset*, 0.611); Elegant Ribbons (closest *more ribbons*, 0.667); Fishmaxxing (closest *faster meaning*, 0.56); Dough Roller (closest *through other*, 0.64); Bejeweled Ladle (closest *related village*, 0.533); Boat Discount (closest *account*, 0.6)
-- `FlurboShopRepo` (4, by names): Mini Keychain (closest *animal keychain*, 0.786); Average Keychain (closest *animal keychain*, 0.71); Deluxe Keychain (closest *1 keychain*, 0.72); The Emperor King's Black Opal (closest *the emperors opal this*, 0.68)
-- `GrimoireUpgradeRepo` (1, by names): Ripped Page (closest *wiki page*, 0.6)
-- `IslandInfoRepo` (1, by names): Island 16 (closest *end 16*, 0.667)
-- `JadeUpgradeRepo` (2, by names): Depth Charge Disposal (closest *the charming symbols*, 0.585); Optimal Optometry (closest *final outcome to*, 0.606)
-- `MealRepo` (2, by names): Turkey of Thank (closest *turkey a la thank*, 0.812); Burned Mello (closest *burned marshmallow*, 0.733)
-- `PetUpgradeRepo` (2, by names): Gene Splicing } Helps unlock next Mob type (closest *the chance to unlock the next mob is*, 0.579); Breedability Mobs (closest *breedability spd*, 0.848)
+- `BreedingPetStatRepo` (2, by names): Mr Pig (closest *tier piggo*, 0.625); Mechanical Mouse (closest *mecho mouse*, 0.741)
+- `BreedingUpgradeRepo` (2, by names): Gene Splicing } Helps unlock next Mob type (closest *the chance to unlock the next mob is*, 0.579); Breedability Mobs (closest *breedability spd*, 0.848)
+- `EventShopUpgradeRepo` (12, by names): Coolral (closest *cooler*, 0.769); Plain Showcase (closest *showcase*, 0.727); King of the Rack (closest *one of those black*, 0.706); Legend Scroll (closest *event small*, 0.583); Noble Sluggo (closest *more slot*, 0.571); Doggie Sticker (closest *guy sticker*, 0.72); 6 Star Cardifiers (closest *s time candies*, 0.581); Elegant Ribbons (closest *more ribbons*, 0.667); Fishmaxxing (closest *finding*, 0.556); Dough Roller (closest *through other*, 0.64); Bejeweled Ladle (closest *related village*, 0.533); Boat Discount (closest *account*, 0.6)
+- `GameClassRepo` (3, by words): RAGE BASICS (closest *mage subclass*, 0.667); CALM BASICS (closest *class is*, 0.632); SAVVY BASICS (closest *savvy 38*, 0.6)
 - `RiftBonusRepo` (1, by names): Rift Guy (closest *rift by*, 0.8)
-- `RiftMonsterRepo` (3, by names): Ceramic Spirit (closest *spirit*, 0.6); Skydoggie Spirit (closest *idle fire spirit*, 0.625); Samurai Guardian (closest *star cards*, 0.538)
-- `SaltLickRepo` (1, by names): Nullo Salt (closest *construction salt*, 0.593)
-- `SummonUpgradeRepo` (4, by names): Infinite Essence (closest *white essence*, 0.759); Infinite Health (closest *utilize health*, 0.69); Infinite Damage (closest *main damage*, 0.692); Sharpened Spikes (closest *the spikes*, 0.692)
-- `TaskDescriptionRepo` (2, by names): Here Friend! (closest *the friends*, 0.818); Nuh uh (closest *numbah 1*, 0.571)
-- `TerritoryFightRepo` (1, by names): BRuh (closest *buncha*, 0.6)
-- `TesseractUpgradeRepo` (2, by names): Universe Talent (closest *your talent*, 0.692); Boundless Energy (closest *backup energy*, 0.621)
-- `ZenithMarketRepo` (1, by names): KINGDOMERCIAL (closest *in doodle*, 0.455)
 
 ### Present only inside a comment
 
-- `CompassUpgradeRepo` (11): Abomination Slayer XXXVI; Abomination Slayer XXXVII; Abomination Slayer XXXVIII; Abomination Slayer XXXIX; Abomination Slayer XL; Abomination Slayer XLI; Abomination Slayer XLII; Abomination Slayer XLIII; Abomination Slayer XLIV; Abomination Slayer XLV; Abomination Slayer XLVI
 
 ### Unpaired by words (not confirmed as absent)
 
-- `ConstellationRepo` (3): C2; C4; C6
-- `CoralReefUpgradeRepo` (2): Orange...; Blue...
+- `BreedingPetStatRepo` (1): TV
+- `DialogueLineRepo` (11): Massive_Troll troll_boss_openers Oh hi again cutie... how yo; Massive_Troll troll_boss_openers Heyyyyy... so uhm, yea... a; Massive_Troll troll_boss_openers Aha! I knew you wouldn't fo; Massive_Troll troll_dying Aaaaarrrggghhh.... aauuguauauauaua; Massive_Troll troll_dying Awww ya got me ^ hahaha \; Massive_Troll SceneEvents_94._customEvent_HitShieldMob Hehe ; Massive_Troll SceneEvents_94._customEvent_Minigame_over Oof ; Massive_Troll SceneEvents_94._customEvent_Minigame_over I sa; Massive_Troll SceneEvents_94._customEvent_Minigame_over NOPE; Massive_Troll SceneEvents_94.init Look bud, you know what? I; Massive_Troll SceneEvents_94.init You're too adorable to att
 - `DungeonEnhancementRepo` (1): % CRIT DMG
-- `SkullShopRepo` (2): Permanently boosts Jade Gain! Current bonus is {x Timecandy1; Permanently boosts something... Current bonus is {x Timecand
-- `TaskShopDescRepo` (9): Unlocks recipe to craft Amarok }. Descline2 2 Shoes Pants To; Unlocks recipe to craft Efaunt }. Descline2 2 Shoes Pants To; +{% arcade ball gain rate, so you can get them balls launchi; Boosts Max Lv. to { for 'Telekinetic Storage' Talent. Easy i; Unlocks recipe to craft Chizoar }. Descline2 2 Shoes Pants T; Unlocks recipe to craft Kattle }. Descline2 2 Shoes Pants To; +{ Talent Pts for the 5th tab, which is the Master Class's t; Unlocks recipe to craft Emperor }. Descline2 2 Shoes Pants T; Unlocks recipe to craft Nautilus }. Descline2 2 Shoes Pants 
+- `DungeonRoomRepo` (3): 360,839,279,244,342,298,854,955,298,10,1200,410, 1,2;0,3;0,3; 360,839,279,244,342,298,854,955,298,10,1190,410,14,277,202 1; 90,207,363,51,886,413 1;0; 0;0; 0;0; 101,960,650,768,1,0 Cru
 
 ### Spelt otherwise on the page
 
-- `BubbleRepo`: ENDGAME EFF III → *endgame eff ili* (0.933)
 - `GuildTaskRepo`: Play Party Dungeon → *yes play party dungeons* (0.878)
-- `TaskDescriptionRepo`: Poof, Cogone! → *poof cogon* (0.952); Mob Bullet Bursting → *bullet bursting* (0.882)
-- `TitanRepo`: Dunecastle Duo → *dunecastle dou* (0.929); Ouroboros the Consumer → *ourboros the consumer* (0.977)
 
 ## Tables per article
 
@@ -530,7 +472,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### The Button
 
-50,793 bytes; last edited 2026-07-05 by Rpgmakeracevx; linked from 4 articles.
+50,793 bytes; last edited 2026-07-05 by Rpgmakeracevx; linked from 3 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -540,209 +482,23 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 3 | 622 | Press #301 &ndash; #400 | 1 | button presses | `ButtonTaskRepo` | 100 | 100 / 0 | 57 | 44 |
 | 4 | 828 | Press #401 &ndash; #500 | 1 | button presses | `ButtonTaskRepo` | 100 | 100 / 0 | 57 | 44 |
 
-### Worlds
-
-43,223 bytes; last edited 2026-09-18 by Acecow; linked from 367 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 15 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 12 | 0 / AreaSection 1, Worldtable/row 11 |  |  |
-| 1 | 30 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 2 | 33 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 3 | 38 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 7 | 0 / AreaSection 1, Worldtable/row 6 |  |  |
-| 4 | 46 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 5 | 51 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 6 | 56 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 7 | 60 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 8 | 63 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 5 | 0 / AreaSection 1, Worldtable/row 4 |  |  |
-| 9 | 69 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 10 | 73 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 11 | 78 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 12 | 81 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 13 | 85 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 5 | 0 / AreaSection 1, Worldtable/row 4 |  |  |
-| 14 | 91 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 15 | 94 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 16 | 99 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 17 | 103 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 5 | 0 / AreaSection 1, Worldtable/row 4 |  |  |
-| 18 | 109 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 19 | 113 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 20 | 117 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 21 | 122 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 5 | 0 / AreaSection 1, Worldtable/row 4 |  |  |
-| 22 | 128 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 23 | 132 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 24 | 136 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 25 | 141 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 26 | 144 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 27 | 148 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 28 | 153 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 29 | 157 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 30 | 166 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 14 | 0 / AreaSection 1, Worldtable/row 13 |  |  |
-| 31 | 181 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 5 | 0 / AreaSection 1, Worldtable/row 4 |  |  |
-| 32 | 187 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 6 | 0 / AreaSection 1, Worldtable/row 5 |  |  |
-| 33 | 194 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 6 | 0 / AreaSection 1, Worldtable/row 5 |  |  |
-| 34 | 201 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 35 | 205 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 6 | 0 / AreaSection 1, Worldtable/row 5 |  |  |
-| 36 | 212 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 37 | 216 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 38 | 221 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 39 | 226 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 40 | 229 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 41 | 233 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 42 | 237 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 43 | 241 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 44 | 245 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 45 | 249 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 5 | 0 / AreaSection 1, Worldtable/row 4 |  |  |
-| 46 | 255 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 47 | 259 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 48 | 264 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 49 | 273 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 50 | 276 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 17 | 0 / AreaSection 1, Worldtable/row 16 |  |  |
-| 51 | 294 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 52 | 299 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 53 | 303 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 54 | 308 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 55 | 313 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 56 | 317 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 57 | 322 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 58 | 326 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 59 | 330 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 60 | 334 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 61 | 338 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 62 | 342 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 63 | 347 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 64 | 351 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 65 | 354 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 66 | 358 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 67 | 361 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 68 | 369 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 11 | 0 / AreaSection 1, Worldtable/row 10 |  |  |
-| 69 | 382 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 70 | 386 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 71 | 390 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 72 | 394 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 73 | 399 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 74 | 403 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 75 | 407 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 76 | 412 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 77 | 417 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 78 | 421 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 79 | 425 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 80 | 429 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 81 | 433 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 82 | 436 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 83 | 439 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 84 | 447 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 10 | 0 / AreaSection 1, Worldtable/row 9 |  |  |
-| 85 | 458 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 86 | 462 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 87 | 466 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 88 | 471 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 89 | 476 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 90 | 480 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 91 | 484 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 92 | 488 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 93 | 492 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 94 | 496 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 95 | 500 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 96 | 503 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 97 | 507 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 98 | 510 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 99 | 513 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 100 | 521 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 9 | 0 / AreaSection 1, Worldtable/row 8 |  |  |
-| 101 | 531 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 102 | 534 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 103 | 539 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 104 | 543 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 105 | 549 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 106 | 553 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 0 / AreaSection 1 |  |  |
-| 107 | 556 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / Worldtable/row 2 |  |  |
-| 108 | 559 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 109 | 563 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 110 | 568 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 111 | 572 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 0 / AreaSection 1 |  |  |
-| 112 | 575 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / Worldtable/row 2 |  |  |
-| 113 | 578 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 114 | 582 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 0 / AreaSection 1 |  |  |
-| 115 | 585 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 0 / Worldtable/row 1 |  |  |
-| 116 | 587 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 117 | 590 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 118 | 593 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 119 | 600 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 10 | 0 / AreaSection 1, Worldtable/row 9 |  |  |
-| 120 | 612 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 121 | 616 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 122 | 621 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 123 | 625 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 124 | 630 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-| 125 | 635 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 126 | 639 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 0 / AreaSection 1 |  |  |
-| 127 | 642 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / Worldtable/row 4 |  |  |
-| 128 | 647 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 129 | 652 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 130 | 656 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 3 | 0 / AreaSection 1, Worldtable/row 2 |  |  |
-| 131 | 660 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 2 | 0 / AreaSection 1, Worldtable/row 1 |  |  |
-| 132 | 663 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 4 | 0 / AreaSection 1, Worldtable/row 3 |  |  |
-
 ### Farming
 
-45,260 bytes; last edited 2026-07-04 by Eleven; linked from 39 articles.
+39,860 bytes; last edited 2026-09-29 by BigCoight; linked from 38 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 40 | List of Seeds | 1 | seeds | `SeedInfoRepo` | 7 | 7 / 0 | 7 | 0 |
-| 1 | 62 | List of Crops | 1 | crops | crops | 21 | 0 / FarmingCrops/row 21 |  |  |
-| 2 | 87 | List of Crops | 1 | crops | crops | 25 | 0 / FarmingCrops/row 25 |  |  |
-| 3 | 116 | List of Crops | 1 | crops | crops | 15 | 0 / FarmingCrops/row 15 |  |  |
-| 4 | 135 | List of Crops | 1 | crops | crops | 23 | 0 / FarmingCrops/row 23 |  |  |
-| 5 | 162 | List of Crops | 1 | crops | crops | 23 | 0 / FarmingCrops/row 23 |  |  |
-| 6 | 189 | List of Crops | 1 | crops | crops | 123 | 0 / FarmingCrops/row 123 |  |  |
-| 7 | 316 | List of Crops | 1 | crops | crops | 100 | 0 / FarmingCrops/row 100 |  |  |
-| 8 | 424 | Land Rank Database | 1 | land ranks | land ranks | 20 | 20 / 0 |  |  |
-| 9 | 478 | Scientist Blobulyte | 1 | Scientist Blobulyte | `JadeUpgradeRepo` | 9 | 9 / 0 | 9 | 0 |
-| 10 | 506 | Day Market | 1 | Day Market | `MarketInfoRepo` | 2 | 2 / 0 | 2 | 0 |
-| 11 | 521 | Night Market | 1 | Night Market | `MarketInfoRepo` | 2 | 2 / 0 | 3 | 0 |
-| 12 | 574 | Exotic Market | 1 | Exotic Market | `ExoticMarketRepo` | 60 | 0 / ExoticTableRow 60 | 60 | 0 |
-| 13 | 643 | Sticker Depot | 1 | stickers | stickers | 7 | 7 / 0 |  |  |
-| 14 | 664 | Farming Bonuses | 4 | Farming Bonuses |  | 0 | 0 / 0 |  |  |
-| 15 | 668 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Breeding
-
-49,888 bytes; last edited 2026-09-13 by BigCoight; linked from 52 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 19 | Unlockable Mobs | 1 | Unlockable Mobs | `PetGeneRepo` | 17 | 17 / 0 | 14 | 0 |
-| 1 | 58 | Unlockable Mobs | 1 | Unlockable Mobs | `PetGeneRepo` | 17 | 17 / 0 | 16 | 0 |
-| 2 | 97 | Unlockable Mobs | 1 | Unlockable Mobs | `PetGeneRepo` | 18 | 18 / 0 | 15 | 0 |
-| 3 | 138 | Unlockable Mobs | 1 | Unlockable Mobs | `PetGeneRepo` | 16 | 16 / 0 | 10 | 0 |
-| 4 | 177 | Genetics | 1 | Genetics | `PetGeneRepo` | 34 | 34 / 0 | 33 | 1 |
-| 5 | 252 | Egg Rarity | 1 | egg rarities | egg rarities | 11 | 11 / 0 |  |  |
-| 6 | 287 | Breedability | 1 | breedability thresholds | breedability | 10 | 10 / 0 |  |  |
-| 7 | 320 | Shiny Mobs | 1 | shiny levels | the game's formula (a derived table) | 4 | 4 / 0 |  |  |
-| 8 | 344 | Territory Battles | 1 | Territory Battles | `TerritoryFightRepo` | 26 | 26 / 0 | 26 | 0 |
-| 9 | 403 | Territories & Spices | 1 | territories and spices | `TerritoryFightRepo` | 26 | 26 / 0 |  |  |
-| 10 | 463 | Pet Arena | 1 | pet arena waves | pet arena waves | 50 | 50 / 0 |  |  |
-| 11 | 581 | Arena Bonuses | 1 | arena bonuses | `ArenaBonusRepo` | 16 | 16 / 0 | 16 | 4 |
-| 12 | 620 | Upgrade Tab | 1 | Upgrade Tab | `PetUpgradeRepo` | 13 | 13 / 0 | 11 | 2 |
-| 13 | 655 | Breeding Bonuses | 4 | Breeding Bonuses |  | 0 | 0 / 0 |  |  |
-| 14 | 659 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Events/Giftmas
-
-31,828 bytes; last edited 2026-02-27 by Crimsonfox; linked from 69 articles; in W3's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 14 | Ticket Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 34 | Giftmas Shop | 1 | Giftmas Shop | `EventShopRepo` | 14 | 14 / 0 | 12 | 2 |
-| 2 | 69 |  | 1 | event data | events (W3) | 23 | 23 / 0 |  |  |
-| 3 | 122 | Dig Locations | 2 | dig locations by date |  | 20 | 20 / 0 |  |  |
-| 4 | 180 | Dig Locations | 1 | event data | events (W3) | 6 | 6 / 0 |  |  |
-| 5 | 198 | Dig Locations | 1 | Dig Locations | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
-| 6 | 213 | Dig Locations | 1 | event data | events (W3) | 33 | 33 / 0 |  |  |
-| 7 | 295 | Dig Locations | 1 | event data | events (W3) | 17 | 17 / 0 |  |  |
-| 8 | 352 | Dig Locations | 1 | event data | events (W3) | 6 | 6 / 0 |  |  |
-| 9 | 381 | Dig Locations | 1 | event data | events (W3) | 10 | 10 / 0 |  |  |
-| 10 | 437 | Dig Locations | 1 | event data | events (W3) | 12 | 12 / 0 |  |  |
-| 11 | 475 | Dig Locations | 3 | Dig Locations | store: ExtraSourceData | 111 | 0 / Sources/datarow 111 |  |  |
+| 0 | 46 | List of Crops | 1 | crops | crops | 21 | 0 / FarmingCrops/row 21 |  |  |
+| 1 | 71 | List of Crops | 1 | crops | crops | 25 | 0 / FarmingCrops/row 25 |  |  |
+| 2 | 100 | List of Crops | 1 | crops | crops | 15 | 0 / FarmingCrops/row 15 |  |  |
+| 3 | 119 | List of Crops | 1 | crops | crops | 23 | 0 / FarmingCrops/row 23 |  |  |
+| 4 | 146 | List of Crops | 1 | crops | crops | 23 | 0 / FarmingCrops/row 23 |  |  |
+| 5 | 173 | List of Crops | 1 | crops | crops | 123 | 0 / FarmingCrops/row 123 |  |  |
+| 6 | 300 | List of Crops | 1 | crops | crops | 100 | 0 / FarmingCrops/row 100 |  |  |
+| 7 | 428 | Day Market | 1 | Day Market | `FarmingMarketUpgradeRepo` | 2 | 2 / 0 | 2 | 0 |
+| 8 | 443 | Night Market | 1 | Night Market | `FarmingMarketUpgradeRepo` | 2 | 2 / 0 | 3 | 0 |
+| 9 | 496 | Exotic Market | 1 | Exotic Market | `ExoticMarketUpgradeRepo` | 60 | 0 / ExoticTableRow 60 | 60 | 0 |
+| 10 | 570 | Farming Bonuses | 4 | Farming Bonuses |  | 0 | 0 / 0 |  |  |
 
 ### Gem Shop
 
@@ -754,11 +510,11 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 1 | 24 | Special Packs | 2 | real-money packs and prices |  | 3 | 3 / 0 |  |  |
 | 2 | 46 | Rotating Packs | 2 | real-money packs and prices |  | 36 | 36 / 0 |  |  |
 | 3 | 284 | Seasonal/Limited Time Packs | 2 | real-money packs and prices |  | 11 | 11 / 0 |  |  |
-| 4 | 389 | Card Packs | 1 | card pack odds | card pack odds | 9 | 9 / 0 |  |  |
-| 5 | 414 | Card Packs | 1 | card pack odds | card pack odds | 19 | 19 / 0 |  |  |
-| 6 | 457 | Card Packs | 1 | card pack odds | card pack odds | 3 | 3 / 0 |  |  |
-| 7 | 467 | Card Packs | 1 | card pack odds | card pack odds | 12 | 12 / 0 |  |  |
-| 8 | 496 | Card Packs | 1 | card pack odds | card pack odds | 9 | 9 / 0 |  |  |
+| 4 | 389 | Card Packs | 1 | card pack odds | `CardPackRepo` | 9 | 9 / 0 |  |  |
+| 5 | 414 | Card Packs | 1 | card pack odds | `CardPackRepo` | 19 | 19 / 0 |  |  |
+| 6 | 457 | Card Packs | 1 | card pack odds | `CardPackRepo` | 3 | 3 / 0 |  |  |
+| 7 | 467 | Card Packs | 1 | card pack odds | `CardPackRepo` | 12 | 12 / 0 |  |  |
+| 8 | 496 | Card Packs | 1 | card pack odds | `CardPackRepo` | 9 | 9 / 0 |  |  |
 | 9 | 533 | Quality Obol Stack | 4 | layout |  | 1 | 1 / 0 |  |  |
 | 10 | 537 | Quality Obol Stack | 1 | gem shop items | `GemShopRepo` | 137 | 1 / Sources/datarow 136 |  |  |
 | 11 | 564 | Quality Obol Stack | 1 | gem shop items | `GemShopRepo` | 6 | 0 / Gemshop/row 6 |  |  |
@@ -767,7 +523,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Post Office
 
-16,660 bytes; last edited 2025-05-16 by Candy; linked from 153 articles.
+16,660 bytes; last edited 2025-05-16 by Candy; linked from 152 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -775,142 +531,37 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 1 | 42 | Orders | 1 | streak bonuses | post office streaks | 2 | 2 / 0 |  |  |
 | 2 | 67 | Orders | 1 | streak bonuses | post office streaks | 2 | 2 / 0 |  |  |
 | 3 | 92 | Orders | 1 | streak bonuses | post office streaks | 2 | 2 / 0 |  |  |
-| 4 | 145 | Upgrade Tab 1 | 1 | Upgrade Tab 1 | `PostOfficeUpgradesRepo` | 12 | 0 / Boxes/row 12 | 12 | 0 |
-| 5 | 162 | Upgrade Tab 2 | 1 | Upgrade Tab 2 | `PostOfficeUpgradesRepo` | 12 | 0 / Boxes/row 12 | 12 | 0 |
-| 6 | 186 | Companies & Rewards | 1 | post office orders | post office orders | 23 | 0 / Orders/rowO 23 |  |  |
+| 4 | 145 | Upgrade Tab 1 | 1 | Upgrade Tab 1 | `PostOfficeBoxUpgradeRepo` | 12 | 0 / Boxes/row 12 | 12 | 0 |
+| 5 | 162 | Upgrade Tab 2 | 1 | Upgrade Tab 2 | `PostOfficeBoxUpgradeRepo` | 12 | 0 / Boxes/row 12 | 12 | 0 |
+| 6 | 186 | Companies & Rewards | 1 | post office orders | `PostOfficeOrderRepo` | 23 | 0 / Orders/rowO 23 |  |  |
 | 7 | 211 | Companies & Rewards | 3 | Companies & Rewards | store: PORewards | 12 | 0 / Orders/rowR 12 |  |  |
-| 8 | 228 | Companies & Rewards | 1 | post office orders | post office orders | 31 | 0 / Orders/rowO 31 |  |  |
+| 8 | 228 | Companies & Rewards | 1 | post office orders | `PostOfficeOrderRepo` | 31 | 0 / Orders/rowO 31 |  |  |
 | 9 | 261 | Companies & Rewards | 3 | Companies & Rewards | store: PORewards | 15 | 0 / Orders/rowR 15 |  |  |
-| 10 | 281 | Companies & Rewards | 1 | post office orders | post office orders | 26 | 0 / Orders/rowO 26 |  |  |
+| 10 | 281 | Companies & Rewards | 1 | post office orders | `PostOfficeOrderRepo` | 26 | 0 / Orders/rowO 26 |  |  |
 | 11 | 309 | Companies & Rewards | 3 | Companies & Rewards | store: PORewards | 14 | 0 / Orders/rowR 14 |  |  |
-| 12 | 328 | Companies & Rewards | 1 | post office orders | post office orders | 8 | 0 / Orders/rowO 8 |  |  |
+| 12 | 328 | Companies & Rewards | 1 | post office orders | `PostOfficeOrderRepo` | 8 | 0 / Orders/rowO 8 |  |  |
 | 13 | 338 | Companies & Rewards | 3 | Companies & Rewards | store: PORewards | 17 | 0 / Orders/rowR 17 |  |  |
-| 14 | 360 | Companies & Rewards | 1 | post office orders | post office orders | 14 | 0 / Orders/rowO 14 |  |  |
+| 14 | 360 | Companies & Rewards | 1 | post office orders | `PostOfficeOrderRepo` | 14 | 0 / Orders/rowO 14 |  |  |
 | 15 | 376 | Companies & Rewards | 3 | Companies & Rewards | store: PORewards | 21 | 0 / Orders/rowR 21 |  |  |
-| 16 | 402 | Companies & Rewards | 1 | post office orders | post office orders | 16 | 0 / Orders/rowO 16 |  |  |
+| 16 | 402 | Companies & Rewards | 1 | post office orders | `PostOfficeOrderRepo` | 16 | 0 / Orders/rowO 16 |  |  |
 | 17 | 420 | Companies & Rewards | 3 | Companies & Rewards | store: PORewards | 9 | 0 / Orders/rowR 9 |  |  |
 
-### Events/Anniversary
+### Breeding
 
-23,774 bytes; last edited 2026-04-21 by Crimsonfox; linked from 59 articles; in W3's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 | 5th Year Ticket Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 31 |  | 1 |  | `EventShopRepo` | 14 | 14 / 0 | 13 | 2 |
-| 2 | 67 | Dig Locations | 2 | dig locations by date |  | 18 | 18 / 0 |  |  |
-| 3 | 128 | Dig Locations | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 4 | 150 | Dig Locations | 1 | event data | events (W3) | 42 | 42 / 0 |  |  |
-| 5 | 246 | Dig Locations | 1 | event data | events (W3) | 42 | 42 / 0 |  |  |
-| 6 | 333 | Dig Locations | 3 | Dig Locations | store: ExtraSourceData | 88 | 0 / Sources/datarow 88 |  |  |
-
-### Events/Summer Break
-
-22,395 bytes; last edited 2025-07-19 by Yairzzz; linked from 58 articles; in W3's scope.
+33,526 bytes; last edited 2026-09-29 by BigCoight; linked from 52 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 9 |  | 1 |  | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
-| 1 | 23 |  | 1 |  | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
-| 2 | 39 |  | 1 | event data | events (W3) | 35 | 35 / 0 |  |  |
-| 3 | 123 |  | 1 | event data | events (W3) | 19 | 19 / 0 |  |  |
-| 4 | 181 |  | 1 |  | `EventShopRepo` | 4 | 4 / 0 | 4 | 0 |
-| 5 | 196 |  | 1 | event data | events (W3) | 30 | 30 / 0 |  |  |
-| 6 | 278 |  | 1 | event data | events (W3) | 19 | 19 / 0 |  |  |
-| 7 | 337 |  | 1 | event data | events (W3) | 29 | 29 / 0 |  |  |
-| 8 | 399 |  | 1 | event data | events (W3) | 3 | 3 / 0 |  |  |
-| 9 | 422 |  | 1 | event data | events (W3) | 10 | 10 / 0 |  |  |
-| 10 | 455 |  | 4 |  |  | 2 | 2 / 0 |  |  |
-| 11 | 465 |  | 4 |  |  | 3 | 3 / 0 |  |  |
-| 12 | 478 |  | 1 | event data | events (W3) | 4 | 4 / 0 |  |  |
-| 13 | 492 |  | 3 |  | store: ExtraSourceData | 52 | 0 / Sources/datarow 52 |  |  |
-
-### Summoning
-
-38,380 bytes; last edited 2026-09-05 by M8theone; linked from 38 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 30 | Stone Battles | 1 | summoning stone battles | summoning battles | 9 | 0 / SummoningBattle/Row 9 |  |  |
-| 1 | 43 | Stone Battles | 1 | summoning stone battles | summoning battles | 15 | 0 / SummoningBattle/Row 15 |  |  |
-| 2 | 62 | Stone Battles | 1 | summoning stone battles | summoning battles | 11 | 0 / SummoningBattle/Row 11 |  |  |
-| 3 | 77 | Stone Battles | 1 | summoning stone battles | summoning battles | 14 | 0 / SummoningBattle/Row 14 |  |  |
-| 4 | 95 | Stone Battles | 1 | summoning stone battles | summoning battles | 13 | 0 / SummoningBattle/Row 13 |  |  |
-| 5 | 112 | Stone Battles | 1 | summoning stone battles | summoning battles | 13 | 0 / SummoningBattle/Row 13 |  |  |
-| 6 | 129 | Stone Battles | 1 | summoning stone battles | summoning battles | 14 | 0 / SummoningBattle/Row 14 |  |  |
-| 7 | 147 | Stone Battles | 1 | summoning stone battles | summoning battles | 18 | 0 / SummoningBattle/Row 18 |  |  |
-| 8 | 181 | Summoning Stones Bosses | 1 | Summoning Stones Bosses | `SummonUpgradeRepo` | 7 | 7 / 0 | 6 | 1 |
-| 9 | 200 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 10 | 10 / 0 | 10 | 0 |
-| 10 | 225 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 9 | 9 / 0 | 9 | 0 |
-| 11 | 248 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 10 | 10 / 0 | 10 | 0 |
-| 12 | 273 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 10 | 10 / 0 | 10 | 0 |
-| 13 | 298 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 9 | 9 / 0 | 10 | 0 |
-| 14 | 321 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 9 | 9 / 0 | 9 | 0 |
-| 15 | 344 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 11 | 11 / 0 | 8 | 3 |
-| 16 | 372 | Upgrades | 1 | Upgrades | `SummonUpgradeRepo` | 11 | 11 / 0 | 11 | 0 |
-| 17 | 400 | Familiars | 1 | Familiars | `SummonUpgradeRepo` | 8 | 8 / 0 | 7 | 0 |
-| 18 | 469 | Summoning Bonuses | 4 | Summoning Bonuses |  | 0 | 0 / 0 |  |  |
-| 19 | 473 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Wind Walker
-
-29,538 bytes; last edited 2026-09-12 by M8theone; linked from 144 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 31 | Abominations | 1 | abominations | `TitanRepo` | 35 | 35 / 0 | 26 | 9 |
-| 1 | 106 | Compass Upgrades | 1 | Compass Upgrades | `CompassUpgradeRepo` | 2 | 0 / Compass/row 2 | 2 | 0 |
-| 2 | 114 | Compass Upgrades | 1 | Compass Upgrades | `CompassUpgradeRepo` | 25 | 0 / Compass/row 25 | 25 | 0 |
-| 3 | 145 | Compass Upgrades | 1 | Compass Upgrades | `CompassUpgradeRepo` | 32 | 0 / Compass/row 32 | 32 | 0 |
-| 4 | 183 | Compass Upgrades | 1 | Compass Upgrades | `CompassUpgradeRepo` | 27 | 0 / Compass/row 27 | 27 | 0 |
-| 5 | 216 | Compass Upgrades | 1 | Compass Upgrades | `CompassUpgradeRepo` | 39 | 0 / Compass/row 39 | 39 | 0 |
-| 6 | 261 | Compass Upgrades | 1 | Compass Upgrades | `CompassUpgradeRepo` | 35 | 0 / Compass/row 35 | 35 | 0 |
-
-### Alchemy
-
-41,375 bytes; last edited 2026-09-08 by Ye Basteurd; linked from 140 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 38 | Brewing | 1 | cauldron brewing values | cauldron brewing | 4 | 4 / 0 |  |  |
-| 1 | 98 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
-| 2 | 100 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
-| 3 | 102 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
-| 4 | 104 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
-| 5 | 114 | Liquid Shop | 1 | Liquid Shop stock | `BubbleRepo` | 9 | 9 / 0 | 9 | 0 |
-| 6 | 171 | Liquid Shop | 1 | Liquid Shop stock | `BubbleRepo` | 9 | 9 / 0 | 5 | 0 |
-| 7 | 227 | Liquid Shop | 1 | Liquid Shop stock | `BubbleRepo` | 44 | 0 / Sources/datarow 44 |  |  |
-| 8 | 275 | Distilled Water/Dense Water Costs | 1 | Liquid Shop costs | the game's formula (a derived table) | 16 | 16 / 0 |  |  |
-| 9 | 350 | Bargain Tag Costs | 1 | Liquid Shop costs | the game's formula (a derived table) | 14 | 14 / 0 |  |  |
-| 10 | 404 | Purchased Obol Costs | 1 | Liquid Shop costs | the game's formula (a derived table) | 4 | 4 / 0 |  |  |
-| 11 | 433 | Purchased Obol Costs | 1 | Liquid Shop costs | the game's formula (a derived table) | 4 | 4 / 0 |  |  |
-| 12 | 462 | Purchased Obol Costs | 1 | Liquid Shop costs | the game's formula (a derived table) | 4 | 4 / 0 |  |  |
-| 13 | 644 | Weak UPG Stone Chance Table | 1 | upgrade stone success chances | upgrade stones | 5 | 5 / 0 |  |  |
-| 14 | 716 | Sigils | 1 | Sigils | `SigilRepo` | 24 | 24 / 0 | 24 | 0 |
-| 15 | 772 | Level up Gift Rewards | 1 | level-up gift rewards | Alchemy level-up gifts | 16 | 16 / 0 |  |  |
-| 16 | 808 | Level up Gift Rewards | 3 | Level up Gift Rewards | store: ExtraSourceData | 26 | 0 / Sources/datarow 26 |  |  |
-| 17 | 836 | Alchemy Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 18 | 841 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Sneaking
-
-62,552 bytes; last edited 2026-03-01 by Acecow; linked from 54 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 35 | Untying | 1 | untying | sneaking untie floors | 9 | 9 / 0 |  |  |
-| 1 | 60 | Floors | 1 | sneaking floors | sneaking floors | 12 | 12 / 0 |  |  |
-| 2 | 201 | Upgrades | 1 | Upgrades | `NinjaUpgradeRepo` | 28 | 28 / 0 | 28 | 0 |
-| 3 | 274 | Jade Emporium | 1 | Jade Emporium | `JadeUpgradeRepo` | 45 | 45 / 0 | 45 | 0 |
-| 4 | 374 | Helmets | 1 | Helmets | `NinjaItemRepo` | 15 | 15 / 0 | 15 | 0 |
-| 5 | 414 | Weapons | 1 | Weapons | `NinjaItemRepo` | 12 | 12 / 0 | 12 | 0 |
-| 6 | 454 | Charms | 1 | Charms | `NinjaItemRepo` | 25 | 25 / 0 | 25 | 0 |
-| 7 | 515 | Gems | 1 | Gems | `NinjaItemRepo` | 8 | 8 / 0 | 8 | 0 |
-| 8 | 550 | Pristine Charms | 1 | Pristine Charms | `NinjaItemRepo` | 12 | 12 / 0 | 12 | 0 |
-| 9 | 587 | Symbols | 1 | Symbols | `NinjaItemRepo` | 3 | 3 / 0 | 3 | 0 |
-| 10 | 622 | Sneak Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 8 | 8 / 0 |  |  |
-| 11 | 644 | Sneaking Bonuses | 4 | Sneaking Bonuses |  | 0 | 0 / 0 |  |  |
-| 12 | 648 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
+| 0 | 20 | Unlockable Mobs | 1 | Unlockable Mobs | `BreedingPetStatRepo` | 17 | 17 / 0 | 16 | 1 |
+| 1 | 59 | Unlockable Mobs | 1 | Unlockable Mobs | `BreedingPetStatRepo` | 17 | 17 / 0 | 17 | 0 |
+| 2 | 98 | Unlockable Mobs | 1 | Unlockable Mobs | `BreedingPetStatRepo` | 18 | 18 / 0 | 17 | 1 |
+| 3 | 139 | Unlockable Mobs | 1 | Unlockable Mobs | `BreedingPetStatRepo` | 16 | 16 / 0 | 15 | 1 |
+| 4 | 183 | Egg Rarity | 1 | egg rarities | egg rarities | 11 | 11 / 0 |  |  |
+| 5 | 218 | Breedability | 1 | breedability thresholds | breedability | 10 | 10 / 0 |  |  |
+| 6 | 251 | Shiny Mobs | 1 | shiny levels | the game's formula (a derived table) | 4 | 4 / 0 |  |  |
+| 7 | 282 | Pet Arena | 1 | pet arena waves | pet arena waves | 50 | 50 / 0 |  |  |
+| 8 | 405 | Upgrade Tab | 1 | Upgrade Tab | `BreedingUpgradeRepo` | 13 | 13 / 0 | 11 | 2 |
+| 9 | 440 | Breeding Bonuses | 4 | Breeding Bonuses |  | 0 | 0 / 0 |  |  |
 
 ### Vendors
 
@@ -929,114 +580,186 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 8 | 187 | Shimmerfin Grove | 3 | Shimmerfin Grove | store: VendorItems | 13 | 0 / Vendoritem 13 |  |  |
 | 9 | 208 | Ez Access | 1 | Ez Access | `AchievementRepo` | 6 | 6 / 0 | 6 | 0 |
 
-### Star Signs
+### Worlds
 
-15,369 bytes; last edited 2025-11-22 by WhallamusDream; linked from 41 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 8 |  | 1 |  | `StarSignRepo` | 35 | 1 / Starsigns/row 34 | 34 | 1 |
-| 1 | 48 |  | 1 |  | `StarSignRepo` | 31 | 1 / Starsigns/row 30 | 33 | 1 |
-| 2 | 84 |  | 1 |  | `StarSignRepo` | 31 | 1 / Starsigns/row 30 | 17 | 14 |
-| 3 | 121 | Constellations | 1 | constellations | `ConstellationRepo` | 50 | 1 / Constellations/row 49 | 46 | 21 |
-
-### Events/Valenslimes Day
-
-18,827 bytes; last edited 2026-03-26 by Crimsonfox; linked from 5 articles; in W3's scope.
+40,044 bytes; last edited 2026-09-29 by BigCoight; linked from 365 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 15 | Bittersweet Bites Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 34 |  | 1 |  | `EventShopRepo` | 14 | 14 / 0 | 12 | 2 |
-| 2 | 70 | Dig Locations | 2 | dig locations by date |  | 11 | 11 / 0 |  |  |
-| 3 | 108 | Dig Locations | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 4 | 128 | Dig Locations | 1 | Dig Locations | `EventShopRepo` | 4 | 4 / 0 | 3 | 1 |
-| 5 | 143 | Dig Locations | 1 | event data | events (W3) | 25 | 25 / 0 |  |  |
-| 6 | 218 | Dig Locations | 1 | event quests | event quests | 2 | 0 / Quest/row 2 |  |  |
-| 7 | 224 | Dig Locations | 1 | event data | events (W3) | 11 | 11 / 0 |  |  |
-| 8 | 248 | Dig Locations | 3 | Dig Locations | store: ExtraSourceData | 53 | 0 / Sources/datarow 53 |  |  |
-
-### Tasks/Unlocks
-
-6,652 bytes; last edited 2024-07-01 by Garthebarbarian; linked from 16 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 5 | Unlockables | 1 | task unlocks | `TaskUnlocksRepo` | 16 | 0 / Taskunlocks/row 16 |  |  |
-| 1 | 25 | Unlockables | 1 | task unlocks | `TaskUnlocksRepo` | 28 | 0 / Taskunlocks/row 28 |  |  |
-| 2 | 57 | Unlockables | 1 | task unlocks | `TaskUnlocksRepo` | 28 | 0 / Taskunlocks/row 28 |  |  |
-| 3 | 89 | Unlockables | 1 | task unlocks | `TaskUnlocksRepo` | 32 | 0 / Taskunlocks/row 32 |  |  |
-| 4 | 137 | Unlocks Required for Tabs | 1 | task unlock requirements | `TaskUnlocksRepo` | 7 | 7 / 0 |  |  |
-| 5 | 160 | Task Trophies Required for Unlocks | 1 | task unlock requirements | `TaskUnlocksRepo` | 17 | 17 / 0 |  |  |
-
-### Cooking
-
-64,341 bytes; last edited 2026-09-02 by M8theone; linked from 46 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 109 | Table Upgrades | 1 | kitchen table upgrades | kitchen upgrades | 10 | 10 / 0 |  |  |
-| 1 | 135 | Meals | 1 | Meals | `MealRepo` | 74 | 74 / 0 | 71 | 3 |
-| 2 | 305 | Leveling Meals | 1 | meal levelling costs | the game's formula (a derived table) | 11 | 11 / 0 |  |  |
-| 3 | 475 | Using Ribbons | 1 | ribbon ranks | ribbons | 20 | 20 / 0 |  |  |
-| 4 | 521 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 5 | 525 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
+| 0 | 15 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 1 | 30 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 2 | 33 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 3 | 38 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 4 | 46 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 5 | 51 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 6 | 56 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 7 | 60 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 8 | 63 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 9 | 69 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 10 | 73 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 11 | 78 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 12 | 81 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 13 | 85 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 14 | 91 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 15 | 94 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 16 | 99 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 17 | 103 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 18 | 109 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 19 | 113 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 20 | 117 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 21 | 122 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 22 | 128 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 23 | 132 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 24 | 136 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 25 | 141 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 26 | 144 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 27 | 148 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 28 | 153 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 29 | 157 | World 1 - Blunder Hills | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 30 | 166 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 31 | 181 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 32 | 187 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 33 | 194 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 34 | 201 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 35 | 205 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 36 | 212 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 37 | 216 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 38 | 221 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 39 | 226 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 40 | 229 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 41 | 233 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 42 | 237 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 43 | 241 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 44 | 245 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 45 | 249 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 46 | 255 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 47 | 259 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 48 | 264 | World 2 - Yum-Yum Desert | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 49 | 273 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 50 | 276 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 51 | 294 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 52 | 299 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 53 | 303 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 54 | 308 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 55 | 313 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 56 | 317 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 57 | 322 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 58 | 326 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 59 | 330 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 60 | 334 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 61 | 338 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 62 | 342 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 63 | 347 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 64 | 351 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 65 | 354 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 66 | 358 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 67 | 361 | World 3 - Frostbite Tundra | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 68 | 369 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 69 | 382 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 70 | 386 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 71 | 390 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 72 | 394 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 73 | 399 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 74 | 403 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 75 | 407 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 76 | 412 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 77 | 417 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 78 | 421 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 79 | 425 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 80 | 429 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 81 | 433 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 82 | 436 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 83 | 439 | World 4 - Hyperion Nebula | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 84 | 447 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 85 | 458 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 86 | 462 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 87 | 466 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 88 | 471 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 89 | 476 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 90 | 480 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 91 | 484 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 92 | 488 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 93 | 492 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 94 | 496 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 95 | 500 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 96 | 503 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 97 | 507 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 98 | 510 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 99 | 513 | World 5 - Smolderin' Plateau | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 100 | 521 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 101 | 531 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 102 | 534 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 103 | 539 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 104 | 543 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 105 | 549 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 106 | 553 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 107 | 559 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 108 | 563 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 109 | 568 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 110 | 572 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 111 | 578 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 112 | 582 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 113 | 587 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 114 | 590 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 115 | 593 | World 6 - Spirited Valley | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 116 | 600 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 117 | 612 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 118 | 616 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 119 | 621 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 120 | 625 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 121 | 630 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 122 | 635 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 123 | 639 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 124 | 647 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 125 | 652 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 126 | 656 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 127 | 660 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 128 | 663 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 1 | 1 / 0 |  |  |
+| 129 | 668 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 130 | 670 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 131 | 672 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 132 | 674 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 133 | 676 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 134 | 678 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 135 | 680 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 136 | 682 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 137 | 684 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 138 | 686 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
+| 139 | 688 | World 7 - Shimmerfin Deep | 1 | area features | area features (stations and NPCs per area) | 0 | 0 / 0 |  |  |
 
 ### Gaming
 
-41,201 bytes; last edited 2026-08-06 by Rpgmakeracevx; linked from 48 articles.
+40,954 bytes; last edited 2026-09-28 by BigCoight; linked from 47 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 38 | Mutation | 1 | gaming plants | gaming plants | 10 | 10 / 0 |  |  |
-| 1 | 69 | Imports | 1 | gaming imports | gaming imports | 9 | 9 / 0 |  |  |
-| 2 | 85 | Imports | 1 | import ranks | the game's formula (a derived table) | 6 | 6 / 0 |  |  |
-| 3 | 148 | Imports | 1 | guess chances | the game's formula (a derived table) | 11 | 11 / 0 |  |  |
-| 4 | 177 | Imports | 4 | prose |  | 3 | 3 / 0 |  |  |
-| 5 | 201 | Imports | 1 | snail log | gaming snail | 51 | 51 / 0 |  |  |
-| 6 | 322 | Superbits | 1 | Superbits | `GamingSuperbitsRepo` | 4 | 4 / 0 | 4 | 0 |
-| 7 | 336 | Superbits | 3 | Superbits | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
-| 8 | 340 | Superbits | 1 | Superbits | `GamingSuperbitsRepo` | 4 | 4 / 0 | 4 | 0 |
-| 9 | 353 | Superbits | 3 | Superbits | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
-| 10 | 357 | Superbits | 1 | Superbits | `GamingSuperbitsRepo` | 4 | 4 / 0 | 4 | 0 |
-| 11 | 370 | Superbits | 3 | Superbits | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
-| 12 | 379 | Palette | 1 | palette messages | palette messages | 8 | 8 / 0 |  |  |
-| 13 | 399 | Palette | 1 | Palette | `GamingPaletteRepo` | 5 | 5 / 0 | 5 | 0 |
-| 14 | 459 | Gaming Bonuses | 4 | Gaming Bonuses |  | 0 | 0 / 0 |  |  |
-| 15 | 463 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
+| 0 | 39 | Mutation | 1 | gaming plants | `GamingMutationRepo` | 10 | 10 / 0 | 9 | 2 |
+| 1 | 70 | Imports | 1 | gaming imports | `GamingImportRepo` | 9 | 9 / 0 | 9 | 0 |
+| 2 | 86 | Imports | 1 | import ranks | the game's formula (a derived table) | 6 | 6 / 0 |  |  |
+| 3 | 149 | Imports | 1 | guess chances | the game's formula (a derived table) | 11 | 11 / 0 |  |  |
+| 4 | 178 | Imports | 4 | prose |  | 3 | 3 / 0 |  |  |
+| 5 | 202 | Imports | 1 | snail log | gaming snail | 51 | 51 / 0 |  |  |
+| 6 | 323 | Superbits | 1 | Superbits | `GamingSuperbitRepo` | 4 | 4 / 0 | 4 | 0 |
+| 7 | 337 | Superbits | 3 | Superbits | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
+| 8 | 341 | Superbits | 1 | Superbits | `GamingSuperbitRepo` | 4 | 4 / 0 | 4 | 0 |
+| 9 | 354 | Superbits | 3 | Superbits | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
+| 10 | 358 | Superbits | 1 | Superbits | `GamingSuperbitRepo` | 4 | 4 / 0 | 4 | 0 |
+| 11 | 371 | Superbits | 3 | Superbits | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
+| 12 | 380 | Palette | 1 | palette messages | `GamingPaletteTipRepo` | 8 | 8 / 0 | 8 | 0 |
+| 13 | 400 | Palette | 1 | Palette | `GamingPaletteRepo` | 5 | 5 / 0 | 5 | 0 |
+| 14 | 460 | Gaming Bonuses | 4 | Gaming Bonuses |  | 0 | 0 / 0 |  |  |
 
-### Tasks/Blunder Hills
+### Events/Giftmas/2024
 
-17,482 bytes; last edited 2025-11-25 by NineOfStars; linked from 10 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 12 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 1 | 25 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 2 | 38 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 3 | 51 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 4 | 64 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 5 | 77 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 6 | 90 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 7 | 103 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 8 | 116 |  | 1 | tasks | `TaskDescriptionRepo` | 28 | 0 / Tasks/row 28 | 27 | 1 |
-| 9 | 147 |  | 1 | merit shop | `TaskShopDescRepo` | 7 | 0 / Meritshop/row 7 | 14 | 1 |
-
-### Sailing
-
-28,787 bytes; last edited 2026-09-27 by BigCoight; linked from 48 articles; in done in W2's scope.
+13,277 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 13 | Slot Unlock Costs | 1 | slot unlock costs | the game's formula (a derived table) | 2 | 2 / 0 |  |  |
-| 1 | 25 | Captains | 1 | captains | `CaptainBonusRepo` | 2 | 2 / 0 |  |  |
-| 2 | 36 | Captains | 1 | captains | `CaptainBonusRepo` | 6 | 6 / 0 | 5 | 1 |
-| 3 | 62 | Ships | 1 | ship tiers | ship tiers | 1 | 1 / 0 |  |  |
-| 4 | 79 | Chests | 1 | chests | sailing chests | 6 | 6 / 0 |  |  |
-| 5 | 123 | Sailing | 1 | sailing islands | `IslandInfoRepo` | 16 | 0 / Sailing/Islandrow 16 | 16 | 0 |
-| 6 | 156 | Artifacts | 1 | Artifacts | `ArtifactRepo` | 74 | 74 / 0 | 37 | 37 |
-| 7 | 544 | Sailing Bonuses | 4 | Sailing Bonuses |  | 0 | 0 / 0 |  |  |
-| 8 | 548 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
+| 0 | 12 | Wheel Spin Prizes | 1 | Wheel Spin Prizes | `SlabItemOrderRepo` | 6 | 6 / 0 | 4 | 0 |
+| 1 | 30 |  | 1 |  | `EventShopUpgradeRepo` | 4 | 4 / 0 | 4 | 0 |
+| 2 | 45 |  | 1 |  | `ItemSourceRepo` | 33 | 33 / 0 | 35 | 1 |
+| 3 | 127 |  | 1 |  | `SlabItemOrderRepo` | 17 | 17 / 0 | 17 | 0 |
+| 4 | 174 |  | 3 |  | store: ExtraSourceData | 54 | 0 / Sources/datarow 54 |  |  |
 
 ### Portal Requirements
 
@@ -1054,52 +777,9 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 7 | 569 |  | 1 | portal requirements | `MapPortalsRepo` | 14 | 0 / PortalRequirementsTable/row 14 |  |  |
 | 8 | 673 |  | 1 | portal requirements | `MapPortalsRepo` | 21 | 0 / PortalRequirementsTable/row 21 |  |  |
 
-### Arcane Cultist
-
-16,228 bytes; last edited 2026-09-03 by BigCoight; linked from 143 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 23 | Leveling Up Arcane Crystal's Bonus | 1 | arcane crystal bonus by kills | the game's formula (a derived table) | 50 | 50 / 0 |  |  |
-| 1 | 141 | The Tesseract | 1 | The Tesseract | `TesseractUpgradeRepo` | 59 | 59 / 0 | 58 | 0 |
-
-### Tasks/Yum Yum Desert
-
-13,775 bytes; last edited 2025-11-26 by Eleven; linked from 22 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 12 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 1 | 25 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 2 | 38 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 3 | 51 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 4 | 64 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 5 | 77 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 6 | 90 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 7 | 103 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 8 | 116 |  | 1 | tasks | `TaskDescriptionRepo` | 18 | 0 / Tasks/row 18 | 17 | 1 |
-| 9 | 137 |  | 1 | merit shop | `TaskShopDescRepo` | 8 | 0 / Meritshop/row 8 | 13 | 2 |
-
-### Tasks/Frostbite Tundra
-
-10,807 bytes; last edited 2025-02-26 by Kiokurashi; linked from 20 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 1 | 16 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 2 | 29 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 3 | 42 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 4 | 55 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 5 | 68 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 6 | 81 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 7 | 94 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 8 | 107 |  | 1 | tasks | `TaskDescriptionRepo` | 17 | 0 / Tasks/row 17 | 17 | 0 |
-| 9 | 128 |  | 1 | merit shop | `TaskShopDescRepo` | 7 | 0 / Meritshop/row 7 | 10 | 2 |
-
 ### Arcade
 
-12,927 bytes; last edited 2026-09-24 by Eleven; linked from 71 articles.
+12,927 bytes; last edited 2026-09-24 by Eleven; linked from 78 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1113,37 +793,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 7 | 158 | Rare Reward Odds* | 1 | arcade bucket rewards | `ArcadeRewardRepo` | 18 | 18 / 0 |  |  |
 | 8 | 272 | Bonus Cost | 1 | arcade bonus costs | the game's formula (a derived table) | 6 | 6 / 0 |  |  |
 | 9 | 292 | Bonus Rotation | 3 | Bonus Rotation | store: ExtraSourceData | 25 | 0 / Sources/datarow 25 |  |  |
-
-### Equinox
-
-16,152 bytes; last edited 2026-09-27 by BigCoight; linked from 17 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 | Dream Upgrades | 1 | Dream Upgrades | `DreamUpgradeRepo` | 14 | 14 / 0 | 13 | 0 |
-| 1 | 45 | Dream Clouds | 1 | dream challenges | `DreamChallengeRepo` | 36 | 36 / 0 | 37 | 1 |
-| 2 | 123 | Equinox Nightmares | 1 | dream challenges | `DreamChallengeRepo` | 41 | 41 / 0 | 42 | 3 |
-| 3 | 211 | Equinox Bar | 1 | equinox bar requirements | equinox bar | 10 | 10 / 0 |  |  |
-
-### Construction
-
-23,818 bytes; last edited 2026-09-27 by BigCoight; linked from 84 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 45 | Refinery | 3 | Refinery | store: ExtraSourceData | 6 | 0 / Refinery/row 6 |  |  |
-| 1 | 57 | Powering up | 1 | refinery power ranks | the game's formula (a derived table) | 20 | 20 / 0 |  |  |
-| 2 | 133 | Basic Cogs | 1 | cogs | cogs | 11 | 11 / 0 |  |  |
-| 3 | 213 | Jewel Cogs | 1 | cogs | cogs | 6 | 6 / 0 |  |  |
-| 4 | 240 | Boost Cogs | 1 | cogs | cogs | 9 | 9 / 0 |  |  |
-| 5 | 313 | Boost Cogs | 1 | cogs | cogs | 5 | 5 / 0 |  |  |
-| 6 | 347 | Zen Cogs | 1 | cogs | cogs | 3 | 3 / 0 |  |  |
-| 7 | 375 | Flags | 1 | flag requirements | flags | 8 | 8 / 0 |  |  |
-| 8 | 395 | Flags | 1 | flag requirements | flags | 12 | 12 / 0 |  |  |
-| 9 | 526 | Trimmed Construction Slots | 2 | construction slot sources from every system |  | 5 | 5 / 0 |  |  |
-| 10 | 542 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 11 | 546 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-| 12 | 568 | Construct Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
 
 ### Obols
 
@@ -1165,116 +814,37 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 11 | 84 | Equipping Obols | 4 | Equipping Obols |  | 1 | 1 / 0 |  |  |
 | 12 | 96 | Obol Rerolling | 1 | obol rules | obol rules | 7 | 7 / 0 |  |  |
 | 13 | 157 | Obol Combining | 1 | obol rules | obol rules | 4 | 4 / 0 |  |  |
-| 14 | 172 | Obol Fragmenting | 1 | obol rules | obol rules | 5 | 5 / 0 |  |  |
+| 14 | 172 | Obol Fragmenting | 1 | Obol Fragmenting | `EquipmentSetMemberRepo` | 5 | 5 / 0 | 3 | 2 |
 | 15 | 248 | Boss & Unique Obols | 4 | Boss & Unique Obols |  | 0 | 0 / 0 |  |  |
 | 16 | 272 | Hyper Obols | 4 | Hyper Obols |  | 0 | 0 / 0 |  |  |
 | 17 | 298 | Obols by Shape | 3 | Obols by Shape | store: ExtraSourceData | 72 | 0 / Sources/datarow 72 |  |  |
 
-### Upgrade Vault
-
-33,976 bytes; last edited 2026-09-08 by DUmbardacil; linked from 12 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 4 |  | 4 | colour legend |  | 3 | 3 / 0 |  |  |
-| 1 | 13 | Upgrade Vault Bonuses | 1 | Upgrade Vault Bonuses | `UpgradeVaultRepo` | 90 | 90 / 0 | 90 | 0 |
-| 2 | 379 | Increasing Bonus | 1 | bonus by level | the game's formula (a derived table) | 8 | 8 / 0 |  |  |
-
-### Alchemy/Vials
-
-17,125 bytes; last edited 2025-12-02 by Ye Basteurd; linked from 115 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 | Vials | 3 | Vials | store: UsedinExtraData | 84 | 0 / Alchemy/vialsrow 84 |  |  |
-| 1 | 101 | Vial Upgrades | 1 | vial level costs | vial levels | 13 | 13 / 0 |  |  |
-
 ### Dungeons
 
-14,424 bytes; last edited 2025-03-10 by Ye Basteurd; linked from 104 articles.
+14,424 bytes; last edited 2025-03-10 by Ye Basteurd; linked from 103 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 20 | Party Chance Multiplier | 1 | party drop-rate multiplier | the game's formula (a derived table) | 10 | 10 / 0 |  |  |
 | 1 | 68 | Traits | 1 | dungeon traits | `DungeonTraitRepo` | 28 | 28 / 0 | 9 | 19 |
 | 2 | 147 | Passive Stats | 1 | dungeon passive stats | `DungeonPassiveRepo` | 8 | 8 / 0 |  |  |
-| 3 | 171 | Keychains | 1 | Keychains | `KeychainBonusRepo` | 4 | 4 / 0 | 3 | 1 |
-| 4 | 190 | Star Talents | 1 | dungeon shop | `FlurboShopRepo` | 5 | 5 / 0 | 1 | 4 |
-| 5 | 205 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 10 / 0 | 9 | 1 |
-| 6 | 229 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 0 / Sources/datarow 10 | 9 | 1 |
+| 3 | 171 | Keychains | 1 | Keychains | `SlabItemOrderRepo` | 4 | 4 / 0 | 3 | 1 |
+| 4 | 190 | Star Talents | 1 | dungeon shop | `FlurboShopRepo` | 5 | 5 / 0 |  |  |
+| 5 | 205 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 10 / 0 |  |  |
+| 6 | 229 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 0 / Sources/datarow 10 |  |  |
 | 7 | 240 | Non-Dungeon Stats | 1 | dungeon passive stats | `DungeonPassiveRepo` | 8 | 8 / 0 |  |  |
 | 8 | 264 | Equipment Enhancers | 1 | equipment enhancers | `DungeonEnhancementRepo` | 14 | 14 / 0 | 10 | 6 |
 | 9 | 303 | Icons | 4 | dungeon rank icons |  | 6 | 6 / 0 |  |  |
 
-### The Rift
+### Events/Anniversary/2025
 
-19,739 bytes; last edited 2026-09-25 by Eleven; linked from 42 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 12 | Rift Challenges | 1 | rift challenges | `RiftMonsterRepo` | 66 | 66 / 0 | 57 | 0 |
-| 1 | 174 | Rift Bonuses | 1 | rift bonuses | `RiftBonusRepo` | 12 | 12 / 0 | 12 | 0 |
-| 2 | 199 | Rift Bonuses | 1 | sneak mastery | skill mastery bonuses (The Rift) | 8 | 8 / 0 |  |  |
-| 3 | 227 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 8 | 8 / 0 |  |  |
-
-### Tasks/Hyperion Nebula
-
-8,983 bytes; last edited 2025-02-12 by Kiokurashi; linked from 7 articles.
+10,592 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 12 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 1 | 24 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 2 | 36 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 3 | 48 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 4 | 60 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 5 | 72 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 6 | 84 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 7 | 96 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 8 | 108 |  | 1 | tasks | `TaskDescriptionRepo` | 2 | 0 / Tasks/row 2 | 2 | 0 |
-| 9 | 112 |  | 1 | merit shop | `TaskShopDescRepo` | 7 | 0 / Meritshop/row 7 | 2 | 5 |
-
-### The Caverns/Glowshroom Tunnels
-
-35,923 bytes; last edited 2026-09-27 by BigCoight; linked from 6 articles; in done in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 57 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
-| 1 | 81 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 85 | 85 / 0 |  |  |
-| 2 | 255 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
-
-### Divinity
-
-23,905 bytes; last edited 2026-09-26 by Acecow; linked from 42 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 20 | The Process | 4 | divine summoning images |  | 2 | 2 / 0 |  |  |
-| 1 | 30 | Sacrifice Costs | 1 | sacrifice costs | the game's formula (a derived table) | 51 | 51 / 0 |  |  |
-| 2 | 150 | Styles | 1 | Styles | `DivinityStyleRepo` | 8 | 8 / 0 | 8 | 0 |
-| 3 | 180 | The Divines | 1 | divines | `GodInfoRepo` | 11 | 1 / Divines/row 10 | 10 | 1 |
-| 4 | 205 | The Divines | 1 | divines | `GodInfoRepo` | 1 | 0 / Sources/datarow 1 |  |  |
-| 5 | 214 | Kattlekruk Bonus Bubble Info | 2 | Kattlekruk bubble sources |  | 10 | 10 / 0 |  |  |
-| 6 | 239 | Divinity Bonuses | 4 | Divinity Bonuses |  | 0 | 0 / 0 |  |  |
-| 7 | 242 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Tasks/Smolderin' Plateau
-
-8,520 bytes; last edited 2025-02-12 by Kiokurashi; linked from 8 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 12 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 1 | 24 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 2 | 36 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 3 | 48 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 4 | 60 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 5 | 72 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 6 | 84 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 7 | 96 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 8 | 108 |  | 1 | tasks | `TaskDescriptionRepo` | 1 | 0 / Tasks/row 1 |  |  |
-| 9 | 111 |  | 1 | merit shop | `TaskShopDescRepo` | 7 | 0 / Meritshop/row 7 | 11 | 1 |
+| 0 | 20 | Wheel Spin Prizes | 1 | Wheel Spin Prizes | `SlabItemOrderRepo` | 7 | 7 / 0 | 5 | 1 |
+| 1 | 42 |  | 1 |  | `ItemSourceRepo` | 42 | 42 / 0 | 41 | 3 |
+| 2 | 130 |  | 3 |  | store: ExtraSourceData | 44 | 0 / Sources/datarow 44 |  |  |
 
 ### Colosseum/Whimsical
 
@@ -1283,11 +853,38 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 4 |  | 4 | colosseum banner |  | 1 | 1 / 0 |  |  |
-| 1 | 11 | Waves | 1 | colosseum waves | colosseum waves | 51 | 0 / Colosseumwave/row 50, Colosseumwave/row2 1 |  |  |
+| 1 | 11 | Waves | 1 | colosseum waves | `ColosseumRepo` | 51 | 0 / Colosseumwave/row 50, Colosseumwave/row2 1 |  |  |
 | 2 | 67 | Point Thresholds | 1 | point thresholds | `ColosseumRepo` | 8 | 8 / 0 |  |  |
 | 3 | 88 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 8 |  |  |
 | 4 | 103 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 7, DropTable/append 1 |  |  |
 | 5 | 119 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 7, DropTable/append 1 |  |  |
+
+### Construction
+
+23,218 bytes; last edited 2026-09-28 by BigCoight; linked from 82 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 46 | Refinery | 3 | Refinery | store: ExtraSourceData | 6 | 0 / Refinery/row 6 |  |  |
+| 1 | 58 | Powering up | 1 | refinery power ranks | the game's formula (a derived table) | 20 | 20 / 0 |  |  |
+| 2 | 134 | Basic Cogs | 1 | cogs | cogs | 11 | 11 / 0 |  |  |
+| 3 | 214 | Jewel Cogs | 1 | cogs | cogs | 6 | 6 / 0 |  |  |
+| 4 | 241 | Boost Cogs | 1 | cogs | cogs | 9 | 9 / 0 |  |  |
+| 5 | 314 | Boost Cogs | 1 | cogs | cogs | 5 | 5 / 0 |  |  |
+| 6 | 348 | Zen Cogs | 1 | cogs | cogs | 3 | 3 / 0 |  |  |
+| 7 | 376 | Flags | 1 | flag requirements | `ConstructionFlagRequirementRepo` | 8 | 8 / 0 |  |  |
+| 8 | 396 | Flags | 1 | flag requirements | `ConstructionFlagRequirementRepo` | 12 | 12 / 0 |  |  |
+| 9 | 527 | Trimmed Construction Slots | 2 | construction slot sources from every system |  | 5 | 5 / 0 |  |  |
+| 10 | 543 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+
+### Events/Anniversary/2024
+
+9,042 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 9 |  | 1 |  | `ItemSourceRepo` | 42 | 42 / 0 | 39 | 5 |
+| 1 | 96 |  | 3 |  | store: ExtraSourceData | 44 | 0 / Sources/datarow 44 |  |  |
 
 ### Quests/dialogue
 
@@ -1296,14 +893,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 12 | Scripticus | 1 | quest dialogue | `QuestNameRepo` | 11 | 11 / 0 | 9 | 2 |
-| 1 | 110 | Glumlee | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 4 | 0 |
+| 1 | 110 | Glumlee | 1 | Glumlee | `StatBonusRepo` | 4 | 4 / 0 | 4 | 2 |
 | 2 | 166 | Woodsman | 1 | quest dialogue | `QuestNameRepo` | 3 | 3 / 0 | 3 | 0 |
-| 3 | 200 | Picnic Stowaway | 1 | quest dialogue | `QuestNameRepo` | 8 | 8 / 0 | 8 | 0 |
+| 3 | 200 | Picnic Stowaway | 1 | Picnic Stowaway | `SlabItemOrderRepo` | 8 | 8 / 0 | 6 | 2 |
 | 4 | 275 | Typhoon | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 1 | 0 |
 | 5 | 294 | Mr Pigibank | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 2 | 0 |
 | 6 | 329 | Town Marble | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 1 | 0 |
-| 7 | 347 | Hamish | 1 | quest dialogue | `QuestNameRepo` | 3 | 3 / 0 | 3 | 0 |
-| 8 | 380 | Promotheus | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 4 | 0 |
+| 7 | 347 | Hamish | 1 | Hamish | `SlabItemOrderRepo` | 3 | 3 / 0 | 4 | 1 |
+| 8 | 380 | Promotheus | 1 | Promotheus | `MonsterDropRepo` | 4 | 4 / 0 | 3 | 1 |
 | 9 | 436 | Krunk | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 3 | 1 |
 | 10 | 474 | Mutton | 1 | quest dialogue | `QuestNameRepo` | 4 | 4 / 0 | 4 | 0 |
 | 11 | 513 | Builder Bird | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 1 | 0 |
@@ -1323,68 +920,19 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 25 | 962 | Fishpaste97 | 1 | quest dialogue | `QuestNameRepo` | 1 | 1 / 0 | 1 | 0 |
 | 26 | 982 | Scubidew | 1 | quest dialogue | `QuestNameRepo` | 3 | 3 / 0 | 1 | 2 |
 
-### Research
+### Divinity
 
-23,410 bytes; last edited 2026-09-18 by Pijng; linked from 30 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 17 | Observations | 1 | Observations | `ResearchGridBonusRepo` | 3 | 3 / 0 | 2 | 1 |
-| 1 | 31 | List of Observations | 1 | List of Observations | `OccurrenceRepo` | 43 | 43 / 0 | 43 | 0 |
-| 2 | 126 | The Grid | 1 | The Grid | `ResearchGridBonusRepo` | 9 | 9 / 0 | 8 | 1 |
-| 3 | 232 | Posty Notes | 1 | posty notes | posty notes | 14 | 14 / 0 |  |  |
-| 4 | 268 | Shapes | 1 | research shapes | research shapes | 10 | 10 / 0 |  |  |
-| 5 | 294 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Tasks/Spirited Valley
-
-8,352 bytes; last edited 2025-05-31 by Yairzzz; linked from 5 articles.
+23,658 bytes; last edited 2026-09-28 by BigCoight; linked from 40 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 1 | 23 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 2 | 35 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 3 | 47 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 4 | 59 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 5 | 71 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 6 | 83 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 7 | 95 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
-| 8 | 107 |  | 1 | merit shop | `TaskShopDescRepo` | 6 | 0 / Meritshop/row 6 | 9 | 2 |
-
-### Smithing
-
-15,057 bytes; last edited 2026-07-28 by Acecow; linked from 514 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 17 | Crafting | 4 | navigation |  | 7 | 7 / 0 |  |  |
-| 1 | 51 | Crafting | 4 | navigation |  | 0 | 0 / 0 |  |  |
-| 2 | 80 | Anvil Production | 3 | Anvil Production |  | 1 | 1 / 0 |  |  |
-| 3 | 91 | Anvil Production | 3 | Anvil Production | store: ExtraSourceData | 11 | 0 / Sources/datarow 11 |  |  |
-| 4 | 116 | Anvil Points | 1 | anvil points | anvil points | 26 | 26 / 0 |  |  |
-| 5 | 173 | Anvil Points | 1 | anvil points | anvil points | 26 | 0 / Usedin/datarow 26 |  |  |
-| 6 | 202 | The Forge | 3 | The Forge | store: UsedinExtraData | 10 | 0 / Usedin/datarow 10 |  |  |
-| 7 | 213 | Smithing Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 8 | 217 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-| 9 | 236 | Skill Mastery | 4 | navigation |  | 1 | 1 / 0 |  |  |
-
-### Worship
-
-15,442 bytes; last edited 2026-09-22 by Swix; linked from 62 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 26 | Totems | 1 | worship totems | `WorshipRepo` | 8 | 0 / Shrine/row 8 |  |  |
-| 1 | 36 | Totems | 3 | Totems | store: ExtraSourceData | 8 | 0 / Sources/datarow 8 |  |  |
-| 2 | 48 | Towers | 1 | Towers | `BuildingRepo` | 9 | 0 / Tower/row 9 | 9 | 0 |
-| 3 | 65 | Enemy Rank | 1 | worship enemies | worship enemy traits | 17 | 17 / 0 |  |  |
-| 4 | 105 | Enemy Size | 1 | worship enemies | worship enemy traits | 4 | 4 / 0 |  |  |
-| 5 | 133 | Enemy Color | 1 | worship enemies | worship enemy traits | 6 | 6 / 0 |  |  |
-| 6 | 157 | Class Usefulness | 2 | class advice |  | 3 | 3 / 0 |  |  |
-| 7 | 192 | Prayers | 1 | Prayers | `PrayerRepo` | 19 | 19 / 0 | 19 | 0 |
-| 8 | 239 | Worship Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 9 | 243 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
+| 0 | 21 | The Process | 4 | divine summoning images |  | 2 | 2 / 0 |  |  |
+| 1 | 31 | Sacrifice Costs | 1 | sacrifice costs | the game's formula (a derived table) | 51 | 51 / 0 |  |  |
+| 2 | 151 | Styles | 1 | Styles | `DivinityStyleRepo` | 8 | 8 / 0 | 8 | 0 |
+| 3 | 181 | The Divines | 1 | divines | `GodInfoRepo` | 11 | 1 / Divines/row 10 |  |  |
+| 4 | 206 | The Divines | 1 | divines | `GodInfoRepo` | 1 | 0 / Sources/datarow 1 |  |  |
+| 5 | 215 | Kattlekruk Bonus Bubble Info | 2 | Kattlekruk bubble sources |  | 10 | 10 / 0 |  |  |
+| 6 | 240 | Divinity Bonuses | 4 | Divinity Bonuses |  | 0 | 0 / 0 |  |  |
 
 ### Gem Shop/Limited Specials
 
@@ -1405,6 +953,15 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 10 | 211 | November 23, 2025 &ndash; November 29, 2025 | 2 | limited specials by date |  | 8 | 8 / 0 |  |  |
 | 11 | 234 | November 6, 2025 &ndash; November 23, 2025 | 2 | limited specials by date |  | 5 | 5 / 0 |  |  |
 
+### The Rift
+
+12,431 bytes; last edited 2026-09-28 by BigCoight; linked from 41 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 13 | Rift Challenges | 1 | rift challenges | `RiftMonsterRepo` | 66 | 66 / 0 | 28 | 38 |
+| 1 | 175 | Rift Bonuses | 1 | rift bonuses | `RiftBonusRepo` | 12 | 12 / 0 | 12 | 0 |
+
 ### Guilds
 
 9,645 bytes; last edited 2025-04-08 by Kiokurashi; linked from 9 articles.
@@ -1419,19 +976,19 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Killroy's Slaughterhouse
 
-17,460 bytes; last edited 2026-08-26 by M8theone; linked from 32 articles.
+17,460 bytes; last edited 2026-08-26 by M8theone; linked from 31 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 13 |  | 3 |  | store: ExtraSourceData | 5 | 0 / Sources/datarow 5 |  |  |
-| 1 | 22 | Skull Shop | 1 | skull shop | `SkullShopRepo` | 4 | 4 / 0 | 18 | 0 |
+| 1 | 22 | Skull Shop | 1 | skull shop | `SkullShopRepo` | 4 | 4 / 0 |  |  |
 | 2 | 58 | Room Upgrades | 1 | room upgrades | Killroy room upgrades | 6 | 6 / 0 |  |  |
 | 3 | 94 | Killroy Prime | 1 | Killroy Prime | the game's formula (a derived table) | 51 | 51 / 0 |  |  |
 | 4 | 203 | Killroy Prime | 3 | Killroy Prime | store: ExtraSourceData | 11 | 0 / Sources/datarow 11 |  |  |
 
 ### Drop Rate
 
-14,046 bytes; last edited 2026-09-27 by BigCoight; linked from 3 articles.
+14,046 bytes; last edited 2026-09-27 by BigCoight; linked from 2 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1448,45 +1005,48 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 10 | 166 | Equipment | 2 | drop-rate sources from every system |  | 25 | 25 / 0 |  |  |
 | 11 | 231 | Misc | 2 | drop-rate sources from every system |  | 28 | 28 / 0 |  |  |
 
-### Laboratory
+### Alchemy
 
-21,160 bytes; last edited 2026-03-23 by Acecow; linked from 91 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 27 | Nodes | 1 | Nodes | `LabBonusRepo` | 19 | 19 / 0 | 18 | 1 |
-| 1 | 71 | Jewels | 1 | Jewels | `JewelRepo` | 26 | 5 / LabTableRow 21 | 24 | 0 |
-| 2 | 113 | Nanochips | 1 | Nanochips | `ChipRepo` | 22 | 0 / LabTableRow 22 | 22 | 0 |
-| 3 | 145 | Lab Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 4 | 149 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Weekly Battles
-
-10,669 bytes; last edited 2026-04-10 by Hanakocz; linked from 16 articles.
+21,193 bytes; last edited 2026-09-29 by BigCoight; linked from 139 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 58 | Weekly Bosses | 1 | weekly bosses | `WeeklyBossRepo` | 1 | 1 / 0 |  |  |
-| 1 | 64 | Tasks | 1 | weekly tasks | `WeeklyTaskRepo` | 25 | 25 / 0 | 25 | 0 |
-| 2 | 124 | Actions | 1 | weekly actions | `WeeklyActionRepo` | 9 | 9 / 0 | 11 | 0 |
-| 3 | 147 | Actions | 1 | weekly actions | `WeeklyActionRepo` | 8 | 8 / 0 | 9 | 0 |
-| 4 | 168 | Actions | 1 | weekly actions | `WeeklyActionRepo` | 5 | 5 / 0 | 5 | 0 |
-| 5 | 187 | Shop Rewards | 1 | weekly shop | `WeeklyShopRepo` | 13 | 0 / UI/row 13 | 12 | 1 |
-| 6 | 202 | Shop Rewards | 1 | weekly shop | `WeeklyShopRepo` | 9 | 9 / 0 | 9 | 0 |
-| 7 | 226 | Shop Rewards | 1 | weekly shop | `WeeklyShopRepo` | 4 | 0 / Sources/datarow 4 | 4 | 0 |
+| 0 | 71 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
+| 1 | 73 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
+| 2 | 75 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
+| 3 | 77 | Liquids | 3 | Liquids | store: ExtraSourceData | 1 | 0 / Sources/datarow 1 |  |  |
+| 4 | 90 | Liquid Shop | 1 | Liquid Shop stock | `BubbleRepo` | 44 | 0 / Sources/datarow 44 |  |  |
+| 5 | 224 | Level up Gift Rewards | 3 | Level up Gift Rewards | store: ExtraSourceData | 26 | 0 / Sources/datarow 26 |  |  |
+| 6 | 252 | Alchemy Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+
+### Smithing
+
+14,811 bytes; last edited 2026-09-28 by BigCoight; linked from 514 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 18 | Crafting | 4 | navigation |  | 7 | 7 / 0 |  |  |
+| 1 | 52 | Crafting | 4 | navigation |  | 0 | 0 / 0 |  |  |
+| 2 | 81 | Anvil Production | 3 | Anvil Production |  | 1 | 1 / 0 |  |  |
+| 3 | 92 | Anvil Production | 3 | Anvil Production | store: ExtraSourceData | 11 | 0 / Sources/datarow 11 |  |  |
+| 4 | 117 | Anvil Points | 1 | anvil points | `AnvilPointCostRepo` | 26 | 26 / 0 |  |  |
+| 5 | 174 | Anvil Points | 1 | anvil points | `AnvilPointCostRepo` | 26 | 0 / Usedin/datarow 26 |  |  |
+| 6 | 203 | The Forge | 3 | The Forge | store: UsedinExtraData | 10 | 0 / Usedin/datarow 10 |  |  |
+| 7 | 214 | Smithing Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+| 8 | 220 | Skill Mastery | None | Skill Mastery |  | 1 | 1 / 0 |  |  |
 
 ### Dungeons/Crypt of Snakenhotep
 
-13,312 bytes; last edited 2025-02-24 by Matheod; linked from 22 articles.
+13,312 bytes; last edited 2025-02-24 by Matheod; linked from 21 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 19 | Set 1 Rooms | 1 | dungeon rooms | dungeon rooms | 22 | 22 / 0 |  |  |
-| 1 | 69 | Set 2 Rooms | 1 | dungeon rooms | dungeon rooms | 10 | 10 / 0 |  |  |
-| 2 | 95 | Set 3 Rooms | 1 | dungeon rooms | dungeon rooms | 8 | 8 / 0 |  |  |
+| 0 | 19 | Set 1 Rooms | 1 | dungeon rooms | `DungeonRoomRepo` | 22 | 22 / 0 | 28 | 1 |
+| 1 | 69 | Set 2 Rooms | 1 | dungeon rooms | `DungeonRoomRepo` | 10 | 10 / 0 | 16 | 0 |
+| 2 | 95 | Set 3 Rooms | 1 | dungeon rooms | `DungeonRoomRepo` | 8 | 8 / 0 | 13 | 0 |
 | 3 | 119 | Enemies | 1 | dungeon enemies | `DungeonEnemyRepo` | 15 | 0 / DungeonEnemy 15 | 6 | 9 |
 | 4 | 138 | Bosses | 1 | dungeon enemies | `DungeonEnemyRepo` | 3 | 0 / DungeonEnemy 3 |  |  |
-| 5 | 145 | Bosses | 1 | boss dialogue | boss dialogue | 9 | 9 / 0 |  |  |
+| 5 | 145 | Bosses | 1 | boss dialogue | `DialogueLineRepo` | 9 | 9 / 0 | 9 | 0 |
 | 6 | 172 | Dungeon NPC | 3 | Dungeon NPC | store: ExtraSourceData | 6 | 0 / Sources/datarow 6 |  |  |
 
 ### Events/Spring Splendor
@@ -1495,8 +1055,19 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 10 |  | 1 | event data | events (W3) | 34 | 34 / 0 |  |  |
+| 0 | 10 |  | 1 |  | `ItemSourceRepo` | 34 | 34 / 0 | 34 | 3 |
 | 1 | 82 |  | 3 |  | store: ExtraSourceData | 35 | 0 / Sources/datarow 35 |  |  |
+
+### Events/Valenslimes Day/2025
+
+8,527 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 11 | Wheel Spin Prizes | 1 | Wheel Spin Prizes | `SlabItemOrderRepo` | 7 | 7 / 0 | 5 | 1 |
+| 1 | 31 |  | 1 |  | `EventShopUpgradeRepo` | 4 | 4 / 0 | 3 | 1 |
+| 2 | 46 |  | 1 |  | `SlabItemOrderRepo` | 25 | 25 / 0 | 23 | 2 |
+| 3 | 108 |  | 3 |  | store: ExtraSourceData | 29 | 0 / Sources/datarow 29 |  |  |
 
 ### Massive Troll
 
@@ -1504,12 +1075,12 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 35 | Tactics | 1 | boss dialogue | boss dialogue | 10 | 10 / 0 |  |  |
-| 1 | 58 | Tactics | 1 | boss dialogue | boss dialogue | 11 | 11 / 0 |  |  |
-| 2 | 84 | Tactics | 1 | boss dialogue | boss dialogue | 9 | 9 / 0 |  |  |
-| 3 | 105 | Tactics | 1 | boss dialogue | boss dialogue | 3 | 3 / 0 |  |  |
-| 4 | 114 | Tactics | 1 | boss dialogue | boss dialogue | 2 | 2 / 0 |  |  |
-| 5 | 121 | Tactics | 1 | boss dialogue | boss dialogue | 4 | 4 / 0 |  |  |
+| 0 | 35 | Tactics | 1 | boss dialogue | `DialogueLineRepo` | 10 | 10 / 0 | 6 | 4 |
+| 1 | 58 | Tactics | 1 | boss dialogue | `DialogueLineRepo` | 11 | 11 / 0 | 11 | 0 |
+| 2 | 84 | Tactics | 1 | boss dialogue | `DialogueLineRepo` | 9 | 9 / 0 | 7 | 2 |
+| 3 | 105 | Tactics | 1 | boss dialogue | `DialogueLineRepo` | 3 | 3 / 0 | 3 | 0 |
+| 4 | 114 | Tactics | 1 | boss dialogue | `DialogueLineRepo` | 2 | 2 / 0 | 2 | 0 |
+| 5 | 121 | Tactics | 1 | boss dialogue | `DialogueLineRepo` | 4 | 4 / 0 | 1 | 3 |
 | 6 | 138 | Drops | 3 | Drops | store: NormalDropTables | 8 | 1 / DropTable/coin 1, DropTable/card 1, DropTable 2, DropTable/append 3 |  |  |
 | 7 | 149 | Drops | 3 | Drops | store: NormalDropTables | 8 | 1 / DropTable/coin 1, DropTable/card 1, DropTable 2, DropTable/append 3 |  |  |
 | 8 | 160 | Drops | 3 | Drops | store: ExtraSourceData, NormalDropTables | 10 | 0 / DropTable/coin 1, DropTable/card 1, DropTable 4, DropTable/append 3, Sources/datarow 1 |  |  |
@@ -1521,48 +1092,46 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 4 |  | 4 | colosseum banner |  | 1 | 1 / 0 |  |  |
-| 1 | 11 | Waves | 1 | colosseum waves | colosseum waves | 26 | 0 / Colosseumwave/row 25, Colosseumwave/row2 1 |  |  |
+| 1 | 11 | Waves | 1 | colosseum waves | `ColosseumRepo` | 26 | 0 / Colosseumwave/row 25, Colosseumwave/row2 1 |  |  |
 | 2 | 42 | Point Thresholds | 1 | point thresholds | `ColosseumRepo` | 8 | 8 / 0 |  |  |
 | 3 | 63 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 7, DropTable/append 1 |  |  |
 | 4 | 78 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 10 | 0 / DropTable/coin 1, DropTable 8, DropTable/append 1 |  |  |
 | 5 | 95 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 7, DropTable/append 1 |  |  |
 
-### Mr Minehead's Depth Charge
+### Events/Summer Break/2025
 
-9,959 bytes; last edited 2026-09-02 by M8theone; linked from 3 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 9 | Opponents & Bonuses | 1 | Minehead opponents | Minehead opponents | 32 | 0 / Minehead/row 32 |  |  |
-| 1 | 48 | Upgrades | 1 | Upgrades | `MineheadUpgradeRepo` | 30 | 30 / 0 | 30 | 0 |
-
-### Trapping
-
-12,133 bytes; last edited 2026-09-13 by BigCoight; linked from 77 articles.
+6,057 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 55 | Pen Pals Minigame | 1 | pen pals minigame | minigames | 9 | 9 / 0 |  |  |
-| 1 | 93 | Critters | 3 | Critters | store: ExtraSourceData | 11 | 0 / Critters/row 11 |  |  |
-| 2 | 112 | Trap Box Efficiency | 1 | trap boxes | `TrapBoxRepo` | 32 | 0 / Traps/row 32 | 7 | 25 |
-| 3 | 149 | Trapping Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 4 | 153 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
+| 0 | 9 |  | 1 |  | `EventShopUpgradeRepo` | 4 | 4 / 0 | 4 | 0 |
+| 1 | 23 |  | 1 |  | `EventShopUpgradeRepo` | 4 | 4 / 0 | 4 | 0 |
+| 2 | 42 |  | 1 |  | `ItemSourceRepo` | 35 | 35 / 0 | 36 | 2 |
+| 3 | 126 |  | 1 |  | `SlabItemOrderRepo` | 19 | 19 / 0 | 17 | 0 |
 
-### Tasks/Shimmerfin Deep
+### Events/Summer Break
 
-5,753 bytes; last edited 2026-09-07 by Eleven; linked from 2 articles.
+7,313 bytes; last edited 2026-09-29 by BigCoight; linked from 58 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 1 | 23 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 2 | 35 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 3 | 47 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 4 | 59 |  | 1 | tasks | `TaskDescriptionRepo` | 1 | 0 / Tasks/row 1 |  |  |
-| 5 | 62 |  | 1 | tasks | `TaskDescriptionRepo` | 1 | 0 / Tasks/row 1 |  |  |
-| 6 | 65 |  | 1 | tasks | `TaskDescriptionRepo` | 1 | 0 / Tasks/row 1 |  |  |
-| 7 | 68 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 |  |  |
-| 8 | 80 |  | 1 | merit shop | `TaskShopDescRepo` | 6 | 0 / Meritshop/row 6 | 10 | 1 |
+| 0 | 4 | Editions | 2 | dig locations by date |  | 5 | 5 / 0 |  |  |
+| 1 | 18 | Editions | 3 | Editions | store: ExtraSourceData | 52 | 0 / Sources/datarow 52 |  |  |
+
+### Worship
+
+11,122 bytes; last edited 2026-09-29 by Eleven; linked from 61 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 27 | Totems | 1 | worship totems | `WorshipRepo` | 8 | 0 / Shrine/row 8 |  |  |
+| 1 | 37 | Totems | 3 | Totems | store: ExtraSourceData | 8 | 0 / Sources/datarow 8 |  |  |
+| 2 | 49 | Towers | 1 | Towers | `ConstructionBuildingRepo` | 9 | 0 / Tower/row 9 | 9 | 0 |
+| 3 | 66 | Enemy Rank | 1 | worship enemies | `WorshipWaveRepo` | 17 | 17 / 0 |  |  |
+| 4 | 106 | Enemy Size | 1 | worship enemies | `WorshipWaveRepo` | 4 | 4 / 0 |  |  |
+| 5 | 134 | Enemy Color | 1 | worship enemies | `WorshipWaveRepo` | 6 | 6 / 0 |  |  |
+| 6 | 158 | Class Usefulness | 2 | class advice |  | 3 | 3 / 0 |  |  |
+| 7 | 199 | Worship Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
 
 ### Colosseum/Sandstone
 
@@ -1571,31 +1140,11 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 4 |  | 4 | colosseum banner |  | 1 | 1 / 0 |  |  |
-| 1 | 11 | Waves | 1 | colosseum waves | colosseum waves | 16 | 0 / Colosseumwave/row 16 |  |  |
+| 1 | 11 | Waves | 1 | colosseum waves | `ColosseumRepo` | 16 | 0 / Colosseumwave/row 16 |  |  |
 | 2 | 32 | Point Thresholds | 1 | point thresholds | `ColosseumRepo` | 8 | 8 / 0 |  |  |
 | 3 | 53 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 10 | 0 / DropTable/coin 1, DropTable 9 |  |  |
 | 4 | 69 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 12 | 0 / DropTable/coin 1, DropTable 11 |  |  |
 | 5 | 88 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 8 |  |  |
-
-### Events/Falloween
-
-6,480 bytes; last edited 2025-02-12 by Kiokurashi; linked from 31 articles; in W3's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 |  | 1 | event data | events (W3) | 27 | 27 / 0 |  |  |
-| 1 | 78 |  | 3 |  | store: ExtraSourceData | 28 | 0 / Sources/datarow 28 |  |  |
-
-### Bubba the Chonky Seal's Arctic Market of Meats
-
-7,108 bytes; last edited 2025-12-03 by Ye Basteurd; linked from 1 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 9 | Upgrades | 1 | Upgrades | `BubbaUpgradeRepo` | 28 | 28 / 0 | 28 | 0 |
-| 1 | 70 | Gifts | 1 | Bubba gifts | Bubba gifts | 6 | 6 / 0 |  |  |
-| 2 | 88 | Bonuses from Bubba | 1 | Bubba bonuses | Bubba bonuses | 7 | 7 / 0 |  |  |
-| 3 | 109 | Megaflesh | 1 | megaflesh | `BubbaUpgradeRepo` | 12 | 12 / 0 |  |  |
 
 ### Colosseum/Dewdrop
 
@@ -1604,11 +1153,43 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 4 |  | 4 | colosseum banner |  | 1 | 1 / 0 |  |  |
-| 1 | 10 | Waves | 1 | colosseum waves | colosseum waves | 16 | 0 / Colosseumwave/row 16 |  |  |
+| 1 | 10 | Waves | 1 | colosseum waves | `ColosseumRepo` | 16 | 0 / Colosseumwave/row 16 |  |  |
 | 2 | 31 | Point Thresholds | 1 | point thresholds | `ColosseumRepo` | 8 | 8 / 0 |  |  |
 | 3 | 52 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 8 | 0 / DropTable/coin 1, DropTable 7 |  |  |
 | 4 | 66 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 11 | 0 / DropTable/coin 1, DropTable 10 |  |  |
 | 5 | 83 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 10 | 0 / DropTable/coin 1, DropTable 9 |  |  |
+
+### Events/Summer Break/2024
+
+5,480 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 10 |  | 1 |  | `EventShopUpgradeRepo` | 4 | 4 / 0 | 4 | 0 |
+| 1 | 25 |  | 1 |  | `ItemSourceRepo` | 30 | 30 / 0 | 33 | 0 |
+| 2 | 107 |  | 1 |  | `SlabItemOrderRepo` | 19 | 19 / 0 | 17 | 0 |
+
+### Star Signs
+
+9,860 bytes; last edited 2026-09-29 by BigCoight; linked from 40 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 9 |  | 3 |  | store: ExtraSourceData | 3 | 2 / Sources/datarow 1 |  |  |
+| 1 | 17 |  | None |  |  | 2 | 2 / 0 |  |  |
+| 2 | 24 |  | None |  |  | 2 | 2 / 0 |  |  |
+| 3 | 40 | Constellations | 1 | constellations | `ConstellationRepo` | 50 | 1 / Constellations/row 49 |  |  |
+
+### Trapping
+
+11,868 bytes; last edited 2026-09-28 by BigCoight; linked from 76 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 56 | Pen Pals Minigame | 1 | pen pals minigame | minigames | 9 | 9 / 0 |  |  |
+| 1 | 94 | Critters | 3 | Critters | store: ExtraSourceData | 11 | 0 / Critters/row 11 |  |  |
+| 2 | 113 | Trap Box Efficiency | 1 | trap boxes | `TrapBoxRepo` | 32 | 0 / Traps/row 32 |  |  |
+| 3 | 150 | Trapping Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
 
 ### Coins
 
@@ -1626,19 +1207,19 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 4 |  | 4 | colosseum banner |  | 1 | 1 / 0 |  |  |
-| 1 | 12 | Waves | 1 | colosseum waves | colosseum waves | 16 | 0 / Colosseumwave/row 16 |  |  |
+| 1 | 12 | Waves | 1 | colosseum waves | `ColosseumRepo` | 16 | 0 / Colosseumwave/row 16 |  |  |
 | 2 | 33 | Point Thresholds | 1 | point thresholds | `ColosseumRepo` | 8 | 8 / 0 |  |  |
 | 3 | 54 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 10 | 0 / DropTable/coin 1, DropTable 9 |  |  |
 | 4 | 70 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 8 |  |  |
 | 5 | 86 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 8 |  |  |
 
-### Death Bringer
+### Arcane Cultist
 
-10,234 bytes; last edited 2026-09-27 by BigCoight; linked from 141 articles.
+5,177 bytes; last edited 2026-09-29 by BigCoight; linked from 140 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 38 | The Grimoire | 1 | The Grimoire | `GrimoireUpgradeRepo` | 52 | 52 / 0 | 52 | 0 |
+| 0 | 24 | Leveling Up Arcane Crystal's Bonus | 1 | arcane crystal bonus by kills | the game's formula (a derived table) | 50 | 50 / 0 |  |  |
 
 ### Colosseum/Astro
 
@@ -1647,30 +1228,25 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 4 |  | 4 | colosseum banner |  | 1 | 1 / 0 |  |  |
-| 1 | 11 | Waves | 1 | colosseum waves | colosseum waves | 16 | 0 / Colosseumwave/row 16 |  |  |
+| 1 | 11 | Waves | 1 | colosseum waves | `ColosseumRepo` | 16 | 0 / Colosseumwave/row 16 |  |  |
 | 2 | 32 | Point Thresholds | 1 | point thresholds | `ColosseumRepo` | 8 | 8 / 0 |  |  |
 | 3 | 53 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 8 |  |  |
 | 4 | 68 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 10 | 0 / DropTable/coin 1, DropTable 9 |  |  |
 | 5 | 85 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 7 | 0 / DropTable/coin 1, DropTable 6 |  |  |
 
-### Events/Easter
+### Laboratory
 
-5,644 bytes; last edited 2025-02-12 by Kiokurashi; linked from 17 articles; in W3's scope.
+15,793 bytes; last edited 2026-09-29 by BigCoight; linked from 91 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 17 |  | 1 | event data | events (W3) | 12 | 12 / 0 |  |  |
-| 1 | 46 |  | 1 | event data | events (W3) | 6 | 6 / 0 |  |  |
-| 2 | 61 |  | 4 |  |  | 2 | 2 / 0 |  |  |
-| 3 | 73 |  | 1 | event data | events (W3) | 1 | 1 / 0 |  |  |
-| 4 | 95 |  | 1 | event data | events (W3) | 11 | 11 / 0 |  |  |
-| 5 | 120 |  | 1 | event data | events (W3) | 5 | 5 / 0 |  |  |
-| 6 | 138 |  | 4 |  |  | 2 | 2 / 0 |  |  |
-| 7 | 144 |  | 3 |  | store: ExtraSourceData | 13 | 0 / Sources/datarow 13 |  |  |
+| 0 | 32 | Jewels | 1 | Jewels | `LabJewelRepo` | 26 | 5 / LabTableRow 21 | 24 | 0 |
+| 1 | 74 | Nanochips | 1 | Nanochips | `LabChipRepo` | 22 | 0 / LabTableRow 22 | 22 | 0 |
+| 2 | 106 | Lab Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
 
 ### Kattlekruk
 
-4,540 bytes; last edited 2025-06-08 by SplatPixel9; linked from 44 articles.
+4,540 bytes; last edited 2025-06-08 by SplatPixel9; linked from 45 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1679,35 +1255,32 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 2 | 65 | Drops | 3 | Drops | store: ExtraSourceData, NormalDropTables | 11 | 0 / DropTable/coin 1, DropTable 7, DropTable/card 1, DropTable/append 1, Sources/datarow 1 |  |  |
 | 3 | 78 | Drops | 1 | NPC dialogue | `NpcRepo` | 16 | 0 / Dialogue/row 16 |  |  |
 
+### Events/Giftmas/2025
+
+7,313 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 26 | Dig Locations | 2 | dig locations by date |  | 20 | 20 / 0 |  |  |
+| 1 | 73 | Dig Locations | 3 | Dig Locations | store: ExtraSourceData | 27 | 0 / Sources/datarow 27 |  |  |
+
 ### Random Events
 
 5,360 bytes; last edited 2026-03-22 by Hanakocz; linked from 49 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 12 | Possible Events | 1 | random events | random events | 5 | 5 / 0 |  |  |
-| 1 | 38 | Additional Rewards | 1 | random events | random events | 13 | 13 / 0 |  |  |
+| 0 | 12 | Possible Events | 1 | Possible Events | `SlabItemOrderRepo` | 5 | 5 / 0 | 8 | 0 |
+| 1 | 38 | Additional Rewards | 1 | Additional Rewards | `ItemSourceRepo` | 13 | 13 / 0 | 12 | 2 |
 | 2 | 74 | Additional Rewards | 3 | Additional Rewards | store: ExtraSourceData | 28 | 0 / Sources/datarow 28 |  |  |
 
 ### Events/Shop
 
-8,448 bytes; last edited 2026-08-19 by Dancy29; linked from 6 articles; in W3's scope.
+8,448 bytes; last edited 2026-08-19 by Dancy29; linked from 12 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 |  | 1 |  | `EventShopRepo` | 45 | 45 / 0 | 44 | 1 |
-
-### Coral Reef
-
-5,340 bytes; last edited 2026-09-25 by Eleven; linked from 13 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 6 | Fish | 1 | reef fish | coral reef fish | 4 | 4 / 0 |  |  |
-| 1 | 20 | Corals | 1 | corals | `CoralReefUpgradeRepo` | 4 | 4 / 0 | 4 | 0 |
-| 2 | 28 | Corals | 1 | reef level unlocks | coral reef levels | 12 | 12 / 0 |  |  |
-| 3 | 60 | Corals | 1 | reef level unlocks | coral reef levels | 10 | 10 / 0 |  |  |
-| 4 | 91 | Bonuses | 2 | coral bonuses from every system |  | 14 | 14 / 0 |  |  |
+| 0 | 3 |  | 1 |  | `EventShopUpgradeRepo` | 45 | 45 / 0 | 44 | 1 |
 
 ### Island Expeditions
 
@@ -1732,6 +1305,17 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 3 | 109 | Giant Monster Modifiers | 2 | giant-monster modifiers from every system |  | 3 | 3 / 0 |  |  |
 | 4 | 134 | Giant Monster Quests | 2 | giant-monster modifiers from every system |  | 8 | 0 / Sources/datarow 8 |  |  |
 
+### Cooking
+
+53,994 bytes; last edited 2026-09-29 by BigCoight; linked from 44 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 110 | Table Upgrades | 1 | kitchen table upgrades | kitchen upgrades | 10 | 10 / 0 |  |  |
+| 1 | 150 | Leveling Meals | 1 | meal levelling costs | the game's formula (a derived table) | 11 | 11 / 0 |  |  |
+| 2 | 320 | Using Ribbons | 1 | ribbon ranks | ribbons | 20 | 20 / 0 |  |  |
+| 3 | 366 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+
 ### Gold Pocketwatch/Applications
 
 5,003 bytes; last edited 2026-03-30 by Acecow; linked from 0 articles.
@@ -1740,115 +1324,51 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 2 |  | 2 | what the pocketwatch resets |  | 41 | 41 / 0 |  |  |
 
-### Legend Talents
+### Coral Reef
 
-6,897 bytes; last edited 2026-09-27 by BigCoight; linked from 13 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 4 | Legend Talents | 1 | Legend Talents | `LegendTalentRepo` | 40 | 40 / 0 | 40 | 0 |
-
-### Poppy the Kangaroo Mouse's Fish Pond
-
-5,440 bytes; last edited 2025-02-12 by Kiokurashi; linked from 8 articles.
+4,976 bytes; last edited 2026-09-29 by BigCoight; linked from 12 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 13 | Upgrades | 1 | Upgrades | `PoppyUpgradeRepo` | 12 | 12 / 0 | 12 | 0 |
-| 1 | 42 | Tar Fish Upgrades | 1 | Tar Fish Upgrades | `PoppyUpgradeRepo` | 8 | 8 / 0 | 8 | 0 |
-| 2 | 64 | Bonuses from Poppy | 1 | Poppy bonuses | Poppy bonuses | 7 | 7 / 0 |  |  |
-| 3 | 85 | Megafish | 1 | megafish | megafish | 12 | 12 / 0 |  |  |
+| 0 | 11 | Corals | 1 | reef level unlocks | `TomeEpilogueBonusRepo` | 4 | 4 / 0 |  |  |
+| 1 | 19 | Corals | 1 | corals | `CoralReefUpgradeRepo` | 12 | 12 / 0 |  |  |
+| 2 | 51 | Corals | 1 | reef level unlocks | `TomeEpilogueBonusRepo` | 10 | 10 / 0 | 3 | 7 |
+| 3 | 82 | Bonuses | 2 | coral bonuses from every system |  | 14 | 14 / 0 |  |  |
 
 ### The Tome
 
-7,430 bytes; last edited 2026-09-04 by BigCoight; linked from 10 articles.
+7,430 bytes; last edited 2026-09-04 by BigCoight; linked from 9 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 | Tome Bonuses | 1 | tome bonuses | tome bonuses | 23 | 23 / 0 |  |  |
+| 0 | 11 | Tome Bonuses | 1 | tome bonuses | `TomeBonusRepo` | 23 | 23 / 0 |  |  |
 | 1 | 165 | Current Leaderboard % Thresholds | 2 | leaderboard thresholds by date |  | 14 | 14 / 0 |  |  |
 
 ### Emperor
 
-3,059 bytes; last edited 2026-01-26 by Acecow; linked from 44 articles.
+3,059 bytes; last edited 2026-01-26 by Acecow; linked from 43 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 29 | Drops | 1 | boss dialogue | boss dialogue | 10 | 0 / DropTable/coin 1, DropTable 5, DropTable/card 1, DropTable/append 3 |  |  |
-| 1 | 42 | Drops | 1 | boss dialogue | boss dialogue | 5 | 5 / 0 |  |  |
-| 2 | 55 | Drops | 1 | boss dialogue | boss dialogue | 2 | 2 / 0 |  |  |
-| 3 | 62 | Drops | 1 | boss dialogue | boss dialogue | 19 | 19 / 0 |  |  |
-
-### Fishing
-
-10,389 bytes; last edited 2025-11-29 by Eleven; linked from 93 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 35 | Efficiency | 1 | fish | `FishPoolRepo` | 13 | 13 / 0 |  |  |
-| 1 | 68 | Drops | 3 | Drops | store: NormalDropTables | 14 | 0 / DropTable/card 13, Skillingbonus 1 |  |  |
-| 2 | 86 | Drops | 3 | Drops |  | 1 | 1 / 0 |  |  |
-| 3 | 101 | Drops | 3 | Drops |  | 1 | 1 / 0 |  |  |
-| 4 | 134 | Drops | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Alchemy/High-IQ Cauldron
-
-9,510 bytes; last edited 2025-12-27 by Rpgmakeracevx; linked from 34 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 |  | 4 | cost calculator |  | 9 | 9 / 0 |  |  |
-| 1 | 37 | Bubble Calcs | 1 | Bubble Calcs | `BubbleRepo` | 35 | 0 / Bubble 35 | 33 | 2 |
-
-### Alchemy/Kazam Cauldron
-
-10,087 bytes; last edited 2026-03-31 by Acecow; linked from 50 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 |  | 4 | cost calculator |  | 8 | 8 / 0 |  |  |
-| 1 | 34 | Bubble Calcs | 1 | Bubble Calcs | `BubbleRepo` | 35 | 0 / Bubble 35 | 33 | 2 |
-
-### Alchemy/Power Cauldron
-
-9,671 bytes; last edited 2025-12-27 by Rpgmakeracevx; linked from 34 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 |  | 4 | cost calculator |  | 9 | 9 / 0 |  |  |
-| 1 | 37 | Bubble Calcs | 1 | Bubble Calcs | `BubbleRepo` | 35 | 0 / Bubble 35 | 33 | 2 |
-
-### Alchemy/Quicc Cauldron
-
-9,645 bytes; last edited 2025-12-27 by Rpgmakeracevx; linked from 39 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 |  | 4 | cost calculator |  | 9 | 9 / 0 |  |  |
-| 1 | 37 | Bubble Calcs | 1 | Bubble Calcs | `BubbleRepo` | 35 | 0 / Bubble 35 | 33 | 2 |
-
-### Bonus Ballot
-
-4,699 bytes; last edited 2026-03-24 by Acecow; linked from 15 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 15 | Bonuses | 1 | ballot bonuses | ballot bonuses | 34 | 34 / 0 |  |  |
+| 0 | 29 | Drops | 1 | boss dialogue | `DialogueLineRepo` | 10 | 0 / DropTable/coin 1, DropTable 5, DropTable/card 1, DropTable/append 3 |  |  |
+| 1 | 42 | Drops | 1 | boss dialogue | `DialogueLineRepo` | 5 | 5 / 0 |  |  |
+| 2 | 55 | Drops | 1 | boss dialogue | `DialogueLineRepo` | 2 | 2 / 0 |  |  |
+| 3 | 62 | Drops | 1 | boss dialogue | `DialogueLineRepo` | 19 | 19 / 0 | 7 | 12 |
 
 ### Dungeons/Glacial Basement
 
-5,037 bytes; last edited 2023-02-27 by Wekhter; linked from 10 articles.
+5,037 bytes; last edited 2023-02-27 by Wekhter; linked from 9 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 15 | Jobs | 1 | dungeon jobs | dungeon jobs | 18 | 18 / 0 |  |  |
-| 1 | 55 | Jobs | 1 | dungeon jobs | dungeon jobs | 6 | 6 / 0 |  |  |
+| 0 | 15 | Jobs | 1 | dungeon jobs | `DungeonJobRepo` | 18 | 18 / 0 | 18 | 2 |
+| 1 | 55 | Jobs | 1 | dungeon jobs | `DungeonJobRepo` | 6 | 6 / 0 |  |  |
 | 2 | 73 | Enemies | 1 | dungeon enemies | `DungeonEnemyRepo` | 6 | 0 / DungeonEnemy 6 | 2 | 4 |
 | 3 | 82 | Bosses | 1 | dungeon enemies | `DungeonEnemyRepo` | 3 | 0 / DungeonEnemy 3 |  |  |
 
 ### Dungeons/Grandfrog's Gazebo
 
-6,244 bytes; last edited 2025-02-12 by Kiokurashi; linked from 19 articles.
+6,244 bytes; last edited 2025-02-12 by Kiokurashi; linked from 18 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1857,29 +1377,26 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 2 | 64 | Summoning Info | 1 | gazebo summoning | dungeon summoning | 5 | 5 / 0 |  |  |
 | 3 | 81 | Enemies | 1 | dungeon enemies | `DungeonEnemyRepo` | 8 | 0 / DungeonEnemy 8 | 5 | 3 |
 | 4 | 93 | Bosses | 1 | dungeon enemies | `DungeonEnemyRepo` | 4 | 0 / DungeonEnemy 4 |  |  |
-| 5 | 99 | Bosses | 1 | boss dialogue | boss dialogue | 4 | 4 / 0 |  |  |
+| 5 | 99 | Bosses | 1 | boss dialogue | `DialogueLineRepo` | 4 | 4 / 0 | 4 | 0 |
 
-### Choppin
+### Events/Giftmas/2021
 
-4,661 bytes; last edited 2026-09-27 by BigCoight; linked from 146 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 20 | Trees | 1 | trees | skilling resource nodes | 6 | 6 / 0 |  |  |
-| 1 | 35 | Trees | 1 | trees | skilling resource nodes | 17 | 0 / Skilling/row 17 |  |  |
-| 2 | 56 | Tools | 3 | Tools |  | 1 | 1 / 0 |  |  |
-| 3 | 70 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 4 | 92 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
-### Events/Goldrush
-
-4,317 bytes; last edited 2026-03-29 by Crimsonfox; linked from 1 articles; in W3's scope.
+3,751 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 15 | Pots o' Gold Prizes | 1 | event data | events (W3) | 7 | 7 / 0 |  |  |
-| 1 | 34 |  | 1 |  | `EventShopRepo` | 14 | 14 / 0 | 12 | 2 |
-| 2 | 70 | Dig Locations | 2 | dig locations by date |  | 11 | 11 / 0 |  |  |
+| 0 | 11 |  | 1 |  | `ItemSourceRepo` | 6 | 6 / 0 | 14 | 0 |
+| 1 | 40 |  | 1 |  | `SlabItemOrderRepo` | 10 | 10 / 0 | 8 | 0 |
+| 2 | 73 |  | 3 |  | store: ExtraSourceData | 17 | 0 / Sources/datarow 17 |  |  |
+
+### Events/Summer Break/2023
+
+2,628 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 11 |  | 1 |  | `ItemSourceRepo` | 29 | 29 / 0 | 32 | 0 |
+| 1 | 73 |  | 1 |  | `MonsterDropRepo` | 3 | 3 / 0 | 2 | 0 |
 
 ### Keychains
 
@@ -1888,17 +1405,34 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 3 | Base Keychain Stats | 1 | keychains | `KeychainBonusRepo` | 3 | 3 / 0 |  |  |
-| 1 | 18 | Misc 2 Rolling | 1 | keychains | `KeychainBonusRepo` | 10 | 10 / 0 |  |  |
+| 1 | 18 | Misc 2 Rolling | 1 | Misc 2 Rolling | `StatBonusRepo` | 10 | 10 / 0 | 5 | 5 |
 | 2 | 45 | Misc 2 Rolling | 1 | keychains | `KeychainBonusRepo` | 9 | 9 / 0 |  |  |
 | 3 | 70 | Misc 2 Rolling | 1 | keychains | `KeychainBonusRepo` | 10 | 10 / 0 |  |  |
 
-### Classes
+### Mr Minehead's Depth Charge
 
-27,336 bytes; last edited 2026-09-03 by Eleven; linked from 29 articles.
+5,571 bytes; last edited 2026-09-29 by BigCoight; linked from 3 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 | Family Bonuses | 1 | family bonuses | family bonuses | 21 | 21 / 0 |  |  |
+| 0 | 10 | Opponents & Bonuses | 1 | Minehead opponents | `MineheadOpponentRepo` | 32 | 0 / Minehead/row 32 | 31 | 0 |
+
+### Events/Falloween
+
+3,847 bytes; last edited 2026-09-29 by BigCoight; linked from 31 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 4 | Editions | 2 | dig locations by date |  | 2 | 2 / 0 |  |  |
+| 1 | 12 | Editions | 3 | Editions | store: ExtraSourceData | 28 | 0 / Sources/datarow 28 |  |  |
+
+### Classes
+
+27,336 bytes; last edited 2026-09-03 by Eleven; linked from 28 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 11 | Family Bonuses | 1 | family bonuses | `GameClassRepo` | 21 | 21 / 0 | 17 | 4 |
 | 1 | 65 | Beginner | 4 | class descriptions laid out by stage |  | 1 | 1 / 0 |  |  |
 | 2 | 82 | Warrior | 4 | class descriptions laid out by stage |  | 1 | 1 / 0 |  |  |
 | 3 | 97 | Warrior > Barbarian family tree | 4 | class descriptions laid out by stage |  | 3 | 3 / 0 |  |  |
@@ -1907,16 +1441,35 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 6 | 205 | Mage | 4 | class descriptions laid out by stage |  | 6 | 6 / 0 |  |  |
 | 7 | 259 | Secret Class | 4 | class descriptions laid out by stage |  | 3 | 3 / 0 |  |  |
 | 8 | 301 | Class Paths | 1 | class paths | `GameClassRepo` | 7 | 7 / 0 |  |  |
-| 9 | 329 | Datamined Classes (Spoilers!) | 1 | class paths | `GameClassRepo` | 1 | 1 / 0 |  |  |
+| 9 | 329 | Datamined Classes (Spoilers!) | 1 | class paths | `GameClassRepo` | 1 | 1 / 0 | 1 | 0 |
+
+### Fishing
+
+10,126 bytes; last edited 2026-09-28 by BigCoight; linked from 93 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 36 | Efficiency | 1 | fish | `FishPoolRepo` | 13 | 13 / 0 |  |  |
+| 1 | 69 | Drops | 3 | Drops | store: NormalDropTables | 14 | 0 / DropTable/card 13, Skillingbonus 1 |  |  |
+| 2 | 87 | Drops | 3 | Drops |  | 1 | 1 / 0 |  |  |
+| 3 | 102 | Drops | 3 | Drops |  | 1 | 1 / 0 |  |  |
 
 ### King Doot
 
-4,047 bytes; last edited 2025-02-12 by Kiokurashi; linked from 45 articles.
+4,047 bytes; last edited 2025-02-12 by Kiokurashi; linked from 46 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 42 |  | 3 |  | store: NormalDropTables | 11 | 0 / DropTable/coin 1, DropTable/card 1, DropTable 7, DropTable/recipe 1, DropTable/append 1 |  |  |
 | 1 | 56 |  | 1 | NPC dialogue | `NpcRepo` | 17 | 0 / Dialogue/row 17 |  |  |
+
+### Events/Falloween/2023
+
+2,566 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 11 |  | 1 |  | `SlabItemOrderRepo` | 27 | 27 / 0 | 27 | 1 |
 
 ### Forging
 
@@ -1924,29 +1477,42 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 8 |  | 1 | forge upgrades | forge upgrades | 6 | 6 / 0 |  |  |
+| 0 | 8 |  | 1 | forge upgrades | `ForgeUpgradeRepo` | 6 | 6 / 0 |  |  |
 | 1 | 28 | Forge Times | 3 | Forge Times | store: ExtraSourceData | 12 | 0 / Skilling/smithingrow 12 |  |  |
 | 2 | 46 | Forge Cards | 3 | Forge Cards | store: ExtraSourceData | 2 | 0 / Sources/datarow 2 |  |  |
 | 3 | 51 | Oil | 1 | oils | `ItemRepo` | 7 | 7 / 0 | 7 | 0 |
 | 4 | 69 | Forge Bonuses | 4 | Forge Bonuses |  | 0 | 0 / 0 |  |  |
 
-### Multi Meritocracy
+### Weekly Battles
 
-4,273 bytes; last edited 2026-03-24 by Acecow; linked from 5 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 17 | Bonuses | 1 | meritocracy bonuses | meritocracy bonuses | 27 | 27 / 0 |  |  |
-
-### The Clamworks
-
-4,166 bytes; last edited 2026-03-31 by Crimsonfox; linked from 8 articles.
+5,054 bytes; last edited 2026-09-29 by BigCoight; linked from 15 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 23 | Active play effects | 2 | active-play effects |  | 9 | 9 / 0 |  |  |
-| 1 | 78 | Upgrades | 1 | clamworks upgrades | clamworks | 9 | 9 / 0 |  |  |
-| 2 | 112 | Bonuses from the Clamworks | 1 | clamworks upgrades | clamworks | 9 | 9 / 0 |  |  |
+| 0 | 59 | Weekly Bosses | 1 | weekly bosses | `WeeklyBossRepo` | 1 | 1 / 0 |  |  |
+| 1 | 82 | Shop Rewards | 1 | weekly shop | `WeeklyShopRepo` | 13 | 0 / UI/row 13 |  |  |
+| 2 | 97 | Shop Rewards | 1 | weekly shop | `WeeklyShopRepo` | 9 | 9 / 0 |  |  |
+| 3 | 121 | Shop Rewards | 1 | weekly shop | `WeeklyShopRepo` | 4 | 0 / Sources/datarow 4 |  |  |
+
+### Choppin
+
+4,396 bytes; last edited 2026-09-28 by BigCoight; linked from 146 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 21 | Trees | 1 | trees | skilling resource nodes | 6 | 6 / 0 |  |  |
+| 1 | 36 | Trees | 1 | trees | skilling resource nodes | 17 | 0 / Skilling/row 17 |  |  |
+| 2 | 57 | Tools | 3 | Tools |  | 1 | 1 / 0 |  |  |
+| 3 | 71 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+
+### Events/Giftmas/2020
+
+3,718 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 24 |  | 1 |  | `ItemSourceRepo` | 12 | 12 / 0 | 12 | 0 |
+| 1 | 62 |  | 3 |  | store: ExtraSourceData | 13 | 0 / Sources/datarow 13 |  |  |
 
 ### Glimbo's Swap Meet
 
@@ -1954,22 +1520,12 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 5 |  | 1 |  | `UpgradeVaultRepo` | 22 | 22 / 0 | 22 | 0 |
+| 0 | 5 |  | 1 |  | `SlabItemOrderRepo` | 22 | 22 / 0 | 23 | 0 |
 | 1 | 77 | Glimbo Bonuses | 2 | Glimbo bonus sources |  | 3 | 3 / 0 |  |  |
-
-### Orion the Great Horned Owl's Feather Enterprise
-
-3,832 bytes; last edited 2024-10-11 by Rpgmakeracevx; linked from 8 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 7 | Upgrades | 1 | Upgrades | `OrionUpgradeRepo` | 9 | 9 / 0 | 9 | 0 |
-| 1 | 32 | Bonuses of Orion | 1 | Orion bonuses | Orion bonuses | 6 | 6 / 0 |  |  |
-| 2 | 51 | Megafeathers | 1 | megafeathers | megafeathers | 10 | 10 / 0 |  |  |
 
 ### 3D Printer
 
-6,760 bytes; last edited 2025-12-30 by Acecow; linked from 8 articles.
+6,760 bytes; last edited 2025-12-30 by Acecow; linked from 7 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1990,7 +1546,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 8 |  | 1 | event data | events (W3) | 10 | 10 / 0 |  |  |
+| 0 | 8 |  | 1 |  | `SlabItemOrderRepo` | 10 | 10 / 0 | 10 | 0 |
 | 1 | 33 |  | 4 |  |  | 5 | 5 / 0 |  |  |
 | 2 | 46 |  | 3 |  | store: ExtraSourceData | 14 | 0 / Sources/datarow 14 |  |  |
 
@@ -2000,19 +1556,8 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 4 | Upgrade Tab 1 - Bob's Boxes | 1 | Upgrade Tab 1 - Bob's Boxes | `PostOfficeUpgradesRepo` | 12 | 0 / Boxdata 12 | 12 | 0 |
-| 1 | 139 | Upgrade Tab 2 - Charlie's Crates | 1 | Upgrade Tab 2 - Charlie's Crates | `PostOfficeUpgradesRepo` | 12 | 0 / Boxdata 12 | 12 | 0 |
-
-### Catching
-
-3,727 bytes; last edited 2026-09-27 by BigCoight; linked from 118 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 15 | Bugs | 1 | catching nodes | skilling resource nodes | 14 | 0 / Skilling/row 14 |  |  |
-| 1 | 33 | Catching Nets | 3 | Catching Nets |  | 1 | 1 / 0 |  |  |
-| 2 | 47 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 3 | 68 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
+| 0 | 4 | Upgrade Tab 1 - Bob's Boxes | 1 | Upgrade Tab 1 - Bob's Boxes | `PostOfficeBoxUpgradeRepo` | 12 | 0 / Boxdata 12 | 12 | 0 |
+| 1 | 139 | Upgrade Tab 2 - Charlie's Crates | 1 | Upgrade Tab 2 - Charlie's Crates | `PostOfficeBoxUpgradeRepo` | 12 | 0 / Boxdata 12 | 12 | 0 |
 
 ### Game Mechanics
 
@@ -2030,29 +1575,18 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 81 | Kill Caps | 1 | AFK kill caps | kill caps | 23 | 0 / Killcap/row 23 |  |  |
 
-### Mining
-
-3,926 bytes; last edited 2026-09-27 by BigCoight; linked from 102 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 22 | Ores | 1 | skilling resource nodes | skilling resource nodes | 12 | 0 / Skilling/row 12 |  |  |
-| 1 | 38 | Pickaxes | 3 | Pickaxes |  | 1 | 1 / 0 |  |  |
-| 2 | 52 | Mining Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
-| 3 | 71 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
 ### Salt Lick
 
 2,961 bytes; last edited 2025-03-12 by Rpgmakeracevx; linked from 27 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `SaltLickRepo` | 10 | 10 / 0 | 5 | 5 |
+| 0 | 2 |  | 1 |  | `SlabItemOrderRepo` | 10 | 10 / 0 | 10 | 0 |
 | 1 | 27 |  | 3 |  | store: UsedinExtraData | 10 | 0 / Usedin/datarow 10 |  |  |
 
 ### Atom Collider
 
-7,332 bytes; last edited 2026-09-24 by Acecow; linked from 16 articles.
+7,332 bytes; last edited 2026-09-24 by Acecow; linked from 15 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2065,16 +1599,8 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 12 |  | 1 | event data | events (W3) | 10 | 10 / 0 |  |  |
+| 0 | 12 |  | 1 |  | `ItemSourceRepo` | 10 | 10 / 0 | 10 | 1 |
 | 1 | 38 |  | 3 |  | store: ExtraSourceData | 9 | 0 / Sources/datarow 9 |  |  |
-
-### RNG Items (Grey)
-
-3,650 bytes; last edited 2025-03-10 by Kiokurashi; linked from 0 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `DungeonItemRepo` | 19 | 0 / RNGItem 19 | 19 | 0 |
 
 ### Codex
 
@@ -2082,15 +1608,25 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 44 | Family | 1 | family bonuses | family bonuses | 18 | 18 / 0 |  |  |
+| 0 | 44 | Family | 1 | family bonuses | `GameClassRepo` | 18 | 18 / 0 | 14 | 4 |
 
-### Guild Bonuses
+### Events/Anniversary/2026
 
-2,755 bytes; last edited 2025-03-04 by Kiokurashi; linked from 16 articles.
+1,851 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `GuildBonusRepo` | 18 | 0 / Guildbonus 18 | 18 | 0 |
+| 0 | 24 | Dig Locations | 2 | dig locations by date |  | 18 | 18 / 0 |  |  |
+
+### Events/Easter/2022
+
+2,249 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 17 |  | 1 |  | `SlabItemOrderRepo` | 12 | 12 / 0 | 12 | 1 |
+| 1 | 46 |  | 1 |  | `MonsterDropRepo` | 6 | 6 / 0 | 6 | 0 |
+| 2 | 61 |  | 4 |  |  | 2 | 2 / 0 |  |  |
 
 ### Journeyman
 
@@ -2098,7 +1634,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 28 | It's Your Birthday Droptable | 1 | birthday drop table | gift drop tables | 9 | 9 / 0 |  |  |
+| 0 | 28 | It's Your Birthday Droptable | 1 | It's Your Birthday Droptable | `SlabItemOrderRepo` | 9 | 9 / 0 | 10 | 0 |
 | 1 | 56 | It's Your Birthday Droptable | 3 | It's Your Birthday Droptable | store: ExtraSourceData | 9 | 0 / Sources/datarow 9 |  |  |
 
 ### Set Bonuses
@@ -2107,7 +1643,27 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 5 | The Sets | 1 | The Sets | `EquipmentSetRepo` | 18 | 18 / 0 | 18 | 0 |
+| 0 | 5 | The Sets | 1 | The Sets | `SlabItemOrderRepo` | 18 | 18 / 0 | 75 | 0 |
+
+### The Clamworks
+
+3,897 bytes; last edited 2026-09-29 by BigCoight; linked from 7 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 24 | Active play effects | 2 | active-play effects |  | 9 | 9 / 0 |  |  |
+| 1 | 79 | Upgrades | 1 | clamworks upgrades | `ClamworksUpgradeRepo` | 9 | 9 / 0 | 9 | 1 |
+
+### Events/Easter/2021
+
+1,959 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 7 |  | 1 | event data | events (W3) | 1 | 1 / 0 |  |  |
+| 1 | 29 |  | 1 |  | `SlabItemOrderRepo` | 11 | 11 / 0 | 11 | 1 |
+| 2 | 54 |  | 1 |  | `MonsterDropRepo` | 5 | 5 / 0 | 5 | 0 |
+| 3 | 72 |  | 4 |  |  | 2 | 2 / 0 |  |  |
 
 ### Minigames
 
@@ -2123,7 +1679,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### The Gallery
 
-2,442 bytes; last edited 2026-01-21 by NineOfStars; linked from 9 articles.
+2,442 bytes; last edited 2026-01-21 by NineOfStars; linked from 8 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2132,6 +1688,44 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 2 | 36 | Trophies | 1 | gallery trophies and nametags | gallery | 3 | 3 / 0 |  |  |
 | 3 | 54 | Trophies | 1 | gallery trophies and nametags | gallery | 3 | 3 / 0 |  |  |
 | 4 | 75 | Nametags | 1 | gallery trophies and nametags | gallery | 6 | 6 / 0 |  |  |
+
+### Catching
+
+3,462 bytes; last edited 2026-09-28 by BigCoight; linked from 118 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 16 | Bugs | 1 | catching nodes | skilling resource nodes | 14 | 0 / Skilling/row 14 |  |  |
+| 1 | 34 | Catching Nets | 3 | Catching Nets |  | 1 | 1 / 0 |  |  |
+| 2 | 48 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+
+### Events/Valenslimes Day
+
+2,271 bytes; last edited 2026-09-29 by BigCoight; linked from 5 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 4 | Editions | 2 | dig locations by date |  | 4 | 4 / 0 |  |  |
+| 1 | 16 | Editions | 3 | Editions | store: ExtraSourceData | 12 | 0 / Sources/datarow 12 |  |  |
+
+### Events/Easter
+
+1,788 bytes; last edited 2026-09-29 by BigCoight; linked from 17 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 4 | Editions | 2 | dig locations by date |  | 2 | 2 / 0 |  |  |
+| 1 | 12 | Editions | 3 | Editions | store: ExtraSourceData | 13 | 0 / Sources/datarow 13 |  |  |
+
+### Summoning
+
+6,360 bytes; last edited 2026-09-29 by BigCoight; linked from 37 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 59 | Summoning Stones Bosses | 1 | Summoning Stones Bosses | `SummoningUpgradeRepo` | 7 | 7 / 0 | 6 | 1 |
+| 1 | 96 | Familiars | 1 | Familiars | `SummoningUpgradeRepo` | 8 | 8 / 0 | 7 | 0 |
+| 2 | 165 | Summoning Bonuses | 4 | Summoning Bonuses |  | 0 | 0 / 0 |  |  |
 
 ### Automation Arm
 
@@ -2150,8 +1744,29 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 5 | Star Sign | 1 | Star Sign | `StarSignRepo` | 4 | 4 / 0 | 4 | 0 |
 | 1 | 43 | Starting Hats | 1 | starting hats | `ItemRepo` | 4 | 4 / 0 | 4 | 0 |
-| 2 | 64 | Character Slot Unlocks | 1 | character slot unlocks | character slot unlocks | 3 | 3 / 0 |  |  |
-| 3 | 75 | Character Slot Unlocks | 1 | character slot unlocks | character slot unlocks | 3 | 3 / 0 |  |  |
+| 2 | 64 | Character Slot Unlocks | 1 | character slot unlocks | `CharacterSlotRepo` | 3 | 3 / 0 |  |  |
+| 3 | 75 | Character Slot Unlocks | 1 | character slot unlocks | `CharacterSlotRepo` | 3 | 3 / 0 |  |  |
+
+### Events/Summer Break/2021
+
+1,830 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 16 |  | 1 |  | `ItemSourceRepo` | 10 | 10 / 0 | 10 | 0 |
+| 1 | 49 |  | 4 |  |  | 2 | 2 / 0 |  |  |
+| 2 | 59 |  | 4 |  |  | 3 | 3 / 0 |  |  |
+| 3 | 72 |  | 1 |  | `SlabItemOrderRepo` | 4 | 4 / 0 | 4 | 0 |
+
+### Mining
+
+3,665 bytes; last edited 2026-09-28 by BigCoight; linked from 102 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 23 | Ores | 1 | skilling resource nodes | skilling resource nodes | 12 | 0 / Skilling/row 12 |  |  |
+| 1 | 39 | Pickaxes | 3 | Pickaxes |  | 1 | 1 / 0 |  |  |
+| 2 | 53 | Mining Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
 
 ### Talent Book Library
 
@@ -2159,12 +1774,12 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 34 | VIP Bookshelf | 1 | VIP bookshelf | VIP library | 7 | 7 / 0 |  |  |
+| 0 | 34 | VIP Bookshelf | 1 | VIP bookshelf | `TalentLibraryVipRepo` | 7 | 7 / 0 | 7 | 0 |
 | 1 | 60 | VIP Bookshelf | 2 | VIP membership sources from every system |  | 7 | 7 / 0 |  |  |
 
 ### Cards
 
-5,543 bytes; last edited 2026-09-13 by BigCoight; linked from 494 articles.
+5,543 bytes; last edited 2026-09-13 by BigCoight; linked from 493 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2182,9 +1797,18 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 11 | 96 |  | 1 | card set bonuses | `CardSetRepo` | 1 | 0 / Cardset 1 | 1 | 0 |
 | 12 | 102 |  | 1 | card set bonuses | `CardSetRepo` | 1 | 0 / Cardset 1 |  |  |
 
+### Events/Valenslimes Day/2021
+
+1,578 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 6 |  | 1 | event quests | event quests | 2 | 0 / Quest/row 2 |  |  |
+| 1 | 12 |  | 1 |  | `SlabItemOrderRepo` | 11 | 11 / 0 | 9 | 1 |
+
 ### Pets
 
-3,481 bytes; last edited 2026-09-25 by Eleven; linked from 31 articles; in W1's scope.
+3,380 bytes; last edited 2026-09-28 by Eleven; linked from 31 articles; in W1's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2192,23 +1816,31 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 1 | 50 | Food Tiers | 1 | pet food tiers | pet food | 4 | 4 / 0 |  |  |
 | 2 | 65 | Food Tiers | 1 | pet food tiers | pet food | 4 | 4 / 0 |  |  |
 
-### Spelunking
-
-6,945 bytes; last edited 2026-09-06 by BigCoight; linked from 57 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 35 | Cave Nodes | 1 | skilling resource nodes | skilling resource nodes | 6 | 0 / Skilling/row 6 |  |  |
-| 1 | 122 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
-
 ### Twitch Prizes
 
 1,677 bytes; last edited 2025-02-12 by Kiokurashi; linked from 9 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 4 |  | 2 | Twitch prizes |  | 7 | 7 / 0 |  |  |
+| 0 | 4 |  | 1 |  | `ItemSourceRepo` | 7 | 7 / 0 | 5 | 0 |
 | 1 | 26 |  | 3 |  | store: ExtraSourceData | 6 | 0 / Sources/datarow 6 |  |  |
+
+### Bubba the Chonky Seal's Arctic Market of Meats
+
+2,239 bytes; last edited 2026-09-29 by BigCoight; linked from 0 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 21 | Megaflesh | 1 | megaflesh | `BubbaUpgradeRepo` | 12 | 12 / 0 |  |  |
+
+### Research
+
+13,613 bytes; last edited 2026-09-29 by Eleven; linked from 31 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 18 | Observations | 1 | Observations | `ResearchMagnifierRepo` | 3 | 3 / 0 | 3 | 0 |
+| 1 | 39 | The Grid | 1 | The Grid | `ResearchGridBonusRepo` | 9 | 9 / 0 | 8 | 1 |
 
 ### Crystal Monster
 
@@ -2219,13 +1851,33 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 0 | 13 |  | 2 | crystal monster sources from every system |  | 7 | 7 / 0 |  |  |
 | 1 | 31 |  | 2 | crystal monster sources from every system |  | 4 | 4 / 0 |  |  |
 
-### RNG Items (Green)
+### Events/Goldrush/2026
 
-2,309 bytes; last edited 2025-03-10 by Kiokurashi; linked from 0 articles.
+1,771 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `DungeonItemRepo` | 11 | 0 / RNGItem 11 | 11 | 0 |
+| 0 | 27 | Dig Locations | 2 | dig locations by date |  | 11 | 11 / 0 |  |  |
+
+### Events/Valenslimes Day/2026
+
+2,671 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 26 | Dig Locations | 2 | dig locations by date |  | 11 | 11 / 0 |  |  |
+
+### Sailing
+
+9,275 bytes; last edited 2026-09-28 by BigCoight; linked from 49 articles; in done in W2's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 14 | Slot Unlock Costs | 1 | slot unlock costs | the game's formula (a derived table) | 2 | 2 / 0 |  |  |
+| 1 | 26 | Captains | 1 | captains | `CaptainBonusRepo` | 2 | 2 / 0 |  |  |
+| 2 | 46 | Ships | 1 | ship tiers | ship tiers | 1 | 1 / 0 |  |  |
+| 3 | 63 | Chests | 1 | chests | sailing chests | 6 | 6 / 0 |  |  |
+| 4 | 125 | Sailing Bonuses | 4 | Sailing Bonuses |  | 0 | 0 / 0 |  |  |
 
 ### Elemental Sorcerer
 
@@ -2234,6 +1886,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 16 | Breakpoints | 1 | talent points by level | the game's formula (a derived table) | 10 | 10 / 0 |  |  |
+
+### Equinox
+
+1,802 bytes; last edited 2026-09-29 by BigCoight; linked from 16 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 24 | Equinox Bar | 1 | equinox bar requirements | equinox bar | 10 | 10 / 0 |  |  |
 
 ### Secrets
 
@@ -2253,14 +1913,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 11 |  | 1 | enemies that drop the item | `DetDropsRepo` | 10 | 0 / Detdrops 10 |  |  |
-
-### Zenith Market
-
-989 bytes; last edited 2026-03-01 by Crimsonfox; linked from 3 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `ZenithMarketRepo` | 10 | 10 / 0 | 10 | 0 |
 
 ### Crash Box
 
@@ -2285,7 +1937,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 10 |  | 3 |  | store: NormalDropTables | 3 | 0 / DropTable 3 |  |  |
-| 1 | 14 | Items needed to summon | 1 | boss summoning costs | dungeon summoning | 5 | 5 / 0 |  |  |
+| 1 | 14 | Items needed to summon | 1 | Items needed to summon | `SlabItemOrderRepo` | 5 | 5 / 0 | 6 | 0 |
 
 ### Its a Girl Celebration
 
@@ -2295,13 +1947,18 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 9 |  | 1 | enemies that drop the item | `DetDropsRepo` | 8 | 0 / Detdrops 8 | 1 | 7 |
 
-### RNG Items (Blue)
+### Bosses
 
-1,739 bytes; last edited 2025-03-10 by Kiokurashi; linked from 0 articles.
+3,544 bytes; last edited 2026-02-06 by Acecow; linked from 7 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `DungeonItemRepo` | 7 | 0 / RNGItem 7 | 7 | 0 |
+| 0 | 4 |  | 1 |  | `MonsterDropRepo` | 4 | 4 / 0 | 5 | 0 |
+| 1 | 20 |  | 1 |  | `MonsterDropRepo` | 3 | 3 / 0 | 3 | 0 |
+| 2 | 33 |  | 4 |  |  | 2 | 2 / 0 |  |  |
+| 3 | 42 |  | 4 |  |  | 2 | 2 / 0 |  |  |
+| 4 | 53 |  | 4 |  |  | 2 | 2 / 0 |  |  |
+| 5 | 62 |  | 4 |  |  | 2 | 2 / 0 |  |  |
 
 ### Rotting Grandfrogger
 
@@ -2310,7 +1967,29 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 10 |  | 3 |  | store: NormalDropTables | 3 | 0 / DropTable 3 |  |  |
-| 1 | 14 | Items needed to summon | 1 | boss summoning costs | dungeon summoning | 4 | 4 / 0 |  |  |
+| 1 | 14 | Items needed to summon | 1 | Items needed to summon | `SlabItemOrderRepo` | 4 | 4 / 0 | 4 | 0 |
+
+### Bosses/en
+
+1,957 bytes; last edited 2023-03-03 by FuzzyBot; linked from 0 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 2 |  | 1 |  | `MonsterDropRepo` | 3 | 3 / 0 | 4 | 0 |
+| 1 | 14 |  | 1 |  | `MonsterDropRepo` | 3 | 3 / 0 | 3 | 0 |
+| 2 | 26 |  | 4 |  |  | 2 | 2 / 0 |  |  |
+| 3 | 34 |  | 4 |  |  | 2 | 2 / 0 |  |  |
+
+### Bosses/fr
+
+2,466 bytes; last edited 2023-03-03 by Wekhter; linked from 0 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 2 |  | 1 |  | `MonsterDropRepo` | 3 | 3 / 0 | 4 | 0 |
+| 1 | 14 |  | 1 |  | `MonsterDropRepo` | 3 | 3 / 0 | 3 | 0 |
+| 2 | 26 |  | 4 |  |  | 2 | 2 / 0 |  |  |
+| 3 | 34 |  | 4 |  |  | 2 | 2 / 0 |  |  |
 
 ### Containment of the Zrgyios
 
@@ -2319,22 +1998,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 16 | Trap Data | 1 | trap boxes | `TrapBoxRepo` | 6 | 0 / Traps/row 6 |  |  |
-
-### Coral Kid
-
-1,623 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 10 |  | 1 | Coral Kid upgrades | Coral Kid upgrades | 6 | 6 / 0 |  |  |
-
-### Dancing Coral
-
-1,818 bytes; last edited 2026-09-27 by BigCoight; linked from 2 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 19 | Upgrades | 1 | Dancing Coral upgrades | Dancing Coral upgrades | 6 | 6 / 0 |  |  |
 
 ### Forbidden Traps
 
@@ -2351,7 +2014,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 10 |  | 3 |  | store: NormalDropTables | 3 | 0 / DropTable 3 |  |  |
-| 1 | 14 | Items needed to summon | 1 | boss summoning costs | dungeon summoning | 3 | 3 / 0 |  |  |
+| 1 | 14 | Items needed to summon | 1 | Items needed to summon | `SlabItemOrderRepo` | 3 | 3 / 0 | 3 | 0 |
 
 ### Prehistoric Traps
 
@@ -2361,13 +2024,13 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 16 | Trap Data | 1 | trap boxes | `TrapBoxRepo` | 6 | 0 / Traps/row 6 |  |  |
 
-### The Caverns/Underground Overgrowth
+### Spelunking
 
-12,283 bytes; last edited 2026-09-27 by BigCoight; linked from 7 articles; in done in W2's scope.
+6,665 bytes; last edited 2026-09-28 by BigCoight; linked from 54 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 124 | Underground Overgrowth | 1 | Underground Overgrowth | `SummoningBattleRepo` | 6 | 6 / 0 | 6 | 0 |
+| 0 | 36 | Cave Nodes | 1 | skilling resource nodes | skilling resource nodes | 6 | 0 / Skilling/row 6 |  |  |
 
 ### Valve Patented Circle Thingies
 
@@ -2383,7 +2046,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 1 |  | 1 | world crystals | `ItemRepo` | 6 | 6 / 0 | 7 | 0 |
+| 0 | 1 |  | 1 |  | `SlabItemOrderRepo` | 6 | 6 / 0 | 6 | 0 |
 
 ### Silkskin Traps
 
@@ -2409,18 +2072,34 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 13 | Trap Data | 1 | trap boxes | `TrapBoxRepo` | 4 | 0 / Traps/row 4 |  |  |
 
+### Events/Giftmas
+
+774 bytes; last edited 2026-09-29 by BigCoight; linked from 69 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 4 | Editions | 2 | dig locations by date |  | 4 | 4 / 0 |  |  |
+
 ### Farming/Market
 
 3,079 bytes; last edited 2025-05-11 by Butt Toast; linked from 1 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 3 | Day Market | 1 | Day Market | `MarketInfoRepo` | 2 | 2 / 0 | 2 | 0 |
-| 1 | 91 | Day Market | 1 | Day Market | `MarketInfoRepo` | 2 | 2 / 0 | 3 | 0 |
+| 0 | 3 | Day Market | 1 | Day Market | `FarmingMarketUpgradeRepo` | 2 | 2 / 0 | 2 | 0 |
+| 1 | 91 | Day Market | 1 | Day Market | `FarmingMarketUpgradeRepo` | 2 | 2 / 0 | 3 | 0 |
+
+### Game Mechanics Stats
+
+1,434 bytes; last edited 2023-02-09 by TerraSleet; linked from 1 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 4 | Main Stats | 1 | Main Stats | `StatBonusRepo` | 4 | 4 / 0 | 3 | 0 |
 
 ### Masterius
 
-1,450 bytes; last edited 2026-09-27 by BigCoight; linked from 10 articles.
+1,450 bytes; last edited 2026-09-27 by BigCoight; linked from 11 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2442,14 +2121,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 14 | Trap Data | 1 | trap boxes | `TrapBoxRepo` | 4 | 0 / Traps/row 4 |  |  |
 
-### RNG Items (Purple)
-
-1,177 bytes; last edited 2025-03-10 by Kiokurashi; linked from 0 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `DungeonItemRepo` | 4 | 0 / RNGItem 4 | 4 | 0 |
-
 ### Steel Traps
 
 981 bytes; last edited 2026-03-06 by Rpgmakeracevx; linked from 22 articles.
@@ -2464,15 +2135,16 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 24 | Storage Chests | 1 | Storage Chests | `EventShopRepo` | 4 | 4 / 0 | 2 | 2 |
+| 0 | 24 | Storage Chests | 1 | Storage Chests | `EventShopUpgradeRepo` | 4 | 4 / 0 | 2 | 2 |
 
-### The Caverns/Shallow Caverns
+### The Caverns/Glowshroom Tunnels
 
-8,822 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles; in done in W2's scope.
+8,114 bytes; last edited 2026-09-29 by BigCoight; linked from 5 articles; in done in W2's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 87 | Shallow Caverns | 1 | Shallow Caverns | `BellActionRepo` | 4 | 4 / 0 | 4 | 0 |
+| 0 | 58 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
+| 1 | 83 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
 
 ### Valentslime Card
 
@@ -2499,13 +2171,21 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 11 |  | 1 | enemies that drop the item | `DetDropsRepo` | 3 | 0 / Detdrops 3 |  |  |
 
+### Events/Anniversary
+
+638 bytes; last edited 2026-09-29 by BigCoight; linked from 59 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 4 | Editions | 2 | dig locations by date |  | 3 | 3 / 0 |  |  |
+
 ### Experience pearls
 
 562 bytes; last edited 2025-11-05 by Acecow; linked from 0 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 4 |  | 1 | pearls | `ItemRepo` | 3 | 3 / 0 | 3 | 0 |
+| 0 | 4 |  | 1 |  | `SlabItemOrderRepo` | 3 | 3 / 0 | 3 | 0 |
 
 ### Platinum Twine
 
@@ -2523,13 +2203,13 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 9 |  | 1 | NPC dialogue | `NpcRepo` | 2 | 0 / Dialogue/row 2 |  |  |
 
-### RNG Items (Orange)
+### Events/Cropfall
 
-753 bytes; last edited 2025-03-10 by Kiokurashi; linked from 0 articles.
+795 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 2 |  | 1 |  | `DungeonItemRepo` | 2 | 0 / RNGItem 2 | 2 | 0 |
+| 0 | 7 | Editions | 2 | dig locations by date |  | 2 | 2 / 0 |  |  |
 
 ### Basic Bobber
 
@@ -2549,7 +2229,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Dog Bone
 
-334 bytes; last edited 2024-05-27 by BigCoight; linked from 8 articles.
+334 bytes; last edited 2024-05-27 by BigCoight; linked from 5 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2563,9 +2243,17 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 6 |  | 1 | enemies that drop the item | `DetDropsRepo` | 1 | 0 / Detdrops 1 |  |  |
 
+### Events/Goldrush
+
+435 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 4 | Editions | 2 | dig locations by date |  | 1 | 1 / 0 |  |  |
+
 ### Gem Envelope
 
-700 bytes; last edited 2025-11-02 by Yairzzz; linked from 19 articles.
+700 bytes; last edited 2025-11-02 by Yairzzz; linked from 22 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2651,23 +2339,22 @@ Every Cargo table that a row template on an article fills, whatever the table's 
 | Cargo table | Rows stored | Pages storing | Row templates | Articles here | Queried by |
 | --- | ---: | ---: | --- | ---: | --- |
 | `NormalDropTables` | 1392 | 219 | DropTable, DropTable/append, DropTable/card, DropTable/coin, DropTable/recipe, DropTable/talent, Sources/datarow | 224 | DropTable1, DropTable10, DropTable11, DropTable12, DropTable13, DropTable14 … |
+| `ExtraSourceData` | 1211 | 69 | Critters/row, DropTable, DropTable/append, DropTable/card, DropTable/coin, Refinery/row, Skilling/smithingrow, Sources/datarow | 50 | Module:SourcesQuery (82 pages) |
 | `RareDropTables` | 490 | 45 | RareDropTable, RareDropTable/append, RareDropTable/recipe, RareDropTable/talent | 45 | Module:SourcesQuery (82 pages), SuperDropTable1, SuperDropTable2, SuperDropTable3, SuperDropTable4, SuperDropTable5 … |
-| `ExtraSourceData` | 1211 | 63 | Critters/row, DropTable, DropTable/append, DropTable/card, DropTable/coin, Refinery/row, Skilling/smithingrow, Sources/datarow | 43 | Module:SourcesQuery (82 pages) |
 | `AnvilCraft` | 412 | 7 | ForgeSlot | 7 | Data:RecipeDetails, Dilapidated Slush, Module:RecipeDetails/data (2 pages), Module:SourcesQuery (82 pages), Module:Usedin (75 pages), Quest Items … |
 | `Achievements` | 268 | 6 | Achievements/row | 6 | none |
-| `UsedinExtraData` | 581 | 38 | Alchemy/vialsrow, Prayer, Usedin/datarow | 5 | Module:ItemUsedIn (2475 pages), Module:Usedin (75 pages), Template:TypeUsedIn (9 pages), User:Hascat/sandbox/Template:TwoTypeUsedIn |
+| `UsedinExtraData` | 335 | 33 | Prayer, Usedin/datarow | 4 | Module:ItemUsedIn (2272 pages), Module:Usedin (75 pages), Template:TypeUsedIn (9 pages), User:Hascat/sandbox/Template:TwoTypeUsedIn |
 | `PORewards` | 88 | 1 | Orders/rowR | 1 | Module:SourcesQuery (82 pages) |
 | `VendorItems` | 149 | 1 | Vendoritem | 1 | Module:SourcesQuery (82 pages), Template:Fishingaccessory (30 pages), Template:InfoItem (43 pages), Template:InfoStamp (2 pages), Template:ItemInfoboxLayout, User:Kiokurashi/sandbox/archive |
-| `AreaData` | 135 | 1 | AreaSection, Worldtable/row | 1 | Module:Area (334 pages), Module:AreaMapDisplay (338 pages) |
 
 Tables whose rows are drawn by a query, module or DPL: 41, on Bestiary/Table (9), Quest Items (8), Tools (7), Weapons (5), Drop Rate (2), Fishing (2), Tokens (2), 3D Printer (1), Catching (1), Choppin (1), Mining (1), Smithing (1), Stamps (1).
 
 ## Kind 4
 
 - layout table (no wikitable class): 37 tables
-- judged: heading, columns or position: 26 tables
-- judged: every other table on the page: 13 tables
+- judged: heading, columns or position: 25 tables
 - no data rows: 12 tables
+- judged: every other table on the page: 6 tables
 - patch notes: 6,261 tables on 847 articles
 
 ## Not measured

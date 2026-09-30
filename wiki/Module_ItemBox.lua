@@ -351,7 +351,7 @@ function p.render(frame)
         if #depicts > 0 then
             local its = depicts[1]
             group(depicted, 'Card Info', rows_of({
-                { 'Card', '{{ItemDisplay|' .. its.Name .. '|24px}}' },
+                { 'Card', '{{ItemDisplay|' .. its.Name .. '|24}}' },
                 { 'Effect', unmarked(its.Effect) },
                 { 'Category', its.Category },
                 { 'Dropchance', blank(its.DropChance) and ''
