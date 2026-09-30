@@ -13,7 +13,12 @@
 --               Master Classes table, from EnemyData and EnemyDrops
 -- p.drops       Template:EnemyDropTable: every drop, shared tables expanded in
 --               place; on an article, also the NormalDropTables rows
---               Template:MainDrops stored, for the pages that still read them
+--               Template:MainDrops stored, for the pages that still read them.
+--               With table=, a shared table's own rows, for its page
+-- p.sources     a shared table's sources: each monster that rolls it, and each
+--               shared table that rolls it with that table's monsters
+-- p.appendRows  Template:DropTable/append: a shared table's rows at a rate,
+--               for the drop pages not drawn from the data yet
 --
 -- Where the game places a monster on no map, EnemyData holds the wiki's answer;
 -- an EnemyNote on the monster's article (the EnemyNotes table) overrides it.
@@ -111,7 +116,8 @@ local function enemyArgs(one)
     for _, name in ipairs(one.alsoAreas) do also[#also + 1] = name end
     return {
         Id = one.id, Page = text(one.page), PageKey = key(text(one.page)), Name = one.name,
-        TitledBy = text(one.titledBy), Category = text(one.category), World = text(one.world),
+        TitledBy = text(one.titledBy), Skill = text(one.skill), Link = text(one.link), Label = text(one.label),
+        Category = text(one.category), World = text(one.world),
         Area = text(one.area), AreaKey = key(text(one.area)), AlsoAreas = table.concat(also, ';'),
         AlsoFound = text(one.where), PlacedBy = text(one.placedBy),
         Speed = text(one.speed), Respawn = text(one.respawn), Attack = text(one.attack),
@@ -470,6 +476,19 @@ end
 
 function p.drops(frame)
     local args = arguments(frame)
+    -- A shared table's own page: its rows, as a monster rolling it once would see them.
+    if given(args.table) then
+        local out = {
+            '<table class="wikitable mw-collapsible CenterColumn1Image" style="min-width:60%">',
+            '<caption class="nowrap">Droptable for ' .. args.table .. '</caption>',
+            '<tr><th>Icon</th><th>Item</th><th>Quantity</th><th>Chance</th></tr>',
+        }
+        rows(frame, dropsOf(args.table, 'Table'), 1, out, 0, args.table, false)
+        out[#out + 1] = '</table>'
+        if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
+        return frame:preprocess(table.concat(out, '
+'))
+    end
     local title = given(args.enemy) or mw.title.getCurrentTitle().text
     local one = enemy(title)
     if not one then
@@ -483,7 +502,67 @@ function p.drops(frame)
     rows(frame, dropsOf(one.Id, 'Enemy'), 1, out, 0, one.Page, true)
     out[#out + 1] = '</table>'
     if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
-    return frame:preprocess(table.concat(out, '\n'))
+    return frame:preprocess(table.concat(out, '
+'))
+end
+
+--- Everything that rolls a shared table: each monster, at its chance and rolls,
+--- and each shared table that rolls it, with the monsters that roll that one.
+local function rollers(name)
+    local found = {}
+    for _, row in ipairs(mw.ext.cargo.query('EnemyDrops,EnemyData',
+        'EnemyDrops.Source=Source,EnemyDrops.SourceKind=SourceKind,EnemyDrops.Chance=Chance,'
+            .. 'EnemyDrops.Rolls=Rolls,EnemyData.Label=Label,EnemyData.Link=Link',
+        { join = 'EnemyDrops.Source=EnemyData.Id',
+          where = 'EnemyDrops.Kind="SubTable" AND EnemyDrops.SubTable="' .. name .. '"',
+          orderBy = 'EnemyData.Label', limit = 500 })) do
+        found[#found + 1] = decoded(row)
+    end
+    return found
+end
+
+local function sourceName(row)
+    if row.SourceKind == 'Table' then return '[[' .. row.Source .. ']]' end
+    if row.Link and row.Label then return '[[' .. row.Link .. '|' .. row.Label .. ']]' end
+    return row.Label or row.Source
+end
+
+--- Template:DropTable/sources: the sources of a shared table, for its own page.
+function p.sources(frame)
+    local args = arguments(frame)
+    local name = given(args.table) or mw.title.getCurrentTitle().text
+    local out = { '<table class="wikitable sortable mw-collapsible" style="float:right; margin-left:1em;">',
+        '<caption>Sources Using This Table</caption>',
+        '<tr><th>Source</th><th>Rolls</th><th>Chance</th></tr>' }
+    local count = 0
+    for _, row in ipairs(rollers(name)) do
+        count = count + 1
+        out[#out + 1] = string.format('<tr><td>%s</td><td style="text-align:center;">×%s</td><td>%s</td></tr>',
+            sourceName(row), row.Rolls or '1', chance(row.Chance))
+        if row.SourceKind == 'Table' then
+            for _, inner in ipairs(rollers(row.Source)) do
+                if inner.SourceKind ~= 'Table' then
+                    out[#out + 1] = string.format('<tr><td>&nbsp;&nbsp;↳ %s</td><td style="text-align:center;">×%s</td>'
+                        .. '<td>%s</td></tr>', sourceName(inner), inner.Rolls or '1',
+                        chance(positional(tonumber(inner.Chance) * tonumber(row.Chance))))
+                end
+            end
+        end
+    end
+    if count == 0 then out[#out + 1] = '<tr><td colspan="3">No sources.</td></tr>' end
+    out[#out + 1] = '</table>'
+    return frame:preprocess(table.concat(out, '
+'))
+end
+
+--- Template:DropTable/append, on the pages not drawn from the data yet: a shared
+--- table's rows at the chance of reaching it, as DropTable/row drew them.
+function p.appendRows(frame)
+    local args = arguments(frame)
+    local out = {}
+    rows(frame, dropsOf(args.table or '', 'Table'), tonumber(args.rate) or 1, out, 1, args.table or '', false)
+    return frame:preprocess(table.concat(out, '
+'))
 end
 
 return p

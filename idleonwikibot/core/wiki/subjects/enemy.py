@@ -1,7 +1,9 @@
 """``Module:Enemy/data.json``: every fighting monster, its stats, places and drops.
 
-One row per monster the game fights (``afkType`` FIGHTING), keyed by its
-internal id, and the shared drop tables once each:
+One row per monster the game fights (``afkType`` FIGHTING) and per other
+monster that drops anything (skill nodes, colosseum chests), keyed by its
+internal id, and the shared drop tables once each. A monster with no article
+still says where a list of sources links it (``link``, ``label``):
 
 - **Stats** (`EnemyRepo`): attack, health, defence, speed, EXP, respawn; the
   accuracy it takes to hit it 5% and 100% of the time, and its Weakness, both
@@ -45,7 +47,7 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki import drops as drop_rows
-from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.source import CHEST, Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enemy.enemy import Enemy
@@ -74,6 +76,30 @@ FIGHTING = "FIGHTING"
 
 #: What the game names a monster's money drop.
 COIN = "COIN"
+
+
+def _link(source: Source, key: str, page: str | None, skill: str) -> dict[str, str | None]:
+    """Where a list of sources links a monster, and what it calls it.
+
+    Its article where it has one. A skill node has none: it links its skill's
+    Drops section and is labelled with the skill, as the item pages write it
+    (``[[Mining#Drops|Mining Copper]]``, `skill_drops.toml`). A colosseum chest
+    links its colosseum. A monster the game gives no name to is not labelled.
+    """
+    name = source.enemy_name(key)
+    if page:
+        return {"link": page, "label": page}
+    skills = {str(one["afk_type"]): one for one in load("skill_drops")["skill"]}
+    if skill in skills:
+        return {"link": str(skills[skill]["page"]), "label": f"{skills[skill]['label']} {name}"}
+    chest = CHEST.match(key)
+    if chest is not None:
+        names = [str(one) for one in load("colosseums")["names"]]
+        at = int(chest.group(1)) - 1
+        return {"link": f"Colosseum/{names[at]}" if 0 <= at < len(names) else None, "label": name}
+    if name == key:
+        return {"link": None, "label": None}
+    return {"link": None, "label": name}
 
 
 def _places() -> dict[str, dict[str, str]]:
@@ -297,10 +323,13 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
     """Every fighting monster's row, and the shared tables' rows by table."""
     rules_repo = source.repo(EnemyRulesRepo)
     rules = rules_repo.rules()
+    # Every monster that fights, and every other one that drops anything (skill
+    # nodes, colosseum chests): the shared tables' sources are all of them.
     fought = [
         enemy for enemy in source.repo(EnemyRepo).as_list
         if enemy.details is not None and (
             str(enemy.details.afk_type) == FIGHTING or str(enemy.internal_name) in _titles()
+            or any(float(one.chance) > 0 for one in (enemy.drops.drops if enemy.drops else []))
         )
     ]
     pages = _pages(source, fought)
@@ -351,6 +380,8 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             "name": source.enemy_name(key) if title is None or title[1] == "game" else title[0],
             "page": title[0] if title else None,
             "titledBy": title[1] if title else None,
+            "skill": str(details.afk_type),
+            **_link(source, key, title[0] if title else None, str(details.afk_type)),
             "category": str(card.category) if card is not None else None,
             "world": world or placed.get("world"),
             "area": places[0] if places else placed.get("area"),
@@ -372,7 +403,8 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             "prev": page_of(walk.prev, "prev") if walk is not None else None,
             "next": page_of(walk.next, "next") if walk is not None else None,
             "drops": _drops(enemy.drops.drops if enemy.drops else [], source) + code.get(key, []),
-            "classDrops": class_drops(enemy, source),
+            # A kill: skill nodes and chests are not killed.
+            "classDrops": class_drops(enemy, source) if str(details.afk_type) == FIGHTING else [],
         }
         if rules is not None and walk is not None and walk.has_crystal and crystal_id:
             rule = rules.crystal

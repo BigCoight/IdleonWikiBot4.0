@@ -25,6 +25,9 @@ apostrophes, for matching.
  |PageKey=String
  |Name=String
  |TitledBy=String
+ |Skill=String
+ |Link=String
+ |Label=String
  |Category=String
  |World=String
  |Area=String
@@ -65,6 +68,9 @@ apostrophes, for matching.
  |PageKey={{{PageKey|}}}
  |Name={{{Name|}}}
  |TitledBy={{{TitledBy|}}}
+ |Skill={{{Skill|}}}
+ |Link={{{Link|}}}
+ |Label={{{Label|}}}
  |Category={{{Category|}}}
  |World={{{World|}}}
  |Area={{{Area|}}}

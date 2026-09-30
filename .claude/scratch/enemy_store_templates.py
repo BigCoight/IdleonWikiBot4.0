@@ -12,7 +12,7 @@ import pathlib
 
 WIKI = pathlib.Path("wiki")
 
-ENEMY = ["Id", "Page", "PageKey", "Name", "TitledBy", "Category", "World", "Area", "AreaKey", "AlsoAreas",
+ENEMY = ["Id", "Page", "PageKey", "Name", "TitledBy", "Skill", "Link", "Label", "Category", "World", "Area", "AreaKey", "AlsoAreas",
          "AlsoFound", "PlacedBy", "Speed", "Respawn", "Attack", "Health", "Defence", "Exp", "Accuracy5",
          "Accuracy100", "Defence0", "Scaled", "Coins", "Weakness", "CardItem", "CardName", "CardEffect",
          "CardChance", "Prev", "Next", "CrystalId", "CrystalPage", "CrystalAttack", "CrystalHealth",
