@@ -13,6 +13,7 @@ import pytest
 from idleonwikibot.repos.dungeons.frog_cauldron_stage_repo import FrogCauldronStageRepo
 from idleonwikibot.repos.dungeons.frog_chop_summon_repo import FrogChopSummonRepo
 from idleonwikibot.repos.dungeons.frog_part_repo import FrogPartRepo
+from idleonwikibot.repos.misc.colosseum_chest_repo import ColosseumChestRepo
 from idleonwikibot.repos.misc.companion_food_repo import CompanionFoodRepo
 from idleonwikibot.repos.misc.master_class_task_repo import MasterClassTaskRepo
 from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
@@ -175,3 +176,14 @@ def test_post_office_boxes_at_their_cap_run_the_games_rule(v122: Version) -> Non
     # The wiki's row: +400 Base Damage, +8.478 % Fight AFK Gain, +6 % Crit Chance.
     assert (civil.most_boxes, [round(one, 3) for one in civil.at_most]) == (400, [400, 8.478, 6])
     assert caps.require("Myriad Crate").most_boxes == 100_000
+
+
+def test_colosseum_chests_need_the_scores_the_game_compares(v122: Version) -> None:
+    chests = ColosseumChestRepo.load(v122)
+    molten = sorted(one.score for one in chests.as_list if one.colosseum == "Molten")
+    # The wiki's Point Thresholds for Molten: 0, 800K, 3M, 7M, 25.6M, 28M, 48M, 63M.
+    assert molten == [0, 8e5, 3e6, 7e6, 2.56e7, 2.8e7, 4.8e7, 6.3e7]
+    # The gold chests are spawned in a callback after the last wave; they are
+    # read all the same.
+    assert chests.require("Dewdrop:ChestC:2").score == 450_000
+    assert len(chests.as_list) == 48

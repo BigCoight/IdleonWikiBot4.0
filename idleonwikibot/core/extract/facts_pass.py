@@ -22,6 +22,7 @@ from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.core.extract.class_drops import CLASS_DROPS
 from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
+from idleonwikibot.core.extract.colosseum_chests import COLOSSEUM_CHESTS
 from idleonwikibot.core.extract.companion_food import COMPANION_FOOD
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
@@ -136,6 +137,7 @@ FACTS: tuple[Fact, ...] = (
     PET_ARENA_RULES,
     BUTTON_BONUSES,
     POST_OFFICE_REWARDS,
+    COLOSSEUM_CHESTS,
 )
 
 

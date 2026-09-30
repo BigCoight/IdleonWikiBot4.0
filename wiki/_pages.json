@@ -36,6 +36,10 @@
   "title": "Data:Clamworks Notes"
  },
  {
+  "file": "Data_Colosseum_Notes.wiki",
+  "title": "Data:Colosseum Notes"
+ },
+ {
   "file": "Data_Companion_notes.wiki",
   "title": "Data:Companion notes"
  },
@@ -302,6 +306,10 @@
  {
   "file": "Module_Clamworks.lua",
   "title": "Module:Clamworks"
+ },
+ {
+  "file": "Module_Colosseum.lua",
+  "title": "Module:Colosseum"
  },
  {
   "file": "Module_Companion.lua",
