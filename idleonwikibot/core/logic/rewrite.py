@@ -46,7 +46,6 @@ from idleonwikibot.core.logic.rewrite_base import (
 from idleonwikibot.core.logic.rewrite_expressions import Expressions
 from idleonwikibot.core.logic.rewrite_statements import Statements
 
-
 #: Where a node being rewritten stands: see :meth:`Rewriter.rewrite`.
 Position = Literal["value", "statement", "returned"]
 

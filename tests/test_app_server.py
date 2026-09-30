@@ -28,6 +28,15 @@ from idleonwikibot.core.store.entry import Artefact, VersionEntry
 MANIFEST = {"version": "1.19", "sections": [{"name": "S", "status": "extracted", "entries": 1}]}
 RULES = {"Fn.R": {"formula": "return 1", "calls": [], "state": [], "params": []}}
 DATA = {"Cat/Repo": {"k": {"field": 1}}}
+HANDLERS = {
+    "ActorEvents_548.init": {
+        "formula": "this._GenINFO[102].push(len(CustomLists.ChipDesc))",
+        "calls": [],
+        "state": [],
+        "tables": ["ChipDesc"],
+        "params": [],
+    }
+}
 
 
 @pytest.fixture
@@ -42,7 +51,13 @@ def running_server(tmp_path: Path) -> Iterator[str]:
         sha256="aa", captured="2026-08-25 00:00:00", directory="1.19", label="1.19"
     ))
 
-    server = ArchiveServer(("127.0.0.1", 0), Handler, archive)
+    exported = tmp_path / "exported"
+    (exported / "1.19" / "logic").mkdir(parents=True)
+    (exported / "1.19" / "logic" / "_handlers.json").write_text(
+        json.dumps(HANDLERS), encoding="utf-8"
+    )
+
+    server = ArchiveServer(("127.0.0.1", 0), Handler, archive, exported_root=exported)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -64,6 +79,27 @@ def test_the_rules_api_returns_what_the_view_built(running_server: str) -> None:
         payload = json.loads(response.read())
     assert payload["detailed"] is True
     assert [r["name"] for r in payload["rules"]] == ["Fn.R"]
+
+
+def test_the_handlers_page_and_api_serve_the_exported_handlers(running_server: str) -> None:
+    # Handlers are read from the export, not the archive: they are re-derived
+    # from the archived bundle rather than archived themselves.
+    with urlopen(f"{running_server}/handlers") as response:
+        page = response.read().decode("utf-8")
+    assert "Handlers -- 1.19" in page
+    with urlopen(f"{running_server}/api/handlers/1.19") as response:
+        payload = json.loads(response.read())
+    [row] = payload["rules"]
+    assert (row["name"], row["function"], row["tables"]) == (
+        "ActorEvents_548.init",
+        "ActorEvents_548",
+        ["ChipDesc"],
+    )
+
+
+def test_a_capture_with_no_handlers_written_answers_with_none(running_server: str) -> None:
+    with urlopen(f"{running_server}/api/handlers/9.9") as response:
+        assert json.loads(response.read())["rules"] == []
 
 
 def test_the_data_api_proxies_the_archived_json_unchanged(running_server: str) -> None:

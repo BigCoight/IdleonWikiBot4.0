@@ -1206,6 +1206,12 @@ class TestAStatementTheCompilerFoldedIntoAnExpression:
             "if t < 1:\n    s.x = 0\n    s.y = 1\n    if s.z > 2:\n        q.w = 1"
         )
 
+    def test_a_leading_comma_list_whose_test_folds_statements_unfolds(self) -> None:
+        # `ActorEvents_498.init` starts its dungeon timers inside a condition.
+        assert rewrite_body(b"if(q.a=1,0<q.b&&(c.go(1),q.c>2))q.w=1;") == (
+            "q.a = 1\nif q.b > 0:\n    c.go(1)\n    if q.c > 2:\n        q.w = 1"
+        )
+
     def test_an_assignment_that_runs_first_is_lifted(self) -> None:
         # `_event_Quests`: the `108` in front reads nothing `s` could change.
         assert rewrite_body(b"if(108+(s=o++)<=109||q.x)q.w=1;") == (
@@ -1226,6 +1232,13 @@ class TestAStatementTheCompilerFoldedIntoAnExpression:
         assert rewrite_body(
             b"var r=this;c.runLater(700,function(o){r.actor.growTo(2)},this.actor);"
         ) == "c.runLater(700, this.actor):\n    this.actor.growTo(2)"
+
+    def test_a_loop_capture_is_a_block_with_its_captured_values(self) -> None:
+        # `_event_Boss0Death`: the outer function is called at once with the
+        # loop's values and returns the callback that runs later.
+        assert rewrite_body(
+            b"c.runLater(850,function(o){return function(n){q.x=o[0]}}(s),this.actor);"
+        ) == "c.runLater(850, this.actor) with o = s:\n    q.x = o[0]"
 
     def test_a_callback_parameter_is_not_the_temporary_of_the_same_letter(self) -> None:
         body = rewrite_body(b"var o=q.x;c.runLater(9,function(o){o.stop()});q.y=o;")

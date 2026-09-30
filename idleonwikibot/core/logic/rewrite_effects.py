@@ -50,18 +50,22 @@ class Effects(NodeRenderer):
             ),
             None,
         )
-        if at is None or at == 0 and len(operands) == 1:
+        if at is None:
             return None
         *effects, test = _unwrap(operands[at]).named_children
+        rest = [*_and_operands(test), *operands[at + 1 :]]
+        inner = self._unfolded_if(rest, body)
+        if inner is None:
+            # A lone leading comma list whose test folds nothing is the
+            # ordinary lifted condition, which `_condition` already prints.
+            if at == 0 and len(operands) == 1:
+                return None
+            inner = f"if {self._joined(rest)}:\n{body}"
         lines = [
             rendered
             for rendered in (self._statement(one) for one in effects)
             if rendered
         ]
-        rest = [*_and_operands(test), *operands[at + 1 :]]
-        inner = self._unfolded_if(rest, body)
-        if inner is None:
-            inner = f"if {self._joined(rest)}:\n{body}"
         lines.append(inner)
         joined = "\n".join(lines)
         if at == 0:
@@ -164,7 +168,9 @@ class Effects(NodeRenderer):
         if arguments is None:
             return None
         functions = [
-            one for one in arguments.named_children if _unwrap(one).type in _FUNCTIONS
+            one
+            for one in arguments.named_children
+            if _unwrap(one).type in _FUNCTIONS or _captured(one) is not None
         ]
         if not functions:
             return None
@@ -178,6 +184,18 @@ class Effects(NodeRenderer):
         out = []
         for one in functions:
             function = _unwrap(one)
+            bound = ""
+            captured = _captured(one)
+            if captured is not None:
+                # Haxe's loop capture: the outer function is called at once
+                # with the loop's values, and returns the callback. The
+                # callback runs later, with those values as they were then.
+                outer, function = captured
+                names = _parameters(_unwrap(self._field(outer, "function") or outer), self.text)
+                values = self._field(outer, "arguments")
+                shown = [self._node(v) for v in values.named_children] if values else []
+                pairs = [f"{name} = {value}" for name, value in zip(names, shown, strict=False)]
+                bound = f" with {', '.join(pairs)}" if pairs else ""
             body = self._field(function, "body")
             if body is None:
                 continue
@@ -191,7 +209,7 @@ class Effects(NodeRenderer):
                 for name in _parameters(function, self.text)
                 if _reads(body, name, self.text)
             ]
-            suffix = f" given {', '.join(given)}" if given else ""
+            suffix = bound + (f" given {', '.join(given)}" if given else "")
             out.append(f"{header}{suffix}:\n{_indent(rendered or 'pass')}")
         return "\n".join(out)
 
@@ -334,3 +352,26 @@ _EVALUATED_FIRST = {
 
 #: What reads nothing when evaluated.
 _LITERALS = frozenset({"number", "string", "true", "false", "null"})
+
+
+def _captured(node: Node) -> tuple[Node, Node] | None:
+    """`(function(e){ return function(n){...} })(r)` as the call and the callback.
+
+    None for anything else. The outer function must do nothing but return the
+    inner one, so printing the inner one's body with the outer's bindings is
+    the whole of what runs.
+    """
+    call = _unwrap(node)
+    if call.type != "call_expression":
+        return None
+    outer = call.child_by_field_name("function")
+    if outer is None or _unwrap(outer).type not in _FUNCTIONS:
+        return None
+    body = _unwrap(outer).child_by_field_name("body")
+    if body is None or body.type != "statement_block" or body.named_child_count != 1:
+        return None
+    returned = body.named_children[0]
+    if returned.type != "return_statement" or returned.named_child_count != 1:
+        return None
+    inner = _unwrap(returned.named_children[0])
+    return (call, inner) if inner.type in _FUNCTIONS else None

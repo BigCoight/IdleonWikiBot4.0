@@ -374,6 +374,16 @@ class Statements(Returns):
                 value = _unwrap(right)
             plain = all(place is not None and _plain_place(place) for place in places)
             lifted = self._lift_first(value) if plain else ""
+            if plain and len(places) > 1 and value.type == "update_expression":
+                # `this._DN5 = i = t++` steps `t` once: the innermost place
+                # takes the step and each outer one copies the place inside it,
+                # so the counted-loop pass sees `i = t++` as the loop's own.
+                shown = [self._target(place) for place in places if place is not None]
+                copies = [
+                    f"{outer} = {inner}"
+                    for outer, inner in reversed(list(zip(shown, shown[1:], strict=False)))
+                ]
+                return "\n".join([f"{lifted}{shown[-1]} = {self._node(value)}", *copies])
             return lifted + self._assignment_text(node)
         if node.type == "augmented_assignment_expression":
             return self._augmented_text(node)
