@@ -31,10 +31,11 @@ name is an item's has no article (the item holds the title), nor does a boss
 difficulty past the first (the bosses are drawn elsewhere); nor a second
 monster sharing a title, where the one in the card order keeps it.
 
-**A monster the game places on no map has no area here.** Minibosses, the
-Rift's monsters and the event monsters are spawned by their maps' own scripts,
-which no table records; the article keeps the wiki's area and world as
-parameters of its infobox.
+**A monster the game places on no map takes the wiki's place for it.**
+Minibosses, the Rift's and the Caverns' monsters and the event monsters are
+spawned by their maps' own scripts, which no table records. Their area and
+world, and the article's own words for where they appear, are the wiki's
+answers, recorded in `enemy_pages.toml` and marked ``placedBy: wiki``.
 """
 
 from __future__ import annotations
@@ -73,6 +74,12 @@ FIGHTING = "FIGHTING"
 
 #: What the game names a monster's money drop.
 COIN = "COIN"
+
+
+def _places() -> dict[str, dict[str, str]]:
+    """``enemy_pages.toml``: where the wiki places a monster the game places on no map."""
+    return {str(one["monster"]): {k: str(v) for k, v in one.items() if k != "monster"}
+            for one in load("enemy_pages").get("place", [])}
 
 
 def _titles() -> dict[str, str]:
@@ -299,6 +306,7 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
     ]
     pages = _pages(source, fought)
     areas = _areas(source)
+    wiki_places = _places()
     cards = {str(card.monster): card for _, card in source.repo(CardRepo).items()}
     by_set = crystals()
     code = _code_drops(rules, source)
@@ -326,6 +334,12 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
         card = cards.get(key)
         crystal_id = by_set.get(str(card.category)) if card is not None else None
         places = areas.get(key, [])
+        placed = wiki_places.get(key, {})
+        world = (
+            str(enemy.map_data.world) if enemy.map_data is not None
+            else _world_of_crystal(key if key.startswith(rules.crystal.prefix) else crystal_id, rules)
+            if rules is not None else None
+        )
         coins = _coins(enemy)
         attack = float(details.damages[0]) if details.damages else 0.0
         scaled = (
@@ -339,12 +353,11 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             "page": title[0] if title else None,
             "titledBy": title[1] if title else None,
             "category": str(card.category) if card is not None else None,
-            "world": (
-                str(enemy.map_data.world) if enemy.map_data is not None
-                else _world_of_crystal(key if scaled == "crystal" else crystal_id, rules)
-            ),
-            "area": places[0] if places else None,
+            "world": world or placed.get("world"),
+            "area": places[0] if places else placed.get("area"),
             "alsoAreas": places[1:],
+            "where": placed.get("where"),
+            "placedBy": "wiki" if placed and not places and (placed.get("area") or not world) else "game",
             "speed": float(details.move_speed),
             "respawn": float(details.respawn_time),
             **_stats(attack, float(details.monster_hp_total), float(details.defence),

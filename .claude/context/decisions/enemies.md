@@ -184,3 +184,18 @@ give.
    `notes=` text goes under `{{EnemyInfobox}}` word for word. No
    `{{EnemyNote}}` and no `EnemyNotes` table; `Template:EnemyNote`, already
    created, is listed for the maintainer to delete.
+
+## Where the game places nothing
+
+**The wiki's answer is published centrally and can be overridden on the page.**
+For the monsters the game places on no map, `enemy_pages.toml` records the
+wiki's area, world and own words for where they appear (from the articles'
+`{{InfoEnemy}}`), and `EnemyData` carries them marked `placedBy: wiki`, so
+`Module:Area` lists them. An editor overrides any of the three on the
+monster's article with `{{EnemyNote|area=|world=|where=}}`, which stores into
+`EnemyNotes`; the infobox and `Module:Area` take the note's value first. A
+game value is not overridden. Prose stays plain wikitext on the page.
+
+`Module:Area` lists a monster under its main area only, so the area pages keep
+today's lists. Area and page names are matched on key columns with the
+apostrophes removed.
