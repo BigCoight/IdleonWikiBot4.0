@@ -1,0 +1,330 @@
+"""Running one of the game's own rules over inputs a caller names.
+
+A table the game derives by formula -- the Equinox bar's fill requirement, a
+Divinity offering's cost -- is in no data section. The facts pass stores the
+expression the game returns for it, as the bundle writes it
+(:mod:`core.extract.rule_expressions`), and a repository runs that expression
+here. **The formula is therefore never restated in Python**: a patch that
+changes a constant or a term changes the stored text, which the patch report
+shows, and the values follow.
+
+**Every term the expression reads is named, and a name is what a caller
+binds.** The minifier renames receivers and locals on every build -- the same
+call is ``m._customBlock_Companions(162)`` in one and ``x._customBlock_Companions
+(162)`` in the next -- so a term is named without them:
+
+- ``a.engine.getGameAttribute("Dream")`` and ``a.engine.gameAttributes.h.Dream``
+  are ``Dream``, and ``Dream[2]`` is element 2 of it;
+- ``m._customBlock_Companions(162)`` is ``Companions(162)``, and a callable bound
+  to ``Companions(...)`` answers every call of that block (a block and a game
+  attribute can share a name: ``Divinity`` is both);
+- ``u.getServerVarLoad("DivCostAfter3")`` is ``server.DivCostAfter3``;
+- ``c.randomFloat()`` is ``random.randomFloat()``;
+- ``this._DN1`` stays ``this._DN1``;
+- ``c.asNumber(x)``, ``h.string(x)`` and ``n.__cast(x, T)`` are named as ``x``.
+
+**A term nobody bound is refused, never read as zero.** A rule that reads the
+player's state has that state bound by the repository that runs it, with the
+value it stands for said there; a term the caller did not foresee raises
+:class:`RuleRefused`, which the repository records as a problem.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable, Mapping, Sequence
+from functools import cache
+from typing import Any
+
+from tree_sitter import Node, Tree
+
+from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.extract.evaluate import (
+    Evaluator,
+    js_truthy,
+    parse_number,
+    unescape,
+)
+from idleonwikibot.core.extract.locate import parse
+
+
+class RuleRefused(ValueError):
+    """A rule read a term nobody bound, or a construct the evaluator cannot run."""
+
+
+def _round(value: float) -> float:
+    """JavaScript's ``Math.round``: half up, ``-2.5`` to ``-2``."""
+    return float(math.floor(value + 0.5))
+
+
+def _log(value: float) -> float:
+    return math.log(value) if value > 0 else float("-inf")
+
+
+#: The ``Math`` functions a rule may call, as JavaScript defines them.
+MATH: dict[str, Callable[..., float]] = {
+    "pow": lambda base, exponent: float(base) ** float(exponent),
+    "floor": lambda value: float(math.floor(value)),
+    "ceil": lambda value: float(math.ceil(value)),
+    "round": _round,
+    "max": lambda *values: float(max(values)),
+    "min": lambda *values: float(min(values)),
+    "log": _log,
+    "sqrt": lambda value: math.sqrt(value),
+    "abs": lambda value: abs(value),
+}
+
+#: Engine calls that convert their one argument and are otherwise transparent.
+CONVERSIONS: dict[str, Callable[[Any], Any]] = {
+    "asNumber": lambda value: float(value),
+    "string": lambda value: value if isinstance(value, str) else _number_text(value),
+}
+
+#: Engine calls whose receiver is a game attribute's name.
+ATTRIBUTE_CALLS = ("getGameAttribute",)
+
+#: The engine call that reads a server variable.
+SERVER_CALL = "getServerVarLoad"
+
+#: The engine's random draws. Named ``random.<method>(<arguments>)`` whatever
+#: the receiver, so a caller binds the draw a table is taken at.
+RANDOM_CALLS = ("randomFloat", "randomInt", "randomFloatBetween")
+
+#: The prefix of the game's logic blocks.
+BLOCK = "_customBlock_"
+
+#: What follows a block's name where one binding answers every call of it.
+FAMILY = "(...)"
+
+
+def _number_text(value: Any) -> str:
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def _text(node: Node) -> str:
+    raw = node.text
+    return raw.decode("utf-8", "replace") if raw is not None else ""
+
+
+def _unquoted(node: Node) -> str | None:
+    """The value of a string literal, or None."""
+    if node.type != "string":
+        return None
+    return unescape(_text(node)[1:-1])
+
+
+def term_name(node: Node) -> str | None:
+    """The minifier-proof name of the term ``node`` reads, or None.
+
+    None where the node is not a term at all -- arithmetic, a literal -- or
+    names something through a local the rule did not declare as an input.
+    """
+    if node.type == "parenthesized_expression" and node.named_children:
+        return term_name(node.named_children[0])
+    if node.type in {"identifier", "this"}:
+        return _text(node)
+    if node.type == "member_expression":
+        return _member_name(node)
+    if node.type == "subscript_expression":
+        target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
+        if target is None or index is None:
+            return None
+        owner = term_name(target)
+        return f"{owner}[{_argument(index)}]" if owner is not None else None
+    if node.type == "call_expression":
+        return _call_name(node)
+    return None
+
+
+def _member_name(node: Node) -> str | None:
+    target, prop = node.child_by_field_name("object"), node.child_by_field_name("property")
+    if target is None or prop is None:
+        return None
+    name = _text(prop)
+    # `a.engine.gameAttributes.h.Dream` is the attribute `Dream`.
+    if target.type == "member_expression" and _text(target).endswith("gameAttributes.h"):
+        return name
+    if target.type == "this":
+        return f"this.{name}"
+    owner = term_name(target)
+    return f"{owner}.{name}" if owner is not None else None
+
+
+def _call_name(node: Node) -> str | None:
+    callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+    if callee is None or arguments is None or callee.type != "member_expression":
+        return None
+    method = _text(callee.child_by_field_name("property") or callee)
+    args = arguments.named_children
+    if method in CONVERSIONS or method == "__cast":
+        return term_name(args[0]) if args else None
+    if method in ATTRIBUTE_CALLS and len(args) == 1:
+        return _unquoted(args[0])
+    if method == SERVER_CALL and len(args) == 1:
+        found = _unquoted(args[0])
+        return f"server.{found}" if found is not None else None
+    listed = ",".join(_argument(one) for one in args)
+    if method in RANDOM_CALLS:
+        return f"random.{method}({listed})"
+    if method.startswith(BLOCK):
+        return f"{method[len(BLOCK):]}({listed})"
+    receiver = callee.child_by_field_name("object")
+    owner = term_name(receiver) if receiver is not None else None
+    return f"{owner}.{method}({listed})" if owner is not None else None
+
+
+def _argument(node: Node) -> str:
+    """One argument or index as a name writes it: literals as the game wrote them."""
+    if node.type == "number":
+        return _number_text(parse_number(_text(node)))
+    if node.type == "binary_expression" and _text(node).startswith("0|"):
+        right = node.child_by_field_name("right")
+        if right is not None:
+            return _argument(right)
+    named = term_name(node)
+    return named if named is not None else _text(node)
+
+
+class RuleRunner(Evaluator):
+    """The data evaluator, with every term looked up in the caller's bindings.
+
+    Args:
+        bindings: Values by term name (see :func:`term_name`). A callable bound
+            to ``<block>(...)`` (``Companions(...)``) answers every call of that
+            block, with the call's arguments.
+    """
+
+    def __init__(self, bindings: Mapping[str, Any]) -> None:
+        super().__init__(scope=dict(bindings))
+        #: The bindings, and every local the expression assigns as it runs.
+        self.bindings = self.scope
+
+    def _bound(self, node: Node) -> tuple[bool, Any]:
+        name = term_name(node)
+        if name is not None and name in self.bindings:
+            return True, self.bindings[name]
+        return False, None
+
+    def _eval_binary_expression(self, node: Node) -> Any:
+        """As the data evaluator, with ``&&`` and ``||`` short-circuiting.
+
+        A rule guards an assignment with them --
+        ``2<n&&(s=s*Math.pow(1.4,n-2))`` -- and evaluating the right side
+        regardless applies the guarded step to every row.
+        """
+        operator = _text(self._field(node, "operator"))
+        if operator not in {"&&", "||"}:
+            return super()._eval_binary_expression(node)
+        left = self.evaluate(self._field(node, "left"))
+        if js_truthy(left) == (operator == "||"):
+            return left
+        return self.evaluate(self._field(node, "right"))
+
+    def _eval_identifier(self, node: Node) -> Any:
+        found, value = self._bound(node)
+        if found:
+            return value
+        raise RuleRefused(f"`{_text(node)}` is not bound")
+
+    def _eval_member_expression(self, node: Node) -> Any:
+        found, value = self._bound(node)
+        if found:
+            return value
+        prop = node.child_by_field_name("property")
+        target = node.child_by_field_name("object")
+        if prop is not None and target is not None and _text(prop) == "length":
+            return len(self.evaluate(target))
+        if target is not None and term_name(target) is not None:
+            return super()._eval_member_expression(node)
+        raise RuleRefused(f"`{_text(node)[:80]}` is not bound")
+
+    def _eval_subscript_expression(self, node: Node) -> Any:
+        found, value = self._bound(node)
+        if found:
+            return value
+        return super()._eval_subscript_expression(node)
+
+    def _eval_call_expression(self, node: Node) -> Any:
+        found, value = self._bound(node)
+        if found:
+            return value
+        callee = self._field(node, "function")
+        arguments = [self.evaluate(one) for one in self._field(node, "arguments").named_children]
+        if callee.type != "member_expression":
+            raise RuleRefused(f"`{_text(node)[:80]}` calls no method")
+        method = _text(self._field(callee, "property"))
+        receiver = _text(self._field(callee, "object"))
+        if receiver == "Math" and method in MATH:
+            return MATH[method](*arguments)
+        if method in CONVERSIONS:
+            return CONVERSIONS[method](arguments[0])
+        if method == "__cast":
+            return arguments[0]
+        if method == "replace" and len(arguments) == 3:
+            # The engine's `StringTools.replace(text, old, new)`: every occurrence.
+            return str(arguments[0]).replace(str(arguments[1]), str(arguments[2]))
+        if method.startswith(BLOCK):
+            family = self.bindings.get(f"{method[len(BLOCK):]}{FAMILY}")
+            if callable(family):
+                return family(*arguments)
+            raise RuleRefused(f"`{term_name(node)}` is not bound")
+        target = self.evaluate(self._field(callee, "object"))
+        if isinstance(target, str):
+            if method == "indexOf":
+                return target.find(str(arguments[0]))
+            if method == "substring":
+                return target[int(arguments[0]) : int(arguments[1]) if len(arguments) > 1 else None]
+            return self._invoke(node, target, method, arguments)
+        raise RuleRefused(f"`{term_name(node) or _text(node)[:80]}` is not bound")
+
+
+@cache
+def _parsed(expression: str) -> tuple[Tree, Node]:
+    """The expression's syntax node, kept with the tree that owns it."""
+    tree = parse(f"({expression});".encode())
+    statement = tree.root_node.named_children[0]
+    return tree, statement.named_children[0]
+
+
+@cache
+def _parsed_statements(statements: tuple[str, ...]) -> tuple[Tree, Node]:
+    """The statements as one block, kept with the tree that owns it."""
+    tree = parse(("{" + "\n".join(statements) + "}").encode())
+    return tree, tree.root_node.named_children[0]
+
+
+def run_rule(
+    expression: str,
+    inputs: Sequence[str] = (),
+    arguments: Sequence[Any] = (),
+    bindings: Mapping[str, Any] | None = None,
+    statements: Sequence[str] = (),
+) -> Any:
+    """What ``expression`` returns, with its inputs and terms bound.
+
+    Args:
+        expression: A rule's return expression, as the facts pass stored it.
+        inputs: The rule's parameter names, as the facts pass stored them.
+        arguments: A value per input, in order. Fewer arguments than inputs
+            leaves the rest unbound, so a rule that reads one refuses.
+        bindings: Every other term the rule reads, by :func:`term_name`.
+        statements: Declarations and assignments to run first, as the facts
+            pass stored them -- where the return reads a local they declare.
+
+    Raises:
+        RuleRefused: If the rule reads a term with no binding, or uses a
+            construct the evaluator does not run.
+    """
+    scope: dict[str, Any] = dict(bindings or {})
+    scope.update(zip(inputs, arguments, strict=False))
+    _tree, node = _parsed(expression)
+    try:
+        runner = RuleRunner(scope)
+        if statements:
+            _block_tree, block = _parsed_statements(tuple(statements))
+            runner.run_body(block)
+        return runner.evaluate(node)
+    except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
+        raise RuleRefused(f"{type(error).__name__}: {error}") from error

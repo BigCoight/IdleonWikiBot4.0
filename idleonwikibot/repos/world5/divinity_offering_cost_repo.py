@@ -1,0 +1,86 @@
+"""Divinity's offering costs, run from the game's own rules."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.world5.divinity_offering_cost import DivinityOfferingCost
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS
+from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules
+from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
+
+FACT, COST, ODDS = "divinity_rules", "OfferingCost", "OfferingOdds"
+
+#: The server variable past the third divine, and the term the rule reads it by.
+SERVER_VAR = "DivCostAfter3"
+
+#: The divines pleased the table holds: the wiki's range. The rule has no ceiling.
+PLEASED = range(0, 51)
+
+#: The offering tiers: ``OfferingOdds`` tests tiers 0 to 4 and answers the
+#: last arm for any other.
+TIERS = range(6)
+
+#: Where the rule reads the divines pleased, and where it reads an offering's
+#: tier: ``Divinity[t + 26]`` for the offering in slot ``t``.
+PLEASED_SLOT, TIER_SLOT, SLOTS = 25, 26, 40
+
+
+class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
+    """``Divinity("OfferingCost")`` per divines pleased and tier, keyed by the divines pleased.
+
+    **The cost past the third divine reads the server's ``DivCostAfter3``,**
+    through `ServerVarRepo`; a build whose server pass holds no such variable
+    has no rows past the second divine, and says so.
+    """
+
+    sections = (FACTS,)
+    category = "Worlds/5"
+
+    server: ServerVarRepo
+
+    def build(self) -> None:
+        rules = game_rules(self, FACT)
+        if rules is None:
+            return
+        after = self.server.get(SERVER_VAR)
+        for pleased in PLEASED:
+            if after is None and pleased > 2:
+                self.version.problem(
+                    f"{type(self).__name__}: no server variable {SERVER_VAR}, which the "
+                    f"cost past the second divine reads"
+                )
+                return
+            try:
+                odds = [self._odds(rules[ODDS], pleased, tier) for tier in TIERS]
+                costs = [
+                    self._cost(rules, pleased, tier, after.value if after else None)
+                    for tier in TIERS
+                ]
+            except RuleRefused as error:
+                self.version.problem(f"{FACT}: {error}")
+                return
+            row = DivinityOfferingCost(divines_pleased=pleased, odds=odds, costs=costs)
+            self.add(str(pleased), row)
+
+    @staticmethod
+    def _divinity(pleased: int, tier: int) -> list[int]:
+        slots = [0] * SLOTS
+        slots[PLEASED_SLOT], slots[TIER_SLOT] = pleased, tier
+        return slots
+
+    def _odds(self, rule: GameRule, pleased: int, tier: int) -> float:
+        return rule.run(0, 0, bindings={"Divinity": self._divinity(pleased, tier)})
+
+    def _cost(self, rules: dict[str, GameRule], pleased: int, tier: int, after: Any) -> float:
+        divinity = self._divinity(pleased, tier)
+        bindings: dict[str, Any] = {
+            "Divinity": divinity,
+            "DNSM": {"h": {}},
+            f"server.{SERVER_VAR}": after,
+            "Divinity(...)": lambda _key, slot, _unused: rules[ODDS].run(
+                slot, 0, bindings={"Divinity": divinity}
+            ),
+        }
+        return rules[COST].run(0, 0, bindings=bindings)

@@ -50,8 +50,10 @@ from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LO
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
+from idleonwikibot.core.extract.table_rules import TABLE_RULES
 from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
+from idleonwikibot.core.extract.tier_chains import TIER_CHAINS
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
@@ -104,6 +106,8 @@ FACTS: tuple[Fact, ...] = (
     TEMPEST_DROPS,
     JELLY_RULES,
     JELLY_SCREEN,
+    *TABLE_RULES,
+    *TIER_CHAINS,
 )
 
 

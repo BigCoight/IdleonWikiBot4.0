@@ -1,0 +1,95 @@
+"""The expressions the game returns for its derived tables, stored to be run.
+
+A table the game computes -- a cost per purchase, a chance per spawn -- has no
+list behind it. What it has is a branch of a dispatch function whose value is
+the table's formula::
+
+    if ("NewCaptBoatSlot" == e) return 0 == t ? (60*i + 15*Math.pow(i,2.2)) ... : ...
+
+This reads such a branch into a record: the expression as the bundle writes
+it, the inputs it takes, and any statements that run before it. A repository
+runs the expression through :mod:`core.logic.run_rule`; nothing here computes a
+value.
+
+**The branch is found by the logic corpus's own walker**
+(:func:`core.logic.dispatch.scan`), so a branch that walker refuses -- one whose
+key alone does not decide that it runs -- is refused here too.
+
+**A branch that computes before it returns keeps what it computes.** The
+Equinox bar sums fourteen save slots in a loop and returns a formula of the
+sum; the loop is kept, as text, under ``statements``, so a patch that changes it
+reaches the patch report, and the repository that runs the formula binds the
+sum it names. A branch that returns nothing is refused.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.code_literals import text_of
+from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.locate import Definition
+from idleonwikibot.core.logic.dispatch import Branch, scan
+
+
+def branch_rule(body: Node, source: bytes, key: str) -> dict[str, Any]:
+    """``{"inputs", "statements", "expression"}`` for the branch ``key``.
+
+    ``inputs`` are the function's parameters after the dispatch key, in order;
+    ``statements`` what runs before the return, the minifier's folded prelude
+    first.
+
+    Raises:
+        FactNotFound: If no branch has that key, or it ends in no ``return``.
+    """
+    branch = _branch(body, source, key)
+    statements = [text_of(one, source) for one in branch.prelude]
+    node = branch.body
+    if branch.returns_expression:
+        return _rule(branch, statements, text_of(node, source))
+    while node.type == "statement_block" and len(node.named_children) == 1:
+        node = node.named_children[0]
+    parts = node.named_children if node.type == "statement_block" else [node]
+    last = parts[-1] if parts else None
+    if last is None or last.type != "return_statement" or not last.named_children:
+        raise FactNotFound(f"branch {key!r} does not end in a return of a value")
+    statements.extend(text_of(one, source) for one in parts[:-1])
+    return _rule(branch, statements, text_of(last.named_children[0], source))
+
+
+def _rule(branch: Branch, statements: list[str], expression: str) -> dict[str, Any]:
+    return {"inputs": list(branch.params), "statements": statements, "expression": expression}
+
+
+def _branch(body: Node, source: bytes, key: str) -> Branch:
+    function = body.parent
+    parameters = function.child_by_field_name("parameters") if function else None
+    if parameters is None:
+        raise FactNotFound("the block's body is not a function's")
+    definition = Definition(
+        name="",
+        owner="",
+        body=body,
+        parameters=tuple(text_of(one, source) for one in parameters.named_children),
+        offset=body.start_byte,
+    )
+    for branch in scan(definition, source).taken:
+        if branch.key == key:
+            return branch
+    raise FactNotFound(f"no branch {key!r}")
+
+
+def rules_fact(name: str, block: str, keys: tuple[str, ...], about: str) -> Fact:
+    """A fact holding the branches ``keys`` of ``_customBlock_<block>``.
+
+    The record is ``{"block": block, "rules": {key: branch_rule}}``, and a key
+    that is missing refuses the whole fact: a table computed from half its
+    rules would be published as whole.
+    """
+
+    def read(body: Node, source: bytes) -> Record:
+        return {"block": block, "rules": {key: branch_rule(body, source, key) for key in keys}}
+
+    return Fact(name=name, block=block, about=about, read=read)

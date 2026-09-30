@@ -30,7 +30,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
-from idleonwikibot.core.extract.locate import find_definitions
+from idleonwikibot.core.extract.locate import Definition, find_definitions
 
 #: One fact's record: named fields, ready to be written as JSON.
 Record = Mapping[str, Any]
@@ -60,14 +60,21 @@ class Fact:
     read: Reader
 
 
-def block_body(tree: Tree, source: bytes, block: str) -> Node | None:
+def block_body(
+    tree: Tree, source: bytes, block: str, definitions: list[Definition] | None = None
+) -> Node | None:
     """The definition of one ``_customBlock_`` function.
 
     The name appears at every call site as well, and those are a few dozen
     bytes each; the definition is the large one, so the longest wins.
+
+    Args:
+        definitions: The tree's definitions, where the caller already has them.
+            Finding them walks the whole bundle, four seconds a time.
     """
     wanted = f"_customBlock_{block}"
-    found = [one for one in find_definitions(tree) if one.name.endswith(wanted)]
+    listed = definitions if definitions is not None else find_definitions(tree)
+    found = [one for one in listed if one.name.endswith(wanted)]
     if not found:
         return None
     return max(found, key=lambda one: one.body.end_byte - one.body.start_byte).body
@@ -85,11 +92,14 @@ def read_facts(
     """
     records: dict[str, Record] = {}
     refused: dict[str, str] = {}
+    definitions: list[Definition] | None = None
     for fact in facts:
         if fact.block is None:
             body = tree.root_node
         else:
-            found = block_body(tree, source, fact.block)
+            if definitions is None:
+                definitions = find_definitions(tree)
+            found = block_body(tree, source, fact.block, definitions)
             if found is None:
                 refused[fact.name] = f"_customBlock_{fact.block} is not in this build"
                 continue
