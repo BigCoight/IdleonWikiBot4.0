@@ -315,6 +315,7 @@ class ItemSourceRepo(Repository[ItemSources]):
                         origin="MonsterDropRepo",
                         quantity=drop.quantity,
                         chance=drop.chance,
+                        condition=drop.quest_link or "",
                     )
                 )
 
@@ -358,6 +359,7 @@ class ItemSourceRepo(Repository[ItemSources]):
                             * rolled_chance(float(drop.chance), float(source.rolls)),
                             table=str(source.through) or name,
                             rolls=float(source.rolls),
+                            condition=drop.quest_link or "",
                         )
                     )
 

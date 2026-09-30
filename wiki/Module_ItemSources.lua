@@ -66,14 +66,16 @@ local ANCHOR = 'ItemSources'
 -- The rate already accounts for it -- `1 - (1 - chance)^rolls` -- so this
 -- explains the number rather than correcting it.
 local function route(one)
+    -- What the source waits on, as ItemSourceData holds it ready to show.
+    local waits = (one.Condition or '') ~= '' and (' ' .. one.Condition) or ''
     local table_name = one.SharedTable or ''
-    if table_name == '' then return '' end
+    if table_name == '' then return waits end
     local rolls = tonumber(one.Rolls)
     local said = 'via ' .. table_name
     if rolls ~= nil and rolls ~= 1 then
         said = said .. ', ' .. string.format('%.10g', rolls) .. ' rolls'
     end
-    return " <small>''(" .. said .. ")''</small>"
+    return waits .. " <small>''(" .. said .. ")''</small>"
 end
 
 local function cell(one)
@@ -465,7 +467,7 @@ function p.render(frame)
     if problem then return problem end
     local rows = mw.ext.cargo.query(
         'ItemSourceData',
-        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls',
+        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls,Condition',
         {
             where = 'Item="' .. one.InternalName .. '"',
             orderBy = 'Ordering',
@@ -498,6 +500,7 @@ function p.render(frame)
                 Kind = row.Kind,
                 SharedTable = row.SharedTable,
                 Rolls = row.Rolls,
+                Condition = row.Condition,
                 Chance = measured(mine.Chance) ~= '' and mine.Chance or row.Chance,
                 Quantity = (mine.Quantity or '') ~= '' and mine.Quantity
                     or row.Quantity,

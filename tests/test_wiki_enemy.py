@@ -11,6 +11,7 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.enemy import enemy_data
+from idleonwikibot.core.wiki.subjects.item_source import item_source_data
 from idleonwikibot.repos.version import Version
 
 
@@ -89,3 +90,15 @@ def test_class_drops_follow_the_game_s_rules(page: dict[str, Any]) -> None:
     assert said("Baba Yaga") == [("Death Bringer", "Cranium"), ("Wind Walker", "Novadust")]
     # A crystal's coins follow its spawner, so only Novadust is fixed.
     assert said("Crystal Carrot") == [("Wind Walker", "Novadust")]
+
+
+def test_an_item_source_says_what_it_waits_on(extracted: Callable[[str], Version]) -> None:
+    rows = json.loads(item_source_data(Source.for_version(extracted("1.22")), "1.22").text)["sources"]
+
+    def said(item: str, source: str) -> str:
+        return next(one.get("condition", "") for one in rows if one["item"] == item and one.get("name") == source)
+
+    assert said("EquipmentHats94", "Baby Troll") == \
+        "(Mob Cosplay Craze, and the Shogun Helmet found in the Ninja Castle)"
+    assert said("Quest3", "Frog") == "([[Picnic Stowaway#Beating Up Frogs for some Sauce|Picnic Stowaway]])"
+    assert said("Grasslands2", "Frog") == ""
