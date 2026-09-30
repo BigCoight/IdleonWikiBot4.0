@@ -1,0 +1,104 @@
+"""The post office's rewards, their odds run from the game's own pick."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.core.logic.run_statements import every_draw, run_statements
+from idleonwikibot.models.world2.post_office_order import PostOfficePart
+from idleonwikibot.models.world2.post_office_reward import PostOfficeReward
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.code_rules import RuleRefused, least_whole
+from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
+
+FACT = "post_office_rewards"
+SECTION = "PostOfficePossibleOrders"
+
+#: The key the pick is made under: a completed order.
+COMPLETE = "Complete"
+
+#: The most shipments searched for a reward to come on offer. The last reward
+#: of the slowest box comes on offer at 370.
+MOST_SHIPMENTS = 1_000_000
+
+#: A reward line's column the pick compares the attempt with.
+THROWN_BACK = 2
+
+
+class PostOfficeRewardRepo(Repository[PostOfficeReward]):
+    """One row per reward of every box, keyed ``<box>:<position>``.
+
+    The pick is ``OfficeboxOrders``' own loop, run by
+    :func:`core.logic.run_statements.every_draw` once per sequence of draws;
+    the shipments a reward needs are the least that raise the draw's upper
+    bound to its position. The box's shipments made are
+    ``PostOfficeInfo[1][box][0]``; nothing else the loop reads is the player's.
+    """
+
+    sections = (FACTS, SECTION)
+    category = "Worlds/2"
+
+    orders: PostOfficeOrderRepo
+
+    def build(self) -> None:
+        pick = code_fact(self, FACT)
+        if pick is None:
+            return
+        lists = self.section(SECTION)
+        for box, (name, one) in enumerate(self.orders.items()):
+            try:
+                self._box(pick, lists, box, name, one.rewards)
+            except RuleRefused as error:
+                self.version.problem(f"{FACT} {name}: {error}")
+
+    def _box(
+        self, pick: dict[str, Any], lists: Any, box: int, name: str, rewards: list[PostOfficePart]
+    ) -> None:
+        """Every reward of one box: when it comes on offer, and one pick's chance of it."""
+
+        def offered(shipped: int) -> float:
+            bindings = _bindings(lists, box, shipped)
+            return float(run_rule(pick["offered"], pick["inputs"], (COMPLETE, box), bindings))
+
+        def reaches(at: int) -> Callable[[int], bool]:
+            return lambda shipped: offered(shipped) >= at
+
+        least = [
+            least_whole(reaches(at), 0, MOST_SHIPMENTS) for at in range(1, len(rewards) + 1)
+        ]
+        everything = least[-1] if least else None
+        if everything is None:
+            raise RuleRefused(f"its last reward is not on offer by {MOST_SHIPMENTS} shipments")
+
+        def picked(draw: Any) -> int:
+            bindings = _bindings(lists, box, everything, draw)
+            return int(run_statements(
+                pick["statements"], pick["picked"], pick["inputs"], (COMPLETE, box), bindings))
+
+        chances: dict[int, float] = {}
+        for chance, position in every_draw(picked):
+            chances[position] = chances.get(position, 0.0) + chance
+        for position, reward in enumerate(rewards, start=1):
+            self.add(f"{name}:{position}", PostOfficeReward(
+                box=name, position=position, item=reward.item, quantity=reward.base,
+                thrown_back=int(lists[box][1][position][THROWN_BACK]),
+                least_shipments=int(least[position - 1] or 0),
+                chance=chances.get(position, 0.0),
+            ))
+
+
+def _bindings(lists: Any, box: int, shipped: int, draw: Any = None) -> dict[str, Any]:
+    """What the pick reads: the boxes' lists, the box's shipments made, and the draw."""
+    made = [[0, 0] for _ in lists]
+    made[box] = [shipped, 0]
+    bindings: dict[str, Any] = {
+        "CustomLists": {"h": {SECTION: lists}},
+        "PostOfficeInfo": [[], made],
+        "DNSM": {"h": {}},
+    }
+    if draw is not None:
+        bindings["random.randomInt(...)"] = draw
+    return bindings

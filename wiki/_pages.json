@@ -160,6 +160,10 @@
   "title": "Data:Poppy Notes"
  },
  {
+  "file": "Data_Post_Office_Notes.wiki",
+  "title": "Data:Post Office Notes"
+ },
+ {
   "file": "Data_Quests.wiki",
   "title": "Data:Quests"
  },
@@ -438,6 +442,10 @@
  {
   "file": "Module_Poppy.lua",
   "title": "Module:Poppy"
+ },
+ {
+  "file": "Module_PostOffice.lua",
+  "title": "Module:PostOffice"
  },
  {
   "file": "Module_Quest.lua",

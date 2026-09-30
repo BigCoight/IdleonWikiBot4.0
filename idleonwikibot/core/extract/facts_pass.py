@@ -54,6 +54,7 @@ from idleonwikibot.core.extract.obol_rules import OBOL_RULES
 from idleonwikibot.core.extract.orion_fills import ORION_FILLS
 from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.core.extract.pet_arena_rules import PET_ARENA_RULES
+from idleonwikibot.core.extract.post_office_rewards import POST_OFFICE_REWARDS
 from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
@@ -134,6 +135,7 @@ FACTS: tuple[Fact, ...] = (
     OBOL_RULES,
     PET_ARENA_RULES,
     BUTTON_BONUSES,
+    POST_OFFICE_REWARDS,
 )
 
 

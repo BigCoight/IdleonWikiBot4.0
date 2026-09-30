@@ -19,6 +19,8 @@ from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.island_expedition_repo import IslandExpeditionRepo
+from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
+from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo
 from idleonwikibot.repos.world2.shimmer_challenge_repo import ShimmerChallengeRepo
 from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
@@ -149,3 +151,27 @@ def test_button_bonuses_are_the_panels_own(v122: Version) -> None:
     # The panel's names, glyphs and all; the wiki's are longer ("Research XP").
     assert bonuses.require("0").label.raw == "}x_Res._XP割"
     assert bonuses.require("8").label.raw == "+{%_Class_XP"
+
+
+def test_post_office_rewards_are_the_games_own_pick(v122: Version) -> None:
+    rewards = PostOfficeRewardRepo.load(v122)
+    assert len(rewards.as_list) == 88
+    stone = rewards.require("Simple Shippin:1")
+    # The wiki's table simulated 100,000 picks and printed 13.6%.
+    assert (stone.item, round(stone.chance, 4)) == ("StoneA1", 0.1363)
+    assert round(rewards.require("Simple Shippin:12").chance, 4) == 0.0009
+    # Down Undelivery's second reward comes on offer at 10 shipments, the
+    # game rounding its offer count (the wiki's "Min Ship #").
+    assert rewards.require("Down Undelivery:3").least_shipments == 10
+    assert rewards.require("Alpine Suppliers:17").least_shipments == 290
+    for box in {one.box for one in rewards.as_list}:
+        total = sum(one.chance for one in rewards.as_list if one.box == box)
+        assert abs(total - 1) < 1e-9, box
+
+
+def test_post_office_boxes_at_their_cap_run_the_games_rule(v122: Version) -> None:
+    caps = PostOfficeBoxCapRepo.load(v122)
+    civil = caps.require("Civil War Memory Box")
+    # The wiki's row: +400 Base Damage, +8.478 % Fight AFK Gain, +6 % Crit Chance.
+    assert (civil.most_boxes, [round(one, 3) for one in civil.at_most]) == (400, [400, 8.478, 6])
+    assert caps.require("Myriad Crate").most_boxes == 100_000
