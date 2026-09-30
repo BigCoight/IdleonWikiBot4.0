@@ -25,11 +25,12 @@ internal id, and the shared drop tables once each:
   Arcane Cultist, by the game's rules (`ClassDropsRepo`, `TempestDropsRepo`),
   only where the game gives them.
 
-**The article** is the game's name, or the title in
-`overrides/tables/enemy_pages.toml`. A monster outside the card order whose
-name is an item's has no article (the item holds the title), nor does a boss
-difficulty past the first (the bosses are drawn elsewhere); nor a second
-monster sharing a title, where the one in the card order keeps it.
+**The article** is the game's name for a monster in the card order, or the
+title `overrides/tables/enemy_pages.toml` gives; a monster outside the card
+order has one only where that file names it, since its name may be another
+page's (an item's, an area's). A boss difficulty past the first has none (the
+bosses are drawn elsewhere), nor a second monster sharing a title, where the
+one in the card order keeps it.
 
 **A monster the game places on no map takes the wiki's place for it.**
 Minibosses, the Rift's and the Caverns' monsters and the event monsters are
@@ -57,7 +58,6 @@ from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
 from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
@@ -90,7 +90,6 @@ def _titles() -> dict[str, str]:
 def _pages(source: Source, fought: list[Enemy]) -> dict[str, tuple[str, str]]:
     """Each monster's article and who titled it, for the monsters that have one."""
     titled = _titles()
-    items = {source.item_name(key) for key, _ in source.repo(ItemRepo).items()}
     letters = difficulties()
     later_bosses = {
         key for key, _ in source.repo(BossDetailRepo).items() if letters and not key.endswith(letters[0])
@@ -100,15 +99,15 @@ def _pages(source: Source, fought: list[Enemy]) -> dict[str, tuple[str, str]]:
     for enemy in fought:
         key = str(enemy.internal_name)
         if key in titled:
-            title, by = titled[key], "wiki"
+            title = titled[key]
+            by = "game" if title == source.enemy_name(key) else "wiki"
         else:
+            # Outside the card order a monster has an article only where
+            # `enemy_pages.toml` names it: its title may be another page's.
+            if enemy.navigation is None:
+                continue
             title, by = source.enemy_name(key), "game"
             if key in later_bosses or title == key:
-                continue
-            # A name an item shares is the item's page, unless the monster is
-            # in the card order: `Snowman` is the enemy's article, and its hat
-            # is filed elsewhere.
-            if title in items and enemy.navigation is None:
                 continue
         held = owner.get(title)
         if held is not None:

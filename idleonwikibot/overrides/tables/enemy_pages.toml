@@ -9,8 +9,13 @@
 #   * `mushPtutorial`, `demonPtutorial` -- the tutorial monsters, which the game
 #     gives no name at all.
 #
-# A title here is the wiki's answer, not the game's, and the data says so
-# (`titledBy`).
+# **Only a monster in the card order has an article by default.** One outside
+# it has an article only where this file names it: the titles of dungeon
+# monsters, skill nodes, event boxes and pets belong to other pages, and "The
+# Rift" is the area's. The ten below keep the game's name as their title.
+#
+# A title that is not the game's name is the wiki's answer, and the data says
+# so (`titledBy`).
 #
 # WRITTEN BY CODE: no.
 
@@ -29,6 +34,47 @@ title = "Purple Mushroom"
 [[page]]
 monster = "demonPtutorial"
 title = "Purple Demon"
+
+
+[[page]]
+monster = "rift1"
+title = "Rift Spooker"
+
+[[page]]
+monster = "rift2"
+title = "Rift Slug"
+
+[[page]]
+monster = "rift3"
+title = "Rift Jocund"
+
+[[page]]
+monster = "rift4"
+title = "Rift Hivemind"
+
+[[page]]
+monster = "rift5"
+title = "Rift Stalker"
+
+[[page]]
+monster = "Meteor"
+title = "Fallen Meteor"
+
+[[page]]
+monster = "sheepB"
+title = "Floofie"
+
+[[page]]
+monster = "snakeY"
+title = "Shell Snake"
+
+[[page]]
+monster = "crabcakeB"
+title = "Mr Blueberry"
+
+[[page]]
+monster = "shovelY"
+title = "Plasti Doug"
 
 # Where a monster is, as the wiki has it, for the monsters the game places on
 # no map: the minibosses, the Rift's and the Caverns' monsters, and the event
