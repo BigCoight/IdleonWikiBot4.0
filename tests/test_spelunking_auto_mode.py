@@ -6,6 +6,7 @@ it; the timings against values worked by hand; the repository on build 1.22.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 
 import pytest
@@ -13,6 +14,8 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.spelunking_auto_mode import read_spelunking_auto_mode
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.spelunking import page as spelunking_page
 from idleonwikibot.models.world7.spelunking.auto_mode import (
     AutoElixirWhen,
     AutoFlagSource,
@@ -134,3 +137,12 @@ def test_build_122_tiers_and_pauses(extracted: Callable[[str], Version]) -> None
     assert sorted(by_elixir) == [1, 2, 3, 4, 5, 6, 7, 8, 9]
     assert by_elixir[5].when is AutoElixirWhen.DECAYED and by_elixir[5].decay_percent == 20
     assert by_elixir[9].source is AutoFlagSource.NEW_DEPTH and by_elixir[9].not_while == 6
+
+
+def test_build_122_page_lists_every_elixir(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(spelunking_page.spelunking_data(Source.for_version(extracted("1.22")), "1.22").text)
+    auto = page["auto"]
+    assert [one["seconds"] for one in auto["tiers"]] == [0.36, 0.18, 0.12, 0.09, 0.06]
+    # Elixirs 10 to 12 are tested by no Auto rule: the game never uses them on Auto.
+    assert [one["position"] for one in auto["elixirs"] if one["when"] == "never"] == [10, 11, 12]
+    assert next(one for one in auto["elixirs"] if one["position"] == 5)["decayDepths"] == 9

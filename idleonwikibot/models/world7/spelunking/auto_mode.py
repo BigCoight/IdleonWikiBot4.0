@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from enum import StrEnum
 
 from idleonwikibot.models.base import Model
@@ -57,6 +58,16 @@ class SpelunkingAutoElixir(Model):
 
     class Meta:
         match_on = "elixir"
+
+    def depths_to_decay(self) -> int | None:
+        """Descents after use until the decaying boost is below 1x, where it decays.
+
+        The boost is ``decay_base / (1 + decay_percent / 100) ** descents``.
+        """
+        if self.decay_base is None or self.decay_percent is None:
+            return None
+        base, rate = float(self.decay_base), 1 + float(self.decay_percent) / 100
+        return math.floor(math.log(base) / math.log(rate)) + 1
 
 
 class SpelunkingAutoMode(Model):

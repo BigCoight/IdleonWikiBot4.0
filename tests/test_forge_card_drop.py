@@ -6,6 +6,7 @@ them; the chances against values worked by hand; the repository on build 1.22.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 
 import pytest
@@ -13,6 +14,8 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.forge_card_drop import read_forge_card_drop
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import forging
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop, ForgeCardTab
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world1.forge_card_drop_repo import ForgeCardDropRepo
@@ -137,3 +140,18 @@ def test_build_122_drops_a_card_on_every_tab(extracted: Callable[[str], Version]
         (4, 13, 16, "CardsD16", 100000),
     ]
     assert rule.bonus_max_level == 60
+
+
+def test_build_122_page_works_each_tab_s_chances(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(forging.forging_data(Source.for_version(extracted("1.22")), "1.22").text)["cards"]
+    assert [one["card"] for one in page["tabs"]] == [
+        "Fire Forge Card",
+        "Cinder Forge Card",
+        "Cinder Forge Card",
+        "Cinder Forge Card",
+    ]
+    # Tabs 3 and 4 roll the same size, so they are one column.
+    assert [one["tabs"] for one in page["rolls"]] == [[1], [2], [3, 4]]
+    fewest = page["examples"][0]
+    assert fewest["bars"] == 4
+    assert [one["chance"] for one in fewest["chances"]][:2] == [0.02, 0.06]
