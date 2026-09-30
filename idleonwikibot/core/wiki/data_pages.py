@@ -38,6 +38,7 @@ from idleonwikibot.core.wiki.subjects import (
     arcade,
     area,
     bonus_ballot,
+    boss,
     breeding,
     bubba,
     clamworks,
@@ -178,6 +179,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     area.area_data,
     events_page.events_data,
     enemy.enemy_data,
+    boss.boss_data,
 )
 
 
