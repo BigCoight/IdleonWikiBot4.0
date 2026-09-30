@@ -1,0 +1,48 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The values come from the '''EnemyData''' and '''EnemyDrops''' Cargo tables, which [[Data:Enemies]] and [[Data:Enemy Drops]] fill from [[Module:Enemy/data.json]]; IdleonWikiBot writes that data from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
+}}
+
+The block at the top of a monster's page: its stats, card, crystal and location,
+the navigation bar under it, and the Master Classes table. Replaces
+<code>{{tl|InfoEnemy}}</code>. Every number is the game's.
+
+=== Usage ===
+On the monster's own page:
+<pre>{{EnemyInfobox}}
+Anything written about the monster, as plain text.
+{{EnemyDropTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>type</code> || <code>Boss</code>, <code>Rift</code>, <code>Event</code>… Shown as the type and files the page under <code>Category:''type'' Enemy</code>.
+|-
+| <code>idleonly</code> || Any value: the monster has one sprite for idle and walking.
+|-
+| <code>enemy</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== What the game says, and how it is drawn ===
+* '''Attack, Health, Experience, Respawn''' — the monster's own numbers.
+* '''5% and 100% Accuracy''' — the monster's defence halved, and times 1.5: the game's own reading.
+* '''Def for 0''' — the least defence at which the monster's hit does nothing, solved from the game's damage rule.
+* '''Weakness''' — from the monster's coin drop, by the game's rule.
+* '''Variable''' — a crystal or an event monster whose stats the game sets when it spawns it.
+* '''Crystal Stats''' — the crystal this monster can spawn, at the game's multiples of the monster's own stats.
+* '''Area''' — the first map the game makes the monster the AFK target of; the others follow as ''Also the AFK target on''.
+* '''Master Classes''' — what a kill gives the Death Bringer, the Wind Walker and the Arcane Cultist, only where the game gives it.
+
+=== Where the game places nothing ===
+The game places minibosses, the Rift's and the Caverns' monsters and the event
+monsters on no map. Their area, world and '''Also found''' line are the wiki's
+answer, published with the data; [[Template:EnemyNote]] on the article
+overrides them.
+
+=== It stores nothing ===
+The rows are stored centrally, by [[Data:Enemies]] and [[Data:Enemy Drops]].
+</noinclude><includeonly>{{#invoke:Enemy|infobox}}</includeonly>

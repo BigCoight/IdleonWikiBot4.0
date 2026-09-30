@@ -190,3 +190,17 @@ function offline where reading is not enough.
   description; or the rows that cannot be carried are named.
 - A test pins at least one per-level value per formula kind on 1.22.
 - The page renders with no errors, no `<BAD NUMBER>` and no `1 in INF`.
+
+## Part C: no sell price on a card's infobox
+
+> Cards cannot be sold, so if Claude could please hide the Sell Price display
+> for Cards InfoBox only
+
+- **Where:** `Module:ItemBox` writes the row `{ 'Sell Price', price }`
+  (`wiki/Module_ItemBox.lua`, near line 376) for every item, cards included:
+  `Frog Card` shows a copper-coin sell price today.
+- **The change:** the row is left out when the item is a card, and only then.
+  Every other item's infobox is unchanged. Built on the live module,
+  revision-guarded, with the maintainer's go.
+- **Acceptance:** a card page (`Frog Card`) renders with no Sell Price row; an
+  ordinary item (`Copper Ore`) still shows its price; no render shows an error.

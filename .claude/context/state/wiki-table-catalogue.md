@@ -18,12 +18,13 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | [World 7 systems](#world-7-systems) | 8 | 20 | 637 | 591 | 23 | 23 | 0 |
 | [Events (W3)](#events-w3) | 30 | 48 | 633 | 547 | 3 | 83 | 0 |
 | [World 6 skills](#world-6-skills) | 3 | 14 | 413 | 83 | 330 | 0 | 0 |
+| [World 4 skills](#world-4-skills) | 4 | 19 | 396 | 207 | 187 | 2 | 0 |
+| [Account upgrades and minigame shops](#account-upgrades-and-minigame-shops) | 8 | 30 | 345 | 167 | 155 | 17 | 6 |
 | [Maps and mechanics](#maps-and-mechanics) | 9 | 161 | 340 | 149 | 191 | 0 | 0 |
-| [Account upgrades and minigame shops](#account-upgrades-and-minigame-shops) | 8 | 29 | 339 | 167 | 155 | 17 | 0 |
 | [Gem Shop](#gem-shop) | 2 | 24 | 332 | 196 | 0 | 136 | 0 |
-| [World 4 skills](#world-4-skills) | 4 | 18 | 325 | 207 | 116 | 2 | 0 |
+| [Other pages](#other-pages) | 11 | 15 | 310 | 260 | 20 | 0 | 30 |
+| [Dungeons](#dungeons) | 9 | 34 | 281 | 247 | 34 | 0 | 0 |
 | [World 3 skills](#world-3-skills) | 16 | 43 | 280 | 166 | 77 | 37 | 0 |
-| [Dungeons](#dungeons) | 9 | 33 | 275 | 247 | 28 | 0 | 0 |
 | [Stat sources across systems](#stat-sources-across-systems) | 6 | 22 | 235 | 7 | 40 | 188 | 0 |
 | [Boss and NPC dialogue](#boss-and-npc-dialogue) | 10 | 47 | 216 | 216 | 0 | 0 | 0 |
 | [World 5 skills](#world-5-skills) | 2 | 15 | 193 | 64 | 119 | 10 | 0 |
@@ -35,9 +36,10 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | [Star signs](#star-signs) | 2 | 7 | 68 | 64 | 0 | 0 | 4 |
 | [Item pages: enemies that drop them](#item-pages-enemies-that-drop-them) | 21 | 21 | 65 | 65 | 0 | 0 | 0 |
 | [Alchemy](#alchemy) | 1 | 2 | 45 | 44 | 0 | 1 | 0 |
+| [The Caverns (done in W2)](#the-caverns-done-in-w2) | 2 | 4 | 12 | 0 | 12 | 0 | 0 |
 | [Sailing (done in W2)](#sailing-done-in-w2) | 1 | 4 | 11 | 2 | 9 | 0 | 0 |
-| [The Caverns (done in W2)](#the-caverns-done-in-w2) | 1 | 2 | 4 | 0 | 4 | 0 | 0 |
-| **All** | **161** | **584** | **5,115** | **3,359** | **1,250** | **501** | **5** |
+| [Store rows on single pages](#store-rows-on-single-pages) | 1 | 1 | 6 | 6 | 0 | 0 | 0 |
+| **All** | **174** | **605** | **5,522** | **3,625** | **1,355** | **501** | **41** |
 
 ## World 7 systems
 
@@ -414,6 +416,143 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | 1 | Day Market | Day Market | 2 | Game data, repository held: `FarmingMarketUpgradeRepo` |
 | 2 | Day Market | Night Market | 2 | Game data, repository held: `FarmingMarketUpgradeRepo` |
 
+## World 4 skills
+
+### [Breeding](https://idleon.wiki/wiki/Breeding)
+
+9 tables · 156 rows · 33,526 bytes · last edited 2026-09-29
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 17 | Game data, repository held: `BreedingPetStatRepo` |
+| 2 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 17 | Game data, repository held: `BreedingPetStatRepo` |
+| 3 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 18 | Game data, repository held: `BreedingPetStatRepo` |
+| 4 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 16 | Game data, repository held: `BreedingPetStatRepo` |
+| 5 | Egg Rarity | Egg, Base Exp, Mob Power Cap, Next Mob Chance, Chance To Rank Up | 11 | Game data, no repository: egg rarities |
+| 6 | Breedability | Image, Heart, Multi Required, Days to Obtain | 10 | Game data, no repository: breedability |
+| 7 | Shiny Mobs | Level, Days to Obtain, Level, Days to Obtain, Level, Days to Obtain, … | 4 | Game data, no repository: the game's formula (a derived table) |
+| 8 | Pet Arena: Pet Arena First 200 Waves | Wave, Enemies, Wave Adjusted HP Totals | 50 | Game data, no repository: pet arena waves |
+| 9 | Upgrade Tab | Level Unlocked, Upgrade, Max Level, Total Upgrade Costs, Description | 13 | Game data, repository held: `BreedingUpgradeRepo` |
+
+### [Cooking](https://idleon.wiki/wiki/Cooking)
+
+5 tables · 113 rows · 53,994 bytes · last edited 2026-09-29
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Unlocking Recipes | Meal Name, Best recipe by Luck, Best recipe by Fire Time, Recipe for the Earliest Chance | 71 | Game data, no repository: recipe unlocks (W13) |
+| 2 | Table Upgrades | Unlock Order, Unlock Cost, Speed Upgrade, Fire Upgrade, Luck Upgrade | 10 | Game data, no repository: kitchen upgrades |
+| 3 | Leveling Meals: Meal Level Requirements |  | 11 | Game data, no repository: the game's formula (a derived table) |
+| 4 | Using Ribbons: Ribbon Multipliers By Rank | Rank, Multiplier, Bonus Compared to rank before, Rank 1 Ribbons Required | 20 | Game data, no repository: ribbons |
+| 5 | Bonuses |  | 1 | Wiki only: a skill's bonuses from every system, kept in Template:Skillingbonus |
+
+### [The Rift](https://idleon.wiki/wiki/The_Rift)
+
+2 tables · 78 rows · 12,431 bytes · last edited 2026-09-28
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Rift Challenges | Level, Enemy, Base HP, Task | 66 | Game data, repository held: `RiftMonsterRepo` |
+| 2 | Rift Bonuses: List of Bonuses | Unlock Level, Icon, Bonus, Description, | 12 | Game data, repository held: `RiftBonusRepo` |
+
+### [Laboratory](https://idleon.wiki/wiki/Laboratory)
+
+3 tables · 49 rows · 15,793 bytes · last edited 2026-09-29
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Jewels: Jewel Table | Image, Name, Effect (Base/Spelunker Obol Node), Jewel Spinner Cost, Next Available | 26 | Game data, repository held: `LabJewelRepo` |
+| 2 | Nanochips: Chip Table | Image, Name, Effect, Repository Cost, Next Available | 22 | Game data, repository held: `LabChipRepo` |
+| 3 | Lab Bonuses |  | 1 | Wiki only: a skill's bonuses from every system, kept in Template:Skillingbonus |
+
+## Account upgrades and minigame shops
+
+### [Arcade](https://idleon.wiki/wiki/Arcade)
+
+9 tables · 77 rows · 12,927 bytes · last edited 2026-09-24
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Bucket Rewards by Color | Amount, Reward, Chance | 3 | Game data, repository held: `ArcadeRewardRepo` |
+| 2 | Bucket Rewards by Color | Amount, Reward, Chance | 6 | Game data, repository held: `ArcadeRewardRepo` |
+| 3 | Bucket Rewards by Color | Amount, Reward, Chance | 8 | Game data, repository held: `ArcadeRewardRepo` |
+| 4 | Bucket Rewards by Color | Amount, Reward, Chance | 11 | Game data, repository held: `ArcadeRewardRepo` |
+| 5 | Bucket Rewards by Color | Amount, Reward, Chance | 13 | Game data, repository held: `ArcadeRewardRepo` |
+| 6 | Bucket Rewards by Color | Amount, Reward, Chance | 9 | Game data, repository held: `ArcadeRewardRepo` |
+| 7 | Bucket Rewards by Color | Amount, Reward, Chance | 3 | Game data, repository held: `ArcadeRewardRepo` |
+| 8 | Rare Reward Odds* | Item, Chance %, Chance Fraction, | 18 | Game data, repository held: `ArcadeRewardRepo` |
+| 9 | Bonus Cost | Bonus Name, Full Cost, w/ Max Reduction | 6 | Game data, no repository: the game's formula (a derived table) |
+
+### [Guilds](https://idleon.wiki/wiki/Guilds)
+
+5 tables · 64 rows · 9,645 bytes · last edited 2025-04-08
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 2 | Daily Guild Tasks |  | 13 | Game data, repository held: `GuildTaskRepo` |
+| 3 | Weekly Guild Tasks |  | 7 | Game data, repository held: `GuildTaskRepo` |
+| 4 | Guild Giftboxes |  | 20 | Game data, no repository: guild giftboxes |
+| 5 | Guild Giftboxes |  | 18 | Game data, no repository: guild giftboxes |
+| 6 | Guild Ranks & Icons | Guild Ranks | 6 | Unsorted: no repository names a column of its rows |
+
+### [Killroy's Slaughterhouse](https://idleon.wiki/wiki/Killroy's_Slaughterhouse)
+
+3 tables · 61 rows · 17,460 bytes · last edited 2026-08-26
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 2 | Skull Shop | Shop Offers | 4 | Game data, repository held: `SkullShopRepo` |
+| 3 | Room Upgrades | Upgrade, Description | 6 | Game data, no repository: Killroy room upgrades |
+| 4 | Killroy Prime: Damage Multiplier For Total Kills | Only Unique Amount Of First Million Total Kills Are Shown | 51 | Game data, no repository: the game's formula (a derived table) |
+
+### [Island Expeditions](https://idleon.wiki/wiki/Island_Expeditions)
+
+4 tables · 44 rows · 8,793 bytes · last edited 2026-04-28
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Icon, Island, Description | 6 | Game data, no repository: island expeditions |
+| 2 | Islands Unlock Cost Based On How Many Islands Been Unlocked Before | Island, Base, 1, 2, 3, 4, … | 6 | Game data, no repository: island expeditions |
+| 3 | Possible Shimmer Island Challenges | Challenge, Required For 10 Shimmers, For Max. 40 Shimmers | 22 | Game data, no repository: island expeditions |
+| 4 |  |  | 10 | Game data, no repository: island expeditions |
+
+### [The Tome](https://idleon.wiki/wiki/The_Tome)
+
+2 tables · 37 rows · 7,430 bytes · last edited 2026-09-04
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Tome Bonuses | Bonus, Effect, Source | 23 | Game data, repository held: `TomeBonusRepo` |
+| 2 | Current Leaderboard % Thresholds | Interval, Approx. Date (UTC) | 14 | Wiki only: leaderboard thresholds by date |
+
+### [Weekly Battles](https://idleon.wiki/wiki/Weekly_Battles)
+
+4 tables · 27 rows · 5,054 bytes · last edited 2026-09-29
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Weekly Bosses | 1st, 2nd, 3rd, 4th, 5th | 1 | Game data, repository held: `WeeklyBossRepo` |
+| 2 | Shop Rewards |  | 13 | Game data, repository held: `WeeklyShopRepo` |
+| 3 | Shop Rewards: Item Rewards | Item, Price, Description | 9 | Game data, repository held: `WeeklyShopRepo` |
+| 4 | Shop Rewards |  | 4 | Game data, repository held: `WeeklyShopRepo` |
+
+### [Glimbo's Swap Meet](https://idleon.wiki/wiki/Glimbo's_Swap_Meet)
+
+2 tables · 25 rows · 3,982 bytes · last edited 2026-04-05
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Material Required, Vault Upgrade, Glimbo BOGO Offer | 22 | Game data, repository held: `SlabItemOrderRepo` |
+| 2 | Glimbo Bonuses |  | 3 | Wiki only: Glimbo bonus sources |
+
+### [Equinox](https://idleon.wiki/wiki/Equinox)
+
+1 table · 10 rows · 1,802 bytes · last edited 2026-09-29
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Equinox Bar: Bar requirement for first 10 Upgrades | Upgrade Number, Requirement | 10 | Game data, no repository: equinox bar |
+
 ## Maps and mechanics
 
 ### [Worlds](https://idleon.wiki/wiki/Worlds)
@@ -640,93 +779,6 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | ---: | --- | --- | ---: | --- |
 | 1 | Main Stats | Primary stat, Secondary Stat, Stat related Skill | 4 | Game data, repository held: `StatBonusRepo` |
 
-## Account upgrades and minigame shops
-
-### [Arcade](https://idleon.wiki/wiki/Arcade)
-
-9 tables · 77 rows · 12,927 bytes · last edited 2026-09-24
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Bucket Rewards by Color | Amount, Reward, Chance | 3 | Game data, repository held: `ArcadeRewardRepo` |
-| 2 | Bucket Rewards by Color | Amount, Reward, Chance | 6 | Game data, repository held: `ArcadeRewardRepo` |
-| 3 | Bucket Rewards by Color | Amount, Reward, Chance | 8 | Game data, repository held: `ArcadeRewardRepo` |
-| 4 | Bucket Rewards by Color | Amount, Reward, Chance | 11 | Game data, repository held: `ArcadeRewardRepo` |
-| 5 | Bucket Rewards by Color | Amount, Reward, Chance | 13 | Game data, repository held: `ArcadeRewardRepo` |
-| 6 | Bucket Rewards by Color | Amount, Reward, Chance | 9 | Game data, repository held: `ArcadeRewardRepo` |
-| 7 | Bucket Rewards by Color | Amount, Reward, Chance | 3 | Game data, repository held: `ArcadeRewardRepo` |
-| 8 | Rare Reward Odds* | Item, Chance %, Chance Fraction, | 18 | Game data, repository held: `ArcadeRewardRepo` |
-| 9 | Bonus Cost | Bonus Name, Full Cost, w/ Max Reduction | 6 | Game data, no repository: the game's formula (a derived table) |
-
-### [Killroy's Slaughterhouse](https://idleon.wiki/wiki/Killroy's_Slaughterhouse)
-
-3 tables · 61 rows · 17,460 bytes · last edited 2026-08-26
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 2 | Skull Shop | Shop Offers | 4 | Game data, repository held: `SkullShopRepo` |
-| 3 | Room Upgrades | Upgrade, Description | 6 | Game data, no repository: Killroy room upgrades |
-| 4 | Killroy Prime: Damage Multiplier For Total Kills | Only Unique Amount Of First Million Total Kills Are Shown | 51 | Game data, no repository: the game's formula (a derived table) |
-
-### [Guilds](https://idleon.wiki/wiki/Guilds)
-
-4 tables · 58 rows · 9,645 bytes · last edited 2025-04-08
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 2 | Daily Guild Tasks |  | 13 | Game data, repository held: `GuildTaskRepo` |
-| 3 | Weekly Guild Tasks |  | 7 | Game data, repository held: `GuildTaskRepo` |
-| 4 | Guild Giftboxes |  | 20 | Game data, no repository: guild giftboxes |
-| 5 | Guild Giftboxes |  | 18 | Game data, no repository: guild giftboxes |
-
-### [Island Expeditions](https://idleon.wiki/wiki/Island_Expeditions)
-
-4 tables · 44 rows · 8,793 bytes · last edited 2026-04-28
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 |  | Icon, Island, Description | 6 | Game data, no repository: island expeditions |
-| 2 | Islands Unlock Cost Based On How Many Islands Been Unlocked Before | Island, Base, 1, 2, 3, 4, … | 6 | Game data, no repository: island expeditions |
-| 3 | Possible Shimmer Island Challenges | Challenge, Required For 10 Shimmers, For Max. 40 Shimmers | 22 | Game data, no repository: island expeditions |
-| 4 |  |  | 10 | Game data, no repository: island expeditions |
-
-### [The Tome](https://idleon.wiki/wiki/The_Tome)
-
-2 tables · 37 rows · 7,430 bytes · last edited 2026-09-04
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Tome Bonuses | Bonus, Effect, Source | 23 | Game data, repository held: `TomeBonusRepo` |
-| 2 | Current Leaderboard % Thresholds | Interval, Approx. Date (UTC) | 14 | Wiki only: leaderboard thresholds by date |
-
-### [Weekly Battles](https://idleon.wiki/wiki/Weekly_Battles)
-
-4 tables · 27 rows · 5,054 bytes · last edited 2026-09-29
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Weekly Bosses | 1st, 2nd, 3rd, 4th, 5th | 1 | Game data, repository held: `WeeklyBossRepo` |
-| 2 | Shop Rewards |  | 13 | Game data, repository held: `WeeklyShopRepo` |
-| 3 | Shop Rewards: Item Rewards | Item, Price, Description | 9 | Game data, repository held: `WeeklyShopRepo` |
-| 4 | Shop Rewards |  | 4 | Game data, repository held: `WeeklyShopRepo` |
-
-### [Glimbo's Swap Meet](https://idleon.wiki/wiki/Glimbo's_Swap_Meet)
-
-2 tables · 25 rows · 3,982 bytes · last edited 2026-04-05
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 |  | Material Required, Vault Upgrade, Glimbo BOGO Offer | 22 | Game data, repository held: `SlabItemOrderRepo` |
-| 2 | Glimbo Bonuses |  | 3 | Wiki only: Glimbo bonus sources |
-
-### [Equinox](https://idleon.wiki/wiki/Equinox)
-
-1 table · 10 rows · 1,802 bytes · last edited 2026-09-29
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Equinox Bar: Bar requirement for first 10 Upgrades | Upgrade Number, Requirement | 10 | Game data, no repository: equinox bar |
-
 ## Gem Shop
 
 ### [Gem Shop](https://idleon.wiki/wiki/Gem_Shop)
@@ -767,53 +819,198 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | 11 | November 23, 2025 &ndash; November 29, 2025 | Image, Name, Description, Max Purchases, Gem Costs | 8 | Wiki only: limited specials by date |
 | 12 | November 6, 2025 &ndash; November 23, 2025 | Image, Name, Description, Max Purchases, Gem Costs | 5 | Wiki only: limited specials by date |
 
-## World 4 skills
+## Other pages
 
-### [Breeding](https://idleon.wiki/wiki/Breeding)
+### [Eternal Card Pack](https://idleon.wiki/wiki/Eternal_Card_Pack)
 
-9 tables · 156 rows · 33,526 bytes · last edited 2026-09-29
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 17 | Game data, repository held: `BreedingPetStatRepo` |
-| 2 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 17 | Game data, repository held: `BreedingPetStatRepo` |
-| 3 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 18 | Game data, repository held: `BreedingPetStatRepo` |
-| 4 | Unlockable Mobs | Name, Normal, Shiny, Genetic, Shiny Effect, Unlocked From | 16 | Game data, repository held: `BreedingPetStatRepo` |
-| 5 | Egg Rarity | Egg, Base Exp, Mob Power Cap, Next Mob Chance, Chance To Rank Up | 11 | Game data, no repository: egg rarities |
-| 6 | Breedability | Image, Heart, Multi Required, Days to Obtain | 10 | Game data, no repository: breedability |
-| 7 | Shiny Mobs | Level, Days to Obtain, Level, Days to Obtain, Level, Days to Obtain, … | 4 | Game data, no repository: the game's formula (a derived table) |
-| 8 | Pet Arena: Pet Arena First 200 Waves | Wave, Enemies, Wave Adjusted HP Totals | 50 | Game data, no repository: pet arena waves |
-| 9 | Upgrade Tab | Level Unlocked, Upgrade, Max Level, Total Upgrade Costs, Description | 13 | Game data, repository held: `BreedingUpgradeRepo` |
-
-### [The Rift](https://idleon.wiki/wiki/The_Rift)
-
-2 tables · 78 rows · 12,431 bytes · last edited 2026-09-28
+2 tables · 62 rows · 8,449 bytes · last edited 2026-09-12
 
 | # | Section | Columns | Rows | Source |
 | ---: | --- | --- | ---: | --- |
-| 1 | Rift Challenges | Level, Enemy, Base HP, Task | 66 | Game data, repository held: `RiftMonsterRepo` |
-| 2 | Rift Bonuses: List of Bonuses | Unlock Level, Icon, Bonus, Description, | 12 | Game data, repository held: `RiftBonusRepo` |
+| 1 | First 3 cards | Card, Rate, Notes | 49 | Game data, repository held: `CardPackRepo` |
+| 2 | Last Card (Boss Roll) | Card, Rate, Notes | 13 | Game data, repository held: `CardPackRepo` |
 
-### [Laboratory](https://idleon.wiki/wiki/Laboratory)
+### [Galaxy Card Pack](https://idleon.wiki/wiki/Galaxy_Card_Pack)
 
-3 tables · 49 rows · 15,793 bytes · last edited 2026-09-29
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Jewels: Jewel Table | Image, Name, Effect (Base/Spelunker Obol Node), Jewel Spinner Cost, Next Available | 26 | Game data, repository held: `LabJewelRepo` |
-| 2 | Nanochips: Chip Table | Image, Name, Effect, Repository Cost, Next Available | 22 | Game data, repository held: `LabChipRepo` |
-| 3 | Lab Bonuses |  | 1 | Wiki only: a skill's bonuses from every system, kept in Template:Skillingbonus |
-
-### [Cooking](https://idleon.wiki/wiki/Cooking)
-
-4 tables · 42 rows · 53,994 bytes · last edited 2026-09-29
+2 tables · 48 rows · 6,355 bytes · last edited 2026-09-12
 
 | # | Section | Columns | Rows | Source |
 | ---: | --- | --- | ---: | --- |
-| 1 | Table Upgrades | Unlock Order, Unlock Cost, Speed Upgrade, Fire Upgrade, Luck Upgrade | 10 | Game data, no repository: kitchen upgrades |
-| 2 | Leveling Meals: Meal Level Requirements |  | 11 | Game data, no repository: the game's formula (a derived table) |
-| 3 | Using Ribbons: Ribbon Multipliers By Rank | Rank, Multiplier, Bonus Compared to rank before, Rank 1 Ribbons Required | 20 | Game data, no repository: ribbons |
-| 4 | Bonuses |  | 1 | Wiki only: a skill's bonuses from every system, kept in Template:Skillingbonus |
+| 1 | First 3 cards | Card, Rate | 40 | Game data, repository held: `CardPackRepo` |
+| 2 | Last Card (Boss Roll) | Card, Rate | 8 | Game data, repository held: `CardPackRepo` |
+
+### [Smolderin Card Pack](https://idleon.wiki/wiki/Smolderin_Card_Pack)
+
+2 tables · 43 rows · 5,345 bytes · last edited 2026-09-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | First 3 cards | Card, Rate | 32 | Game data, repository held: `CardPackRepo` |
+| 2 | Last Card (Boss Roll) | Card, Rate | 11 | Game data, repository held: `CardPackRepo` |
+
+### [Ancient Card Pack](https://idleon.wiki/wiki/Ancient_Card_Pack)
+
+1 table · 38 rows · 5,800 bytes · last edited 2026-09-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Card, Rate, Notes | 38 | Game data, repository held: `CardPackRepo` |
+
+### [Dungeon Card Pack](https://idleon.wiki/wiki/Dungeon_Card_Pack)
+
+2 tables · 36 rows · 5,044 bytes · last edited 2026-09-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | First 2 cards | Card, Rate, Notes | 13 | Game data, repository held: `CardPackRepo` |
+| 2 | Last Card (Special Roll) | Card, Rate, Notes | 23 | Game data, repository held: `CardPackRepo` |
+
+### [Newbie Card Pack](https://idleon.wiki/wiki/Newbie_Card_Pack)
+
+1 table · 33 rows · 4,980 bytes · last edited 2026-09-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Card, Rate, Notes | 33 | Game data, repository held: `CardPackRepo` |
+
+### [Guild Giftbox](https://idleon.wiki/wiki/Guild_Giftbox)
+
+1 table · 20 rows · 2,983 bytes · last edited 2026-09-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Guild Giftboxes | Item Type, Name, Quantity, Chance, Notes | 20 | Game data, no repository: guild giftboxes |
+
+### [Dilapidated Slush](https://idleon.wiki/wiki/Dilapidated_Slush)
+
+1 table · 10 rows · 1,866 bytes · last edited 2026-09-30
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Bosses, Days, Days per Spawn | 10 | Unsorted: no repository names a column of its rows |
+
+### [Mutated Mush](https://idleon.wiki/wiki/Mutated_Mush)
+
+1 table · 8 rows · 1,326 bytes · last edited 2026-09-30
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Spawns, Days, Days per Spawn | 8 | Unsorted: no repository names a column of its rows |
+
+### [Demented Spiritlord](https://idleon.wiki/wiki/Demented_Spiritlord)
+
+1 table · 6 rows · 763 bytes · last edited 2026-09-30
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Spawns, Days, Days per Spawn | 6 | Unsorted: no repository names a column of its rows |
+
+### [Domeo Magmus](https://idleon.wiki/wiki/Domeo_Magmus)
+
+1 table · 6 rows · 1,008 bytes · last edited 2026-09-30
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 |  | Spawns, Days, Days per Spawn | 6 | Unsorted: no repository names a column of its rows |
+
+## Dungeons
+
+### [Dungeons](https://idleon.wiki/wiki/Dungeons)
+
+10 tables · 103 rows · 14,424 bytes · last edited 2025-03-10
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Party Chance Multiplier | Number of people, Effective droprate | 10 | Game data, no repository: the game's formula (a derived table) |
+| 2 | Traits | Set, Rank Req., Description | 28 | Game data, repository held: `DungeonTraitRepo` |
+| 3 | Passive Stats | Stat, Max Value | 8 | Game data, repository held: `DungeonPassiveRepo` |
+| 4 | Keychains | Item, Description, Cost | 4 | Game data, repository held: `SlabItemOrderRepo` |
+| 5 | Star Talents | Item, Description, Cost, Unlock Req | 5 | Game data, repository held: `FlurboShopRepo` |
+| 6 | Pendants & Rings | Item, Description, Cost, Unlock Req | 10 | Game data, repository held: `FlurboShopRepo` |
+| 7 | Pendants & Rings |  | 10 | Game data, repository held: `FlurboShopRepo` |
+| 8 | Non-Dungeon Stats | Stat, Max Value | 8 | Game data, repository held: `DungeonPassiveRepo` |
+| 9 | Equipment Enhancers | Icon, Type, Bonus | 14 | Game data, repository held: `DungeonEnhancementRepo` |
+| 10 | Icons | +, 0, 1, 2, 3, 4, … | 6 | Game data, no repository: dungeon ranks |
+
+### [Dungeons/Crypt of Snakenhotep](https://idleon.wiki/wiki/Dungeons/Crypt_of_Snakenhotep)
+
+6 tables · 67 rows · 13,312 bytes · last edited 2025-02-24
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Set 1 Rooms: Set 1 Room list | Img, Room, Pass, Wazam | 22 | Game data, repository held: `DungeonRoomRepo` |
+| 2 | Set 2 Rooms: Set 2 Room list | Img, Room, Pass, Wazam | 10 | Game data, repository held: `DungeonRoomRepo` |
+| 3 | Set 3 Rooms: Set 3 Room list | Img, Room, Pass, Wazam | 8 | Game data, repository held: `DungeonRoomRepo` |
+| 4 | Enemies |  | 15 | Game data, repository held: `DungeonEnemyRepo` |
+| 5 | Bosses |  | 3 | Game data, repository held: `DungeonEnemyRepo` |
+| 6 | Bosses: class="nowrap" \| Dialogue Table for Snakenhotep | Dialogue, Conditions | 9 | Game data, repository held: `DialogueLineRepo` |
+
+### [Dungeons/Glacial Basement](https://idleon.wiki/wiki/Dungeons/Glacial_Basement)
+
+4 tables · 33 rows · 5,037 bytes · last edited 2023-02-27
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Jobs: Jobs list | Icon, Job Description, Req Amt, Notes | 18 | Game data, repository held: `DungeonJobRepo` |
+| 2 | Jobs: Ice Dollar Store | Purchase, Cost, Effect | 6 | Game data, repository held: `DungeonJobRepo` |
+| 3 | Enemies |  | 6 | Game data, repository held: `DungeonEnemyRepo` |
+| 4 | Bosses |  | 3 | Game data, repository held: `DungeonEnemyRepo` |
+
+### [Dungeons/Grandfrog's Gazebo](https://idleon.wiki/wiki/Dungeons/Grandfrog's_Gazebo)
+
+6 tables · 33 rows · 6,244 bytes · last edited 2025-02-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Summoning Info: Frog Parts | Image, Name, Description, Source, Summons, Drop chance | 8 | Game data, no repository: dungeon summoning |
+| 2 | Summoning Info: Summoning Grandfrogger | Image, Boss, Ingredients | 4 | Game data, no repository: dungeon summoning |
+| 3 | Summoning Info: Choppin Summons | When, Summons, Tool Req | 5 | Game data, no repository: dungeon summoning |
+| 4 | Enemies |  | 8 | Game data, repository held: `DungeonEnemyRepo` |
+| 5 | Bosses |  | 4 | Game data, repository held: `DungeonEnemyRepo` |
+| 6 | Bosses: class="nowrap" \| Dialogue Table for Grandfrogger | Dialogue, Conditions | 4 | Game data, repository held: `DialogueLineRepo` |
+
+### [Keychains](https://idleon.wiki/wiki/Keychains)
+
+4 tables · 32 rows · 1,607 bytes · last edited 2026-09-13
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Base Keychain Stats | Tier, Defence, Weapon Power | 3 | Game data, repository held: `KeychainBonusRepo` |
+| 2 | Misc 2 Rolling: Tier 1 Keychains | Bonus, Low, Medium, High | 10 | Game data, repository held: `StatBonusRepo` |
+| 3 | Misc 2 Rolling: Tier 2 Keychains | Bonus, Low, Medium, High | 9 | Game data, repository held: `KeychainBonusRepo` |
+| 4 | Misc 2 Rolling: Tier 3 Keychains | Bonus, Low, Medium, High | 10 | Game data, repository held: `KeychainBonusRepo` |
+
+### [Forlorn Grandfrogger](https://idleon.wiki/wiki/Forlorn_Grandfrogger)
+
+1 table · 5 rows · 602 bytes · last edited 2025-02-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 2 | Items needed to summon | Items Needed | 5 | Game data, repository held: `SlabItemOrderRepo` |
+
+### [Rotting Grandfrogger](https://idleon.wiki/wiki/Rotting_Grandfrogger)
+
+1 table · 4 rows · 552 bytes · last edited 2025-02-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 2 | Items needed to summon | Items Needed | 4 | Game data, repository held: `SlabItemOrderRepo` |
+
+### [Grandfrogger](https://idleon.wiki/wiki/Grandfrogger)
+
+1 table · 3 rows · 492 bytes · last edited 2025-02-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 2 | Items needed to summon | Items Needed | 3 | Game data, repository held: `SlabItemOrderRepo` |
+
+### [Vengeful Grandfrogger](https://idleon.wiki/wiki/Vengeful_Grandfrogger)
+
+1 table · 1 rows · 444 bytes · last edited 2025-02-12
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 2 | Items needed to summon | Items Needed | 1 | Game data, no repository: dungeon summoning |
 
 ## World 3 skills
 
@@ -972,104 +1169,6 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | ---: | --- | --- | ---: | --- |
 | 1 | Trap Data | Time, Qty Multi, XP Multi, Shiny Multi, Efficiency | 4 | Game data, repository held: `TrapBoxRepo` |
 
-## Dungeons
-
-### [Dungeons](https://idleon.wiki/wiki/Dungeons)
-
-9 tables · 97 rows · 14,424 bytes · last edited 2025-03-10
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Party Chance Multiplier | Number of people, Effective droprate | 10 | Game data, no repository: the game's formula (a derived table) |
-| 2 | Traits | Set, Rank Req., Description | 28 | Game data, repository held: `DungeonTraitRepo` |
-| 3 | Passive Stats | Stat, Max Value | 8 | Game data, repository held: `DungeonPassiveRepo` |
-| 4 | Keychains | Item, Description, Cost | 4 | Game data, repository held: `SlabItemOrderRepo` |
-| 5 | Star Talents | Item, Description, Cost, Unlock Req | 5 | Game data, repository held: `FlurboShopRepo` |
-| 6 | Pendants & Rings | Item, Description, Cost, Unlock Req | 10 | Game data, repository held: `FlurboShopRepo` |
-| 7 | Pendants & Rings |  | 10 | Game data, repository held: `FlurboShopRepo` |
-| 8 | Non-Dungeon Stats | Stat, Max Value | 8 | Game data, repository held: `DungeonPassiveRepo` |
-| 9 | Equipment Enhancers | Icon, Type, Bonus | 14 | Game data, repository held: `DungeonEnhancementRepo` |
-
-### [Dungeons/Crypt of Snakenhotep](https://idleon.wiki/wiki/Dungeons/Crypt_of_Snakenhotep)
-
-6 tables · 67 rows · 13,312 bytes · last edited 2025-02-24
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Set 1 Rooms: Set 1 Room list | Img, Room, Pass, Wazam | 22 | Game data, repository held: `DungeonRoomRepo` |
-| 2 | Set 2 Rooms: Set 2 Room list | Img, Room, Pass, Wazam | 10 | Game data, repository held: `DungeonRoomRepo` |
-| 3 | Set 3 Rooms: Set 3 Room list | Img, Room, Pass, Wazam | 8 | Game data, repository held: `DungeonRoomRepo` |
-| 4 | Enemies |  | 15 | Game data, repository held: `DungeonEnemyRepo` |
-| 5 | Bosses |  | 3 | Game data, repository held: `DungeonEnemyRepo` |
-| 6 | Bosses: class="nowrap" \| Dialogue Table for Snakenhotep | Dialogue, Conditions | 9 | Game data, repository held: `DialogueLineRepo` |
-
-### [Dungeons/Glacial Basement](https://idleon.wiki/wiki/Dungeons/Glacial_Basement)
-
-4 tables · 33 rows · 5,037 bytes · last edited 2023-02-27
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Jobs: Jobs list | Icon, Job Description, Req Amt, Notes | 18 | Game data, repository held: `DungeonJobRepo` |
-| 2 | Jobs: Ice Dollar Store | Purchase, Cost, Effect | 6 | Game data, repository held: `DungeonJobRepo` |
-| 3 | Enemies |  | 6 | Game data, repository held: `DungeonEnemyRepo` |
-| 4 | Bosses |  | 3 | Game data, repository held: `DungeonEnemyRepo` |
-
-### [Dungeons/Grandfrog's Gazebo](https://idleon.wiki/wiki/Dungeons/Grandfrog's_Gazebo)
-
-6 tables · 33 rows · 6,244 bytes · last edited 2025-02-12
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Summoning Info: Frog Parts | Image, Name, Description, Source, Summons, Drop chance | 8 | Game data, no repository: dungeon summoning |
-| 2 | Summoning Info: Summoning Grandfrogger | Image, Boss, Ingredients | 4 | Game data, no repository: dungeon summoning |
-| 3 | Summoning Info: Choppin Summons | When, Summons, Tool Req | 5 | Game data, no repository: dungeon summoning |
-| 4 | Enemies |  | 8 | Game data, repository held: `DungeonEnemyRepo` |
-| 5 | Bosses |  | 4 | Game data, repository held: `DungeonEnemyRepo` |
-| 6 | Bosses: class="nowrap" \| Dialogue Table for Grandfrogger | Dialogue, Conditions | 4 | Game data, repository held: `DialogueLineRepo` |
-
-### [Keychains](https://idleon.wiki/wiki/Keychains)
-
-4 tables · 32 rows · 1,607 bytes · last edited 2026-09-13
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 1 | Base Keychain Stats | Tier, Defence, Weapon Power | 3 | Game data, repository held: `KeychainBonusRepo` |
-| 2 | Misc 2 Rolling: Tier 1 Keychains | Bonus, Low, Medium, High | 10 | Game data, repository held: `StatBonusRepo` |
-| 3 | Misc 2 Rolling: Tier 2 Keychains | Bonus, Low, Medium, High | 9 | Game data, repository held: `KeychainBonusRepo` |
-| 4 | Misc 2 Rolling: Tier 3 Keychains | Bonus, Low, Medium, High | 10 | Game data, repository held: `KeychainBonusRepo` |
-
-### [Forlorn Grandfrogger](https://idleon.wiki/wiki/Forlorn_Grandfrogger)
-
-1 table · 5 rows · 602 bytes · last edited 2025-02-12
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 2 | Items needed to summon | Items Needed | 5 | Game data, repository held: `SlabItemOrderRepo` |
-
-### [Rotting Grandfrogger](https://idleon.wiki/wiki/Rotting_Grandfrogger)
-
-1 table · 4 rows · 552 bytes · last edited 2025-02-12
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 2 | Items needed to summon | Items Needed | 4 | Game data, repository held: `SlabItemOrderRepo` |
-
-### [Grandfrogger](https://idleon.wiki/wiki/Grandfrogger)
-
-1 table · 3 rows · 492 bytes · last edited 2025-02-12
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 2 | Items needed to summon | Items Needed | 3 | Game data, repository held: `SlabItemOrderRepo` |
-
-### [Vengeful Grandfrogger](https://idleon.wiki/wiki/Vengeful_Grandfrogger)
-
-1 table · 1 rows · 444 bytes · last edited 2025-02-12
-
-| # | Section | Columns | Rows | Source |
-| ---: | --- | --- | ---: | --- |
-| 2 | Items needed to summon | Items Needed | 1 | Game data, no repository: dungeon summoning |
-
 ## Stat sources across systems
 
 ### [Drop Rate](https://idleon.wiki/wiki/Drop_Rate)
@@ -1198,11 +1297,11 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 
 ### [King Doot](https://idleon.wiki/wiki/King_Doot)
 
-1 table · 17 rows · 4,047 bytes · last edited 2025-02-12
+1 table · 17 rows · 3,375 bytes · last edited 2026-09-30
 
 | # | Section | Columns | Rows | Source |
 | ---: | --- | --- | ---: | --- |
-| 2 |  |  | 17 | Game data, repository held: `NpcRepo` |
+| 1 |  |  | 17 | Game data, repository held: `NpcRepo` |
 
 ### [Kattlekruk](https://idleon.wiki/wiki/Kattlekruk)
 
@@ -1770,6 +1869,26 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | 5 | Liquid Shop |  | 44 | Game data, repository held: `BubbleRepo` |
 | 7 | Alchemy Bonuses |  | 1 | Wiki only: a skill's bonuses from every system, kept in Template:Skillingbonus |
 
+## The Caverns (done in W2)
+
+### [The Caverns/Underground Overgrowth](https://idleon.wiki/wiki/The_Caverns/Underground_Overgrowth)
+
+2 tables · 8 rows · 11,824 bytes · last edited 2026-09-29 · task: done in W2
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Underground Overgrowth | Jar Production Explained | 6 | Game data, no repository: caverns (W2) |
+| 2 | Underground Overgrowth | Gilded Jars Explained | 2 | Game data, no repository: caverns (W2) |
+
+### [The Caverns/Glowshroom Tunnels](https://idleon.wiki/wiki/The_Caverns/Glowshroom_Tunnels)
+
+2 tables · 4 rows · 8,114 bytes · last edited 2026-09-29 · task: done in W2
+
+| # | Section | Columns | Rows | Source |
+| ---: | --- | --- | ---: | --- |
+| 1 | Glowshroom Tunnels: Justice Monument Dialogue | Dialogue, Ending | 2 | Game data, no repository: caverns (W2) |
+| 2 | Glowshroom Tunnels | Thanks | 2 | Game data, no repository: caverns (W2) |
+
 ## Sailing (done in W2)
 
 ### [Sailing](https://idleon.wiki/wiki/Sailing)
@@ -1783,19 +1902,18 @@ Rows count the table's data rows. Tables drawn from data, layout tables, prose t
 | 3 | Ships | Level, 1, 25, 50, 100, 200, … | 1 | Game data, no repository: ship tiers |
 | 4 | Chests | , Name, Chance to Get*, Actual float values If Formula less than: | 6 | Game data, no repository: sailing chests |
 
-## The Caverns (done in W2)
+## Store rows on single pages
 
-### [The Caverns/Glowshroom Tunnels](https://idleon.wiki/wiki/The_Caverns/Glowshroom_Tunnels)
+### [Gold Food Coupon](https://idleon.wiki/wiki/Gold_Food_Coupon)
 
-2 tables · 4 rows · 8,114 bytes · last edited 2026-09-29 · task: done in W2
+1 table · 6 rows · 1,740 bytes · last edited 2026-09-12
 
 | # | Section | Columns | Rows | Source |
 | ---: | --- | --- | ---: | --- |
-| 1 | Glowshroom Tunnels: Justice Monument Dialogue | Dialogue, Ending | 2 | Game data, no repository: caverns (W2) |
-| 2 | Glowshroom Tunnels | Thanks | 2 | Game data, no repository: caverns (W2) |
+| 1 |  | Item, Chance | 6 | Game data, repository held: `SlabItemOrderRepo` |
 
 ## Articles whose tables are all drawn from data
 
-281 articles. Listed for completeness; nothing on them is typed.
+100 articles. Listed for completeness; nothing on them is typed.
 
-[Alien Tree](https://idleon.wiki/wiki/Alien_Tree), [Amarok](https://idleon.wiki/wiki/Amarok), [Ancient Golem](https://idleon.wiki/wiki/Ancient_Golem), [Ancient Seaweed Tree](https://idleon.wiki/wiki/Ancient_Seaweed_Tree), [Ancientfish](https://idleon.wiki/wiki/Ancientfish), [Baba Yaga](https://idleon.wiki/wiki/Baba_Yaga), [Baby Boa](https://idleon.wiki/wiki/Baby_Boa), [Baby Troll](https://idleon.wiki/wiki/Baby_Troll), [Balloonfish](https://idleon.wiki/wiki/Balloonfish), [Bamboo Spirit](https://idleon.wiki/wiki/Bamboo_Spirit), [Bamboo Tree](https://idleon.wiki/wiki/Bamboo_Tree), [Bandit Bob](https://idleon.wiki/wiki/Bandit_Bob), [Bee Hive](https://idleon.wiki/wiki/Bee_Hive), [Beefie](https://idleon.wiki/wiki/Beefie), [Bestiary/Table](https://idleon.wiki/wiki/Bestiary/Table), [Biggie Hours](https://idleon.wiki/wiki/Biggie_Hours), [Biggole Mole](https://idleon.wiki/wiki/Biggole_Mole), [Biggole Wurm](https://idleon.wiki/wiki/Biggole_Wurm), [Birch Tree](https://idleon.wiki/wiki/Birch_Tree), [Bloodbone](https://idleon.wiki/wiki/Bloodbone), [Bloque](https://idleon.wiki/wiki/Bloque), [Blue Gigafrog](https://idleon.wiki/wiki/Blue_Gigafrog), [Blunder Hills Achievements](https://idleon.wiki/wiki/Blunder_Hills_Achievements), [Boomy Mine](https://idleon.wiki/wiki/Boomy_Mine), [Boop](https://idleon.wiki/wiki/Boop), [Bop Box](https://idleon.wiki/wiki/Bop_Box), [Bored Bean](https://idleon.wiki/wiki/Bored_Bean), [Buried Church](https://idleon.wiki/wiki/Buried_Church), [Butterfly Bar](https://idleon.wiki/wiki/Butterfly_Bar), [Cactopunk](https://idleon.wiki/wiki/Cactopunk), [Carrotman](https://idleon.wiki/wiki/Carrotman), [Caustic Glaciaxus](https://idleon.wiki/wiki/Caustic_Glaciaxus), [Ceramic Spirit](https://idleon.wiki/wiki/Ceramic_Spirit), [Cheese Nub](https://idleon.wiki/wiki/Cheese_Nub), [Chizoar](https://idleon.wiki/wiki/Chizoar), [Choccie](https://idleon.wiki/wiki/Choccie), [Chromatium Frog](https://idleon.wiki/wiki/Chromatium_Frog), [Citringe](https://idleon.wiki/wiki/Citringe), [Clammie](https://idleon.wiki/wiki/Clammie), [Copper Vein](https://idleon.wiki/wiki/Copper_Vein), [Coralcave Crab](https://idleon.wiki/wiki/Coralcave_Crab), [Coralcave Guardian](https://idleon.wiki/wiki/Coralcave_Guardian), [Crabcake](https://idleon.wiki/wiki/Crabcake), [Crawler](https://idleon.wiki/wiki/Crawler), [Crescent Spud](https://idleon.wiki/wiki/Crescent_Spud), [Cryosnake](https://idleon.wiki/wiki/Cryosnake), [Crystal Candalight](https://idleon.wiki/wiki/Crystal_Candalight), [Crystal Capybara](https://idleon.wiki/wiki/Crystal_Capybara), [Crystal Carrot](https://idleon.wiki/wiki/Crystal_Carrot), [Crystal Cattle](https://idleon.wiki/wiki/Crystal_Cattle), [Crystal Crabal](https://idleon.wiki/wiki/Crystal_Crabal), [Crystal Custard](https://idleon.wiki/wiki/Crystal_Custard), [Crystal Cuttlefish](https://idleon.wiki/wiki/Crystal_Cuttlefish), [Crystal Glunko](https://idleon.wiki/wiki/Crystal_Glunko), [Cubed Tree](https://idleon.wiki/wiki/Cubed_Tree), [Dandelioli Tree](https://idleon.wiki/wiki/Dandelioli_Tree), [Decaying Crevasse](https://idleon.wiki/wiki/Decaying_Crevasse), [Dedotated Ram](https://idleon.wiki/wiki/Dedotated_Ram), [Demented Spiritlord](https://idleon.wiki/wiki/Demented_Spiritlord), [Dementia Vein](https://idleon.wiki/wiki/Dementia_Vein), [Demon Genie](https://idleon.wiki/wiki/Demon_Genie), [Demonblub](https://idleon.wiki/wiki/Demonblub), [Dig Doug](https://idleon.wiki/wiki/Dig_Doug), [Dilapidated Slush](https://idleon.wiki/wiki/Dilapidated_Slush), [Domeo Magmus](https://idleon.wiki/wiki/Domeo_Magmus), [Donut](https://idleon.wiki/wiki/Donut), [Doodlefish](https://idleon.wiki/wiki/Doodlefish), [Dr Defecaus](https://idleon.wiki/wiki/Dr_Defecaus), [Dreadlo Vein](https://idleon.wiki/wiki/Dreadlo_Vein), [Dreadnaught Captain](https://idleon.wiki/wiki/Dreadnaught_Captain), [DropTable1](https://idleon.wiki/wiki/DropTable1), [DropTable10](https://idleon.wiki/wiki/DropTable10), [DropTable11](https://idleon.wiki/wiki/DropTable11), [DropTable12](https://idleon.wiki/wiki/DropTable12), [DropTable13](https://idleon.wiki/wiki/DropTable13), [DropTable14](https://idleon.wiki/wiki/DropTable14), [DropTable15](https://idleon.wiki/wiki/DropTable15), [DropTable16](https://idleon.wiki/wiki/DropTable16), [DropTable17](https://idleon.wiki/wiki/DropTable17), [DropTable18](https://idleon.wiki/wiki/DropTable18), [DropTable19](https://idleon.wiki/wiki/DropTable19), [DropTable2](https://idleon.wiki/wiki/DropTable2), [DropTable20](https://idleon.wiki/wiki/DropTable20), [DropTable21](https://idleon.wiki/wiki/DropTable21), [DropTable22](https://idleon.wiki/wiki/DropTable22), [DropTable23](https://idleon.wiki/wiki/DropTable23), [DropTable25](https://idleon.wiki/wiki/DropTable25), [DropTable26](https://idleon.wiki/wiki/DropTable26), [DropTable27](https://idleon.wiki/wiki/DropTable27), [DropTable28](https://idleon.wiki/wiki/DropTable28), [DropTable29](https://idleon.wiki/wiki/DropTable29), [DropTable3](https://idleon.wiki/wiki/DropTable3), [DropTable30](https://idleon.wiki/wiki/DropTable30), [DropTable31](https://idleon.wiki/wiki/DropTable31), [DropTable32](https://idleon.wiki/wiki/DropTable32), [DropTable33](https://idleon.wiki/wiki/DropTable33), [DropTable34](https://idleon.wiki/wiki/DropTable34), [DropTable35](https://idleon.wiki/wiki/DropTable35), [DropTable36](https://idleon.wiki/wiki/DropTable36), [DropTable37](https://idleon.wiki/wiki/DropTable37), [DropTable38](https://idleon.wiki/wiki/DropTable38), [DropTable39](https://idleon.wiki/wiki/DropTable39), [DropTable3b](https://idleon.wiki/wiki/DropTable3b), [DropTable3c](https://idleon.wiki/wiki/DropTable3c), [DropTable4](https://idleon.wiki/wiki/DropTable4), [DropTable5](https://idleon.wiki/wiki/DropTable5), [DropTable5b](https://idleon.wiki/wiki/DropTable5b), [DropTable5c](https://idleon.wiki/wiki/DropTable5c), [DropTable6](https://idleon.wiki/wiki/DropTable6), [DropTable7](https://idleon.wiki/wiki/DropTable7), [DropTable8](https://idleon.wiki/wiki/DropTable8), [DropTable9](https://idleon.wiki/wiki/DropTable9), [Dungeon Frog](https://idleon.wiki/wiki/Dungeon_Frog), [Eamsy Earl](https://idleon.wiki/wiki/Eamsy_Earl), [Efaunt](https://idleon.wiki/wiki/Efaunt), [Effervescent Eucalyptus Tree](https://idleon.wiki/wiki/Effervescent_Eucalyptus_Tree), [Eggroll](https://idleon.wiki/wiki/Eggroll), [Eldritch Croaker](https://idleon.wiki/wiki/Eldritch_Croaker), [Enraged Snakenhotep](https://idleon.wiki/wiki/Enraged_Snakenhotep), [Equinox Broadbass](https://idleon.wiki/wiki/Equinox_Broadbass), [Equinox Willow Tree](https://idleon.wiki/wiki/Equinox_Willow_Tree), [Events](https://idleon.wiki/wiki/Events), [Events/Valenslimes Day/2023](https://idleon.wiki/wiki/Events/Valenslimes_Day/2023), [Fairy Hovel](https://idleon.wiki/wiki/Fairy_Hovel), [Fearful Tunnel](https://idleon.wiki/wiki/Fearful_Tunnel), [Fire Spirit](https://idleon.wiki/wiki/Fire_Spirit), [Firefly Nest](https://idleon.wiki/wiki/Firefly_Nest), [Fishing Minigame](https://idleon.wiki/wiki/Fishing_Minigame), [Flombeige](https://idleon.wiki/wiki/Flombeige), [Floofie](https://idleon.wiki/wiki/Floofie), [Fly Nest](https://idleon.wiki/wiki/Fly_Nest), [Flying Worm](https://idleon.wiki/wiki/Flying_Worm), [Forest Tree](https://idleon.wiki/wiki/Forest_Tree), [Frog](https://idleon.wiki/wiki/Frog), [Frost Flake](https://idleon.wiki/wiki/Frost_Flake), [Frostbite Tundra Achievements](https://idleon.wiki/wiki/Frostbite_Tundra_Achievements), [Gelatinous Cuboid](https://idleon.wiki/wiki/Gelatinous_Cuboid), [Ghost (Event)](https://idleon.wiki/wiki/Ghost_%28Event%29), [Gigafrog](https://idleon.wiki/wiki/Gigafrog), [Glaciaxus](https://idleon.wiki/wiki/Glaciaxus), [Globohopper](https://idleon.wiki/wiki/Globohopper), [Gloomie Mushroom](https://idleon.wiki/wiki/Gloomie_Mushroom), [Glowfish](https://idleon.wiki/wiki/Glowfish), [Glublin](https://idleon.wiki/wiki/Glublin), [Glunko The Massive](https://idleon.wiki/wiki/Glunko_The_Massive), [Godshard Vein](https://idleon.wiki/wiki/Godshard_Vein), [Gold Vein](https://idleon.wiki/wiki/Gold_Vein), [Golden Glaciaxus](https://idleon.wiki/wiki/Golden_Glaciaxus), [Green Mushroom](https://idleon.wiki/wiki/Green_Mushroom), [Grocery Bag](https://idleon.wiki/wiki/Grocery_Bag), [Grumblo](https://idleon.wiki/wiki/Grumblo), [Hyper Obol Stack](https://idleon.wiki/wiki/Hyper_Obol_Stack), [Hyperion Nebula Achievements](https://idleon.wiki/wiki/Hyperion_Nebula_Achievements), [Ice Guard](https://idleon.wiki/wiki/Ice_Guard), [Icicle Nest](https://idleon.wiki/wiki/Icicle_Nest), [Inevitable Snakenhotep](https://idleon.wiki/wiki/Inevitable_Snakenhotep), [Iron Vein](https://idleon.wiki/wiki/Iron_Vein), [Jellofish](https://idleon.wiki/wiki/Jellofish), [Jungle Tree](https://idleon.wiki/wiki/Jungle_Tree), [Kelpfish](https://idleon.wiki/wiki/Kelpfish), [King Frog](https://idleon.wiki/wiki/King_Frog), [Ladybug Nest](https://idleon.wiki/wiki/Ladybug_Nest), [Lampar](https://idleon.wiki/wiki/Lampar), [Lantern Spirit](https://idleon.wiki/wiki/Lantern_Spirit), [Lava Slimer](https://idleon.wiki/wiki/Lava_Slimer), [Lazlo](https://idleon.wiki/wiki/Lazlo), [Leek Spirit](https://idleon.wiki/wiki/Leek_Spirit), [Litterbug Nest](https://idleon.wiki/wiki/Litterbug_Nest), [Litterfish](https://idleon.wiki/wiki/Litterfish), [Lustre Vein](https://idleon.wiki/wiki/Lustre_Vein), [Maccie](https://idleon.wiki/wiki/Maccie), [Mafioso](https://idleon.wiki/wiki/Mafioso), [Magni Pufferfin](https://idleon.wiki/wiki/Magni_Pufferfin), [Mama Troll](https://idleon.wiki/wiki/Mama_Troll), [Mamooth](https://idleon.wiki/wiki/Mamooth), [Mantaray](https://idleon.wiki/wiki/Mantaray), [Maple Tree](https://idleon.wiki/wiki/Maple_Tree), [Marble Vein](https://idleon.wiki/wiki/Marble_Vein), [Marvelous Obol Stack](https://idleon.wiki/wiki/Marvelous_Obol_Stack), [Mashed Potato](https://idleon.wiki/wiki/Mashed_Potato), [Mimic](https://idleon.wiki/wiki/Mimic), [Minichief Spirit](https://idleon.wiki/wiki/Minichief_Spirit), [Mister Brightside](https://idleon.wiki/wiki/Mister_Brightside), [Molti](https://idleon.wiki/wiki/Molti), [Moonmoon](https://idleon.wiki/wiki/Moonmoon), [Mote Hovel](https://idleon.wiki/wiki/Mote_Hovel), [Mr Blueberry](https://idleon.wiki/wiki/Mr_Blueberry), [Mutated Mush](https://idleon.wiki/wiki/Mutated_Mush), [Neyeptune](https://idleon.wiki/wiki/Neyeptune), [Noble Clam](https://idleon.wiki/wiki/Noble_Clam), [Nutto](https://idleon.wiki/wiki/Nutto), [Oak Tree](https://idleon.wiki/wiki/Oak_Tree), [Octodar](https://idleon.wiki/wiki/Octodar), [One Way Opening](https://idleon.wiki/wiki/One_Way_Opening), [Palm Tree](https://idleon.wiki/wiki/Palm_Tree), [Penguin](https://idleon.wiki/wiki/Penguin), [Pet Crystal](https://idleon.wiki/wiki/Pet_Crystal), [Pincermin](https://idleon.wiki/wiki/Pincermin), [Pirate Deckhand](https://idleon.wiki/wiki/Pirate_Deckhand), [Pirate Underling](https://idleon.wiki/wiki/Pirate_Underling), [Plasti Doug](https://idleon.wiki/wiki/Plasti_Doug), [Platinum Vein](https://idleon.wiki/wiki/Platinum_Vein), [Poisonic Frog](https://idleon.wiki/wiki/Poisonic_Frog), [Poop](https://idleon.wiki/wiki/Poop), [Prayers](https://idleon.wiki/wiki/Prayers), [Prehistrium Vein](https://idleon.wiki/wiki/Prehistrium_Vein), [Pufferblob](https://idleon.wiki/wiki/Pufferblob), [Purgatory Stalker](https://idleon.wiki/wiki/Purgatory_Stalker), [Purp Mushroom](https://idleon.wiki/wiki/Purp_Mushroom), [Purple Demon](https://idleon.wiki/wiki/Purple_Demon), [Purple Mushroom](https://idleon.wiki/wiki/Purple_Mushroom), [Quality Obol Stack](https://idleon.wiki/wiki/Quality_Obol_Stack), [Quenchie](https://idleon.wiki/wiki/Quenchie), [Quest Items](https://idleon.wiki/wiki/Quest_Items), [Rat](https://idleon.wiki/wiki/Rat), [Red Mushroom](https://idleon.wiki/wiki/Red_Mushroom), [Ricecake](https://idleon.wiki/wiki/Ricecake), [River Spirit](https://idleon.wiki/wiki/River_Spirit), [Royal Egg](https://idleon.wiki/wiki/Royal_Egg), [Saharan Foal](https://idleon.wiki/wiki/Saharan_Foal), [Samurai Guardian](https://idleon.wiki/wiki/Samurai_Guardian), [Sand Castle](https://idleon.wiki/wiki/Sand_Castle), [Sand Giant](https://idleon.wiki/wiki/Sand_Giant), [Sandy Pot](https://idleon.wiki/wiki/Sandy_Pot), [Scarab Nest](https://idleon.wiki/wiki/Scarab_Nest), [Sentient Bowl](https://idleon.wiki/wiki/Sentient_Bowl), [Sheepie](https://idleon.wiki/wiki/Sheepie), [Shell Snake](https://idleon.wiki/wiki/Shell_Snake), [Shellslug](https://idleon.wiki/wiki/Shellslug), [Sir Stache](https://idleon.wiki/wiki/Sir_Stache), [Skydoggie Spirit](https://idleon.wiki/wiki/Skydoggie_Spirit), [Slime](https://idleon.wiki/wiki/Slime), [Smithing/Anvil Tab 1](https://idleon.wiki/wiki/Smithing/Anvil_Tab_1), [Smithing/Anvil Tab 2](https://idleon.wiki/wiki/Smithing/Anvil_Tab_2), [Smithing/Anvil Tab 3](https://idleon.wiki/wiki/Smithing/Anvil_Tab_3), [Smithing/Anvil Tab 4](https://idleon.wiki/wiki/Smithing/Anvil_Tab_4), [Smithing/Anvil Tab 5](https://idleon.wiki/wiki/Smithing/Anvil_Tab_5), [Smithing/Anvil Tab 6](https://idleon.wiki/wiki/Smithing/Anvil_Tab_6), [Smithing/Anvil Tab 7](https://idleon.wiki/wiki/Smithing/Anvil_Tab_7), [Smolderin' Plateau Achievements](https://idleon.wiki/wiki/Smolderin'_Plateau_Achievements), [Snakenhotep](https://idleon.wiki/wiki/Snakenhotep), [Snelbie](https://idleon.wiki/wiki/Snelbie), [Snowden](https://idleon.wiki/wiki/Snowden), [Snowman](https://idleon.wiki/wiki/Snowman), [Soda Can](https://idleon.wiki/wiki/Soda_Can), [Spearfish](https://idleon.wiki/wiki/Spearfish), [Special Talents](https://idleon.wiki/wiki/Special_Talents), [Spirited Valley Achievements](https://idleon.wiki/wiki/Spirited_Valley_Achievements), [Sprout Spirit](https://idleon.wiki/wiki/Sprout_Spirit), [Stamps](https://idleon.wiki/wiki/Stamps), [Starfire Vein](https://idleon.wiki/wiki/Starfire_Vein), [Stilted Seeker](https://idleon.wiki/wiki/Stilted_Seeker), [Stiltmole](https://idleon.wiki/wiki/Stiltmole), [Stump Tree](https://idleon.wiki/wiki/Stump_Tree), [Suggma](https://idleon.wiki/wiki/Suggma), [SuperDropTable1](https://idleon.wiki/wiki/SuperDropTable1), [SuperDropTable2](https://idleon.wiki/wiki/SuperDropTable2), [SuperDropTable3](https://idleon.wiki/wiki/SuperDropTable3), [SuperDropTable4](https://idleon.wiki/wiki/SuperDropTable4), [SuperDropTable5](https://idleon.wiki/wiki/SuperDropTable5), [SuperDropTable6](https://idleon.wiki/wiki/SuperDropTable6), [SuperDropTable7](https://idleon.wiki/wiki/SuperDropTable7), [TV](https://idleon.wiki/wiki/TV), [Target](https://idleon.wiki/wiki/Target), [Thermister](https://idleon.wiki/wiki/Thermister), [Toilet Tree](https://idleon.wiki/wiki/Toilet_Tree), [Tokens](https://idleon.wiki/wiki/Tokens), [Tools](https://idleon.wiki/wiki/Tools), [Tremor Wurm](https://idleon.wiki/wiki/Tremor_Wurm), [Trench Fish](https://idleon.wiki/wiki/Trench_Fish), [Tyson](https://idleon.wiki/wiki/Tyson), [Valentslime](https://idleon.wiki/wiki/Valentslime), [Void Vein](https://idleon.wiki/wiki/Void_Vein), [Walking Stick](https://idleon.wiki/wiki/Walking_Stick), [Weapons](https://idleon.wiki/wiki/Weapons), [Wispy Tree](https://idleon.wiki/wiki/Wispy_Tree), [Wode Board](https://idleon.wiki/wiki/Wode_Board), [Wood Mushroom](https://idleon.wiki/wiki/Wood_Mushroom), [Woodlin Spirit](https://idleon.wiki/wiki/Woodlin_Spirit), [Xylobone](https://idleon.wiki/wiki/Xylobone), [Yum Yum Desert Achievements](https://idleon.wiki/wiki/Yum_Yum_Desert_Achievements)
+[Alien Tree](https://idleon.wiki/wiki/Alien_Tree), [Amarok](https://idleon.wiki/wiki/Amarok), [Ancient Seaweed Tree](https://idleon.wiki/wiki/Ancient_Seaweed_Tree), [Bamboo Tree](https://idleon.wiki/wiki/Bamboo_Tree), [Bandit Bob](https://idleon.wiki/wiki/Bandit_Bob), [Bee Hive](https://idleon.wiki/wiki/Bee_Hive), [Beefie](https://idleon.wiki/wiki/Beefie), [Bestiary/Table](https://idleon.wiki/wiki/Bestiary/Table), [Birch Tree](https://idleon.wiki/wiki/Birch_Tree), [Blue Gigafrog](https://idleon.wiki/wiki/Blue_Gigafrog), [Blunder Hills Achievements](https://idleon.wiki/wiki/Blunder_Hills_Achievements), [Buried Church](https://idleon.wiki/wiki/Buried_Church), [Butterfly Bar](https://idleon.wiki/wiki/Butterfly_Bar), [Cactopunk](https://idleon.wiki/wiki/Cactopunk), [Caustic Glaciaxus](https://idleon.wiki/wiki/Caustic_Glaciaxus), [Chizoar](https://idleon.wiki/wiki/Chizoar), [Chromatium Frog](https://idleon.wiki/wiki/Chromatium_Frog), [Copper Vein](https://idleon.wiki/wiki/Copper_Vein), [Crescent Spud](https://idleon.wiki/wiki/Crescent_Spud), [Cubed Tree](https://idleon.wiki/wiki/Cubed_Tree), [Dandelioli Tree](https://idleon.wiki/wiki/Dandelioli_Tree), [Decaying Crevasse](https://idleon.wiki/wiki/Decaying_Crevasse), [Dementia Vein](https://idleon.wiki/wiki/Dementia_Vein), [Dreadlo Vein](https://idleon.wiki/wiki/Dreadlo_Vein), [Dungeon Frog](https://idleon.wiki/wiki/Dungeon_Frog), [Efaunt](https://idleon.wiki/wiki/Efaunt), [Effervescent Eucalyptus Tree](https://idleon.wiki/wiki/Effervescent_Eucalyptus_Tree), [Eldritch Croaker](https://idleon.wiki/wiki/Eldritch_Croaker), [Enraged Snakenhotep](https://idleon.wiki/wiki/Enraged_Snakenhotep), [Equinox Willow Tree](https://idleon.wiki/wiki/Equinox_Willow_Tree), [Events](https://idleon.wiki/wiki/Events), [Events/Valenslimes Day/2023](https://idleon.wiki/wiki/Events/Valenslimes_Day/2023), [Fairy Hovel](https://idleon.wiki/wiki/Fairy_Hovel), [Fearful Tunnel](https://idleon.wiki/wiki/Fearful_Tunnel), [Firefly Nest](https://idleon.wiki/wiki/Firefly_Nest), [Fishing Minigame](https://idleon.wiki/wiki/Fishing_Minigame), [Fly Nest](https://idleon.wiki/wiki/Fly_Nest), [Forest Tree](https://idleon.wiki/wiki/Forest_Tree), [Frostbite Tundra Achievements](https://idleon.wiki/wiki/Frostbite_Tundra_Achievements), [Glaciaxus](https://idleon.wiki/wiki/Glaciaxus), [Globohopper](https://idleon.wiki/wiki/Globohopper), [Godshard Vein](https://idleon.wiki/wiki/Godshard_Vein), [Gold Vein](https://idleon.wiki/wiki/Gold_Vein), [Golden Glaciaxus](https://idleon.wiki/wiki/Golden_Glaciaxus), [Grocery Bag](https://idleon.wiki/wiki/Grocery_Bag), [Grumblo](https://idleon.wiki/wiki/Grumblo), [Hyper Obol Stack](https://idleon.wiki/wiki/Hyper_Obol_Stack), [Hyperion Nebula Achievements](https://idleon.wiki/wiki/Hyperion_Nebula_Achievements), [Ice Guard](https://idleon.wiki/wiki/Ice_Guard), [Icicle Nest](https://idleon.wiki/wiki/Icicle_Nest), [Inevitable Snakenhotep](https://idleon.wiki/wiki/Inevitable_Snakenhotep), [Iron Vein](https://idleon.wiki/wiki/Iron_Vein), [Jungle Tree](https://idleon.wiki/wiki/Jungle_Tree), [King Frog](https://idleon.wiki/wiki/King_Frog), [Ladybug Nest](https://idleon.wiki/wiki/Ladybug_Nest), [Lava Slimer](https://idleon.wiki/wiki/Lava_Slimer), [Lazlo](https://idleon.wiki/wiki/Lazlo), [Litterbug Nest](https://idleon.wiki/wiki/Litterbug_Nest), [Lustre Vein](https://idleon.wiki/wiki/Lustre_Vein), [Maple Tree](https://idleon.wiki/wiki/Maple_Tree), [Marble Vein](https://idleon.wiki/wiki/Marble_Vein), [Marvelous Obol Stack](https://idleon.wiki/wiki/Marvelous_Obol_Stack), [Mote Hovel](https://idleon.wiki/wiki/Mote_Hovel), [Oak Tree](https://idleon.wiki/wiki/Oak_Tree), [One Way Opening](https://idleon.wiki/wiki/One_Way_Opening), [Palm Tree](https://idleon.wiki/wiki/Palm_Tree), [Pet Crystal](https://idleon.wiki/wiki/Pet_Crystal), [Platinum Vein](https://idleon.wiki/wiki/Platinum_Vein), [Poisonic Frog](https://idleon.wiki/wiki/Poisonic_Frog), [Prayers](https://idleon.wiki/wiki/Prayers), [Prehistrium Vein](https://idleon.wiki/wiki/Prehistrium_Vein), [Quality Obol Stack](https://idleon.wiki/wiki/Quality_Obol_Stack), [Quest Items](https://idleon.wiki/wiki/Quest_Items), [Saharan Foal](https://idleon.wiki/wiki/Saharan_Foal), [Scarab Nest](https://idleon.wiki/wiki/Scarab_Nest), [Sentient Bowl](https://idleon.wiki/wiki/Sentient_Bowl), [Smithing/Anvil Tab 1](https://idleon.wiki/wiki/Smithing/Anvil_Tab_1), [Smithing/Anvil Tab 2](https://idleon.wiki/wiki/Smithing/Anvil_Tab_2), [Smithing/Anvil Tab 3](https://idleon.wiki/wiki/Smithing/Anvil_Tab_3), [Smithing/Anvil Tab 4](https://idleon.wiki/wiki/Smithing/Anvil_Tab_4), [Smithing/Anvil Tab 5](https://idleon.wiki/wiki/Smithing/Anvil_Tab_5), [Smithing/Anvil Tab 6](https://idleon.wiki/wiki/Smithing/Anvil_Tab_6), [Smithing/Anvil Tab 7](https://idleon.wiki/wiki/Smithing/Anvil_Tab_7), [Smolderin' Plateau Achievements](https://idleon.wiki/wiki/Smolderin'_Plateau_Achievements), [Snakenhotep](https://idleon.wiki/wiki/Snakenhotep), [Snowden](https://idleon.wiki/wiki/Snowden), [Special Talents](https://idleon.wiki/wiki/Special_Talents), [Spirited Valley Achievements](https://idleon.wiki/wiki/Spirited_Valley_Achievements), [Stamps](https://idleon.wiki/wiki/Stamps), [Starfire Vein](https://idleon.wiki/wiki/Starfire_Vein), [Stump Tree](https://idleon.wiki/wiki/Stump_Tree), [Target](https://idleon.wiki/wiki/Target), [Toilet Tree](https://idleon.wiki/wiki/Toilet_Tree), [Tokens](https://idleon.wiki/wiki/Tokens), [Tools](https://idleon.wiki/wiki/Tools), [Verminous](https://idleon.wiki/wiki/Verminous), [Void Vein](https://idleon.wiki/wiki/Void_Vein), [Weapons](https://idleon.wiki/wiki/Weapons), [Wispy Tree](https://idleon.wiki/wiki/Wispy_Tree), [Yum Yum Desert Achievements](https://idleon.wiki/wiki/Yum_Yum_Desert_Achievements)

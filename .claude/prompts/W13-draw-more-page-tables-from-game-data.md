@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** The brief's four questions (order, Research's notes, where the ribbon bonuses come from, missing repositories) are asked in the worker's question round. |
+| **Status** | **Ready** (Part C added 2026-09-30). The brief's four questions (order, Research's notes, where the ribbon bonuses come from, missing repositories) are asked in the worker's question round. |
 
 **Why this model.** Opus: six articles whose design must be kept while the data moves to modules, several formulas to find in code (the ribbon multipliers with emperor set and equinox, 90 dungeon ranks), and a data-page fix across every joined string.
 
@@ -77,11 +77,19 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      maintainer's allowance, 2026-09-29), named in the report and the change
      fragment, each with a docstring on what its values mean and what the
      game does with them. Names follow Task 8's rule: the system and the thing.
+     **Crops (`CropRepo`) and Cooking's ribbons are this task's alone**:
+     Task 10, which builds the repositories for the wiki's other hand-written
+     tables, leaves both to W13 so they are built once.
    - **Each table stands with its notes page emptied**: game facts drawn from
      data, notes only for what the game does not hold.
    - **The Item fix**: a part beginning `_` begins with a space when strings
      are joined; a test over every joined string in `Module:Item/data.json`;
      republished with the maintainer's go.
+   - **Part C, a card's infobox**: `Module:ItemBox` leaves out the Sell
+     Price row for a card and for nothing else; `Frog Card` shows none,
+     `Copper Ore` still shows its price. Built on the live module.
+   - **Cooking's Unlocking Recipes is an HTML `<table>`**, not `{|` markup:
+     read it as such when pairing its 71 rows.
    - **Part B, the Royal Armory (was W8)**:
      - **The maintainer's figures are expectations, not values.** Shelf 2
      `+1 Talent PTS per level`, shelf 3 `+4% per level`, shelf 5

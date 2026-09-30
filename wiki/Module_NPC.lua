@@ -7,6 +7,8 @@
 -- p.store   emits one NPCStore per NPC. Data:NPCs calls this, and that is
 --           what fills the NPCData table.
 -- p.count   how many NPCs the data holds, for a page that wants to say.
+-- p.card    the cards an NPC hands over at the first meeting, for
+--           Template:NPCInfobox/Box; empty for every other NPC.
 
 local data = mw.loadJsonData('Module:NPC/data.json')
 local p = {}
@@ -41,6 +43,22 @@ end
 
 function p.count()
     return #data.npcs
+end
+
+local CONDITIONS = {
+    first_meeting = 'At the first meeting, standing on the first platform',
+}
+
+function p.card(frame)
+    local name = mw.text.trim(frame.args[1] or '')
+    for _, one in ipairs(data.npcs) do
+        if one.name == name and one.cardGrant then
+            local grant = one.cardGrant
+            return frame:preprocess(string.format('{{ItemDisplay|%s}} ×%d<br><small>%s</small>',
+                grant.card, grant.quantity, CONDITIONS[grant.condition] or grant.condition))
+        end
+    end
+    return ''
 end
 
 return p

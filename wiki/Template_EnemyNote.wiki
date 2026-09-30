@@ -1,0 +1,53 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes these.
+| content = The bot supplies a monster's stats, places and drops. This overrides where the wiki places a monster the game places on no map.
+}}
+
+Overrides the wiki's answer for where a monster is, on the monster's own page.
+Stores one row in the '''EnemyNotes''' Cargo table and shows nothing.
+
+The game places minibosses, the Rift's and the Caverns' monsters and the event
+monsters on no map. For those, [[Module:Enemy/data.json]] carries the wiki's
+area, world and a line for where else they appear. A value given here is shown
+instead, on the monster's infobox and on the area pages ([[Module:Area]]). A
+value the game gives is not overridden.
+
+A note about the monster is plain text on its page, under the infobox.
+
+=== Usage ===
+<pre>{{EnemyNote|area=Birch Enclave|world=Blunder Hills|where=[[Colosseum/Dewdrop|Dewdrop Colosseum]]}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>area</code> || A map, as the area pages name it.
+|-
+| <code>world</code> || A world.
+|-
+| <code>where</code> || Where else it appears. Wikitext.
+|-
+| <code>enemy</code> || The monster's article, if the call is not on it. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+A sandbox page stores nothing.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=EnemyNotes
+ |Enemy=String
+ |EnemyKey=String
+ |Area=String
+ |AreaKey=String
+ |World=String
+ |AlsoFound=Wikitext
+}}</noinclude><includeonly>{{#ifeq:{{NAMESPACE}}||{{#cargo_store:_table=EnemyNotes
+ |Enemy={{{enemy|{{PAGENAME}}}}}
+ |EnemyKey={{#replace:{{#replace:{{{enemy|{{PAGENAME}}}}}|&#39;|}}|'|}}
+ |Area={{{area|}}}
+ |AreaKey={{#replace:{{#replace:{{{area|}}}|&#39;|}}|'|}}
+ |World={{{world|}}}
+ |AlsoFound={{{where|}}}
+}}}}</includeonly>

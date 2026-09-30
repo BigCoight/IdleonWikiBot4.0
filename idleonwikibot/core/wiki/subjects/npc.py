@@ -13,7 +13,28 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     name_key,
 )
+from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+
+
+def card_grants(source: Source) -> dict[str, dict[str, Any]]:
+    """Cards the game hands over when a player first meets an NPC, by NPC.
+
+    Bandit Bob's: ten of his card at the first meeting, if the player stands on
+    the map's first platform (`EnemyRulesRepo`'s code drops). Elsewhere he hits
+    for 999,999 instead.
+    """
+    rules = source.repo(EnemyRulesRepo).rules()
+    return {
+        one.monster: {
+            "card": source.card_name(one.item),
+            "quantity": float(one.quantity),
+            "condition": one.condition,
+            "platform": one.node,
+        }
+        for one in (rules.code_drops if rules else [])
+        if one.condition == "first_meeting"
+    }
 
 
 def npc_rows(source: Source) -> list[dict[str, Any]]:
@@ -29,8 +50,12 @@ def npc_rows(source: Source) -> list[dict[str, Any]]:
 
     **The note is not here.** It is written on the NPC's own article, which is
     where somebody adding one looks.
+
+    ``cardGrant`` is set on an NPC whose first meeting hands over cards; the
+    infobox reads it straight from this page.
     """
     rows: list[dict[str, Any]] = []
+    grants = card_grants(source)
     for key, one in source.repo(NpcRepo).items():
         head = one.head
         name = source.npc_name(str(key))
@@ -49,6 +74,10 @@ def npc_rows(source: Source) -> list[dict[str, Any]]:
                 "mothersMaidenName": str(getattr(head, "mothers_maiden_name", "") or ""),
             }
         )
+        grant = grants.get(str(one.internal_name))
+        if grant is not None:
+            # Read from the JSON by Module:NPC's p.card, not stored in Cargo.
+            rows[-1]["cardGrant"] = grant
     rows.sort(key=lambda row: row["name"])
     return rows
 
