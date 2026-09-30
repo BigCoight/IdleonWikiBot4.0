@@ -249,6 +249,8 @@ def build(title: str, text: str, boss: dict[str, Any] | None, rows: list[dict[st
         problems.append("the number of Cargo store calls changes by more than the crystal lines")
     if sandbox:
         new = re.sub(r"\[\[\s*Category:[^\]]*\]\]\n?", "", new)
+        # W15's templates find the monster by the page's title, which a sandbox page is not.
+        new = re.sub(r"\{\{(EnemyInfobox|EnemyDropTable)(?=[|}])", r"{{\1|enemy=" + title, new)
     return new, report, problems
 
 
