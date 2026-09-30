@@ -1,0 +1,261 @@
+-- The boss pages: the infobox with one section per difficulty, the drop table
+-- with one tab per difficulty, the world bosses' spawn schedules and the
+-- Emperor's showdowns, all from Module:Bosses/data.json.
+--
+-- p.infobox    Template:BossInfobox: the fight's stats, attacks and card for each
+--              difficulty the door offers, the key, the location and the
+--              navigation bar
+-- p.drops      Template:BossDropTable: one Template:EnemyDropTable per difficulty,
+--              each saying how many times a kill rolls the list
+-- p.spawns     Template:BossSpawnTable: a world boss's spawns by days waited
+-- p.showdowns  Template:EmperorShowdowns: the Emperor's health and reward for
+--              each showdown
+--
+-- IdleonWikiBot writes the data from the game's own files; this module is
+-- presentation and is safe to edit.
+
+local p = {}
+
+local WORLD_NUMBER = {
+    ['Blunder Hills'] = 1, ['Yum-Yum Desert'] = 2, ['Yum Yum Desert'] = 2, ['Frostbite Tundra'] = 3,
+    ['Hyperion Nebula'] = 4, ["Smolderin' Plateau"] = 5, ['Spirited Valley'] = 6,
+    ['Shimmerfin Deep'] = 7,
+}
+
+local function given(value)
+    if value == nil or value == '' then return nil end
+    return value
+end
+
+--- A number written out in full: Numdisplay and Chancedisplay refuse an
+--- exponent below one and a signed one above it.
+local function positional(value)
+    if value == nil then return '' end
+    if value == math.floor(value) and math.abs(value) < 1e15 then
+        return string.format('%d', value)
+    end
+    local text = string.format('%.15g', value)
+    local mantissa, exponent = text:match('^(-?[%d%.]+)e([-+]%d+)$')
+    if not mantissa then return text end
+    exponent = tonumber(exponent)
+    if exponent > 0 then return (text:gsub('e%+', 'e')) end
+    local sign = mantissa:sub(1, 1) == '-' and '-' or ''
+    local digits = mantissa:gsub('^-', ''):gsub('%.', '')
+    return sign .. '0.' .. string.rep('0', -exponent - 1) .. digits
+end
+
+local function amount(value)
+    if value == nil then return nil end
+    return '{{Numdisplay|' .. positional(value) .. '}}'
+end
+
+local function chance(value)
+    if value == nil or value <= 0 then return nil end
+    return '{{Chancedisplay|' .. positional(value) .. '}}'
+end
+
+--- The template's arguments, with any given to the #invoke itself on top.
+local function arguments(frame)
+    local out = {}
+    local parent = frame:getParent()
+    if parent then
+        for name, value in pairs(parent.args) do out[name] = value end
+    end
+    for name, value in pairs(frame.args) do out[name] = value end
+    return out
+end
+
+local function onArticle()
+    return mw.title.getCurrentTitle().namespace == 0
+end
+
+local function data()
+    return mw.loadJsonData('Module:Bosses/data.json')
+end
+
+local function failure(message)
+    return '<strong class="error">' .. message .. '</strong>'
+end
+
+--- The boss drawn on a page: named by boss=, or the page's own title.
+local function bossOf(args)
+    local page = given(args.boss) or mw.title.getCurrentTitle().text
+    for _, one in ipairs(data().bosses) do
+        if one.page == page or one.boss == page then return one end
+    end
+    return nil, page
+end
+
+-- ---------------------------------------------------------------------------
+-- The infobox
+-- ---------------------------------------------------------------------------
+
+local function data_row(label, value)
+    if not value or value == '' then return '' end
+    return '<data><label>' .. label .. '</label><default>' .. value .. '</default></data>'
+end
+
+local function worldLink(world)
+    if not world then return nil end
+    local number = WORLD_NUMBER[world]
+    if not number then return '[[' .. world .. ']]' end
+    return '[[Worlds#World ' .. number .. ' - ' .. world .. '|' .. world .. ']]'
+end
+
+local function zero(defence0)
+    if defence0 == nil then return '' end
+    return ' <span class="simple-tooltip simple-tooltip-inline tooltipstered" data-simple-tooltip="'
+        .. 'Defence for no damage">(' .. amount(defence0) .. ')</span>'
+end
+
+--- The attacks group: each attack's damage from the game's list, or the rule
+--- a boss hits by where it has no list.
+local function attacks(boss, difficulty, index)
+    local out = { '<group><header>{{Icons|Attack Icon|17|text=Attacks}}</header>' }
+    for number, attack in ipairs(difficulty.attacks) do
+        out[#out + 1] = data_row(attack.name or ('Attack ' .. number), amount(attack.damage) .. zero(attack.defence0))
+    end
+    local hit = boss.hit
+    if hit and hit.kind == 'round' then
+        out[#out + 1] = data_row(boss.attackNames[1] or 'Hit', 'A hit ends the round')
+    elseif hit and hit.kind == 'minions' then
+        out[#out + 1] = data_row('[[' .. hit.name .. ']]', amount(hit.damage) .. zero(hit.defence0))
+        out[#out + 1] = data_row('Healing', string.format('A %s alive %s seconds heals the boss %s%% of its health',
+            hit.name, amount(hit.seconds), amount(hit.heal[index])))
+    elseif hit and hit.kind == 'share' then
+        local names = {}
+        for _, name in ipairs(boss.attackNames) do names[#names + 1] = name end
+        out[#out + 1] = data_row(#names > 0 and table.concat(names, '<br>') or 'Hits',
+            string.format('%s%% of your max HP (at most %s), whatever your defence; each hit heals the boss %s%%',
+                amount(hit.share * 100), amount(hit.cap), amount(hit.heal * 100)))
+    end
+    out[#out + 1] = '</group>'
+    return table.concat(out)
+end
+
+local function section(boss, difficulty, index, label)
+    local out = {}
+    if label then out[#out + 1] = '<section><label>' .. difficulty.label .. '</label>' end
+    out[#out + 1] = '<image><default>[[File:' .. difficulty.image .. ']]</default></image>'
+    out[#out + 1] = '<group row-items="2"><header>' .. difficulty.label .. ' Boss Stats</header>'
+    local health = amount(difficulty.health)
+    if boss.hit and boss.hit.kind == 'share' then
+        health = health .. ' ×' .. amount(data().showdowns.ratio) .. ' per showdown won'
+    end
+    out[#out + 1] = data_row('{{Icons|HP Icon|18|text=Health}}', health)
+    out[#out + 1] = data_row('Experience', amount(difficulty.exp))
+    if difficulty.accuracy then
+        out[#out + 1] = data_row('{{Icons|Accuracy Icon|15|text=5% Accuracy}}', amount(difficulty.accuracy[1]))
+        out[#out + 1] = data_row('100% Accuracy', amount(difficulty.accuracy[2]))
+    end
+    if difficulty.keys and boss.keyItem then
+        out[#out + 1] = data_row('Keys', amount(difficulty.keys) .. ' {{ItemDisplay|' .. boss.keyItem.name .. '|24px}}')
+    end
+    out[#out + 1] = '</group>'
+    out[#out + 1] = attacks(boss, difficulty, index)
+    local card = difficulty.card
+    if card then
+        out[#out + 1] = '<group><header>Card Info</header>'
+        out[#out + 1] = data_row('Card', '{{ItemDisplay|' .. card.name .. '|24px}}')
+        out[#out + 1] = data_row('Effect', (card.effect:gsub('{', positional(card.bonus))))
+        out[#out + 1] = data_row('Dropchance', chance(card.chance))
+        out[#out + 1] = '</group>'
+    end
+    if label then out[#out + 1] = '</section>' end
+    return table.concat(out)
+end
+
+local function nav(id)
+    local found = mw.ext.cargo.query('EnemyData', 'Prev,Next', { where = 'Id="' .. id .. '"', limit = 1 })[1]
+    if not found then return '' end
+    local prev, next = given(found.Prev), given(found.Next)
+    local function side(name)
+        local icon = mw.title.new('File:' .. name .. '_icon.png')
+        if icon and icon.file and icon.file.exists then
+            return string.format('[[File:%s_icon.png|16px|link=%s]] [[%s]]', name, name, name)
+        end
+        return string.format('[[%s]]', name)
+    end
+    local left = prev and (string.format('[[File:ArrowLeft.png|15px|link=%s]]', prev) .. side(prev)) or ''
+    local right = next and (side(next) .. string.format('[[File:ArrowRight.png|15px|link=%s]]', next)) or ''
+    return string.format("<div class='EnemyNav'><div class='EnemyNavLeft'>%s</div>"
+        .. "<div class='EnemyNavCenter'>Enemies</div><div class='EnemyNavRight'>%s</div></div>", left, right)
+end
+
+function p.infobox(frame)
+    local boss, page = bossOf(arguments(frame))
+    if not boss then return failure('No boss in Module:Bosses/data.json has the article "' .. page .. '".') end
+    local out = { '<infobox><title><default>' .. boss.page .. '</default></title>' }
+    local many = #boss.difficulties > 1
+    if many then out[#out + 1] = '<panel>' end
+    for index, difficulty in ipairs(boss.difficulties) do
+        out[#out + 1] = section(boss, difficulty, index, many)
+    end
+    if many then out[#out + 1] = '</panel>' end
+    out[#out + 1] = '<group><header>Location</header>'
+    out[#out + 1] = data_row('World', worldLink(boss.world))
+    out[#out + 1] = data_row('Area', boss.area and ('{{Area|' .. boss.area .. '}}') or nil)
+    out[#out + 1] = '</group></infobox>'
+    local first = boss.difficulties[1]
+    local after = { nav(first.id) }
+    after[#after + 1] = '{{#seo:|image=' .. first.image .. '|description=Health: ' .. positional(first.health)
+        .. '&#10;World: ' .. (boss.world or '') .. '}}'
+    if onArticle() then after[#after + 1] = '[[Category:World Bosses]]' end
+    return frame:preprocess(table.concat(out) .. table.concat(after, '\n'))
+end
+
+-- ---------------------------------------------------------------------------
+-- The drop table
+-- ---------------------------------------------------------------------------
+
+function p.drops(frame)
+    local boss, page = bossOf(arguments(frame))
+    if not boss then return failure('No boss in Module:Bosses/data.json has the article "' .. page .. '".') end
+    local function table_for(difficulty)
+        return '{{EnemyDropTable|id=' .. difficulty.id .. '|rolls=' .. (boss.rolls or 1) .. '}}'
+    end
+    if #boss.difficulties == 1 then return frame:preprocess(table_for(boss.difficulties[1])) end
+    local tabs = {}
+    for _, difficulty in ipairs(boss.difficulties) do
+        tabs[#tabs + 1] = difficulty.label .. ' Difficulty=\n' .. table_for(difficulty)
+    end
+    return frame:preprocess('<tabber>\n' .. table.concat(tabs, '\n|-|\n') .. '\n</tabber>')
+end
+
+-- ---------------------------------------------------------------------------
+-- World bosses and showdowns
+-- ---------------------------------------------------------------------------
+
+function p.spawns(frame)
+    local args = arguments(frame)
+    local name = given(args.boss) or mw.title.getCurrentTitle().text
+    for _, one in ipairs(data().worldBosses) do
+        if one.name == name or one.id == name then
+            local out = { '<table class="wikitable">',
+                '<tr><th>Spawns</th><th>Days</th><th>Days per Spawn</th></tr>' }
+            for _, row in ipairs(one.schedule) do
+                out[#out + 1] = string.format('<tr><td>%s</td><td>%s</td><td>%s</td></tr>',
+                    amount(row.spawns), amount(row.days), amount(row.days / row.spawns))
+            end
+            out[#out + 1] = '</table>'
+            return frame:preprocess(table.concat(out, '\n'))
+        end
+    end
+    return failure('No world boss in Module:Bosses/data.json is named "' .. name .. '".')
+end
+
+function p.showdowns(frame)
+    local showdowns = data().showdowns
+    if not showdowns then return failure('Module:Bosses/data.json holds no showdowns.') end
+    local out = { '<table class="wikitable mw-collapsible">',
+        string.format('<caption>The first %s showdowns</caption>', #showdowns.rows),
+        '<tr><th>Showdown</th><th>Health</th><th>Reward</th></tr>' }
+    for _, row in ipairs(showdowns.rows) do
+        out[#out + 1] = string.format('<tr><td>%s</td><td>%s</td><td>%s</td></tr>',
+            amount(row.showdown), amount(row.health), row.reward or '&mdash;')
+    end
+    out[#out + 1] = '</table>'
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+return p

@@ -14,7 +14,9 @@
 -- p.drops       Template:EnemyDropTable: every drop, shared tables expanded in
 --               place; on an article, also the NormalDropTables rows
 --               Template:MainDrops stored, for the pages that still read them.
---               With table=, a shared table's own rows, for its page
+--               With table=, a shared table's own rows, for its page; with id=,
+--               the monster of that id (a boss difficulty with no article of
+--               its own), and rolls= says how many times a kill rolls the list
 -- p.sources     a shared table's sources: each monster that rolls it, and each
 --               shared table that rolls it with that table's monsters
 -- p.appendRows  Template:DropTable/append: a shared table's rows at a rate,
@@ -201,6 +203,12 @@ local function decoded(row)
     local out = {}
     for name, value in pairs(row) do out[name] = given(mw.text.decode(value)) end
     return out
+end
+
+--- The monster of an id, which a boss difficulty with no article is found by.
+local function enemyById(id)
+    local found = mw.ext.cargo.query('EnemyData', ENEMY_FIELDS, { where = 'Id="' .. key(id) .. '"', limit = 1 })
+    return found[1] and decoded(found[1]) or nil
 end
 
 --- The monster drawn on a page, with any EnemyNote on its article on top.
@@ -407,7 +415,10 @@ local function gate(drop)
         return string.format(' ([[%s#%s|%s]])', drop.GateNpc, drop.GateQuest or '', drop.GateNpc)
     end
     if drop.GateCondition == 'none_held' then return ' (If none in inventory)' end
-    return drop.GateText and (' ' .. drop.GateText) or ''
+    local text = drop.GateText and (' ' .. drop.GateText) or ''
+    -- A boss kill adds these once, after rolling its list.
+    if drop.GateCondition == 'per_kill' then return ' (Once per kill)' .. text end
+    return text
 end
 
 local function tooltip(name)
@@ -489,16 +500,23 @@ function p.drops(frame)
         return frame:preprocess(table.concat(out, '\n'))
     end
     local title = given(args.enemy) or mw.title.getCurrentTitle().text
-    local one = enemy(title)
+    local one = given(args.id) and enemyById(args.id) or (not given(args.id) and enemy(title))
     if not one then
+        if given(args.id) then
+            return '<strong class="error">No monster in the EnemyData table has the id "' .. args.id .. '".</strong>'
+        end
         return '<strong class="error">No monster in the EnemyData table has the article "' .. title .. '".</strong>'
     end
+    local name = one.Page or one.Name
+    local rolled = tonumber(args.rolls)
+    local caption = 'Droptable for ' .. name
+    if rolled and rolled > 1 then caption = caption .. ' (rolled ' .. rolled .. ' times per kill)' end
     local out = {
         '<table class="wikitable mw-collapsible CenterColumn1Image" style="min-width:60%">',
-        '<caption class="nowrap">Droptable for ' .. one.Page .. '</caption>',
+        '<caption class="nowrap">' .. caption .. '</caption>',
         '<tr><th>Icon</th><th>Item</th><th>Quantity</th><th>Chance</th></tr>',
     }
-    rows(frame, dropsOf(one.Id, 'Enemy'), 1, out, 0, one.Page, true)
+    rows(frame, dropsOf(one.Id, 'Enemy'), 1, out, 0, name, true)
     out[#out + 1] = '</table>'
     if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
     return frame:preprocess(table.concat(out, '\n'))

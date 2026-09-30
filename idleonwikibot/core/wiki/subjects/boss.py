@@ -38,6 +38,7 @@ from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
+from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
 from idleonwikibot.repos.overrides import (
@@ -142,7 +143,8 @@ def _boss(fight: BossFight, rules: BossRules, source: Source) -> dict[str, Any] 
             ] if own_list else [],
             "card": (
                 {"item": f"Cards{card.id}", "name": source.card_name(f"Cards{card.id}"),
-                 "effect": str(card.effect), "bonus": float(card.bonus)}
+                 "effect": str(card.effect), "bonus": float(card.bonus),
+                 "chance": _card_chance(source, monster, f"Cards{card.id}")}
                 if card is not None else None
             ),
         })
@@ -158,6 +160,13 @@ def _boss(fight: BossFight, rules: BossRules, source: Source) -> dict[str, Any] 
         "hit": None if own_list else _hit(fight, rules, source),
         "difficulties": out,
     }
+
+
+def _card_chance(source: Source, monster: str, card: str) -> float | None:
+    """The card's chance in the list the monster's kill rolls."""
+    table = source.repo(MonsterDropRepo).get(monster)
+    found = next((one for one in table.drops if one.item == card), None) if table is not None else None
+    return float(found.chance) if found is not None else None
 
 
 def _attack_names(prefix: str) -> list[str]:

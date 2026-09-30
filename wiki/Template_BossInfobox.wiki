@@ -1,0 +1,37 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The values come from [[Module:Bosses/data.json]], which IdleonWikiBot writes from the game's own files. '''This template and [[Module:Bosses]] are presentation and are safe to edit''' — the bot never writes them.
+}}
+
+The block at the top of a boss's page: one section for each difficulty the
+boss's door offers, with the fight's stats, attacks and card, then the location
+and the navigation bar. Replaces <code>{{tl|Boss}}</code>. Every number is the
+game's.
+
+=== Usage ===
+On the boss's own page:
+<pre>{{BossInfobox}}
+Anything written about the boss, as plain text.
+{{BossDropTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>boss</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== What the game says, and how it is drawn ===
+* '''Health, Experience, Keys''' — what the fight sets at that difficulty. Kattlekruk's health is its row's times the game's multiplier for the difficulty; the Emperor's is his first showdown's, rising with each showdown won.
+* '''5% and 100% Accuracy''' — the boss's defence halved, and times 1.5: the game's own reading.
+* '''Attacks''' — the game's damage for each attack, before the player's defence; in brackets, the least defence at which the hit does nothing. The attack names are the wiki's: the game ships the numbers without them.
+* A boss whose hits are not a damage list says how it hits instead: the Massive Troll's hit ends the round, Kattlekruk's damage is its minions', and the Emperor's hits take a share of your health.
+* '''Card''' — the card that difficulty drops, at the chance its kill rolls.
+* The Emperor has no defence, experience or keys line: his fight reads them from Kattlekruk's, and he is fought without keys.
+
+=== It stores nothing ===
+The drops are drawn by [[Template:BossDropTable]] from the '''EnemyDrops''' Cargo table.
+</noinclude><includeonly>{{#invoke:Bosses|infobox}}</includeonly>
