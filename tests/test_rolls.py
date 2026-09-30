@@ -165,3 +165,52 @@ def test_a_second_roll_between_a_draw_and_its_thresholds_keeps_the_draw() -> Non
     )
     assert found["A"]["chance"] == pytest.approx(0.29 * 44 / 100)
     assert found["D"]["chance"] == pytest.approx(0.71 * 76 / 100)
+
+
+#: An account slot read the way the boxes read their opened counter.
+OPENED = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[25])'
+
+
+def test_a_count_test_is_read_with_the_slot_on_the_left() -> None:
+    # `400<=slot` is `slot >= 400`; read the other way round it would publish
+    # "fewer than 400 opened" for the milestone band.
+    found = leaves(
+        f"var e=a.engine,t=c.randomFloatBetween(1,100);e.gameAttributes.h.DummyNumber=t,"
+        f'400<={OPENED}?{ITEM}="N":{ITEM}="G"'
+    )
+    tests = {str(one["item"]): one["account_tests"] for one in found}
+    assert tests["N"] == [{"slot": 25, "comparison": ">=", "value": 400}]
+    # The failed test is negated: `!(400<=slot)` is `slot < 400`.
+    assert tests["G"] == [{"slot": 25, "comparison": "<", "value": 400}]
+
+
+def test_a_test_of_any_other_shape_stays_text_only() -> None:
+    found = leaves(
+        f'5!=a.engine.getGameAttribute("CurrentMap")?{ITEM}="A":{ITEM}="B"'
+    )
+    assert all(one["states"] and one["account_tests"] == [] for one in found)
+
+
+def test_a_merged_test_leaves_no_field_behind() -> None:
+    # A test that decides nothing is merged away from `states`; its field must
+    # go with it, or a page would print a band the outcome does not have.
+    found = leaves(
+        f"var e=a.engine,t=c.randomFloatBetween(1,100);e.gameAttributes.h.DummyNumber=t,"
+        f'100<{OPENED}?({ITEM}="G",{SET_DRAW}=1):({ITEM}="G",{SET_DRAW}=1)'
+    )
+    assert [one["account_tests"] for one in found] == [[]]
+
+
+def test_a_milestone_sets_its_slot_past_the_band() -> None:
+    # The 400th basket's nametag sets the counter to 1001, which is what makes
+    # the prize once-only.
+    found = leaves(
+        f"var e=a.engine,t=c.randomFloatBetween(1,100);e.gameAttributes.h.DummyNumber=t,"
+        f'50>{DRAW}?{ITEM}="A":{ITEM}="B",'
+        f"400<={OPENED}&&800>{OPENED}&&("
+        f'a.engine.getGameAttribute("OptionsListAccount")[25]=1001,{ITEM}="N")'
+    )
+    milestone = [one for one in found if one["item"] == "N"]
+    assert milestone
+    assert all(one["account_settings"] == [{"slot": 25, "value": 1001}] for one in milestone)
+    assert all(one["account_settings"] == [] for one in found if one["item"] != "N")

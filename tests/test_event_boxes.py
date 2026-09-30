@@ -1,0 +1,80 @@
+"""The event box reader's counter, on a snippet written the way the bundle writes a box,
+then the boxes of the builds that ran an edition.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from idleonwikibot.core.extract.event_boxes import read_event_boxes
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
+from idleonwikibot.repos.version import Version
+
+OPENED = 'a.engine.getGameAttribute("OptionsListAccount")[25]'
+ITEM = "a.engine.gameAttributes.h.DummyText2"
+DRAW = 'a.engine.getGameAttribute("DummyNumber")'
+
+
+def inventory(branch: str) -> bytes:
+    """ActorEvents_38 dispatching one box to ``_customEvent_OpenEventBox2``."""
+    dispatch = (
+        'if("Quest109"==""+h.string(a.engine.getGameAttribute("InventoryOrder")'
+        '[0|this._ItemDragID]))this._TRIGGERtext="OpenCropfallBasket",'
+        "this._customEvent_OpenEventBox2();"
+    )
+    return (
+        'z["scripts.ActorEvents_38"]=ma,ma.__name__="scripts.ActorEvents_38",'
+        f"ma.prototype=E(ta.prototype,{{_use:function(){{{dispatch}}},"
+        f'_customEvent_OpenEventBox2:function(){{"OpenCropfallBasket"==this._TRIGGERtext'
+        f"&&({branch})}}}});"
+    ).encode()
+
+
+def counter(branch: str) -> object:
+    source = inventory(branch)
+    boxes = read_event_boxes(parse(source).root_node, source)["boxes"]
+    assert [box["box"] for box in boxes] == ["Quest109"]
+    return boxes[0]["counter"]
+
+
+ROLL = (
+    "e=a.engine,t=c.randomFloatBetween(1,100),e.gameAttributes.h.DummyNumber=t,"
+    f'20>{DRAW}?{ITEM}="PremiumGem":{ITEM}="Gfoodcoupon"'
+)
+RAISE = f"{OPENED}=Math.round(c.asNumber({OPENED})+1)"
+
+
+def test_a_box_raised_before_its_roll_counts_itself() -> None:
+    # The raise comes first, so `400<=slot` in an outcome is the 400th box;
+    # read as after the roll, every band would be off by one.
+    assert counter(f"{RAISE},{ROLL}") == {"slot": 25, "before_roll": True}
+
+
+def test_a_raise_after_the_roll_is_said_to_be() -> None:
+    assert counter(f"{ROLL},{RAISE}") == {"slot": 25, "before_roll": False}
+
+
+def test_a_box_raising_no_slot_has_no_counter() -> None:
+    assert counter(ROLL) is None
+
+
+def test_every_edition_box_counts_in_slot_25_before_its_roll(
+    extracted: Callable[..., Version],
+) -> None:
+    # The boxes the edition pages draw, each on the build that ran it.
+    editions = {
+        "1.02": "Quest109",
+        "1.04c": "Quest113",
+        "1.07": "Quest40",
+        "1.09a": "Quest117",
+        "1.14a": "Quest85",
+        "1.19b": "Quest49",
+        "1.22": "Quest109",
+    }
+    for label, box in editions.items():
+        rows = [row for row in EventBoxRepo.load(extracted(label)).as_list if row.box == box]
+        assert rows, (label, box)
+        assert {(row.counter.slot, row.counter.before_roll) for row in rows if row.counter} == {
+            (25, True)
+        }, (label, box)
