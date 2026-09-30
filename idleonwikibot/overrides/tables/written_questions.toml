@@ -533,7 +533,7 @@ Emperor's own entry, is read by no fight scene. `MonsterDefinitions` gives
 underived = "a scene reading another boss's slot is legal code; whether it is meant is a design question the bundle cannot settle"
 
 [[question]]
-about = "BossDetails, DNSM.BossDmgValuesZ"
+about = "BossDetails, BossDmgValuesZ"
 ask = "Why do the Massive Troll, Kattlekruk and Emperor fights load Chizoar's damage list, BossDetails[2][4 + difficulty], and are their own damage lists in BossDetails entries 3 to 5 meant for later use?"
 known = """Each of the three scenes sets `BossDmgValuesZ` to
 `BossDetails[2][4 + BossInfo[2][0]]`. Their hits come from elsewhere: the
