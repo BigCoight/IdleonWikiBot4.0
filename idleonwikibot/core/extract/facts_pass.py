@@ -36,6 +36,7 @@ from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
+from idleonwikibot.core.extract.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
@@ -60,6 +61,7 @@ from idleonwikibot.core.extract.snail_ranks import SNAIL_RANKS
 from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
+from idleonwikibot.core.extract.spelunking_auto_mode import SPELUNKING_AUTO_MODE
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
 from idleonwikibot.core.extract.table_rules import TABLE_RULES
@@ -132,6 +134,8 @@ FACTS: tuple[Fact, ...] = (
     MASTER_CLASS_TASKS,
     OBOL_RULES,
     PET_ARENA_RULES,
+    FORGE_CARD_DROP,
+    SPELUNKING_AUTO_MODE,
 )
 
 

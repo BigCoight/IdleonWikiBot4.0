@@ -175,11 +175,23 @@ def threshold_chain(node: Node, source: bytes) -> dict[str, Any]:
 
 
 def _compared(condition: Node, source: bytes) -> tuple[float, str]:
-    """The number and the expression of ``number > expression``."""
+    """The number and the expression of ``number > expression``.
+
+    ``12>t||16>t`` is below the larger of the two: either comparison holding
+    is the same as the looser one holding.
+    """
     if condition.type != "binary_expression":
         raise FactNotFound(f"`{text_of(condition, source)[:80]}` is not a comparison")
     left, right = _field(condition, "left"), _field(condition, "right")
     operator = text_of(_field(condition, "operator"), source)
+    if operator == "||":
+        (low, first), (high, second) = (
+            _compared(unwrapped(left), source),
+            _compared(unwrapped(right), source),
+        )
+        if first != second:
+            raise FactNotFound(f"`{text_of(condition, source)[:80]}` compares two values")
+        return max(low, high), first
     if operator == ">" and unwrapped(left).type == "number":
         return float(parse_number(text_of(unwrapped(left), source))), text_of(right, source)
     if operator == "<" and unwrapped(right).type == "number":
