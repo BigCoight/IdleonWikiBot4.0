@@ -62,8 +62,9 @@ class Expressions(Idioms):
 
     def _n_identifier(self, node: Node) -> str:
         name = self.text(node)
-        if name in self._inlined:
-            return self._inlined[name]
+        substituted = self._substituted(node)
+        if substituted is not None:
+            return substituted
         # An input's name is per-rule and beats the global table: `t` means one
         # thing in this branch and another in the next, which is exactly what a
         # global rename could not express.
@@ -294,7 +295,7 @@ class Expressions(Idioms):
         """Render the left of an assignment: a place, never a value."""
         if node.type == "identifier":
             name = self.text(node)
-            if name in self._inlined:
+            if self._substituted(node) is not None:
                 return self.inputs.get(name, self.names.get(name, name))
         return self._node(node)
 

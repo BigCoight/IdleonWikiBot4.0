@@ -14,7 +14,7 @@ as a statement; these render what it wrote as a value and meant as one.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 
 from tree_sitter import Node
 
@@ -213,6 +213,63 @@ class Effects(NodeRenderer):
             out.append(f"{header}{suffix}:\n{_indent(rendered or 'pass')}")
         return "\n".join(out)
 
+    def _idle_engine_binding(self, node: Node) -> bool:
+        """`e = Engine.engine` where nothing reads `e` as anything but the engine.
+
+        A game attribute prints as `save.X` whichever receiver reached it, so
+        a binding of the engine says nothing unless the letter is read some
+        other way before it is written again. `_event_KILL` binds it 37 times.
+        A loop round the binding counts every read inside it, since those can
+        run after it.
+        """
+        if node.type == "assignment_expression":
+            place, value = self._field(node, "left"), self._field(node, "right")
+        elif node.type == "variable_declarator":
+            place, value = self._field(node, "name"), self._field(node, "value")
+        else:
+            return False
+        if place is None or value is None or place.type != "identifier":
+            return False
+        value = _unwrap(value)
+        prop = self._field(value, "property") if value.type == "member_expression" else None
+        if prop is None or self.text(prop) != "engine" or self._root is None:
+            return False
+        name = self.text(place)
+        end = min(
+            (
+                one.start_byte
+                for one in _walk(self._root)
+                if one.start_byte > node.end_byte and _writes_name(one, name, self.text)
+            ),
+            default=self._root.end_byte,
+        )
+        loop = _enclosing_loop(node, self._root)
+        writes = (
+            [
+                one.start_byte
+                for one in _walk(loop)
+                if _writes_name(one, name, self.text) and one.start_byte != node.start_byte
+            ]
+            if loop is not None
+            else []
+        )
+        for one in _walk(self._root):
+            if one.type != "identifier" or one == place or self.text(one) != name:
+                continue
+            if _engine_member(one, self.text):
+                continue
+            if node.end_byte <= one.start_byte < end:
+                return False
+            # Earlier in the same loop, the binding reaches a read on the next
+            # pass unless the letter is written again before that read.
+            if (
+                loop is not None
+                and loop.start_byte <= one.start_byte < node.start_byte
+                and not any(loop.start_byte <= at < one.start_byte for at in writes)
+            ):
+                return False
+        return True
+
     def _augmented_text(self, node: Node) -> str:
         """`x += v` in statement position, where its value goes nowhere."""
         left = self._field(node, "left")
@@ -375,3 +432,49 @@ def _captured(node: Node) -> tuple[Node, Node] | None:
         return None
     inner = _unwrap(returned.named_children[0])
     return (call, inner) if inner.type in _FUNCTIONS else None
+
+
+#: Members of the engine a game attribute is reached through.
+_ENGINE_MEMBERS = frozenset({"gameAttributes", "getGameAttribute"})
+
+#: The statements whose body runs more than once.
+_LOOPS = frozenset({"for_statement", "for_in_statement", "while_statement", "do_statement"})
+
+
+def _walk(node: Node) -> Iterator[Node]:
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        yield current
+        stack.extend(current.children)
+
+
+def _writes_name(node: Node, name: str, text: Callable[[Node], str]) -> bool:
+    """Whether this node assigns the bare name."""
+    if node.type == "assignment_expression":
+        left = node.child_by_field_name("left")
+    elif node.type == "variable_declarator":
+        left = node.child_by_field_name("name")
+    else:
+        return False
+    return left is not None and left.type == "identifier" and text(left) == name
+
+
+def _engine_member(node: Node, text: Callable[[Node], str]) -> bool:
+    """Whether this identifier is read only to reach the engine's attributes."""
+    parent = node.parent
+    if parent is None or parent.type != "member_expression":
+        return False
+    if parent.child_by_field_name("object") != node:
+        return False
+    prop = parent.child_by_field_name("property")
+    return prop is not None and text(prop) in _ENGINE_MEMBERS
+
+
+def _enclosing_loop(node: Node, root: Node) -> Node | None:
+    current = node.parent
+    while current is not None and current != root:
+        if current.type in _LOOPS:
+            return current
+        current = current.parent
+    return None

@@ -1245,6 +1245,34 @@ class TestAStatementTheCompilerFoldedIntoAnExpression:
         assert "o.stop()" in body
         assert "given o" in body
 
+    def test_a_closure_alias_is_this_outside_a_callback_that_shadows_it(self) -> None:
+        # `var o = this` reaches every callback that does not take `o` itself.
+        body = rewrite_body(
+            b"var o=this;c.runLater(1,function(n){o.x=1});c.runLater(2,function(o){o.stop()});"
+        )
+        assert "this.x = 1" in body
+        assert "o.stop()" in body
+
+    def test_a_callback_writing_its_own_parameter_leaves_the_alias_alone(self) -> None:
+        # `ActorEvents_481.init`: `function(o){ o = 0; ... }` writes the
+        # callback's `o`, and the `var o = this` around it is still `this`.
+        body = rewrite_body(
+            b"var o=this;c.runLater(5,function(o){o=0;q.x=o});q.y=o._GenINFO[64];"
+        )
+        assert "q.y = this._GenINFO[64]" in body
+        assert "q.x = o" in body
+
+    def test_an_engine_binding_read_only_as_the_engine_is_dropped(self) -> None:
+        # `_event_KILL` binds the engine 37 times to write one attribute each.
+        assert (
+            rewrite_body(b"var n=a.engine;n.gameAttributes.h.X=1;n=q.y;q.z=n;")
+            == "save.X = 1\nn = q.y\nq.z = n"
+        )
+
+    def test_an_engine_binding_read_some_other_way_is_kept(self) -> None:
+        body = rewrite_body(b"var n=a.engine;n.gameAttributes.h.X=1;q.z=n.scenes;n=q.y;q.w=n;")
+        assert body.startswith("n = a.engine")
+
     def test_an_engine_alias_write_is_a_save_write(self) -> None:
         assert (
             rewrite_body(b"var n=a.engine;n.gameAttributes.h.DummyNumber4=5;")

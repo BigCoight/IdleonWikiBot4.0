@@ -123,10 +123,12 @@ def handlers_122() -> tuple[Decipherer, dict[str, Handler]]:
     if not (SECTIONS_ROOT / "1.22" / MANIFEST).is_file():
         pytest.skip(NOT_EXTRACTED.format(label="1.22"))
     try:
-        source = bundle_for(Archive(ARCHIVE_ROOT), "1.22").source.data
+        bundle = bundle_for(Archive(ARCHIVE_ROOT), "1.22").source
     except MissingArtefact:  # pragma: no cover
         pytest.skip("the 1.22 bundle is not archived in this checkout")
-    decipherer = Decipherer("1.22", bundle=source)
+    if bundle is None:  # pragma: no cover
+        pytest.skip("the 1.22 bundle is not archived in this checkout")
+    decipherer = Decipherer("1.22", bundle=bundle.data)
     found = find_handlers(decipherer.tree, decipherer.source, ruled_blocks(decipherer))
     return decipherer, {one.name: one for one in found}
 

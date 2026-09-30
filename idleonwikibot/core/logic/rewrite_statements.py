@@ -159,7 +159,7 @@ class Statements(Returns):
             if name is None:
                 continue
             # Its value has been substituted at every use, so the line is dead.
-            if self.text(name) in self._inlined:
+            if self._substituted(name) is not None or self._idle_engine_binding(declarator):
                 continue
             if value is None:
                 # `var s;` assigns nothing: the compiler hoists the name, and a
@@ -418,11 +418,9 @@ class Statements(Returns):
         if node.type != "assignment_expression":
             return False
         left = self._field(node, "left")
-        return (
-            left is not None
-            and left.type == "identifier"
-            and self.text(left) in self._inlined
-        )
+        if left is None or left.type != "identifier":
+            return False
+        return self._substituted(left) is not None or self._idle_engine_binding(node)
 
     def _ternary_statement(self, node: Node) -> str | None:
         condition = self._field(node, "condition")

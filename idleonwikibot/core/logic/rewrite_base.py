@@ -150,6 +150,8 @@ class NodeRenderer:
         #: Functions passed to a call being printed as a block under it, by
         #: span. Each prints as nothing inside the call's own argument list.
         self._block_arguments: set[tuple[int, int]] = set()
+        #: The node being rewritten, which bounds a scope walk.
+        self._root: Node | None = None
 
     def text(self, node: Node) -> str:
         return self.source[node.start_byte : node.end_byte].decode("utf-8", "replace")
@@ -187,6 +189,34 @@ class NodeRenderer:
         if inner.type == "assignment_expression" and _span(inner) not in self._lifted:
             return f"{self._target(left)} = {self._assignment_text(inner)}"
         return f"{self._target(left)} = {self._node(right)}"
+
+    def _substituted(self, node: Node) -> str | None:
+        """What an identifier prints as where its temporary was substituted away.
+
+        None where it was not, or where a function inside the rewritten body
+        declares the letter as its own parameter: `function(e) {...}` inside a
+        body that set `var e = this` reads the timer event, not the behaviour.
+        """
+        name = self.text(node)
+        if name not in self._inlined or self._shadowed(node, name):
+            return None
+        return self._inlined[name]
+
+    def _shadowed(self, node: Node, name: str) -> bool:
+        """Whether a function between this node and the rewritten root declares the name."""
+        current = node.parent
+        while current is not None and current != self._root:
+            if current.type in ("function_expression", "arrow_function"):
+                parameters = current.child_by_field_name("parameters")
+                if parameters is not None and any(
+                    self.text(one) == name for one in parameters.named_children
+                ):
+                    return True
+                single = current.child_by_field_name("parameter")
+                if single is not None and self.text(single) == name:
+                    return True
+            current = current.parent
+        return False
 
     def _engine_class(self, node: Node | None) -> str | None:
         """The fully qualified engine class this receiver is, or None."""
