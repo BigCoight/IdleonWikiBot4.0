@@ -227,6 +227,11 @@ function p.render(frame)
                 icon = (COLOURS[cauldron] or 'Orange') .. 'Bubble' ..
                     string.format('%.0f', found.number)
             end
+        elseif row.Kind == 'PostOffice' and reference ~= '' then
+            -- A company links its section of the Post Office page, with the
+            -- delivery box its orders fill.
+            label = '[[Post Office#' .. reference .. '|' .. reference .. ']]'
+            icon = 'Empty Box'
         elseif row.Kind == 'Quest' then
             local who, what = reference:match('^(.-): (.*)$')
             if who then
