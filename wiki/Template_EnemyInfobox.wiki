@@ -1,0 +1,54 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The values come from [[Module:Enemy/data.json]], which IdleonWikiBot writes from the game's own files. '''This template and [[Module:Enemy]] are presentation and are safe to edit''' — the bot never writes them.
+}}
+
+The block at the top of a monster's page: its stats, card, crystal and location,
+the navigation bar under it, and the Master Classes table. Replaces
+<code>{{tl|InfoEnemy}}</code>. Every number is the game's; the page gives only
+what the game does not say.
+
+=== Usage ===
+On the monster's own page:
+<pre>{{EnemyInfobox}}
+{{EnemyNote|note=...}}
+{{EnemyDropTable}}</pre>
+
+A monster the game places on no map (a miniboss, a Rift or event monster) keeps
+the wiki's answer:
+<pre>{{EnemyInfobox|world=Blunder Hills|area=[[Worlds#G4 - Birch Enclave|Birch Enclave]]|type=Boss}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>area</code> || The wiki's answer, shown only where the game places the monster on no map. Wikitext.
+|-
+| <code>world</code> || The same, for the world.
+|-
+| <code>customarea</code> || Stored with the monster's row for [[Module:Area]]; not shown.
+|-
+| <code>type</code> || <code>Boss</code>, <code>Rift</code>, <code>Event</code>… Shown as the type and files the page under <code>Category:''type'' Enemy</code>.
+|-
+| <code>idleonly</code> || Any value: the monster has one sprite for idle and walking.
+|-
+| <code>enemy</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== What the game says, and how it is drawn ===
+* '''Attack, Health, Experience, Respawn''' — the monster's own numbers.
+* '''5% and 100% Accuracy''' — the monster's defence halved, and times 1.5: the game's own reading.
+* '''Def for 0''' — the least defence at which the monster's hit does nothing, solved from the game's damage rule.
+* '''Weakness''' — from the monster's coin drop, by the game's rule.
+* '''Variable''' — a crystal or an event monster whose stats the game sets when it spawns it.
+* '''Crystal Stats''' — the crystal this monster can spawn, at the game's multiples of the monster's own stats.
+* '''Area''' — the first map the game makes the monster the AFK target of; the others follow as ''Also the AFK target on''.
+
+=== Stores ===
+On an article, the monster's row in the '''Enemies''' table, which
+[[Template:InfoEnemy]] filled and [[Module:Area]] reads. A crystal stores
+nothing, as before.
+</noinclude><includeonly>{{#invoke:Enemy|infobox}}</includeonly>

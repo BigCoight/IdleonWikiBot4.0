@@ -1,0 +1,38 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes these.
+| content = The bot supplies a monster's stats, places and drops. This supplies the prose: how to summon it, where it hides, what to watch for.
+}}
+
+Stores one note about a monster, into the '''EnemyNotes''' Cargo table, and
+shows it where the call sits.
+
+'''This goes on the monster's own page.''' It replaces
+<code>{{tl|InfoEnemy}}</code>'s <code>notes</code> parameter, which rendered in
+the same place: under the box, as prose. [[Data:Enemy Notes]] lists every note
+by querying them back.
+
+=== Usage ===
+<pre>{{EnemyNote|note=To summon this boss, you must craft {{ItemDisplay|Googley Eyes}}.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>note</code> || yes || Free text. Wikitext, so links and templates work.
+|-
+| <code>enemy</code> || no || The monster, if the note is not on its own page. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+A sandbox page shows the note and stores nothing.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=EnemyNotes
+ |Enemy=String
+ |Note=Wikitext (size=5000)
+}}</noinclude><includeonly>{{#ifeq:{{NAMESPACE}}||{{#cargo_store:_table=EnemyNotes
+ |Enemy={{{enemy|{{PAGENAME}}}}}
+ |Note={{{note|}}}
+}}}}{{{note|}}}</includeonly>

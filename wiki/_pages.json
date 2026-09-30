@@ -982,5 +982,21 @@
  {
   "file": "Template_AreaMapDisplay_styles.css",
   "title": "Template:AreaMapDisplay/styles.css"
+ },
+ {
+  "file": "Module_Enemy.lua",
+  "title": "Module:Enemy"
+ },
+ {
+  "file": "Template_EnemyInfobox.wiki",
+  "title": "Template:EnemyInfobox"
+ },
+ {
+  "file": "Template_EnemyDropTable.wiki",
+  "title": "Template:EnemyDropTable"
+ },
+ {
+  "file": "Template_EnemyNote.wiki",
+  "title": "Template:EnemyNote"
  }
 ]
