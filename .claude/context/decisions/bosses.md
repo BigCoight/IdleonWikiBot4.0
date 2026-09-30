@@ -50,7 +50,8 @@ the infobox, and the slot-sharing goes to the developer list.
 **Showdowns are drawn from the game**, folded into W18: showdown, health
 (135e12 × 1.52^(n−1)) and reward (`EmperorBonusRepo`, `EmperorBon[2][(n−1) mod
 48]`). The table replaces `{{#invoke:Emperor_Bonuses_Table|generate_table}}` on
-the Emperor article, which computes 1.35e15 × 1.7^n.
+the Emperor article, which computes 1.35e15 × 1.7^n. The table starts collapsed, as the one it replaces
+did (the maintainer's choice).
 
 ## Drops
 
@@ -116,4 +117,3 @@ the wiki matches:
 | Mutated Mush | `OptionsListAccount[98]` | 0.5 | 8 | @8521513 |
 | Domeo Magmus | `OptionsListAccount[225]` | 0.5 | 6 | @22892379 |
 | Demented Spiritlord | `OptionsListAccount[226]` | 0.5 | 6 | @18935034 |
-- **The showdown table starts collapsed**, as the table it replaces did (the maintainer's choice).
