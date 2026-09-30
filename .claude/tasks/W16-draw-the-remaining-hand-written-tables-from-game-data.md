@@ -41,6 +41,27 @@ table matched only by content is a candidate until drawn: Colosseum, Post
 Office orders, card packs, flags, forge, Worship, and the boss lines
 `DialogueLineRepo` holds for some tables and not all.
 
+## Also in this task, from the maintainer's list
+
+- **Every map location name on a table is an `{{Area}}` call.** A rule for
+  every table this task draws, and a sweep of the modules already published
+  (W1, W2, W6, W11, W13, W14, W15) for place names written as plain text.
+  `T.area` in `Module:GameTable` is the helper W6 used for Research and Coral
+  Reef.
+- **`Events/Shop` drawn from every event's shop, past and present.** The page is
+  45 typed rows. The maintainer asked that the shop's history be kept and only
+  appended to when a patch brings a new event, rather than reading every old
+  build each time. The history is **Task 10, Part 4**: every item any event's
+  shop has sold, with its events and builds, filled once from the archived
+  builds and extended by `update`, reached through a repository. It builds on
+  `EventShopUpgradeRepo` (`NinjaInfo[39]`) and `EventShopLineupRepo` (each
+  build's lineup from code). This task draws the table from it once Task 10
+  merges.
+- **Tables written as HTML tags**, which the first inventory did not read: the
+  card pack pages (`CardPackRepo`), Guild Giftbox (Task 10's giftbox rolls), and
+  the rest the regenerated catalogue lists. Cooking's Unlocking Recipes is
+  W13's.
+
 ## How it runs: three parts, one task
 
 1. **Part 1, read-only: the design and the order.** Per family: its tables,

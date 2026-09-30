@@ -208,6 +208,39 @@ def strip_comments(text: str) -> str:
     return COMMENT.sub("", text)
 
 
+HTML_CELL = re.compile(r"<(t[dh])((?:\s[^>]*)?)>(.*?)(?=<t[dh][\s>]|</tr>|<tr[\s>]|</table>|$)", re.S | re.I)
+
+
+def html_tables_as_markup(text: str) -> str:
+    """Tables written as HTML tags, rewritten as ``{|`` markup for the parser.
+
+    Each tag starts a line of its own: ``<table>`` as ``{|``, ``<caption>`` as
+    ``|+``, ``<tr>`` as ``|-``, ``<th>`` as ``!``, ``<td>`` as ``|``, the cell's
+    attributes before a single pipe. Line numbers after a rewritten table move.
+    """
+    if "<table" not in text.lower():
+        return text
+    nl = "\n"
+
+    def one(m: re.Match[str]) -> str:
+        inner = m.group(2)
+        inner = re.sub(r"<caption[^>]*>(.*?)</caption>",
+                       lambda c: nl + "|+ " + c.group(1).replace(nl, " ") + nl, inner,
+                       flags=re.S | re.I)
+        def cell(c: re.Match[str]) -> str:
+            mark = "!" if c.group(1).lower() == "th" else "|"
+            attrs = c.group(2).strip()
+            body = re.sub(r"</t[dh]>\s*$", "", c.group(3).strip(), flags=re.I).replace(nl, " ")
+            return nl + (f"{mark} {attrs} | {body}" if attrs else f"{mark} {body}") + nl
+
+        inner = HTML_CELL.sub(cell, inner)
+        inner = re.sub(r"<tr(\s[^>]*)?>", nl + "|-" + nl, inner, flags=re.I)
+        inner = re.sub(r"</tr>", "", inner, flags=re.I)
+        inner = re.sub(r"\n\s*\n", nl, inner)
+        return nl + "{| " + m.group(1).strip() + inner + nl + "|}" + nl
+    return re.sub(r"<table((?:\s[^>]*)?)>(.*?)</table>", one, text, flags=re.S | re.I)
+
+
 def template_spans(text: str) -> list[tuple[int, int]]:
     """Top-level ``{{ ... }}`` spans, as (start, end) offsets."""
     spans: list[tuple[int, int]] = []
@@ -1244,7 +1277,9 @@ OVERRIDES = {
         J(1, "kitchen table upgrades", needs="kitchen upgrades", where=r"Table Upgrades"),
         J(1, "meal levelling costs", needs=FORMULA, where=r"Leveling Meals"),
         J(1, "ribbon ranks", needs="ribbons", where=r"Ribbons"),
+        J(1, "recipe unlocks by spice", needs="recipe unlocks (W13)", where=r"Unlocking Recipes"),
     ],
+    "Guild Giftbox": [J(1, "guild giftbox rolls", needs="guild giftboxes", where=r".*")],
     "Coral Kid": [J(1, "Coral Kid upgrades", needs="Coral Kid upgrades")],
     "Coral Reef": [
         J(1, "reef fish", needs="coral reef fish", where=r"^Fish$"),
@@ -1267,7 +1302,7 @@ OVERRIDES = {
         J(1, "dungeon passive stats", repo="DungeonPassiveRepo", where=r"Passive Stats|Non-Dungeon"),
         J(1, "dungeon shop", repo="FlurboShopRepo", where=r"Star Talents|Pendants"),
         J(1, "equipment enhancers", repo="DungeonEnhancementRepo", where=r"Enhancers"),
-        J(4, "dungeon rank icons", where=r"^Icons$"),
+        J(1, "dungeon rank icons", needs="dungeon ranks", where=r"^Icons$"),
     ],
     "Dungeons/Crypt of Snakenhotep": [
         J(1, "dungeon rooms", needs="dungeon rooms", where=r"Rooms"),
@@ -1443,6 +1478,8 @@ def rule_for(article: str, t: Table, index: int) -> tuple[dict[str, Any] | None,
     for prefix, more in PREFIX_RULES:
         if article.startswith(prefix):
             rules += more
+    if article.endswith(" Card Pack"):
+        rules.insert(0, J(1, "card pack odds", repo="CardPackRepo", where=r".*"))
     for rule in rules:
         if _hits(rule, t, index):
             specific = any(k in rule for k in ("index", "where", "cols"))
@@ -1794,7 +1831,7 @@ def measure(version: str, sections: Path, refresh: bool) -> dict[str, Any]:
     records: list[dict[str, Any]] = []
     patch_notes: dict[str, dict[str, int]] = {}
     for title in sorted(pages):
-        tables = parse_tables(strip_comments(pages[title]["text"]), roles)
+        tables = parse_tables(html_tables_as_markup(strip_comments(pages[title]["text"])), roles)
         for i, t in enumerate(tables):
             rec = classify(title, i, t, facts, idx, game, cargo)
             if rec["reason"] == "patch notes":

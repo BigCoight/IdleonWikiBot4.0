@@ -157,19 +157,19 @@ Measured 2026-09-30 on the live wiki through `api.php`, against build 1.22, by `
 
 | Measure | Count | Brief (2026-09-27) |
 | --- | ---: | ---: |
-| Main-namespace articles, not redirects | 4,047 (all read) | 4,014 |
-| Articles holding any table (patch notes included) | 1,299 | |
+| Main-namespace articles, not redirects | 4,048 (all read) | 4,014 |
+| Articles holding any table (patch notes included) | 1,131 | |
 | … of which only patch notes | 847 | |
-| Articles holding a table of kind 1, 2 or 3 | 442 | |
-| Articles holding a table of kind 1 or 2 | 161 | 174 |
-| … outside W2 and W3 | 128 | |
-| Done in W2 (The Caverns and its subpages, Sailing): articles / tables / rows | 2 / 7 / 15 | |
-| … of which kind 1 or 2, still typed: tables / rows | 6 / 15 | |
-| Tables, patch notes excluded | 1,074 | |
-| Typed wikitables (`{\|` with class `wikitable`) and their typed rows | 308 / 3,120 | 543 / 6,380 |
-| Rows typed as row-template calls | 4,920 | 4,686 |
+| Articles holding a table of kind 1, 2 or 3 | 270 | |
+| Articles holding a table of kind 1 or 2 | 170 | 174 |
+| … outside W2 and W3 | 136 | |
+| Done in W2 (The Caverns and its subpages, Sailing): articles / tables / rows | 3 / 9 / 23 | |
+| … of which kind 1 or 2, still typed: tables / rows | 8 / 23 | |
+| Tables, patch notes excluded | 913 | |
+| Typed wikitables (`{\|` with class `wikitable`) and their typed rows | 328 / 3,476 | 543 / 6,380 |
+| Rows typed as row-template calls | 3,876 | 4,686 |
 | Patch-note tables and rows (kind 4, counted apart) | 6,261 / 138,059 | |
-| Unclassified tables | 3 | |
+| Unclassified tables | 8 | |
 
 Differences from the brief follow from the definitions here: a table is any `{|` table, a table opened by a head template, a run of row-template calls, or a table inside a template argument; patch-note tables are counted apart; a row-template call with no arguments draws content kept in the template and is not a typed row; rows of per-entity stores (infoboxes, `NPCNote`, `QuestNote`, `ItemWrittenSourceStore`) are not table rows.
 
@@ -177,12 +177,12 @@ Differences from the brief follow from the definitions here: a table is any `{|`
 
 | Kind | Tables | Rows | Typed rows | Row-template rows |
 | --- | ---: | ---: | ---: | ---: |
-| 1 the game holds it | 508 | 4,609 | 3,023 | 1,586 |
+| 1 the game holds it | 524 | 4,980 | 3,349 | 1,631 |
 | 2 the game does not | 73 | 501 | 481 | 20 |
-| 3 already data | 410 | 3,367 | 53 | 3,314 |
-| 4 not data | 80 | 163 | 163 | 0 |
+| 3 already data | 229 | 2,278 | 53 | 2,225 |
+| 4 not data | 79 | 157 | 157 | 0 |
 
-Kind 1 splits into **286 tables, 3,359 rows** whose repository the bot has, and **222 tables, 1,250 rows** that need one first.
+Kind 1 splits into **297 tables, 3,625 rows** whose repository the bot has, and **227 tables, 1,355 rows** that need one first.
 
 Rules of classification, in order: patch notes and `Changelog/` pages are kind 4; a table whose every row is drawn by a query, module or DPL is kind 3; a judgement naming the table (heading, columns or position) decides it; a table with no data rows is kind 4; rows that call a Cargo store template are kind 3; rows that call a judged row template take that template's kind; a table without the `wikitable` class is layout unless a repository names three of its rows; a column naming the rows of a repository makes it kind 1; a judgement for every other table on the page decides the rest. Judgements are `OVERRIDES`, `TEMPLATE_RULES`, `GLOBAL_RULES` and `PREFIX_RULES` in the script.
 
@@ -197,29 +197,29 @@ Rows kept by hand per family, kinds 1 and 2; *absent* is game rows missing from 
 | World 7 systems | 8 | 591 | 23 | 23 | 0 | 0 | 90,196 | 118 |  |
 | Events (W3) | 32 | 547 | 3 | 83 | 405 | 12 | 130,622 | 320 | W3 |
 | World 6 skills | 4 | 83 | 330 | 0 | 0 | 0 | 57,294 | 76 |  |
-| Maps and mechanics | 11 | 149 | 191 | 0 | 47 | 0 | 109,227 | 464 |  |
+| World 4 skills | 4 | 207 | 187 | 2 | 0 | 5 | 115,744 | 228 |  |
+| Maps and mechanics | 11 | 149 | 191 | 0 | 47 | 0 | 109,227 | 465 |  |
 | Account upgrades and minigame shops | 9 | 167 | 155 | 17 | 60 | 0 | 67,852 | 202 |  |
 | Gem Shop | 2 | 196 | 0 | 136 | 0 | 0 | 64,040 | 239 |  |
-| World 4 skills | 4 | 207 | 116 | 2 | 0 | 5 | 115,744 | 228 |  |
+| Dungeons | 9 | 247 | 34 | 0 | 18 | 0 | 42,714 | 221 |  |
 | World 3 skills | 16 | 166 | 77 | 37 | 36 | 0 | 75,917 | 412 |  |
-| Dungeons | 9 | 247 | 28 | 0 | 18 | 0 | 42,714 | 221 |  |
+| Other pages | 12 | 260 | 20 | 0 | 0 | 0 | 43,973 | 280 |  |
 | Stat sources across systems | 6 | 7 | 40 | 188 | 2 | 0 | 41,984 | 184 |  |
-| Boss and NPC dialogue | 10 | 216 | 0 | 0 | 69 | 0 | 79,405 | 200 |  |
+| Boss and NPC dialogue | 10 | 216 | 0 | 0 | 58 | 0 | 78,733 | 200 |  |
 | World 5 skills | 2 | 64 | 119 | 10 | 3 | 0 | 64,612 | 87 |  |
-| Colosseum | 7 | 189 | 0 | 0 | 169 | 0 | 36,339 | 54 |  |
+| Colosseum | 7 | 189 | 0 | 0 | 169 | 0 | 36,339 | 70 |  |
 | Post Office | 2 | 166 | 8 | 0 | 88 | 0 | 22,234 | 153 |  |
-| World 1-2 skills | 6 | 78 | 49 | 4 | 55 | 0 | 39,902 | 1,003 |  |
-| Classes and class systems | 6 | 56 | 64 | 0 | 9 | 3 | 44,918 | 223 |  |
-| Items, cards and obols | 13 | 55 | 34 | 0 | 244 | 0 | 71,368 | 658 | W1 |
-| Item pages: enemies that drop them | 21 | 65 | 0 | 0 | 0 | 0 | 8,458 | 184 |  |
+| World 1-2 skills | 6 | 78 | 49 | 4 | 55 | 0 | 39,902 | 1,028 |  |
+| Classes and class systems | 6 | 56 | 64 | 0 | 9 | 3 | 44,918 | 221 |  |
+| Items, cards and obols | 13 | 55 | 34 | 0 | 244 | 0 | 71,368 | 661 | W1 |
+| Item pages: enemies that drop them | 21 | 65 | 0 | 0 | 0 | 0 | 8,458 | 182 |  |
 | Star signs | 2 | 64 | 0 | 0 | 3 | 0 | 13,203 | 47 |  |
 | Alchemy | 5 | 44 | 0 | 1 | 30 | 0 | 25,674 | 139 |  |
+| The Caverns (done in W2) | 2 | 0 | 12 | 0 | 0 | 0 | 19,938 | 12 | done in W2 |
 | Sailing (done in W2) | 1 | 2 | 9 | 0 | 0 | 0 | 9,275 | 49 | done in W2 |
-| The Caverns (done in W2) | 1 | 0 | 4 | 0 | 0 | 0 | 8,114 | 5 | done in W2 |
-| Drop tables on enemy pages | 254 | 0 | 0 | 0 | 1,416 | 0 | 162,015 | 0 |  |
-| Store rows on single pages | 13 | 0 | 0 | 0 | 445 | 0 | 107,860 | 0 |  |
+| Store rows on single pages | 15 | 6 | 0 | 0 | 452 | 0 | 109,701 | 27 |  |
+| Drop tables on enemy pages | 72 | 0 | 0 | 0 | 331 | 0 | 42,775 | 0 |  |
 | Achievements | 6 | 0 | 0 | 0 | 268 | 0 | 51,363 | 0 |  |
-| Other pages | 1 | 0 | 0 | 0 | 0 | 0 | 54 | 0 |  |
 | Tasks and merit shops | 1 | 0 | 0 | 0 | 0 | 0 | 6,098 | 0 |  |
 | Changelog (patch notes) | 847 | 0 | 0 | 0 | 0 | 0 | 5,719,885 | 0 | excluded by the maintainer |
 
@@ -235,22 +235,23 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 238 | 18 | 150 | 0 | 88 | 0 | Post Office | Post Office | 16,660 | 2025-05-16 | Candy | 152 |  |
 | 156 | 10 | 156 | 0 | 0 | 0 | Breeding | World 4 skills | 33,526 | 2026-09-29 | BigCoight | 52 |  |
 | 155 | 10 | 6 | 0 | 149 | 0 | Vendors | Items, cards and obols | 17,475 | 2026-09-18 | Acecow | 31 |  |
-| 129 | 140 | 129 | 0 | 0 | 0 | Worlds | Maps and mechanics | 40,044 | 2026-09-29 | BigCoight | 365 |  |
+| 129 | 140 | 129 | 0 | 0 | 0 | Worlds | Maps and mechanics | 40,044 | 2026-09-29 | BigCoight | 368 |  |
 | 115 | 15 | 112 | 0 | 3 | 3 | Gaming | World 5 skills | 40,954 | 2026-09-28 | BigCoight | 47 |  |
 | 114 | 5 | 60 | 0 | 54 | 0 | Events/Giftmas/2024 | Events (W3) | 13,277 | 2026-09-29 | BigCoight | 1 | W3 |
+| 113 | 5 | 112 | 1 | 0 | 0 | Cooking | World 4 skills | 53,994 | 2026-09-29 | BigCoight | 44 |  |
 | 113 | 9 | 113 | 0 | 0 | 0 | Portal Requirements | Maps and mechanics | 17,213 | 2026-06-22 | WhallamusDream | 3 |  |
+| 103 | 10 | 103 | 0 | 0 | 0 | Dungeons | Dungeons | 14,424 | 2025-03-10 | Ye Basteurd | 103 |  |
 | 102 | 10 | 77 | 0 | 25 | 0 | Arcade | Account upgrades and minigame shops | 12,927 | 2026-09-24 | Eleven | 78 |  |
 | 98 | 18 | 26 | 0 | 72 | 10 | Obols | Items, cards and obols | 20,656 | 2026-09-13 | Eleven | 97 |  |
-| 97 | 10 | 97 | 0 | 0 | 6 | Dungeons | Dungeons | 14,424 | 2025-03-10 | Ye Basteurd | 103 |  |
 | 93 | 3 | 49 | 0 | 44 | 0 | Events/Anniversary/2025 | Events (W3) | 10,592 | 2026-09-29 | BigCoight | 1 | W3 |
-| 86 | 6 | 59 | 0 | 27 | 1 | Colosseum/Whimsical | Colosseum | 6,273 | 2025-08-28 | Drakedragon | 7 |  |
+| 86 | 6 | 59 | 0 | 27 | 1 | Colosseum/Whimsical | Colosseum | 6,273 | 2025-08-28 | Drakedragon | 8 |  |
 | 86 | 11 | 74 | 6 | 6 | 0 | Construction | World 3 skills | 23,218 | 2026-09-28 | BigCoight | 82 |  |
 | 86 | 2 | 42 | 0 | 44 | 0 | Events/Anniversary/2024 | Events (W3) | 9,042 | 2026-09-29 | BigCoight | 1 | W3 |
 | 86 | 27 | 86 | 0 | 0 | 0 | Quests/dialogue | Boss and NPC dialogue | 51,760 | 2020-11-18 | imported>Bluejello | 0 |  |
 | 81 | 7 | 71 | 10 | 0 | 2 | Divinity | World 5 skills | 23,658 | 2026-09-28 | BigCoight | 40 |  |
 | 81 | 12 | 0 | 81 | 0 | 0 | Gem Shop/Limited Specials | Gem Shop | 20,340 | 2026-09-24 | Eleven | 1 |  |
 | 78 | 2 | 78 | 0 | 0 | 0 | The Rift | World 4 skills | 12,431 | 2026-09-28 | BigCoight | 41 |  |
-| 77 | 5 | 58 | 0 | 19 | 0 | Guilds | Account upgrades and minigame shops | 9,645 | 2025-04-08 | Kiokurashi | 9 |  |
+| 77 | 6 | 58 | 0 | 19 | 0 | Guilds | Account upgrades and minigame shops | 9,645 | 2025-04-08 | Kiokurashi | 9 |  |
 | 77 | 5 | 61 | 0 | 16 | 0 | Killroy's Slaughterhouse | Account upgrades and minigame shops | 17,460 | 2026-08-26 | M8theone | 31 |  |
 | 76 | 12 | 0 | 74 | 2 | 0 | Drop Rate | Stat sources across systems | 14,046 | 2026-09-27 | BigCoight | 2 |  |
 | 75 | 7 | 44 | 1 | 30 | 0 | Alchemy | Alchemy | 21,193 | 2026-09-29 | BigCoight | 139 |  |
@@ -259,45 +260,49 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 69 | 2 | 34 | 0 | 35 | 0 | Events/Spring Splendor | Events (W3) | 7,894 | 2025-02-12 | Kiokurashi | 18 | W3 |
 | 65 | 4 | 36 | 0 | 29 | 0 | Events/Valenslimes Day/2025 | Events (W3) | 8,527 | 2026-09-29 | BigCoight | 1 | W3 |
 | 65 | 9 | 39 | 0 | 26 | 0 | Massive Troll | Boss and NPC dialogue | 7,216 | 2025-11-23 | Eleven | 55 |  |
-| 62 | 6 | 34 | 0 | 28 | 1 | Colosseum/Molten | Colosseum | 4,886 | 2025-11-26 | Eleven | 7 |  |
+| 62 | 6 | 34 | 0 | 28 | 1 | Colosseum/Molten | Colosseum | 4,886 | 2025-11-26 | Eleven | 10 |  |
+| 62 | 2 | 62 | 0 | 0 | 0 | Eternal Card Pack | Other pages | 8,449 | 2026-09-12 | BigCoight | 53 |  |
 | 62 | 4 | 62 | 0 | 0 | 0 | Events/Summer Break/2025 | Events (W3) | 6,057 | 2026-09-29 | BigCoight | 1 | W3 |
 | 57 | 2 | 0 | 5 | 52 | 0 | Events/Summer Break | Events (W3) | 7,313 | 2026-09-29 | BigCoight | 58 | W3 |
 | 56 | 8 | 44 | 4 | 8 | 0 | Worship | World 3 skills | 11,122 | 2026-09-29 | Eleven | 61 |  |
-| 55 | 6 | 24 | 0 | 31 | 1 | Colosseum/Sandstone | Colosseum | 4,775 | 2025-08-28 | Drakedragon | 10 |  |
-| 53 | 6 | 24 | 0 | 29 | 1 | Colosseum/Dewdrop | Colosseum | 4,649 | 2025-08-28 | Drakedragon | 9 |  |
+| 55 | 6 | 24 | 0 | 31 | 1 | Colosseum/Sandstone | Colosseum | 4,775 | 2025-08-28 | Drakedragon | 13 |  |
+| 53 | 6 | 24 | 0 | 29 | 1 | Colosseum/Dewdrop | Colosseum | 4,649 | 2025-08-28 | Drakedragon | 12 |  |
 | 53 | 3 | 53 | 0 | 0 | 0 | Events/Summer Break/2024 | Events (W3) | 5,480 | 2026-09-29 | BigCoight | 1 | W3 |
 | 53 | 4 | 50 | 0 | 3 | 0 | Star Signs | Star signs | 9,860 | 2026-09-29 | BigCoight | 40 |  |
 | 53 | 4 | 41 | 1 | 11 | 0 | Trapping | World 3 skills | 11,868 | 2026-09-28 | BigCoight | 76 |  |
 | 52 | 2 | 9 | 43 | 0 | 0 | Coins | Stat sources across systems | 9,003 | 2026-03-24 | Acecow | 153 |  |
-| 52 | 6 | 24 | 0 | 28 | 1 | Colosseum/Chillsnap | Colosseum | 4,786 | 2025-08-28 | Drakedragon | 12 |  |
-| 50 | 1 | 50 | 0 | 0 | 0 | Arcane Cultist | Classes and class systems | 5,177 | 2026-09-29 | BigCoight | 140 |  |
-| 50 | 6 | 24 | 0 | 26 | 1 | Colosseum/Astro | Colosseum | 4,409 | 2025-08-28 | Drakedragon | 9 |  |
+| 52 | 6 | 24 | 0 | 28 | 1 | Colosseum/Chillsnap | Colosseum | 4,786 | 2025-08-28 | Drakedragon | 15 |  |
+| 50 | 1 | 50 | 0 | 0 | 0 | Arcane Cultist | Classes and class systems | 5,177 | 2026-09-29 | BigCoight | 138 |  |
+| 50 | 6 | 24 | 0 | 26 | 1 | Colosseum/Astro | Colosseum | 4,409 | 2025-08-28 | Drakedragon | 12 |  |
 | 49 | 3 | 48 | 1 | 0 | 0 | Laboratory | World 4 skills | 15,793 | 2026-09-29 | BigCoight | 91 |  |
+| 48 | 2 | 48 | 0 | 0 | 0 | Galaxy Card Pack | Other pages | 6,355 | 2026-09-12 | BigCoight | 47 |  |
 | 48 | 4 | 16 | 0 | 32 | 0 | Kattlekruk | Boss and NPC dialogue | 4,540 | 2025-06-08 | SplatPixel9 | 45 |  |
 | 47 | 2 | 0 | 20 | 27 | 0 | Events/Giftmas/2025 | Events (W3) | 7,313 | 2026-09-29 | BigCoight | 1 | W3 |
-| 46 | 3 | 18 | 0 | 28 | 0 | Random Events | Maps and mechanics | 5,360 | 2026-03-22 | Hanakocz | 49 |  |
+| 46 | 3 | 18 | 0 | 28 | 0 | Random Events | Maps and mechanics | 5,360 | 2026-03-22 | Hanakocz | 48 |  |
 | 45 | 1 | 45 | 0 | 0 | 0 | Events/Shop | Events (W3) | 8,448 | 2026-08-19 | Dancy29 | 12 | W3 |
 | 44 | 4 | 44 | 0 | 0 | 0 | Island Expeditions | Account upgrades and minigame shops | 8,793 | 2026-04-28 | Eleven | 43 |  |
 | 43 | 5 | 31 | 12 | 0 | 0 | Giant Monsters | Stat sources across systems | 5,612 | 2026-09-27 | BigCoight | 12 |  |
-| 42 | 4 | 41 | 1 | 0 | 0 | Cooking | World 4 skills | 53,994 | 2026-09-29 | BigCoight | 44 |  |
+| 43 | 2 | 43 | 0 | 0 | 0 | Smolderin Card Pack | Other pages | 5,345 | 2026-09-12 | BigCoight | 43 |  |
 | 41 | 1 | 0 | 41 | 0 | 0 | Gold Pocketwatch/Applications | Stat sources across systems | 5,003 | 2026-03-30 | Acecow | 0 |  |
 | 40 | 4 | 26 | 14 | 0 | 0 | Coral Reef | World 7 systems | 4,976 | 2026-09-29 | BigCoight | 12 |  |
+| 38 | 1 | 38 | 0 | 0 | 0 | Ancient Card Pack | Other pages | 5,800 | 2026-09-12 | BigCoight | 41 |  |
 | 37 | 2 | 23 | 14 | 0 | 0 | The Tome | Account upgrades and minigame shops | 7,430 | 2026-09-04 | BigCoight | 9 |  |
-| 36 | 4 | 36 | 0 | 0 | 0 | Emperor | Boss and NPC dialogue | 3,059 | 2026-01-26 | Acecow | 43 |  |
+| 36 | 2 | 36 | 0 | 0 | 0 | Dungeon Card Pack | Other pages | 5,044 | 2026-09-12 | BigCoight | 30 |  |
+| 36 | 4 | 36 | 0 | 0 | 0 | Emperor | Boss and NPC dialogue | 3,059 | 2026-01-26 | Acecow | 44 |  |
 | 33 | 4 | 33 | 0 | 0 | 0 | Dungeons/Glacial Basement | Dungeons | 5,037 | 2023-02-27 | Wekhter | 9 |  |
 | 33 | 6 | 33 | 0 | 0 | 0 | Dungeons/Grandfrog's Gazebo | Dungeons | 6,244 | 2025-02-12 | Kiokurashi | 18 |  |
 | 33 | 3 | 16 | 0 | 17 | 0 | Events/Giftmas/2021 | Events (W3) | 3,751 | 2026-09-29 | BigCoight | 1 | W3 |
+| 33 | 1 | 33 | 0 | 0 | 0 | Newbie Card Pack | Other pages | 4,980 | 2026-09-12 | BigCoight | 38 |  |
 | 32 | 2 | 32 | 0 | 0 | 0 | Events/Summer Break/2023 | Events (W3) | 2,628 | 2026-09-29 | BigCoight | 1 | W3 |
 | 32 | 4 | 32 | 0 | 0 | 0 | Keychains | Dungeons | 1,607 | 2026-09-13 | BigCoight | 50 |  |
 | 32 | 1 | 32 | 0 | 0 | 0 | Mr Minehead's Depth Charge | World 7 systems | 5,571 | 2026-09-29 | BigCoight | 3 |  |
 | 30 | 2 | 0 | 2 | 28 | 0 | Events/Falloween | Events (W3) | 3,847 | 2026-09-29 | BigCoight | 31 | W3 |
 | 29 | 10 | 29 | 0 | 0 | 23 | Classes | Classes and class systems | 27,336 | 2026-09-03 | Eleven | 28 |  |
-| 29 | 4 | 13 | 0 | 16 | 0 | Fishing | World 1-2 skills | 10,126 | 2026-09-28 | BigCoight | 93 |  |
-| 28 | 2 | 17 | 0 | 11 | 0 | King Doot | Boss and NPC dialogue | 4,047 | 2025-02-12 | Kiokurashi | 46 |  |
+| 29 | 4 | 13 | 0 | 16 | 0 | Fishing | World 1-2 skills | 10,126 | 2026-09-28 | BigCoight | 95 |  |
 | 27 | 1 | 27 | 0 | 0 | 0 | Events/Falloween/2023 | Events (W3) | 2,566 | 2026-09-29 | BigCoight | 1 | W3 |
 | 27 | 5 | 13 | 0 | 14 | 0 | Forging | World 1-2 skills | 3,442 | 2026-01-03 | Badgehunter | 30 |  |
 | 27 | 4 | 27 | 0 | 0 | 0 | Weekly Battles | Account upgrades and minigame shops | 5,054 | 2026-09-29 | BigCoight | 15 |  |
-| 25 | 4 | 23 | 1 | 1 | 0 | Choppin | World 1-2 skills | 4,396 | 2026-09-28 | BigCoight | 146 |  |
+| 25 | 4 | 23 | 1 | 1 | 0 | Choppin | World 1-2 skills | 4,396 | 2026-09-28 | BigCoight | 159 |  |
 | 25 | 2 | 12 | 0 | 13 | 0 | Events/Giftmas/2020 | Events (W3) | 3,718 | 2026-09-29 | BigCoight | 1 | W3 |
 | 25 | 2 | 22 | 3 | 0 | 0 | Glimbo's Swap Meet | Account upgrades and minigame shops | 3,982 | 2026-04-05 | Eleven | 1 |  |
 | 24 | 10 | 0 | 23 | 1 | 0 | 3D Printer | World 3 skills | 6,760 | 2025-12-30 | Acecow | 7 |  |
@@ -305,6 +310,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 24 | 2 | 24 | 0 | 0 | 0 | Post Office/calculator | Post Office | 5,574 | 2025-03-06 | Rpgmakeracevx | 1 |  |
 | 23 | 1 | 23 | 0 | 0 | 0 | Game Mechanics | Maps and mechanics | 12,107 | 2025-12-24 | Acecow | 4 |  |
 | 23 | 1 | 23 | 0 | 0 | 0 | Game Mechanics AFK | Maps and mechanics | 4,925 | 2025-04-26 | Acecow | 1 |  |
+| 20 | 1 | 20 | 0 | 0 | 0 | Guild Giftbox | Other pages | 2,983 | 2026-09-12 | BigCoight | 28 |  |
 | 20 | 2 | 10 | 0 | 10 | 0 | Salt Lick | World 3 skills | 2,961 | 2025-03-12 | Rpgmakeracevx | 27 |  |
 | 19 | 2 | 16 | 3 | 0 | 0 | Atom Collider | World 3 skills | 7,332 | 2026-09-24 | Acecow | 15 |  |
 | 19 | 2 | 10 | 0 | 9 | 0 | Events/Idle Skilling Crossover | Events (W3) | 3,301 | 2025-02-12 | Kiokurashi | 16 | W3 |
@@ -315,22 +321,24 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 18 | 1 | 18 | 0 | 0 | 0 | Set Bonuses | Items, cards and obols | 4,171 | 2025-05-31 | Yairzzz | 0 |  |
 | 18 | 2 | 9 | 9 | 0 | 0 | The Clamworks | World 7 systems | 3,897 | 2026-09-29 | BigCoight | 7 |  |
 | 17 | 4 | 17 | 0 | 0 | 2 | Events/Easter/2021 | Events (W3) | 1,959 | 2026-09-29 | BigCoight | 1 | W3 |
+| 17 | 1 | 17 | 0 | 0 | 0 | King Doot | Boss and NPC dialogue | 3,375 | 2026-09-30 | BigCoight | 45 |  |
 | 17 | 5 | 15 | 0 | 2 | 0 | Minigames | Maps and mechanics | 2,283 | 2026-07-15 | M8theone | 4 |  |
 | 17 | 5 | 17 | 0 | 0 | 0 | The Gallery | World 7 systems | 2,442 | 2026-01-21 | NineOfStars | 8 |  |
-| 16 | 3 | 14 | 1 | 1 | 0 | Catching | World 1-2 skills | 3,462 | 2026-09-28 | BigCoight | 118 |  |
+| 16 | 3 | 14 | 1 | 1 | 0 | Catching | World 1-2 skills | 3,462 | 2026-09-28 | BigCoight | 126 |  |
 | 16 | 2 | 0 | 4 | 12 | 0 | Events/Valenslimes Day | Events (W3) | 2,271 | 2026-09-29 | BigCoight | 5 | W3 |
 | 15 | 2 | 0 | 2 | 13 | 0 | Events/Easter | Events (W3) | 1,788 | 2026-09-29 | BigCoight | 17 | W3 |
 | 15 | 3 | 15 | 0 | 0 | 0 | Summoning | World 6 skills | 6,360 | 2026-09-29 | BigCoight | 37 |  |
 | 14 | 2 | 14 | 0 | 0 | 0 | Automation Arm | World 3 skills | 2,177 | 2025-05-13 | Acecow | 10 |  |
 | 14 | 4 | 14 | 0 | 0 | 0 | Character Creation | Star signs | 3,343 | 2026-05-30 | Eleven | 7 |  |
 | 14 | 4 | 14 | 0 | 0 | 5 | Events/Summer Break/2021 | Events (W3) | 1,830 | 2026-09-29 | BigCoight | 1 | W3 |
-| 14 | 3 | 12 | 1 | 1 | 0 | Mining | World 1-2 skills | 3,665 | 2026-09-28 | BigCoight | 102 |  |
+| 14 | 3 | 12 | 1 | 1 | 0 | Mining | World 1-2 skills | 3,665 | 2026-09-28 | BigCoight | 104 |  |
 | 14 | 2 | 7 | 7 | 0 | 0 | Talent Book Library | Stat sources across systems | 5,006 | 2026-03-22 | Eleven | 7 |  |
-| 13 | 13 | 13 | 0 | 0 | 0 | Cards | Items, cards and obols | 5,543 | 2026-09-13 | BigCoight | 493 |  |
+| 13 | 13 | 13 | 0 | 0 | 0 | Cards | Items, cards and obols | 5,543 | 2026-09-13 | BigCoight | 496 |  |
 | 13 | 2 | 13 | 0 | 0 | 0 | Events/Valenslimes Day/2021 | Events (W3) | 1,578 | 2026-09-29 | BigCoight | 1 | W3 |
 | 13 | 3 | 13 | 0 | 0 | 0 | Pets | Items, cards and obols | 3,380 | 2026-09-28 | Eleven | 31 | W1 |
 | 13 | 2 | 7 | 0 | 6 | 0 | Twitch Prizes | Maps and mechanics | 1,677 | 2025-02-12 | Kiokurashi | 9 |  |
 | 12 | 1 | 12 | 0 | 0 | 0 | Bubba the Chonky Seal's Arctic Market of Meats | World 7 systems | 2,239 | 2026-09-29 | BigCoight | 0 |  |
+| 12 | 2 | 6 | 0 | 6 | 0 | Gold Food Coupon | Store rows on single pages | 1,740 | 2026-09-12 | BigCoight | 27 |  |
 | 12 | 2 | 12 | 0 | 0 | 0 | Research | World 7 systems | 13,613 | 2026-09-29 | Eleven | 31 |  |
 | 11 | 2 | 0 | 11 | 0 | 0 | Crystal Monster | Stat sources across systems | 3,314 | 2025-12-13 | WhallamusDream | 10 |  |
 | 11 | 1 | 0 | 11 | 0 | 0 | Events/Goldrush/2026 | Events (W3) | 1,771 | 2026-09-29 | BigCoight | 1 | W3 |
@@ -338,12 +346,13 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 11 | 5 | 11 | 0 | 0 | 0 | Sailing | Sailing (done in W2) | 9,275 | 2026-09-28 | BigCoight | 49 | done in W2 |
 | 10 | 1 | 10 | 0 | 0 | 0 | Elemental Sorcerer | Classes and class systems | 1,297 | 2026-09-03 | BigCoight | 14 |  |
 | 10 | 1 | 10 | 0 | 0 | 0 | Equinox | Account upgrades and minigame shops | 1,802 | 2026-09-29 | BigCoight | 16 |  |
-| 10 | 4 | 8 | 0 | 2 | 0 | Secrets | Maps and mechanics | 16,152 | 2026-09-02 | Zoromarimo | 28 |  |
+| 10 | 4 | 8 | 0 | 2 | 0 | Secrets | Maps and mechanics | 16,152 | 2026-09-02 | Zoromarimo | 27 |  |
 | 10 | 1 | 10 | 0 | 0 | 0 | Wiener Links | Item pages: enemies that drop them | 748 | 2025-07-07 | Rpgmakeracevx | 15 |  |
 | 9 | 1 | 9 | 0 | 0 | 0 | Crash Box | Item pages: enemies that drop them | 682 | 2025-07-07 | Rpgmakeracevx | 13 |  |
 | 9 | 1 | 9 | 0 | 0 | 0 | Massless Unit for Physics Questions | Item pages: enemies that drop them | 610 | 2025-07-07 | Rpgmakeracevx | 14 |  |
 | 8 | 2 | 5 | 0 | 3 | 0 | Forlorn Grandfrogger | Dungeons | 602 | 2025-02-12 | Kiokurashi | 5 |  |
 | 8 | 1 | 8 | 0 | 0 | 0 | Its a Girl Celebration | Item pages: enemies that drop them | 740 | 2025-11-21 | Rpgmakeracevx | 9 |  |
+| 8 | 2 | 8 | 0 | 0 | 0 | The Caverns/Underground Overgrowth | The Caverns (done in W2) | 11,824 | 2026-09-29 | BigCoight | 7 | done in W2 |
 | 7 | 6 | 7 | 0 | 0 | 8 | Bosses | Boss and NPC dialogue | 3,544 | 2026-02-06 | Acecow | 7 |  |
 | 7 | 2 | 4 | 0 | 3 | 0 | Rotting Grandfrogger | Dungeons | 552 | 2025-02-12 | Kiokurashi | 5 |  |
 | 6 | 4 | 6 | 0 | 0 | 4 | Bosses/en | Boss and NPC dialogue | 1,957 | 2023-03-03 | FuzzyBot | 0 |  |
@@ -367,7 +376,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 4 | 1 | 4 | 0 | 0 | 0 | Steel Traps | World 3 skills | 981 | 2026-03-06 | Rpgmakeracevx | 22 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Storage | Items, cards and obols | 2,443 | 2026-09-20 | BigCoight | 5 |  |
 | 4 | 2 | 4 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels | The Caverns (done in W2) | 8,114 | 2026-09-29 | BigCoight | 5 | done in W2 |
-| 4 | 1 | 4 | 0 | 0 | 0 | Valentslime Card | Item pages: enemies that drop them | 318 | 2025-07-07 | Rpgmakeracevx | 6 |  |
+| 4 | 1 | 4 | 0 | 0 | 0 | Valentslime Card | Item pages: enemies that drop them | 318 | 2025-07-07 | Rpgmakeracevx | 5 |  |
 | 4 | 2 | 1 | 0 | 3 | 0 | Vengeful Grandfrogger | Dungeons | 444 | 2025-02-12 | Kiokurashi | 5 |  |
 | 3 | 1 | 3 | 0 | 0 | 0 | Dualhook Prongs | Item pages: enemies that drop them | 457 | 2025-07-07 | Rpgmakeracevx | 9 |  |
 | 3 | 1 | 0 | 3 | 0 | 0 | Events/Anniversary | Events (W3) | 638 | 2026-09-29 | BigCoight | 59 | W3 |
@@ -377,7 +386,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 2 | 1 | 0 | 2 | 0 | 0 | Events/Cropfall | Events (W3) | 795 | 2026-09-29 | BigCoight | 1 | W3 |
 | 1 | 1 | 1 | 0 | 0 | 0 | Basic Bobber | Item pages: enemies that drop them | 313 | 2025-07-07 | Rpgmakeracevx | 8 |  |
 | 1 | 1 | 1 | 0 | 0 | 0 | Birthday Candle | Item pages: enemies that drop them | 159 | 2025-07-07 | Rpgmakeracevx | 4 |  |
-| 1 | 1 | 1 | 0 | 0 | 0 | Dog Bone | Item pages: enemies that drop them | 334 | 2024-05-27 | BigCoight | 5 |  |
+| 1 | 1 | 1 | 0 | 0 | 0 | Dog Bone | Item pages: enemies that drop them | 334 | 2024-05-27 | BigCoight | 4 |  |
 | 1 | 1 | 1 | 0 | 0 | 0 | Eldritch Froggore | Item pages: enemies that drop them | 185 | 2022-09-08 | Nano | 3 |  |
 | 1 | 1 | 0 | 1 | 0 | 0 | Events/Goldrush | Events (W3) | 435 | 2026-09-29 | BigCoight | 1 | W3 |
 | 1 | 2 | 1 | 0 | 0 | 5 | Gem Envelope | Item pages: enemies that drop them | 700 | 2025-11-02 | Yairzzz | 22 |  |
@@ -395,7 +404,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 
 | Repository | Game rows | On tables | Coverage | Paired by | Absent | Only in a comment | Unpaired (words) | Spelt otherwise | Articles |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| `SlabItemOrderRepo` | 1917 | 211 | 11% | names | not claimed |  |  | 0 | Set Bonuses (75), Events/Falloween/2023 (27), Events/Valenslimes Day/2025 (27), Glimbo's Swap Meet (23) |
+| `SlabItemOrderRepo` | 1917 | 218 | 11% | names | not claimed |  |  | 0 | Set Bonuses (75), Events/Falloween/2023 (27), Events/Valenslimes Day/2025 (27), Glimbo's Swap Meet (23) |
 | `ItemSourceRepo` | 1950 | 105 | 5% | names | not claimed |  |  | 0 | Events/Anniversary/2025 (41), Events/Anniversary/2024 (39), Events/Summer Break/2025 (36), Events/Giftmas/2024 (35) |
 | `BreedingPetStatRepo` | 68 | 65 | 96% | names | 2 | 0 | 1 | 0 | Breeding (65) |
 | `ExoticMarketUpgradeRepo` | 60 | 60 | 100% | names | 0 | 0 | 0 | 0 | Farming (60) |
@@ -582,7 +591,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Worlds
 
-40,044 bytes; last edited 2026-09-29 by BigCoight; linked from 365 articles.
+40,044 bytes; last edited 2026-09-29 by BigCoight; linked from 368 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -761,6 +770,18 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 3 | 127 |  | 1 |  | `SlabItemOrderRepo` | 17 | 17 / 0 | 17 | 0 |
 | 4 | 174 |  | 3 |  | store: ExtraSourceData | 54 | 0 / Sources/datarow 54 |  |  |
 
+### Cooking
+
+53,994 bytes; last edited 2026-09-29 by BigCoight; linked from 44 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 25 | Unlocking Recipes | 1 | recipe unlocks by spice | recipe unlocks (W13) | 71 | 71 / 0 |  |  |
+| 1 | 829 | Table Upgrades | 1 | kitchen table upgrades | kitchen upgrades | 10 | 10 / 0 |  |  |
+| 2 | 869 | Leveling Meals | 1 | meal levelling costs | the game's formula (a derived table) | 11 | 11 / 0 |  |  |
+| 3 | 1039 | Using Ribbons | 1 | ribbon ranks | ribbons | 20 | 20 / 0 |  |  |
+| 4 | 1085 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+
 ### Portal Requirements
 
 17,213 bytes; last edited 2026-06-22 by WhallamusDream; linked from 3 articles.
@@ -776,6 +797,23 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 6 | 472 |  | 1 | portal requirements | `MapPortalsRepo` | 13 | 0 / PortalRequirementsTable/row 13 |  |  |
 | 7 | 569 |  | 1 | portal requirements | `MapPortalsRepo` | 14 | 0 / PortalRequirementsTable/row 14 |  |  |
 | 8 | 673 |  | 1 | portal requirements | `MapPortalsRepo` | 21 | 0 / PortalRequirementsTable/row 21 |  |  |
+
+### Dungeons
+
+14,424 bytes; last edited 2025-03-10 by Ye Basteurd; linked from 103 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 20 | Party Chance Multiplier | 1 | party drop-rate multiplier | the game's formula (a derived table) | 10 | 10 / 0 |  |  |
+| 1 | 68 | Traits | 1 | dungeon traits | `DungeonTraitRepo` | 28 | 28 / 0 | 9 | 19 |
+| 2 | 147 | Passive Stats | 1 | dungeon passive stats | `DungeonPassiveRepo` | 8 | 8 / 0 |  |  |
+| 3 | 171 | Keychains | 1 | Keychains | `SlabItemOrderRepo` | 4 | 4 / 0 | 3 | 1 |
+| 4 | 190 | Star Talents | 1 | dungeon shop | `FlurboShopRepo` | 5 | 5 / 0 |  |  |
+| 5 | 205 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 10 / 0 |  |  |
+| 6 | 229 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 0 / Sources/datarow 10 |  |  |
+| 7 | 240 | Non-Dungeon Stats | 1 | dungeon passive stats | `DungeonPassiveRepo` | 8 | 8 / 0 |  |  |
+| 8 | 264 | Equipment Enhancers | 1 | equipment enhancers | `DungeonEnhancementRepo` | 14 | 14 / 0 | 10 | 6 |
+| 9 | 303 | Icons | 1 | dungeon rank icons | dungeon ranks | 6 | 6 / 0 |  |  |
 
 ### Arcade
 
@@ -819,23 +857,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 16 | 272 | Hyper Obols | 4 | Hyper Obols |  | 0 | 0 / 0 |  |  |
 | 17 | 298 | Obols by Shape | 3 | Obols by Shape | store: ExtraSourceData | 72 | 0 / Sources/datarow 72 |  |  |
 
-### Dungeons
-
-14,424 bytes; last edited 2025-03-10 by Ye Basteurd; linked from 103 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 20 | Party Chance Multiplier | 1 | party drop-rate multiplier | the game's formula (a derived table) | 10 | 10 / 0 |  |  |
-| 1 | 68 | Traits | 1 | dungeon traits | `DungeonTraitRepo` | 28 | 28 / 0 | 9 | 19 |
-| 2 | 147 | Passive Stats | 1 | dungeon passive stats | `DungeonPassiveRepo` | 8 | 8 / 0 |  |  |
-| 3 | 171 | Keychains | 1 | Keychains | `SlabItemOrderRepo` | 4 | 4 / 0 | 3 | 1 |
-| 4 | 190 | Star Talents | 1 | dungeon shop | `FlurboShopRepo` | 5 | 5 / 0 |  |  |
-| 5 | 205 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 10 / 0 |  |  |
-| 6 | 229 | Pendants & Rings | 1 | dungeon shop | `FlurboShopRepo` | 10 | 0 / Sources/datarow 10 |  |  |
-| 7 | 240 | Non-Dungeon Stats | 1 | dungeon passive stats | `DungeonPassiveRepo` | 8 | 8 / 0 |  |  |
-| 8 | 264 | Equipment Enhancers | 1 | equipment enhancers | `DungeonEnhancementRepo` | 14 | 14 / 0 | 10 | 6 |
-| 9 | 303 | Icons | 4 | dungeon rank icons |  | 6 | 6 / 0 |  |  |
-
 ### Events/Anniversary/2025
 
 10,592 bytes; last edited 2026-09-29 by BigCoight; linked from 1 articles; in W3's scope.
@@ -848,7 +869,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Colosseum/Whimsical
 
-6,273 bytes; last edited 2025-08-28 by Drakedragon; linked from 7 articles.
+6,273 bytes; last edited 2025-08-28 by Drakedragon; linked from 8 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -973,6 +994,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 2 | 50 | Weekly Guild Tasks | 1 | Weekly Guild Tasks | `GuildTaskRepo` | 7 | 0 / Guildtasks/row 7 | 7 | 0 |
 | 3 | 62 | Guild Giftboxes | 1 | guild giftboxes | guild giftboxes | 20 | 20 / 0 |  |  |
 | 4 | 104 | Guild Giftboxes | 1 | guild giftboxes | guild giftboxes | 18 | 0 / Sources/datarow 18 |  |  |
+| 5 | 125 | Guild Ranks & Icons | None | Guild Ranks & Icons |  | 6 | 6 / 0 |  |  |
 
 ### Killroy's Slaughterhouse
 
@@ -1087,7 +1109,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Colosseum/Molten
 
-4,886 bytes; last edited 2025-11-26 by Eleven; linked from 7 articles.
+4,886 bytes; last edited 2025-11-26 by Eleven; linked from 10 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1097,6 +1119,15 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 3 | 63 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 7, DropTable/append 1 |  |  |
 | 4 | 78 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 10 | 0 / DropTable/coin 1, DropTable 8, DropTable/append 1 |  |  |
 | 5 | 95 | Bronze Chest | 3 | Bronze Chest | store: NormalDropTables | 9 | 0 / DropTable/coin 1, DropTable 7, DropTable/append 1 |  |  |
+
+### Eternal Card Pack
+
+8,449 bytes; last edited 2026-09-12 by BigCoight; linked from 53 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 3 | First 3 cards | 1 | card pack odds | `CardPackRepo` | 49 | 49 / 0 |  |  |
+| 1 | 208 | Last Card (Boss Roll) | 1 | card pack odds | `CardPackRepo` | 13 | 0 / Row 13 |  |  |
 
 ### Events/Summer Break/2025
 
@@ -1135,7 +1166,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Colosseum/Sandstone
 
-4,775 bytes; last edited 2025-08-28 by Drakedragon; linked from 10 articles.
+4,775 bytes; last edited 2025-08-28 by Drakedragon; linked from 13 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1148,7 +1179,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Colosseum/Dewdrop
 
-4,649 bytes; last edited 2025-08-28 by Drakedragon; linked from 9 articles.
+4,649 bytes; last edited 2025-08-28 by Drakedragon; linked from 12 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1202,7 +1233,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Colosseum/Chillsnap
 
-4,786 bytes; last edited 2025-08-28 by Drakedragon; linked from 12 articles.
+4,786 bytes; last edited 2025-08-28 by Drakedragon; linked from 15 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1215,7 +1246,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Arcane Cultist
 
-5,177 bytes; last edited 2026-09-29 by BigCoight; linked from 140 articles.
+5,177 bytes; last edited 2026-09-29 by BigCoight; linked from 138 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1223,7 +1254,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Colosseum/Astro
 
-4,409 bytes; last edited 2025-08-28 by Drakedragon; linked from 9 articles.
+4,409 bytes; last edited 2025-08-28 by Drakedragon; linked from 12 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1243,6 +1274,15 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 0 | 32 | Jewels | 1 | Jewels | `LabJewelRepo` | 26 | 5 / LabTableRow 21 | 24 | 0 |
 | 1 | 74 | Nanochips | 1 | Nanochips | `LabChipRepo` | 22 | 0 / LabTableRow 22 | 22 | 0 |
 | 2 | 106 | Lab Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+
+### Galaxy Card Pack
+
+6,355 bytes; last edited 2026-09-12 by BigCoight; linked from 47 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 3 | First 3 cards | 1 | card pack odds | `CardPackRepo` | 40 | 40 / 0 |  |  |
+| 1 | 131 | Last Card (Boss Roll) | 1 | card pack odds | `CardPackRepo` | 8 | 0 / Row 8 |  |  |
 
 ### Kattlekruk
 
@@ -1266,7 +1306,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Random Events
 
-5,360 bytes; last edited 2026-03-22 by Hanakocz; linked from 49 articles.
+5,360 bytes; last edited 2026-03-22 by Hanakocz; linked from 48 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1305,16 +1345,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 3 | 109 | Giant Monster Modifiers | 2 | giant-monster modifiers from every system |  | 3 | 3 / 0 |  |  |
 | 4 | 134 | Giant Monster Quests | 2 | giant-monster modifiers from every system |  | 8 | 0 / Sources/datarow 8 |  |  |
 
-### Cooking
+### Smolderin Card Pack
 
-53,994 bytes; last edited 2026-09-29 by BigCoight; linked from 44 articles.
+5,345 bytes; last edited 2026-09-12 by BigCoight; linked from 43 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 110 | Table Upgrades | 1 | kitchen table upgrades | kitchen upgrades | 10 | 10 / 0 |  |  |
-| 1 | 150 | Leveling Meals | 1 | meal levelling costs | the game's formula (a derived table) | 11 | 11 / 0 |  |  |
-| 2 | 320 | Using Ribbons | 1 | ribbon ranks | ribbons | 20 | 20 / 0 |  |  |
-| 3 | 366 | Bonuses | 2 | a skill's bonuses from every system, kept in Templ |  | 1 | 0 / Skillingbonus 1 |  |  |
+| 0 | 3 | First 3 cards | 1 | card pack odds | `CardPackRepo` | 32 | 32 / 0 |  |  |
+| 1 | 107 | Last Card (Boss Roll) | 1 | card pack odds | `CardPackRepo` | 11 | 0 / Row 11 |  |  |
 
 ### Gold Pocketwatch/Applications
 
@@ -1335,6 +1373,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 2 | 51 | Corals | 1 | reef level unlocks | `TomeEpilogueBonusRepo` | 10 | 10 / 0 | 3 | 7 |
 | 3 | 82 | Bonuses | 2 | coral bonuses from every system |  | 14 | 14 / 0 |  |  |
 
+### Ancient Card Pack
+
+5,800 bytes; last edited 2026-09-12 by BigCoight; linked from 41 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 3 |  | 1 | card pack odds | `CardPackRepo` | 38 | 38 / 0 |  |  |
+
 ### The Tome
 
 7,430 bytes; last edited 2026-09-04 by BigCoight; linked from 9 articles.
@@ -1344,9 +1390,18 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 0 | 11 | Tome Bonuses | 1 | tome bonuses | `TomeBonusRepo` | 23 | 23 / 0 |  |  |
 | 1 | 165 | Current Leaderboard % Thresholds | 2 | leaderboard thresholds by date |  | 14 | 14 / 0 |  |  |
 
+### Dungeon Card Pack
+
+5,044 bytes; last edited 2026-09-12 by BigCoight; linked from 30 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 3 | First 2 cards | 1 | card pack odds | `CardPackRepo` | 13 | 0 / Row 13 |  |  |
+| 1 | 12 | Last Card (Special Roll) | 1 | card pack odds | `CardPackRepo` | 23 | 23 / 0 |  |  |
+
 ### Emperor
 
-3,059 bytes; last edited 2026-01-26 by Acecow; linked from 43 articles.
+3,059 bytes; last edited 2026-01-26 by Acecow; linked from 44 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1388,6 +1443,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 0 | 11 |  | 1 |  | `ItemSourceRepo` | 6 | 6 / 0 | 14 | 0 |
 | 1 | 40 |  | 1 |  | `SlabItemOrderRepo` | 10 | 10 / 0 | 8 | 0 |
 | 2 | 73 |  | 3 |  | store: ExtraSourceData | 17 | 0 / Sources/datarow 17 |  |  |
+
+### Newbie Card Pack
+
+4,980 bytes; last edited 2026-09-12 by BigCoight; linked from 38 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 3 |  | 1 | card pack odds | `CardPackRepo` | 33 | 33 / 0 |  |  |
 
 ### Events/Summer Break/2023
 
@@ -1445,7 +1508,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Fishing
 
-10,126 bytes; last edited 2026-09-28 by BigCoight; linked from 93 articles.
+10,126 bytes; last edited 2026-09-28 by BigCoight; linked from 95 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1453,15 +1516,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 1 | 69 | Drops | 3 | Drops | store: NormalDropTables | 14 | 0 / DropTable/card 13, Skillingbonus 1 |  |  |
 | 2 | 87 | Drops | 3 | Drops |  | 1 | 1 / 0 |  |  |
 | 3 | 102 | Drops | 3 | Drops |  | 1 | 1 / 0 |  |  |
-
-### King Doot
-
-4,047 bytes; last edited 2025-02-12 by Kiokurashi; linked from 46 articles.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 42 |  | 3 |  | store: NormalDropTables | 11 | 0 / DropTable/coin 1, DropTable/card 1, DropTable 7, DropTable/recipe 1, DropTable/append 1 |  |  |
-| 1 | 56 |  | 1 | NPC dialogue | `NpcRepo` | 17 | 0 / Dialogue/row 17 |  |  |
 
 ### Events/Falloween/2023
 
@@ -1496,7 +1550,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Choppin
 
-4,396 bytes; last edited 2026-09-28 by BigCoight; linked from 146 articles.
+4,396 bytes; last edited 2026-09-28 by BigCoight; linked from 159 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1574,6 +1628,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 81 | Kill Caps | 1 | AFK kill caps | kill caps | 23 | 0 / Killcap/row 23 |  |  |
+
+### Guild Giftbox
+
+2,983 bytes; last edited 2026-09-12 by BigCoight; linked from 28 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 3 | Guild Giftboxes | 1 | guild giftbox rolls | guild giftboxes | 20 | 20 / 0 |  |  |
 
 ### Salt Lick
 
@@ -1665,6 +1727,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 2 | 54 |  | 1 |  | `MonsterDropRepo` | 5 | 5 / 0 | 5 | 0 |
 | 3 | 72 |  | 4 |  |  | 2 | 2 / 0 |  |  |
 
+### King Doot
+
+3,375 bytes; last edited 2026-09-30 by BigCoight; linked from 45 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 29 |  | 1 | NPC dialogue | `NpcRepo` | 17 | 0 / Dialogue/row 17 |  |  |
+
 ### Minigames
 
 2,283 bytes; last edited 2026-07-15 by M8theone; linked from 4 articles.
@@ -1691,7 +1761,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Catching
 
-3,462 bytes; last edited 2026-09-28 by BigCoight; linked from 118 articles.
+3,462 bytes; last edited 2026-09-28 by BigCoight; linked from 126 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1760,7 +1830,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Mining
 
-3,665 bytes; last edited 2026-09-28 by BigCoight; linked from 102 articles.
+3,665 bytes; last edited 2026-09-28 by BigCoight; linked from 104 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1779,7 +1849,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Cards
 
-5,543 bytes; last edited 2026-09-13 by BigCoight; linked from 493 articles.
+5,543 bytes; last edited 2026-09-13 by BigCoight; linked from 496 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1832,6 +1902,15 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 21 | Megaflesh | 1 | megaflesh | `BubbaUpgradeRepo` | 12 | 12 / 0 |  |  |
+
+### Gold Food Coupon
+
+1,740 bytes; last edited 2026-09-12 by BigCoight; linked from 27 articles.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 3 |  | 1 |  | `SlabItemOrderRepo` | 6 | 6 / 0 | 8 | 0 |
+| 1 | 27 |  | 3 |  | store: ExtraSourceData | 6 | 0 / Sources/datarow 6 |  |  |
 
 ### Research
 
@@ -1897,7 +1976,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Secrets
 
-16,152 bytes; last edited 2026-09-02 by Zoromarimo; linked from 28 articles.
+16,152 bytes; last edited 2026-09-02 by Zoromarimo; linked from 27 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1946,6 +2025,15 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 9 |  | 1 | enemies that drop the item | `DetDropsRepo` | 8 | 0 / Detdrops 8 | 1 | 7 |
+
+### The Caverns/Underground Overgrowth
+
+11,824 bytes; last edited 2026-09-29 by BigCoight; linked from 7 articles; in done in W2's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 24 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 6 | 6 / 0 |  |  |
+| 1 | 44 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
 
 ### Bosses
 
@@ -2148,7 +2236,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Valentslime Card
 
-318 bytes; last edited 2025-07-07 by Rpgmakeracevx; linked from 6 articles.
+318 bytes; last edited 2025-07-07 by Rpgmakeracevx; linked from 5 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2229,7 +2317,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Dog Bone
 
-334 bytes; last edited 2024-05-27 by BigCoight; linked from 5 articles.
+334 bytes; last edited 2024-05-27 by BigCoight; linked from 4 articles.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -2338,21 +2426,21 @@ Every Cargo table that a row template on an article fills, whatever the table's 
 
 | Cargo table | Rows stored | Pages storing | Row templates | Articles here | Queried by |
 | --- | ---: | ---: | --- | ---: | --- |
-| `NormalDropTables` | 1392 | 219 | DropTable, DropTable/append, DropTable/card, DropTable/coin, DropTable/recipe, DropTable/talent, Sources/datarow | 224 | DropTable1, DropTable10, DropTable11, DropTable12, DropTable13, DropTable14 … |
-| `ExtraSourceData` | 1211 | 69 | Critters/row, DropTable, DropTable/append, DropTable/card, DropTable/coin, Refinery/row, Skilling/smithingrow, Sources/datarow | 50 | Module:SourcesQuery (82 pages) |
-| `RareDropTables` | 490 | 45 | RareDropTable, RareDropTable/append, RareDropTable/recipe, RareDropTable/talent | 45 | Module:SourcesQuery (82 pages), SuperDropTable1, SuperDropTable2, SuperDropTable3, SuperDropTable4, SuperDropTable5 … |
+| `NormalDropTables` | 1381 | 223 | DropTable, DropTable/append, DropTable/card, DropTable/coin, DropTable/recipe, Sources/datarow | 86 | Module:SourcesQuery (82 pages), Template:DropTable/display (1 pages), User:Kumouri/sandbox |
+| `ExtraSourceData` | 1211 | 69 | Critters/row, DropTable, DropTable/append, DropTable/card, DropTable/coin, Refinery/row, Skilling/smithingrow, Sources/datarow | 51 | Module:SourcesQuery (82 pages) |
 | `AnvilCraft` | 412 | 7 | ForgeSlot | 7 | Data:RecipeDetails, Dilapidated Slush, Module:RecipeDetails/data (2 pages), Module:SourcesQuery (82 pages), Module:Usedin (75 pages), Quest Items … |
 | `Achievements` | 268 | 6 | Achievements/row | 6 | none |
 | `UsedinExtraData` | 335 | 33 | Prayer, Usedin/datarow | 4 | Module:ItemUsedIn (2272 pages), Module:Usedin (75 pages), Template:TypeUsedIn (9 pages), User:Hascat/sandbox/Template:TwoTypeUsedIn |
 | `PORewards` | 88 | 1 | Orders/rowR | 1 | Module:SourcesQuery (82 pages) |
 | `VendorItems` | 149 | 1 | Vendoritem | 1 | Module:SourcesQuery (82 pages), Template:Fishingaccessory (30 pages), Template:InfoItem (43 pages), Template:InfoStamp (2 pages), Template:ItemInfoboxLayout, User:Kiokurashi/sandbox/archive |
+| `EnemyNotes` | 1 | 1 | EnemyNote | 1 | Module:Area (337 pages), Module:Enemy (263 pages) |
 
 Tables whose rows are drawn by a query, module or DPL: 41, on Bestiary/Table (9), Quest Items (8), Tools (7), Weapons (5), Drop Rate (2), Fishing (2), Tokens (2), 3D Printer (1), Catching (1), Choppin (1), Mining (1), Smithing (1), Stamps (1).
 
 ## Kind 4
 
 - layout table (no wikitable class): 37 tables
-- judged: heading, columns or position: 25 tables
+- judged: heading, columns or position: 24 tables
 - no data rows: 12 tables
 - judged: every other table on the page: 6 tables
 - patch notes: 6,261 tables on 847 articles
