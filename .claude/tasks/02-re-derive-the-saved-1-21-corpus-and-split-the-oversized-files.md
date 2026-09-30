@@ -1,12 +1,12 @@
-# Task 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots
+# Task 2 — Re-derive the saved corpora, split the files over the cap, and propose names for Jelly's save slots
 
 **Absorbs five residues**, each read in full:
 
 - `tasks/done/what-the-saved-1-21-corpus-is-behind-on.md` (from Task A118)
 - `tasks/done/sixty-one-files-are-over-the-four-hundred-line-cap.md` (from Task A116)
-- `tasks/done/render-an-assignment-used-as-an-expression-with-its-parentheses.md` (from Task A117)
 - `tasks/done/propose-names-for-the-jelly-operation-save-slots.md` (from Task 1)
 - `tasks/done/classify-the-text-fields-the-bonus-sweep-refuses.md` (from Task 6)
+- `tasks/done/index-atlas-names-world-groups-after-a-rule.md` (from Task 9)
 
 Unrelated to each other, merged because a worker reloads the project's context
 on every spawn.
@@ -60,21 +60,10 @@ makes a move safe, and Tasks A114 and A116 both used it. A verdict on the remain
 
 ---
 
-## Part 3 — An assignment used as an expression loses its parentheses
+## Part 3 — moved to Task 11
 
-`ArbitraryCode.AddChatMessage` prints `if null == r = temp = e = 0:` six times.
-The source is `null == (r = _ = e = 0)`: the parentheses are dropped, and the
-hoisted `_` leaks as `temp`. The line is not valid and does not say what the
-game does.
-
-**Measured 2026-09-08 on 1.21:** 6 lines in 1 rule of the 1,678, and **271 lines
-across 40 of the 683 side-effect functions** decision 257 keeps out. The guard
-is dead — `r = _ = e = 0` is never `null` — so the idiom can fold away entirely.
-
-**Acceptance.** The parentheses kept wherever an assignment is an operand; the
-dead guard folded, or a stated reason it is not. `AddChatMessage` is the
-regression test. `renderer: true` in the fragment, since rendered text moves.
-The residue file names the two modules.
+The assignment-as-expression renderer fix is Task 11's, with the rest of the
+statement renderer.
 
 ---
 
@@ -103,7 +92,20 @@ header specifies; `gather(Version("1.22")).unclassified` empty.
 
 ---
 
-## Across all five
+## Part 6 — The index atlas names a world group after the rule inside it
+
+`python -m idleonwikibot.core.tools.reports.index_atlas --version 1.22` wrote
+three wrong names into `overrides/names/section_indexes/` on 2026-09-29:
+`TaskShopDesc[0]` and `[2]` (World 1's and World 3's merit shops) and
+`DeathNoteMobs[3]` (World 4's Death Note monsters) were named after a rule that
+reads *inside* them. Task 9 removed the three entries; the tool still does it.
+**Acceptance:** an outer index of a section grouped by world is never named after
+a rule reading one of its rows; a test on those three; the atlas re-run on 1.22
+writes no such name.
+
+---
+
+## Across all six
 
 Tests, `ruff`, `mypy --strict` clean; test count has not fallen. **Run the suite
 where the archive is, not in a worktree**, and say which you used — task A118

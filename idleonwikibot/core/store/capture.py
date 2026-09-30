@@ -43,6 +43,7 @@ from idleonwikibot.core.logic.rules import RULES_FILE
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import digest_of
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.event_shop import edition_of_sections, write_edition
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.stated_version import SECTION, agrees_with, stated_version
 
@@ -262,6 +263,7 @@ def capture(
     destination.mkdir(parents=True, exist_ok=True)
 
     written, missing, data = collect(version, roots, exported_root, destination)
+    write_edition(destination, edition_of_sections(roots["sections"]))
     result = CaptureResult(
         entry=_entry(
             destination,

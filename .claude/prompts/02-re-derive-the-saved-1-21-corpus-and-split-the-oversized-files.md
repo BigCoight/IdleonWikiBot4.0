@@ -2,14 +2,14 @@
 
 | | |
 | --- | --- |
-| **Task** | 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots |
+| **Task** | 2 — Re-derive the saved corpora, split the files over the cap, and propose names for Jelly's save slots |
 | **Brief** | [`.claude/tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md`](../tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) |
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`medium`**, with `ultrathink` as the prompt's first line — `/effort medium` |
 | **Size** | **L** |
 | **Status** | **Ready.** Take a worktree; run the suite in the main checkout, where the archive is. |
 
-**Why this model.** Sonnet 5.5 is strongest on multistep agentic coding in a real repository, at half Opus 5.5's price per token, and every part here ends in a mechanical check: generated artefacts byte-identical across a split, `AddChatMessage` as the renderer's regression test, the corpus re-derived to a known count, `gather(...).unclassified` empty. The judgement — the reader inventory, the split boundaries, which Jelly save slots a rule settles — is front-loaded into the question round. Its known weakness, reporting a change done without a real check, is what the CHECK paragraph below is for.
+**Why this model.** Sonnet 5.5 is strongest on multistep agentic coding in a real repository, at half Opus 5.5's price per token, and every part here ends in a mechanical check: generated artefacts byte-identical across a split, the corpus re-derived to a known count, `gather(...).unclassified` empty. The judgement — the reader inventory, the split boundaries, which Jelly save slots a rule settles — is front-loaded into the question round. Its known weakness, reporting a change done without a real check, is what the CHECK paragraph below is for.
 
 **Why this effort.** The judgement is front-loaded — the reader inventory and the split boundaries are decided in the question round — and what follows is mechanical, checked by byte-identical artefacts. So `medium` for the session and `ultrathink` for the first turn. **Size L**, up from M: it absorbed a third residue, and six splits with a verdict on 55 more is more than a session.
 
@@ -25,7 +25,7 @@ ultrathink
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots
+TASK: 2 — Re-derive the saved corpora, split the files over the cap, and propose names for Jelly's save slots
 BRIEF: .claude/tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md
 
 1. READ your brief and the files it names. That list is complete.

@@ -1,0 +1,70 @@
+{
+ "event": "CropFun",
+ "name": "Singed_Cards",
+ "epochs": [
+  1789974000000,
+  1789974000000
+ ],
+ "lineup": [
+  {
+   "index": 10,
+   "name": "Storage_Chest",
+   "price": 20
+  },
+  {
+   "index": 7,
+   "name": "Gilded_Vote_Button",
+   "price": 35
+  },
+  {
+   "index": 53,
+   "name": "Dough_Roller",
+   "price": 50
+  },
+  {
+   "index": 30,
+   "name": "King_of_the_Rack",
+   "price": 35
+  },
+  {
+   "index": 19,
+   "name": "Smiley_Statue",
+   "price": 90
+  },
+  {
+   "index": 13,
+   "name": "Ribbon_Connoisseur",
+   "price": 60
+  },
+  {
+   "index": 55,
+   "name": "Boat_Discount",
+   "price": 100
+  },
+  {
+   "index": 37,
+   "name": "Rift_Guy_Sticker",
+   "price": 75
+  },
+  {
+   "index": 51,
+   "name": "Elegant_Ribbons",
+   "price": 190
+  },
+  {
+   "index": 43,
+   "name": "Magnate_Exotica",
+   "price": 170
+  },
+  {
+   "index": 54,
+   "name": "Bejeweled_Ladle",
+   "price": 250
+  },
+  {
+   "index": 52,
+   "name": "Fishmaxxing",
+   "price": 275
+  }
+ ]
+}

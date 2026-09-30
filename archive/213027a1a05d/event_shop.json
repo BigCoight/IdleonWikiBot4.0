@@ -1,0 +1,70 @@
+{
+ "event": "NowayyyYes",
+ "name": "Pots_o_Gold",
+ "epochs": [
+  1774594800000,
+  1774594800000
+ ],
+ "lineup": [
+  {
+   "index": 2,
+   "name": "Bubble_Broth",
+   "price": 20
+  },
+  {
+   "index": 8,
+   "name": "Extra_Page",
+   "price": 20
+  },
+  {
+   "index": 20,
+   "name": "Government_Subsidy",
+   "price": 17
+  },
+  {
+   "index": 41,
+   "name": "Golden_Registrant",
+   "price": 15
+  },
+  {
+   "index": 11,
+   "name": "Storage_Vault",
+   "price": 40
+  },
+  {
+   "index": 13,
+   "name": "Ribbon_Connoisseur",
+   "price": 55
+  },
+  {
+   "index": 19,
+   "name": "Smiley_Statue",
+   "price": 70
+  },
+  {
+   "index": 42,
+   "name": "Glass_Dice",
+   "price": 35
+  },
+  {
+   "index": 27,
+   "name": "Singed_Tome",
+   "price": 125
+  },
+  {
+   "index": 29,
+   "name": "Worldclass_Showcase",
+   "price": 180
+  },
+  {
+   "index": 40,
+   "name": "Glimbo_VIP_Pass",
+   "price": 199
+  },
+  {
+   "index": 43,
+   "name": "Magnate_Exotica",
+   "price": 170
+  }
+ ]
+}

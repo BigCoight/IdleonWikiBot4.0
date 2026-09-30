@@ -22,6 +22,7 @@ from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.core.extract.class_drops import CLASS_DROPS
 from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
+from idleonwikibot.core.extract.companion_food import COMPANION_FOOD
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
 from idleonwikibot.core.extract.coral_rules import CORAL_RULES
@@ -36,25 +37,36 @@ from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
+from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
+from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
+from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.core.extract.jelly_rules import JELLY_RULES
 from idleonwikibot.core.extract.jelly_screen import JELLY_SCREEN
 from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
+from idleonwikibot.core.extract.master_class_tasks import MASTER_CLASS_TASKS
 from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
 from idleonwikibot.core.extract.minehead_rules import MINEHEAD_RULES
+from idleonwikibot.core.extract.minigame_upgrades import MINIGAME_UPGRADES
+from idleonwikibot.core.extract.msa_bonuses import MSA_BONUSES
+from idleonwikibot.core.extract.obol_rules import OBOL_RULES
 from idleonwikibot.core.extract.orion_fills import ORION_FILLS
 from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
+from idleonwikibot.core.extract.pet_arena_rules import PET_ARENA_RULES
 from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
+from idleonwikibot.core.extract.snail_ranks import SNAIL_RANKS
 from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
+from idleonwikibot.core.extract.table_rules import TABLE_RULES
 from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
+from idleonwikibot.core.extract.tier_chains import TIER_CHAINS
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
@@ -109,6 +121,18 @@ FACTS: tuple[Fact, ...] = (
     JELLY_SCREEN,
     ENEMY_RULES,
     CLASS_DROPS,
+    *TABLE_RULES,
+    *TIER_CHAINS,
+    SNAIL_RANKS,
+    ISLAND_EXPEDITIONS,
+    MINIGAME_UPGRADES,
+    FROG_CAULDRON,
+    COMPANION_FOOD,
+    GALLERY_BONUSES,
+    MSA_BONUSES,
+    MASTER_CLASS_TASKS,
+    OBOL_RULES,
+    PET_ARENA_RULES,
     BOSS_RULES,
 )
 

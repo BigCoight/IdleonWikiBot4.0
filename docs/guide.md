@@ -313,6 +313,18 @@ give back.
 python -m idleonwikibot archive forget --version 1.22b
 ```
 
+### `archive event-shop`
+
+Writes the event shop edition -- the upgrades on sale, at that build's prices --
+into every capture that has none, from its archived bundle. A capture filed by
+`archive capture` or `update` gets its edition when it is filed; this is for the
+captures filed before that, and leaves any capture with an edition untouched.
+`EventShopHistoryRepo` reads the editions.
+
+```bash
+python -m idleonwikibot archive event-shop
+```
+
 ### `server fetch`
 
 Reads the game-wide values the game's server holds -- server variables and the
