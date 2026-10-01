@@ -3,7 +3,7 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The rows come from the '''NPCDialogue''' Cargo table, which [[Data:NPCDialogue]] fills from [[Module:NPCDialogue/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a line '''says''', change the bot; to change how it '''looks''', change this template and [[Template:NPCDialogueTable/Row]].
+| content = The rows come from the '''NPCDialogue''' Cargo table, which [[Data:NPCDialogue]] fills from [[Module:NPCDialogue/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. The rows are drawn by [[Module:NPCDialogue]] from the same data. To change what a line '''says''', change the bot; to change how it '''looks''', change this template and that module.
 }}
 
 Draws everything an NPC says. Replaces a <code>{{tl|dialogue/head}}</code> and
@@ -25,6 +25,8 @@ Elsewhere, or where the page title is not the NPC's name:
 | <code>description</code> || The caption. Defaults to <code>Dialogue Table for</code> the NPC.
 |-
 | <code>expanded</code> || Any value starts the table open. It is collapsed by default, as [[Template:dialogue/head]] was.
+|-
+| <code>condition1</code>, <code>condition2</code>, ... || When the table's first, second, ... line is said, which the game's files do not state. Any one given adds a Conditions column. The lines are in the game's order, so a game update that adds a line moves the ones after it.
 |}
 
 === Line order is the game's ===
@@ -38,14 +40,5 @@ and the table is drawn only above zero. The table is HTML rather than <code>{{!}
 markup so that it can sit inside that condition.
 </noinclude><includeonly>{{#ifexpr:{{#invoke:CargoCount|count|table=NPCDialogue|where=NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}' AND Text LIKE '_%'}} > 0|<table class="wikitable sortable mw-collapsible {{#if:{{{expanded|}}}||mw-collapsed}}" style="margin:1em auto;">
 <caption class="nowrap">{{#if:{{{description|}}}|{{{description}}}|Dialogue Table for {{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}</caption>
-<tr><th>Dialogue Text</th><th>Quest</th></tr>
-{{#cargo_query:tables=NPCDialogue
-|fields=Text,Quest
-|where=NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}' AND Text LIKE '_%'
-|order by=Position
-|limit=500
-|format=template
-|template=NPCDialogueTable/Row
-|named args=yes
-}}
+{{#invoke:NPCDialogue|rows|npc={{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}
 </table>}}</includeonly>

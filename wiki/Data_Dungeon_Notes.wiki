@@ -1,0 +1,85 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the dungeon pages' tables need that the game does not state. [[Module:Dungeon]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to
+show your own text in. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>enemies</code>: row = the monster's name as the game spells it; <code>name</code> is the page its infobox names and links
+* <code>rooms</code>: row = the room's number (its picture's, Dung2Map<number>); <code>pass</code> and <code>wazam</code> replace the score the game needs with the editors' description; columns <code>image</code>, <code>room</code>, <code>pass</code>, <code>wazam</code>
+* <code>jobs</code>: row = the job's number (its picture's, Dung3Job<number>); <code>note</code> fills the Notes column
+
+The bosses' dialogue conditions are on each page, in its {{tl|NPCDialogueTable}} call.
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the table.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|enemies|Frog|name=Dungeon Frog}}
+{{TableNote|enemies|Gigafrog|name=Blue Gigafrog}}
+{{TableNote|rooms|1|pass=Collect 20+ coins (Each gold coin is score +1, each skull coin is score/2)|wazam=Collect 100+ coins (Each gold coin is score +1, each skull coin is score/2)}}
+{{TableNote|rooms|2|pass=Kill all Sandy Pots|wazam=Kill Biggie}}
+{{TableNote|rooms|3|pass=Kill 3+ Grumblo|wazam=Kill 8+ Grumblo}}
+{{TableNote|rooms|4|pass=Kill it before time runs out|wazam=Kill it with 30+ seconds remaining}}
+{{TableNote|rooms|5|pass=Take the bottom path|wazam=Take the top path (you can do whatever you want afterwards, including going back across and taking the other path)}}
+{{TableNote|rooms|6|pass=Catch 10+ Pts (Goldfish +1, Hermit Can +2, Mine -1)|wazam=Catch 20+ Pts (Goldfish +1, Hermit Can +2, Mine -1)}}
+{{TableNote|rooms|10|pass=Flip 3+ switches|wazam=Flip all switches}}
+{{TableNote|rooms|11|pass=Reach the top before time runs out}}
+{{TableNote|rooms|13|pass=Kill 6+ Targets|wazam=Kill 27+ Targets}}
+{{TableNote|rooms|15|pass=Kill the big Crabcake}}
+{{TableNote|rooms|19|pass=Reach the surface in time|wazam=Reach the surface in time without being seen (no extra mimics spawned)}}
+{{TableNote|rooms|22|pass=Kill 10+ enemies|wazam=Kill 30+}}
+{{TableNote|rooms|23|pass=Have 40%+ coverage|wazam=Have 90%+ coverage}}
+{{TableNote|rooms|25|pass=Flip when 25 sand piles are on the ground|wazam=Flip correctly within ? seconds}}
+{{TableNote|rooms|26|pass=Kill it before it reaches the tree|wazam=Kill it when it has ? meters left}}
+{{TableNote|rooms|29|pass=Kill 13+ Crabcakes|wazam=Kill 17+ Crabcakes}}
+{{TableNote|rooms|30|pass=Don't get hit|wazam=Block a hit (and then continue to not get hit, because getting hit after blocking will still fail)}}
+{{TableNote|rooms|31|pass=Around 15% HP remaining per monster (+1pt per hp% below 20%, 0pts at 0hp, 15pts to pass)|wazam=Around 6.7% HP remaining per monster (+1pt per hp% below 20%, 0pts at 0hp, 40pts to wazam)}}
+{{TableNote|rooms|32|pass=Find 1+ treasure|wazam=Find 3+ treasure}}
+{{TableNote|rooms|33|pass=Reach the left platform|wazam=Be the first in your party to reach the left platform. Cannot be wazamed solo}}
+{{TableNote|rooms|34|pass=Kill it before time runs out|wazam=Kill it with UNDER 30 seconds remaining (wait 30 seconds before killing it)}}
+{{TableNote|rooms|0|pass=Kill it before it reaches the tree|wazam=Kill it before it reaches the bottom platform}}
+{{TableNote|rooms|14|pass=Flip when the correct number of cubes are on the ground}}
+{{TableNote|rooms|16|pass=Kill the Lazlos before time runs out|wazam=Kill Lazlos before ? mobs spawned}}
+{{TableNote|rooms|18|pass=Kill 5+ Grumblos|wazam=Kill 11+ Grumblos}}
+{{TableNote|rooms|20|pass=Kill 12+ Mafiosos|wazam=Kill 18+ Mafiosos}}
+{{TableNote|rooms|21|pass=Flip 3+ switches|wazam=Flip all switches}}
+{{TableNote|rooms|24|pass=Kill 6+ Targets (Every Grumblo killed counts as -2 Targets)|wazam=Kill 27+ Targets (Every Grumblo killed counts as -2 Targets)}}
+{{TableNote|rooms|28|pass=Catch 15+ Pts (Goldfish +1, Hermit Can +2, Bloach +5)|wazam=Catch 30+ Pts (Goldfish +1, Hermit Can +2, Bloach +5)}}
+{{TableNote|rooms|35|pass=Reach the cavern in time|wazam=Reach the cavern in time without being seen (no extra sandcastles spawned)}}
+{{TableNote|rooms|36|pass=Kill Doot|wazam=Bugged?}}
+{{TableNote|rooms|7|pass=Kill 15+ Cactopunks|wazam=Kill 24+ Cactopunks}}
+{{TableNote|rooms|12|pass=Kill 3+ Tysons|wazam=Kill 5+ Tysons}}
+{{TableNote|rooms|17|pass=Have 60%+ coverage|wazam=Have 95%+ coverage}}
+{{TableNote|rooms|37|pass=Bugged (Impossible)|wazam=Bugged (Impossible)}}
+{{TableNote|rooms|38|pass=Kill 2+ Grumblos|wazam=Kill 300+ Grumblos (Impossible)}}
+{{TableNote|rooms|39|pass=Flip 3+ switches|wazam=Flip all switches}}
+{{TableNote|rooms|40|pass=Kill the big Cactopunk|wazam=Kill the small ones when the colour matches. When they face the big one, you've done it correctly.}}
+{{TableNote|rooms|41|pass=Kill 10+ Grumblos|wazam=Kill 18+ Grumblos}}
+{{TableNote|jobs|0|note=Must be underneath the falling goldfish to "catch" it.}}
+{{TableNote|jobs|2|note=Bottom Right platform.}}
+{{TableNote|jobs|3|note=Requires Platinum Pick.}}
+{{TableNote|jobs|5|note=Will not appear if in the dungeon Solo.}}
+{{TableNote|jobs|6|note=Literally just keep running around. About 1 point every second walked.}}
+{{TableNote|jobs|7|note=Just walk over the critter that spawns on a random platform.}}
+{{TableNote|jobs|8|note=Six exist all around the map.}}
+{{TableNote|jobs|9|note=Middle Left platform.}}
+{{TableNote|jobs|10|note=Near the Mamooths. Requires Platinum Hatchet.}}
+{{TableNote|jobs|11|note=Globohopper Card can provide some extra block chance.}}
+{{TableNote|jobs|12|note=Middle Right platform.}}
+{{TableNote|jobs|13|note=Must be underneath the falling jellyfish to "catch" it.}}
+{{TableNote|jobs|14|note=Dropped by any killed mob at a chance.}}
+{{TableNote|jobs|15|note=Top Left platform.}}
+{{TableNote|jobs|16|note=Just walk over the critter that spawns on a random platform.}}
+{{TableNote|jobs|17|note=Top Right platform.}}
+|}
