@@ -32,6 +32,12 @@ renderer: false
   start from 0.3 (`SeedInfo[0][5]`), not their own column 5;
   `Module:GameTable`'s chance writes every significant digit, so a chance under
   1e-15 no longer draws `1 in INF`.
+- **Gaming's Superbits and Palette are boards readable on a phone.**
+  `Module:GameTable` gains `p.cards`, a board in the game's shape on every
+  screen. On a wide screen each card holds its full text; on a phone each is a
+  numbered tile linking to its line in a key below the board. The CSS is
+  `Template:GameTable/cards.css` (TemplateStyles). `.claude/standards/wiki_editing.md`
+  makes it the standard for any table laid out as a game's board.
 - `subjects/royal_armory.py` is a package (`royal_armory/__init__.py`,
   `fills.py`); `subjects/shared.py` gains `figure`, `per_level` and
   `without_phrases`.
