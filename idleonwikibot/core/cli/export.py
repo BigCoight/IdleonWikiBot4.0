@@ -16,6 +16,11 @@ capture keeps is derived from them. So the archive resolves the *name*, and the
 sections still come off disk. When they are not there, the message names the one
 command that rebuilds them from the archived bundle instead of spending several
 minutes doing it unasked.
+
+A build from before the renumbering, `O1.81` or `2021-04-02`, is exported
+tolerantly unless ``--strict`` is given: a repository that raises on a build
+years older than it is recorded and listed, and the rest are still written. A
+current build is exported strictly, so a fault stops the run.
 """
 
 from __future__ import annotations
@@ -34,6 +39,7 @@ from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_f
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.export.validate import compare_repo, render
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.sweep import before_renumbering
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
 
@@ -101,10 +107,15 @@ def run_export(args: argparse.Namespace) -> int:
         only=args.only,
         typescript=not args.no_typescript,
         progress=lambda done, total, name: _tick(bar, done, total, name),
+        tolerant=before_renumbering(resolved.label) and not args.strict,
     )
     bar.finish()
     print()
     print(f"{len(summary.built)} repositories -> {root}  ({summary.files} files)")
+    if summary.failed:
+        print(f"{len(summary.failed)} failed on {args.version}:")
+        for name, reason in sorted(summary.failed.items()):
+            print(f"  {name}: {reason}")
     if summary.absent:
         print(
             f"{len(summary.absent)} not in {args.version}: "

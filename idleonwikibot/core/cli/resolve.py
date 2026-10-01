@@ -56,6 +56,8 @@ from idleonwikibot.core.extract.runner import MANIFEST, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, load_bundle
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.release import format_version
+from idleonwikibot.core.store.sweep import before_renumbering
+from idleonwikibot.paths import ARCHIVE_ROOT, OLD_ARCHIVE_ROOT
 
 #: How wide the unmissable warning block is drawn. Narrow enough to survive a
 #: small terminal, wide enough that it cannot be mistaken for ordinary output.
@@ -163,11 +165,34 @@ def newest(archive: Archive) -> ArchivedVersion:
     return archive.open(entries[-1])
 
 
-def resolve(archive: Archive, label: str | None) -> tuple[ArchivedVersion | None, Resolution]:
+def archive_for(archive: Archive, label: str, old: Archive | None = None) -> Archive:
+    """Which archive a label is looked up in.
+
+    A label only a build from before the renumbering carries -- `O1.81`,
+    `2021-04-02` -- is looked up in `old` alone, and every other label in
+    `archive` alone; neither falls back to the other. `old` defaults to
+    `archive-old/` when `archive` is the project's own archive. A scratch
+    archive has no old counterpart unless one is given, and is then the only
+    archive asked.
+    """
+    if not before_renumbering(label):
+        return archive
+    if old is not None:
+        return old
+    if archive.root == ARCHIVE_ROOT:
+        return Archive(OLD_ARCHIVE_ROOT)
+    return archive
+
+
+def resolve(
+    archive: Archive, label: str | None, old: Archive | None = None
+) -> tuple[ArchivedVersion | None, Resolution]:
     """Turn a ``--version`` into a capture, or into a stated fallback.
 
     Returns the capture and a :class:`Resolution` that has not read anything
-    yet, so a command wanting only the label pays nothing for a bundle.
+    yet, so a command wanting only the label pays nothing for a bundle. The
+    capture's own ``archive`` is the one it was found in, which for an
+    old-series label is `old` (see :func:`archive_for`).
 
     Raises:
         MissingArtefact: If no label was given and the archive is empty.
@@ -175,6 +200,7 @@ def resolve(archive: Archive, label: str | None) -> tuple[ArchivedVersion | None
     if label is None:
         found = newest(archive)
         return found, Resolution(label=found.label, version=found, defaulted=True)
+    archive = archive_for(archive, label, old)
     try:
         found = archive.by_label(label)
     except KeyError:
@@ -182,7 +208,7 @@ def resolve(archive: Archive, label: str | None) -> tuple[ArchivedVersion | None
         return None, Resolution(
             label=label,
             fell_back=(
-                f"The archive holds no capture called {label!r}, so nothing "
+                f"{archive.root} holds no capture called {label!r}, so nothing "
                 f"archived can be read for it.\n"
                 f"Falling back to whatever build Steam has installed, which may "
                 f"be a different one.\n"
@@ -197,6 +223,7 @@ def bundle_for(
     label: str | None,
     explicit: Path | None = None,
     game_dir: Path | None = None,
+    old: Archive | None = None,
 ) -> Resolution:
     """The bundle a command should parse, and the story of where it came from.
 
@@ -226,9 +253,9 @@ def bundle_for(
         source = load_bundle(explicit, game_dir)
         return Resolution(label=label or "", source=source)
 
-    found, resolution = resolve(archive, label)
+    found, resolution = resolve(archive, label, old)
     if found is not None:
-        data = archive.read_bundle(found.entry.sha256)
+        data = _held_in(found, archive).read_bundle(found.entry.sha256)
         source = BundleSource(
             data=data,
             origin=f"the archived bundle for {found.label}",
@@ -248,6 +275,11 @@ def bundle_for(
         source=installed,
         fell_back=resolution.fell_back,
     )
+
+
+def _held_in(found: ArchivedVersion, asked: Archive) -> Archive:
+    """The archive a capture came out of, which is not always the one asked."""
+    return found.archive if found.archive is not None else asked
 
 
 def _outdated(directory: Path) -> str | None:
@@ -295,7 +327,7 @@ def _extract_again(archive: Archive, found: ArchivedVersion, directory: Path) ->
 
 
 def sections_for(
-    archive: Archive, label: str | None, sections_root: Path
+    archive: Archive, label: str | None, sections_root: Path, old: Archive | None = None
 ) -> tuple[Path, Resolution]:
     """Which extracted directory a command should read, and how it was chosen.
 
@@ -323,7 +355,9 @@ def sections_for(
             and "that build is gone".
         MissingArtefact: If no label was given and the archive is empty.
     """
-    found, resolution = resolve(archive, label)
+    found, resolution = resolve(archive, label, old)
+    if found is not None:
+        archive = _held_in(found, archive)
     directory = sections_root / resolution.label
     if directory.is_dir():
         if (stale := _outdated(directory)) is None:
@@ -363,6 +397,7 @@ __all__ = [
     "NotExtracted",
     "Resolution",
     "add_version",
+    "archive_for",
     "bundle_for",
     "newest",
     "resolve",

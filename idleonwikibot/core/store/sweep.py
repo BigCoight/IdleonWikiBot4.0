@@ -43,9 +43,9 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
-from idleonwikibot.core.store.labels import OLD_SERIES, next_label
+from idleonwikibot.core.store.labels import OLD_SERIES, next_label, parse
 
 #: An optional bound on how far back a sweep goes, in years. `None` -- the
 #: default -- is every manifest the list holds.
@@ -55,6 +55,26 @@ SWEEP_YEARS: int | None = None
 #: manifest `4140020007360806173`. Every build published before it belongs to
 #: the old series and is named with :data:`OLD_SERIES`.
 RENUMBERED = datetime(2025, 11, 6, 18, 1, 35, tzinfo=UTC)
+
+
+def before_renumbering(label: str) -> bool:
+    """Whether a label names a build published before :data:`RENUMBERED`.
+
+    True for an old-series release, `O1.81`, and for a silent build dated
+    before the renumbering's day, `2021-04-02`: those are the builds filed in
+    `archive-old/`. False for everything else, a label that fits no scheme
+    included. A date on the renumbering's own day is False: the label cannot
+    say which side of 18:01 the build fell, and only the newer archive is asked.
+    """
+    parsed = parse(label)
+    if parsed is None:
+        return False
+    release = parsed[0]
+    if release.startswith(OLD_SERIES):
+        return True
+    if "-" in release:
+        return date.fromisoformat(release) < RENUMBERED.date()
+    return False
 
 #: One row of the hand-transcribed manifest list: a date, a time, an id, and
 #: optionally the word `beta`. SteamDB serves 403 to a fetch, so the list is a
