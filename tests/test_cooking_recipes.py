@@ -11,7 +11,11 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world4.cooking_recipe_repo import CookingRecipeRepo, chances, possible
+from idleonwikibot.repos.world4.cooking_recipe_repo import (
+    CookingRecipeRepo,
+    chances,
+    possible,
+)
 from idleonwikibot.repos.world4.cooking_ribbon_repo import CookingRibbonRepo
 from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
 
