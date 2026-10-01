@@ -885,6 +885,33 @@ run.** `versions.toml`'s file order is the build order `in_build_order` reads,
 and `assign` appends. A row the run did not name keeps its place after the row
 it followed; rows before every named row stay first.
 
+**Export tolerates a build older than its data.** *(The maintainer, 2026-10-01.)*
+- A repository is absent when a section it reads, **or one a required dependency
+  reads**, is missing; export records which section and goes on. Before this, a
+  repository whose own sections existed raised through its dependency and ended
+  the whole export: 2.36 (`6872332a1a15`) has no `EquipmentSets`, and
+  `ItemRepo` depends on set membership.
+- A dependency annotated `SomeRepo | None` is **optional**: built when its
+  sections exist, `None` when not. `ItemRepo`'s set membership is optional, so
+  an item exists before sets do.
+- Measured on `6872332a1a15`: 275 repositories built, 60 absent (`Spelunky` 18,
+  `Research` 11, `SpelunkUpg` 3, `EquipmentSets` 2, ...), `ItemRepo` built.
+- The sweep was stopped after its 17th build and restarted on this code; the 8
+  captures it took without repositories are rebuilt from their archived bundles.
+
+**The bundle is `N.js` or `Z.js`.** *(The maintainer: "Old builds are Z.js", from
+a different Stencyl exporter.)*
+- Measured: the April 2021 and January 2023 asars hold only `Z.js`; October 2023
+  holds `N.js`. The lookup tries `N.js` then `Z.js`, and an asar holding neither
+  is refused. It used to be hashed whole as the bundle, which is what the
+  question round's probe did to those two builds; read properly they are
+  `5ed9f38993a6` and `155b0924eed0`, and still state no version.
+- The extractor reads part of a `Z.js`: 129 sections (April 2021) and 186
+  (January 2023) against 1.00's 297. The custom lists come through
+  (`ItemToCraftNAME`, `CardStuff`, `RANDOlist`); the script definitions do not
+  (`scripts.ItemDefinitions`, `MonsterDrops`). Those captures keep their bundle
+  and pak and carry what extracts; reading the old exporter is its own brief.
+
 **A sweep counts a manifest as held when either the register or the version
 table records it.** Measured: the table records 49 manifests, `index.json` 28 --
 a re-capture without `--manifest` wrote `manifest: null` over the old value.
