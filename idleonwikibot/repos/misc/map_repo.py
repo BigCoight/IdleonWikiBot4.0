@@ -42,7 +42,8 @@ class MapRepo(Repository[Map]):
 
     maps: MapNameRepo
     portals: MapPortalRepo
-    scenes: MapSceneRepo
+    #: None for a build older than `MapMainNPC`; see `Repository.optional_dependencies`.
+    scenes: MapSceneRepo | None
 
     def build(self) -> None:
         targets = self.section()
@@ -51,7 +52,7 @@ class MapRepo(Repository[Map]):
         for entry in self.maps.as_list:
             index = int(entry.id)
             portals = self.portals.get(str(index))
-            scene = self.scenes.get(str(index))
+            scene = self.scenes.get(str(index)) if self.scenes else None
             world = index // per_world
             self.add(
                 entry.internal_name,

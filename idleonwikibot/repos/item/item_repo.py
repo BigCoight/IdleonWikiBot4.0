@@ -47,7 +47,8 @@ class ItemRepo(Repository[Item]):
     sources: ItemSourceRepo
     #: None for a build older than equipment sets: its items are in no set.
     sets: EquipmentSetMemberRepo | None
-    slab: SlabItemOrderRepo
+    #: None for a build older than this table; see `Repository.optional_dependencies`.
+    slab: SlabItemOrderRepo | None
 
     def build(self) -> None:
         for name, _ in self.details.items():
@@ -58,7 +59,7 @@ class ItemRepo(Repository[Item]):
             # every membership queries the table.
             memberships = self.sets.for_item(name) if self.sets else []
             in_set = memberships[0] if memberships else None
-            place = self.slab.get(name)
+            place = self.slab.get(name) if self.slab else None
             self.add(
                 name,
                 Item(

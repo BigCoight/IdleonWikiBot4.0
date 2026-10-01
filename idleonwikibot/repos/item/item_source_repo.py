@@ -153,15 +153,17 @@ class ItemSourceRepo(Repository[ItemSources]):
     anvil: AnvilProductionRepo
     vendors: VendorRepo
     gems: GemShopItemRepo
-    flurbo: DungeonFlurboShopRepo
-    skulls: SkullShopItemRepo
-    quests: NpcRepo
+    #: None for a build older than this table; see `Repository.optional_dependencies`.
+    flurbo: DungeonFlurboShopRepo | None
+    skulls: SkullShopItemRepo | None
+    quests: NpcRepo | None
     post: PostOfficeOrderRepo
     tables: DropTableRepo
     sub_tables: DropTableSourceRepo
     fishing: FishingPoolRepo
     refinery: RefineryCostRepo
-    weekly: WeeklyBossShopRepo
+    #: None for a build older than this table; see `Repository.optional_dependencies`.
+    weekly: WeeklyBossShopRepo | None
     task_shop: TaskShopUpgradeRepo
     code: ItemCodeGrantRepo
     monsters: MonsterRepo
@@ -415,7 +417,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         ``internal_name`` is not an item id at all, and taking the whole table
         would source twelve items that do not exist.
         """
-        for row in self.weekly.as_list:
+        for row in self.weekly.as_list if self.weekly else []:
             if str(row.section) != WEEKLY_ITEMS or not str(row.internal_name):
                 continue
             found[str(row.internal_name)].append(
@@ -545,8 +547,18 @@ class ItemSourceRepo(Repository[ItemSources]):
         # The two token shops name what they give in different columns:
         # `int_id` on a Flurbo row, `reward_id` on a skull one.
         for kind, rows, field, origin in (
-            (SourceKind.FlurboShop, self.flurbo.as_list, "int_id", "DungeonFlurboShopRepo"),
-            (SourceKind.SkullShop, self.skulls.as_list, "reward_id", "SkullShopItemRepo"),
+            (
+                SourceKind.FlurboShop,
+                self.flurbo.as_list if self.flurbo else [],
+                "int_id",
+                "DungeonFlurboShopRepo",
+            ),
+            (
+                SourceKind.SkullShop,
+                self.skulls.as_list if self.skulls else [],
+                "reward_id",
+                "SkullShopItemRepo",
+            ),
         ):
             for row in rows:
                 item = str(getattr(row, field, "") or "")
@@ -571,7 +583,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         One NPC gives the same item for two different quests often enough to
         matter. The quest's own name is what tells those apart, so both rows stay.
         """
-        for npc in self.quests.as_list:
+        for npc in self.quests.as_list if self.quests else []:
             for quest in npc.quests:
                 for reward in quest.rewards:
                     if reward.kind is not ComponentKind.Item or not str(reward.item):
