@@ -130,3 +130,19 @@ refuses any change to the keys existing tables read.
 the wiki's own files (by SHA-1, or W6's meal notes). Dungeon ranks 72 to 79
 ship as rank 71's picture byte for byte; the wiki holds it once and the module
 draws `Dung_Rank71` for them.
+
+## Part D: the Palette and Superbits as cards (the maintainer, 2026-10-01)
+
+**497. The per-level notation stays `{N per level}`** on the cards too; the
+brief's "no raw `{`" is overruled.
+
+**498. The cards keep each board's shape on a wide screen** (6 Superbits to a
+row; the Palette's alternating rows of 7 and 8, offset by half a card) and
+fall to two to a row on a narrow one, in the game's order, each card labelled
+with its row and place. Shown on the sandbox before any article changes.
+
+**499. The cards' CSS is `Template:GameTable/cards.css`** (`sanitized-css`),
+loaded by `Module:GameTable`'s card helper through TemplateStyles.
+
+**500. Phone-width checks are the maintainer's**: the browser pane is not
+used; the maintainer screenshots the sandbox at phone width.
