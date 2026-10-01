@@ -1670,6 +1670,15 @@ marked = 0
 reason = "what the event shop upgrade gives, numbers written out"
 
 [[field]]
+repository = "FarmingEventStickerRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 2
+marked = 0
+reason = "the same text `EventShopUpgradeRepo.description` carries, for the two upgrades the Sticker Depot shows"
+
+[[field]]
 repository = "GamingImportRepo"
 path = "bonus"
 verdict = "Effect"
