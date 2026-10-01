@@ -34,10 +34,14 @@ function p.recipes(frame)
             "<th colspan='3'>Best recipe by Fire Time</th><th colspan='3'>Recipe for the Earliest Chance</th></tr>",
         '<tr>' .. string.rep('<th>Fire Requirement</th><th>Luck</th><th>Spice Combo</th>', 3) .. '</tr>',
     }
+    local meals = T.notes('Data:Cooking Notes')
     for _, one in ipairs(data.recipes) do
         local meal = data.meals[one.meal + 1]
         local name = meal and meal.name or ('Meal ' .. tostring(one.meal))
-        out[#out + 1] = '<tr><td>{{Icons|' .. name .. '|text=' .. name .. '}}</td>' ..
+        -- A meal the game renamed is drawn by its Meals note, as the Meals table draws it.
+        local note = meals.get('meals', name)
+        local cell = (note and note.name) or ('{{Icons|' .. name .. '|text=' .. name .. '}}')
+        out[#out + 1] = '<tr><td>' .. cell .. '</td>' ..
             combo(one.luck) .. combo(one.fire) .. combo(one.earliest) .. '</tr>'
     end
     out[#out + 1] = '</table>'
