@@ -52,9 +52,10 @@ function p.odds(frame)
     if (frame.args.notes or '') ~= '' then columns[3] = { id = 'note', head = 'Notes' } end
     local out = T.draw(frame, { name = name, notes = notes, class = 'wikitable mw-collapsible mw-collapsed',
         caption = frame.args.caption, columns = columns, rows = rows })
-    if #rolled.dependsOn > 0 then
-        local reads = {}
-        for _, one in ipairs(rolled.dependsOn) do reads[#reads + 1] = one end
+    -- Copied out of the data with ipairs: `#` on mw.loadJsonData's tables is 0.
+    local reads = {}
+    for _, one in ipairs(rolled.dependsOn) do reads[#reads + 1] = one end
+    if #reads > 0 then
         out = out .. '\n<small>Rates for a new account; they change with ' .. listed(reads) .. '.</small>'
     end
     -- On a line of its own: a pack page calls this straight after its prose,
