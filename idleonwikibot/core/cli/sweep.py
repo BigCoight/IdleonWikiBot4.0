@@ -275,8 +275,14 @@ def _one(
 
 
 def _export(args: argparse.Namespace, short: str) -> None:
-    export_all(
-        Version(short, args.sections_root, strict=False), args.exported_root / short
+    summary = export_all(
+        Version(short, args.sections_root, strict=False),
+        args.exported_root / short,
+        tolerant=True,
+    )
+    print(
+        f"      {len(summary.built)} built, {len(summary.absent)} absent, "
+        f"{len(summary.failed)} failed"
     )
 
 

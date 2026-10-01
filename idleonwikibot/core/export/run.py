@@ -54,6 +54,9 @@ class ExportSummary:
     absent: list[str] = field(default_factory=list)
     #: The section each absent repository lacked, its own or a dependency's.
     lacking: dict[str, str] = field(default_factory=dict)
+    #: Repositories that raised while building, and the error. Only a tolerant
+    #: export records these; any other raises.
+    failed: dict[str, str] = field(default_factory=dict)
     files: int = 0
 
     @property
@@ -67,6 +70,7 @@ def export_all(
     only: str | None = None,
     typescript: bool = True,
     progress: Progress | None = None,
+    tolerant: bool = False,
 ) -> ExportSummary:
     """Build and write every repository this version has the sections for.
 
@@ -84,6 +88,10 @@ def export_all(
             finishes. The total is real and known before the loop starts --
             `all_repositories()` is a list -- which is why this command gets a
             bar and `extract`, whose candidates are discovered, does not.
+        tolerant: Record a repository that raises and go on, rather than
+            raising. For a build years older than the repositories -- the
+            sweep's -- where one table read differently must not cost the rest.
+            A current build is exported strictly, so a fault is seen.
     """
     classes = [by_name(only)] if only else list(all_repositories())
     total = len(classes)
@@ -101,14 +109,21 @@ def export_all(
             summary.absent.append(repo_class.__name__)
             summary.lacking[repo_class.__name__] = missing
             continue
-        repo = repo_class.load(version)
+        try:
+            repo = repo_class.load(version)
+            summary.files += len(export_repository(repo, root))
+        except Exception as error:  # noqa: BLE001 - see `tolerant`
+            if not tolerant:
+                raise
+            summary.failed[repo_class.__name__] = f"{type(error).__name__}: {error}"
+            continue
         built.append(repo)
-        summary.files += len(export_repository(repo, root))
         summary.built.append(
             RepoExport(repo_class.__name__, len(repo), len(repo.by_key))
         )
         if progress is not None:
-            progress(len(summary.built) + len(summary.absent), total, repo_class.__name__)
+            done = len(summary.built) + len(summary.absent) + len(summary.failed)
+            progress(done, total, repo_class.__name__)
 
     if typescript:
         summary.files += len(export_typescript(built, root))

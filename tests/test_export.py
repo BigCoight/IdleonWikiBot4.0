@@ -95,9 +95,7 @@ class TestExport:
         assert len(ordered) == 3
         assert ordered[1]["name"] == "FILLER"
 
-    def test_exported_keys_are_camel_case(
-        self, version: Version, tmp_path: Path
-    ) -> None:
+    def test_exported_keys_are_camel_case(self, version: Version, tmp_path: Path) -> None:
         root = tmp_path / "out"
         export_repository(WidgetRepo.load(version), root)
         keyed = json.loads(
@@ -264,3 +262,43 @@ class TestRegistry:
 
         with pytest.raises(KeyError, match="FarmingSeedRepo"):
             by_name("NotARepo")
+
+
+class ReadsDifferently(Repository[Widget]):
+    """Its section exists, and holds a shape the repository does not expect."""
+
+    sections = ("Widgets",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        raise KeyError("vip_membership_star_talent")
+
+
+class TestAnOldBuild:
+    @pytest.fixture(autouse=True)
+    def registry(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(
+            run, "all_repositories", lambda: [ReadsDifferently, WidgetRepo]
+        )
+
+    def test_a_tolerant_export_records_the_failure_and_goes_on(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        # April 2021's RandoListRepo raises on a missing entry; the other 139
+        # repositories still export.
+        summary = export_all(version, tmp_path / "out", typescript=False, tolerant=True)
+        assert [one.name for one in summary.built] == ["WidgetRepo"]
+        assert "vip_membership_star_talent" in summary.failed["ReadsDifferently"]
+
+    def test_an_ordinary_export_still_raises(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        with pytest.raises(KeyError):
+            export_all(version, tmp_path / "out", typescript=False)
+
+    def test_a_missing_section_is_recorded_by_name(self, tmp_path: Path) -> None:
+        (tmp_path / "1.00").mkdir()
+        summary = export_all(
+            Version("1.00", tmp_path), tmp_path / "out", typescript=False
+        )
+        assert summary.lacking == {"ReadsDifferently": "Widgets", "WidgetRepo": "Widgets"}
