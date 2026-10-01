@@ -1,0 +1,35 @@
+# W16 residue: what is left after each table is drawn
+
+Items a drawn table leaves open. Each names what reopens it and who acts.
+
+## To run again
+
+| Table | Reopened by | What to run |
+| --- | --- | --- |
+| `Events/Shop` (`Module:EventShop/data.json`) | Every earlier build re-downloaded into the archive | `wiki-data` for `Module:EventShop/data.json`; compare each upgrade's `earlier` list, then `Data:Event Shop Notes` |
+
+**Events/Shop.** The price history is `EventShopHistoryRepo`'s editions, one per
+archived build whose lineup changed. The archive lacks builds: More Storage
+(10 points, Valenslimes Day 2025) is in no archived build's shop, and is
+carried as a note on Storage Chest's Source cell. With the earlier builds
+archived, the data is regenerated, the tooltips gain the editions now missing,
+and a note the data then states (More Storage, an earlier price) is removed
+from the notes page.
+
+## To file as tasks
+
+| Item | Found on |
+| --- | --- |
+| Skeleton Rune: its page, with a note that it spawns in Chillsnap only, and its icon | Dungeon subpages |
+| The Gem Shop writes a card pack's source name in capitals ("SPIRIT CARD PACK") | Spirit Card Pack |
+
+## Not this task's, reported
+
+| Item | Owner |
+| --- | --- |
+| `Module:ItemBox` raises a Lua error on Bleach Logs | W13 |
+| Nine dungeon variant bosses need the difficulty rule (`DungMobs` health times `_GenINFO[5]`) | Open |
+| The Ice Dollar Store has no source | Open |
+| Cards whose first-star requirement is 1.5 give 2.5 copies on a border pull | Open question |
+| Neyeptune's credits are 0 in the game's row | Open question |
+| mypy: 80 errors in 7 files this change does not touch | Baseline |
