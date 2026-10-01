@@ -1,12 +1,13 @@
-"""Part D: the Palette and Superbits as cards, on the sandbox first.
+"""Part D: the Palette and Superbits as boards of cards, on the sandbox first.
 
     python .claude/scratch/w13_cards.py [--go]
 
-Dry by default: builds on the live pages and renders the drafts. `--go`
-creates Template:GameTable/cards.css, adds `p.cards` to Module:GameTable and
-`p.superbitCards` / `p.paletteCards` to Module:Gaming (nothing calls any of
+Dry by default: builds on the live pages and renders the drafts. `--go` writes
+Template:GameTable/cards.css, puts `p.cards` in Module:GameTable and
+`p.superbitCards` / `p.paletteCards` in Module:Gaming (nothing calls any of
 them yet, so no article changes), then draws them on
-User:<account>/sandbox/Gaming Cards.
+User:<account>/sandbox/Gaming Cards. A block already live in its previous form
+(w13/previous/) is replaced; one not yet live is added before `return p`.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from w13_common import ROOT, diff, publish, render, revision  # noqa: E402, I001
+from w13_common import ROOT, diff, publish, render, replace_once, revision  # noqa: E402, I001
 from draft_module import Draft  # noqa: E402
 
 from idleonwikibot.core.wiki import upload  # noqa: E402
@@ -27,10 +28,15 @@ SUMMARY = "Cards for Gaming's Superbits and Palette: readable on a phone (not ye
 CALLS = [f"{{{{#invoke:Gaming|superbitCards|page={page}}}}}" for page in range(3)] + ["{{#invoke:Gaming|paletteCards}}"]
 
 
-def inserted(live: str, block: str, probe: str) -> str:
-    """``live`` with ``block`` before its final ``return p``, unless it holds ``probe`` already."""
-    if probe in live:
+def inserted(live: str, name: str) -> str:
+    """``live`` with the block ``w13/<name>``: as it is, in place of its previous
+    form, or before the final ``return p``."""
+    block = (HERE / "w13" / name).read_text(encoding="utf-8")
+    previous = (HERE / "w13" / "previous" / name).read_text(encoding="utf-8")
+    if block in live:
         return live
+    if previous in live:
+        return replace_once(live, previous, block)
     at = live.rstrip().rfind("return p")
     assert at > 0, "no final return p"
     return live[:at] + block + live[at:]
@@ -42,12 +48,11 @@ def main() -> None:
     for title, base in bases.items():
         print(f"{title}: revid {base['revid']}, last editor {base['user'] or '(new)'}")
     css = (ROOT / "wiki" / "Template_GameTable_cards.css").read_text(encoding="utf-8")
+    print(f"{CSS}: {'unchanged' if (w.read(CSS) or '') == css else 'changes'}")
     live = {title: w.read(title) or "" for title in (TABLE, GAMING)}
     new = {
-        TABLE: inserted(live[TABLE], (HERE / "w13" / "gametable_cards.lua").read_text(encoding="utf-8"),
-                        "function p.cards("),
-        GAMING: inserted(live[GAMING], (HERE / "w13" / "gaming_cards.lua").read_text(encoding="utf-8"),
-                         "function p.superbitCards("),
+        TABLE: inserted(live[TABLE], "gametable_cards.lua"),
+        GAMING: inserted(live[GAMING], "gaming_cards.lua"),
     }
     for title in new:
         diff(title, live[title], new[title])
@@ -57,7 +62,8 @@ def main() -> None:
     draft = Draft(w, GAMING, lua, w.read("Module:Gaming/data.json") or "")
     for call in CALLS:
         text = draft.expand(call)
-        print(call, render(w, text, "Gaming"), "cards", text.count('class="gt-card"'))
+        print(call, render(w, text, "Gaming"), "cards", text.count('class="gt-card"'),
+              "key lines", text.count('class="gt-cards-line"'))
     if "--go" not in sys.argv:
         print("nothing published")
         return

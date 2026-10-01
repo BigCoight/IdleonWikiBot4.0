@@ -1,7 +1,8 @@
-/* Cards drawn by Module:GameTable's p.cards: a game's board on a wide screen,
-   two to a row on a narrow one. A card's place on the board is set on the card
-   itself (grid-row, grid-column); on a narrow screen it is dropped and the
-   cards follow one another in the game's order, each showing its place. */
+/* A board of cards drawn by Module:GameTable's p.cards. The board keeps the
+   game's shape on every screen: each card's place is set on the card itself
+   (grid-row, grid-column). On a wide screen each card holds its full text and
+   the key is hidden; on a narrow one each card is a numbered tile linking to
+   its line in the key below the board. */
 
 .gt-cards {
 	display: grid;
@@ -20,23 +21,58 @@
 	hyphens: manual;
 }
 
-.gt-card-place {
+.gt-card-number,
+.gt-cards-key {
 	display: none;
-	font-size: 85%;
-	opacity: 0.75;
 }
 
 @media screen and (max-width: 720px) {
 	.gt-cards {
-		grid-template-columns: repeat(2, minmax(150px, 1fr)) !important;
+		gap: 3px;
 	}
 
 	.gt-card {
-		grid-row: auto !important;
-		grid-column: auto !important;
+		padding: 0;
 	}
 
-	.gt-card-place {
+	.gt-card-text {
+		display: none;
+	}
+
+	.gt-card-number {
 		display: block;
+		font-weight: bold;
+	}
+
+	.gt-card-number a {
+		display: block;
+		padding: 0.6em 0;
+	}
+
+	.gt-cards-key {
+		display: block;
+		margin: 0.5em 0;
+	}
+
+	.gt-cards-line {
+		display: flex;
+		gap: 8px;
+		align-items: flex-start;
+		margin: 3px 0;
+		padding: 6px 8px;
+		border: 1px solid rgba(128, 128, 128, 0.35);
+		border-radius: 6px;
+		overflow-wrap: break-word;
+	}
+
+	.gt-cards-line:target {
+		outline: 2px solid rgba(128, 128, 128, 0.9);
+	}
+
+	.gt-cards-line-number {
+		flex: none;
+		min-width: 1.6em;
+		font-weight: bold;
+		text-align: center;
 	}
 }
