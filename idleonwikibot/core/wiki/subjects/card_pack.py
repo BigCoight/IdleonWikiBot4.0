@@ -8,7 +8,10 @@ passes.
 **The odds are a new account's.** A test of the player's state -- a boss
 card's level, an account slot -- is run as the game writes it with that state
 at its starting value (0); the pass number is bound to each pass in turn.
-Borders are summed, and a set's chance is shared evenly by its cards. A card
+A set's chance is shared evenly by its cards. **A pull gives one card or a
+tier's worth**: a second draw (the card's border) sets the copies, 1 or
+``N * k^2 + 1`` with ``N`` the card's first-star requirement; each card
+carries the amounts and the share of its pulls that give each. A card
 a new account cannot draw is left out: one behind another state, and one
 behind a draw range the game can never hit (Galaxy's boss roll gives nine cards
 ``randomInt(64,133) < 2``). A card the game gives no name (``CardsF1``) is a
@@ -27,6 +30,7 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
+from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.misc.card_pack_repo import CardPackRepo
 from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
 
@@ -87,6 +91,38 @@ def _depends_on(source: Source, test: str) -> str:
     return test
 
 
+#: A name a quantity rule reads, other than ``Math``: the card's first-star
+#: requirement, which the pack's code reads into it just before
+#: (``_ = c.asNumber(DummyList2[2])``, the card's ``CardStuff`` column 2).
+NAME = re.compile(r"\b(?!Math\b|pow\b)([A-Za-z_]\w*)\b")
+
+
+def _amount_rule(one: RollOutcome) -> str:
+    """How many copies an outcome gives, as the code writes it."""
+    if one.quantity_computed:
+        return one.quantity_computed
+    return f"{one.quantity if one.quantity is not None else 1:g}"
+
+
+def _given(cards: CardRepo, item: str, rules: dict[str, float], total: float) -> list[dict[str, Any]]:
+    """Each amount the card's pull gives, with the share of its pulls that give it.
+
+    A rule is run with its one name bound to the card's first-star
+    requirement; a rule that reads anything else gives no amount.
+    """
+    card = cards.by_key.get(item.removeprefix("Cards"))
+    found = []
+    for rule, chance in rules.items():
+        names = set(NAME.findall(rule))
+        try:
+            amount = (float(run_rule(rule, bindings={names.pop(): float(card.tier_requirement)}))
+                      if names and card is not None and len(names) == 1 else float(rule))
+        except ValueError:
+            amount = None
+        found.append({"cards": amount, "share": chance / total if total else 0.0})
+    return sorted(found, key=lambda one: (one["cards"] is None, one["cards"] or 0))
+
+
 def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> list[dict[str, Any]]:
     """The pack's distinct distributions, each with the passes it applies to.
 
@@ -95,9 +131,11 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
     """
     named = [int(n) for one in outcomes for test in one.states if PASS_TEST.search(test)
              for n in re.findall(r"\d+", test)]
+    cards_held = source.repo(CardRepo)
     found: list[dict[str, Any]] = []
     for at in range(passes or (max(named) + 1 if named else 1)):
         chance: dict[str, float] = defaultdict(float)
+        given: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
         reads: set[str] = set()
         for one in outcomes:
             cards = _cards(one)
@@ -105,11 +143,13 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
             if all(_holds(test, at) for test in one.states):
                 for card in cards:
                     chance[card] += (one.chance or 0) / len(cards)
+                    given[card][_amount_rule(one)] += (one.chance or 0) / len(cards)
         # A card this pass can give under some player state: its pass tests hold.
         here = [one for one in outcomes
                 if all(_holds(test, at) for test in one.states if PASS_TEST.search(test))]
         rows = [
-            {"card": source.item_name(card), "item": card, "chance": chance.get(card, 0.0)}
+            {"card": source.item_name(card), "item": card, "chance": chance.get(card, 0.0),
+             "given": _given(cards_held, card, given[card], chance.get(card, 0.0))}
             for card in dict.fromkeys([c for one in here for c in _cards(one)])
             if chance.get(card, 0.0) > 0 and source.item_name(card) != card
         ]

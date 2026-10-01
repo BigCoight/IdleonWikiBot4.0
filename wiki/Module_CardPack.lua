@@ -41,15 +41,28 @@ function p.odds(frame)
     local rolled = roll(pack, pass)
     local notes = T.notes('Data:Card Pack Notes')
     local name = pack .. ':' .. rolled.passes[1]
-    local rows = {}
+    local rows, shares = {}, nil
     for _, card in ipairs(rolled.cards) do
+        -- A pull gives one of a few amounts of the card: its border, drawn
+        -- after the card, sets which. The shares are the pack's, the same for
+        -- every card; the amounts follow from the card's first-star requirement.
+        local amounts, split = {}, {}
+        for _, one in ipairs(card.given) do
+            amounts[#amounts + 1] = T.amount(one.cards)
+            split[#split + 1] = string.format('%.0f%%', one.share * 100)
+        end
+        shares = shares or split
         rows[#rows + 1] = { key = card.card, cells = {
             card = '{{ItemDisplay|' .. card.card .. '}}',
             rate = T.chance(card.chance),
+            given = table.concat(amounts, ' / '),
         } }
     end
-    local columns = { { id = 'card', head = 'Card' }, { id = 'rate', head = 'Rate' } }
-    if (frame.args.notes or '') ~= '' then columns[3] = { id = 'note', head = 'Notes' } end
+    local columns = { { id = 'card', head = 'Card' }, { id = 'rate', head = 'Rate' },
+        { id = 'given', head = '{{Tooltip|A pull gives one of these amounts of the card, ' ..
+            'as often as the shares say. The larger amounts are whole star tiers.|Cards given (' ..
+            table.concat(shares or {}, ' / ') .. ')|symbol=?|nocolor=y}}' } }
+    if (frame.args.notes or '') ~= '' then columns[#columns + 1] = { id = 'note', head = 'Notes' } end
     local out = T.draw(frame, { name = name, notes = notes, class = 'wikitable mw-collapsible mw-collapsed',
         caption = frame.args.caption, columns = columns, rows = rows })
     -- Copied out of the data with ipairs: `#` on mw.loadJsonData's tables is 0.

@@ -32,3 +32,11 @@ def test_a_new_accounts_odds_per_pass(extracted: Callable[[str], Version]) -> No
     for pack in packs.values():
         for rolled in pack["rolls"]:
             assert 0 < sum(c["chance"] for c in rolled["cards"]) <= 1 + 1e-9
+
+
+def test_a_pull_gives_one_card_or_a_tiers_worth(extracted: Callable[[str], Version]) -> None:
+    page: dict[str, Any] = json.loads(card_pack.card_pack_data(Source.for_version(extracted("1.22")), "1.22").text)
+    packs = {one["name"]: one for one in page["packs"]}
+    green = next(c for c in packs["Newbie Card Pack"]["rolls"][0]["cards"] if c["card"] == "Green Mushroom Card")
+    # Its first star asks for 5: a pull gives 1, 5*1+1 or 5*4+1, half, 35% and 15% of the time.
+    assert [(one["cards"], round(one["share"], 4)) for one in green["given"]] == [(1, 0.5), (6, 0.35), (21, 0.15)]
