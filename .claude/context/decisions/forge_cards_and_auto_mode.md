@@ -78,3 +78,20 @@ Puff Go's numbers are game facts and come from the fact, not a note. Filed as
 follow-ups for the architect, not built here: a generated Forge upgrade table
 (all six upgrades from the game, the wiki's wording in `Data:Forging Notes`),
 and `Module:GameTable` letting a notes page add rows the game does not have.
+
+## Written to the wiki, 2026-10-01
+
+**486. `Module:Spelunking/data.json` takes `auto` in place, not a regeneration.**
+The live page is build 1.21; regenerating it from 1.22 would also have
+published 20 chapter rows and 5 shop rows from other tasks. Both facts and the
+Super Auto Mode row read the same from the 1.21 bundle, so the rows are true
+for that page. The patch was checked to parse to the live rows plus `auto`.
+
+**487. A draft module is checked against its real `mw.loadJsonData` once the
+data page exists.** The loaded tables are read-only proxies whose `#` is 0; a
+draft fed a decoded table passes and then fails on the wiki. Lists are counted
+with `ipairs`.
+
+**488. Pictures in a generated table are given a size.** The elixir pictures
+are 92 px and looked squashed on a phone at their own size; they are held to a
+height (`x40px` in a table, `x20px` inside a sentence), which keeps their shape.
