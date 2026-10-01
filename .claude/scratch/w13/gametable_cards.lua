@@ -1,5 +1,5 @@
 --- A game's board of cards, in the board's shape on every screen
---- (Template:GameTable/cards.css). On a wide screen each card holds its full
+--- (Template:GameTable/styles.css). On a wide screen each card holds its full
 --- text; on a narrow one each is a numbered tile linking to its line in a key
 --- drawn below the board. Each card spans two of the board's half-columns, so a
 --- row the game draws half a card across sits half a column over. `spec` holds:
@@ -28,7 +28,7 @@ function p.cards(frame, spec)
     end
     board[#board + 1] = '</div>'
     key[#key + 1] = '</div>'
-    return frame:preprocess(frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/cards.css' }) ..
+    return frame:preprocess(frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         '\n' .. table.concat(board, '\n') .. '\n' .. table.concat(key, '\n'))
 end
 

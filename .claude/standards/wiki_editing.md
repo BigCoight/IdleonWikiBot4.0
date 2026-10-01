@@ -258,7 +258,7 @@ it means. A board keeps its shape on every screen.
   - `style` is the card's own CSS, such as its colour, and the key line
     repeats it.
   - The cards are listed in the game's order, which numbers them.
-- **The CSS is `Template:GameTable/cards.css`** (TemplateStyles). Its closing
+- **The CSS is `Template:GameTable/styles.css`** (TemplateStyles). Its closing
   braces show in the render's `<style>` tag, so a render scan reports one `}}`
   there. That one is not a leak.
 

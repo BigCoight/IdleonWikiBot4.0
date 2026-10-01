@@ -142,7 +142,9 @@ fall to two to a row on a narrow one, in the game's order, each card labelled
 with its row and place. Shown on the sandbox before any article changes.
 
 **499. The cards' CSS is `Template:GameTable/cards.css`** (`sanitized-css`),
-loaded by `Module:GameTable`'s card helper through TemplateStyles.
+loaded by `Module:GameTable`'s card helper through TemplateStyles. Renamed `Template:GameTable/styles.css`, the wiki's name
+for a TemplateStyles sheet (`Template:Reflist/styles.css`), which
+`tests/test_wiki_titles.py` allows in lower case.
 
 **500. Phone-width checks are the maintainer's**: the browser pane is not
 used; the maintainer screenshots the sandbox at phone width.
