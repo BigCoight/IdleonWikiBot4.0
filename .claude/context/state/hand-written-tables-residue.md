@@ -39,3 +39,5 @@ from the notes page.
 | Cards whose first-star requirement is 1.5 give 2.5 copies on a border pull | Open question |
 | Neyeptune's credits are 0 in the game's row | Open question |
 | mypy: 80 errors in 7 files this change does not touch | Baseline |
+| Bubba Bonus 1, 2, 4, 5, 6 and 7 have no picture on the wiki (`Module:Bubba`'s bonuses table, drawn before this task) | W6 |
+| Brain Coral's bonus shows "+X LVs": the screen fills it with the whole Grind Time total, so the coral's own 10 per level is not readable on its own | Open |
