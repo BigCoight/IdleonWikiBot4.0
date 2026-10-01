@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
@@ -83,7 +84,7 @@ def grid_text(square: ResearchGridBonus, fills: ResearchGridFills) -> str:
             .replace("\1", per_level(value / 100, 1)))
 
 
-def grid(source: Source) -> dict[str, object]:
+def grid(source: Source) -> dict[str, Any]:
     """The grid's shape and every named square, with its filled text and what it
     leaves out. Empty on a build extracted before the grid's fills were read."""
     found = source.repo(ResearchGridFillsRepo).by_key.get(ONLY)
@@ -91,7 +92,7 @@ def grid(source: Source) -> dict[str, object]:
         return {}
     talents = source.repo(LegendTalentRepo).as_list
     companions = source.repo(CompanionRepo).as_list
-    rows: list[dict[str, object]] = []
+    rows: list[dict[str, Any]] = []
     for _key, one in source.repo(ResearchGridBonusRepo).items():
         if said(one.name) == UNUSED_SQUARE:
             continue

@@ -50,9 +50,9 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
             self.version.problem(f"{FACT}: the set, dream or Jelly bonus it names is not held")
             return
         self.bonus_texts = {
-            "emperor": found.description.raw.replace("_", " "),
-            "equinox": self.dreams.as_list[rules["dream"]].reward.raw.replace("_", " "),
-            "jelly": obstruction.bonus.raw.replace("_", " "),
+            "emperor": str(found.description).replace("_", " "),
+            "equinox": str(self.dreams.as_list[rules["dream"]].reward).replace("_", " "),
+            "jelly": str(obstruction.bonus).replace("_", " "),
         }
         emperor = float(found.bonus_value) / rules["emperor_share"]
         jelly = float(obstruction.bonus_amount)

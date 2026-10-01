@@ -16,7 +16,7 @@ from idleonwikibot.repos.version import Version
 def squares(extracted: Callable[..., Version]) -> dict[int, dict[str, Any]]:
     found = grid(Source.for_version(extracted("1.22")))
     assert (found["width"], found["rows"]) == (20, 12)
-    return {one["square"]: one for one in found["squares"]}  # type: ignore[union-attr]
+    return {one["square"]: one for one in found["squares"]}
 
 
 def test_every_named_square_is_published(squares: dict[int, dict[str, Any]]) -> None:

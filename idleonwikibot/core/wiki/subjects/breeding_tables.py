@@ -70,7 +70,7 @@ def bonus_at(effect: BreedingUpgradeEffect, level: int) -> float:
         return effect.scale * level
     if effect.kind == "one_plus":
         return 1 + effect.scale * level
-    return math.ceil(effect.scale * level ** (effect.power or 1))
+    return float(math.ceil(effect.scale * float(level) ** float(effect.power or 1)))
 
 
 def bonus_text(effect: BreedingUpgradeEffect) -> str:
