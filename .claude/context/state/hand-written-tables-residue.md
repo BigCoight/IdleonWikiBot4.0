@@ -16,6 +16,12 @@ archived, the data is regenerated, the tooltips gain the editions now missing,
 and a note the data then states (More Storage, an earlier price) is removed
 from the notes page.
 
+## Held
+
+| Page | State | Waits for |
+| --- | --- | --- |
+| `Events/Shop` | Its data, module, notes and seven pictures are published; the drawn table is on `User:BigCoight/sandbox/Events/Shop`. The article still holds its hand-written table (revision 93674). | The maintainer's go, once the earlier builds are archived |
+
 ## To file as tasks
 
 | Item | Found on |
