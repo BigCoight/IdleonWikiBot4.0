@@ -52,6 +52,8 @@ class ExportSummary:
     #: Repositories whose sections this version does not contain. Not a failure:
     #: an older build simply has no world 7.
     absent: list[str] = field(default_factory=list)
+    #: The section each absent repository lacked, its own or a dependency's.
+    lacking: dict[str, str] = field(default_factory=dict)
     files: int = 0
 
     @property
@@ -94,8 +96,10 @@ def export_all(
                 _remove(root / folder)
 
     for repo_class in classes:
-        if not repo_class(version).sections_present():
+        missing = repo_class(version).missing_section()
+        if missing is not None:
             summary.absent.append(repo_class.__name__)
+            summary.lacking[repo_class.__name__] = missing
             continue
         repo = repo_class.load(version)
         built.append(repo)

@@ -356,19 +356,61 @@ class Repository[T: Model](ABC):
                 found[name] = origin
         return found
 
+    @classmethod
+    def optional_dependencies(cls) -> dict[str, type[Repository[Any]]]:
+        """Attributes annotated ``SomeRepo | None``: built when the version has
+        their sections, ``None`` when it does not.
+
+        For data a later patch added to something older builds still have:
+        an item exists before equipment sets do, and is simply in no set.
+        """
+        found: dict[str, type[Repository[Any]]] = {}
+        for name, hint in get_type_hints(cls).items():
+            if name.startswith("_") or name in _NOT_DEPENDENCIES:
+                continue
+            arguments = typing.get_args(hint)
+            if type(None) not in arguments:
+                continue
+            for argument in arguments:
+                if isinstance(argument, type) and issubclass(argument, Repository):
+                    found[name] = argument
+        return found
+
+    def missing_section(self, seen: frozenset[str] = frozenset()) -> str | None:
+        """The first section this repository, or one it requires, cannot read.
+
+        Required dependencies count: a repository whose own sections exist but
+        which depends on one whose sections do not cannot be built either.
+        Optional dependencies do not. ``seen`` stops a dependency cycle here;
+        the loader is what reports one.
+        """
+        try:
+            resolved = self.resolved_sections()
+        except SectionNotFound as error:
+            return error.name
+        absent = next(
+            (name for name in resolved if not self.version.has_section(name)), None
+        )
+        if absent is not None:
+            return absent
+        here = seen | {type(self).__name__}
+        for dependency in type(self).dependencies().values():
+            if dependency.__name__ in here:
+                continue
+            absent = dependency(self.version).missing_section(here)
+            if absent is not None:
+                return absent
+        return None
+
     def sections_present(self) -> bool:
-        """Whether this repository's sections exist in its version.
+        """Whether this repository, and everything it requires, can be built.
 
         Content added by a later patch has no section in an earlier one. That is
         not a fault, so callers that sweep every repository skip these rather than
         failing -- but a section a repository *should* have still raises when it is
         actually read.
         """
-        try:
-            resolved = self.resolved_sections()
-        except SectionNotFound:
-            return False
-        return all(self.version.has_section(name) for name in resolved)
+        return self.missing_section() is None
 
     @classmethod
     def load(cls, version: Version) -> Any:
@@ -434,6 +476,9 @@ class Loader:
             instance = repo_cls(self.version)
             for attribute, dependency in repo_cls.dependencies().items():
                 setattr(instance, attribute, self.get(dependency))
+            for attribute, dependency in repo_cls.optional_dependencies().items():
+                present = dependency(self.version).sections_present()
+                setattr(instance, attribute, self.get(dependency) if present else None)
             instance.build()
         finally:
             self._building.pop()

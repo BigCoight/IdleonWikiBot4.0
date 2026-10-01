@@ -45,7 +45,8 @@ class ItemRepo(Repository[Item]):
     specific: SpecificItemRepo
     recipes: AnvilRecipeRepo
     sources: ItemSourceRepo
-    sets: EquipmentSetMemberRepo
+    #: None for a build older than equipment sets: its items are in no set.
+    sets: EquipmentSetMemberRepo | None
     slab: SlabItemOrderRepo
 
     def build(self) -> None:
@@ -55,7 +56,7 @@ class ItemRepo(Repository[Item]):
             # items are in more than one set. The item carries the first, which
             # is the only one for 187 of the 189 in a set at all; a page wanting
             # every membership queries the table.
-            memberships = self.sets.for_item(name)
+            memberships = self.sets.for_item(name) if self.sets else []
             in_set = memberships[0] if memberships else None
             place = self.slab.get(name)
             self.add(
