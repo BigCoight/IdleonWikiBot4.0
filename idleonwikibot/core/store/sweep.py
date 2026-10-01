@@ -201,14 +201,21 @@ def assign_labels(
             run does not know where it fell relative to each release.
         taken: Labels held by builds outside the run, which the run must not
             reuse: the table's rows for captures with no manifest, such as
-            `O2.28` from the 3.0 codefiles.
+            `O2.28` from the 3.0 codefiles. Avoided, not counted from: `1.20c`
+            outside the run leaves the run's first three 1.20 builds `1.20`,
+            `1.20a`, `1.20b`, where counting from it would make them `1.20e`
+            onwards.
     """
-    held: list[str] = list(taken)
+    held: list[str] = []
     named = []
     for build in builds:
         release = build.release
-        label = None if release is None else next_label(held, release)
-        if label is not None:
+        label = None
+        if release is not None:
+            label = next_label(held, release)
+            while label in taken:
+                held.append(label)
+                label = next_label(held, release)
             held.append(label)
         named.append(Named(build=build, label=label, after_gap=bool(gaps)))
     return named

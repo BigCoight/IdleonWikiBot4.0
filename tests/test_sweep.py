@@ -211,6 +211,16 @@ class TestSeriesAndDates:
         old = Swept("g", "cf" * 32, "2.28", datetime(2024, 1, 1, tzinfo=UTC))
         assert assign_labels([old], taken=("O2.28",))[0].label == "O2.28a"
 
+    def test_a_label_outside_the_run_is_avoided_not_counted_from(self) -> None:
+        # The 25 August 2026 cluster has manifests; 1.20c and 1.20d, captured
+        # by `update`, do not. Counting from 1.20d named the cluster 1.20e-g.
+        cluster = [
+            Swept(f"g{n}", f"{n}{n}" * 32, "1.20", datetime(2026, 8, 25, n, tzinfo=UTC))
+            for n in range(1, 5)
+        ]
+        named = assign_labels(cluster, taken=("1.20c", "1.20d"))
+        assert [one.label for one in named] == ["1.20", "1.20a", "1.20b", "1.20e"]
+
     def test_the_report_has_no_edge(self) -> None:
         # The run walks the whole list; a silent build is captured and named.
         assert "states no version" not in SweepReport().render()

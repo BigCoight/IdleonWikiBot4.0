@@ -248,7 +248,9 @@ def _one(
             version=short,
             sections_root=args.sections_root,
             exported_root=args.exported_root,
-            inputs=GameInputs(bundle=source.data, pak=pak) if pak else None,
+            # The bundle always: a build with no pak (every Z.js) still has one,
+            # and it is the part nothing can make again.
+            inputs=GameInputs(bundle=source.data, pak=pak),
             manifest_id=published.gid,
         )
         report.fetched.append(
@@ -411,9 +413,7 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
         archive.signpost(named.build.sha256)
         note = f"  (taken from {', '.join(displaced)})" if displaced else ""
         print(f"  {named.build.short}  {named.label}{note}")
-    if archive.versions.arrange(
-        {build.sha256: build.when for build in builds if build.when is not None}
-    ):
+    if archive.versions.arrange(_published(archive, builds)):
         print(f"  {archive.versions.path.name} put in publication order")
     if gaps:
         print()
@@ -423,6 +423,22 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
         )
     _rename_generated(archive, args)
     return 0
+
+
+def _published(archive: Archive, builds: list[Swept]) -> dict[str, datetime]:
+    """sha256 -> when each build was published, for ordering the label table.
+
+    A swept build's date is the list's. A build with no manifest but a Steam
+    build id was captured by `update` from the install, which is the newest
+    build there is, so its capture time stands in for its publication: 1.21
+    and 1.22 have no manifest and are ordered by it.
+    """
+    when = {build.sha256: build.when for build in builds if build.when is not None}
+    for entry in archive.entries():
+        if entry.sha256 in when or entry.steam_build is None:
+            continue
+        when[entry.sha256] = datetime.fromisoformat(entry.captured).astimezone(UTC)
+    return when
 
 
 def _manifests(archive: Archive) -> dict[str, str]:

@@ -86,6 +86,12 @@ generated/exported/latest/new/images/
 # and every picture in it is recoverable from the paks that now sit beside it.
 archive/blobs/
 
+# Builds before the renumbering of 6 November 2025 -- the `O` series and the
+# builds named by date -- are a local reference copy and are never committed or
+# tested. They are an archive of their own, with their own index.json and
+# versions.toml beside them; `sweep --archive-root archive-old` fills it.
+archive-old/
+
 # Machine-local permissions, not a project setting.
 .claude/settings.local.json
 

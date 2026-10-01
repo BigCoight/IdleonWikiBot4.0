@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot.core.store.labels import OLD_SERIES, parse
 from idleonwikibot.core.wiki.subjects.tome import tome_level
 
 #: Where `logic --markdown` leaves the rewritten rules.
@@ -25,7 +26,15 @@ RULE = "Summoning.TomeLvReq"
 
 def _formula() -> str:
     """The bundle's own TomeLvReq, or a skip when nothing has been extracted."""
-    found = sorted(RULES.glob("*/logic/_rules.json"))
+    # The new series only. `O2.41` and `2021-04-02` sort after `1.22` by name and
+    # are years older; a sweep leaves both in `generated/`.
+    found = sorted(
+        path
+        for path in RULES.glob("*/logic/_rules.json")
+        if (label := parse(path.parent.parent.name)) is not None
+        and not label[0].startswith(OLD_SERIES)
+        and "-" not in label[0]
+    )
     if not found:
         pytest.skip("no extracted logic; run `logic --markdown` first")
     for path in reversed(found):

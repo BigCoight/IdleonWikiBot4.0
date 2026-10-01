@@ -930,6 +930,17 @@ extractor".)*
   `RandoListRepo` lacks `vip_membership_star_talent`). `ItemRepo` is absent on
   both: its dependencies read `MapMainNPC` (2023) and `DungMobs` (2021).
 
+**Builds before 1.00 are a local copy, never committed and never tested.**
+*(The maintainer, 2026-10-02: "I don't think we should commit files pre 1.00,
+this is just for my local copy"; a test over them "will take forever and never
+change".)*
+- They live in `archive-old/`, gitignored, an archive of their own: its
+  `index.json` and `versions.toml` sit beside it, which `Archive` already gives
+  any root other than the default. `archive/` keeps the 53 new-series captures.
+- No archive test reads `archive-old/`; the tests that iterate captures read
+  `archive/`.
+- Measured: `archive/` 3.1 GB, 53 captures; `archive-old/` 6.8 GB, 167.
+
 **A sweep counts a manifest as held when either the register or the version
 table records it.** Measured: the table records 49 manifests, `index.json` 28 --
 a re-capture without `--manifest` wrote `manifest: null` over the old value.

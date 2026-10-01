@@ -526,6 +526,10 @@ version takes its publication date: `2021-04-02`, then `2021-04-02a`.
 - `--version-table` -- the label table to write, when the code and the archive
   are in different checkouts.
 
+Builds before 1.00 are a local copy in `archive-old/`, which git ignores and no
+test reads; it keeps its own `index.json` and `versions.toml`. Sweep them with
+`--archive-root archive-old`.
+
 ```bash
 python -m idleonwikibot sweep --dry-run
 ```
