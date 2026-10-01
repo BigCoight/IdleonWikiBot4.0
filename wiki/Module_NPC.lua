@@ -95,10 +95,17 @@ function p.world(frame)
     return string.format('[[Worlds#World %s - %s|%s]]', n or '?', value, value) .. mark
 end
 
+-- Several maps are written "A, B"; each is its own {{Area}} link.
 function p.area(frame)
     local value, mark = shown(frame)
     if value == '' then return '' end
-    return frame:expandTemplate { title = 'Area', args = { value } } .. mark
+    local links = {}
+    for one in mw.text.gsplit(value, ',%s*') do
+        if one ~= '' then
+            links[#links + 1] = frame:expandTemplate { title = 'Area', args = { one } }
+        end
+    end
+    return table.concat(links, '<br>') .. mark
 end
 
 function p.kind(frame)

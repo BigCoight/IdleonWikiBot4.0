@@ -13,7 +13,10 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     name_key,
 )
+from idleonwikibot.models.npc.npc import Npc
+from idleonwikibot.models.npc.npc_place import PlacementEvidence
 from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
+from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 
 
@@ -37,12 +40,40 @@ def card_grants(source: Source) -> dict[str, dict[str, Any]]:
     }
 
 
+def placed(one: Npc, worlds: dict[str, str]) -> tuple[str, str]:
+    """An NPC's location and world, the game's where the game says.
+
+    **The location is the maps the game stands the NPC on**: those whose map
+    file holds its actor (`PlacementEvidence.Actor` or `Both`), else the maps
+    whose main-NPC row names it (`Main`), as Jelly's Jellofish Fields is. A
+    main-NPC row alone does not stand an NPC on a boss or colosseum map it is
+    only about. Maps are given by the name the game shows, joined with ", ";
+    a map whose shown name is its internal name (`TutorialA`) counts as
+    unnamed. Where the game places the NPC nowhere, the wiki's location in
+    `overrides/tables/npc_heads.toml` stands.
+
+    **The world** is the game's `RANDOlist` grouping, and where that leaves the
+    NPC out, the world of the first map it stands on (`MapRepo`).
+    """
+    head = one.head
+    named = [place for place in one.derived_maps
+             if place.name and place.name != place.internal_name]
+    standing = [place for place in named if place.evidence is not PlacementEvidence.Main]
+    shown = [place.name for place in (standing or named)]
+    location = ", ".join(dict.fromkeys(shown)) or str(getattr(head, "location", "") or "")
+    world = str(getattr(head, "world", "") or "")
+    if not world:
+        world = next((worlds[place.internal_name] for place in one.derived_maps
+                      if worlds.get(place.internal_name)), "")
+    return location, world
+
+
 def npc_rows(source: Source) -> list[dict[str, Any]]:
     """Each NPC's infobox facts.
 
-    **Only the world is the game's.** It comes from the seven `RANDOlist`
-    entries grouping NPCs by world. Location and type are the wiki's, written
-    down in `overrides/tables/npc_heads.toml` because the game says neither.
+    **World and location are the game's** where the game says (`placed`).
+    Type is the wiki's, written down in `overrides/tables/npc_heads.toml`
+    because the game does not say it.
 
     The three joke fields are the wiki's: no section holds a star sign, a
     maiden name or a birth weight. `NpcHeadRepo` takes the values recorded in
@@ -56,16 +87,18 @@ def npc_rows(source: Source) -> list[dict[str, Any]]:
     """
     rows: list[dict[str, Any]] = []
     grants = card_grants(source)
+    worlds = {key: one.world for key, one in source.repo(MapRepo).items()}
     for key, one in source.repo(NpcRepo).items():
         head = one.head
         name = source.npc_name(str(key))
+        location, world = placed(one, worlds)
         rows.append(
             {
                 "name": name,
                 "nameKey": name_key(name),
                 "internalName": str(one.internal_name),
-                "world": str(getattr(head, "world", "") or ""),
-                "location": str(getattr(head, "location", "") or ""),
+                "world": world,
+                "location": location,
                 "kind": str(getattr(head, "kind", "") or ""),
                 "questCount": len(one.quests),
                 "dialogueLines": len(npc_module.spoken(one)),
