@@ -1,7 +1,8 @@
-# Task 13 — Let worktrees read `archive-old/` in place, untracked and unlinked
+# Task 13 — Let worktrees read `archive-old/` in place, and generate repositories from old builds
 
-**Model:** Sonnet 5.5 · **Effort:** `medium` · **Size:** S · **Touches:**
-`idleonwikibot/paths.py`, `core/cli/sweep.py`, `tests/`
+**Model:** Sonnet 5.5 · **Effort:** `medium` · **Size:** M · **Touches:**
+`idleonwikibot/paths.py`, `core/cli/sweep.py`, the label lookup behind
+`extract` and `export`, `tests/`
 
 ## What and why
 
@@ -29,12 +30,21 @@ finds nothing. **Two ways to fix that are forbidden:**
 2. **`sweep` refuses to write `archive-old/` when run from a worktree**, naming
    the main checkout to run it from — the same shape as the wiki credentials'
    `check_safe`, which refuses a password file inside a working tree.
-3. **Only `archive-old/`.** `ARCHIVE_ROOT`, `GENERATED_ROOT` and the rest stay
-   relative to their checkout: `archive/` is tracked and present in every
-   worktree, and pointing a worktree's exports at the main checkout's
-   `generated/` would let one branch's code overwrite another's output. If a
-   reader of old builds needs sections or exports, they are written beside the
-   build, not shared.
+3. **A worktree generates repositories from an old build.** The maintainer,
+   2026-10-02: worktrees need to export old versions. `archive-old/` captures hold
+   the bundle and the capture-time `data.json`, `rules.json` and `assets.json`, but
+   **no build before 1.00 has sections in `generated/`** (measured: 0 of 167).
+   `extract --version <label>` and `export --version <label>` take an old build's
+   label (`O1.81`, `2021-04-02`) as they take `1.22`: the label is looked up in
+   `archive-old/`'s own table as well as `versions.toml`, the bundle and pak are
+   read from the main checkout's `archive-old/`, and the sections and exports are
+   written into **the worktree's own** `generated/`. Those are regenerable, so a
+   worktree removal deleting them loses nothing; only `archive-old/` itself must
+   never be inside a worktree.
+4. **Only `archive-old/` is shared.** `ARCHIVE_ROOT`, `GENERATED_ROOT` and the
+   rest stay relative to their checkout: `archive/` is tracked and present in
+   every worktree, and pointing a worktree's exports at the main checkout's
+   `generated/` would let one branch's code overwrite another's output.
 
 ## Already decided
 
@@ -47,6 +57,10 @@ anything. Decision 140: `archive/` is tracked, paks in LFS.
   `archive-old/`, and `Archive(OLD_ARCHIVE_ROOT)` lists its 167 captures.
 - No file or link is created inside any worktree. Removing a test worktree
   leaves `archive-old/` byte-for-byte intact: count its files before and after.
+- From a worktree, `extract --version` and `export --version` on an old label
+  produce sections and exports in the worktree's `generated/`; measure one build
+  from each era (a `Z.js` build of 2021, an `O` build, the last before 1.00) and
+  report its repository count and problems.
 - `sweep` from a worktree refuses before downloading anything; from the main
   checkout it runs as before.
 - Tests for both, using a temporary repository and worktree rather than the real

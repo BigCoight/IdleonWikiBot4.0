@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | 13 — Let worktrees read archive-old/ in place, untracked and unlinked |
+| **Task** | 13 — Let worktrees read archive-old/ in place, and generate repositories from old builds |
 | **Brief** | [`.claude/tasks/13-let-worktrees-read-archive-old-in-place.md`](../tasks/13-let-worktrees-read-archive-old-in-place.md) |
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`medium`** — `/effort medium` |
-| **Size** | **S** |
+| **Size** | **M** |
 | **Status** | **Ready.** Take a worktree; test against a temporary repository, never the real `archive-old/`. |
 
 **Why this model.** A small, well-specified change to path resolution with mechanical checks: a worktree resolves the main checkout's folder, nothing is created inside the worktree, and `sweep` refuses from one. Sonnet 5.5's weakness — reporting a change done without a real check — is what the CHECK paragraph and the acceptance's before-and-after file count are for.
 
-**Why this effort.** `medium`: one design, already settled in the brief, and two refusals to prove. **Size S.**
+**Why this effort.** `medium`: one design, already settled in the brief, and two refusals to prove. **Size M**: the path resolution, the guard, and old labels through `extract` and `export`.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim — the Standardised Sub-Agent Prompt
@@ -23,7 +23,7 @@ Template from `MASTER_STATE.md` with its fields filled and no step removed.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 13 — Let worktrees read archive-old/ in place, untracked and unlinked
+TASK: 13 — Let worktrees read archive-old/ in place, and generate repositories from old builds
 BRIEF: .claude/tasks/13-let-worktrees-read-archive-old-in-place.md
 
 1. READ your brief and the files it names. That list is complete.
