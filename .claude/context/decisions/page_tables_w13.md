@@ -146,3 +146,17 @@ loaded by `Module:GameTable`'s card helper through TemplateStyles.
 
 **500. Phone-width checks are the maintainer's**: the browser pane is not
 used; the maintainer screenshots the sandbox at phone width.
+
+**501. The board keeps its shape on a phone too** (supersedes 498's two to a
+row): a square's position is what matters most. On a narrow screen each card
+is a numbered tile linking to its line in a key below the board; the key is
+hidden on a wide screen. Rejected: reflowing two to a row (loses the
+position), sideways scrolling (a third of the board at a time), hover text (a
+phone has none). The tiles show numbers: the wiki has no picture per Superbit.
+
+**502. Boards are the standard.** Any table laid out as a game's board is drawn
+with `Module:GameTable`'s `p.cards`, written into
+`.claude/standards/wiki_editing.md` on this branch with the maintainer's go.
+The Gaming article's `p.superbits` and `p.palette` draw boards; the article's
+calls are unchanged. Research's Grid is a board still drawn as a table; its
+conversion is a separate task.
