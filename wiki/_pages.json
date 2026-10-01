@@ -324,6 +324,10 @@
   "title": "Module:Farming"
  },
  {
+  "file": "Module_Forging.lua",
+  "title": "Module:Forging"
+ },
+ {
   "file": "Module_GameTable.lua",
   "title": "Module:GameTable"
  },
