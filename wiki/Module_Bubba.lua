@@ -8,6 +8,7 @@
 -- p.upgrades  every upgrade: picture, name, effect
 -- p.gifts     every gift: picture, name, description
 -- p.bonuses   every bonus Bubba gives the rest of the game, per level
+-- p.megaflesh every Megaflesh: picture, name, description
 
 local data = mw.loadJsonData('Module:Bubba/data.json')
 local T = require('Module:GameTable')
@@ -90,6 +91,22 @@ function p.bonuses(frame)
     end
     return T.draw(frame, { name = 'bonuses', notes = reader(), caption = frame.args.caption,
         columns = { { id = 'image', head = 'Image' }, { id = 'bonus', head = 'Bonus per Level' } }, rows = rows })
+end
+
+-- A $ is the player's own figure, drawn as X.
+function p.megaflesh(frame)
+    local rows = {}
+    for _, one in ipairs(data.megaflesh) do
+        local name = T.name(one.name)
+        rows[#rows + 1] = { key = name, cells = {
+            image = '[[File:Bubba Megaflesh ' .. (one.index + 1) .. '.png]]',
+            name = name,
+            description = T.text(one.text),
+        } }
+    end
+    return T.draw(frame, { name = 'megaflesh', notes = reader(), caption = frame.args.caption,
+        columns = { { id = 'image', head = 'colspan="2" | Megaflesh' }, { id = 'name' },
+            { id = 'description', head = 'Description' } }, rows = rows })
 end
 
 return p

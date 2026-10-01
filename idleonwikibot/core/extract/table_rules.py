@@ -137,6 +137,10 @@ BUTTON_RULES = rules_fact(
     "button_rules", "Minehead", ("Button_Task", "Button_REQ", "Button_BonusPerTime"),
     "the Button's task and requirement by presses made, and each bonus's amount per press",
 )
+MINEHEAD_OPPONENT_RULES = rules_fact(
+    "minehead_opponent_rules", "Minehead", ("MaxHP_Opp", "Mines_Opp"),
+    "a Depth Charge opponent's hit points and depth charges by its place in the fight order",
+)
 POST_OFFICE_RULES = rules_fact(
     "post_office_rules", "PostOfficeINFO", ("BonusAmount",),
     "a post office box's bonus by the boxes a character has put in it",
@@ -302,6 +306,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     COOKING_RULES,
     REFINERY_RULES,
     BUTTON_RULES,
+    MINEHEAD_OPPONENT_RULES,
     POST_OFFICE_RULES,
     DUNGEON_PARTY,
     ARCADE_COST,

@@ -126,3 +126,36 @@ Sacred Methods Pack from Gem Shop") is a `{{TableNote}}` drawn small and
 italic under it.** The wiki's links inside the game's sentence are dropped.
 
 - **Rejected:** dropping the additions.
+
+## World 7: a `$` the game fills from the save is drawn as X
+
+**Every `$` in a World 7 text (Minehead's opponents, Bubba's Megaflesh) is
+drawn as X, `Module:GameTable`'s default, and no sentence or `@`-line is
+dropped.** "Current Research AFK rate: X%." stays on Gemhead's row.
+
+- **Rejected:** dropping a sentence or line that only reports the player's
+  figure.
+
+## Minehead: a new account's depth charges, and what lowers them
+
+**The Depth Charges column is `Minehead("Mines_Opp")` with Super Bit 66,
+Cloud Bonus 41 and Emporium 45 at 0, and a line under the table names the
+three.** HP is `Minehead("MaxHP_Opp")` with the server's `A_MineHP`.
+
+- **Rejected:** a second column with all three bonuses.
+
+## Clamworks: the upgrade names are a code fact
+
+**The names the Clamworks screen draws (`PEARL_VALUE ... ANTI_INFLATION`) are
+read by a code fact into `ClamworksUpgradeRepo`, and drawn in Title Case.**
+
+- **Rejected:** the wiki's names as notes.
+
+## Coral Reef: the Corals table keeps its design
+
+**`Module:CoralReef` draws the Corals table as the live page has it**: the
+nested collapsed level lists (Pillar's Sneaking unlocks, Anemone's Tome
+Epilogue bonuses) and the `{{calculator}}` cost cell, built from the game's
+base cost and growth. The coral names stay the wiki's, as notes (W6).
+
+- **Rejected:** one flat table with the level lists below it.

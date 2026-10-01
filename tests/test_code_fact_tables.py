@@ -30,7 +30,12 @@ from idleonwikibot.repos.world5.gaming_snail_rank_repo import GamingSnailRankRep
 from idleonwikibot.repos.world5.msa_bonus_repo import MsaBonusRepo
 from idleonwikibot.repos.world7.button_bonus_repo import ButtonBonusRepo
 from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
+from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
+from idleonwikibot.repos.world7.coral_reef_fill_repo import CoralReefFillRepo
 from idleonwikibot.repos.world7.gallery_slot_grade_repo import GallerySlotGradeRepo
+from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
+    MineheadOpponentFightRepo,
+)
 from idleonwikibot.repos.world7.nametag_deposit_repo import NametagDepositRepo
 
 
@@ -187,3 +192,34 @@ def test_colosseum_chests_need_the_scores_the_game_compares(v122: Version) -> No
     # read all the same.
     assert chests.require("Dewdrop:ChestC:2").score == 450_000
     assert len(chests.as_list) == 48
+
+
+def test_clamworks_upgrades_carry_the_screens_names(v122: Version) -> None:
+    upgrades = ClamworksUpgradeRepo.load(v122)
+    assert [str(one.name) for one in upgrades.as_list] == [
+        "PEARL VALUE", "CLAM COMRADES", "LUCKY DAY", "MULTI-SCALPING", "FRUGALITY",
+        "PURE PEARLS", "ENCYSTATION UP", "SHINIER PEARLS", "ANTI INFLATION",
+    ]
+
+
+def test_minehead_opponents_fight_by_the_games_rules(v122: Version) -> None:
+    fights = MineheadOpponentFightRepo.load(v122)
+    assert len(fights.as_list) == 32
+    # (5 + 2b + b^2) * 1.8^b, b = 0: Bronzehead.
+    assert fights.require("0").hit_points == 5
+    # Past the tenth, the server's A_MineHP (1.01) compounds: b = 10.
+    b = 10
+    assert fights.require("10").hit_points == pytest.approx(
+        (5 + 2 * b + b**2) * 1.8**b * 1.85 ** ((b - 4) // 3) * 4 ** ((b - 5) // 7) * 1.01 ** (b - 9)
+    )
+    # A new account: 1 + floor(b/3) + floor(b/7) + floor(b/13) + min(1, floor(b/15)) + floor(b/17).
+    assert [fights.require(str(b)).depth_charges for b in (0, 3, 21, 31)] == [1, 2, 14, 19]
+
+
+def test_coral_fills_are_per_level_only_where_linear(v122: Version) -> None:
+    fills = CoralReefFillRepo.load(v122)
+    # Paragorgia: { is 3 x level; } is ceil(level / 4).
+    assert fills.require("4:{").per_level == 3
+    assert fills.require("4:}").per_level is None
+    # Brain Coral's { is the Grind Time total, which reads other systems.
+    assert fills.require("0:{").per_level is None

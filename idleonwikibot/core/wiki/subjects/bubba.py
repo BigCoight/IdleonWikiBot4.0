@@ -6,6 +6,7 @@
   or `}` stands for.
 - **Bonuses** (`BubbaBonusRepo`): the rest-of-game bonus and its amount per
   level.
+- **Megaflesh** (`BubbaMegafleshRepo`): name and the game's text.
 
 Every text is the game's own, marks and all; `Module:Bubba` fills them.
 """
@@ -21,6 +22,7 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
 from idleonwikibot.repos.world7.bubba_fills_repo import BubbaFillsRepo
 from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
+from idleonwikibot.repos.world7.bubba_megaflesh_repo import BubbaMegafleshRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 
 
@@ -44,7 +46,7 @@ def fills(source: Source) -> dict[str, object] | None:
 
 
 def bubba_data(source: Source, version: str) -> DataPage:
-    """Bubba's upgrades, gifts and bonuses."""
+    """Bubba's upgrades, gifts, bonuses and Megaflesh."""
     upgrades = [
         {"index": at, "name": name, "text": said(one.description), "bonus": one.bonus}
         for at, (name, one) in enumerate(source.repo(BubbaUpgradeRepo).items())
@@ -57,11 +59,16 @@ def bubba_data(source: Source, version: str) -> DataPage:
         {"index": one.index, "text": said(one.bonus), "perLevel": one.bonus_per_level}
         for _key, one in source.repo(BubbaBonusRepo).items()
     ]
+    megaflesh = [
+        {"index": one.index, "name": said(one.name), "text": said(one.description)}
+        for _key, one in source.repo(BubbaMegafleshRepo).items()
+    ]
     payload: dict[str, Any] = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": upgrades,
         "gifts": gifts,
         "bonuses": bonuses,
+        "megaflesh": megaflesh,
         "fills": fills(source),
     }
     return DataPage(

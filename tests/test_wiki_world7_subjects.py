@@ -85,6 +85,28 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert [len(lab[k]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]
 
 
+
+def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callable[[str], Version]) -> None:
+    version = extracted("1.22")
+    mine = _page(minehead.minehead_data, version)
+    assert len(mine["opponents"]) == 32
+    first = mine["opponents"][0]
+    assert (first["name"], first["ordinal"], first["hitPoints"], first["depthCharges"]) == ("Bronzehead", "first", 5, 1)
+    # Super Bit 66, the Equinox cloud 41, Jade Emporium 45: one depth charge each.
+    assert [one["system"] for one in mine["lowers"]] == ["Super Bit", "Equinox cloud", "Jade Emporium"]
+    seal = _page(bubba.bubba_data, version)
+    assert [one["name"] for one in seal["megaflesh"]][:2] == ["GLAZED HAM", "MUTTON CHOP"]
+    clams = _page(clamworks.clamworks_data, version)["upgrades"]
+    assert [one["name"] for one in clams][:2] == ["PEARL VALUE", "CLAM COMRADES"]
+    corals = _page(coral_reef.coral_reef_data, version)["corals"]
+    # The game's two placeholders (Orange..., Blue...) are left out.
+    assert [one["index"] for one in corals] == [0, 2, 3, 4]
+    by = {one["index"]: one for one in corals}
+    assert by[4]["perLevel"] == {"{": 3}
+    assert by[3]["levels"][10] == {"level": 11, "upgrade": "True Battering"}
+    assert [one["bonus"] for one in by[2]["levels"]][:2] == ["}x Bones", "}x Villager EXP"]
+
+
 def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version]) -> None:
     page = _page(button.button_data, extracted("1.22"))
     assert [len(page[k]) for k in ("tasks", "bonuses", "presses")] == [57, 9, 500]

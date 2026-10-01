@@ -1,4 +1,4 @@
--- Draws the Clamworks' promotions from the data IdleonWikiBot publishes.
+-- Draws the Clamworks' promotions and upgrades from the data IdleonWikiBot publishes.
 --
 -- The data lives at Module:Clamworks/data.json and is written by the bot from
 -- the game's own lists. Do not edit that page: the next run replaces it. This
@@ -8,6 +8,8 @@
 -- p.promotions  every promotion level and the bonus it gives; past the game's
 --               last row, up to upto= (15 by default), the class EXP
 --               multiplier each further promotion raises
+-- p.upgrades    every upgrade: its name and effect; $ and } are the player's
+--               own figures, drawn as X
 
 local data = mw.loadJsonData('Module:Clamworks/data.json')
 local T = require('Module:GameTable')
@@ -43,6 +45,16 @@ function p.promotions(frame)
     end
     return T.draw(frame, { name = 'promotions', notes = notes, caption = frame.args.caption,
         columns = { { id = 'level', head = 'Level' }, { id = 'effect', head = 'Effect' } }, rows = rows })
+end
+
+function p.upgrades(frame)
+    local rows = {}
+    for _, one in ipairs(data.upgrades) do
+        local name = T.name(one.name or '')
+        rows[#rows + 1] = { key = name, cells = { name = name, effect = T.text(one.text) } }
+    end
+    return T.draw(frame, { name = 'upgrades', notes = T.notes('Data:Clamworks Notes'), caption = frame.args.caption,
+        columns = { { id = 'name', head = 'Upgrade' }, { id = 'effect', head = 'Effect' } }, rows = rows })
 end
 
 return p

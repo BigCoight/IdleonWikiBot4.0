@@ -1,12 +1,11 @@
-"""``Module:Clamworks/data.json``: the Clamworks' promotions.
+"""``Module:Clamworks/data.json``: the Clamworks' promotions and upgrades.
 
 `ClamworksPromotionRepo` holds the bonus each promotion level gives, in the
 game's text, marks and all. `ClamworksClassExpRepo` holds the class EXP rule:
 each promotion past ``above`` adds ``per`` per cent (``classExp``); the last
 bonus's ``}`` is that multiplier, and promotions go on past the game's nine
-rows. The Clamworks' upgrades wait for their names,
-which the game draws from its own code and `ClamworksUpgradeRepo` does not
-hold yet.
+rows. `ClamworksUpgradeRepo` holds the upgrades: the name the screen draws
+and the game's text, marks and all.
 """
 
 from __future__ import annotations
@@ -18,6 +17,7 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.clamworks_class_exp_repo import ClamworksClassExpRepo
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
+from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 
 
 def said(text: object) -> str:
@@ -27,7 +27,7 @@ def said(text: object) -> str:
 
 
 def clamworks_data(source: Source, version: str) -> DataPage:
-    """The Clamworks' promotions."""
+    """The Clamworks' promotions and upgrades."""
     rule = source.repo(ClamworksClassExpRepo).get("clamworks")
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
@@ -36,6 +36,10 @@ def clamworks_data(source: Source, version: str) -> DataPage:
             for _key, one in source.repo(ClamworksPromotionRepo).items()
         ],
         "classExp": {"per": rule.per, "above": rule.above} if rule is not None else None,
+        "upgrades": [
+            {"index": one.index, "name": said(one.name) if one.name else None, "text": said(one.description)}
+            for _key, one in source.repo(ClamworksUpgradeRepo).items()
+        ],
     }
     return DataPage(
         title="Module:Clamworks/data.json",

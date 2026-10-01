@@ -7,11 +7,18 @@
 - **Dancing Coral** (`DancingCoralUpgradeRepo`, `CoralRulesRepo`): each coral's cost,
   bonus text, amount per level, the shrine it raises and by how many levels,
   and the shrine level its bonus counts from.
+- **Corals** (`CoralReefUpgradeRepo`, `CoralReefFillRepo`): each reef coral's text,
+  most levels, base cost and cost growth (a level costs ``base * growth^level``,
+  ``ReefCost``), and each mark's amount per level where the screen fills it so.
+  The game's placeholders (``Orange...``) are left out. Pillar Coral's levels
+  unlock Sneaking upgrades (`SneakingUpgradeRepo`'s ``coral_level_required``);
+  Anemone Coral's add the Tome Epilogue's bonuses in order (`TomeEpilogueBonusRepo`).
 """
 
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
@@ -19,10 +26,21 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
+from idleonwikibot.repos.world7.coral_reef_fill_repo import CoralReefFillRepo
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
+from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.coral_rules_repo import CoralRulesRepo
 from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
+from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
+
+#: The corals whose levels unlock a list of their own: Anemone Coral's adds the
+#: Tome Epilogue's bonuses, Pillar Coral's Sneaking's upgrades.
+ANEMONE, PILLAR = 2, 3
+
+#: A coral the game has not written yet: one word and an ellipsis (``Orange...``).
+PLACEHOLDER = re.compile(r"^\w+\.\.\.$")
 
 
 def said(text: object) -> str:
@@ -46,8 +64,31 @@ def kid_rules(rules: CoralRules | None, index: int) -> dict[str, Any]:
     }
 
 
+def _corals(source: Source) -> list[dict[str, Any]]:
+    fills = source.repo(CoralReefFillRepo).as_list
+    out = []
+    for at, one in enumerate(source.repo(CoralReefUpgradeRepo).as_list):
+        text = said(one.desc)
+        if PLACEHOLDER.match(text):
+            continue
+        row: dict[str, Any] = {
+            "index": at, "text": text, "maxLevel": one.max_level,
+            "costBase": one.cost_base, "costGrowth": one.cost_scaling,
+            "perLevel": {fill.mark: fill.per_level for fill in fills if fill.coral == at and fill.per_level},
+        }
+        if at == PILLAR:
+            unlocks = [u for u in source.repo(SneakingUpgradeRepo).as_list if u.coral_level_required]
+            row["levels"] = [{"level": u.coral_level_required, "upgrade": said(u.name)}
+                             for u in sorted(unlocks, key=lambda u: u.coral_level_required or 0)]
+        if at == ANEMONE:
+            bonuses = source.repo(TomeEpilogueBonusRepo).as_list[: int(one.max_level)]
+            row["levels"] = [{"level": n + 1, "bonus": str(b.bonus)} for n, b in enumerate(bonuses)]
+        out.append(row)
+    return out
+
+
 def coral_reef_data(source: Source, version: str) -> DataPage:
-    """The reef's fish, Coral Kid's upgrades and the Dancing Corals."""
+    """The reef's fish and corals, Coral Kid's upgrades and the Dancing Corals."""
     rules = source.repo(CoralRulesRepo).by_key.get("coral")
     maps = source.repo(MapNameRepo).as_list
     payload = {
@@ -70,6 +111,7 @@ def coral_reef_data(source: Source, version: str) -> DataPage:
              "bonusFrom": rules.bonus_from if rules else None}
             for _key, one in source.repo(DancingCoralUpgradeRepo).items()
         ],
+        "corals": _corals(source),
     }
     return DataPage(
         title="Module:CoralReef/data.json",

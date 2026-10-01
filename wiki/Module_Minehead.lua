@@ -6,7 +6,9 @@
 -- Research level each upgrade needs among them, live on Data:Minehead Notes
 -- (see Template:TableNote).
 --
--- p.upgrades  every upgrade: picture, name, most levels, effect, Research level
+-- p.upgrades   every upgrade: picture, name, most levels, effect, Research level
+-- p.opponents  every opponent in the fight order: picture, introduction, bonus,
+--              hit points, a new account's depth charges; under it, what lowers them
 
 local data = mw.loadJsonData('Module:Minehead/data.json')
 local T = require('Module:GameTable')
@@ -31,6 +33,45 @@ function p.upgrades(frame)
         columns = { { id = 'image', head = 'colspan="2" | Name' }, { id = 'name' },
             { id = 'max', head = 'Max Level' }, { id = 'effect', head = 'Description' },
             { id = 'research', head = 'Research Level Required' } }, rows = rows })
+end
+
+--- `a`, `a and b`, `a, b and c`.
+local function listed(items)
+    if #items <= 1 then return items[1] or '' end
+    local head = {}
+    for at = 1, #items - 1 do head[at] = items[at] end
+    return table.concat(head, ', ') .. ' and ' .. items[#items]
+end
+
+function p.opponents(frame)
+    local notes = T.notes('Data:Minehead Notes')
+    local rows = {}
+    for _, one in ipairs(data.opponents) do
+        -- Keyed by the place in the fight: two opponents are called Brainhead.
+        local note = notes.get('opponents', one.order) or {}
+        local image = (note.image and note.image ~= '') and note.image or ('minehead_' .. one.name .. '.png')
+        rows[#rows + 1] = { key = one.order, cells = {
+            image = '[[File:' .. image .. '|80px|link=]]',
+            intro = 'Your ' .. one.ordinal .. ' opponent ' .. one.title .. ' ' .. one.name,
+            -- { is the amount, } the amount as a multiplier.
+            bonus = T.text(one.bonus, { ['{'] = string.format('%.10g', one.amount),
+                ['}'] = string.format('%.10g', 1 + one.amount / 100) }),
+            hp = T.amount(one.hitPoints),
+            charges = T.amount(one.depthCharges),
+        } }
+    end
+    local out = T.draw(frame, { name = 'opponents', notes = notes, caption = frame.args.caption,
+        columns = { { id = 'image', head = 'Minehead' }, { id = 'intro', head = 'Introduction' },
+            { id = 'bonus', head = 'Bonus' }, { id = 'hp', head = 'Hp' },
+            { id = 'charges', head = 'Depth Charges' } }, rows = rows })
+    -- Copied out of the data with ipairs: `#` on mw.loadJsonData's tables is 0.
+    local lowers = {}
+    for _, one in ipairs(data.lowers) do lowers[#lowers + 1] = "''" .. one.name .. "'' (" .. one.system .. ')' end
+    if #lowers > 0 then
+        out = out .. '\n<small>Depth charges for a new account; ' .. listed(lowers) ..
+            ' each remove one.</small>'
+    end
+    return out
 end
 
 return p
