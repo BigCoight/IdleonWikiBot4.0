@@ -173,3 +173,37 @@ def test_last_words_nobody_speaks_are_refused() -> None:
     tree = parse(source)
     with pytest.raises(FactNotFound, match="speaks"):
         read_dialogue(tree.root_node, source)
+
+
+def test_a_list_a_captured_this_reads_is_spoken_by_that_call() -> None:
+    # King Doot's lines are said through `s`, a captured `this`; a list read
+    # only through `this` would leave all nineteen unpublished.
+    source = behaviour(
+        "SceneEvents_51",
+        "ma",
+        'init:function(){this._KingDootSays=[],this._KingDootSays.push("Huh??"),'
+        'this._KingDootSays.push("Ugh...")},'
+        'wake:function(){var s=this;k._customBlock_DialogueETC("King_Doot",""+h.string('
+        "s._KingDootSays[c.randomInt(0,0)]),4,2)}",
+    ).encode()
+    tree = parse(source)
+    found = read_dialogue(tree.root_node, source)
+    assert [one["text"] for one in found["lines"]] == ["Huh??", "Ugh..."]
+    assert {one["group"] for one in found["lines"]} == {"SceneEvents_51._KingDootSays"}
+
+
+def test_a_line_joined_round_a_term_is_kept_as_its_parts() -> None:
+    source = behaviour(
+        "ActorEvents_358",
+        "ma",
+        'press:function(){k._customBlock_DialogueETC("Mobile_Phone","Yo_"+h.string('
+        'a.engine.getGameAttribute("UserInfo")[0])+",_hi!",1,2)}',
+    ).encode()
+    tree = parse(source)
+    found = read_dialogue(tree.root_node, source)
+    assert found["spliced"] == [{
+        "speaker": "Mobile_Phone", "group": "ActorEvents_358.press",
+        "parts": ["Yo_", {"term": "UserInfo[0]"}, ",_hi!"],
+    }]
+    # Still counted as computed: its text is not a literal.
+    assert found["computed"] == [{"speaker": "Mobile_Phone", "group": "ActorEvents_358.press"}]

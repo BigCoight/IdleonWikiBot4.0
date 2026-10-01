@@ -1,4 +1,11 @@
-"""``Module:NPCDialogue/data.json``: every line an NPC says, in order."""
+"""``Module:NPCDialogue/data.json``: every line an NPC says, in order.
+
+Two sources: the NPC list (`NpcRepo`), and the lines the game's code hands its
+dialogue box (`DialogueLineRepo`) for every speaker the NPC list does not hold
+-- a boss, a sign, a scene. **A speaker is named as the game passes it to the
+dialogue box**, underscores made spaces (`King_Doot` is `King Doot`); a code
+line whose speaker shares a name with an NPC is that NPC's, after its own.
+"""
 
 from __future__ import annotations
 
@@ -13,6 +20,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     name_key,
 )
+from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 
 
@@ -36,7 +44,31 @@ def dialogue_rows(source: Source) -> list[dict[str, Any]]:
                     "quest": str(line.name),
                 }
             )
+    rows += _code_lines(source, rows)
     return rows
+
+
+def _code_lines(source: Source, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The code's lines for every speaker the NPC list does not hold, in its order."""
+    held = set(source.repo(NpcRepo).by_key)
+    after: dict[str, int] = {}
+    for one in rows:
+        after[one["npc"]] = max(after.get(one["npc"], 0), one["position"] + 1)
+    found: list[dict[str, Any]] = []
+    for line in source.repo(DialogueLineRepo).as_list:
+        if line.speaker in held:
+            continue
+        name = " ".join(line.speaker.replace("_", " ").split())
+        position = after.get(name, 0)
+        after[name] = position + 1
+        found.append({
+            "npc": name,
+            "npcKey": name_key(name),
+            "position": position,
+            "text": npc_module._said(str(line.text)),
+            "quest": "",
+        })
+    return found
 
 
 def dialogue_data(source: Source, version: str) -> DataPage:
