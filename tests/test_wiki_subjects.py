@@ -22,7 +22,11 @@ PACKAGE = "idleonwikibot.core.wiki"
 
 
 def _module(path: Path) -> str:
+    # A package's own builder (`subjects/royal_armory/__init__.py`) is named for
+    # the package, as its function's `__module__` is.
     parts = path.relative_to(WIKI).with_suffix("").parts
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
     return ".".join((PACKAGE, *parts))
 
 
