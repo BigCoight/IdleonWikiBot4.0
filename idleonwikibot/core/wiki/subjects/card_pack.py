@@ -104,6 +104,12 @@ def _amount_rule(one: RollOutcome) -> str:
     return f"{one.quantity if one.quantity is not None else 1:g}"
 
 
+def _set(cards: CardRepo, item: str) -> str:
+    """The card's set, as `CardRepo` names it (the card album's heading)."""
+    card = cards.by_key.get(item.removeprefix("Cards"))
+    return card.category if card is not None else ""
+
+
 def _given(cards: CardRepo, item: str, rules: dict[str, float], total: float) -> list[dict[str, Any]]:
     """Each amount the card's pull gives, with the share of its pulls that give it.
 
@@ -149,6 +155,7 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
                 if all(_holds(test, at) for test in one.states if PASS_TEST.search(test))]
         rows = [
             {"card": source.item_name(card), "item": card, "chance": chance.get(card, 0.0),
+             "set": _set(cards_held, card),
              "given": _given(cards_held, card, given[card], chance.get(card, 0.0))}
             for card in dict.fromkeys([c for one in here for c in _cards(one)])
             if chance.get(card, 0.0) > 0 and source.item_name(card) != card
@@ -171,6 +178,8 @@ def card_pack_data(source: Source, version: str) -> DataPage:
             packs.setdefault(box.box, ([], None))[0].append(box)
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        # The card album's sets, in its order.
+        "sets": list(dict.fromkeys(one.category for one in source.repo(CardRepo).as_list if one.category)),
         "packs": [
             {"pack": pack, "name": source.item_name(pack), "passes": passes,
              "rolls": _rolls(source, outcomes, passes)}

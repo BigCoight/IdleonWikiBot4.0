@@ -76,4 +76,92 @@ function p.odds(frame)
     return '\n' .. out
 end
 
+local function pack(id)
+    for _, one in ipairs(data.packs) do
+        if one.pack == id then return one end
+    end
+    error('Module:CardPack: no pack ' .. tostring(id))
+end
+
+local function packs(frame)
+    local out = {}
+    for id in mw.text.gsplit(frame.args.packs or '', ',', true) do
+        id = mw.text.trim(id)
+        if id ~= '' then out[#out + 1] = pack(id) end
+    end
+    return out
+end
+
+--- The pack's first roll, and its last where the last card is a roll of its own.
+local function first(one) return one.rolls[1] end
+local function last(one)
+    local found
+    for _, rolled in ipairs(one.rolls) do found = rolled end
+    return found
+end
+
+--- Each card set's share of a pack's first pulls, for a new account.
+--- packs=<pack ids, comma-separated, in the columns' order>, caption=
+function p.sets(frame)
+    local chosen = packs(frame)
+    local share = {}
+    for at, one in ipairs(chosen) do
+        share[at] = {}
+        for _, card in ipairs(first(one).cards) do
+            share[at][card.set] = (share[at][card.set] or 0) + card.chance
+        end
+    end
+    local columns = { { id = 'image', head = 'Img' }, { id = 'set', head = 'Card Set' } }
+    for at, one in ipairs(chosen) do columns[#columns + 1] = { id = 'pack' .. at, head = one.name } end
+    local rows = {}
+    for _, set in ipairs(data.sets) do
+        local cells, any = { image = '[[File:' .. set .. ' Cardset.png|alt=|frameless]]', set = set .. ' Cards' }, false
+        for at = 1, #chosen do
+            cells['pack' .. at] = T.chance(share[at][set])
+            if share[at][set] then any = true end
+        end
+        if any then rows[#rows + 1] = { key = set, cells = cells } end
+    end
+    return T.draw(frame, { name = 'sets', notes = T.notes('Data:Card Pack Notes'), class = 'wikitable',
+        caption = frame.args.caption, columns = columns, rows = rows })
+end
+
+--- Each boss card's share of a pack's boss pulls: its last roll where the last
+--- card is a roll of its own, else its first; the header gives how often a pull
+--- is a boss card at all. packs=, caption=
+function p.bosses(frame)
+    local chosen = packs(frame)
+    local share, order, seen, bosses = {}, {}, {}, {}
+    for at, one in ipairs(chosen) do
+        share[at] = {}
+        local total = 0
+        for _, card in ipairs(last(one).cards) do
+            if card.set == 'Bosses' then total = total + card.chance end
+        end
+        for _, card in ipairs(last(one).cards) do
+            if card.set == 'Bosses' and total > 0 then
+                share[at][card.card] = card.chance / total
+                if not seen[card.card] then seen[card.card] = true; order[#order + 1] = card.card end
+            end
+        end
+        bosses[at] = 0
+        for _, card in ipairs(first(one).cards) do
+            if card.set == 'Bosses' then bosses[at] = bosses[at] + card.chance end
+        end
+    end
+    local columns = { { id = 'card', head = 'Card' } }
+    for at, one in ipairs(chosen) do
+        columns[#columns + 1] = { id = 'pack' .. at, head = one.name ..
+            (bosses[at] > 0 and ('<br><small>a boss card: ' .. T.chance(bosses[at]) .. '</small>') or '') }
+    end
+    local rows = {}
+    for _, name in ipairs(order) do
+        local cells = { card = '{{ItemDisplay|' .. name .. '}}' }
+        for at = 1, #chosen do cells['pack' .. at] = T.chance(share[at][name]) end
+        rows[#rows + 1] = { key = name, cells = cells }
+    end
+    return T.draw(frame, { name = 'bosses', notes = T.notes('Data:Card Pack Notes'), class = 'wikitable',
+        caption = frame.args.caption, columns = columns, rows = rows })
+end
+
 return p

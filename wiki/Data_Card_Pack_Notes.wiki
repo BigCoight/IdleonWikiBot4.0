@@ -15,6 +15,8 @@ show your own text in. See [[Template:TableNote]] for the parameters.
 
 The tables and their columns:
 * <code>CardPack1:0</code> and the like: the pack's item id and the pass the table draws, from 0 (<code>CardPack3:3</code> is the Eternal pack's last card); row = the card's name; <code>note</code> fills the Notes column
+* <code>sets</code> (the Gem Shop's Card Pack Odds): row = the set's name; <code>set</code> replaces its label
+* <code>bosses</code> (the Gem Shop's Boss Card Odds): row = the card's name; <code>card</code> replaces its cell
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the table.
@@ -28,4 +30,8 @@ A line that matches no row, or a call missing its closing
 {{TableNote|CardPack4:0|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}
 {{TableNote|CardPack4:2|Vengeful Grandfrogger Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Vengeful Grandfrogger Card is not yet Silver Rank.}}
 {{TableNote|CardPack4:2|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}
+{{TableNote|sets|Yum Yum Desert|set=Yum Yum Desert Cards*}}
+{{TableNote|bosses|Radiant Amarok Card|card={{ItemDisplay|Radiant Amarok Card}}*}}
+{{TableNote|bosses|Gilded Efaunt Card|card={{ItemDisplay|Gilded Efaunt Card}}*}}
+{{TableNote|bosses|Blighted Chizoar Card|card={{ItemDisplay|Blighted Chizoar Card}}*}}
 |}
