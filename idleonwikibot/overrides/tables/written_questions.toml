@@ -521,3 +521,35 @@ known = """The reroll's costs are `RunCodeOfTypeXforThingY("ObolRerollCostFrag")
 `ceil(.8 * sellPrice)` fragments, and `("ObolRerollCostMoney")` coins. Combining
 two obols succeeds on `1 == randomInt(1, round(4 + ID))`."""
 underived = "neither cost's call site draws the stats, and nothing that names the reroll does"
+
+[[question]]
+about = "ArmoryUpg, RoyalG(\"OutpostPurifyBonus\")"
+ask = "Perfect Purification says Purified Maps get its bonus \"instead of the standard 2x bonus\": is the standard 2x or 3x?"
+known = """`OutpostPurifyBonus` returns `200 + ArmoryUpgBonus(1)`, and the Armory screen
+fills `$` with `1 + that / 100`: 3.01x at level 1, 6x at level 300. With the
+upgrade unbought the same formula gives 3x, not 2x."""
+underived = "the text and the formula disagree, and only the intent can say which is right"
+
+[[question]]
+about = "Breeding[1], PetStats"
+ask = "What lets a world's first mob be bred: a mob found in the world before it, a boss, or something else?"
+known = """Within a world each mob is bred once the one before it is found
+(`BaseBreedChance`: `s + 2 > Breeding[1][world]`). For each world's first mob
+no rule was located; the wiki lists Red Mushroom (World 2), Pincermin (World 3)
+and defeating the Massive Troll (World 4)."""
+underived = "no rule located that opens a world's first mob, so there is nothing to derive the question from"
+
+[[question]]
+about = "GamingPalette[7], GamingStatType(\"LVupChance\")"
+ask = "A Palette colour's level-up chance shrinks by its column-7 figure less 0.05 per level: is the 0.05 meant?"
+known = """`LVupChance` is `PaletteLuck / (GamingPalette[t][6] * max(1.2, GamingPalette[t][7] - .05) ** level)`,
+so a colour listed at 1.35 shrinks by 1.30 a level, and one at 1.25 by 1.20."""
+underived = "the code is unambiguous; whether the column or the subtraction is the intended figure is a question of intent"
+
+[[question]]
+about = "Dung_Rank, RANDOlist[24]"
+ask = "What is the highest Dungeon rank a player can reach?"
+known = """The bundle ships rank icons `Dung_Rank0` to `Dung_Rank90`, with 72 to 79 the
+same picture as 71. The name plate draws `min(75, rank)`, and `RANDOlist[24]`,
+which the name plate checks a rank against, lists 0 to 60."""
+underived = "no table of ranks or their requirements ships in the bundle, and the three limits disagree"
