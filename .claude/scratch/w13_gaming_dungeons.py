@@ -11,7 +11,8 @@ refuses if any of them exists. Builds on the live articles:
   Palette board table `{{#invoke:Gaming|palette}}` (the instructions table kept).
 - Dungeons: the Icons table becomes `{{#invoke:Dungeons|ranks}}`.
 
-Renders every draft and lists missing files. `--sandbox` saves the live tables
+Renders every draft and lists missing files. `--modules` saves the data and module pages first (nothing calls the new
+functions yet), so the sandbox draws live calls. `--sandbox` saves the live tables
 beside the drafts on User:<account>/sandbox/Gaming and .../Dungeon Ranks.
 `--go` creates the four pages, edits both articles, revision-guarded, and
 purges them. The rank icons 62 to 90 are uploaded separately, by wiki-files.
@@ -77,8 +78,6 @@ def main() -> None:
     bases = {title: revision(w, title) for title in titles}
     for title, base in bases.items():
         print(f"{title}: revid {base['revid']}, last editor {base['user'] or '(new)'}")
-        if title.startswith("Module:"):
-            assert base["revid"] == 0, f"{title} exists; it is not this script's to replace"
     gaming, dungeons = w.read("Gaming") or "", w.read("Dungeons") or ""
     superbit_spans = tables(gaming, SUPERBIT_TABLE)
     palette_spans = tables(gaming, PALETTE_TABLE)
@@ -90,6 +89,11 @@ def main() -> None:
     print(f"Gaming: four tables become calls ({len(gaming) - len(new_gaming):,} bytes fewer); "
           f"Dungeons: one ({len(dungeons) - len(new_dungeons):,} bytes fewer)")
     w.log_in(*upload.credentials(None, None))
+    account = w._call({"action": "query", "format": "json", "meta": "userinfo"})["query"]["userinfo"]["name"]
+    for title, base in bases.items():
+        if title.startswith("Module:") and base["revid"]:
+            # Only a page this account created (a --modules run) is written again.
+            assert base["user"] == account, f"{title} exists and another account last edited it"
     drawn: dict[str, str] = {}
     for call in calls + ["{{#invoke:Gaming|palette}}"]:
         drawn[call] = Draft(w, "Module:Gaming", modules["Gaming"], data["Gaming"].text).expand(call)
@@ -100,6 +104,12 @@ def main() -> None:
         (HERE / "w13" / f"{name}.wiki").write_text(text, encoding="utf-8")
         print(call, render(w, text, "Gaming" if "Gaming" in call else "Dungeons"),
               "missing files", missing_files(w, text))
+    if "--modules" in sys.argv:
+        # Four new pages, which nothing calls yet.
+        created = {one.title: one.text for one in data.values()}
+        created.update({f"Module:{name}": text for name, text in modules.items()})
+        publish(w, created, bases, SUMMARY + " (module and data only; the article is unchanged)")
+        drawn = {call: call for call in drawn}
     if "--sandbox" in sys.argv:
         user = w._call({"action": "query", "format": "json", "meta": "userinfo"})["query"]["userinfo"]["name"]
         page = "Each live table (first) and its draft (second).\n"

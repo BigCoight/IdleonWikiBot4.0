@@ -11,7 +11,8 @@ guards it against the live page (only `grid` is new). Builds on the live pages:
   now drawn from the game's code. Refuses if the span is not the table and
   those notes.
 
-Renders the draft, prints the diffs and counts. `--sandbox` saves the live
+Renders the draft, prints the diffs and counts. `--modules` saves the data and module pages first (nothing calls the new
+functions yet), so the sandbox draws live calls. `--sandbox` saves the live
 table beside the draft on User:<account>/sandbox/Research Grid. `--go`
 publishes, revision-guarded, and purges Research.
 """
@@ -46,8 +47,8 @@ def main() -> None:
     w = Wiki(DEFAULT_API)
     page = research_data(Source.for_version(Version("1.22", sections)), "1.22")
     live_data, new_data = json.loads(w.read(DATA) or "{}"), json.loads(page.text)
-    assert set(new_data) - set(live_data) == {"grid"}, set(new_data) ^ set(live_data)
-    for key in set(live_data) - {"_generated"}:
+    assert set(new_data) - set(live_data) <= {"grid"} and set(live_data) <= set(new_data),         set(new_data) ^ set(live_data)
+    for key in set(live_data) - {"_generated", "grid"}:
         assert live_data[key] == new_data[key], f"{key} differs"
     print(f"{DATA}: grid of {len(new_data['grid']['squares'])} squares; nothing else moves")
     bases = {title: revision(w, title) for title in (DATA, MODULE, ARTICLE)}
@@ -70,6 +71,9 @@ def main() -> None:
         MODULE: head[:at] + BLOCK.read_text(encoding="utf-8"),
         ARTICLE: live[ARTICLE][:start] + "{{#invoke:Research|grid}}" + live[ARTICLE][end:],
     }
+    # Once the module holds its new functions (a --modules run), it is kept as it is.
+    if "function p.grid(" in live[MODULE]:
+        new[MODULE] = live[MODULE]
     for title, text in new.items():
         diff(title, live[title], text)
     w.log_in(*upload.credentials(None, None))
@@ -77,6 +81,10 @@ def main() -> None:
     (HERE / "w13" / "research_grid.wiki").write_text(drawn, encoding="utf-8")
     print("{{#invoke:Research|grid}}", render(w, drawn, ARTICLE), "squares",
           drawn.count("Max LV"), "rows", drawn.count("\n|-"))
+    if "--modules" in sys.argv:
+        # The module gains p.grid, which nothing calls yet: the article is unchanged.
+        publish(w, {DATA: page.text, MODULE: new[MODULE]}, bases, SUMMARY + " (module and data only; the article is unchanged)")
+        drawn = "{{#invoke:Research|grid}}"
     if "--sandbox" in sys.argv:
         user = w._call({"action": "query", "format": "json", "meta": "userinfo"})["query"]["userinfo"]["name"]
         title = f"User:{user}/sandbox/Research Grid"

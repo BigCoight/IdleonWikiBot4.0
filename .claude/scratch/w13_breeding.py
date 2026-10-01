@@ -12,7 +12,8 @@ live pages:
 - Breeding: the Unlockable Mobs tabber becomes `{{#invoke:Breeding|mobs}}` and
   the Upgrade Tab table `{{#invoke:Breeding|upgrades}}`.
 
-Renders the drafts against the draft notes. `--sandbox` saves the live tables
+Renders the drafts against the draft notes. `--modules` saves the data and module pages first (nothing calls the new
+functions yet), so the sandbox draws live calls. `--sandbox` saves the live tables
 beside the drafts on User:<account>/sandbox/Breeding. `--go` publishes,
 revision-guarded, and purges Breeding.
 """
@@ -90,8 +91,8 @@ def main() -> None:
     w = Wiki(DEFAULT_API)
     page = breeding_data(Source.for_version(Version("1.22", sections)), "1.22")
     live_data, new_data = json.loads(w.read(DATA) or "{}"), json.loads(page.text)
-    assert set(new_data) - set(live_data) == {"mobs", "upgrades"}, set(new_data) ^ set(live_data)
-    for key in set(live_data) - {"_generated"}:
+    assert set(new_data) - set(live_data) <= {"mobs", "upgrades"} and set(live_data) <= set(new_data),         set(new_data) ^ set(live_data)
+    for key in set(live_data) - {"_generated", "mobs", "upgrades"}:
         assert live_data[key] == new_data[key], f"{key} differs"
     print(f"{DATA}: {len(new_data['mobs'])} mobs, {len(new_data['upgrades'])} upgrades; nothing else moves")
     bases = {title: revision(w, title) for title in (DATA, MODULE, NOTES, ARTICLE)}
@@ -112,6 +113,11 @@ def main() -> None:
     for name, (start, end) in sorted(spans.items(), key=lambda pair: -pair[1][0]):
         new_article = new_article[:start] + "{{#invoke:Breeding|" + name + "}}" + new_article[end:]
     new = {MODULE: head[:at] + BLOCK.read_text(encoding="utf-8"), NOTES: notes, ARTICLE: new_article}
+    # Once the module holds its new functions (a --modules run), it is kept as it is.
+    if "function p.mobs(" in live[MODULE]:
+        new[MODULE] = live[MODULE]
+    if "TableNote|mobs|" in live[NOTES]:
+        new[NOTES] = live[NOTES]
     diff(MODULE, live[MODULE], new[MODULE])
     diff(NOTES, live[NOTES], new[NOTES])
     print(f"{ARTICLE}: two tables become calls ({len(article) - len(new_article):,} bytes fewer)")
@@ -139,6 +145,11 @@ def main() -> None:
                          "titles": "|".join("File:" + one for one in missing[start:start + 50])})
         got.update({page_["title"]: "missing" in page_ for page_ in query["query"]["pages"].values()})
     print("files linked", len(missing), "missing", [title for title, gone in got.items() if gone])
+    if "--modules" in sys.argv:
+        # The module gains p.mobs and p.upgrades, and the notes the mobs notes,
+        # which nothing reads yet.
+        publish(w, {DATA: page.text, NOTES: new[NOTES], MODULE: new[MODULE]}, bases, SUMMARY + " (module and data only; the article is unchanged)")
+        drawn = {name: "{{#invoke:Breeding|" + name + "}}" for name in spans}
     if "--sandbox" in sys.argv:
         user = w._call({"action": "query", "format": "json", "meta": "userinfo"})["query"]["userinfo"]["name"]
         title = f"User:{user}/sandbox/Breeding"
