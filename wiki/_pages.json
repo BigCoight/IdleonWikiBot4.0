@@ -1046,5 +1046,13 @@
  {
   "file": "Template_SharedDropTable.wiki",
   "title": "Template:SharedDropTable"
+ },
+ {
+  "file": "Module_Dungeons.lua",
+  "title": "Module:Dungeons"
+ },
+ {
+  "file": "Module_Gaming.lua",
+  "title": "Module:Gaming"
  }
 ]

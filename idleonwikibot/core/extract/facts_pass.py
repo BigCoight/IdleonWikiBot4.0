@@ -58,6 +58,7 @@ from idleonwikibot.core.extract.msa_bonuses import MSA_BONUSES
 from idleonwikibot.core.extract.obol_rules import OBOL_RULES
 from idleonwikibot.core.extract.orion_fills import ORION_FILLS
 from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
+from idleonwikibot.core.extract.palette_rules import PALETTE_RULES
 from idleonwikibot.core.extract.pet_arena_rules import PET_ARENA_RULES
 from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
 from idleonwikibot.core.extract.recipe_rules import RECIPE_RULES
@@ -152,6 +153,7 @@ FACTS: tuple[Fact, ...] = (
     BREEDING_UPGRADES,
     GAMING_LAYOUT,
     DUNGEON_RANKS,
+    PALETTE_RULES,
 )
 
 
