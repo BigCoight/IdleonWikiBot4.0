@@ -94,3 +94,39 @@ bonuses are drawn from the formula (`level x value`, or
 **491. The Breeding Upgrade Tab's per-level formulas come from the code**
 (`PetUpgBONUS`), the Gilded Shells multiplier included; the editors' copy of
 it is dropped.
+
+## Rulings during the build, 2026-10-01
+
+**492. An empty Research Grid square is a dash**, not *Filler*.
+
+**493. The Ribbons table's eight columns share its width evenly**, centred,
+with a fixed table layout.
+
+**494. A module and its data page may go live ahead of the article.** A new
+function no article calls changes nothing a reader sees, so the module and
+`data.json` are saved first and the maintainer's sandbox draws the real
+`{{#invoke:...}}`; the article follows with its own go. The data guard still
+refuses any change to the keys existing tables read.
+
+## Measured while building
+
+**495. What the game says and the wiki said differently.**
+- Farming's seeds: every seed's base evolution chance is 0.3 (`SeedInfo[0][5]`
+  pushed once per seed); the published per-seed 0.12, 0.04 ... were wrong.
+- `Module:GameTable`'s chance wrote 15 decimals, so a chance under 1e-15 drew
+  `1 in INF` (203 late crops); it now writes every significant digit.
+- Ribbons reach rank 25 (`RibbonsMaxLV`), not 20.
+- The recipe rule is the game's: 198 of the 201 combinations on the old table
+  reproduce its fire and chance exactly; the other 3 differ where that table's
+  calculator left out the two rarest positions of a six-meal roll. Best combos
+  differ by tie-breaks and because the old table predates meals 67 to 73.
+- Breeding upgrade 0 gives 1% Breeding EXP per level (the old table said 2%).
+- The Palette's level-up chance shrinks by the table's scale less 0.05.
+- The Research Grid had 53 of 60 squares and no column F.
+- Perfect Purification's formula gives 3.01x at level 1 where its text says
+  the standard is 2x (asked of the developer).
+
+**496. Pictures.** Upgrade icons, the Rift Guy sticker and the meal icons are
+the wiki's own files (by SHA-1, or W6's meal notes). Dungeon ranks 72 to 79
+ship as rank 71's picture byte for byte; the wiki holds it once and the module
+draws `Dung_Rank71` for them.
