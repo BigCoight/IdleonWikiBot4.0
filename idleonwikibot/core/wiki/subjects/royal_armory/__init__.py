@@ -1,4 +1,4 @@
-"""``Module:RoyalArmory/data.json``: the Royal Armory's upgrades and their prices."""
+"""``Module:RoyalArmory/data.json``: the Royal Armory's upgrades, their prices and filled texts."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from fractions import Fraction
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.royal_armory.fills import Shelves, filled
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
@@ -17,7 +18,9 @@ from idleonwikibot.core.wiki.subjects.shared import (
     whole,
 )
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
+from idleonwikibot.models.world7.armory_fills import ArmoryFills
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
+from idleonwikibot.repos.world7.armory_fills_repo import ONLY, ArmoryFillsRepo
 
 #: The smallest max level the levelled-upgrade tables write for "no limit". The
 #: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
@@ -79,8 +82,15 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
 
     ``maxLevel`` is the game's own number, 999999 included; such a row has no
     ``costToMax``.
+
+    ``bonus`` is ``description`` with the game's marks filled, ``explain`` the
+    lines saying what a filled value follows, and ``units`` Kingdom
+    Sovereignty's recruits by level (see :mod:`.fills`). All three are absent
+    on a build extracted before the Armory's fills were read.
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
+    fills = source.repo(ArmoryFillsRepo).by_key.get(ONLY)
+    shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(upgrades):
         assert isinstance(one, ArmoryUpgrade)
@@ -104,12 +114,26 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
                 "maxLevel": most,
                 "firstCost": first,
                 "costToMax": total,
+                **_filled(fills, shelves, at),
             }
         )
     rows.sort(
         key=lambda row: (row["shelf"] is None, row["shelf"] or 0, row["row"])
     )
     return rows
+
+
+def _filled(fills: ArmoryFills | None, shelves: Shelves, row: int) -> dict[str, Any]:
+    """The row's filled text fields, leaving out what is empty."""
+    if fills is None:
+        return {}
+    got = filled(fills, shelves, row)
+    out: dict[str, Any] = {"bonus": got.bonus}
+    if got.explain:
+        out["explain"] = got.explain
+    if got.units:
+        out["units"] = got.units
+    return out
 
 
 def royal_armory_data(source: Source, version: str) -> DataPage:

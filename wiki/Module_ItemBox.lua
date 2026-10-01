@@ -373,7 +373,8 @@ function p.render(frame)
     local last = {}
     for _, one in ipairs(extra) do last[#last + 1] = one end
     for _, one in ipairs({
-        { 'Sell Price', price },
+        -- A card cannot be sold: its infobox has no Sell Price row.
+        { 'Sell Price', card and '' or price },
         { 'Type', blank(kind) and ''
             or kind_link(frame, kind) },
         -- `Rarity` is the word already -- Bronze, Granite, Molten -- not a

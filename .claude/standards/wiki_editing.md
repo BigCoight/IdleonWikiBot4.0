@@ -238,6 +238,30 @@ them.
   do). Otherwise call `require('Module:NumberFormater')` directly.
 - A row template wraps its cell: `{{#if:{{{Chance|}}}|{{Chancedisplay|{{{Chance}}}}}|&mdash;}}`.
 
+## Boards: `Module:GameTable`'s `p.cards`
+
+**A table whose layout is a game's board is drawn with `p.cards`**: Gaming's
+Superbits and Palette, and any grid where a square's position is part of what
+it means. A board keeps its shape on every screen.
+
+- **On a wide screen**, each card sits in its place on the board and holds its
+  full text.
+- **On a narrow screen (720 px wide or less)**, each card is a tile with a number
+  in the game's order. It links to its line in a key drawn below the board,
+  and that line's number links back. The key is hidden on a wide screen.
+- **Neither reflow nor sideways scrolling**: two cards to a row loses the
+  position, and a board that scrolls sideways shows a third of itself at a time.
+- **The call:** `T.cards(frame, { id = ..., columns = ..., cards = { { row, column, half, style, body }, ... } })`.
+  - `id` is unique on the page, and each key line's anchor is `id-<number>`.
+  - Each card spans two half-columns, so `half = true` sets a card half a card
+    to the right, for a row the game offsets.
+  - `style` is the card's own CSS, such as its colour, and the key line
+    repeats it.
+  - The cards are listed in the game's order, which numbers them.
+- **The CSS is `Template:GameTable/styles.css`** (TemplateStyles). Its closing
+  braces show in the render's `<style>` tag, so a render scan reports one `}}`
+  there. That one is not a leak.
+
 ## Files
 
 - **An upload is a wiki write**: planned and shown first, sent only with the

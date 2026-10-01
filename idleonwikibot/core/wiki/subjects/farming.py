@@ -1,11 +1,18 @@
-"""``Module:Farming/data.json``: Farming's seeds, land ranks and stickers.
+"""``Module:Farming/data.json``: Farming's seeds, crops, land ranks and stickers.
 
-- **Seeds** (`FarmingSeedRepo`): name, the crops each seed can grow (the first and
-  last crop id), the Farming level it needs and its base chance to evolve.
+- **Seeds** (`FarmingSeedRepo`, `FarmingCropRepo`): name, the crops each seed can
+  grow, the Farming level it needs and its first crop's chance to evolve. That
+  chance is the base every seed shares; ``SeedInfo`` column 5 of any seed but
+  the first is not what the game reads.
+- **Crops** (`FarmingCropRepo`): each crop by id, its seed and place in it, its
+  chance to evolve, its growing time in seconds and its EXP, all before
+  bonuses. The game names no crop.
 - **Land ranks** (`FarmingLandRankUpgradeRepo`): each upgrade, the rank it needs, its
   value and the game's text.
-- **Stickers** (`FarmingStickerRepo`): each sticker, the seed it comes from and the
-  game's text.
+- **Stickers** (`FarmingStickerRepo`): each sticker, the seed it comes from, the
+  game's text and its picture on the wiki.
+- **Event stickers** (`FarmingEventStickerRepo`): the event-shop upgrades the
+  Sticker Depot shows after them and counts in no total.
 """
 
 from __future__ import annotations
@@ -15,6 +22,8 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
+from idleonwikibot.repos.world6.farming_event_sticker_repo import FarmingEventStickerRepo
 from idleonwikibot.repos.world6.farming_land_rank_upgrade_repo import (
     FarmingLandRankUpgradeRepo,
 )
@@ -28,8 +37,15 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
+def picture(name: str) -> str:
+    """A sticker's picture on the wiki: its name, as the files are uploaded."""
+    return f"{name}.png"
+
+
 def farming_data(source: Source, version: str) -> DataPage:
-    """Farming's seeds, land ranks and stickers."""
+    """Farming's seeds, crops, land ranks and stickers."""
+    crops = source.repo(FarmingCropRepo).as_list
+    first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "seeds": [
@@ -38,9 +54,20 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "seed": one.seed_id,
                 "crops": one.crop_id_max - one.crop_id_min + 1,
                 "level": one.level_req,
-                "evolve": one.next_crop_chance,
+                "evolve": first.get(str(one.name), one.next_crop_chance),
             }
             for _key, one in source.repo(FarmingSeedRepo).items()
+        ],
+        "crops": [
+            {
+                "id": one.crop_id,
+                "seed": said(one.seed),
+                "place": one.place,
+                "evolve": one.evolve_chance,
+                "seconds": one.grow_seconds,
+                "exp": one.base_exp,
+            }
+            for one in crops
         ],
         "landRanks": [
             {
@@ -61,8 +88,17 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "seed": said(one.seed),
                 "perSticker": one.value_per_sticker,
                 "text": said(one.description),
+                "image": picture(said(one.name)),
             }
             for _key, one in source.repo(FarmingStickerRepo).items()
+        ],
+        "eventStickers": [
+            {
+                "name": said(one.name),
+                "text": said(one.description),
+                "image": picture(said(one.name)),
+            }
+            for one in source.repo(FarmingEventStickerRepo).as_list
         ],
     }
     return DataPage(

@@ -51,4 +51,11 @@ A line that matches no row, or a call missing its closing
 {{TableNote|territories|Green Eggs and BLAM|territory=Dharma Mesa}}
 {{TableNote|territories|The Doodling School|territory=Shallow Shoals}}
 {{TableNote|territories|The Koi Gee Biv Crew|territory=Murky Trenches}}
+{{TableNote|mobs|Green Mushroom|from=Initially Unlocked}}
+{{TableNote|mobs|Mr Pig|name=Piggo|normal=[[File:Piggo Walking.gif|48px]]|shiny=[[File:Piggo Shiny.gif|48px]]}}
+{{TableNote|mobs|Sandy Pot|from=Red Mushroom}}
+{{TableNote|mobs|Sheepie|from=Pincermin}}
+{{TableNote|mobs|Mechanical Mouse|name=Mecho Mouse|normal=[[File:Mecho Mouse Idle.gif|48px]]|shiny=[[File:Mecho Mouse Shiny.gif|48px]]}}
+{{TableNote|mobs|Purp Mushroom|from=Deafeating [[Massive Troll]]}}
+{{TableNote|mobs|Dog|normal=[[File:Dog Idle.gif|48px]]|shiny=<span class="shiny">[[File:Dog Idle.gif|48px]]</span>}}
 |}

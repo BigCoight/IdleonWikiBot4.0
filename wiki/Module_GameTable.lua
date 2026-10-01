@@ -25,10 +25,19 @@ end
 
 --- A probability (0 to 1) as {{Chancedisplay}} draws it: "1 in N", the
 --- percentage on hover. 0 or nil is a dash: the template writes 0 as "1 in INF".
---- Written out in full, since the template refuses exponent notation.
+--- Written out in full, since the template refuses exponent notation, and to
+--- every significant digit: a fixed count of decimals rounds a chance below
+--- 1e-15 (a late crop's evolution) to 0.
 function p.chance(value)
     if value == nil or value <= 0 then return '&mdash;' end
-    local text = string.format('%.15f', value):gsub('0+$', ''):gsub('%.$', '')
+    local lead, rest, exponent = string.format('%.14e', value):match('^(%d)%.(%d+)e([-+]%d+)$')
+    exponent = tonumber(exponent)
+    local text
+    if exponent >= 0 then
+        text = string.format('%.15f', value):gsub('0+$', ''):gsub('%.$', '')
+    else
+        text = ('0.' .. string.rep('0', -exponent - 1) .. lead .. rest):gsub('0+$', '')
+    end
     return '{{Chancedisplay|' .. text .. '}}'
 end
 
@@ -217,6 +226,40 @@ function p.draw(frame, spec)
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
     end
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+--- A game's board of cards, in the board's shape on every screen
+--- (Template:GameTable/styles.css). On a wide screen each card holds its full
+--- text; on a narrow one each is a numbered tile linking to its line in a key
+--- drawn below the board. Each card spans two of the board's half-columns, so a
+--- row the game draws half a card across sits half a column over. `spec` holds:
+---   id        the board's anchor, unique on the page; key lines are id-1, id-2..
+---   columns   the board's width in cards
+---   cards     a list of { row = 0.., column = 0.., half = true for a card
+---             set half a card to the right, style = the card's own CSS,
+---             body = its wikitext }, in the game's order, which numbers them
+function p.cards(frame, spec)
+    local board = {
+        '<div class="gt-cards" id="' .. spec.id .. '" style="grid-template-columns: repeat(' ..
+            tostring(spec.columns * 2) .. ', minmax(0, 1fr))">',
+    }
+    local key = { '<div class="gt-cards-key">' }
+    for number, card in ipairs(spec.cards) do
+        local anchor = spec.id .. '-' .. tostring(number)
+        local start = card.column * 2 + 1 + (card.half and 1 or 0)
+        local style = card.style or ''
+        board[#board + 1] = '<div class="gt-card" style="grid-row: ' .. tostring(card.row + 1) ..
+            '; grid-column: ' .. tostring(start) .. ' / span 2;' .. style .. '">' ..
+            '<div class="gt-card-number">[[#' .. anchor .. '|' .. tostring(number) .. ']]</div>' ..
+            '<div class="gt-card-text">\n' .. card.body .. '\n</div></div>'
+        key[#key + 1] = '<div class="gt-cards-line" id="' .. anchor .. '" style="' .. style .. '">' ..
+            '<div class="gt-cards-line-number">[[#' .. spec.id .. '|' .. tostring(number) .. ']]</div>' ..
+            '<div>\n' .. card.body .. '\n</div></div>'
+    end
+    board[#board + 1] = '</div>'
+    key[#key + 1] = '</div>'
+    return frame:preprocess(frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        '\n' .. table.concat(board, '\n') .. '\n' .. table.concat(key, '\n'))
 end
 
 return p

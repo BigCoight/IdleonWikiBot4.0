@@ -1,0 +1,84 @@
+"""Breeding's mobs and upgrades, Gaming's Superbits and Palette, and the Dungeon ranks, on build 1.22.
+
+The upgrade costs and Superbit costs are the live wiki tables' own figures,
+which the game's formulas reproduce.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.breeding_tables import mobs, upgrades
+from idleonwikibot.core.wiki.subjects.dungeons import dungeons_data
+from idleonwikibot.core.wiki.subjects.gaming import palette, superbit_text, superbits
+from idleonwikibot.repos.version import Version
+
+
+@pytest.fixture(scope="module")
+def source(extracted: Callable[..., Version]) -> Source:
+    return Source.for_version(extracted("1.22"))
+
+
+def test_a_worlds_mobs_unlock_one_after_another(source: Source) -> None:
+    found = mobs(source)
+    assert len(found) == 68
+    assert (found[0]["name"], found[0].get("from")) == ("Green Mushroom", None)
+    assert found[1]["from"] == "Green Mushroom"
+    worlds = [one["world"] for one in found]
+    assert worlds == sorted(worlds) and set(worlds) == {1, 2, 3, 4}
+
+
+def test_upgrades_open_and_cost_as_the_game_says(source: Source) -> None:
+    rows = {one["index"]: one for one in upgrades(source)}
+    # Slot n opens at 5n + 5 * max(0, n - 6): 30 for the seventh, 40 for the eighth.
+    assert [rows[at]["unlock"] for at in (1, 2, 7, 8, 12)] == [1, 5, 30, 40, 80]
+    assert round(rows[1]["dna"]) == 4636
+    assert rows[12]["mealCost"] == pytest.approx(4.59859e141, rel=1e-5)
+
+
+def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
+    rows = {one["index"]: one for one in upgrades(source)}
+    assert rows[6]["effect"] == "+{6 per level}% Mob Damage"
+    assert rows[11]["effect"] == "{ceil(12 × level^0.698)}% Chance"
+    egg = rows[5]
+    assert egg["atMax"] == 3.5
+    assert egg["achievement"]["name"] == "Gilded Shells"
+    assert egg["achievement"]["atMax"] == pytest.approx(3.85)
+
+
+def test_superbits_sit_in_pages_of_24_rows_of_6(source: Source) -> None:
+    found = superbits(source)
+    # 72 rows, the last three placeholders priced 2e150: 24, 24 and 21 drawn.
+    assert len(found) == 69
+    zero, twenty_fifth = found[0], found[24]
+    assert (zero["page"], zero["row"], zero["column"], zero["cost"]) == (0, 0, 0, 1e9)
+    assert (twenty_fifth["page"], twenty_fifth["row"], twenty_fifth["column"]) == (1, 0, 0)
+
+
+def test_a_superbits_running_total_is_cut() -> None:
+    assert superbit_text("x1.03₣ per Achievement you've unlocked (}).   Total bonus: x{₣") == \
+        "x1.03₣ per Achievement you've unlocked ."
+
+
+def test_palette_rows_alternate_seven_and_eight(source: Source) -> None:
+    found: list[dict[str, Any]] = palette(source)
+    assert len(found) == 37
+    by_row: dict[int, int] = {}
+    for one in found:
+        by_row[one["row"]] = by_row.get(one["row"], 0) + 1
+    assert [by_row[row] for row in sorted(by_row)][:4] == [7, 8, 7, 8]
+    neon = next(one for one in found if one["name"] == "Neon Tree")
+    assert neon["text"] == "+{80 × level ÷ (25 + level)}% Palette Luck"
+    # The game levels up by the table's 1.30 less 0.05, not by 1.30.
+    assert neon["levelUpScale"] == pytest.approx(1.25)
+
+
+def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
+    ranks = json.loads(dungeons_data(source, "1.22").text)["ranks"]
+    assert (len(ranks), ranks[0], ranks[-1]) == (90, {"rank": 1, "icon": "Dung_Rank1"},
+                                                 {"rank": 90, "icon": "Dung_Rank90"})

@@ -46,10 +46,12 @@ from idleonwikibot.core.wiki.subjects import (
     cooking,
     coral_reef,
     dungeon_items,
+    dungeons,
     enemy,
     equinox,
     farming,
     forging,
+    gaming,
     gemshop,
     grimoire,
     guilds,
@@ -182,6 +184,8 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     events_page.events_data,
     enemy.enemy_data,
     boss.boss_data,
+    gaming.gaming_data,
+    dungeons.dungeons_data,
 )
 
 

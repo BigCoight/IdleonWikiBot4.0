@@ -110,10 +110,17 @@ def _misc(value: float, text: str) -> str:
     **The text column alone says whether the slot is used.** Requiring *both*
     columns to be zero publishes ``miscUp2: "00"`` on 744 rows and
     ``miscUp1: "50"`` on one, all of them items with no such bonus at all.
+
+    **A text beginning ``_`` begins with a space.** The game writes the space
+    between the value and the words as a leading ``_`` (``_BASE_DAMAGE``),
+    and ``capwords`` strips leading whitespace, which glues the two into
+    ``250Base Damage``. A text beginning ``%`` has no such space: ``5% Money``.
     """
     if text == NO_BONUS:
         return ""
-    return f"{value:g}{string.capwords(text.replace('_', ' '))}"
+    words = text.replace("_", " ")
+    space = " " if words.startswith(" ") else ""
+    return f"{value:g}{space}{string.capwords(words)}"
 
 
 class DescriptionBlock(Model):
