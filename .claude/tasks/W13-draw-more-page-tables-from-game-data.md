@@ -204,3 +204,25 @@ function offline where reading is not enough.
   revision-guarded, with the maintainer's go.
 - **Acceptance:** a card page (`Frog Card`) renders with no Sell Price row; an
   ordinary item (`Copper Ore`) still shows its price; no render shows an error.
+
+## Part D: Gaming's Palette and Superbits as cards, readable on a phone (added 2026-10-01)
+
+> Some tables are absolutely unreadable on mobile, how can we fix this?
+
+- **The fault:** Gaming's "The Palette" lays 15 colours out as table columns, 8
+  to a row at `width:100%`. At a phone's 375px each column is about 45px and
+  words break letter by letter. Its cells also show the game's raw
+  placeholders (`{1 + 0.25 per level }x`, `+{3 × level ÷ (25 + level)}%`)
+  where a value belongs.
+- **The change:** the Palette and the three Superbits tables are drawn as
+  cards in a wrapping flex layout, each card at least about 150px wide: two
+  to a row on a phone, as many as fit on a desktop, the colours and design
+  kept. The per-level values are filled in, through `{{Numdisplay}}`.
+- **Where it lives:** a card helper in `Module:GameTable` (for example
+  `p.cards`), its CSS in a TemplateStyles page (`sanitized-css`, emitted with
+  `frame:extensionTag('templatestyles', '', { src = ... })`), so other card
+  tables can use it. **W19** adds the scroll wrapper for wide tables to the
+  same module and sweeps the published tables; W13 owns the card helper.
+- **Acceptance:** the Palette and Superbits render at 375px with no word broken
+  mid-word and no raw `{` placeholder, checked in the browser pane at phone
+  width, and look as before on a desktop.
