@@ -909,8 +909,26 @@ a different Stencyl exporter.)*
 - The extractor reads part of a `Z.js`: 129 sections (April 2021) and 186
   (January 2023) against 1.00's 297. The custom lists come through
   (`ItemToCraftNAME`, `CardStuff`, `RANDOlist`); the script definitions do not
-  (`scripts.ItemDefinitions`, `MonsterDrops`). Those captures keep their bundle
-  and pak and carry what extracts; reading the old exporter is its own brief.
+  (`scripts.ItemDefinitions`, `MonsterDrops`).
+
+**The older exporter is read beside the new one, and an `N.js` is untouched.**
+*(The maintainer: "build the extractor for Z, it cannot interfere with the N
+extractor".)*
+- A `Z.js` guards every map write with Haxe's `__map_reserved`, an empty object
+  renamed per build: `null != d.k ? m.setReserved("k", v) : m.h.k = v`. The
+  object is found by that shape (`extract/old_exporter.py`) and bound to one
+  whose every member is null, so the guard takes the plain write. Found by
+  shape rather than by file name: the archive keeps the bundle's bytes, not
+  what the asar called it.
+- An `N.js` has no guard, binds nothing, and reads exactly as before: 1.22
+  extracted with old and new code is byte-identical, 316 files.
+- Measured: January 2023 extracts 224 sections (185 before), April 2021 157
+  (128); both carry `scripts.ItemDefinitions` and `MonsterDrops`.
+- **The sweep exports tolerantly.** `export_all(tolerant=True)` records a
+  repository that raises and goes on; every other export still raises. January
+  2023 exports 195 repositories (0 failed), April 2021 139 (2 failed:
+  `RandoListRepo` lacks `vip_membership_star_talent`). `ItemRepo` is absent on
+  both: its dependencies read `MapMainNPC` (2023) and `DungMobs` (2021).
 
 **A sweep counts a manifest as held when either the register or the version
 table records it.** Measured: the table records 49 manifests, `index.json` 28 --
