@@ -21,6 +21,16 @@ from __future__ import annotations
 from typing import Any
 
 
+class MapReserved:
+    """Haxe's `__map_reserved`: an empty object every key of which is absent.
+
+    Bound only for a bundle from the older exporter -- see
+    :mod:`extract.old_exporter`. Any member read is `null`.
+    """
+
+    __slots__ = ()
+
+
 class HaxeMap:
     """A Haxe ``StringMap``: an object whose entries live on a ``.h`` dict."""
 
