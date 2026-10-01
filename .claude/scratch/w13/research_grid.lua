@@ -17,7 +17,7 @@ end
 -- The Research Grid laid out as the game lays it out: square n sits in column
 -- n % width (A, B, ...) and row n // width. Only the columns and rows holding a
 -- named square are drawn. A row is numbered from the grid's bottom row up, as
--- the page has numbered them; an empty square is Filler. `{5 per level}` is the
+-- the page has numbered them; an empty square is a dash. `{5 per level}` is the
 -- square's level times 5, before the shapes and companions that multiply it.
 function p.grid(frame)
     local grid = data.grid
@@ -39,7 +39,7 @@ function p.grid(frame)
         out[#out + 1] = "| '''" .. tostring(grid.rows - row) .. "'''"
         for column = left, right do
             local one = by[row * grid.width + column]
-            out[#out + 1] = '| ' .. (one and square(one) or "''Filler''")
+            out[#out + 1] = '| ' .. (one and square(one) or '&mdash;')
         end
     end
     out[#out + 1] = '|}'
