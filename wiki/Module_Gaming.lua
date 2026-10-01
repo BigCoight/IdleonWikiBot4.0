@@ -52,7 +52,9 @@ function p.superbits(frame)
                 cells[#cells + 1] = lead .. "'''" .. title(one.name) .. "''' ''<br/>" .. said(one.text) ..
                     "''||" .. cost(one.cost)
             else
-                cells[#cells + 1] = lead .. '||'
+                -- An empty slot still holds a space: an attribute followed directly by
+                -- the next cell's || is read as the cell's text.
+                cells[#cells + 1] = lead .. '&nbsp;||&nbsp;'
             end
         end
         out[#out + 1] = '|' .. table.concat(cells, '||')
