@@ -102,7 +102,8 @@ def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list
     row: dict[str, Any] = {
         "index": effect.index, "name": name, "sprite": f"PetUpg{effect.index - 1}" if effect.index else None,
         "description": said(one.description), "unlock": effect.unlock_level, "max": most,
-        "effect": said(one.boost_effect).replace("}", bonus_text(effect)) if str(one.boost_effect) != "_" else "",
+        # The game writes `_` for an upgrade with no effect line (No Upgrade Selected).
+        "effect": said(one.boost_effect).strip().replace("}", bonus_text(effect)),
         "atMax": bonus_at(effect, most),
         "dna": total_cost(float(one.base_mat_cost), float(one.cost_mat_scale), most),
     }
