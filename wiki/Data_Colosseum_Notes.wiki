@@ -25,5 +25,4 @@ A line that matches no row, or a call missing its closing
 {{TableNote|chests|ChestA|name=Bronze Chest}}
 {{TableNote|chests|ChestB|name=Silver Chest}}
 {{TableNote|chests|ChestC|name=Gold Chest|mark=*}}
-{{TableNote|enemies|Skeleton Rune|shown=Skeleton Rune}}
 |}
