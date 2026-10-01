@@ -18,6 +18,10 @@ each shared table it rolls expanded in place under a separator. Replaces
 ! Parameter !! Notes
 |-
 | <code>enemy</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>.
+|-
+| <code>id</code> || The monster's id instead, for a monster with no article of its own: a boss's Chaotic and third difficulties (<code>wolfB</code>). [[Template:BossDropTable]] passes it.
+|-
+| <code>rolls</code> || How many times a kill rolls the list; above 1 the caption says so. A boss kill rolls its list three times.
 |}
 
 === What each row says ===

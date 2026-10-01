@@ -521,3 +521,35 @@ known = """The reroll's costs are `RunCodeOfTypeXforThingY("ObolRerollCostFrag")
 `ceil(.8 * sellPrice)` fragments, and `("ObolRerollCostMoney")` coins. Combining
 two obols succeeds on `1 == randomInt(1, round(4 + ID))`."""
 underived = "neither cost's call site draws the stats, and nothing that names the reroll does"
+
+[[question]]
+about = "BossInfo, BossDetails"
+ask = "Should the Emperor's fight take its defence and its EXP from Kattlekruk's entry, BossInfo[4], at whichever difficulty was last chosen at Kattlekruk's door?"
+known = """The Emperor's scene sets the hit parts' `Defence` to `BossInfo[4][2]`, and
+its kill gives `BossDetails[4][2][BossInfo[4][0]]` EXP: Kattlekruk's 2500, 5 or
+25 defence and 20000000, 700000000 or 2000000000 EXP. `BossDetails[5]`, the
+Emperor's own entry, is read by no fight scene. `MonsterDefinitions` gives
+`Boss6A` 600 defence and 12000 EXP, which no fight reads either."""
+underived = "a scene reading another boss's slot is legal code; whether it is meant is a design question the bundle cannot settle"
+
+[[question]]
+about = "BossDetails, BossDmgValuesZ"
+ask = "Why do the Massive Troll, Kattlekruk and Emperor fights load Chizoar's damage list, BossDetails[2][4 + difficulty], and are their own damage lists in BossDetails entries 3 to 5 meant for later use?"
+known = """Each of the three scenes sets `BossDmgValuesZ` to
+`BossDetails[2][4 + BossInfo[2][0]]`. Their hits come from elsewhere: the
+Troll's end the minigame round, Kattlekruk's come from its Biggole Mole minions
+(25000), and the Emperor's take a tenth of the player's maximum HP. Entries 3 to
+5 hold damage lists nothing reads, the last two copies of Efaunt's, and Amarok's
+entry holds three further lists, `180, 400, 200, 150, 250, 500, 330`, that no code
+indexes."""
+underived = "the lists are unread, so nothing in the bundle says what they were for"
+
+[[question]]
+about = "Crystal6, EmperorBon"
+ask = "Are the item name Gem_to_W7 (Crystal6, which the Emperor's kill adds to its drops) and the two Emperor showdown rewards +{%_something_World_7ish final?"
+known = """The Emperor's kill handler splices `Crystal6`, quantity 1, into the drop
+list, as Chizoar's, the Troll's and Kattlekruk's add Galaxial Amethyst, Magma
+Geode and Spirit Diamond. `EmperorBon[0]` entries 9 and 10 both read
+`+{%_something_World_7ish`, value 5, and are awarded at showdowns 36 and 40 of
+each 48."""
+underived = "the names read as placeholders, and whether they are is not in the bundle"

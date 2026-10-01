@@ -1,0 +1,22 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from [[Module:Bosses/data.json]], which IdleonWikiBot writes from the game's own files. '''This template and [[Module:Bosses]] are presentation and are safe to edit''' — the bot never writes them.
+}}
+
+A world boss's spawns: how many spawn once the days waited reach each count,
+up to the most the game allows. The days are the game's own counter, which
+rises on days a character logs in.
+
+=== Usage ===
+<pre>{{BossSpawnTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>boss</code> || The world boss, by its name. Defaults to <code>{{PAGENAME}}</code>.
+|}
+</noinclude><includeonly>{{#invoke:Bosses|spawns}}</includeonly>

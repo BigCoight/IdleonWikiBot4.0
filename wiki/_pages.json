@@ -1046,5 +1046,29 @@
  {
   "file": "Template_SharedDropTable.wiki",
   "title": "Template:SharedDropTable"
+ },
+ {
+  "file": "Module_Bosses.lua",
+  "title": "Module:Bosses"
+ },
+ {
+  "file": "Template_BossInfobox.wiki",
+  "title": "Template:BossInfobox"
+ },
+ {
+  "file": "Template_BossDropTable.wiki",
+  "title": "Template:BossDropTable"
+ },
+ {
+  "file": "Template_BossSpawnTable.wiki",
+  "title": "Template:BossSpawnTable"
+ },
+ {
+  "file": "Template_EmperorShowdowns.wiki",
+  "title": "Template:EmperorShowdowns"
+ },
+ {
+  "file": "Data_Boss_Notes.wiki",
+  "title": "Data:Boss Notes"
  }
 ]
