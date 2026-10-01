@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from idleonwikibot.core.store.sweep import (
+    RENUMBERED,
     Published,
     SweepReport,
     Swept,
@@ -57,25 +58,20 @@ class TestReadingTheList:
             return
         text = path.read_text(encoding="utf-8")
         dates = sum(
-            1
-            for line in text.splitlines()
-            if line[:1].isdigit() and "UTC" in line
+            1 for line in text.splitlines() if line[:1].isdigit() and "UTC" in line
         )
         assert len(parse_list(text)) == dates
 
 
 class TestWhatARunFetches:
-    def test_it_goes_newest_first_so_it_can_find_the_edge(self) -> None:
+    def test_it_goes_newest_first(self) -> None:
         # Not the naming order. Naming is a separate pass that sorts by
-        # publication date, and that is what frees the fetch to run backwards --
-        # which it has to, because where the sweep should stop is a fact about
-        # the oldest build that still states a version.
+        # publication date, which frees the fetch to run backwards.
         rows = [at(2026, 8, 25, "c"), at(2025, 1, 1, "a"), at(2026, 1, 1, "b")]
         assert [one.gid for one in plan(rows, now=NOW)] == ["c", "b", "a"]
 
     def test_nothing_is_ruled_out_by_date_unless_asked(self) -> None:
-        # A sweep goes as far back as the version banner exists. A date is a
-        # guess about where the banner starts; the banner is not.
+        # A sweep takes every manifest the list holds.
         old, recent = at(2021, 4, 2, "old"), at(2026, 6, 22, "recent")
         assert len(plan([old, recent], now=NOW)) == 2
 
@@ -169,23 +165,55 @@ class TestNamingHappensOnTheWholeRun:
         assert assign_labels([Swept("g1", "aa" * 32, "1.20")])[0].after_gap is False
 
 
-class TestTheEdgeOfTheBanner:
-    def test_the_edge_is_reported_as_a_finding_not_a_failure(self) -> None:
-        # It is what the backwards walk was looking for. The run did not break;
-        # it reached the era before the game stated its own version.
-        report = SweepReport(edge="9126688935474949980")
-        assert "9126688935474949980" in report.render()
-        assert "states no version" in report.render()
+class TestSeriesAndDates:
+    def test_an_old_series_build_takes_the_prefix(self) -> None:
+        # October 2023's `8ad50093590d` states `1.91`, and the new series has
+        # its own 1.x since 6 November 2025.
+        old = Swept(
+            "4008059973151103983", "8a" * 32, "1.91", datetime(2023, 10, 21, tzinfo=UTC)
+        )
+        assert assign_labels([old])[0].label == "O1.91"
 
-    def test_the_edge_build_is_not_among_the_fetched(self) -> None:
-        # A build whose `RANDOlist` carries nothing has nothing to be named
-        # by, so it is passed over.
-        report = SweepReport(edge="g9")
-        assert report.fetched == []
+    def test_the_old_2_x_series_takes_it_too(self) -> None:
+        old = Swept(
+            "4343855851225792230", "1a" * 32, "2.41", datetime(2025, 7, 6, tzinfo=UTC)
+        )
+        assert assign_labels([old])[0].label == "O2.41"
 
-    def test_a_run_that_never_reached_an_edge_says_nothing_about_one(self) -> None:
-        report = SweepReport(fetched=[Swept("g", "aa" * 32, "1.20")])
-        assert "states no version" not in report.render()
+    def test_the_first_renumbered_build_is_new_series(self) -> None:
+        first = Swept("4140020007360806173", "0d" * 32, "1.00", RENUMBERED)
+        assert assign_labels([first])[0].label == "1.00"
+
+    def test_a_silent_build_is_named_by_its_date(self) -> None:
+        # April 2021's `113d25085e4c` states nothing in `RANDOlist`.
+        named = assign_labels(
+            [
+                Swept(
+                    "4098331884424432140",
+                    "11" * 32,
+                    None,
+                    datetime(2021, 4, 2, 16, 56, tzinfo=UTC),
+                ),
+                Swept("g2", "22" * 32, None, datetime(2021, 4, 2, 20, 0, tzinfo=UTC)),
+                Swept(
+                    "4676034847122054638",
+                    "33" * 32,
+                    None,
+                    datetime(2021, 4, 4, 4, 12, tzinfo=UTC),
+                ),
+            ]
+        )
+        assert [one.label for one in named] == ["2021-04-02", "2021-04-02a", "2021-04-04"]
+
+    def test_a_label_held_outside_the_run_is_not_reused(self) -> None:
+        # The 3.0 codefiles' `O2.28` has no manifest, so the run cannot rename
+        # it; a Steam build stating 2.28 counts on from it.
+        old = Swept("g", "cf" * 32, "2.28", datetime(2024, 1, 1, tzinfo=UTC))
+        assert assign_labels([old], taken=("O2.28",))[0].label == "O2.28a"
+
+    def test_the_report_has_no_edge(self) -> None:
+        # The run walks the whole list; a silent build is captured and named.
+        assert "states no version" not in SweepReport().render()
 
 
 class TestTheReport:
@@ -204,9 +232,7 @@ class TestOneBadBuildDoesNotEndTheRun:
         # The bundle and the pak cannot be derived again; the repositories can,
         # once whatever choked on an old build is fixed. So the run keeps the
         # build and says what it is missing.
-        report = SweepReport(
-            fetched=[Swept("g1", "aa" * 32, "1.04")], incomplete=["g1"]
-        )
+        report = SweepReport(fetched=[Swept("g1", "aa" * 32, "1.04")], incomplete=["g1"])
         assert "kept incomplete  : 1" in report.render()
         assert "rebuilt without fetching anything again" in report.render()
 

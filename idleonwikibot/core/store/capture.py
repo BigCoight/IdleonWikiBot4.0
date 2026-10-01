@@ -44,6 +44,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import digest_of
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.event_shop import edition_of_sections, write_edition
+from idleonwikibot.core.store.labels import OLD_SERIES
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.stated_version import SECTION, agrees_with, stated_version
 
@@ -196,7 +197,11 @@ def check_stated_version(
     # An unlabelled capture has nothing to contradict. The stated version is
     # still read and reported, because for a build stored by hash it is the
     # evidence that decides what to relabel it to.
-    if label is None or stated is None or agrees_with(label, stated):
+    # `O1.91` names an old-series build stating `1.91`; the prefix is the
+    # series, not a disagreement.
+    if label is None or stated is None:
+        return stated
+    if agrees_with(label.removeprefix(OLD_SERIES), stated):
         return stated
     raise CaptureError(
         f"{label} does not match the version this build states about itself.\n"
@@ -333,8 +338,10 @@ def _entry(
         captured=datetime.now().isoformat(" ", "seconds"),
         directory=directory_name,
         label=label,
-        steam_build=build_id,
-        manifest=manifest_id,
+        # A re-capture given neither keeps what the register already records:
+        # they say where the bytes came from, and a re-derivation does not know.
+        steam_build=build_id or (existing.steam_build if existing else None),
+        manifest=manifest_id or (existing.manifest if existing else None),
         stated=stated,
         format_version=format_version(),
         renderer_version=renderer_version(),

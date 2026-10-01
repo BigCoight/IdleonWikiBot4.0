@@ -23,6 +23,14 @@ with no view of what came before; a complete ordered sweep knows better, and
 letting it win is the only way the scheme stays consistent. Rows for hashes the
 sweep never sees are left alone.
 
+## What a build is called
+
+A build stating a version takes it: `1.20`, then `1.20a`. One published before
+the renumbering takes it with an `O`, `O1.91`, because the new series restarted
+at `1.00` and would otherwise share its names. One stating nothing takes its
+publication date, `2021-04-02`, and a second that day `2021-04-02a`. See
+:mod:`store.labels`.
+
 ## Gaps
 
 A pruned manifest breaks the counting: the build after it takes the missing
@@ -37,14 +45,16 @@ import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
-from idleonwikibot.core.store.labels import next_label
+from idleonwikibot.core.store.labels import OLD_SERIES, next_label
 
 #: An optional bound on how far back a sweep goes, in years. `None` -- the
-#: default -- means the run is bounded by the data instead: it walks back until
-#: it reaches a build whose `RANDOlist` states no version, and stops there.
-#: A date is a guess about where the version banner starts; the banner itself is
-#: not.
+#: default -- is every manifest the list holds.
 SWEEP_YEARS: int | None = None
+
+#: When the first build of the renumbered series was published: `1.00`,
+#: manifest `4140020007360806173`. Every build published before it belongs to
+#: the old series and is named with :data:`OLD_SERIES`.
+RENUMBERED = datetime(2025, 11, 6, 18, 1, 35, tzinfo=UTC)
 
 #: One row of the hand-transcribed manifest list: a date, a time, an id, and
 #: optionally the word `beta`. SteamDB serves 403 to a fetch, so the list is a
@@ -98,10 +108,9 @@ def plan(
     """What a sweep should fetch, **newest first**.
 
     Newest first is the fetch order, not the naming order. Naming is a separate
-    pass that sorts by publication date (:func:`assign_labels`), which is what
-    frees this to run backwards -- and it has to run backwards, because where
-    the sweep should stop is a fact about the oldest build that still states a
-    version, and the only way to learn it is to walk back until one does not.
+    pass that sorts by publication date (:func:`assign_labels`). Newest first
+    puts the builds most likely to be pruned next -- the oldest -- last, and a
+    run stopped early has still taken the newest.
 
     Args:
         published: Every manifest the list knows about.
@@ -138,10 +147,27 @@ class Swept:
     sha256: str
     #: What its own data says its release is, or None when it says nothing.
     stated: str | None
+    #: When Valve published it, from the manifest list. None for a build the
+    #: list does not hold, which then cannot be named by date or by series.
+    when: datetime | None = None
 
     @property
     def short(self) -> str:
         return self.sha256[:12]
+
+    @property
+    def release(self) -> str | None:
+        """The release this build counts within, before any letter.
+
+        The stated version, prefixed :data:`OLD_SERIES` when it was published
+        before :data:`RENUMBERED`; the UTC publication date when it states
+        nothing. None only for a silent build the list has no date for.
+        """
+        if self.stated is None:
+            return None if self.when is None else self.when.date().isoformat()
+        if self.when is not None and self.when < RENUMBERED:
+            return f"{OLD_SERIES}{self.stated}"
+        return self.stated
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,8 +175,8 @@ class Named:
     """One build with the name the run's order gives it."""
 
     build: Swept
-    #: None when the build states no version: there is no release to count
-    #: within, so the hash is the only honest name.
+    #: None when the build states no version and the list has no date for it:
+    #: there is nothing to count within, so the hash is the only honest name.
     label: str | None
     #: Assigned after a manifest the run could not fetch, so the letter may be
     #: the missing build's. Recorded rather than hidden, because the name is
@@ -158,7 +184,9 @@ class Named:
     after_gap: bool = False
 
 
-def assign_labels(builds: list[Swept], gaps: int = 0) -> list[Named]:
+def assign_labels(
+    builds: list[Swept], gaps: int = 0, taken: tuple[str, ...] = ()
+) -> list[Named]:
     """Name every build of a completed run, in the order they were published.
 
     Takes the whole run rather than one build because that is the scope a label
@@ -171,11 +199,15 @@ def assign_labels(builds: list[Swept], gaps: int = 0) -> list[Named]:
             :attr:`SweepReport.gaps`. Every name is marked doubtful when there
             was one, since a gap anywhere shifts every letter after it and the
             run does not know where it fell relative to each release.
+        taken: Labels held by builds outside the run, which the run must not
+            reuse: the table's rows for captures with no manifest, such as
+            `O2.28` from the 3.0 codefiles.
     """
-    held: list[str] = []
+    held: list[str] = list(taken)
     named = []
     for build in builds:
-        label = None if build.stated is None else next_label(held, build.stated)
+        release = build.release
+        label = None if release is None else next_label(held, release)
         if label is not None:
             held.append(label)
         named.append(Named(build=build, label=label, after_gap=bool(gaps)))
@@ -196,11 +228,6 @@ class SweepReport:
     #: bundle and the pak are held, which is the part that cannot be derived
     #: again -- the rest can be, once whatever choked on an old build is fixed.
     incomplete: list[str] = field(default_factory=list)
-    #: The manifest the run stopped at: the first build, walking backwards,
-    #: whose `RANDOlist` states no version. Not a failure -- it is the edge the
-    #: run was looking for, and it is not captured, because a build that cannot
-    #: say what it is has nothing to be named by.
-    edge: str | None = None
     #: Manifest ids skipped because the archive already held them.
     skipped: int = 0
 
@@ -218,12 +245,6 @@ class SweepReport:
                 "Captured without repositories or rules. The bundle and pak are",
                 "held, so these can be rebuilt without fetching anything again:",
                 *(f"    {gid}" for gid in self.incomplete),
-            ]
-        if self.edge is not None:
-            lines += [
-                "",
-                f"Stopped at {self.edge}: it states no version, and everything",
-                "older than it is older than the version banner. Not captured.",
             ]
         if self.gaps:
             lines += [
