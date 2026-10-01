@@ -38,16 +38,17 @@ Sets the page's search thumbnail and summary through WikiSEO: that
 		<default>[[File:{{#ifexist:File:{{{Name|{{PAGENAME}}}}}.gif|{{{Name|{{PAGENAME}}}}}|{{{Name|{{PAGENAME}}}}} (NPC)}}.gif]]</default>
 	</image>
 	<header>Information</header>
-	<data source="World">
+	<data>
 		<label>World</label>
-		<format>{{#if:{{{World|}}}|[[Worlds#World {{#switch:{{{World}}}|Blunder Hills=1|Yum-Yum Desert=2|Frostbite Tundra=3|Hyperion Nebula=4|Smolderin' Plateau=5|Spirited Valley=6|Shimmerfin Deep=7|#default=?}} - {{{World}}}{{!}}{{{World}}}]]}}</format>
+		<default>{{#invoke:NPC|world|{{{Name|{{PAGENAME}}}}}|World|{{{World|}}}}}</default>
 	</data>
-	<data source="MapLocation">
+	<data>
 		<label>Area</label>
-		<format>{{#if:{{{MapLocation|}}}|{{Area|{{{MapLocation}}}}}}}</format>
+		<default>{{#invoke:NPC|area|{{{Name|{{PAGENAME}}}}}|MapLocation|{{{MapLocation|}}}}}</default>
 	</data>
-	<data source="NPCType">
+	<data>
 		<label>Type</label>
+		<default>{{#invoke:NPC|kind|{{{Name|{{PAGENAME}}}}}|NPCType|{{{NPCType|}}}}}</default>
 	</data>
 	<data source="QuestCount">
 		<label>Total Quests</label>
@@ -72,5 +73,5 @@ Sets the page's search thumbnail and summary through WikiSEO: that
 	</data>
 </infobox>{{#seo:
 |image={{#ifexist:File:{{{Name|{{PAGENAME}}}}}.gif|{{{Name|{{PAGENAME}}}}}|{{{Name|{{PAGENAME}}}}} (NPC)}}.gif
-|description=Location: {{{MapLocation|}}}&#10;Number of Quests: {{{QuestCount|0}}}
+|description=Location: {{#invoke:NPC|plain|{{{Name|{{PAGENAME}}}}}|MapLocation|{{{MapLocation|}}}}}&#10;Number of Quests: {{{QuestCount|0}}}
 }}{{#ifeq:{{NAMESPACE}}||[[Category:NPC]]}}</includeonly>
