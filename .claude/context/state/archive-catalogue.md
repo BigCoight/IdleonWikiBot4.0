@@ -43,5 +43,6 @@ bundle). `archive/index.json` records a manifest for 49 of its 53; `1.20c`,
 | January 2023 | `Z.js` | 224 | 195 | 140 | 0 |
 | April 2021 | `Z.js` | 157 | 139 | 194 | 2 |
 
-`ItemRepo` builds back to `O2.34`; on the `Z.js` builds its dependencies read
-`MapMainNPC` (2023) and `DungMobs` (2021), which those builds lack.
+`ItemRepo` builds on every build: 1,770 items in January 2023, 930 in April
+2021. The captures in `archive-old/` were exported before that change and do not
+carry it until re-captured from their archived bundles.

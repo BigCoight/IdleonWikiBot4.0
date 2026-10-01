@@ -45,6 +45,7 @@ from idleonwikibot.core.store.recover import (
 )
 from idleonwikibot.core.store.stated_version import SECTION, stated_version
 from idleonwikibot.core.store.sweep import (
+    RENUMBERED,
     SWEEP_YEARS,
     Published,
     SweepReport,
@@ -55,6 +56,7 @@ from idleonwikibot.core.store.sweep import (
     plan_renames,
 )
 from idleonwikibot.core.store.versions import VersionLabel, VersionTable
+from idleonwikibot.paths import OLD_ARCHIVE_ROOT
 from idleonwikibot.repos.version import Version
 
 #: The hand-transcribed manifest list. SteamDB serves 403 to a fetch and a
@@ -117,6 +119,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "pass on its own, for when a run was interrupted after capturing.",
     )
     sweep.add_argument(
+        "--old-archive-root",
+        type=Path,
+        default=OLD_ARCHIVE_ROOT,
+        help="Where a build published before the renumbering of 6 November 2025 "
+        "is filed: a local copy, never committed. Every other build goes to "
+        "--archive-root. A manifest either one holds is not fetched again.",
+    )
+    sweep.add_argument(
         "--version-table",
         type=Path,
         help="The label table to name the run in. Defaults to the archive's own: "
@@ -135,12 +145,13 @@ def run(args: argparse.Namespace) -> int:
         args.archive_root,
         None if args.version_table is None else VersionTable(args.version_table),
     )
+    old = Archive(args.old_archive_root)
     if args.names_only:
-        return _name(archive, args, gaps=0)
+        return _name_both(archive, old, args, gaps=0)
 
     if not args.list.is_file():
         return fail(f"no manifest list at {args.list}")
-    held = frozenset(_manifests(archive).values())
+    held = frozenset({*_manifests(archive).values(), *_manifests(old).values()})
     wanted = plan(
         parse_list(args.list.read_text(encoding="utf-8")),
         years=args.years,
@@ -151,7 +162,7 @@ def run(args: argparse.Namespace) -> int:
         wanted = wanted[: args.limit]
     if not wanted:
         print("Nothing to fetch: the archive already holds every manifest in range.")
-        return _name(archive, args, gaps=0)
+        return _name_both(archive, old, args, gaps=0)
 
     print(f"{len(wanted)} manifest(s) in range, newest first.")
     print(f"  {wanted[0].when.date()} back to {wanted[-1].when.date()}")
@@ -182,12 +193,37 @@ def run(args: argparse.Namespace) -> int:
     report = SweepReport(skipped=len(held))
     for position, published in enumerate(wanted, start=1):
         print()
-        print(f"[{position}/{len(wanted)}] {published.when:%Y-%m-%d %H:%M}  {published.gid}")
-        _one(archive, args, steamcmd, username, published, report)
+        print(
+            f"[{position}/{len(wanted)}] {published.when:%Y-%m-%d %H:%M}  {published.gid}"
+        )
+        _one(
+            filed_in(published, archive, old), args, steamcmd, username, published, report
+        )
 
     print()
     print(report.render())
-    return _name(archive, args, gaps=len(report.gaps))
+    return _name_both(archive, old, args, gaps=len(report.gaps))
+
+
+def filed_in(published: Published, archive: Archive, old: Archive) -> Archive:
+    """Where a build is captured: `old` if published before the renumbering."""
+    return old if published.when < RENUMBERED else archive
+
+
+def _name_both(
+    archive: Archive, old: Archive, args: argparse.Namespace, gaps: int
+) -> int:
+    """Name each archive in its own table.
+
+    Nothing is counted across them: an old-series release carries an `O` and a
+    silent build a date, so no label of one can be a letter of the other's.
+    """
+    for one in (old, archive):
+        if one.entries():
+            print()
+            print(f"In {one.root}:")
+            _name(one, args, gaps)
+    return 0
 
 
 def _one(

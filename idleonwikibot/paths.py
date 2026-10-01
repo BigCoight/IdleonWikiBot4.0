@@ -63,6 +63,11 @@ RUN_LOG = GENERATED_ROOT / "runs.jsonl"
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"
 
+#: Builds published before the renumbering of 6 November 2025: the maintainer's
+#: local copy, gitignored and read by no test. An archive of its own, with its
+#: own index and label table beside it.
+OLD_ARCHIVE_ROOT = REPO_ROOT / "archive-old"
+
 #: What the game's server said, dated, and the host's ``firebase.js`` that
 #: reads it. A sibling of :data:`ARCHIVE_ROOT` and not a child: it is game
 #: information that cannot be read again once the server has moved on, but it is

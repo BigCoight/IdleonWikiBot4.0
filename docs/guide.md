@@ -527,8 +527,9 @@ version takes its publication date: `2021-04-02`, then `2021-04-02a`.
   are in different checkouts.
 
 Builds before 1.00 are a local copy in `archive-old/`, which git ignores and no
-test reads; it keeps its own `index.json` and `versions.toml`. Sweep them with
-`--archive-root archive-old`.
+test reads; it keeps its own `index.json` and `versions.toml`. The sweep files a
+build there when it was published before 6 November 2025, and skips a manifest
+either archive holds.
 
 ```bash
 python -m idleonwikibot sweep --dry-run

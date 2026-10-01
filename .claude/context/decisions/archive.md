@@ -940,6 +940,19 @@ change".)*
 - No archive test reads `archive-old/`; the tests that iterate captures read
   `archive/`.
 - Measured: `archive/` 3.1 GB, 53 captures; `archive-old/` 6.8 GB, 167.
+- **The sweep files each build itself**, by publication date against
+  `RENUMBERED`: before it into `--old-archive-root` (default `archive-old/`),
+  otherwise into `--archive-root`. A manifest either archive holds is not
+  fetched again, and each archive is named in its own table. Measured: a dry
+  run against both finds 3 to fetch -- the 2 Steam refuses and the 4 April 2021
+  duplicate, whose bundle is recorded under 2 April's manifest.
+
+**An item is built without the side tables its build predates.** *(The
+maintainer: "Try both".)* `ItemSourceRepo`'s NPC quests, weekly boss, Flurbo and
+skull shops, `SpecificItemRepo`'s card drop chances and keychain bonuses,
+`ItemRepo`'s Slab order and `MapRepo`'s scenes are optional dependencies.
+Measured: `ItemRepo` builds 1,770 items on January 2023 and 930 on April 2021,
+where it was absent; 1.21 exports identically to `main`.
 
 **A sweep counts a manifest as held when either the register or the version
 table records it.** Measured: the table records 49 manifests, `index.json` 28 --

@@ -294,3 +294,17 @@ class TestNamingTheGeneratedTree:
         plan = plan_renames({"scratch": "ab" * 32}, {"39" * 32: "1.20"})
         assert plan.unknown == ("scratch",)
         assert plan.moves == ()
+
+
+class TestWhereABuildIsFiled:
+    def test_a_build_before_the_renumbering_goes_to_the_old_archive(
+        self, tmp_path: Path
+    ) -> None:
+        from idleonwikibot.core.cli.sweep import filed_in
+        from idleonwikibot.core.store.archive import Archive
+
+        archive, old = Archive(tmp_path / "archive"), Archive(tmp_path / "archive-old")
+        before = Published(datetime(2025, 7, 6, 16, 1, tzinfo=UTC), "4343855851225792230")
+        first = Published(RENUMBERED, "4140020007360806173")
+        assert filed_in(before, archive, old) is old
+        assert filed_in(first, archive, old) is archive

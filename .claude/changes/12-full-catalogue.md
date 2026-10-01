@@ -22,6 +22,13 @@ renderer: false
   `Repo | None` dependency is optional; `ItemRepo`'s set membership is.
   `export_all(tolerant=True)`, used only by `sweep`, records a repository that
   raises and goes on.
+- **Items build on builds older than their side tables.** The NPC quests,
+  weekly boss, Flurbo and skull shops, card drop chances, keychain bonuses,
+  Slab order and map scenes are optional dependencies: `ItemRepo` builds 1,770
+  items on January 2023 and 930 on April 2021, where it was absent.
+- **`sweep` files a build before 1.00 in `archive-old/`** (`--old-archive-root`)
+  and every other in `archive/`, skips a manifest either holds, and names each
+  in its own table.
 - **A recipe that is its own ingredient ends `AnvilRecipeRepo._totals`.** The
   6 July 2025 build's `FillerMaterial` hung `export`.
 - **`sweep` always archives the bundle**, pak or no pak; `--version-table`
