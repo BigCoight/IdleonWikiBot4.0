@@ -1054,5 +1054,9 @@
  {
   "file": "Module_Gaming.lua",
   "title": "Module:Gaming"
+ },
+ {
+  "file": "Template_GameTable_cards.css",
+  "title": "Template:GameTable/cards.css"
  }
 ]

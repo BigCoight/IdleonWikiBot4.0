@@ -1,0 +1,42 @@
+/* Cards drawn by Module:GameTable's p.cards: a game's board on a wide screen,
+   two to a row on a narrow one. A card's place on the board is set on the card
+   itself (grid-row, grid-column); on a narrow screen it is dropped and the
+   cards follow one another in the game's order, each showing its place. */
+
+.gt-cards {
+	display: grid;
+	gap: 4px;
+	margin: 0.5em 0;
+}
+
+.gt-card {
+	min-width: 0;
+	padding: 6px 8px;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-radius: 6px;
+	text-align: center;
+	overflow-wrap: break-word;
+	word-break: normal;
+	hyphens: manual;
+}
+
+.gt-card-place {
+	display: none;
+	font-size: 85%;
+	opacity: 0.75;
+}
+
+@media screen and (max-width: 720px) {
+	.gt-cards {
+		grid-template-columns: repeat(2, minmax(150px, 1fr)) !important;
+	}
+
+	.gt-card {
+		grid-row: auto !important;
+		grid-column: auto !important;
+	}
+
+	.gt-card-place {
+		display: block;
+	}
+}
