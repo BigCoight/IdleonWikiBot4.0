@@ -147,6 +147,24 @@ class TestRecipes:
         assert repo.contains("A")
         assert any("Recipe loop" in warning for warning in version.warnings)
 
+    def test_a_self_made_ingredient_ends_the_totals(self, build: BuildVersion) -> None:
+        # The 6 July 2025 build lists `FillerMaterial` as an ingredient of
+        # itself. A recipe that uses it is not on the loop, so only a stop on
+        # each part's own ancestry ends the totals.
+        version = build(
+            ItemToCraftNAME=[["FillerMaterial", "Helmet"]],
+            ItemToCraftCostTYPE=[
+                [[["FillerMaterial", "1"], ["Copper", "2"]], [["FillerMaterial", "3"]]]
+            ],
+            ItemToCraftEXP=[[["1", "1"], ["1", "1"]]],
+            **{"scripts__ItemDefinitions": {}},
+        )
+        helmet = AnvilRecipeRepo.load(version).require("Helmet")
+        assert helmet.detailed_recipe is not None
+        assert sorted(
+            (c.item, c.quantity) for c in helmet.detailed_recipe.totals
+        ) == [("Copper", 6), ("FillerMaterial", 3)]
+
 
 class TestCardDropChance:
     def make(self, build: BuildVersion, **extra: object) -> Version:

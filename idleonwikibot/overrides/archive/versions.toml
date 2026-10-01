@@ -22,17 +22,17 @@
 
 [[version]]
 sha256 = "cf2cc5b44c78215ab406120882e1e5c6bf0f06d7efe11b48e9b97c57e2c27c55"
-label = "2.28"
+label = "O2.28"
 steam_build = false
 
 [[version]]
 sha256 = "daa8ac92be7d2f3c19cdc345f669a981bf7343d9cf8a5950a5cffd74c536e6ca"
-label = "2.32"
+label = "O2.32"
 steam_build = false
 
 [[version]]
 sha256 = "489aa2330cbd608645f5722a728a41c5fc63dbfa948d01b82b82ff11f48f91dd"
-label = "2.35"
+label = "O2.35"
 steam_build = false
 
 [[version]]

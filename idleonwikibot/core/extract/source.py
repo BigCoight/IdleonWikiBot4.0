@@ -35,6 +35,11 @@ APP_ID = "1476970"
 #: Where the game bundle lives inside app.asar.
 BUNDLE_PATH = ("distBuild", "static", "game", "N.js")
 
+#: Every name the bundle has shipped under, newest first. Builds up to 2023
+#: ship `Z.js` beside nothing else: January 2023's asar holds `Z.js` and
+#: October 2023's `N.js`.
+BUNDLE_PATHS = (BUNDLE_PATH, ("distBuild", "static", "game", "Z.js"))
+
 _STEAM_FALLBACKS = (
     r"C:\Program Files (x86)\Steam",
     r"C:\Program Files\Steam",
@@ -223,8 +228,9 @@ def load_bundle(
         GameNotFound: If neither a bundle nor an install could be found.
     """
     if bundle is not None:
-        inside = _bundle_inside(bundle)
-        if inside is not None:
+        found = _bundle_inside(bundle)
+        if found is not None:
+            inside, where = found
             # An `app.asar` handed over as the bundle. Read what is in it rather
             # than the container: hashing the container produces a sha256 that
             # is not the build's identity, and since the identity is what the
@@ -233,7 +239,7 @@ def load_bundle(
             # reported as unrecorded when it is already held.
             return BundleSource(
                 data=inside,
-                origin=f"{bundle}!/{'/'.join(BUNDLE_PATH)}",
+                origin=f"{bundle}!/{'/'.join(where)}",
                 sha256=_digest(inside),
             )
         data = bundle.read_bytes()
@@ -249,17 +255,18 @@ def load_bundle(
     if not install.asar.is_file():
         raise GameNotFound(f"No app.asar at {install.asar}")
 
-    data = AsarArchive(install.asar).read(*BUNDLE_PATH)
+    data, where = _read_bundle(AsarArchive(install.asar), install.asar)
     return BundleSource(
         data=data,
-        origin=f"{install.asar}!/{'/'.join(BUNDLE_PATH)}",
+        origin=f"{install.asar}!/{'/'.join(where)}",
         sha256=_digest(data),
         build_id=install.build_id,
     )
 
 
-def _bundle_inside(path: Path) -> bytes | None:
-    """``N.js`` out of an asar, or None when this file is not one.
+def _bundle_inside(path: Path) -> tuple[bytes, tuple[str, ...]] | None:
+    """The bundle out of an asar, and where it was, or None when this file is
+    not an asar.
 
     Recognised by shape rather than by suffix. A file named `app.asar` that is
     really a bundle should still be read as one, and a bundle someone renamed
@@ -277,9 +284,26 @@ def _bundle_inside(path: Path) -> bytes | None:
     if not 0 < json_length < 100_000_000 or json_length > path.stat().st_size:
         return None
     try:
-        return AsarArchive(path).read(*BUNDLE_PATH)
-    except (KeyError, UnicodeDecodeError, json.JSONDecodeError, struct.error):
+        archive = AsarArchive(path)
+    except (UnicodeDecodeError, json.JSONDecodeError, struct.error):
         return None
+    return _read_bundle(archive, path)
+
+
+def _read_bundle(archive: AsarArchive, path: Path) -> tuple[bytes, tuple[str, ...]]:
+    """The first of :data:`BUNDLE_PATHS` the asar holds, and which it was.
+
+    Raises:
+        GameNotFound: If it holds none of them. Reading the asar itself as the
+            bundle instead would file a container's hash as a build.
+    """
+    for where in BUNDLE_PATHS:
+        try:
+            return archive.read(*where), where
+        except KeyError:
+            continue
+    names = " or ".join(where[-1] for where in BUNDLE_PATHS)
+    raise GameNotFound(f"{path} is an asar holding no {names}")
 
 
 def _digest(data: bytes) -> str:

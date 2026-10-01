@@ -40,16 +40,21 @@ def capture() -> tuple[Catalogue, Pak, dict[str, object]]:
     declarations, and every check here wants the same answer.
     """
     archive = Archive()
-    for entry in reversed(list(archive.entries())):
+    # Build order, not capture order: the sweep captured 2021's builds last.
+    for entry in reversed(archive.in_build_order()):
         try:
             source = archive.read_bundle(entry.sha256)
-            pak = Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
+            pak = Pak(
+                data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label
+            )
         except (MissingArtefact, OSError):
             continue
         assets = read_manifest(source)
         if not pak.matches(assets):
             continue
-        catalogue = read_catalogue(resource_table(assets, pak), read_typedefs(parse(source)))
+        catalogue = read_catalogue(
+            resource_table(assets, pak), read_typedefs(parse(source))
+        )
         by_stem = {
             one.id.rsplit("/", 1)[-1].rsplit(".", 1)[0]: one
             for one in assets
@@ -76,7 +81,9 @@ class TestAnAnimationIsTiedToItsFileByItsOwnId:
                     continue
                 size = png_dimensions(unpack(pak.read(asset)))  # type: ignore[arg-type]
                 if size != (one.width, one.height):
-                    wrong.append((sprite.id, one.id, one.name, size, (one.width, one.height)))
+                    wrong.append(
+                        (sprite.id, one.id, one.name, size, (one.width, one.height))
+                    )
         assert not wrong, (
             f"{len(wrong)} animations name a file that is not the size the record "
             f"gives them, so the id does not name that file: {wrong[:5]}"

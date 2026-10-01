@@ -22,9 +22,10 @@ from idleonwikibot.core.extract.locate import (
     find_module_aliases,
     find_module_constants,
 )
+from idleonwikibot.core.extract.old_exporter import find_map_reserved
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.shims import registry_collectors
-from idleonwikibot.core.extract.values import to_json
+from idleonwikibot.core.extract.values import MapReserved, to_json
 
 # Sections whose body is a single `make` function registering many definitions.
 # Addressed by script name because the minifier renames the module alias each build.
@@ -40,6 +41,9 @@ class Extractor:
         self.aliases = find_module_aliases(tree)
         self._constant_nodes = find_module_constants(tree)
         self._constant_cache: dict[str, dict[str, Any]] = {}
+        #: `__map_reserved`'s name in a bundle from the older exporter; None
+        #: for an `N.js`, whose scope then holds nothing extra.
+        self.map_reserved = find_map_reserved(tree)
 
     def module_of(self, definition: Definition) -> str | None:
         return self.aliases.get(definition.owner)
@@ -60,7 +64,10 @@ class Extractor:
                 except (ExtractionError, ValueError, TypeError, KeyError, IndexError):
                     continue
             self._constant_cache[owner] = resolved
-        return {owner: dict(self._constant_cache[owner])}
+        scope: dict[str, Any] = {owner: dict(self._constant_cache[owner])}
+        if self.map_reserved is not None and self.map_reserved != owner:
+            scope[self.map_reserved] = MapReserved()
+        return scope
 
     def evaluate(self, definition: Definition) -> Any:
         """Evaluate one definition, returning its data.

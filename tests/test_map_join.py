@@ -132,5 +132,7 @@ def test_the_tables_it_joins_are_still_published_themselves() -> None:
     from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
     from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 
-    joined = MapRepo.dependencies().values()
-    assert {MapNameRepo, MapPortalRepo, MapSceneRepo} <= set(joined)
+    # The scene join is optional: a build older than `MapMainNPC` has maps and
+    # no scenes.
+    joined = {*MapRepo.dependencies().values(), *MapRepo.optional_dependencies().values()}
+    assert {MapNameRepo, MapPortalRepo, MapSceneRepo} <= joined

@@ -13,9 +13,14 @@ grows every time the developer ships.
 cached locally and by nearly two hours on the other, so the offset is not fixed
 and one cannot be derived from the other. Where they are both available the
 *order* agrees. Use these dates for the sweep, since publication order is what
-the labelling scheme counts.
+the labelling scheme counts. They are also the names of builds that state no
+version (`2021-04-02`), and they place a build before or after the renumbering
+of 6 November 2025, which decides whether it takes the `O` (`O1.91`).
 
 A row marked `beta` was published to a beta branch rather than the default one.
+Betas are not swept.
+
+What the archive holds of each manifest is in `docs/steam-catalogue.md`.
 
 ## What a manifest id is for
 

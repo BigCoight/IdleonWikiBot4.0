@@ -833,6 +833,133 @@ export rather than an artefact of its own.**
 - Measured, 1.20d against 1.21: **1 of 161 maps changed** -- `uAquaaTown` gained
   `NPCs 18` -- and the difference pane counts 7,050 pixels.
 
+## The full catalogue (Task 12)
+
+*Unnumbered: other workers were live when these were taken. Taken with the
+maintainer, 2026-10-01.*
+
+**The sweep walks the whole list and no longer stops at a silent build.**
+*(Overturns "the window is the version banner" and closed item 37 / 71's
+"old bundles should not be archived": the maintainer asked for every build
+Steam still serves.)*
+- Measured on three probe fetches: April 2021 (`113d25085e4c`) and January 2023
+  (`71b1ec87fe57`) state no version in `RANDOlist`; October 2023
+  (`8ad50093590d`) states `1.91`; July 2025 (`1a45d0b87905`) states `2.41`.
+
+**Builds published before the renumbering take an `O` prefix: `O1.91`, `O2.41`.**
+- The whole old series, 1.x and 2.x alike, rather than only the numbers that
+  clash today. One rule, and the new series reaches 2.x eventually.
+- The boundary is the first new-series build: manifest `4140020007360806173`,
+  published 6 November 2025 18:01:35 UTC. Anything published earlier is old.
+- The three rows from the 3.0 codefiles become `O2.28`, `O2.32`, `O2.35`.
+- `O1.91` agrees with a stated `1.91`; the prefix is not a disagreement.
+
+**A build that states no version is named by its publication date: `2021-04-02`,
+then `2021-04-02a`, `2021-04-02b` for later builds the same day.**
+- The date is SteamDB's UTC publish date from `docs/steam-manifests.md`, the same
+  date that orders the run. The letters are the release letters, reused.
+- Measured: the April 2021 build's patch notes end at `V1.13` and the January 2023
+  build's at `V1.70`. Patch notes list major updates only, so they were not
+  used as a version.
+
+**Every pak and every bundle is kept.**
+- The archive is the only copy. Measured: the 53 paks hold 34 distinct files,
+  and LFS stores identical content once; the April 2021 and January 2023 builds
+  have no pak at all; the 53 capture directories pack to 474 MB of git.
+
+**Betas are out.** Not fetched; the verdict record lists them as betas.
+
+**The manifest list stays the 28 August paste.** 1.21 and 1.22 are held by
+Steam build id; a later paste adds rows at the top and a rerun skips what is held.
+
+**A recipe that is its own ingredient ends the expansion, in `_totals` as in
+`_expand`.** *(Outside the brief's files; the maintainer approved it in Task 12.)*
+- The July 2025 build lists `FillerMaterial` as an ingredient of
+  `FillerMaterial`. `_totals` checked only the top recipe's chain, so the queue
+  grew without end: `export` never returned, and the 28 August sweep was
+  stopped inside it -- before `capture` and before the depot was removed. That is
+  why `1a45d0b87905` was extracted and never archived.
+
+**The version table is re-ordered by publication date after a sweep names its
+run.** `versions.toml`'s file order is the build order `in_build_order` reads,
+and `assign` appends. A row the run did not name keeps its place after the row
+it followed; rows before every named row stay first.
+
+**Export tolerates a build older than its data.** *(The maintainer, 2026-10-01.)*
+- A repository is absent when a section it reads, **or one a required dependency
+  reads**, is missing; export records which section and goes on. Before this, a
+  repository whose own sections existed raised through its dependency and ended
+  the whole export: 2.36 (`6872332a1a15`) has no `EquipmentSets`, and
+  `ItemRepo` depends on set membership.
+- A dependency annotated `SomeRepo | None` is **optional**: built when its
+  sections exist, `None` when not. `ItemRepo`'s set membership is optional, so
+  an item exists before sets do.
+- Measured on `6872332a1a15`: 275 repositories built, 60 absent (`Spelunky` 18,
+  `Research` 11, `SpelunkUpg` 3, `EquipmentSets` 2, ...), `ItemRepo` built.
+- The sweep was stopped after its 17th build and restarted on this code; the 8
+  captures it took without repositories are rebuilt from their archived bundles.
+
+**The bundle is `N.js` or `Z.js`.** *(The maintainer: "Old builds are Z.js", from
+a different Stencyl exporter.)*
+- Measured: the April 2021 and January 2023 asars hold only `Z.js`; October 2023
+  holds `N.js`. The lookup tries `N.js` then `Z.js`, and an asar holding neither
+  is refused. It used to be hashed whole as the bundle, which is what the
+  question round's probe did to those two builds; read properly they are
+  `5ed9f38993a6` and `155b0924eed0`, and still state no version.
+- The extractor reads part of a `Z.js`: 129 sections (April 2021) and 186
+  (January 2023) against 1.00's 297. The custom lists come through
+  (`ItemToCraftNAME`, `CardStuff`, `RANDOlist`); the script definitions do not
+  (`scripts.ItemDefinitions`, `MonsterDrops`).
+
+**The older exporter is read beside the new one, and an `N.js` is untouched.**
+*(The maintainer: "build the extractor for Z, it cannot interfere with the N
+extractor".)*
+- A `Z.js` guards every map write with Haxe's `__map_reserved`, an empty object
+  renamed per build: `null != d.k ? m.setReserved("k", v) : m.h.k = v`. The
+  object is found by that shape (`extract/old_exporter.py`) and bound to one
+  whose every member is null, so the guard takes the plain write. Found by
+  shape rather than by file name: the archive keeps the bundle's bytes, not
+  what the asar called it.
+- An `N.js` has no guard, binds nothing, and reads exactly as before: 1.22
+  extracted with old and new code is byte-identical, 316 files.
+- Measured: January 2023 extracts 224 sections (185 before), April 2021 157
+  (128); both carry `scripts.ItemDefinitions` and `MonsterDrops`.
+- **The sweep exports tolerantly.** `export_all(tolerant=True)` records a
+  repository that raises and goes on; every other export still raises. January
+  2023 exports 195 repositories (0 failed), April 2021 139 (2 failed:
+  `RandoListRepo` lacks `vip_membership_star_talent`). `ItemRepo` is absent on
+  both: its dependencies read `MapMainNPC` (2023) and `DungMobs` (2021).
+
+**Builds before 1.00 are a local copy, never committed and never tested.**
+*(The maintainer, 2026-10-02: "I don't think we should commit files pre 1.00,
+this is just for my local copy"; a test over them "will take forever and never
+change".)*
+- They live in `archive-old/`, gitignored, an archive of their own: its
+  `index.json` and `versions.toml` sit beside it, which `Archive` already gives
+  any root other than the default. `archive/` keeps the 53 new-series captures.
+- No archive test reads `archive-old/`; the tests that iterate captures read
+  `archive/`.
+- Measured: `archive/` 3.1 GB, 53 captures; `archive-old/` 6.8 GB, 167.
+- **The sweep files each build itself**, by publication date against
+  `RENUMBERED`: before it into `--old-archive-root` (default `archive-old/`),
+  otherwise into `--archive-root`. A manifest either archive holds is not
+  fetched again, and each archive is named in its own table. Measured: a dry
+  run against both finds 3 to fetch -- the 2 Steam refuses and the 4 April 2021
+  duplicate, whose bundle is recorded under 2 April's manifest.
+
+**An item is built without the side tables its build predates.** *(The
+maintainer: "Try both".)* `ItemSourceRepo`'s NPC quests, weekly boss, Flurbo and
+skull shops, `SpecificItemRepo`'s card drop chances and keychain bonuses,
+`ItemRepo`'s Slab order and `MapRepo`'s scenes are optional dependencies.
+Measured: `ItemRepo` builds 1,770 items on January 2023 and 930 on April 2021,
+where it was absent; 1.21 exports identically to `main`.
+
+**A sweep counts a manifest as held when either the register or the version
+table records it.** Measured: the table records 49 manifests, `index.json` 28 --
+a re-capture without `--manifest` wrote `manifest: null` over the old value.
+`capture` now keeps a recorded manifest and Steam build id when it is not given
+new ones.
+
 ---
 
 ## Closed, do not reopen
