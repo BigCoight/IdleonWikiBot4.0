@@ -1,0 +1,31 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the card pack tables need that the game does not state. [[Module:CardPack]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to
+show your own text in. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>CardPack1:0</code> and the like: the pack's item id and the pass the table draws, from 0 (<code>CardPack3:3</code> is the Eternal pack's last card); row = the card's name; <code>note</code> fills the Notes column
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the table.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|CardPack1:0|Radiant Amarok Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Amarok* have Silver Chaotic Amarok+* and Silver Normal Amarok+}}
+{{TableNote|CardPack2:0|Gilded Efaunt Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Efaunt* have Silver Chaotic Efaunt+* and Silver Normal Efaunt+}}
+{{TableNote|CardPack3:0|Blighted Chizoar Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Chizoar* have Silver Chaotic Chizoar+* and Silver Normal Chizoar+}}
+{{TableNote|CardPack3:3|Blighted Chizoar Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Chizoar* have Silver Chaotic Chizoar+* and Silver Normal Chizoar+}}
+{{TableNote|CardPack4:0|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}
+{{TableNote|CardPack4:2|Vengeful Grandfrogger Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Vengeful Grandfrogger Card is not yet Silver Rank.}}
+{{TableNote|CardPack4:2|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}
+|}

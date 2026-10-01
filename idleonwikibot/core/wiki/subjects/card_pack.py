@@ -1,0 +1,146 @@
+"""``Module:CardPack/data.json``: each card pack's odds per card, for a new account.
+
+`CardPackRepo` holds the five packs the inventory opens itself and
+`EventBoxRepo` the one it opens as an event box (Smolderin). Each outcome is
+one card, or one card of a set, with one border, behind the tests its path
+passes.
+
+**The odds are a new account's.** A test of the player's state -- a boss
+card's level, an account slot -- is run as the game writes it with that state
+at its starting value (0); the pass number is bound to each pass in turn.
+Borders are summed, and a set's chance is shared evenly by its cards. A card
+a new account cannot draw is left out: one behind another state, and one
+behind a draw range the game can never hit (Galaxy's boss roll gives nine cards
+``randomInt(64,133) < 2``). A card the game gives no name (``CardsF1``) is a
+placeholder and left out. Each distribution names what its odds depend on:
+the boss cards whose level a test reads, and any account slot.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from typing import Any
+
+from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.models.misc.roll_outcome import RollOutcome
+from idleonwikibot.repos.misc.card_pack_repo import CardPackRepo
+from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
+
+#: Every term a pack's state tests read, at a new account's value: no card
+#: levelled, every account slot 0.
+NEW_ACCOUNT: dict[str, Any] = {
+    "RunCodeOfTypeXforThingY(...)": lambda *_: 0,
+    "OptionsListAccount": [0] * 1000,
+}
+
+#: The names the code gives a pack's pass counter.
+PASS_COUNTERS = ("s", "u")
+
+#: A test of the pass number: ``3!=s``, ``2==u``.
+PASS_TEST = re.compile(r"[!=]=(?:" + "|".join(PASS_COUNTERS) + r")\b")
+
+
+def _holds(test: str, at: int) -> bool:
+    bindings = {**NEW_ACCOUNT, **dict.fromkeys(PASS_COUNTERS, at)}
+    return bool(run_rule(test, bindings=bindings))
+
+
+def _cards(one: RollOutcome) -> list[str]:
+    if one.item:
+        return [str(one.item)]
+    if one.family is None or one.family_low is None or one.family_high is None:
+        return []
+    return [
+        f"{one.family}{at}"
+        for at in range(int(one.family_low), int(one.family_high) + 1)
+        if f"{one.family}{at}" not in one.family_except
+    ]
+
+
+def _player_tests(one: RollOutcome) -> list[str]:
+    """The outcome's tests that read the player's state, not the pass number."""
+    return [test for test in one.states if not PASS_TEST.search(test)]
+
+
+#: The card whose level a test reads: ``RunCodeOfTypeXforThingY("CardLv","wolfC")``.
+CARD_LEVEL = re.compile(r'RunCodeOfTypeXforThingY\("CardLv","(\w+)"\)')
+
+#: The account slot a test reads: ``getGameAttribute("OptionsListAccount")[71]``.
+ACCOUNT_SLOT = re.compile(r'getGameAttribute\("OptionsListAccount"\)\[(\d+)\]')
+
+
+def _depends_on(source: Source, test: str) -> str:
+    """What a player test reads, in words: a card's level or an account slot.
+
+    A test this does not know is given as the game writes it.
+    """
+    found = CARD_LEVEL.search(test)
+    if found:
+        return f"the {source.enemy_name(found.group(1))} Card's level"
+    found = ACCOUNT_SLOT.search(test)
+    if found:
+        return f"account slot {found.group(1)}"
+    return test
+
+
+def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> list[dict[str, Any]]:
+    """The pack's distinct distributions, each with the passes it applies to.
+
+    A pack whose record does not say how many passes it makes is tried up to
+    the highest pass its own tests name.
+    """
+    named = [int(n) for one in outcomes for test in one.states if PASS_TEST.search(test)
+             for n in re.findall(r"\d+", test)]
+    found: list[dict[str, Any]] = []
+    for at in range(passes or (max(named) + 1 if named else 1)):
+        chance: dict[str, float] = defaultdict(float)
+        reads: set[str] = set()
+        for one in outcomes:
+            cards = _cards(one)
+            reads.update(_depends_on(source, test) for test in _player_tests(one))
+            if all(_holds(test, at) for test in one.states):
+                for card in cards:
+                    chance[card] += (one.chance or 0) / len(cards)
+        # A card this pass can give under some player state: its pass tests hold.
+        here = [one for one in outcomes
+                if all(_holds(test, at) for test in one.states if PASS_TEST.search(test))]
+        rows = [
+            {"card": source.item_name(card), "item": card, "chance": chance.get(card, 0.0)}
+            for card in dict.fromkeys([c for one in here for c in _cards(one)])
+            if chance.get(card, 0.0) > 0 and source.item_name(card) != card
+        ]
+        same = next((one for one in found if one["cards"] == rows), None)
+        if same is not None:
+            same["passes"].append(at)
+            continue
+        found.append({"passes": [at], "cards": rows, "dependsOn": sorted(reads)})
+    return found
+
+
+def card_pack_data(source: Source, version: str) -> DataPage:
+    """Every card pack's odds per card, per pass."""
+    packs: dict[str, tuple[list[RollOutcome], int | None]] = {}
+    for one in source.repo(CardPackRepo).as_list:
+        packs.setdefault(one.pack, ([], one.passes))[0].append(one)
+    for box in source.repo(EventBoxRepo).as_list:
+        if box.box.startswith("CardPack"):
+            packs.setdefault(box.box, ([], None))[0].append(box)
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "packs": [
+            {"pack": pack, "name": source.item_name(pack), "passes": passes,
+             "rolls": _rolls(source, outcomes, passes)}
+            for pack, (outcomes, passes) in sorted(packs.items())
+        ],
+    }
+    return DataPage(
+        title="Module:CardPack/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="CardPack-data.json",
+    )
+

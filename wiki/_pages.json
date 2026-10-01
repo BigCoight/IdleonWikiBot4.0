@@ -28,6 +28,10 @@
   "title": "Data:Button Notes"
  },
  {
+  "file": "Data_Card_Pack_Notes.wiki",
+  "title": "Data:Card Pack Notes"
+ },
+ {
   "file": "Data_Caverns_Notes.wiki",
   "title": "Data:Caverns Notes"
  },
@@ -290,6 +294,10 @@
  {
   "file": "Module_Button.lua",
   "title": "Module:Button"
+ },
+ {
+  "file": "Module_CardPack.lua",
+  "title": "Module:CardPack"
  },
  {
   "file": "Module_CardTable.lua",
