@@ -48,7 +48,7 @@ def _lowers(source: Source) -> list[dict[str, str]]:
     ):
         rows = source.repo(repo).as_list
         if at < len(rows):
-            found.append({"name": said(getattr(rows[at], field)), "system": system})
+            found.append({"name": str(getattr(rows[at], field)), "system": system})
     return found
 
 

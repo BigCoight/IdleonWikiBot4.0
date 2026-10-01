@@ -53,10 +53,13 @@ function p.opponents(frame)
         rows[#rows + 1] = { key = one.order, cells = {
             image = '[[File:' .. image .. '|80px|link=]]',
             intro = 'Your ' .. one.ordinal .. ' opponent ' .. one.title .. ' ' .. one.name,
-            -- { is the amount, } the amount as a multiplier.
+            -- { is the amount, } the amount as a multiplier, to two places as the
+            -- fight screen draws it (1.10x).
             bonus = T.text(one.bonus, { ['{'] = string.format('%.10g', one.amount),
-                ['}'] = string.format('%.10g', 1 + one.amount / 100) }),
-            hp = T.amount(one.hitPoints),
+                ['}'] = string.format('%.2f', 1 + one.amount / 100) }),
+            -- Below 100 million the screen writes the hit points whole, rounded
+            -- (CommaNotation); above, in its notation.
+            hp = T.amount(one.hitPoints < 1e8 and math.floor(one.hitPoints + 0.5) or one.hitPoints),
             charges = T.amount(one.depthCharges),
         } }
     end
