@@ -101,3 +101,28 @@ the level it reaches.
   set, and Ancient says World 3 is not out yet.
 - **Rejected:** an empty cell linking the pack's page; keeping `Blah`; the
   summary alone for every pack; the game's text alone for Newbie and Ancient.
+
+## Events/Shop: this build's price, the earlier ones on hover
+
+**The Price cell is this build's price; each earlier build that sold the
+upgrade at another price or under another name is listed in a tooltip**, from
+`EventShopHistoryRepo`'s editions. It replaces the wiki's hand-written
+"15 (20)*" tooltips.
+
+- **Rejected:** this build's price alone.
+
+## Events/Shop: a wiki row no build sells is a note
+
+**More Storage (10 points, Valenslimes Day 2025), in no archived build's shop,
+is carried word for word on Storage Chest's Source note**, the upgrade with
+the same effect. The build that sold it is likely one the archive lacks.
+
+- **Rejected:** dropping it, listed in the report.
+
+## Events/Shop: the wiki's additions to a description are a line under it
+
+**The game's description is published; a line the wiki adds ("Works like
+Sacred Methods Pack from Gem Shop") is a `{{TableNote}}` drawn small and
+italic under it.** The wiki's links inside the game's sentence are dropped.
+
+- **Rejected:** dropping the additions.
