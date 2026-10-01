@@ -1,7 +1,17 @@
-"""``Module:Cooking/data.json``: Cooking's meals.
+"""``Module:Cooking/data.json``: Cooking's meals, recipes and ribbons.
 
 - **Meals** (`CookingMealRepo`): each meal in the game's order, with its bonus text,
   amount per level and flavour text.
+- **Spices** (`CookingSpiceRepo`): each spice's index, the territory row that
+  forages it and that territory's battle name, by which the wiki's notes name
+  the territory.
+- **Recipes** (`CookingRecipeRepo`): each meal a table can unlock and its three
+  best spice combinations (by chance, by fire, by earliest spices), each with
+  its spices, fire and chance before bonuses.
+- **Ribbons** (`CookingRibbonRepo`): every rank's multiplier alone, with the
+  Emperor set, with the Equinox dream, with both, and with the Jelly Operator
+  bonus too, and the rank-1 ribbons it takes; ``ribbonBonuses`` holds the
+  game's text for each of the three.
 """
 
 from __future__ import annotations
@@ -11,13 +21,24 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.models.world4.cooking_recipe import CookingRecipeCombo
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
+from idleonwikibot.repos.world4.cooking_recipe_repo import CookingRecipeRepo
+from idleonwikibot.repos.world4.cooking_ribbon_repo import CookingRibbonRepo
+from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
 
 
 def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
+
+
+def combo(one: CookingRecipeCombo | None) -> dict[str, object] | None:
+    """A combination as the page draws it: spice indices, fire, chance."""
+    if one is None:
+        return None
+    return {"spices": one.spices, "fire": one.fire, "chance": one.chance}
 
 
 def cooking_data(source: Source, version: str) -> DataPage:
@@ -33,6 +54,22 @@ def cooking_data(source: Source, version: str) -> DataPage:
             }
             for one in source.repo(CookingMealRepo).as_list
         ],
+        "spices": [
+            {"index": one.index, "territory": one.territory, "fight": said(one.fight)}
+            for one in source.repo(CookingSpiceRepo).as_list
+        ],
+        "recipes": [
+            {"meal": one.meal, "luck": combo(one.best_luck), "fire": combo(one.best_fire),
+             "earliest": combo(one.earliest)}
+            for one in source.repo(CookingRecipeRepo).as_list
+        ],
+        "ribbons": [
+            {"rank": one.rank, "base": one.base, "emperor": one.with_emperor,
+             "equinox": one.with_equinox, "both": one.with_both, "all": one.with_all,
+             "rankOnes": one.rank_ones}
+            for one in source.repo(CookingRibbonRepo).as_list
+        ],
+        "ribbonBonuses": source.repo(CookingRibbonRepo).bonus_texts,
     }
     return DataPage(
         title="Module:Cooking/data.json",

@@ -17,6 +17,7 @@ from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
+from idleonwikibot.core.extract.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.clamworks_class_exp import CLAMWORKS_CLASS_EXP
@@ -25,12 +26,14 @@ from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_food import COMPANION_FOOD
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+from idleonwikibot.core.extract.cooking_spices import COOKING_SPICES
 from idleonwikibot.core.extract.coral_rules import CORAL_RULES
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.core.extract.crop_rules import CROP_RULES
 from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
+from idleonwikibot.core.extract.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.core.extract.enemy_rules import ENEMY_RULES
 from idleonwikibot.core.extract.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
@@ -40,6 +43,7 @@ from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
 from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
+from idleonwikibot.core.extract.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
@@ -144,6 +148,10 @@ FACTS: tuple[Fact, ...] = (
     RESEARCH_GRID_FILLS,
     RIBBON_RULES,
     RECIPE_RULES,
+    COOKING_SPICES,
+    BREEDING_UPGRADES,
+    GAMING_LAYOUT,
+    DUNGEON_RANKS,
 )
 
 
