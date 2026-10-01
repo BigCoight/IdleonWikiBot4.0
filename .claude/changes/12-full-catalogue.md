@@ -37,3 +37,13 @@ renderer: false
 identical (330 repositories, 1,303 files, `diff -rq` empty); 1.22 extracted
 with both is identical (316 files). `renderer: false`: no rendered logic text
 moved.
+
+**Merge note for the architect.** `archive-old/` (167 captures, 6.8 GB) is the
+maintainer's local copy and is **never committed**. It sits untracked in the
+main checkout; this branch adds `archive-old/` to `.gitignore`.
+- Merge the branch first, so the ignore rule is on `main` before anything under
+  `archive*` is staged. Do not `git add -A` or `git add archive*` before that.
+- Leave `archive-old/` where it is: on disk, uncommitted, not moved or cleaned.
+- Then commit only `archive/`: `index.json` (21 manifest ids restored) and the
+  46 signpost `.md` files. `git status --short archive-old` must print nothing
+  after the merge.
