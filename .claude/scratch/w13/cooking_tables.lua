@@ -63,10 +63,13 @@ function p.ribbons(frame)
         if tip == nil or tip == '' then return text end
         return text .. '{{Tooltip|' .. tip .. '|*}}'
     end
+    -- Eight columns of equal width, each centred: a fixed layout shares the
+    -- table's width evenly, and a long heading wraps within its own column.
     local out = {
-        "{|class='wikitable mw-collapsible mw-collapsed'",
+        "{|class='wikitable mw-collapsible mw-collapsed' " ..
+            "style='width:100%; table-layout:fixed; text-align:center'",
         '|+Ribbon Multipliers By Rank',
-        '!Rank!!Multiplier!!Bonus Compared to<br> rank before!!Rank 1 Ribbons Required!!' ..
+        '!Rank!!Multiplier!!Bonus Compared to Rank Before!!Rank 1 Ribbons Required!!' ..
             head('With Emperor Set', said.emperor) .. '!!' .. head('With Equinox', said.equinox) .. '!!' ..
             'With Emperor Set and Equinox!!' .. head('With all three', said.jelly),
     }
