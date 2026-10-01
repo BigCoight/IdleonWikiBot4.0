@@ -721,6 +721,9 @@ run skips what the first already got.
 Naming happens once at the end, over the whole run -- see :mod:`store.sweep` for
 why a label cannot be decided one build at a time.
 
+A sweep writes `archive-old/`, which exists only in the main checkout, so it
+refuses to run from a worktree. ``--dry-run`` writes nothing and runs anywhere.
+
 *reaches `archive/`, which has no second copy.*
 
 ```bash
