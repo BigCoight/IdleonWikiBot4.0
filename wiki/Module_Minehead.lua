@@ -50,8 +50,10 @@ function p.opponents(frame)
         -- Keyed by the place in the fight: two opponents are called Brainhead.
         local note = notes.get('opponents', one.order) or {}
         local image = (note.image and note.image ~= '') and note.image or ('minehead_' .. one.name .. '.png')
+        -- The column is `picture`, not `image`: a note's `image` names the file,
+        -- and a note argument named after a column would replace the whole cell.
         rows[#rows + 1] = { key = one.order, cells = {
-            image = '[[File:' .. image .. '|80px|link=]]',
+            picture = '[[File:' .. image .. '|80px|link=]]',
             intro = 'Your ' .. one.ordinal .. ' opponent ' .. one.title .. ' ' .. one.name,
             -- { is the amount, } the amount as a multiplier, to two places as the
             -- fight screen draws it (1.10x).
@@ -64,7 +66,7 @@ function p.opponents(frame)
         } }
     end
     local out = T.draw(frame, { name = 'opponents', notes = notes, caption = frame.args.caption,
-        columns = { { id = 'image', head = 'Minehead' }, { id = 'intro', head = 'Introduction' },
+        columns = { { id = 'picture', head = 'Minehead' }, { id = 'intro', head = 'Introduction' },
             { id = 'bonus', head = 'Bonus' }, { id = 'hp', head = 'Hp' },
             { id = 'charges', head = 'Depth Charges' } }, rows = rows })
     -- Copied out of the data with ipairs: `#` on mw.loadJsonData's tables is 0.
