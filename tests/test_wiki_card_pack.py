@@ -10,7 +10,7 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import card_pack
+from idleonwikibot.core.wiki.subjects import card_pack, gemshop
 from idleonwikibot.repos.version import Version
 
 
@@ -40,3 +40,25 @@ def test_a_pull_gives_one_card_or_a_tiers_worth(extracted: Callable[[str], Versi
     green = next(c for c in packs["Newbie Card Pack"]["rolls"][0]["cards"] if c["card"] == "Green Mushroom Card")
     # Its first star asks for 5: a pull gives 1, 5*1+1 or 5*4+1, half, 35% and 15% of the time.
     assert [(one["cards"], round(one["share"], 4)) for one in green["given"]] == [(1, 0.5), (6, 0.35), (21, 0.15)]
+
+
+def test_a_pack_in_one_line(extracted: Callable[[str], Version]) -> None:
+    source = Source.for_version(extracted("1.22"))
+    # The shop's picture of this pack rounds the borders to 30% / 35% / 35%;
+    # the code draws randomInt(1,100) against 30 and 65.
+    assert card_pack.pack_summary(source, "CardPack7") == (
+        "Contains 4 cards from these sets: Spirited Valley, Hard Resources and Bosses. "
+        "The 4th is always a Boss card. Borders: 29% Lv 2, 35% Lv 3, 36% Lv 4."
+    )
+    assert "At least one is a Boss card 14% of the time." in str(card_pack.pack_summary(source, "CardPack1"))
+    assert card_pack.pack_summary(source, "CardPack99") is None
+
+
+def test_the_gem_shop_carries_each_packs_summary(extracted: Callable[[str], Version]) -> None:
+    rows = {one["name"]: one["description"] for one in gemshop.gem_shop_rows(Source.for_version(extracted("1.22")))}
+    # "Blah" is no text: the summary stands alone.
+    assert rows["Spirit Card Pack"].startswith(gemshop.FROM_CODE + "Contains 4 cards")
+    # The game's own text is kept, and the summary follows it.
+    assert rows["Newbie Card Pack"].startswith("Contains 3 cards from .")
+    assert "<br>" + gemshop.FROM_CODE in rows["Newbie Card Pack"]
+    assert gemshop.FROM_CODE not in rows["Smol Arcade Balls"]

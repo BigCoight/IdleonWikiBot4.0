@@ -7,6 +7,7 @@ import string
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.card_pack import pack_summary
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
@@ -28,6 +29,13 @@ PLACEHOLDER_IDS = ("GemP", "GemQ", "Pdaily")
 #: 31 rows carrying it are the card packs, the arcade balls, the obol stacks
 #: and Cosmic Candy, none of which stops after a hundred thousand.
 UNLIMITED = 100000
+
+#: What the shop's text field holds for a pack it gives no text: Eternal,
+#: Galaxy, Smolderin and Spirit. Not a description.
+NO_TEXT = "Blah"
+
+#: The label on a description the bot computed rather than read.
+FROM_CODE = "''From the pack's code:'' "
 
 
 def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
@@ -77,7 +85,7 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "sectionKey": name_key(one.section),
                 "slot": one.slot,
                 "order": order,
-                "description": says(str(one.description))[0],
+                "description": _described(source, str(one.item), says(str(one.description))[0]),
                 "totalBonus": says(str(one.description))[1],
                 "cost": whole(one.cost),
                 "maxPurchases": _limit(one.max_purchases),
@@ -87,6 +95,22 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
             }
         )
     return rows
+
+
+def _described(source: Source, item: str, text: str) -> str:
+    """The purchase's description; for a card pack, with its summary from code.
+
+    **A pack's text is the game's where it has one, and the summary follows
+    it, labelled.** The game's own is stale (Newbie's reads "Contains 3 cards
+    from ." with the set left out; Ancient's says World 3 is not out yet), and
+    ``Blah`` is no text at all, so there the summary stands alone.
+    """
+    summary = pack_summary(source, item) if item.startswith("CardPack") else None
+    if summary is None:
+        return text
+    if text == NO_TEXT:
+        return FROM_CODE + summary
+    return f"{text}<br>{FROM_CODE}{summary}"
 
 
 def _item_named(named: dict[str, str], item: str) -> str:

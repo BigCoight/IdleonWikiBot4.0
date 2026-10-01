@@ -83,3 +83,21 @@ as a `{{TableNote}}`.** The Button, 10 rows: the game writes "the 4rd type of
 Arcane Cultist Tachyon", the wiki "4th".
 
 - **Rejected:** publishing the typo with no note.
+
+## A card pack's Gem Shop description carries a summary from its code
+
+**Each pack's Gem Shop description is followed by a one-line summary computed
+from the pack's code, labelled "From the pack's code"; where the game's text
+is `Blah` (Eternal, Galaxy, Smolderin, Spirit) the summary stands alone.**
+The summary gives the cards per pack, the sets by share, the guaranteed boss
+pass or the chance of at least one boss card, and each border's share with
+the level it reaches.
+
+- **Why:** `Blah` is a sentinel, in `MTXinfo` and in every language of
+  `gemshopDescLANG`; the shop's panel for a pack is a picture, so its text is
+  not in the code. The picture rounds Spirit's borders to 30% / 35% / 35%; the
+  code (`randomInt(1,100)` against 30 and 65) gives 29% / 35% / 36%. Newbie's
+  and Ancient's own text is stale: "Contains 3 cards from ." leaves out the
+  set, and Ancient says World 3 is not out yet.
+- **Rejected:** an empty cell linking the pack's page; keeping `Blah`; the
+  summary alone for every pack; the game's text alone for Newbie and Ancient.

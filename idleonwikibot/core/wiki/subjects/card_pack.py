@@ -22,6 +22,7 @@ the boss cards whose level a test reads, and any account slot.
 from __future__ import annotations
 
 import json
+import math
 import re
 from collections import defaultdict
 from typing import Any
@@ -168,14 +169,77 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
     return found
 
 
-def card_pack_data(source: Source, version: str) -> DataPage:
-    """Every card pack's odds per card, per pass."""
+def _packs(source: Source) -> dict[str, tuple[list[RollOutcome], int | None]]:
+    """Each pack's outcomes, and its passes where its record says."""
     packs: dict[str, tuple[list[RollOutcome], int | None]] = {}
     for one in source.repo(CardPackRepo).as_list:
         packs.setdefault(one.pack, ([], one.passes))[0].append(one)
     for box in source.repo(EventBoxRepo).as_list:
         if box.box.startswith("CardPack"):
             packs.setdefault(box.box, ([], None))[0].append(box)
+    return packs
+
+
+#: The card set whose cards are the boss cards.
+BOSS_SET = "Bosses"
+
+
+def _ordinal(at: int) -> str:
+    if at % 100 in (11, 12, 13):
+        return f"{at}th"
+    return f"{at}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(at % 10, 'th')}"
+
+
+def _level(amount: float, requirement: float) -> int:
+    """The card level a pull's copies reach: ``N * k^2 + 1`` copies is level ``k + 1``."""
+    return 1 + round(math.sqrt(max(amount - 1, 0) / requirement)) if requirement else 1
+
+
+def pack_summary(source: Source, pack: str) -> str | None:
+    """The pack in one line, from its code, for a new account.
+
+    How many cards it gives, from which sets (largest share first), whether a
+    pass is always a boss card or else how often one card at least is, and
+    each border's share with the card level its copies reach. The game's shop
+    shows the same as a picture, rounded (Spirit: 30% / 35% / 35% against the
+    code's 29% / 35% / 36%), and its text field holds ``Blah``.
+
+    `None` for a pack the code does not open.
+    """
+    found = _packs(source).get(pack)
+    if found is None:
+        return None
+    rolls = _rolls(source, *found)
+    by_pass = {at: rolled for rolled in rolls for at in rolled["passes"]}
+    # Largest share of the first pulls first, as the shop's picture lists them.
+    share: dict[str, float] = defaultdict(float)
+    for rolled in rolls:
+        for card in rolled["cards"]:
+            share[card["set"]] += card["chance"] if rolled is rolls[0] else 0.0
+    named = sorted(share, key=lambda one: -share[one])
+    sentence = [f"Contains {len(by_pass)} cards from these sets: "
+                f"{', '.join(named[:-1])} and {named[-1]}." if len(named) > 1
+                else f"Contains {len(by_pass)} cards from the {named[0] if named else ''} set."]
+    boss = {at: sum(card["chance"] for card in rolled["cards"] if card["set"] == BOSS_SET)
+            for at, rolled in sorted(by_pass.items())}
+    always = [at for at, chance in boss.items() if chance >= 1 - 1e-9]
+    if always:
+        sentence.append(f"The {' and '.join(_ordinal(at + 1) for at in always)} is always a Boss card.")
+    elif any(boss.values()):
+        none = math.prod(1 - chance for chance in boss.values())
+        sentence.append(f"At least one is a Boss card {(1 - none) * 100:.0f}% of the time.")
+    first = rolls[0]["cards"][0] if rolls and rolls[0]["cards"] else None
+    card = source.repo(CardRepo).by_key.get(first["item"].removeprefix("Cards")) if first else None
+    if first and card is not None:
+        borders = [f"{one['share'] * 100:.0f}% Lv {_level(one['cards'], float(card.tier_requirement))}"
+                   for one in first["given"] if one["cards"] is not None]
+        sentence.append(f"Borders: {', '.join(borders)}.")
+    return " ".join(sentence)
+
+
+def card_pack_data(source: Source, version: str) -> DataPage:
+    """Every card pack's odds per card, per pass."""
+    packs = _packs(source)
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         # The card album's sets, in its order.
