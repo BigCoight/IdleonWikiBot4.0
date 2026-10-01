@@ -10,12 +10,18 @@ local data = mw.loadJsonData('Module:Dungeons/data.json')
 
 local p = {}
 
+-- The game ships ranks 72 to 79 with the same picture as rank 71, byte for
+-- byte; the wiki holds it once, as Dung_Rank71.
+local SAME = { Dung_Rank72 = 'Dung_Rank71', Dung_Rank73 = 'Dung_Rank71', Dung_Rank74 = 'Dung_Rank71',
+    Dung_Rank75 = 'Dung_Rank71', Dung_Rank76 = 'Dung_Rank71', Dung_Rank77 = 'Dung_Rank71',
+    Dung_Rank78 = 'Dung_Rank71', Dung_Rank79 = 'Dung_Rank71' }
+
 -- Every rank the game ships an icon for, ten to a row: the row's heading is
 -- its tens, the column's its units, so rank 23 is in row 20, column 3.
 function p.ranks(frame)
     local icons, most = {}, 0
     for _, one in ipairs(data.ranks) do
-        icons[one.rank] = one.icon
+        icons[one.rank] = SAME[one.icon] or one.icon
         most = math.max(most, one.rank)
     end
     local out = { "{| class='wikitable'", '! + !! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9' }
