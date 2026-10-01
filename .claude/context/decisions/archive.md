@@ -833,6 +833,64 @@ export rather than an artefact of its own.**
 - Measured, 1.20d against 1.21: **1 of 161 maps changed** -- `uAquaaTown` gained
   `NPCs 18` -- and the difference pane counts 7,050 pixels.
 
+## The full catalogue (Task 12)
+
+*Unnumbered: other workers were live when these were taken. Taken with the
+maintainer, 2026-10-01.*
+
+**The sweep walks the whole list and no longer stops at a silent build.**
+*(Overturns "the window is the version banner" and closed item 37 / 71's
+"old bundles should not be archived": the maintainer asked for every build
+Steam still serves.)*
+- Measured on three probe fetches: April 2021 (`113d25085e4c`) and January 2023
+  (`71b1ec87fe57`) state no version in `RANDOlist`; October 2023
+  (`8ad50093590d`) states `1.91`; July 2025 (`1a45d0b87905`) states `2.41`.
+
+**Builds published before the renumbering take an `O` prefix: `O1.91`, `O2.41`.**
+- The whole old series, 1.x and 2.x alike, rather than only the numbers that
+  clash today. One rule, and the new series reaches 2.x eventually.
+- The boundary is the first new-series build: manifest `4140020007360806173`,
+  published 6 November 2025 18:01:35 UTC. Anything published earlier is old.
+- The three rows from the 3.0 codefiles become `O2.28`, `O2.32`, `O2.35`.
+- `O1.91` agrees with a stated `1.91`; the prefix is not a disagreement.
+
+**A build that states no version is named by its publication date: `2021-04-02`,
+then `2021-04-02a`, `2021-04-02b` for later builds the same day.**
+- The date is SteamDB's UTC publish date from `docs/steam-manifests.md`, the same
+  date that orders the run. The letters are the release letters, reused.
+- Measured: the April 2021 build's patch notes end at `V1.13` and the January 2023
+  build's at `V1.70`. Patch notes list major updates only, so they were not
+  used as a version.
+
+**Every pak and every bundle is kept.**
+- The archive is the only copy. Measured: the 53 paks hold 34 distinct files,
+  and LFS stores identical content once; the April 2021 and January 2023 builds
+  have no pak at all; the 53 capture directories pack to 474 MB of git.
+
+**Betas are out.** Not fetched; the verdict record lists them as betas.
+
+**The manifest list stays the 28 August paste.** 1.21 and 1.22 are held by
+Steam build id; a later paste adds rows at the top and a rerun skips what is held.
+
+**A recipe that is its own ingredient ends the expansion, in `_totals` as in
+`_expand`.** *(Outside the brief's files; the maintainer approved it in Task 12.)*
+- The July 2025 build lists `FillerMaterial` as an ingredient of
+  `FillerMaterial`. `_totals` checked only the top recipe's chain, so the queue
+  grew without end: `export` never returned, and the 28 August sweep was
+  stopped inside it -- before `capture` and before the depot was removed. That is
+  why `1a45d0b87905` was extracted and never archived.
+
+**The version table is re-ordered by publication date after a sweep names its
+run.** `versions.toml`'s file order is the build order `in_build_order` reads,
+and `assign` appends. A row the run did not name keeps its place after the row
+it followed; rows before every named row stay first.
+
+**A sweep counts a manifest as held when either the register or the version
+table records it.** Measured: the table records 49 manifests, `index.json` 28 --
+a re-capture without `--manifest` wrote `manifest: null` over the old value.
+`capture` now keeps a recorded manifest and Steam build id when it is not given
+new ones.
+
 ---
 
 ## Closed, do not reopen

@@ -134,20 +134,29 @@ class AnvilRecipeRepo(Repository[Recipe]):
         Breadth-first rather than reading ``steps``, because ``steps`` keeps a
         material that appears at two depths as two lines and this has to keep it
         as one.
+
+        Each queued part carries the recipes above it, and a part already among
+        them is counted as a raw material -- the same stop ``_expand`` makes. A
+        check against ``chain`` alone misses a loop below the top recipe, and
+        the queue then grows without end: `FillerMaterial` is an ingredient of
+        itself in the 6 July 2025 build.
         """
         gathered: dict[str, int] = {}
-        queue = list(recipe.components)
+        queue = [(part, chain) for part in recipe.components]
         while queue:
-            part = queue.pop(0)
+            part, above = queue.pop(0)
             sub = self.get(part.item)
-            if sub is None or part.item in chain:
+            if sub is None or part.item in above:
                 gathered[part.item] = gathered.get(part.item, 0) + part.quantity
                 continue
             queue.extend(
-                Component(
-                    item=inner.item,
-                    quantity=inner.quantity * part.quantity,
-                    kind=inner.kind,
+                (
+                    Component(
+                        item=inner.item,
+                        quantity=inner.quantity * part.quantity,
+                        kind=inner.kind,
+                    ),
+                    (*above, part.item),
                 )
                 for inner in sub.components
             )
