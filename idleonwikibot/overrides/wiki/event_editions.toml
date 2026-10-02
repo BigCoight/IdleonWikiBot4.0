@@ -82,11 +82,11 @@ key = "WintoOn"
 build = "O2.25"
 minigame = true
 shop = true
-boxes = ["Quest92", "Quest91"]
+boxes = ["Quest91"]
 uses = []
 why = """Server key `WintoOn`, end 2025-01-03 09:01 UTC. Its state is in O2.24 \
 to O2.27a; O2.25 (2024-12-12) is the last published before the end. The wheel \
-shows no odds; its chances are its slices' share of the turn."""
+shows no odds; its chances are its slices' share of the turn. The Giftmas Present (`Quest92`) is not drawn: its separate Golden Gift roll is read into every row and the wiki's table states it correctly."""
 
 [[edition]]
 event = "Valenslimes Day"

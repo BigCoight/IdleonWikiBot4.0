@@ -140,3 +140,29 @@ check of a table's shape, so each render is now checked for captions and for
 rows that are not the table's width. Rule for the guide: a module writing a
 wikitable cell on its own line opens it with `| `, since game text may begin
 with `+`, `-` or `!`.
+
+**544. The old event editions are live (the maintainer's go, 2026-10-02).**
+`Module:Events/data.json` 98646 -> 99476: 14 editions, 146,414 bytes; the
+seven new-series editions byte-equal, Summer Break 2025 read from O2.40a
+(minigame unchanged, shop and two boxes added), six old editions added. Seven
+pages, each built on its live text, guarded by its revision and read back
+equal: Summer Break 2023 (99477), Anniversary 2024 (99478), Summer Break 2024
+(99479), Giftmas 2024 (99480), Valenslimes Day 2025 (99481), Anniversary 2025
+(99482), Summer Break 2025 (99483). Kept as the wiki's: Summer Break 2023's
+Beach Oyster (its code tests map and scene) and Giftmas 2024's Present (its
+separate Golden Gift roll is not yet read as one). Carried word for word: the
+two jackpot lines (50 and 60 wheel spins), every datarow (stored 0, 44, 0,
+54, 29, 43 of 44 -- one exact duplicate -- and 0). All 14 pages reading the
+data were purged and render with no error, `<BAD NUMBER>` or `1 in INF`.
+Pictures missing: `EquipmentHats1116` (the game's misspelt id in the
+Anniversary 2025 box), `Storage Chest`, `Funny 2hr Fishy`.
+
+Published where the game and the page differed (ruling 537): Gem chances
+0.1919 for the wiki's 0.2 (the game draws 1 to 100); Anniversary 2024's Gem
+bands break at 300 and 500 (wiki: 600); Giftmas 2024's Golden Gift gives
+Cosmic Time Candy where the wiki listed six rings and four nametags (the code
+overrides that part of the oyster roll it shares); Summer Break 2025's Golden
+Oyster pays 3, 2 or 1 Event Points (wiki: a 16-row table); Valenslimes Day
+2025's Choco Box has the Giant Rose Card (wiki: Valentslime Card); Summer
+Break 2024's Golden Oyster rolls the 72 HR Time Candy (wiki: 12 HR).
+Falloween 2023 is not drawn: its Treat's code computes one prize.
