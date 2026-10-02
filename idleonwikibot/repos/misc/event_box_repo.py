@@ -35,6 +35,8 @@ class EventBoxRepo(Repository[EventBoxOutcome]):
                             "trigger": box["trigger"],
                             "opens_with": box["opens_with"],
                             "counter": box.get("counter"),
+                            "rare": (box.get("rules") or {}).get("rare"),
+                            "spawned": (box.get("rules") or {}).get("spawned") or {},
                             **outcome_fields(leaf),
                         }
                     )

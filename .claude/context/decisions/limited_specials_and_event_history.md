@@ -198,3 +198,36 @@ version 1.00" (the maintainer's choice over dropping the row). Written:
 `Module:Events/data.json` 99487 -> 99509; 15 pages purged, no error, the id
 on none. Giftmas 2021 was written before it: data 99476 -> 99487,
 `Events/Giftmas/2021` 98789 -> 99488 (17 datarows stored).
+
+## Rulings of 2026-10-03 (the five boxes the table could not state)
+
+Read from each box's own build (Easter 2022 `2022-04-21`, Summer Break 2021
+`2021-07-18`, iOS Release 2022 `2022-09-21`, Giftmas 2024 `O2.25`, Falloween
+2023 `O1.91a`, Summer Break 2023 `O1.89`), they reduce to six mechanisms: a
+rare prize whose chance moves with the count opened, an independent override
+roll, monster spawns, conditions on opening the item at all, a computed family
+or a conditional slice, and repeat counts.
+
+**547. A rare prize whose chance moves with the count is a line and a small
+table.** The line states the rule from the code; the table gives the chance at
+real counts. Bunny Ears (Easter 2022): on every 5th egg opened while fewer than
+1,000, and on 1 in 3,000 others, 19 in max(500 - 3 x eggs opened, 1); certain
+from the 165th; getting them adds 1,000 to eggs opened. The same shape: Summer
+Shell (Summer Break 2021, 1 in max(400 - 2n, 50), 1 in 4,000 otherwise) and
+Apple Launch Hat (iOS Release 2022, 9 in max(400 - 2n, 30), 1 in 1,000
+otherwise). Chosen over a line only and over a row with a tooltip.
+
+**548. An independent override roll is a line, and the table is at its true
+chances.** Giftmas 2024's Present: "1 in 100 Presents become a Golden Gift
+instead"; every other row is scaled to the other 99 in 100. Chosen over an
+unscaled table.
+
+**549. A spawning item shows its spawn table, the spawned monster's HP and EXP
+as the code computes them from the character's level, and when it cannot be
+opened.** An unlabelled condition (`NONdummies[46]` on Summer Break 2023's
+oyster) is left off the page; the developer list already asks it, among
+the save slots its sweep finds (`NONdummies` 46). Chosen over the
+spawn table alone.
+
+**550. Repeated gems read times x amount** ("10 x 1,000", "3 x 2-10",
+"2-4 x 1"), as the game gives them. Chosen over the total.

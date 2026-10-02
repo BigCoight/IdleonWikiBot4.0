@@ -105,6 +105,56 @@ local function counts(band)
     return text:sub(1, 1):upper() .. text:sub(2)
 end
 
+--- `floor(add + mul x level^power)` as a page writes it, the level being the
+--- character's.
+local function formula(stat)
+    local text = 'level<sup>' .. stat.power .. '</sup>'
+    if stat.mul and stat.mul ~= 1 then text = stat.mul .. ' &times; ' .. text end
+    if stat.add and stat.add ~= 0 then text = T.amount(stat.add) .. ' + ' .. text end
+    return '&lfloor;' .. text .. '&rfloor;'
+end
+
+--- The lines a box states beside its table: where it cannot be opened, a
+--- once-per-account bonus, an override roll, and a replacing prize.
+local function box_lines(frame, box)
+    local out = {}
+    if box.notOpened then
+        out[#out + 1] = "Can't be opened " .. mw.text.listToText(box.notOpened, ', ', ' or ') .. '.'
+    end
+    for _, once in ipairs(box.oncePerAccount or {}) do
+        local given = {}
+        for _, entry in ipairs(once.items) do given[#given + 1] = item(entry.name) end
+        out[#out + 1] = 'The first ' .. item(box.box) .. ' opened'
+            .. (box.onceWhileEvent and ' while the event runs' or '') .. ' gives '
+            .. amount(once) .. ' of ' .. (#given > 1 and ('one of ' .. table.concat(given, ', ')) or given[1])
+            .. ' instead, once per account.'
+    end
+    if box.override then
+        out[#out + 1] = '1 in ' .. exact(box.override.oneIn) .. ' opened becomes a '
+            .. item(box.override.name) .. ' instead.'
+    end
+    local rare = box.rare
+    if rare then
+        out[#out + 1] = item(rare.name) .. ' replaces the roll on every ' .. ordinal(rare.every) .. ' '
+            .. item(box.box) .. ' opened while fewer than ' .. exact(rare.below)
+            .. ' have been, and on 1 in ' .. exact(rare.oneIn) .. ' of the others, with the chance below. '
+            .. 'Winning it adds ' .. exact(rare.adds) .. ' to the count, after which it comes with a chance of '
+            .. T.chance(rare.afterWon) .. ' per box.'
+        local rows = {}
+        for _, at in ipairs(rare.at) do
+            local opened = ordinal(at.count) .. ((rare.certainFrom and at.count == rare.certainFrom) and ' on' or '')
+            rows[#rows + 1] = { key = at.count, cells = {
+                opened = opened, chance = at.chance >= 1 and 'Certain' or T.chance(at.chance),
+            } }
+        end
+        out[#out + 1] = T.draw(frame, {
+            columns = { { id = 'opened', head = 'Opened' }, { id = 'chance', head = 'Chance on that one' } },
+            rows = rows,
+        })
+    end
+    return out
+end
+
 function p.prizes(frame)
     local one = edition(frame)
     local rows = {}
@@ -179,6 +229,7 @@ function p.box(frame)
         out[#out + 1] = frame:preprocess('The ' .. at .. ' ' .. item(box.box) .. ' opened gives ' ..
             table.concat(given, ', ') .. ' in place of the roll' .. (milestone.once and ', once.' or '.'))
     end
+    for _, line in ipairs(box_lines(frame, box)) do out[#out + 1] = frame:preprocess(line) end
     local rows = {}
     for _, row in ipairs(box.rows) do
         -- A family (one of several cards) is one row per member, each its share.
@@ -197,13 +248,33 @@ function p.box(frame)
             } }
         end
     end
-    out[#out + 1] = T.draw(frame, {
-        class = frame.args.class or 'wikitable',
-        caption = frame.args.caption,
-        columns = { { id = 'item', head = 'Item' }, { id = 'chance', head = 'Chance' },
-            { id = 'amount', head = 'Amount' } },
-        rows = rows,
-    })
+    if #rows > 0 then
+        out[#out + 1] = T.draw(frame, {
+            class = frame.args.class or 'wikitable',
+            caption = frame.args.caption,
+            columns = { { id = 'item', head = 'Item' }, { id = 'chance', head = 'Chance' },
+                { id = 'amount', head = 'Amount' } },
+            rows = rows,
+        })
+    end
+    if box.spawns then
+        local spawned = {}
+        for _, one in ipairs(box.spawns) do
+            spawned[#spawned + 1] = { key = one.name, cells = {
+                monster = '{{Enemy|' .. one.name .. '}}', chance = T.chance(one.chance),
+            } }
+        end
+        out[#out + 1] = T.draw(frame, {
+            class = frame.args.class or 'wikitable',
+            caption = frame.args.caption,
+            columns = { { id = 'monster', head = 'Spawns' }, { id = 'chance', head = 'Chance' } },
+            rows = spawned,
+        })
+        if box.spawned and box.spawned.hp then
+            out[#out + 1] = frame:preprocess('The monster has ' .. formula(box.spawned.hp) .. ' HP and gives '
+                .. formula(box.spawned.exp) .. " EXP, the level being the opening character's.")
+        end
+    end
     return table.concat(out, '\n\n')
 end
 
@@ -221,8 +292,14 @@ function p.uses(frame)
         else
             what = item(row.name)
         end
+        local given = amount(row)
+        if row.times then
+            given = exact(row.times) .. ' &times; ' .. given
+        elseif row.timesLow then
+            given = T.amount(row.timesLow) .. '&ndash;' .. T.amount(row.timesHigh) .. ' &times; ' .. given
+        end
         rows[#rows + 1] = { key = at, cells = {
-            item = what, chance = T.chance(row.chance), amount = amount(row),
+            item = what, chance = T.chance(row.chance), amount = given,
         } }
     end
     return T.draw(frame, {

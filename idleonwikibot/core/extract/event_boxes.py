@@ -31,6 +31,7 @@ box whose statements raise no slot by one, or more than one, has none.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from tree_sitter import Node
@@ -86,9 +87,83 @@ def read_event_boxes(root: Node, source: bytes) -> Record:
                 "opens_with": method,
                 "counter": _counter(statements, source, leaves),
                 "outcomes": leaves,
+                "rules": _rules(statements, source, trigger),
             }
         )
     return {"boxes": found}
+
+
+#: A prize that replaces the roll on every Nth box below a count, or on 1 in M
+#: others, at K-1 in max(A - B x boxes opened, F), and adds to the count when
+#: won (the earlier compiler's output, normalised): the Easter egg's Bunny Ears,
+#: the 2021 Summer Cooler's Summer Shell, the Phone Box's Apple Launch Hat.
+RARE = re.compile(
+    r"if\(0==\(c\.asNumber\(\w+\)\)%(?P<every>\d+)\)[^;{}]*?(?P<flag>[\w$]+)=(?P<below>[\d.e]+)>"
+    r"\(c\.asNumber\([\w$]+\)\);else (?P=flag)=!1;if\((?P=flag)\|\|1==[\w$]+\.randomInt\(1,(?P<one_in>[\d.e]+)\)\)"
+    r"\{[^{}]*?if\((?P<hits>\d+)>[\w$]+\.randomInt\(1,0\|Math\.max\((?P<base>[\d.]+)-(?P<step>[\d.]+)\*"
+    r"\(c\.asNumber\([\w$]+\)\),(?P<floor>[\d.]+)\)\)\)\{[^{}]*?\+(?P<adds>[\d.e]+);[^{}]*?"
+    r'DummyText2="(?P<item>\w+)"'
+)
+
+#: A spawned monster's HP or EXP from the character's level:
+#: ``floor(add + mul * Lv0[0] ^ power)``, written to the monster's definition.
+STAT = re.compile(
+    r"Math\.floor\((?:(?P<add>[\d.]+)\+)?(?:(?P<mul>[\d.]+)\*)?Math\.pow\(c\.asNumber\("
+    r"(?P<level>(?:[^()]|\([^()]*\))*)\),(?P<power>[\d.]+)\)\)"
+    r"(?:[;,][\w$]+=[\w$]+)?[;,][\w$]+\.h\.(?P<stat>MonsterHPTotal|ExpGiven)="
+)
+
+
+def _rules(statements: list[Node], source: bytes, trigger: str) -> dict[str, Any]:
+    """The rules a box's own branch states that are not one roll's outcomes.
+
+    Read from the branch's text: from the test of ``trigger`` to the next test
+    of the trigger, since one statement can hold a chain of every box's branch.
+
+    ``rare``: the replacing prize above, or None. ``spawned``: the spawned
+    monster's HP and EXP formulas, ``{"hp"|"exp": {"add", "mul", "power"}}``,
+    where the level read is the character's (``Lv0``); empty if it spawns none.
+    """
+    text = _branch("".join(text_of(one, source) for one in statements), trigger)
+    rare = RARE.search(text)
+    spawned: dict[str, dict[str, float]] = {}
+    for found in STAT.finditer(text):
+        before = text[max(0, found.start() - 160) : found.end()]
+        if "Lv0" not in found["level"] and '"Lv0"' not in before:
+            continue
+        spawned.setdefault(
+            "hp" if found["stat"] == "MonsterHPTotal" else "exp",
+            {
+                "add": float(found["add"] or 0),
+                "mul": float(found["mul"] or 1),
+                "power": float(found["power"]),
+            },
+        )
+    return {
+        "rare": None
+        if rare is None
+        else {
+            "item": rare["item"],
+            "every": int(rare["every"]),
+            "below": int(float(rare["below"])),
+            "one_in": int(float(rare["one_in"])),
+            "hits": int(rare["hits"]) - 1,
+            "base": float(rare["base"]),
+            "step": float(rare["step"]),
+            "floor": float(rare["floor"]),
+            "adds": int(float(rare["adds"])),
+        },
+        "spawned": spawned,
+    }
+
+
+def _branch(text: str, trigger: str) -> str:
+    """``text`` from the test of ``trigger`` to the next trigger test, if any."""
+    start = text.find(f'"{trigger}"=={TRIGGER}')
+    if start < 0:
+        return text
+    end = text.find(f"=={TRIGGER}", start + len(trigger) + 4)
+    return text[start : end if end >= 0 else len(text)]
 
 
 def _counter(

@@ -29,6 +29,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.events import counts
+from idleonwikibot.core.wiki.subjects.events.box_rules import classify
 from idleonwikibot.core.wiki.subjects.events.counts import Span
 from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
 from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
@@ -69,15 +70,43 @@ def box_table(edition: Source, names: Source, box: str) -> dict[str, Any]:
     if counter is not None and not counter.before_roll:
         raise BoxRefused(f"{box}: its counter is raised after the roll")
     slot = counter.slot if counter is not None else None
-    leaves = [_leaf(box, row, slot) for row in rows]
-    milestones, ordinary = _milestones(box, leaves, slot)
+    sorted_out = classify(rows, names, edition)
+    leaves = [_leaf(box, row, slot) for row in sorted_out.rows]
+    milestones, ordinary = _milestones(box, leaves, slot) if leaves else ([], counts.EVERY)
     table = [_row(names, box, group, ordinary) for group in _grouped(leaves, milestones)]
-    return {
+    out: dict[str, Any] = {
         "box": names.item_name(box),
         "boxId": box,
         "milestones": [_milestone(names, one, slot) for one in milestones],
         "rows": [row for row in table if row is not None],
     }
+    if sorted_out.opening:
+        out["notOpened"] = sorted_out.opening
+    if sorted_out.rare is not None:
+        rare = dict(sorted_out.rare)
+        out["rare"] = {**rare, **_named(names, str(rare.pop("item")), rows[0])}
+    if sorted_out.once:
+        out["oncePerAccount"] = [
+            {"items": _items(names, one), **_quantity(one)} for one in sorted_out.once
+        ]
+        out["onceWhileEvent"] = sorted_out.once_while_event
+    if sorted_out.override is not None:
+        out["override"] = {
+            **_named(names, str(sorted_out.override["item"]), rows[0]),
+            "oneIn": sorted_out.override["one_in"],
+        }
+    if sorted_out.spawns:
+        out["spawns"] = [
+            {
+                "id": str(one.monster or one.item),
+                "name": names.enemy_name(str(one.monster or one.item)),
+                "chance": float(one.chance or 0),
+            }
+            for one in sorted_out.spawns
+        ]
+        stats = next((one.spawned for one in rows if one.spawned), {})
+        out["spawned"] = {key: value.model_dump() for key, value in stats.items()}
+    return out
 
 
 def _leaf(box: str, row: EventBoxOutcome, slot: int | None) -> _Leaf:
@@ -109,7 +138,10 @@ def _milestones(
             any(other.what == leaf.what and other.spans == leaf.spans for other in leaves if other.place == place)
             for place in places
         )
-        if sets or everywhere:
+        # A leaf that sets the counter is a milestone only where it replaces the
+        # roll at every draw range; in one range it is a row for its counts.
+        at_every = all(any(other.what == leaf.what for other in leaves if other.place == place) for place in places)
+        if (sets and at_every) or everywhere:
             found.setdefault((leaf.what, repr(leaf.spans)), leaf)
     ordinary = counts.EVERY
     for leaf in found.values():

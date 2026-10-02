@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
-from idleonwikibot.models.types import Count
+from idleonwikibot.models.types import Count, Numeric
 
 
 class BoxCounter(Model):
@@ -15,6 +15,34 @@ class BoxCounter(Model):
     #: Whether the raise comes before the roll, so a test of the slot in an
     #: outcome's path counts the box being opened.
     before_roll: bool
+
+
+class BoxRarePrize(Model):
+    """A prize that replaces a box's roll, by a chance that moves with the count.
+
+    It can be won on every ``every``-th box opened while fewer than ``below``
+    have been, and on 1 in ``one_in`` of the others; then ``hits`` in
+    ``max(base - step * boxes opened, floor)`` (a whole number) win it, and
+    winning adds ``adds`` to the count.
+    """
+
+    item: str
+    every: Count
+    below: Count
+    one_in: Count
+    hits: Count
+    base: Numeric
+    step: Numeric
+    floor: Numeric
+    adds: Count
+
+
+class SpawnedStat(Model):
+    """``floor(add + mul * level ^ power)``, the level being the character's."""
+
+    add: Numeric
+    mul: Numeric
+    power: Numeric
 
 
 class EventBoxOutcome(RollOutcome):
@@ -31,3 +59,7 @@ class EventBoxOutcome(RollOutcome):
     opens_with: str
     #: The box's counter; None where its statements raise no single slot by one.
     counter: BoxCounter | None = None
+    #: The box's replacing prize, where its branch has one.
+    rare: BoxRarePrize | None = None
+    #: The HP and EXP of the monster it spawns, by ``hp`` and ``exp``.
+    spawned: dict[str, SpawnedStat] = {}

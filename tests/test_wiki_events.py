@@ -28,8 +28,12 @@ def test_the_page_is_listed_once() -> None:
 def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
     found = events.editions()
     assert [f"{one['event']} {one['year']}" for one in found] == [
+        "Summer Break 2021",
         "Giftmas 2021",
+        "Easter 2022",
+        "iOS Release 2022",
         "Summer Break 2023",
+        "Falloween 2023",
         "Anniversary 2024",
         "Summer Break 2024",
         "Giftmas 2024",
