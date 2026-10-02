@@ -195,8 +195,12 @@ function p.upgrades(frame)
             { id = 'description', head = 'Description' } }, rows = rows })
 end
 
+-- A multiplier: to two decimals below 100 (1.25x), whole and grouped from 100 (1,379x).
 local function times(value)
-    return string.format('%.3g', value) .. 'x'
+    if value >= 100 then
+        return mw.language.getContentLanguage():formatNum(math.floor(value + 0.5)) .. 'x'
+    end
+    return (string.format('%.2f', value):gsub('0+$', ''):gsub('%.$', '')) .. 'x'
 end
 
 function p.eggs(frame)
