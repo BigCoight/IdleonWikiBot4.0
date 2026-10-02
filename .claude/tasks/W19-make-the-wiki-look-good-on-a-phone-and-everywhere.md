@@ -1,0 +1,84 @@
+# Task W19 — Make the wiki look good on a phone, and everywhere
+
+**Model:** Opus · **Size:** L · **Touches:** `wiki/Module_GameTable.lua`, `Template:GameTable/styles.css`, the modules that draw through them, a proposed rule for `MediaWiki:Mobile.css`, `standards/wiki_editing.md`
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, then
+W13's decisions 501 and 502 in
+[`context/decisions/page_tables_w13.md`](../context/decisions/page_tables_w13.md):
+the board standard this task builds on.
+
+## What the maintainer asked, as given
+
+> Some tables are absolutely unreadable on mobile, how can we fix this?
+>
+> It does effect a lot of tables though, not just w13s
+>
+> We should try move as much as we can to cards or tables depending on how
+> things look, we should have a task dedicated to prettying up, and making the
+> wiki better for mobile users specifically but look better overall.
+
+## What there is, measured 2026-10-02
+
+- **The wiki** runs MobileFrontend and TemplateStyles. `MediaWiki:Common.css`
+  is empty; `MediaWiki:Mobile.css` is 13,096 bytes with rules for
+  `.bubble-table` and `.droptable` and none for `.wikitable` in general.
+- **The board standard (W13, merged)**: `Module:GameTable`'s `p.cards` draws a
+  table laid out as a game's board, with `Template:GameTable/styles.css`. On a
+  narrow screen each card is a numbered tile linking to its line in a key
+  below; the key is hidden on a wide screen (decision 501). Gaming's Superbits
+  and Palette use it. **Research's Grid is a board still drawn as a table.**
+- **Bot tables**: 31 or more modules draw through `Module:GameTable` (`p.draw`).
+- **Other tables**: [`context/state/wiki-table-catalogue.md`](../context/state/wiki-table-catalogue.md)
+  lists 605 hand-written tables on 174 articles; tables drawn by row templates
+  and Cargo queries are on many more.
+- The example that started this: Gaming's Palette, 8 columns at about 45px
+  each on a 375px phone, words broken letter by letter (now a board).
+
+## How it runs
+
+1. **Read-only: the survey and the design.** Every article with a table or a
+   card-like layout, rendered at 375px and at desktop width in the browser pane
+   (`resize_window` presets `mobile` and `desktop`): what fails on a phone and
+   what looks poor on either, grouped by cause. For each group, the form it
+   should take, **cards (boards, card grids, upgrade lists) or a table (rows of
+   comparable numbers)**, shown on real pages before and after. **This is a
+   stop**, with the questions.
+2. **The fixes, each with the maintainer's go:**
+   - **One site-wide rule for every `.wikitable` on a phone**: the table scrolls
+     sideways in its own box rather than squeezing, and cells do not break
+     words. It belongs in `MediaWiki:Mobile.css`, which the bot does not edit:
+     written, tested on the sandbox through a TemplateStyles copy, and handed
+     to the maintainer.
+   - **`Module:GameTable`**: a scroll wrapper on every table it draws, a shared
+     look (spacing, headers, numbers aligned) in `Template:GameTable/styles.css`,
+     and `p.cards` used wherever the survey finds a board or card grid.
+     Research's Grid moves to a board.
+   - **Hand-written layouts** the survey names, converted to cards or a
+     cleaner table as one-off edits.
+3. **The rule for later work**, in the guide: cards or table by content, and
+   every new or changed table rendered at 375px and desktop before publishing.
+
+## Open questions
+
+1. **Site-wide or per table**: the `MediaWiki:Mobile.css` rule covers every
+   table at once, hand-written ones included. Or only the bot's tables and the
+   worst hand-written ones?
+2. **Wide tables on a phone**: scroll sideways, or reflow into a card per row?
+3. **How far "looking better" goes**: the bot's tables and the survey's worst
+   pages, or a pass over every page the bot draws?
+
+## Coordination
+
+W16 is running and draws through `Module:GameTable`. A change to the live
+module reaches every page that uses it at once: it is additive, rendered on a
+page from each module before and after, and published with the maintainer's
+go. Merge `main` before touching the module.
+
+## Acceptance
+
+- The survey: every failing or poor layout, by cause, before and after.
+- The bot's tables and boards render at 375px with no squeezed columns and no
+  word broken mid-word, and look as good or better on a desktop.
+- Research's Grid is a board.
+- The `MediaWiki:Mobile.css` rule, tested, handed over with what it fixes.
+- The guide carries the cards-or-table rule and the two-width check.

@@ -1,19 +1,19 @@
-# Dispatch prompt — Task W19
+# Dispatch prompt — Task W20
 
 | | |
 | --- | --- |
-| **Task** | W19 — Make every table readable on a phone |
-| **Brief** | [`.claude/tasks/W19-make-every-table-readable-on-a-phone.md`](../tasks/W19-make-every-table-readable-on-a-phone.md) |
+| **Task** | W20 — Fill Limited Specials and the event pages from every capture |
+| **Brief** | [`.claude/tasks/W20-fill-limited-specials-and-the-event-pages-from-every-capture.md`](../tasks/W20-fill-limited-specials-and-the-event-pages-from-every-capture.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
-| **Status** | **Ready.** The 375px survey is the first stop. |
+| **Size** | **L** |
+| **Status** | **Ready.** The per-capture inventory is the first stop, with the brief's four questions. |
 
-**Why this model.** Opus: a survey of every table at phone width in the browser pane, grouped by cause, and a change to `Module:GameTable` that 31 published modules and three running tasks depend on, judged page by page.
+**Why this model.** Opus: 53 archived builds read for two subjects whose data the game may hold only per build, laid against editor-owned pages, with history repositories in Task 10 Part 4's shape.
 
-**Why this effort.** `high`: the live module reaches every bot table at once; each change is rendered before and after on a page from every module that uses it.
+**Why this effort.** `high`: a long-horizon task across every capture, where each period or edition must be proved from the build it ran in.
 
-**Where it runs.** The worker branches from `main`, reads the guide and the brief there, and uses the built-in browser pane at the `mobile` preset for the survey.
+**Where it runs.** The worker branches from `main`, reads the archive from the main checkout (`archive/`, `archive/index.json`), the guide, the brief, W3's decisions and Task 10's brief.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -24,8 +24,8 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W19 — Make every table readable on a phone
-BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W19-make-every-table-readable-on-a-phone.md
+TASK: W20 — Fill Limited Specials and the event pages from every capture
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W20-fill-limited-specials-and-the-event-pages-from-every-capture.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
@@ -44,9 +44,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W19-phone-tables main
+         git switch -c task-W20-history main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W19-phone-tables ../wt-W19 main
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W20-history ../wt-W20 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -71,19 +71,18 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
      counts.
-   - **The survey is read-only and a stop**: every article with a table,
-     rendered at 375px in the browser pane (`resize_window` preset
-     `mobile`; reset to `desktop` after), each failing table grouped by
-     cause, and the design per cause shown on real pages, with the brief's
-     questions, before any change.
-   - **`MediaWiki:Mobile.css` is not the bot's to edit**: the site-wide rule
-     is written, tested on the sandbox through a TemplateStyles copy, and
-     handed to the maintainer.
-   - **`Module:GameTable` is live on 31 modules**: the change is additive,
-     rendered on a page from each module before and after, and published
-     with the maintainer's go. W13, W16 and W18 are running; W13 Part D adds
-     `p.cards` to the same module, so merge `main` before touching it.
-   - **Repositories**: this task builds none.
+   - **Part 1 is read-only and a stop**: for every capture, what it holds
+     of the Gem Shop's limited offers and of each event, laid against
+     `Gem Shop/Limited Specials` and the `Events/` pages, with the brief's
+     questions, before any code. Read the archive from the main checkout;
+     a worktree has none.
+   - **The history data** follows Task 10 Part 4: filled once from the
+     archive, appended by `update`, never re-read from scratch.
+   - **Pages with the maintainer's go**: every wiki-only fact carried word
+     for word and labelled as the wiki's; the banner pictures kept.
+   - **Repositories**: whether this task may build the history repositories
+     is the brief's question 3; until answered, they go to the Master
+     Architect.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 
@@ -95,8 +94,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 
 8. FINISH. Only if step 7 passed.
-   - **`git branch --show-current` must say `task-W19-phone-tables`.**
-   - Write `.claude/changes/W19-phone-tables.md` in the same commit:
+   - **`git branch --show-current` must say `task-W20-history`.**
+   - Write `.claude/changes/W20-history.md` in the same commit:
      `bump:` minor. `format:` true only if exported data's shape changed --
      export one capture with old code and new and compare the keys.
      `renderer:` true if rendered logic text moved. Say where the suite ran and
