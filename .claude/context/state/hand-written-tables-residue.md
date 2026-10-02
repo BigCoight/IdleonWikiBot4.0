@@ -2,30 +2,11 @@
 
 Items a drawn table leaves open. Each names what reopens it and who acts.
 
-## To run again
-
-| Table | Reopened by | What to run |
-| --- | --- | --- |
-| `Events/Shop` (`Module:EventShop/data.json`) | Every earlier build re-downloaded into the archive | `wiki-data` for `Module:EventShop/data.json`; compare each upgrade's `earlier` list, then `Data:Event Shop Notes` |
-
-**Events/Shop.** The price history is `EventShopHistoryRepo`'s editions, one per
-archived build whose lineup changed. The archive lacks builds: More Storage
-(10 points, Valenslimes Day 2025) is in no archived build's shop, and is
-carried as a note on Storage Chest's Source cell. With the earlier builds
-archived, the data is regenerated, the tooltips gain the editions now missing,
-and a note the data then states (More Storage, an earlier price) is removed
-from the notes page.
-
-## Held
-
-| Page | State | Waits for |
-| --- | --- | --- |
-| `Events/Shop` | Its data, module, notes and seven pictures are published; the drawn table is on `User:BigCoight/sandbox/Events/Shop`. The article still holds its hand-written table (revision 93674). | The maintainer's go, once the earlier builds are archived |
-
 ## Handed to other tasks
 
 | Page | Task | Carried with it |
 | --- | --- | --- |
+| `Events/Shop` | W20, which reads `archive/` and `archive-old/` | Published by W16: `Module:EventShop/data.json`, `Module:EventShop` (`p.shop`), `Data:Event Shop Notes` (44 notes: each Source cell word for word, More Storage on Storage Chest's, two "Works like Sacred Methods Pack" lines, two picture names, one typo correction) and seven pictures (Noble Sluggo, 6 Star Cardifiers, Elegant Ribbons, Fishmaxxing, Dough Roller, Bejeweled Ladle, Boat Discount). The drawn table is on `User:BigCoight/sandbox/Events/Shop`; the article is untouched (revision 93674). Code: `subjects/event_shop.py`, `tests/test_wiki_event_shop.py`; decisions in `decisions/drawing_hand_written_tables.md` (price history on hover, More Storage as a note, description additions as a line). |
 | Killroy's Slaughterhouse (Skull Shop, Room Upgrades, Killroy Prime) | W22, after the Architect's Task 14 | The maintainer's answer for the Skull Shop: drawn as `Module:GameTable` cards (W13's board standard), all 20 offers, grouped by unlock. |
 
 ## To file as tasks
