@@ -1,0 +1,27 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The tabs come from [[Module:Bosses/data.json]] and the rows from the '''EnemyDrops''' Cargo table, which [[Data:Enemy Drops]] fills from [[Module:Enemy/data.json]]; IdleonWikiBot writes both from the game's own files. '''This template and [[Module:Bosses]] are presentation and are safe to edit''' — the bot never writes them.
+}}
+
+A boss's drops: one tab for each difficulty the door offers, each a
+[[Template:EnemyDropTable]] of that difficulty's monster. Replaces the
+<code>{{tl|DropTable/head}}</code> tabs typed on the boss pages.
+
+=== Usage ===
+<pre>{{BossDropTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>boss</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== What each tab says ===
+* A kill rolls the list three times, and the caption says so. Each row's chance is per roll: the figure the item's own page gives.
+* The portal crystal and the merit rewards are added once per kill, after the rolls, and say so.
+* A merit reward is shown at the merit's first level, with the merit and its step named.
+</noinclude><includeonly>{{#invoke:Bosses|drops}}</includeonly>

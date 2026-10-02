@@ -10,6 +10,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     NOTICE,
     DataPage,
 )
+from idleonwikibot.core.wiki.subjects.spelunking.auto import spelunking_auto_rows
 from idleonwikibot.core.wiki.subjects.spelunking.rocks import (
     spelunking_rows,
     spelunking_tunnel_rows,
@@ -37,6 +38,7 @@ def spelunking_data(source: Source, version: str) -> DataPage:
     hauls = spelunking_haul_rows(source)
     amber = spelunking_amber_rows(source)
     chapters = spelunking_chapter_rows(source)
+    auto = spelunking_auto_rows(source)
     payload = {
         "_generated": {
             "by": "IdleonWikiBot",
@@ -50,6 +52,7 @@ def spelunking_data(source: Source, version: str) -> DataPage:
             "hauls": len(hauls),
             "amber": len(amber),
             "chapters": len(chapters),
+            "autoTiers": len(auto["tiers"]) if auto else 0,
         },
         "rocks": rows,
         "tunnels": tunnels,
@@ -58,6 +61,7 @@ def spelunking_data(source: Source, version: str) -> DataPage:
         "hauls": hauls,
         "amber": amber,
         "chapters": chapters,
+        "auto": auto,
     }
     return DataPage(
         title="Module:Spelunking/data.json",

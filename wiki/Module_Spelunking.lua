@@ -12,6 +12,9 @@
 -- p.bosses  how many of them are a tunnel's lore boss.
 -- p.tunnels how many tunnels the game has named.
 -- p.upgrades how many upgrades the shop sells.
+-- p.auto       the Auto button's speeds, from data.auto
+-- p.autoElixirs when Auto uses each elixir
+-- p.autoValue  one number of the Auto rule, for a sentence
 
 local data = mw.loadJsonData('Module:Spelunking/data.json')
 local p = {}
@@ -307,8 +310,8 @@ function p.shop(frame)
         '|+ ' .. (frame.args.caption or 'Spelunking Shop Upgrades'),
         '!Column!!Image!!Name!!Description',
         "!style='min-width:20%'|[[File:Spelunking Amber 1.png|" .. AMBER
-            .. "|link=]] Cost<br><small>Base cost. A talent, a meal and a Sushi "
-            .. "bonus each discount what you actually pay.</small>",
+            .. "|link=]] Cost{{Tooltip|Base cost. A talent, a meal, bonuses from "
+            .. "Sushi and Jelly Operator each discount what you actually pay.|*}}",
         '!Max Lv!!Upgrades To Unlock',
     }
     local seen = nil
@@ -429,6 +432,110 @@ function p.chapters(frame)
     flush()
     out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The Auto button: one row per speed, from data.auto.
+--
+-- Every time is the game's own: an action every so many engine updates, ten
+-- milliseconds apart. The bot works them out; this only draws them.
+local function number(n)
+    return '{{Numdisplay|' .. string.format('%.10g', n) .. '}}'
+end
+
+local function seconds(n)
+    return number(n) .. '&nbsp;s'
+end
+
+function p.auto(frame)
+    local auto = data.auto
+    if not auto then return '' end
+    local gems = '[[Gem Shop|' .. auto.gemPurchase .. ']]'
+    local out = {
+        '{| class="wikitable" style="text-align:center"',
+        '! Clicks on AUTO !! Needs !! Time between actions'
+            .. ' !! Actions a second !! Compared with one click'
+            .. ' !! After an elixir !! After the hole is found',
+    }
+    for _, one in ipairs(auto.tiers) do
+        local needs
+        if one.purchases == 0 then
+            needs = "the Shop's [[#Shop|" .. auto.shopUpgrade .. ']], or 1 ' .. gems
+        else
+            needs = number(one.purchases) .. ' ' .. gems
+        end
+        out[#out + 1] = '|-'
+        out[#out + 1] = table.concat({
+            '| ', number(one.tier), ' || ', needs,
+            ' || ', seconds(one.seconds), ' || ', number(one.perSecond),
+            ' || &times;', number(one.relative),
+            ' || ', seconds(one.afterElixir), ' || ', seconds(one.afterHole),
+        })
+    end
+    out[#out + 1] = '|}'
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- When Auto uses each elixir, one row per elixir the game lists.
+--
+-- The pictures are 92 px, so a size is given: held to a height, which keeps
+-- each picture's own shape, and smaller where one sits inside a sentence.
+local function elixirIcon(position, size)
+    return '[[File:Spelunking Elixir ' .. position .. '.png|' .. (size or 'x40px') .. '|link=]]'
+end
+
+local function autoRule(one)
+    local when = one.when
+    if when == 'never' then
+        return 'Never. Use it by hand.'
+    elseif when == 'always' then
+        return 'Straight away, then again each action while any are left. Each use adds to the last.'
+    elseif when == 'inactive' then
+        return 'Whenever its effect is not already running.'
+    elseif when == 'stamina' then
+        return 'Once the stamina spent in the delve passes ' .. number(one.percent)
+            .. "% of the crew's combined max stamina, then each action while any are left."
+    elseif when == 'decayed' then
+        return 'After a swing fails for lack of POW, when its effect is off or has worn off: it starts at &times;'
+            .. number(one.decayBase) .. ' and loses ' .. number(one.decayPercent)
+            .. '% each depth, so it is below &times;1 after ' .. number(one.decayDepths) .. ' depths.'
+    elseif when == 'flag' and one.source == 'new_depth' then
+        local said = 'Once on each new depth.'
+        if one.notWhile then
+            said = said .. ' Not while ' .. elixirIcon(one.notWhile, 'x20px') .. "'s effect is running."
+        end
+        return said
+    elseif when == 'flag' and one.source == 'new_depth_chance' then
+        return 'Sometimes on a new depth: each floor space the depth before had adds a '
+            .. '{{Chancedisplay|' .. string.format('%.10f', one.chance):gsub('0+$', '') .. '}} chance.'
+    end
+    return '<span class="error">Module:Spelunking: no wording for the Auto rule ' .. mw.text.nowiki(tostring(when)) .. '</span>'
+end
+
+function p.autoElixirs(frame)
+    local auto = data.auto
+    if not auto then return '' end
+    local out = {
+        '{| class="wikitable"',
+        '! Elixir !! When Auto uses it',
+    }
+    for _, one in ipairs(auto.elixirs) do
+        out[#out + 1] = '|-'
+        out[#out + 1] = '| style="text-align:center" | ' .. elixirIcon(one.position) .. ' || ' .. autoRule(one)
+    end
+    out[#out + 1] = '|}'
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- One number of the Auto rule, for a sentence: spotTries, tutorialSteps, updateMs.
+local AUTO_VALUES = { spotTries = true, tutorialSteps = true, updateMs = true }
+
+function p.autoValue(frame)
+    local name = frame.args[1] or ''
+    local auto = data.auto
+    if not AUTO_VALUES[name] or not auto or auto[name] == nil then
+        return '<span class="error">Module:Spelunking: no Auto value ' .. mw.text.nowiki(name) .. '</span>'
+    end
+    return frame:preprocess(number(auto[name]))
 end
 
 return p

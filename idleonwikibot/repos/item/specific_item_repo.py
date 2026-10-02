@@ -135,8 +135,9 @@ class SpecificItemRepo(Repository[BaseItem]):
 
     details: ItemDetailRepo
     cards: CardRepo
-    drop_chances: CardDropChanceRepo
-    keychain_bonuses: DungeonKeychainBonusRepo
+    #: None for a build older than this table; see `Repository.optional_dependencies`.
+    drop_chances: CardDropChanceRepo | None
+    keychain_bonuses: DungeonKeychainBonusRepo | None
     statues: StatueRepo
     tackle: FishingToolkitRepo
     stamp_descriptions: StampDescriptionRepo
@@ -224,7 +225,11 @@ class SpecificItemRepo(Repository[BaseItem]):
         return TrapBoxItem.from_definition(definition, trap_box=ladder)
 
     def _keychain(self, definition: ItemDefinition) -> BaseItem:
-        bonuses = self.keychain_bonuses.get(definition.detail.internal_name)
+        bonuses = (
+            self.keychain_bonuses.get(definition.detail.internal_name)
+            if self.keychain_bonuses
+            else None
+        )
         # " OR ", not a comma: a keychain rolls one of its bonuses, and a
         # comma would read as though it got all of them.
         rendered = (
@@ -273,7 +278,7 @@ class SpecificItemRepo(Repository[BaseItem]):
         """
         internal_name = definition.detail.internal_name
         card = self.cards.get(internal_name.removeprefix("Cards"))
-        chance = self.drop_chances.get(internal_name)
+        chance = self.drop_chances.get(internal_name) if self.drop_chances else None
         return CardItem.from_definition(
             definition,
             card=card,

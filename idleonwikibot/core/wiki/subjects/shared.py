@@ -226,3 +226,29 @@ def item_field(field: str, value: Any) -> dict[str, Any]:
     if isinstance(value, float):
         return {field: whole(value)}
     return {field: str(value)}
+
+
+def figure(value: float) -> str:
+    """A number as the per-level notation writes it: up to ten significant figures."""
+    return f"{float(value):.10g}"
+
+
+def per_level(value: float, base: float = 0) -> str:
+    """A game mark filled per level: ``{10 per level}``, or ``{50 + 10 per level}``
+    over a base. The notation every generated table uses."""
+    if base:
+        return "{" + f"{figure(base)} + {figure(value)} per level" + "}"
+    return "{" + f"{figure(value)} per level" + "}"
+
+
+def without_phrases(text: str, phrases: tuple[str, ...]) -> str:
+    """The game's text with each phrase cut from where it starts to the end of its
+    ``@``-separated line, and a line left empty dropped. For the phrases a
+    screen fills from a save (*Total Bonus*): the wiki has none to fill them."""
+    lines = []
+    for line in text.split("@"):
+        cut = min((line.find(one) for one in phrases if one in line), default=-1)
+        kept = line[:cut].rstrip() if cut >= 0 else line
+        if kept.strip():
+            lines.append(kept)
+    return "@".join(lines)

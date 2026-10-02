@@ -80,6 +80,15 @@ class TestBonusSlots:
         item = ArmourItem.from_definition(equipment(UQ1txt="%_BOSS_DAMAGE"))
         assert item.misc_1 == "0% Boss Damage"
 
+    def test_a_leading_underscore_is_the_space_after_the_value(self) -> None:
+        # The game writes the space between value and words as a leading `_`.
+        # Dropping it publishes "250Base Damage" (WorshipSkull8, 22 values on
+        # 1.22).
+        item = ArmourItem.from_definition(
+            equipment(UQ1txt="_BASE_DAMAGE", UQ1val=250)
+        )
+        assert item.misc_1 == "250 Base Damage"
+
 
 class TestSkillPower:
     """One column, two meanings, decided by the item's name."""

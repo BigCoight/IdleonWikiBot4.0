@@ -25,7 +25,9 @@ from __future__ import annotations
 
 import re
 import tomllib
+from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 from idleonwikibot import paths
@@ -284,6 +286,38 @@ class VersionTable:
             self.path.write_text("".join(kept), encoding="utf-8")
         return removed
 
+    def arrange(self, published: Mapping[str, datetime]) -> bool:
+        """Put the rows in publication order, keeping every row's text.
+
+        The file order is the build order :meth:`Archive.in_build_order` reads,
+        and :meth:`record` appends -- so a sweep that names builds older than
+        the newest row would otherwise list them as the newest.
+
+        Args:
+            published: sha256 -> when the build was published. A row not in it
+                keeps its place after the row it follows; rows before every
+                dated row stay first.
+
+        Returns:
+            True if the order changed.
+        """
+        if not self.path.is_file():
+            return False
+        blocks = _blocks(self.path.read_text(encoding="utf-8"))
+        earliest = datetime.min.replace(tzinfo=UTC)
+        keys: list[datetime] = []
+        carried = earliest
+        for block in blocks:
+            sha = _sha_in(block)
+            carried = published.get(sha, carried) if sha is not None else earliest
+            keys.append(carried)
+        order = sorted(range(len(blocks)), key=lambda index: (keys[index], index))
+        if order == list(range(len(blocks))):
+            return False
+        arranged = "".join(_terminated(blocks[index]) for index in order)
+        self.path.write_text(arranged.rstrip("\n") + "\n", encoding="utf-8")
+        return True
+
     def _rewrite_label(self, sha256: str, label: str) -> None:
         """Replace the ``label =`` line of one row and nothing else."""
         blocks = _blocks(self.path.read_text(encoding="utf-8"))
@@ -320,6 +354,17 @@ def _blocks(text: str) -> list[str]:
     if current:
         blocks.append("".join(current))
     return blocks
+
+
+def _terminated(block: str) -> str:
+    """One block ending in a blank line, so it can be moved without merging.
+
+    The last block of a file may end without one, and moved into the middle it
+    would run into the header of the row after it.
+    """
+    if block.endswith("\n\n"):
+        return block
+    return block.rstrip("\n") + "\n\n"
 
 
 def _sha_in(block: str) -> str | None:

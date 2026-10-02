@@ -32,7 +32,7 @@ from __future__ import annotations
 import argparse
 
 from idleonwikibot.core.cli.common import fail
-from idleonwikibot.paths import DOCS_ROOT, REPO_ROOT
+from idleonwikibot.paths import DOCS_ROOT, MAIN_CHECKOUT, REPO_ROOT
 
 #: Where the written cheat sheet goes. Under `docs/` and not `reports/`: this is
 #: the manual, and it is the one generated file that belongs there (decision
@@ -187,11 +187,13 @@ def _relative(default: str) -> str:
     The roots default to absolute paths under whoever's home directory ran the
     command. `docs/commands.md` is committed, so writing those in would make the
     page differ between machines and turn every regeneration into a diff about
-    nothing -- and would put a person's home directory in git.
+    nothing -- and would put a person's home directory in git. A root under the
+    main checkout, `archive-old/` from a worktree, is written the same way, so
+    the page reads the same from either.
     """
-    root = str(REPO_ROOT)
-    if default.startswith(root):
-        return "." + default[len(root) :].replace("\\", "/")
+    for root in (str(REPO_ROOT), str(MAIN_CHECKOUT)):
+        if default.startswith(root):
+            return "." + default[len(root) :].replace("\\", "/")
     return default
 
 

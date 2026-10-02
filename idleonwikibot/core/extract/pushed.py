@@ -39,6 +39,19 @@ def pushed_at(prototype: Node, source: bytes, index: int) -> Literal | list[Lite
             fewer pushes, or the value is neither a literal nor a temporary
             list of literals.
     """
+    return _value(prototype, source, push_at(prototype, index))
+
+
+def push_at(prototype: Node, index: int) -> Node:
+    """The ``index``-th ``this._GenINFO.push(...)`` call in ``prototype``, itself.
+
+    For a fact whose value is computed rather than literal: the caller reads
+    the code around the call.
+
+    Raises:
+        FactNotFound: If a push before it runs in a loop's body, or there are
+            fewer pushes.
+    """
     pushes = _pushes(prototype, "this", SCRATCH)
     position = -1
     for push in pushes:
@@ -50,7 +63,7 @@ def pushed_at(prototype: Node, source: bytes, index: int) -> Literal | list[Lite
             continue
         position += 1
         if position == index:
-            return _value(prototype, source, push)
+            return push
     raise FactNotFound(f"{SCRATCH} has {position + 1} pushes, not {index + 1}")
 
 

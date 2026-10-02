@@ -18,7 +18,20 @@ from idleonwikibot.core.store.labels import (
 
 
 class TestTheShape:
-    @pytest.mark.parametrize("label", ["1.20", "1.20a", "1.20z", "2.35", "10.4c"])
+    @pytest.mark.parametrize(
+        "label",
+        [
+            "1.20",
+            "1.20a",
+            "1.20z",
+            "2.35",
+            "10.4c",
+            "O1.91",
+            "O2.41b",
+            "2021-04-02",
+            "2021-04-02a",
+        ],
+    )
     def test_a_release_or_a_lettered_build_is_a_label(self, label: str) -> None:
         assert check(label) == label
 
@@ -30,6 +43,9 @@ class TestTheShape:
             "1.20ab",  # two letters is not this scheme
             "1.21-hotfix",  # the shape this replaced
             "1",  # no minor
+            "o1.91",  # the series prefix is a capital
+            "2021-4-2",  # a date is written in full
+            "O2021-04-02",  # a date is not in either series
             "",
         ],
     )
@@ -50,6 +66,8 @@ class TestTheShape:
 
     def test_a_label_splits_into_its_release_and_its_letter(self) -> None:
         assert parse("1.20a") == ("1.20", "a")
+        assert parse("O1.91b") == ("O1.91", "b")
+        assert parse("2021-04-02a") == ("2021-04-02", "a")
         assert parse("1.20") == ("1.20", "")
         assert parse("nonsense") is None
 
@@ -72,6 +90,13 @@ class TestWhatComesNext:
         # lost six of seven on 2026-08-28. Reusing its letter would give one name
         # to two builds.
         assert next_label(["1.21", "1.21b"], "1.21") == "1.21c"
+
+    def test_an_old_series_release_counts_apart_from_the_new(self) -> None:
+        assert next_label(["1.91"], "O1.91") == "O1.91"
+        assert next_label(["O1.91"], "O1.91") == "O1.91a"
+
+    def test_a_second_build_on_one_date_takes_a(self) -> None:
+        assert next_label(["2021-04-02"], "2021-04-02") == "2021-04-02a"
 
     def test_the_release_must_be_a_release(self) -> None:
         with pytest.raises(InvalidLabel, match="not a release"):

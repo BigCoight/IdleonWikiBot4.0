@@ -36,14 +36,15 @@ The note appears where the call sits, as [[Template:npc]]'s
 <code>notes=</code> did — under the box, as prose. It is stored as well, so
 [[Data:NPCNotes]] can list every note on the wiki in one table.
 
-=== The override columns are declared but not yet read ===
-'''<code>world</code>, <code>location</code> and <code>type</code> are stored
-and nothing shows them yet.''' [[Template:NPCInfobox]] draws the bot's values
-only. The columns are here so the correction has somewhere to live the day the
-box reads them, and so a wrong value can be recorded now.
+=== The overrides replace the bot's value in the infobox ===
+'''<code>world</code>, <code>location</code> and <code>type</code> are shown by
+[[Template:NPCInfobox]] in place of the bot's value''', with a small
+<code>*</code> whose tooltip says an editor set it and what the game data gives.
+An override that equals the bot's value shows no mark.
 
-Until then, a wrong world or area is fixed in the bot — which fixes every page
-at once, and is the better repair anyway.
+Use one for an answer the game does not hold (an event NPC's area, a secret
+NPC's type). A value the bot has wrong is better fixed in the bot, which
+fixes every page at once.
 
 The joke fields take no override on purpose. Nothing in the game holds a star
 sign, a maiden name or a birth weight, and the bot rolls all three from the

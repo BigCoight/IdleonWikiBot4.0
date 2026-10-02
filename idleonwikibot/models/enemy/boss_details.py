@@ -47,7 +47,7 @@ class BossDetails(Model):
     keys: Count
     attacks: list[BossAttack] = []
 
-    #: The boss's shipped name -- `wolfA` is `Chizoar`. The same for all three
+    #: The boss's shipped name -- `wolfA` is `Amarok`. The same for all three
     #: difficulties, because the difficulty is this project's key, not the
     #: game's.
     display_name: ShippedName = None

@@ -15,10 +15,11 @@ Nothing on this page is stored. Editing it changes no note.
 == Quest notes ==
 
 {| class="wikitable sortable"
-! NPC !! Quest !! Note !! Daily
+! NPC !! Quest !! Note
 {{#cargo_query:tables=QuestNotes,QuestData
-|join on=QuestNotes.Npc=QuestData.Npc AND QuestNotes.QuestNumber=QuestData.QuestNumber
-|fields=QuestNotes.Npc=Npc,QuestData.Name=Quest,QuestNotes.Note=Note,QuestNotes.Daily=Daily
+|join on=QuestNotes.Npc=QuestData.Npc
+|where=QuestNotes.QuestNumber=QuestData.QuestNumber
+|fields=QuestNotes.Npc=Npc,QuestData.Name=Quest,QuestNotes.Note=Note
 |order by=QuestNotes.Npc,QuestNotes.QuestNumber
 |limit=500
 |format=template
@@ -38,7 +39,7 @@ This second table asks the notes table alone, so every note is in it. A note
 here that is not above is one to look at.
 
 {{#cargo_query:tables=QuestNotes
-|fields=Npc,QuestNumber=Number,Note,Daily
+|fields=Npc,QuestNumber=Number,Note
 |order by=Npc,QuestNumber
 |limit=500
 |format=table

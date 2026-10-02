@@ -16,6 +16,9 @@ from tree_sitter import Tree
 from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
+from idleonwikibot.core.extract.boss_rules import BOSS_RULES
+from idleonwikibot.core.extract.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.button_bonuses import BUTTON_BONUSES
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
@@ -27,12 +30,15 @@ from idleonwikibot.core.extract.colosseum_chests import COLOSSEUM_CHESTS
 from idleonwikibot.core.extract.companion_food import COMPANION_FOOD
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+from idleonwikibot.core.extract.cooking_spices import COOKING_SPICES
 from idleonwikibot.core.extract.coral_fills import CORAL_FILLS
 from idleonwikibot.core.extract.coral_rules import CORAL_RULES
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
+from idleonwikibot.core.extract.crop_rules import CROP_RULES
 from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
+from idleonwikibot.core.extract.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.core.extract.enemy_rules import ENEMY_RULES
 from idleonwikibot.core.extract.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
@@ -40,8 +46,10 @@ from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
+from idleonwikibot.core.extract.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
+from idleonwikibot.core.extract.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
@@ -56,15 +64,21 @@ from idleonwikibot.core.extract.msa_bonuses import MSA_BONUSES
 from idleonwikibot.core.extract.obol_rules import OBOL_RULES
 from idleonwikibot.core.extract.orion_fills import ORION_FILLS
 from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
+from idleonwikibot.core.extract.palette_rules import PALETTE_RULES
 from idleonwikibot.core.extract.pet_arena_rules import PET_ARENA_RULES
 from idleonwikibot.core.extract.post_office_rewards import POST_OFFICE_REWARDS
 from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
+from idleonwikibot.core.extract.recipe_rules import RECIPE_RULES
 from idleonwikibot.core.extract.report import SectionResult
+from idleonwikibot.core.extract.research_grid_fills import RESEARCH_GRID_FILLS
+from idleonwikibot.core.extract.ribbon_rules import RIBBON_RULES
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.snail_ranks import SNAIL_RANKS
 from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
+from idleonwikibot.core.extract.spelunking_auto_mode import SPELUNKING_AUTO_MODE
+from idleonwikibot.core.extract.sticker_depot import STICKER_DEPOT
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
 from idleonwikibot.core.extract.table_rules import TABLE_RULES
@@ -142,6 +156,20 @@ FACTS: tuple[Fact, ...] = (
     COLOSSEUM_CHESTS,
     CLAMWORKS_NAMES,
     CORAL_FILLS,
+    BOSS_RULES,
+    FORGE_CARD_DROP,
+    SPELUNKING_AUTO_MODE,
+    ARMORY_FILLS,
+    CROP_RULES,
+    STICKER_DEPOT,
+    RESEARCH_GRID_FILLS,
+    RIBBON_RULES,
+    RECIPE_RULES,
+    COOKING_SPICES,
+    BREEDING_UPGRADES,
+    GAMING_LAYOUT,
+    DUNGEON_RANKS,
+    PALETTE_RULES,
 )
 
 

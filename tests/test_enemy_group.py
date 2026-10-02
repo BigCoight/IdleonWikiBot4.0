@@ -31,6 +31,20 @@ from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
 
+#: Amarok's fight and kill as `core.extract.boss_rules` records them: three
+#: difficulties, each rolling its own list and splicing the crystal.
+AMAROK_RULES = {
+    "boss_rules": {
+        "fights": [{"boss": 0, "map": 29, "health": {"kind": "row"}, "damage_row": 0, "difficulties": 3}],
+        "emperor_hit": {"max_hp_divisor": 10, "cap": 9999999, "heal": 0.02},
+        "minion_heal": {"monster": "w5b6", "map": 214, "boss": 4, "delay": 15000, "percent": [1.5, 2, 2]},
+        "round_ends_on_map": 165,
+        "kills": [{"monsters": ["wolfA", "wolfB", "wolfC"], "rolls": 3,
+                   "splices": [{"item": "Crystal1", "quantity": 1}]}],
+        "spawns": [],
+    }
+}
+
 
 @pytest.fixture
 def build(tmp_path: Path) -> BuildVersion:
@@ -144,8 +158,10 @@ class TestDropTables:
 
 
 class TestEnemyTables:
-    def test_a_guaranteed_insert_goes_to_the_front(self, build: BuildVersion) -> None:
-        version = build(MonsterDrops={"wolfA": [["COIN", "0.5", "10", "N/A"]]})
+    def test_a_guaranteed_splice_goes_to_the_front(self, build: BuildVersion) -> None:
+        version = build(
+            MonsterDrops={"wolfA": [["COIN", "0.5", "10", "N/A"]]}, _customblocks=AMAROK_RULES
+        )
         table = MonsterDropRepo.load(version).require("wolfA")
         assert [drop.item for drop in table.drops] == ["Crystal1", "COIN"]
 
@@ -158,10 +174,16 @@ class TestEnemyTables:
                 "wolfA": [["COIN", "0.5", "10", "N/A"]],
                 "wolfB": [["COIN", "0.5", "10", "N/A"]],
                 "wolfC": [["COIN", "0.5", "10", "N/A"]],
-            }
+            },
+            _customblocks=AMAROK_RULES,
         )
         repo = MonsterDropRepo.load(version)
         assert all(repo.require(f"wolf{d}").drops[0].item == "Crystal1" for d in "ABC")
+
+    def test_without_the_boss_rules_no_crystal_is_spliced(self, build: BuildVersion) -> None:
+        version = build(MonsterDrops={"wolfA": [["COIN", "0.5", "10", "N/A"]]})
+        table = MonsterDropRepo.load(version).require("wolfA")
+        assert [drop.item for drop in table.drops] == ["COIN"]
 
     def test_a_gated_insert_keeps_its_condition(self, build: BuildVersion) -> None:
         version = build(MonsterDrops={"pincermin": [["COIN", "0.5", "10", "N/A"]]})

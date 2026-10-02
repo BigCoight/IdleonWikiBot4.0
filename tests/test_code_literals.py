@@ -42,6 +42,16 @@ def test_a_threshold_chain_is_the_value_below_each_threshold() -> None:
     ]
 
 
+def test_a_step_of_two_comparisons_is_below_the_larger() -> None:
+    # `12>t||16>t` holds for every t below 16; reading it as below 12 would
+    # give slots 12 to 15 the chain's last value.
+    source = b"x=4>t?100:8>t?400:12>t||16>t?1e5:400;"
+    tree = parse(source)
+    chain = tree.root_node.named_children[0].named_children[0].child_by_field_name("right")
+    assert chain is not None
+    assert [step["below"] for step in threshold_chain(chain, source)["steps"]] == [4.0, 8.0, 16.0, None]
+
+
 def test_a_chain_comparing_two_things_is_refused() -> None:
     # A step reading another value is another rule; reading it into the same
     # table would give points bought the thresholds of something else.

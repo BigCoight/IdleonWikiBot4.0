@@ -5,6 +5,8 @@
 - **Territories** (`BreedingTerritoryFightRepo`, `MonsterRepo`): each territory's group,
   the foraging it needs, and its enemies by name with their health.
 - **Arena bonuses** (`BreedingArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at.
+- **Mobs** and **upgrades**: the Unlockable Mobs and the Upgrade Tab, built in
+  :mod:`.breeding_tables`.
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ from __future__ import annotations
 import json
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.breeding_tables import mobs, upgrades
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
@@ -63,6 +66,8 @@ def breeding_data(source: Source, version: str) -> DataPage:
             {"rank": one.rank, "text": said(one.description), "round": one.round}
             for one in source.repo(BreedingArenaBonusRepo).as_list
         ],
+        "mobs": mobs(source),
+        "upgrades": upgrades(source),
     }
     return DataPage(
         title="Module:Breeding/data.json",

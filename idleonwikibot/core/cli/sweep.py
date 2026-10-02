@@ -1,13 +1,16 @@
 """``sweep`` -- fetch the depot's history, capture it, then name it.
 
-The long one. Two years of manifests is 99 builds, about fifteen gigabytes of
-downloading and ten hours of work, so everything here is built to be stopped and
-started again: each build is captured before the next is fetched, the archive
-records the manifest each capture came from, and a second run skips what the
-first already got.
+The long one. The whole list is 219 default-branch manifests, at about 157 MB
+of downloading and several minutes of work each, so everything here is built to
+be stopped and started again: each build is captured before the next is
+fetched, the archive records the manifest each capture came from, and a second
+run skips what the first already got.
 
 Naming happens once at the end, over the whole run -- see :mod:`store.sweep` for
 why a label cannot be decided one build at a time.
+
+A sweep writes `archive-old/`, which exists only in the main checkout, so it
+refuses to run from a worktree. ``--dry-run`` writes nothing and runs anywhere.
 """
 
 from __future__ import annotations
@@ -45,6 +48,7 @@ from idleonwikibot.core.store.recover import (
 )
 from idleonwikibot.core.store.stated_version import SECTION, stated_version
 from idleonwikibot.core.store.sweep import (
+    RENUMBERED,
     SWEEP_YEARS,
     Published,
     SweepReport,
@@ -54,7 +58,8 @@ from idleonwikibot.core.store.sweep import (
     plan,
     plan_renames,
 )
-from idleonwikibot.core.store.versions import VersionLabel
+from idleonwikibot.core.store.versions import VersionLabel, VersionTable
+from idleonwikibot.paths import OLD_ARCHIVE_ROOT, REPO_ROOT, main_checkout
 from idleonwikibot.repos.version import Version
 
 #: The hand-transcribed manifest list. SteamDB serves 403 to a fetch and a
@@ -78,9 +83,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         type=int,
         default=SWEEP_YEARS,
         help="Bound the run to this many years, for a short one. By default "
-        "the data decides: the run walks back until it reaches a build whose "
-        "RANDOlist states no version, and stops there. A date is a guess about "
-        "where the version banner starts; the banner itself is not.",
+        "the run takes every manifest the list holds.",
     )
     sweep.add_argument(
         "--username",
@@ -95,8 +98,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--dry-run",
         action="store_true",
         help="Say what is in range and stop. Costs nothing and is the sensible "
-        "thing to run first, though it can only say what the run will consider "
-        "-- where it stops depends on what the builds say about themselves.",
+        "thing to run first.",
     )
     sweep.add_argument(
         "--limit",
@@ -119,22 +121,60 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Skip fetching and name what the archive already holds. The second "
         "pass on its own, for when a run was interrupted after capturing.",
     )
+    sweep.add_argument(
+        "--old-archive-root",
+        type=Path,
+        default=OLD_ARCHIVE_ROOT,
+        help="Where a build published before the renumbering of 6 November 2025 "
+        "is filed: a local copy, never committed. Every other build goes to "
+        "--archive-root. A manifest either one holds is not fetched again.",
+    )
+    sweep.add_argument(
+        "--version-table",
+        type=Path,
+        help="The label table to name the run in. Defaults to the archive's own: "
+        "the repository's table for the repository's archive, a table beside "
+        "any other. Give it when the code runs from one checkout and the archive "
+        "lives in another.",
+    )
     add_exported_root(sweep)
     add_archive_root(sweep)
     add_common(sweep)
     sweep.set_defaults(handler=run)
 
 
+def worktree_refusal(checkout: Path) -> str | None:
+    """Why a sweep that writes may not run from `checkout`, or None when it may.
+
+    A worktree is refused, naming the main checkout to run from: `archive-old/`
+    lives only there, and a copy filed inside a worktree is deleted, unasked,
+    when the worktree is removed.
+    """
+    main = main_checkout(checkout)
+    if main == checkout:
+        return None
+    return (
+        f"sweep writes archive-old/, which lives only in the main checkout, and "
+        f"this is the worktree at {checkout}.\n"
+        f"Run it from {main}. `--dry-run` writes nothing and runs here."
+    )
+
+
 def run(args: argparse.Namespace) -> int:
-    archive = Archive(args.archive_root)
+    refusal = worktree_refusal(REPO_ROOT)
+    if refusal is not None and (args.names_only or not args.dry_run):
+        return fail(refusal)
+    archive = Archive(
+        args.archive_root,
+        None if args.version_table is None else VersionTable(args.version_table),
+    )
+    old = Archive(args.old_archive_root)
     if args.names_only:
-        return _name(archive, args, gaps=0)
+        return _name_both(archive, old, args, gaps=0)
 
     if not args.list.is_file():
         return fail(f"no manifest list at {args.list}")
-    held = frozenset(
-        one.manifest for one in archive.entries() if one.manifest is not None
-    )
+    held = frozenset({*_manifests(archive).values(), *_manifests(old).values()})
     wanted = plan(
         parse_list(args.list.read_text(encoding="utf-8")),
         years=args.years,
@@ -145,14 +185,14 @@ def run(args: argparse.Namespace) -> int:
         wanted = wanted[: args.limit]
     if not wanted:
         print("Nothing to fetch: the archive already holds every manifest in range.")
-        return _name(archive, args, gaps=0)
+        if refusal is not None:
+            # A dry run in a worktree. Naming writes the label tables, the old
+            # archive's among them, so it is left to the main checkout.
+            return 0
+        return _name_both(archive, old, args, gaps=0)
 
     print(f"{len(wanted)} manifest(s) in range, newest first.")
     print(f"  {wanted[0].when.date()} back to {wanted[-1].when.date()}")
-    print(
-        "  The run stops at the first build that states no version, so it will "
-        "fetch fewer than this."
-    )
     print(f"  At most ~{len(wanted) * 157 / 1024:.1f} GB of downloading.")
     if held:
         print(f"  {len(held)} already held and skipped.")
@@ -180,13 +220,37 @@ def run(args: argparse.Namespace) -> int:
     report = SweepReport(skipped=len(held))
     for position, published in enumerate(wanted, start=1):
         print()
-        print(f"[{position}/{len(wanted)}] {published.when:%Y-%m-%d %H:%M}  {published.gid}")
-        if not _one(archive, args, steamcmd, username, published, report):
-            break
+        print(
+            f"[{position}/{len(wanted)}] {published.when:%Y-%m-%d %H:%M}  {published.gid}"
+        )
+        _one(
+            filed_in(published, archive, old), args, steamcmd, username, published, report
+        )
 
     print()
     print(report.render())
-    return _name(archive, args, gaps=len(report.gaps))
+    return _name_both(archive, old, args, gaps=len(report.gaps))
+
+
+def filed_in(published: Published, archive: Archive, old: Archive) -> Archive:
+    """Where a build is captured: `old` if published before the renumbering."""
+    return old if published.when < RENUMBERED else archive
+
+
+def _name_both(
+    archive: Archive, old: Archive, args: argparse.Namespace, gaps: int
+) -> int:
+    """Name each archive in its own table.
+
+    Nothing is counted across them: an old-series release carries an `O` and a
+    silent build a date, so no label of one can be a letter of the other's.
+    """
+    for one in (old, archive):
+        if one.entries():
+            print()
+            print(f"In {one.root}:")
+            _name(one, args, gaps)
+    return 0
 
 
 def _one(
@@ -196,18 +260,12 @@ def _one(
     username: str,
     published: Published,
     report: SweepReport,
-) -> bool:
+) -> None:
     """Fetch, extract, export and capture one build. Never raises.
 
     A run is hours long and unattended, so one build that will not come back
     must not end it -- the failure is recorded and the sweep goes on. What is
     lost is the letter counting after that point, which the report says.
-
-    Returns:
-        False when the run should stop. That is one case only: a build whose
-        `RANDOlist` states no version. Walking backwards, that is the edge of
-        the era the version banner exists in, and the run stops at the first
-        one rather than probing past it.
 
     Long because it is the whole of what a sweep does to one build, in order,
     inside the one `try/finally` that exists so any stage may fail without
@@ -220,7 +278,7 @@ def _one(
     if depot is None:
         print("    could not fetch -- Valve has pruned it")
         report.gaps.append(published.gid)
-        return True
+        return
 
     try:
         source = load_bundle(depot / "resources" / "app.asar", None)
@@ -228,17 +286,7 @@ def _one(
         print(f"    {short}  extracting")
         pak = _pak_in(depot)
         extract_bundle(source, short, args.sections_root, pak=pak)
-
-        # Asked before anything else is built for it. A build that states no
-        # version is the edge the backwards walk is looking for, and exporting
-        # and deciphering it would be three minutes spent on something that is
-        # then thrown away -- it is not captured, because a build that cannot
-        # say what it is has nothing to be named by.
         stated = _stated(args.sections_root, short)
-        if stated is None:
-            print("    states no version -- this is the edge, stopping")
-            report.edge = published.gid
-            return False
 
         # Export and decipher are allowed to fail without costing the build.
         # The repositories are written against the game as it is now and a
@@ -263,14 +311,18 @@ def _one(
             version=short,
             sections_root=args.sections_root,
             exported_root=args.exported_root,
-            inputs=GameInputs(bundle=source.data, pak=pak) if pak else None,
+            # The bundle always: a build with no pak (every Z.js) still has one,
+            # and it is the part nothing can make again.
+            inputs=GameInputs(bundle=source.data, pak=pak),
             manifest_id=published.gid,
         )
-        report.fetched.append(Swept(published.gid, source.sha256, result.stated))
+        report.fetched.append(
+            Swept(published.gid, source.sha256, result.stated, published.when)
+        )
         short_of = f", without {' or '.join(missing)}" if missing else ""
         print(
             f"    captured in {time.monotonic() - started:.0f}s, "
-            f"states {stated}{short_of}"
+            f"states {stated or 'no version'}{short_of}"
         )
     except Exception as error:  # noqa: BLE001 - see below
         # Deliberately everything. This runs the whole pipeline against builds
@@ -285,12 +337,17 @@ def _one(
     finally:
         if not args.keep_depots and depot.is_dir():
             shutil.rmtree(depot, ignore_errors=True)
-    return True
 
 
 def _export(args: argparse.Namespace, short: str) -> None:
-    export_all(
-        Version(short, args.sections_root, strict=False), args.exported_root / short
+    summary = export_all(
+        Version(short, args.sections_root, strict=False),
+        args.exported_root / short,
+        tolerant=True,
+    )
+    print(
+        f"      {len(summary.built)} built, {len(summary.absent)} absent, "
+        f"{len(summary.failed)} failed"
     )
 
 
@@ -377,16 +434,22 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
             else []
         )
     }
+    manifests = _manifests(archive)
     held = [
-        (one.manifest, one)
+        (manifests[one.sha256], one)
         for one in archive.entries()
-        if one.manifest is not None
+        if one.sha256 in manifests
     ]
     unlisted = [one.short_hash for gid, one in held if gid not in when]
     builds = [
-        Swept(gid, one.sha256, one.stated)
+        Swept(gid, one.sha256, one.stated, when.get(gid))
         for gid, one in sorted(held, key=lambda pair: when.get(pair[0]) or _LAST)
     ]
+    # Rows for captures the run cannot name -- no manifest -- keep their labels,
+    # and the run counts its letters around them.
+    taken = tuple(
+        row.label for row in archive.versions.rows() if row.sha256 not in manifests
+    )
     if not builds:
         print()
         print("Nothing to name: no capture records the manifest it came from.")
@@ -399,7 +462,7 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
             f"  {len(unlisted)} not in {args.list} and sorted last, so their "
             f"letters are guesses: {', '.join(unlisted)}"
         )
-    for named in assign_labels(builds, gaps=gaps):
+    for named in assign_labels(builds, gaps=gaps, taken=taken):
         if named.label is None:
             print(f"  {named.build.short}  -- states nothing, keeps its hash")
             continue
@@ -413,6 +476,8 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
         archive.signpost(named.build.sha256)
         note = f"  (taken from {', '.join(displaced)})" if displaced else ""
         print(f"  {named.build.short}  {named.label}{note}")
+    if archive.versions.arrange(_published(archive, builds)):
+        print(f"  {archive.versions.path.name} put in publication order")
     if gaps:
         print()
         print(
@@ -421,6 +486,42 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
         )
     _rename_generated(archive, args)
     return 0
+
+
+def _published(archive: Archive, builds: list[Swept]) -> dict[str, datetime]:
+    """sha256 -> when each build was published, for ordering the label table.
+
+    A swept build's date is the list's. A build with no manifest but a Steam
+    build id was captured by `update` from the install, which is the newest
+    build there is, so its capture time stands in for its publication: 1.21
+    and 1.22 have no manifest and are ordered by it.
+    """
+    when = {build.sha256: build.when for build in builds if build.when is not None}
+    for entry in archive.entries():
+        if entry.sha256 in when or entry.steam_build is None:
+            continue
+        when[entry.sha256] = datetime.fromisoformat(entry.captured).astimezone(UTC)
+    return when
+
+
+def _manifests(archive: Archive) -> dict[str, str]:
+    """sha256 -> the manifest each capture came from, from either record.
+
+    The register and the label table both record it, and a re-capture made
+    before `capture` kept the old value wrote `null` into the register. Either
+    one is enough to know a build is held and where it came from.
+    """
+    found = {
+        row.sha256: row.manifest
+        for row in archive.versions.rows()
+        if row.manifest is not None
+    }
+    found.update(
+        (one.sha256, one.manifest)
+        for one in archive.entries()
+        if one.manifest is not None
+    )
+    return found
 
 
 #: Never renamed and never treated as a build's directory. `exported/latest/` is

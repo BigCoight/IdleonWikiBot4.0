@@ -517,8 +517,19 @@ python -m idleonwikibot recover --days 90
 Fetches the depot's history build by build, captures each, then names them.
 Hours of work, built to be stopped and resumed. **Not offered in the app.**
 
+A build is named by what it states: `1.20`, then `1.20a`. One published before
+the renumbering of 6 November 2025 takes an `O`: `O1.91`. One stating no
+version takes its publication date: `2021-04-02`, then `2021-04-02a`.
+
 - `--dry-run` -- say what is in range and stop. Run it first.
 - `--names-only` -- name what the archive already holds.
+- `--version-table` -- the label table to write, when the code and the archive
+  are in different checkouts.
+
+Builds before 1.00 are a local copy in `archive-old/`, which git ignores and no
+test reads; it keeps its own `index.json` and `versions.toml`. The sweep files a
+build there when it was published before 6 November 2025, and skips a manifest
+either archive holds.
 
 ```bash
 python -m idleonwikibot sweep --dry-run

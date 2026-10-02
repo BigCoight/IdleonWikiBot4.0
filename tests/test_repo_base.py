@@ -73,6 +73,14 @@ class Outer(Repository[Upgrade]):
         BUILD_ORDER.append("outer")
 
 
+class OptionalConsumer(Repository[Upgrade]):
+    upgrades: SpelunkingUpgradeRepo | None
+
+    def build(self) -> None:
+        if self.upgrades is not None:
+            self.add("copied", self.upgrades.require("First One"))
+
+
 class CycleA(Repository[Upgrade]):
     partner: CycleB
 
@@ -169,6 +177,38 @@ class TestDependencies:
 
         with pytest.raises(TypeError, match="module level"):
             Local.dependencies()
+
+
+class TestABuildOlderThanItsData:
+    @pytest.fixture
+    def empty(self, tmp_path: Path) -> Version:
+        (tmp_path / "1.00").mkdir(parents=True)
+        return Version("1.00", tmp_path)
+
+    def test_a_missing_dependency_section_is_the_dependent_missing(
+        self, empty: Version
+    ) -> None:
+        # `ItemRepo`'s own sections exist in a 2.36 build; `EquipmentSets`,
+        # which one of its dependencies reads, does not.
+        assert Consumer(empty).missing_section() == "Upgrades"
+        assert not Consumer(empty).sections_present()
+
+    def test_an_optional_dependency_is_none_when_its_sections_are_absent(
+        self, empty: Version
+    ) -> None:
+        assert OptionalConsumer(empty).sections_present()
+        assert OptionalConsumer.load(empty).upgrades is None
+
+    def test_an_optional_dependency_is_built_when_they_are_present(
+        self, version: Version
+    ) -> None:
+        assert OptionalConsumer.load(version).require("copied").cost == 500
+
+    def test_an_optional_dependency_is_not_a_required_one(self) -> None:
+        assert OptionalConsumer.dependencies() == {}
+        assert OptionalConsumer.optional_dependencies() == {
+            "upgrades": SpelunkingUpgradeRepo
+        }
 
 
 class TestVersionIndependence:

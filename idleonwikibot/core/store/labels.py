@@ -18,6 +18,19 @@ every build after it takes the next one -- `a`, `b`, `c`.
 1.20b   the hotfix after that
 ```
 
+Two other kinds of release take the same letters:
+
+```
+O1.91        a build published before the renumbering, which states 1.91
+2021-04-02   a build that states no version, by its UTC publication date
+2021-04-02a  a second build published that day
+```
+
+The game was renumbered on 6 November 2025 and its new series restarted at
+`1.00`, so the old series' `1.91` would otherwise share a name space with the
+new one's. Every old-series build takes the `O`, 2.x included, so no future
+new-series build can collide with one.
+
 All seven labels the table held when this was written already fit, and `1.20`
 already had exactly `['', 'a']`, so this writes down what was being done rather
 than changing it.
@@ -41,8 +54,14 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-#: `1.20`, `1.20a`. A single lower-case letter, or none.
-LABEL = re.compile(r"^(\d+\.\d+)([a-z]?)$")
+#: The prefix an old-series release carries: `O1.91`.
+OLD_SERIES = "O"
+
+#: What a release may be: `1.20`, `O1.91`, or a date, `2021-04-02`.
+RELEASE = re.compile(rf"{OLD_SERIES}?\d+\.\d+|\d{{4}}-\d{{2}}-\d{{2}}")
+
+#: A release, then a single lower-case letter or none: `1.20a`, `2021-04-02b`.
+LABEL = re.compile(rf"^({RELEASE.pattern})([a-z]?)$")
 
 #: How many builds of one release this scheme can name before it runs out. Named
 #: rather than left as a fact about the alphabet, because the answer when it is
@@ -72,9 +91,9 @@ def check(label: str) -> str:
         return label
     raise InvalidLabel(
         f"{label!r} is not a capture label. A label is a release like `1.20`, "
-        f"and the builds after the first take a single lower-case letter -- "
-        f"`1.20a`, `1.20b`. The hash is what identifies a capture; this is what "
-        f"people call it."
+        f"`O1.91` or `2021-04-02`, and the builds after the first take a single "
+        f"lower-case letter -- `1.20a`, `1.20b`. The hash is what identifies a "
+        f"capture; this is what people call it."
     )
 
 
@@ -100,10 +119,11 @@ def next_label(existing: Iterable[str], release: str) -> str:
             it have been named and the scheme has run out. Running out is a
             decision to take, not a wrap-around to make silently.
     """
-    if not re.fullmatch(r"\d+\.\d+", release):
+    if not RELEASE.fullmatch(release):
         raise InvalidLabel(
             f"{release!r} is not a release. A release is `<major>.<minor>`, "
-            f"like `1.20`, with no letter on it."
+            f"like `1.20`, optionally prefixed `{OLD_SERIES}`, or a date like "
+            f"`2021-04-02`, with no letter on it."
         )
     used = suffixes(existing, release)
     if not used:

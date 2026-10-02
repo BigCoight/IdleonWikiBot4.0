@@ -27,7 +27,7 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
-from idleonwikibot.core.extract.values import HaxeMap
+from idleonwikibot.core.extract.values import HaxeMap, MapReserved
 
 # A collector is a shim standing in for an engine method such as
 # `addNewMonster(name, def)`. It receives the evaluated arguments.
@@ -337,6 +337,8 @@ class Evaluator:
         return self._member(node, target, index)
 
     def _member(self, node: Node, target: Any, key: Any) -> Any:
+        if isinstance(target, MapReserved):
+            return None
         if isinstance(target, HaxeMap):
             if key == "h":
                 return target.h

@@ -530,3 +530,67 @@ gives its Eldritch Croaker and Vengeful Grandfrogger cards a 50% branch only
 when `1e4 < OptionsListAccount[71]`. The wiki's note says "if you have
 collected at least 10k Dungeon Credits"."""
 underived = "no section or rule names the slot, and nothing in the pack's code says what fills it"
+
+[[question]]
+about = "BossInfo, BossDetails"
+ask = "Should the Emperor's fight take its defence and its EXP from Kattlekruk's entry, BossInfo[4], at whichever difficulty was last chosen at Kattlekruk's door?"
+known = """The Emperor's scene sets the hit parts' `Defence` to `BossInfo[4][2]`, and
+its kill gives `BossDetails[4][2][BossInfo[4][0]]` EXP: Kattlekruk's 2500, 5 or
+25 defence and 20000000, 700000000 or 2000000000 EXP. `BossDetails[5]`, the
+Emperor's own entry, is read by no fight scene. `MonsterDefinitions` gives
+`Boss6A` 600 defence and 12000 EXP, which no fight reads either."""
+underived = "a scene reading another boss's slot is legal code; whether it is meant is a design question the bundle cannot settle"
+
+[[question]]
+about = "BossDetails, BossDmgValuesZ"
+ask = "Why do the Massive Troll, Kattlekruk and Emperor fights load Chizoar's damage list, BossDetails[2][4 + difficulty], and are their own damage lists in BossDetails entries 3 to 5 meant for later use?"
+known = """Each of the three scenes sets `BossDmgValuesZ` to
+`BossDetails[2][4 + BossInfo[2][0]]`. Their hits come from elsewhere: the
+Troll's end the minigame round, Kattlekruk's come from its Biggole Mole minions
+(25000), and the Emperor's take a tenth of the player's maximum HP. Entries 3 to
+5 hold damage lists nothing reads, the last two copies of Efaunt's, and Amarok's
+entry holds three further lists, `180, 400, 200, 150, 250, 500, 330`, that no code
+indexes."""
+underived = "the lists are unread, so nothing in the bundle says what they were for"
+
+[[question]]
+about = "Crystal6, EmperorBon"
+ask = "Are the item name Gem_to_W7 (Crystal6, which the Emperor's kill adds to its drops) and the two Emperor showdown rewards +{%_something_World_7ish final?"
+known = """The Emperor's kill handler splices `Crystal6`, quantity 1, into the drop
+list, as Chizoar's, the Troll's and Kattlekruk's add Galaxial Amethyst, Magma
+Geode and Spirit Diamond. `EmperorBon[0]` entries 9 and 10 both read
+`+{%_something_World_7ish`, value 5, and are awarded at showdowns 36 and 40 of
+each 48."""
+underived = "the names read as placeholders, and whether they are is not in the bundle"
+
+[[question]]
+about = "ArmoryUpg, RoyalG(\"OutpostPurifyBonus\")"
+ask = "Perfect Purification says Purified Maps get its bonus \"instead of the standard 2x bonus\": is the standard 2x or 3x?"
+known = """`OutpostPurifyBonus` returns `200 + ArmoryUpgBonus(1)`, and the Armory screen
+fills `$` with `1 + that / 100`: 3.01x at level 1, 6x at level 300. With the
+upgrade unbought the same formula gives 3x, not 2x."""
+underived = "the text and the formula disagree, and only the intent can say which is right"
+
+[[question]]
+about = "Breeding[1], PetStats"
+ask = "What lets a world's first mob be bred: a mob found in the world before it, a boss, or something else?"
+known = """Within a world each mob is bred once the one before it is found
+(`BaseBreedChance`: `s + 2 > Breeding[1][world]`). For each world's first mob
+no rule was located; the wiki lists Red Mushroom (World 2), Pincermin (World 3)
+and defeating the Massive Troll (World 4)."""
+underived = "no rule located that opens a world's first mob, so there is nothing to derive the question from"
+
+[[question]]
+about = "GamingPalette[7], GamingStatType(\"LVupChance\")"
+ask = "A Palette colour's level-up chance shrinks by its column-7 figure less 0.05 per level: is the 0.05 meant?"
+known = """`LVupChance` is `PaletteLuck / (GamingPalette[t][6] * max(1.2, GamingPalette[t][7] - .05) ** level)`,
+so a colour listed at 1.35 shrinks by 1.30 a level, and one at 1.25 by 1.20."""
+underived = "the code is unambiguous; whether the column or the subtraction is the intended figure is a question of intent"
+
+[[question]]
+about = "Dung_Rank, RANDOlist[24]"
+ask = "What is the highest Dungeon rank a player can reach?"
+known = """The bundle ships rank icons `Dung_Rank0` to `Dung_Rank90`, with 72 to 79 the
+same picture as 71. The name plate draws `min(75, rank)`, and `RANDOlist[24]`,
+which the name plate checks a rank against, lists 0 to 60."""
+underived = "no table of ranks or their requirements ships in the bundle, and the three limits disagree"
