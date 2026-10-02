@@ -560,6 +560,10 @@
   "title": "Module:Tome"
  },
  {
+  "file": "Module_Trapping.lua",
+  "title": "Module:Trapping"
+ },
+ {
   "file": "Module_UpgradeVault.lua",
   "title": "Module:UpgradeVault"
  },
