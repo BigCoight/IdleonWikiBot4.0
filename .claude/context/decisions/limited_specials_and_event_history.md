@@ -128,3 +128,15 @@ added (278 rows); 1.18 starts June 16, 2026 (ruling 531; the wiki had June
 descriptions. After purging, the article and the sandbox each render 44
 tables, 359 rows, no error, `<BAD NUMBER>` or `1 in INF`, include size 86,296,
 129 pictures, none missing. Nothing else transcludes the module or its data.
+
+**543. A drawn cell opens with "| " (the maintainer's go, 2026-10-02).**
+`Module:LimitedSpecials` 99428 -> 99447. Three 1.06 descriptions begin
+"+1 Hat Rack multi, know what I mean?"; written as `|+1 …` on a line of their
+own they were read as table captions, and the February 26, 2026 table lost
+its shape. With every cell opened by `| `, the article and the sandbox render
+44 tables, 312 data rows, every row of 5 cells, no caption, no error. The
+earlier counts (359 rows) included the broken rows: a row count is not a
+check of a table's shape, so each render is now checked for captions and for
+rows that are not the table's width. Rule for the guide: a module writing a
+wikitable cell on its own line opens it with `| `, since game text may begin
+with `+`, `-` or `!`.

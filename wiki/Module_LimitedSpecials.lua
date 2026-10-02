@@ -113,13 +113,15 @@ end
 local function row(period, offer)
     local link = offer.item and ('|link=' .. offer.item) or '|link='
     local note = (NOTES[period.first] or {})[offer.slot] or ''
+    -- Each cell opens with "| ": a cell whose text starts with "+" or "-"
+    -- would otherwise read as a caption or a row ("+1 Hat Rack multi ...").
     return table.concat({
         '|-',
-        '|[[File:' .. (PICTURES[offer.name] or offer.picture) .. '.png|50px' .. link .. ']]',
-        '|' .. offer.name .. note,
-        '|' .. lines(offer.description),
-        '|' .. (offer.max and exact(offer.max) or '&infin;'),
-        '|' .. costs(offer),
+        '| [[File:' .. (PICTURES[offer.name] or offer.picture) .. '.png|50px' .. link .. ']]',
+        '| ' .. offer.name .. note,
+        '| ' .. lines(offer.description),
+        '| ' .. (offer.max and exact(offer.max) or '&infin;'),
+        '| ' .. costs(offer),
     }, '\n')
 end
 

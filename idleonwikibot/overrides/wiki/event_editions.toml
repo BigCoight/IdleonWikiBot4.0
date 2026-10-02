@@ -45,22 +45,10 @@ key = "SummerOn"
 build = "O1.89"
 minigame = false
 shop = false
-boxes = ["Quest49", "Quest50"]
+boxes = ["Quest49"]
 uses = []
 why = """Server key `SummerOn`, end 2023-08-28 17:00 UTC. Its state is in O1.88b \
-to O1.91; O1.89 is the last published (2023-08-21) before the end."""
-
-[[edition]]
-event = "Falloween"
-year = 2023
-key = "FallOn"
-build = "O1.91a"
-minigame = false
-shop = false
-boxes = ["Quest79"]
-uses = []
-why = """Server key `FallOn`, end 2023-11-06 08:37 UTC. Its state is in O1.91a \
-to O2.05; O1.91a (2023-10-21) is the only one published before the end."""
+to O1.91; O1.89 is the last published (2023-08-21) before the end. The Beach Oyster (`Quest50`) is not drawn: its code tests the map and the scene as well as the count of oysters opened."""
 
 [[edition]]
 event = "Anniversary"
