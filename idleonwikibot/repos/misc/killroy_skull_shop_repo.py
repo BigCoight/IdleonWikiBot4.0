@@ -226,7 +226,7 @@ def _bonus(rule: GameRule, shown: Mapping[str, Any], fact: Mapping[str, Any], de
     purchases = [one for one in fact["purchases"] if int(one["offer"]) == int(shown["offer"])]
     rolled = [one for one in purchases if float(one["chance"]) < 1]
     readers = [
-        _reader(one, example, unit, divisor)
+        _reader(one, example, base + gain, unit, divisor)
         for one in fact["readers"]
         if int(one["bonus"]) == index
     ]
@@ -284,7 +284,9 @@ def _unit(text: str, mark: str) -> str:
     return following
 
 
-def _reader(record: Mapping[str, Any], example: float, unit: str, divisor: float) -> KillroyBonusReader:
+def _reader(
+    record: Mapping[str, Any], example: float, cap: float, unit: str, divisor: float
+) -> KillroyBonusReader:
     """One reader, and whether it applies what the shop prints.
 
     A multiplier printed as it is (``unit`` x, ``divisor`` 1) is applied where
@@ -302,22 +304,23 @@ def _reader(record: Mapping[str, Any], example: float, unit: str, divisor: float
         return float(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: bonus}))
 
     is_bonus = all(math.isclose(applied(one), one) for one in (1.5, example))
+    # A percent sum takes the bonus as a hundredth of itself; anything else takes
+    # the term's value.
+    share = 100.0 if summed == "percent" else 1.0
     if summed == "none":
         reading = BonusReading.Agrees if unit == "x" and divisor == 1 and is_bonus else BonusReading.Disagrees
-        taken = applied(example)
     elif summed == "percent":
         printed_as_share = (unit == "%" and divisor == 1) or (unit == "x" and divisor == 100)
         reading = BonusReading.Agrees if printed_as_share and is_bonus else BonusReading.Disagrees
-        taken = applied(example) / 100
     else:
         reading = BonusReading.Unstated
-        taken = applied(example)
     return KillroyBonusReader(
         place=str(record["place"]),
         term=readable(term, _bonus_symbol(term)),
         sum=summed,
         reading=reading,
-        example_applied=taken,
+        example_applied=applied(example) / share,
+        cap_applied=applied(cap) / share,
     )
 
 

@@ -47,6 +47,7 @@ class KillroyRoomUpgrade(Model):
     runs_to_unlock: Count
     kind: str
     formula: str
+    #: The symbols :attr:`formula` and :attr:`offered` use besides ``L``.
     terms: list[KillroyRoomTerm] = []
     #: True where the formula applies only from level 1.
     needs_level: bool

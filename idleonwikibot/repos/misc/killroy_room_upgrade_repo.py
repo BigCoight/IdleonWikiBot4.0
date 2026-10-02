@@ -127,7 +127,8 @@ def _upgrade(
         return float(found)
 
     shown = {**symbols, own: LEVEL}
-    used = [one for one in terms if one.symbol in _symbols_in(readable(expression, shown))]
+    in_use = _symbols_in(readable(expression, shown)) | _symbols_in(offered)
+    used = [one for one in terms if one.symbol in in_use]
     drops, cycle = _drops(read["drops"], values)
     return KillroyRoomUpgrade(
         position=position,

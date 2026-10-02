@@ -34,6 +34,8 @@ class KillroyBonusReader(Model):
     #: term's value, or for a sum the bonus's share of it (``v / 100`` of a
     #: percent sum, ``v`` of a plain one).
     example_applied: Numeric
+    #: The same at the bonus's cap: the most the reader ever takes from it.
+    cap_applied: Numeric
 
 
 class KillroyShopBonus(Model):

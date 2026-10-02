@@ -7,6 +7,7 @@ them; the repositories on build 1.22 against values traced by hand in
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from typing import Any
 
@@ -18,6 +19,9 @@ from idleonwikibot.core.extract.killroy_shop_rules import read_killroy_shop
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.lore_page_read import read_lore_page_read
 from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import killroy
+from idleonwikibot.core.wiki.subjects.spelunking.tables import spelunking_chapter_rows
 from idleonwikibot.models.enums.bonus_reading import BonusReading
 from idleonwikibot.repos.misc.killroy_room_upgrade_repo import KillroyRoomUpgradeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
@@ -226,6 +230,8 @@ def test_build_122_skull_shop_rows_16_and_17_apply_a_hundredth(extracted: Callab
         ("Summoning.AllMasterclassDropz", "1 + v / 100", BonusReading.Disagrees)
     ]
     assert masterclass.readers[0].example_applied == pytest.approx(1.0143333)
+    # The shop's 2.30x cap is x1.023 applied.
+    assert masterclass.readers[0].cap_applied == pytest.approx(1.023)
     exp = repo.require("17").bonus
     assert exp is not None and exp.disagrees
     assert {one.place for one in exp.readers} == {"ResearchStuff.ResearchEXPmulti", "Spelunk.SpelunkingExpMulti"}
@@ -283,3 +289,24 @@ def test_build_122_lore_chances(extracted: Callable[[str], Version]) -> None:
     for chapter in chapters:
         for stack in range(len(chapter.thresholds)):
             assert sum(one.read_chances[stack] for one in chapter.bonuses) == pytest.approx(1)
+
+
+def test_build_122_killroy_page_states_both_figures(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(killroy.killroy_data(Source.for_version(extracted("1.22")), "1.22").text)
+    masterclass = page["shop"][16]["bonus"]
+    assert masterclass["curve"] == "1 + 1.3 · L / (200 + L)"
+    assert (masterclass["from"], masterclass["to"], masterclass["exampleShown"]) == (1, 2.3, 1.44)
+    assert [(one["reading"], round(one["applied"], 4)) for one in masterclass["readers"]] == [("Disagrees", 1.0143)]
+    assert [one["item"] for one in page["shop"][0]["rewards"]] == ["1 HR Time Candy", "2 HR Time Candy", "4 HR Time Candy"]
+    assert [one["runs"] for one in page["rooms"]] == [0, 2, 16, 36, 64, 100]
+    # Past 200 % the Rift's figure and damage part: 201 % shows 3.01x, damage takes 3.00x.
+    assert page["prime"][201] == {"percent": 201, "kills": 572784, "damage": 200}
+    assert page["prime"][29]["damage"] == 29
+
+
+def test_build_122_chapter_rows_carry_their_read_chances(extracted: Callable[[str], Version]) -> None:
+    rows = spelunking_chapter_rows(Source.for_version(extracted("1.22")))
+    fourth = next(one for one in rows if one["chapter"] == 4 and one["order"] == 4)
+    assert fourth["thresholds"] == [100, 4000, 100000, 2500000]
+    assert fourth["readChances"] == [0, 0, 0, 0.125]
+    assert (fourth["leastPages"], fourth["tryChance"]) == (2500000, 0.125)
