@@ -199,3 +199,21 @@ times each bucket's chances. The table lists every reward but the portals.
   figures (Gold Food Coupon 1/58 against 1/54; Red Dice 1/106 against 1/116).
 - **Rejected:** per ball that lands; the wiki's selection of rewards; each
   one-of item on its own row; leaving the wiki's measured table.
+
+## The Tome: each bonus as its formula in Tome points
+
+**A Tome bonus's effect is its rule written out, as the per-level notation
+is**: "+{10 × ⌊points ÷ 100⌋^0.7}% DMG", from `Summoning("TomeBonus")`'s own
+numbers, with what it needs (Blue or Red pages, the Golden or Singed Tome).
+The live groups stay: the pages, the six Tome bubbles (the Tome's own STR,
+AGI and WIS and the three Chapter bubbles, which grow with Tome points too),
+and the Epilogue.
+
+- **Rejected:** values at set point totals; both; only the Tome's own three
+  bubbles.
+
+## Weekly Battles: the Trophies per difficulty are the game's rule
+
+**The Trophies row is the kill handler's
+`floor(6 + (difficulty + 1) / 3 + CloudBonus(1) + CloudBonus(11))` at each of
+the five difficulties, the clouds at 0, with a line naming the two clouds.**
