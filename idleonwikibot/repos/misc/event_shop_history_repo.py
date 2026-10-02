@@ -19,8 +19,8 @@ from idleonwikibot.models.misc.event_shop_history import (
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.code_facts import FACTS
+from idleonwikibot.repos.overrides import load
 
 
 class EventShopHistoryRepo(Repository[EventShopHistory]):
@@ -60,7 +60,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
                     one = EventShopEdition(
                         build=label,
                         event=key,
-                        edition=named.get(key),
+                        edition=named.get(key) if key is not None else None,
                         event_name=record.get("name"),
                         name=sold.get("name"),
                         price=sold.get("price"),

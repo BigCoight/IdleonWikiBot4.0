@@ -325,6 +325,7 @@ sends nothing.
 | `Module:Killroy/data.json` | none: drawn from the JSON |
 | `Module:Laboratory/data.json` | none: drawn from the JSON |
 | `Module:LegendTalents/data.json` | none: drawn from the JSON |
+| `Module:LimitedSpecials/data.json` | none: drawn from the JSON |
 | `Module:Minehead/data.json` | none: drawn from the JSON |
 | `Module:MultiMeritocracy/data.json` | none: drawn from the JSON |
 | `Module:NPC/data.json` | `NPCData` |
