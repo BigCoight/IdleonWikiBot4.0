@@ -34,7 +34,7 @@ def once(text: str, old: str, new: str) -> str:
 npc = pathlib.Path("wiki/Template_NPCInfobox.wiki").read_text(encoding="utf-8")
 npc = once(npc, "|template=NPCInfobox/Box", f"|template={BOX}NPCInfobox/Box")
 box = pathlib.Path("wiki/Template_NPCInfobox_Box.wiki").read_text(encoding="utf-8")
-row = "{{" + compact + "|form=compact|note=NPCNote}}\n"
+row = "{{" + compact + "|note=NPCNote}}\n"
 box = once(box, '<infobox theme="npcinfo">', row + '<infobox theme="npcinfo">')
 
 def sample(title: str, edit) -> str:

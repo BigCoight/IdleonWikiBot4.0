@@ -88,3 +88,8 @@ No Discord link is known to the bot; the wording says "tell us on Discord".
   draft adds the row to the string they return. NPC is a template.
 - `{{#switch:}}` cannot carry the full form as its default: its `style="…"`
   reads as a case. The template uses `{{#ifeq:}}`.
+
+**615. One form for every page.** (The maintainer's choice.) `TableNotes` draws
+the narrow bar everywhere: system articles name their notes page(s) by position,
+entity pages name the template that holds the page's note with `note=`. There is
+no full form and no `form=` parameter, and the 63 existing callers are unchanged.

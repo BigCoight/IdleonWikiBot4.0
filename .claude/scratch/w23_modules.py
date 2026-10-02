@@ -16,7 +16,7 @@ def once(text, old, new):
     return text.replace(old, new)
 
 def row(note, kind=""):
-    return "'{{" + TN + "|form=compact|note=" + note + (kind) + "}}'"
+    return "'{{" + TN + "|note=" + note + (kind) + "}}'"
 
 item = once(w.read("Module:ItemBox"),
     "return frame:preprocess('<infobox>' .. table.concat(out) .. '</infobox>')",
