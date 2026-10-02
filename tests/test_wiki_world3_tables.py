@@ -8,7 +8,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import trapping
+from idleonwikibot.core.wiki.subjects import salt_lick, trapping
 from idleonwikibot.repos.version import Version
 
 
@@ -30,3 +30,18 @@ def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Ve
     assert page["boxes"][6]["owner"] == "TrapBoxSet7"
     # Steel's shiny multipliers are the game's 80 and 160; the wiki wrote 50 and 100.
     assert [tier["shiny"] for tier in page["boxes"][4]["tiers"]][1:3] == [80, 160]
+
+
+def test_the_salt_lick_page_is_listed_once() -> None:
+    assert data_pages.BUILDERS.count(salt_lick.salt_lick_data) == 1
+
+
+def test_the_salt_lick_costs_every_level_by_the_game_rule(extracted: Callable[[str], Version]) -> None:
+    upgrades = _page(salt_lick.salt_lick_data, extracted("1.22"))["upgrades"]
+    assert len(upgrades) == 11
+    # A level costs floor(base * growth ** level); the first upgrade's twenty levels sum to the wiki's 33234.
+    assert upgrades[0]["material"] == "Redox Salts"
+    assert upgrades[0]["totalCost"] == 33234
+    # The material is the game's: two upgrades to each refinery salt, not the wiki's Froge.
+    assert [one["material"] for one in upgrades[:2]] == ["Redox Salts", "Redox Salts"]
+    assert upgrades[10]["material"] == "Nullo Salt"
