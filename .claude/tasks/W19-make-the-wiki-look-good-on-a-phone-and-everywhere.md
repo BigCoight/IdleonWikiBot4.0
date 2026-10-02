@@ -19,6 +19,8 @@ the board standard this task builds on.
 >
 > I want the prettify task to include an OPT in way to see the new format, is
 > that possible?
+>
+> I want to see a few ways of rendering the tables
 
 ## What there is, measured 2026-10-02
 
@@ -36,6 +38,24 @@ the board standard this task builds on.
   and Cargo queries are on many more.
 - The example that started this: Gaming's Palette, 8 columns at about 45px
   each on a 375px phone, words broken letter by letter (now a board).
+
+## Several renderings to choose from
+
+The design stop shows **at least three ways of rendering each kind of layout**,
+so the maintainer chooses by looking, not from a description:
+
+- **A table of comparable numbers** (an upgrade table, a cost table): for
+  example a plain refined table with sticky headers, a striped compact table,
+  and a card per row on a phone.
+- **A board or card grid** (W13's `p.cards`): for example the current board,
+  image-led cards, and compact tiles with a key.
+- **A list of upgrades or bonuses**: for example a table, a card per upgrade,
+  and a two-column definition list.
+
+Each is drawn from real data on the sandbox (one page per option, under
+`User:<account>/sandbox/`), screenshotted at 375px and desktop in the browser
+pane, and laid side by side in the report with what each costs (page weight,
+work to apply). The chosen style for each kind becomes the new look.
 
 ## The new look is opt-in first
 
