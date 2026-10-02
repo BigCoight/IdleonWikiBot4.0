@@ -322,6 +322,7 @@ sends nothing.
 | `Module:ItemSource/data.json` | `ItemSourceData` |
 | `Module:ItemUses/data.json` | `ItemUses` |
 | `Module:JellyOperator/data.json` | none: drawn from the JSON |
+| `Module:Killroy/data.json` | none: drawn from the JSON |
 | `Module:Laboratory/data.json` | none: drawn from the JSON |
 | `Module:LegendTalents/data.json` | none: drawn from the JSON |
 | `Module:Minehead/data.json` | none: drawn from the JSON |
