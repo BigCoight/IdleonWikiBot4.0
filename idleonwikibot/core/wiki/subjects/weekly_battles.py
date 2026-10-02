@@ -9,18 +9,24 @@
 - **Shop** (`WeeklyBossShopRepo`): each purchase's section (UI or items), name,
   Trophy cost and the game's text; an item purchase names the item it hands
   out where it hands out one.
+- **Picks** (`WeeklyShopPickRepo`): for a purchase the week picks (Gold Food,
+  Statues), each progress level: the map whose portal reaches it, and every
+  item it can be with its chance.
 """
 
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
+from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 
 
@@ -28,6 +34,18 @@ def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
+
+
+def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
+    maps = source.repo(MapNameRepo).as_list
+    out: dict[str, list[dict[str, Any]]] = {}
+    for one in source.repo(WeeklyShopPickRepo).as_list:
+        levels = out.setdefault(one.prefix, [])
+        if not levels or levels[-1]["level"] != one.level:
+            place = maps[one.map].name if one.map is not None and one.map < len(maps) else None
+            levels.append({"level": one.level, "map": said(place) if place is not None else None, "items": []})
+        levels[-1]["items"].append({"item": source.item_name(one.item), "chance": one.chance})
+    return out
 
 
 def weekly_battles_data(source: Source, version: str) -> DataPage:
@@ -50,10 +68,12 @@ def weekly_battles_data(source: Source, version: str) -> DataPage:
         ],
         "shop": [
             {"section": one.section.value, "name": said(one.name), "cost": one.cost,
+             "internal": str(one.internal_name),
              "text": said(one.description),
              "item": source.item_name(str(one.internal_name)) if one.grants_named_item else None}
             for one in source.repo(WeeklyBossShopRepo).as_list
         ],
+        "picks": _picks(source),
     }
     return DataPage(
         title="Module:WeeklyBattles/data.json",

@@ -17,6 +17,7 @@ the game spells it), and each column to show your own text in. See
 The tables and their columns:
 * <code>bonuses</code>: row = the bonus's name; arguments are the box's own: <code>name</code>, <code>bonus</code>, <code>X1</code>, <code>X2</code>, <code>form</code>, <code>mlvl</code>, <code>gbR</code>, <code>gbRLvl</code>, <code>baseC</code>, <code>incC</code>
 * <code>tasks</code>: row = the task's name as the game spells it; <code>task</code> is drawn in place of the name (the wiki's links), <code>notes</code> fills Notes, <code>rotates</code> fills Rotates
+* <code>giftbox</code>: row = the outcome's place in the game's list, from 1; <code>note</code> fills Notes
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -44,4 +45,5 @@ A line that matches no row, or a call missing its closing
 {{TableNote|tasks|Defeat Crystal Mobs|notes=[[Crystal Carrot]], [[Crystal Crabal]] or [[Crystal Cattle]]|rotates=Yes}}
 {{TableNote|tasks|Defeat a Chaotic Boss|task=Defeat a Chaotic [[Bosses|Boss]]|notes=[[Amarok#Chaotic|Chaotic Amarok]], [[Efaunt#Chaotic|Chaotic Efaunt]], [[Chizoar#Chaotic|Chaotic Chizoar]] or [[Massive Troll#Chaotic|Chaotic Massive Troll]]|rotates=Yes}}
 {{TableNote|tasks|Play Party Dungeons|notes=The Dungeon must be completed for this to count|rotates=Yes}}
+{{TableNote|giftbox|1|note=Only source for this item.}}
 |}

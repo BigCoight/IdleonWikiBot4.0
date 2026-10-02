@@ -16,6 +16,7 @@ from tree_sitter import Tree
 from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.arcade_ball import ARCADE_BALL
 from idleonwikibot.core.extract.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
@@ -51,6 +52,7 @@ from idleonwikibot.core.extract.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.core.extract.gaming_layout import GAMING_LAYOUT
+from idleonwikibot.core.extract.guild_giftbox import GUILD_GIFTBOX
 from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
@@ -87,6 +89,7 @@ from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.tier_chains import TIER_CHAINS
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
+from idleonwikibot.core.extract.weekly_shop_picks import WEEKLY_SHOP_PICKS
 from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
 
@@ -158,6 +161,9 @@ FACTS: tuple[Fact, ...] = (
     CLAMWORKS_NAMES,
     CORAL_FILLS,
     ARCADE_GRANTS,
+    ARCADE_BALL,
+    GUILD_GIFTBOX,
+    WEEKLY_SHOP_PICKS,
     BOSS_RULES,
     FORGE_CARD_DROP,
     SPELUNKING_AUTO_MODE,

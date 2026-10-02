@@ -94,8 +94,25 @@ function p.ui(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
+--- Which item a week's pick can be, by progress: a collapsed list, a line per
+--- level, each item's picture with its chance on hover.
+local function picked(levels)
+    local lines = {}
+    for _, level in ipairs(levels) do
+        local icons = {}
+        for _, one in ipairs(level.items) do
+            icons[#icons + 1] = '[[File:' .. one.item .. '.png|24px|link=' .. one.item .. '|' .. one.item ..
+                ' (' .. string.format('%.3g', one.chance * 100) .. '%)]]'
+        end
+        local when = level.map and ("Once '''" .. level.map .. "'''’s portal is open") or 'Before any portal is open'
+        lines[#lines + 1] = when .. ': ' .. table.concat(icons, ' ')
+    end
+    return '<div class="mw-collapsible mw-collapsed"><small>Which type, by progress</small>' ..
+        '<div class="mw-collapsible-content">' .. table.concat(lines, '<br>') .. '</div></div>'
+end
+
 --- The shop's items: item, Trophy price, the game's text; a note's `also` is
---- a line under the text.
+--- a line under the text, and an item the week picks lists what it can be.
 function p.items(frame)
     local notes = reader()
     local rows = {}
@@ -104,6 +121,8 @@ function p.items(frame)
             local note = notes.get('items', one.name) or {}
             local text = T.text(one.text)
             if note.also and note.also ~= '' then text = text .. "<br>''" .. note.also .. "''" end
+            local picks = data.picks[one.internal]
+            if picks then text = text .. picked(picks) end
             rows[#rows + 1] = { key = one.name, cells = {
                 item = one.item and ('{{ItemDisplay|' .. one.item .. '}}') or one.name,
                 price = T.amount(one.cost) .. 'x {{Icons|Trophie|text=Trophies}}',

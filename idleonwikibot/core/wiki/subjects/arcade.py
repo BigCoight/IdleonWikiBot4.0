@@ -5,6 +5,11 @@ the bucket's panel shows them) with what each hands out from
 `ArcadeGrantRepo`: its items, each with its share of the reward where the code
 picks one of several, or the kind of grant (portal, account slot, currency,
 gems, money, a picture placed on the board).
+
+The odds (`ArcadeOddsRepo`) are each reward's expected count per ball
+launched, the balls its portals and the jackpot drop included, from the ball's
+own motion; a reward that hands out one of several items keeps them, each with
+its own figure.
 """
 
 from __future__ import annotations
@@ -23,6 +28,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 
 #: What the arcade caps a shop bonus at. The game's own `ArcadeCost` returns a
@@ -151,6 +157,17 @@ def arcade_buckets(source: Source) -> list[dict[str, Any]]:
     return [{"tier": tier, "rewards": rewards} for tier, rewards in sorted(tiers.items())]
 
 
+def arcade_odds(source: Source) -> list[dict[str, Any]]:
+    """Each reward's expected count per ball launched, the likeliest first."""
+    rewards: dict[str, dict[str, Any]] = {}
+    for one in source.repo(ArcadeOddsRepo).as_list:
+        row = rewards.setdefault(one.reward, {"id": one.reward, "picture": int(one.reward[1:]) + 1, "perLaunch": 0.0})
+        row["perLaunch"] += float(one.per_launch)
+        if one.item:
+            row.setdefault("items", []).append({"item": source.item_name(one.item), "perLaunch": float(one.per_launch)})
+    return sorted(rewards.values(), key=lambda row: -row["perLaunch"])
+
+
 def arcade_data(source: Source, version: str) -> DataPage:
     """The gold ball shop and the buckets."""
     bonuses = arcade_shop_rows(source)
@@ -163,6 +180,7 @@ def arcade_data(source: Source, version: str) -> DataPage:
         },
         "bonuses": bonuses,
         "buckets": arcade_buckets(source),
+        "odds": arcade_odds(source),
     }
     return DataPage(
         title="Module:Arcade/data.json",

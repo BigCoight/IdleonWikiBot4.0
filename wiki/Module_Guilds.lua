@@ -11,6 +11,7 @@
 --             function is drawn, and a bonus the game computes another way
 --             (Bonus GP for small guilds, form=special1) keeps the wiki's.
 -- p.tasks     kind=daily or weekly: the guild's tasks, with the GP each pays
+-- p.giftbox   what a Guild Giftbox rolls; drawn on Guilds and on Guild Giftbox
 
 local data = mw.loadJsonData('Module:Guilds/data.json')
 local T = require('Module:GameTable')
@@ -71,6 +72,24 @@ function p.tasks(frame)
             { id = 'task', head = 'style="width:10%"|Task' }, { id = 'objective', head = 'style="width:5%"|Objective' },
             { id = 'gp', head = 'style="width:5%"|GP' }, { id = 'notes', head = 'style="width:20%"|Notes' },
             { id = 'rotates', head = 'style="width:5%"|Rotates' } } })
+end
+
+--- caption=: what a Guild Giftbox rolls, in the code's order: item type, item,
+--- how many (a figure or a range), chance, and the wiki's notes.
+function p.giftbox(frame)
+    local rows = {}
+    for at, one in ipairs(data.giftbox) do
+        local many = one.quantity and (T.amount(one.quantity) .. 'x')
+            or (T.amount(one.low) .. '~' .. T.amount(one.high) .. 'x')
+        rows[#rows + 1] = { key = at, cells = {
+            type = one.type or '', item = '{{ItemDisplay|' .. one.item .. '}}', quantity = many,
+            chance = T.chance(one.chance), note = '',
+        } }
+    end
+    return T.draw(frame, { name = 'giftbox', notes = T.notes('Data:Guilds Notes'), class = 'wikitable sortable mw-collapsible',
+        caption = frame.args.caption or 'Guild Giftboxes', rows = rows, columns = {
+            { id = 'type', head = 'Item Type' }, { id = 'item', head = 'Name' }, { id = 'quantity', head = 'Quantity' },
+            { id = 'chance', head = 'Chance' }, { id = 'note', head = 'Notes' } } })
 end
 
 return p

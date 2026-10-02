@@ -12,6 +12,7 @@
 --          item reward is a row per item it can hand out, at its share of the
 --          chance; the bucket's name and a non-item reward's name are the
 --          wiki's, on Data:Arcade Notes (see Template:TableNote).
+-- p.odds   each reward's chance per ball launched, from the ball's motion
 
 local data = mw.loadJsonData('Module:Arcade/data.json')
 local T = require('Module:GameTable')
@@ -260,6 +261,28 @@ function p.buckets(frame)
         for _, line in ipairs(notes.problems(table_name)) do stray[#stray + 1] = line end
     end
     return frame:extensionTag('tabber', table.concat(tabs, '\n|-|')) .. table.concat(stray, '\n')
+end
+
+--- caption=: each reward's chance per ball launched, the likeliest first: a
+--- ball's expected count of it, the balls its portals and the jackpot drop
+--- included. A reward that hands out one of several items lists each.
+function p.odds(frame)
+    local notes = T.notes('Data:Arcade Notes')
+    local rows = {}
+    for _, one in ipairs(data.odds) do
+        local picture = '[[File:Arcade Reward ' .. one.picture .. '.png]]'
+        local name
+        if one.items then
+            local items = {}
+            for _, item in ipairs(one.items) do items[#items + 1] = '{{ItemDisplay|' .. item.item .. '}}' end
+            name = table.concat(items, '<br>')
+        else
+            name = (notes.get('rewards', one.id) or {}).name or ''
+        end
+        rows[#rows + 1] = { key = one.id, cells = { reward = picture .. ' ' .. name, chance = T.chance(one.perLaunch) } }
+    end
+    return T.draw(frame, { name = 'odds', notes = notes, class = 'wikitable sortable', caption = frame.args.caption,
+        rows = rows, columns = { { id = 'reward', head = 'Item' }, { id = 'chance', head = 'Chance per ball launched' } } })
 end
 
 return p

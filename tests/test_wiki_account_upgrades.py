@@ -11,7 +11,10 @@ import pytest
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import arcade, guilds, upgrade_vault, weekly_battles
 from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
+from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -67,3 +70,31 @@ def test_glimbos_trades(extracted: Callable[[str], Version]) -> None:
     assert len(trades) == 22
     assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": True}
     assert trades[2]["bogo"] is False
+
+
+def test_arcade_odds_from_the_balls_motion(extracted: Callable[[str], Version]) -> None:
+    odds = {one.reward + (":" + one.item if one.item else ""): one.per_launch
+            for one in ArcadeOddsRepo.load(extracted("1.22")).as_list}
+    # The wiki measured 1/54 and 1/116; the motion gives 1/58 and 1/106.
+    assert 1 / odds["a15:Gfoodcoupon"] == pytest.approx(58, abs=1)
+    assert 1 / odds["a4"] == pytest.approx(106, abs=1)
+    # A portal is a ball, not a reward.
+    assert not {"a0", "a1", "a2", "a3"} & set(odds)
+
+
+def test_the_guild_giftbox_rolls(extracted: Callable[[str], Version]) -> None:
+    outcomes = GuildGiftboxRepo.load(extracted("1.22")).as_list
+    assert len(outcomes) == 20
+    assert (outcomes[0].item, outcomes[0].quantity, outcomes[0].chance) == ("Trophy9", 1, pytest.approx(0.002))
+    assert sum(float(one.chance or 0) for one in outcomes) == pytest.approx(1)
+    page = _page(guilds.guilds_data, extracted("1.22"))["giftbox"]
+    assert (page[11]["low"], page[11]["high"]) == (1, 4)
+
+
+def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
+    picks = WeeklyShopPickRepo.load(extracted("1.22")).as_list
+    food = {one.level: [p.item for p in picks if p.prefix == "FoodG" and p.level == one.level] for one in picks}
+    assert food[1] == ["FoodG1", "FoodG2", "FoodG3", "FoodG4"]
+    assert food[5][-1] == "FoodG10"
+    statues = [p for p in picks if p.prefix == "EquipmentStatues" and p.level == 1]
+    assert len(statues) == 13 and sum(p.chance for p in statues) == pytest.approx(1)

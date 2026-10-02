@@ -7,6 +7,9 @@
   it pays, in the game's order. **A weekly task pays 30 GP, a daily one 10**:
   that is how the game's list tells them apart, and ``kind`` says which. The
   list's ``Filler`` rows are no task and are left out.
+- **Giftbox** (`GuildGiftboxRepo`): each outcome of opening a Guild Giftbox, in
+  the code's order: the item, its type, how many (one figure, or a range), and
+  its chance.
 """
 
 from __future__ import annotations
@@ -17,7 +20,9 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
+from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
 from idleonwikibot.repos.world3.guild_task_repo import GuildTaskRepo
 
 #: The guild points a weekly task pays; a daily one pays less.
@@ -33,8 +38,25 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
+def _giftbox(source: Source) -> list[dict[str, Any]]:
+    items = source.repo(ItemRepo).by_key
+    out = []
+    for one in source.repo(GuildGiftboxRepo).as_list:
+        item = items.get(str(one.item))
+        specific = item.specific if item is not None else None
+        out.append({
+            "item": source.item_name(str(one.item)),
+            "type": getattr(specific, "type", None),
+            "quantity": one.quantity,
+            "low": one.quantity_low,
+            "high": one.quantity_high,
+            "chance": one.chance,
+        })
+    return out
+
+
 def guilds_data(source: Source, version: str) -> DataPage:
-    """The guild bonuses and tasks."""
+    """The guild bonuses, tasks and Giftbox."""
     bonuses = source.repo(GuildBonusRepo).as_list
     names = [said(one.name) for one in bonuses]
     out: list[dict[str, Any]] = []
@@ -67,6 +89,7 @@ def guilds_data(source: Source, version: str) -> DataPage:
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": out,
         "tasks": tasks,
+        "giftbox": _giftbox(source),
     }
     return DataPage(
         title="Module:Guilds/data.json",
