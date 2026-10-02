@@ -16,13 +16,13 @@ def once(text, old, new):
     return text.replace(old, new)
 
 def row(note, kind=""):
-    return "'<data><default>{{" + TN + "|form=compact|note=" + note + (kind) + "}}</default></data>'"
+    return "'{{" + TN + "|form=compact|note=" + note + (kind) + "}}'"
 
 item = once(w.read("Module:ItemBox"),
     "return frame:preprocess('<infobox>' .. table.concat(out) .. '</infobox>')",
-    "return frame:preprocess('<infobox>' .. table.concat(out) .. " + row("ItemWrittenSourceStore", "|what=source") + " .. '</infobox>')")
-enemy = once(w.read("Module:Enemy"), "out[#out + 1] = '</infobox>'",
-    "out[#out + 1] = " + row("EnemyNote") + "\n    out[#out + 1] = '</infobox>'")
+    "return frame:preprocess(" + row("ItemWrittenSourceStore", "|what=source") + " .. '<infobox>' .. table.concat(out) .. '</infobox>')")
+enemy = once(w.read("Module:Enemy"), "local out = { '<infobox><title>",
+    "local out = { " + row("EnemyNote") + " .. '<infobox><title>")
 
 def raw(text):
     """The draft returns its wikitext unexpanded: the console turns an <infobox> into a strip marker."""

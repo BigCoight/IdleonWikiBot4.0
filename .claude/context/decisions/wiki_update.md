@@ -64,8 +64,11 @@ module and compared with `len(data_pages.BUILDERS)`.
 `MediaWiki:Timeless.css` for every message box on the wiki, 225 px of text at
 375 px. One template keeps its 63 callers; `form=compact` is the short form.
 
-**611. The compact form is the last row of each entity infobox.** `ItemInfobox`
-(2,273 articles), `NPCInfobox` (116), `EnemyInfobox` (141). Three template edits.
+**611. The compact form is a bar at the top of the page, drawn by the infobox
+template before the infobox.** (The maintainer chose this over a row inside the
+infobox.) `ItemInfobox`
+(2,273 articles), `NPCInfobox` (116), `EnemyInfobox` (141). Three edits; the
+bar sits above the floated infobox, full width.
 
 **612. Pages that only call `{{Area}}` get no notice.** It is a link with a
 tooltip, not a table. 321 articles call it; 114 are NPC pages and 121 enemy
