@@ -17,7 +17,9 @@ from idleonwikibot.core.wiki import handover
 #: `Module:ItemExtras` keeps its seven in a table of blocks and concatenates
 #: the braces on. A false match costs nothing -- every name is looked up among
 #: the templates that actually declare a table, and anything else is dropped.
-CALLS = re.compile(r"\b(\w+Store)\b")
+#: Not one named by `note=`: `{{TableNotes|note=ItemWrittenSourceStore}}` names the
+#: template the page's note is written with, and is no call of it.
+CALLS = re.compile(r"(?<!note=)\b(\w+Store)\b")
 
 #: `#cargo_declare:_table=Companions` -- a store template declaring its table.
 DECLARES = re.compile(r"#cargo_declare:\s*_table\s*=\s*(\w+)")
