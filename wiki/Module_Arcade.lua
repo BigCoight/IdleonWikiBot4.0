@@ -8,8 +8,13 @@
 --          that is what fills the ArcadeShop Cargo table.
 -- p.shop   draws a named set of bonuses as a grid, for a shop rotation.
 -- p.count  how many bonuses the shop holds.
+-- p.buckets every bucket's rewards, one tab each: amount, reward, chance. An
+--          item reward is a row per item it can hand out, at its share of the
+--          chance; the bucket's name and a non-item reward's name are the
+--          wiki's, on Data:Arcade Notes (see Template:TableNote).
 
 local data = mw.loadJsonData('Module:Arcade/data.json')
+local T = require('Module:GameTable')
 local p = {}
 
 local function value(one)
@@ -206,6 +211,55 @@ function p.all(frame)
     end
     out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- A bucket's amount as the panel writes it: a number, or "50xLV" (that much
+-- per level of the character), {50 per level} here.
+local function amount(text)
+    local per = tostring(text):match('^(%d+)xLV$')
+    if per then return T.perLevel(tonumber(per)) end
+    return tonumber(text) and T.amount(tonumber(text)) or tostring(text)
+end
+
+function p.buckets(frame)
+    local notes = T.notes('Data:Arcade Notes')
+    local tabs = {}
+    for _, bucket in ipairs(data.buckets) do
+        local named = notes.get('buckets', bucket.tier) or {}
+        local rows = {}
+        for _, reward in ipairs(bucket.rewards) do
+            local picture = '[[File:Arcade Reward ' .. reward.picture .. '.png]]'
+            if reward.items then
+                for _, one in ipairs(reward.items) do
+                    rows[#rows + 1] = { key = reward.id .. ':' .. one.item, cells = {
+                        amount = T.amount(one.count), reward = picture .. '{{ItemDisplay|' .. one.item .. '}}',
+                        chance = T.chance(reward.chance * one.share),
+                    } }
+                end
+            else
+                local name = (notes.get('rewards', reward.id) or {}).name or ''
+                rows[#rows + 1] = { key = reward.id, cells = {
+                    amount = amount(reward.amount), reward = picture .. ' ' .. name, chance = T.chance(reward.chance),
+                } }
+            end
+        end
+        local drawn = T.draw(frame, { name = 'bucket' .. bucket.tier, notes = notes, class = 'wikitable',
+            style = 'min-width:45%;', rows = rows, columns = {
+                { id = 'amount', head = 'style="width:15%;"|Amount' }, { id = 'reward', head = 'Reward' },
+                { id = 'chance', head = 'style="width:20%;"|Chance' } } })
+        tabs[#tabs + 1] = (named.name or ('Bucket ' .. (bucket.tier + 1))) .. '=\n[[File:Arcade Bucket ' ..
+            (bucket.tier + 1) .. '.png]]\n' .. drawn
+    end
+    -- Every bucket's and reward's note marked as read: each is read by one tab.
+    for _, bucket in ipairs(data.buckets) do
+        notes.get('buckets', bucket.tier)
+        for _, reward in ipairs(bucket.rewards) do notes.get('rewards', reward.id) end
+    end
+    local stray = {}
+    for _, table_name in ipairs({ 'buckets', 'rewards' }) do
+        for _, line in ipairs(notes.problems(table_name)) do stray[#stray + 1] = line end
+    end
+    return frame:extensionTag('tabber', table.concat(tabs, '\n|-|')) .. table.concat(stray, '\n')
 end
 
 return p

@@ -16,6 +16,7 @@ from tree_sitter import Tree
 from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
 from idleonwikibot.core.extract.breeding_upgrades import BREEDING_UPGRADES
@@ -156,6 +157,7 @@ FACTS: tuple[Fact, ...] = (
     COLOSSEUM_CHESTS,
     CLAMWORKS_NAMES,
     CORAL_FILLS,
+    ARCADE_GRANTS,
     BOSS_RULES,
     FORGE_CARD_DROP,
     SPELUNKING_AUTO_MODE,

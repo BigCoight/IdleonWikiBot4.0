@@ -4,6 +4,9 @@
   two lines of text, amount per level, highest level, the upgrades it needs
   bought first, its base cost, cost growth per level and total cost, and from the
   game's code the Vault Mastery that boosts it and any extra levels its bonus has.
+- **Glimbo** (`MineheadGlimboTradeRepo`): each of Glimbo's trades: the item it
+  takes, the vault upgrade whose most levels it raises, and whether that raise
+  is doubled by the Glimbo VIP Pass (``bogo``).
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 
 
 def said(text: object) -> str:
@@ -36,7 +40,8 @@ def total_cost(one: VaultUpgrade) -> float | None:
 
 
 def upgrade_vault_data(source: Source, version: str) -> DataPage:
-    """The Upgrade Vault's upgrades."""
+    """The Upgrade Vault's upgrades, and Glimbo's trades that raise them."""
+    vault = source.repo(VaultUpgradeRepo).as_list
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": [
@@ -56,6 +61,12 @@ def upgrade_vault_data(source: Source, version: str) -> DataPage:
             }
             for one in source.repo(VaultUpgradeRepo).as_list
             if isinstance(one, VaultUpgrade)
+        ],
+        "glimbo": [
+            {"item": source.item_name(one.item),
+             "vault": said(vault[one.vault_upgrade].name) if one.vault_upgrade < len(vault) else None,
+             "bogo": bool(one.vault_raise_boosted)}
+            for one in source.repo(MineheadGlimboTradeRepo).as_list
         ],
     }
     return DataPage(

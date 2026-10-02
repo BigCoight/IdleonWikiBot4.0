@@ -16,6 +16,7 @@ the game spells it), and each column to show your own text in. See
 
 The tables and their columns:
 * <code>bonuses</code>: row = the bonus's name; arguments are the box's own: <code>name</code>, <code>bonus</code>, <code>X1</code>, <code>X2</code>, <code>form</code>, <code>mlvl</code>, <code>gbR</code>, <code>gbRLvl</code>, <code>baseC</code>, <code>incC</code>
+* <code>tasks</code>: row = the task's name as the game spells it; <code>task</code> is drawn in place of the name (the wiki's links), <code>notes</code> fills Notes, <code>rotates</code> fills Rotates
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -23,4 +24,24 @@ A line that matches no row, or a call missing its closing
 {| class="wikitable sortable"
 ! Table !! Row !! Note
 {{TableNote|bonuses|Bonus GP for small guilds|form=special1}}
+{{TableNote|tasks|Defeat Monsters|notes=Must be done actively.|rotates=No}}
+{{TableNote|tasks|W1 Daily Task|task=[[Tasks/Blunder_Hills#Daily_Task|W1 Daily Task]]|notes=The task in the bottom right of the taskboard is daily.|rotates=No}}
+{{TableNote|tasks|W2 Daily Task|task=[[Tasks/Yum_Yum_Desert#Daily_Task|W2 Daily Task]]|notes=The task in the bottom right of the taskboard is daily.|rotates=No}}
+{{TableNote|tasks|Sign Post Office Order|task=Sign [[Post Office]] Order|rotates=Yes}}
+{{TableNote|tasks|Pick up Item Drops|notes=Counts items dropped, not items collected.|rotates=Yes}}
+{{TableNote|tasks|Play W1 Colosseum|task=Play [[Colosseum#Dewdrop_Colosseum|W1 Colosseum]]|notes=Completes as soon as you set foot in the Colosseum|rotates=Yes}}
+{{TableNote|tasks|Play W2 Colosseum|task=Play [[Colosseum#Sandstone_Colosseum|W2 Colosseum]]|notes=Completes as soon as you set foot in the Colosseum|rotates=Yes}}
+{{TableNote|tasks|Defeat a World Boss|task=Defeat a World [[Bosses|Boss]]|notes=[[Amarok]], [[Efaunt]], [[Chizoar]], [[Massive Troll]] or [[Kattlecruk]]|rotates=Yes}}
+{{TableNote|tasks|Fishing Minigame Score|task=[[Fishing]] Minigame Score|rotates=Yes}}
+{{TableNote|tasks|Choppin Minigame Score|task=[[Choppin]] Minigame Score|rotates=Yes}}
+{{TableNote|tasks|Catching Minigame Score|task=[[Catching]] Minigame Score|rotates=Yes}}
+{{TableNote|tasks|Mining Minigame Score|task=[[Mining]] Minigame Score|rotates=Yes}}
+{{TableNote|tasks|Play Party Dungeon|notes=The Dungeon must be completed for this to count|rotates=Yes}}
+{{TableNote|tasks|Defeat any Boss|task=Defeat any [[Bosses|Boss]]|notes=Both World Bosses and Mini-Bosses count for this task|rotates=No}}
+{{TableNote|tasks|Claim 5+ Hour AFK gain|notes=Counts across any of your characters. All AFK sessions above 5 hours count the same|rotates=No}}
+{{TableNote|tasks|Claim Guild Points|notes=The daily signing in GP bonus does not count towards this task|rotates=No}}
+{{TableNote|tasks|Collect Cards|task=Collect [[Cards]]|rotates=Yes}}
+{{TableNote|tasks|Defeat Crystal Mobs|notes=[[Crystal Carrot]], [[Crystal Crabal]] or [[Crystal Cattle]]|rotates=Yes}}
+{{TableNote|tasks|Defeat a Chaotic Boss|task=Defeat a Chaotic [[Bosses|Boss]]|notes=[[Amarok#Chaotic|Chaotic Amarok]], [[Efaunt#Chaotic|Chaotic Efaunt]], [[Chizoar#Chaotic|Chaotic Chizoar]] or [[Massive Troll#Chaotic|Chaotic Massive Troll]]|rotates=Yes}}
+{{TableNote|tasks|Play Party Dungeons|notes=The Dungeon must be completed for this to count|rotates=Yes}}
 |}
