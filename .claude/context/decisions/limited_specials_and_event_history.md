@@ -166,3 +166,18 @@ Oyster pays 3, 2 or 1 Event Points (wiki: a 16-row table); Valenslimes Day
 2025's Choco Box has the Giant Rose Card (wiki: Valentslime Card); Summer
 Break 2024's Golden Oyster rolls the 72 HR Time Candy (wiki: 12 HR).
 Falloween 2023 is not drawn: its Treat's code computes one prize.
+
+## Ruling of 2026-10-02 (after the events write)
+
+**545. A normalising pass lets every code fact read the pre-2023 output.** The
+53 captures from `2021-04-02` to `2023-01-30` come from the game's earlier
+compiler (unminified, 40 to 51 MB); from `2023-02-11` the bundle is minified
+(16 MB) and every code fact is written for that. Laid side by side (the
+`Xmas2021` branch in `2021-12-31` and `2023-02-11`), the two differ in five
+mechanical forms and nowhere in their logic: `setReserved`/`getReserved`
+around a game attribute, the cast boilerplate around a number, `if`/`else`
+blocks for `?:` and `&&` chains, `var` temporaries, and an alias of `this` in
+the inventory's dispatch. W20 adds one pass that rewrites those forms before
+any fact reads a pre-2023 build, for every fact, not only the boxes. Chosen
+over scoping it to the box fact, and over leaving the four editions (Summer
+Break 2021, Giftmas 2021, Easter 2022, iOS Release 2022) as the wiki's.
