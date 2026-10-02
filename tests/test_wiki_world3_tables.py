@@ -94,3 +94,11 @@ def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[st
     assert page["ranks"][10]["health"] == 6**10
     assert [(one["name"], one["health"]) for one in page["sizes"]] == [
         ("Zoomo", 1 / 3), ("Normo", 1), ("Largo", 3), ("Gigao", 9)]
+
+
+def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], Version]) -> None:
+    tiny = _page(construction.construction_data, extracted("1.22"))["tinyCogs"]
+    # Nine climbs of one in two from T1, stopping at the first miss; T10 keeps what climbs all nine.
+    assert tiny["kinds"] == 3
+    assert [one["chance"] for one in tiny["tiers"]] == [0.5**t for t in range(1, 10)] + [0.5**9]
+    assert [one["tier"] for one in tiny["tiers"]] == list(range(1, 11))

@@ -93,6 +93,7 @@ from idleonwikibot.core.extract.table_rules import TABLE_RULES
 from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.tier_chains import TIER_CHAINS
+from idleonwikibot.core.extract.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.core.extract.tome_rules import TOME_RULES
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.core.extract.weekly_shop_picks import WEEKLY_SHOP_PICKS
@@ -179,6 +180,7 @@ FACTS: tuple[Fact, ...] = (
     ATOM_RULES,
     FLAG_BOARD,
     WORSHIP_ENEMIES,
+    TINY_COG_ROLL,
     TOME_RULES,
     BOSS_RULES,
     FORGE_CARD_DROP,

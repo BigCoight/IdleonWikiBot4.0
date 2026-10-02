@@ -7,6 +7,7 @@
 -- p.flags      the main board: each slot's flag requirement, X for a slot a
 --              new account starts with open
 -- p.tinyFlags  the tiny columns' requirements, left column then right
+-- p.tinyCogs   the chance a new Tiny Cog is each tier, with no bonus to the roll
 
 local data = mw.loadJsonData('Module:Construction/data.json')
 local T = require('Module:GameTable')
@@ -49,6 +50,15 @@ function p.tinyFlags(frame)
         rows[#rows + 1] = { key = at, cells = cells }
     end
     return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
+end
+
+function p.tinyCogs(frame)
+    local rows = {}
+    for _, one in ipairs(data.tinyCogs.tiers) do
+        rows[#rows + 1] = { key = one.tier, cells = { tier = 'T' .. string.format('%d', one.tier), chance = T.chance(one.chance) } }
+    end
+    return T.draw(frame, { style = 'text-align:center;', caption = 'Tiny Cog Tiers', rows = rows,
+        columns = { { id = 'tier', head = 'Tier' }, { id = 'chance', head = 'Chance' } } })
 end
 
 return p
