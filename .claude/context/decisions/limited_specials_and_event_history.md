@@ -108,3 +108,22 @@ is not edited. Before it, the manifests of 1.21 (`4532347902643306895`) and
 1.22 (`7258034139183582154`) were recorded in `archive/index.json` and
 `overrides/archive/versions.toml` (the maintainer's answer: W20 records them),
 from the two manifests Steam's depot cache holds for the depot.
+
+**542. Limited Specials stage 2 is live (the maintainer's go, 2026-10-02).**
+`Module:LimitedSpecials` 99419 -> 99428: the page's third tooltip
+("Research Papers{{Tooltip|Incorrectly named|*}}", period 1.06) and three
+pictures the wiki holds under other names, found by SHA-1 (Island Bottles ->
+Message Bottle, Discount Balls -> Med Arcade Balls, Dungeon Dice -> Dungeon
+Loot Dice). Nine pictures uploaded, each from the build that sold it, none
+held by the wiki under any name: Rupie Slug (O2.34), Aethermoon (O2.35), Low
+and High Tier Ribbon (O2.26), 2 Hours Of Feathers and 2 Hours Of Fish
+(O2.12b), Battle Trophies (O1.90), Lifetime Tickets and Single Entry (O2.37;
+the maintainer's call over `IdleOn:Embargoes/Emperor`, which gives no expiry).
+`Gem Shop/Limited Specials` 97601 -> 99438 (20,340 -> 80 bytes): the body is
+`{{#invoke:LimitedSpecials|periods}}`. Carried: 81 of 81 rows equal in name,
+price and picture, 12 banners, 3 tooltips. Changed: 32 old-series periods
+added (278 rows); 1.18 starts June 16, 2026 (ruling 531; the wiki had June
+15); prices with separators; the game's `@` drawn as a line break in four
+descriptions. After purging, the article and the sandbox each render 44
+tables, 359 rows, no error, `<BAD NUMBER>` or `1 in INF`, include size 86,296,
+129 pictures, none missing. Nothing else transcludes the module or its data.

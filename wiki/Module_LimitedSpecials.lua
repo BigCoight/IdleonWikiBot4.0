@@ -35,6 +35,9 @@ local NOTES = {
     ['1.19'] = {
         [4] = '{{Tooltip|This item is actually Diamond Horns despite the in-game shop name display|*}}',
     },
+    ['1.06'] = {
+        [1] = '{{Tooltip|Incorrectly named|*}}',
+    },
     ['1.02'] = {
         [7] = '{{Tooltip|This item is actually Diamond Horns despite the in-game shop name display|*}}',
     },
@@ -57,6 +60,9 @@ local PICTURES = {
     ['Cosmic Balls'] = 'Cosmic Ball',
     ['Equinox Pingy'] = 'Equinox Penguins',
     ['Arcade Ballz'] = 'Arcade Ball',
+    ['Island Bottles'] = 'Message Bottle',
+    ['Discount Balls'] = 'Med Arcade Balls',
+    ['Dungeon Dice'] = 'Dungeon Loot Dice',
 }
 
 local MONTHS = {
