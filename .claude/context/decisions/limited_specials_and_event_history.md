@@ -1,0 +1,89 @@
+# Limited Specials and the event history across every capture
+
+Read for task W20. Numbers are global across this directory; this file starts at
+530 to stay clear of the numbers open on other branches (502 the highest on
+2026-10-02). The inventory they rest on is `context/state/w20-inventory.md`:
+220 captures, 44 Limited Specials lineups, 14 old-series event editions.
+
+---
+
+## Rulings of 2026-10-02 (the question round)
+
+**530. A Limited Specials period is dated by its first build's Steam manifest.**
+Every capture records the manifest it came from, and `docs/steam-manifests.md`
+gives each manifest's publish time: 216 of 220 captures are dated, all 167 of
+the old series among them. The date a build was published is the day its
+lineup started; a period ends where the next one starts. Laid against the
+page's 12 headings, the manifest dates give the same day for 10 of 11 that
+have a manifest. Chosen over the wiki's `Changelog/<year>` version dates, whose
+version numbers and the game's update titles disagree (`O2.12b` is titled
+`Bonus_Voting_v2.12`; the changelog dates "Bonus Voting" as v2.13), and over
+build labels only.
+
+**531. The day is the UTC day.** 1.18 was published 2026-06-16 00:28 UTC and
+its heading becomes June 16, 2026 (the wiki's June 15); the change is listed
+in the report. Chosen over the US Pacific day, which reproduces every wiki
+date, and over keeping the wiki's dates where it has them.
+
+**532. The newest manifests are in `docs/steam-manifests.md`.** The maintainer
+pasted the six rows from 29 August 2026 to 18 September 2026. Captures 1.20c,
+1.20d, 1.21 and 1.22 record no manifest id. Steam's depot cache on this machine
+holds two manifests, `4532347902643306895` (5 September 2026) and
+`7258034139183582154` (18 September 2026), the builds installed when 1.21 and
+1.22 were captured. **The architect records the two ids in the register**
+(`overrides/archive/versions.toml`); until then 1.22's period has no manifest
+date. 1.20c and 1.20d stay unlinked: three August manifests fit two captures.
+
+**533. The page is one section per period, drawn by one `#invoke`.**
+`{{#invoke:LimitedSpecials|periods}}` draws every period, newest first, each
+with its heading and banner, so a new build's period appears without an
+article edit. The banner picture of a period is the wiki's and is kept,
+keyed by the period's first build. Chosen over the wiki's headings kept as
+article text with one `#invoke` a section, which needs an article edit per
+new period, and over one table with a period column, which has no place for
+the banners.
+
+**534. A new period starts when an offer leaves.** An offer removed or replaced
+starts one; an offer added, renamed or re-described stays in the period, and
+the table shows the period's latest build. Measured: four such changes
+(`2023-02-14` VALENSLIME BOXES added, `O2.37a` EMPEROR REENTRY renamed WORLD 6
+KILLS RING, `1.00a` HELPFUL POCKETWATCH added, `1.06a` a new description). The
+wiki's November 6, 2025 section lists all five offers of 1.00a. Chosen over
+every change being a period.
+
+**535. W20 builds the history repositories.** A per-capture Limited Specials
+record and its repository, `EventShopHistoryRepo` reading both archives, a
+code fact for the wheel's odds as angle slices, and the box reader extended to
+the older code shape. Chosen over the Master Architect building them.
+
+**536. The history is kept in each capture's folder**, as Part 4 keeps
+`event_shop.json`: a `limited_specials.json` per capture in `archive/` and
+`archive-old/`, written once and never overwritten, by an `archive
+limited-specials` fill run once from the main checkout with the maintainer's
+go, and by `archive capture` for every new build. Chosen over one committed
+history file.
+
+**537. Where a capture and a page disagree, the capture's value is published**
+and the change is listed in the report, as ruling 459. On `Events/Shop`, 23 of
+44 Source cells gain editions the wiki omits (Supreme Wiring: the wiki has
+Giftmas 2024 and Anniversary 2026; the captures add Cropfall 2025).
+
+**538. An old edition's box is drawn only from a build the edition ran in**, as
+ruling 450. The box reader reads code from `2023-02-11` on; W20 extends it to
+the older shape so Giftmas 2021, Easter 2022 and iOS Release 2022 are read
+from their own builds. The two first readings that look too large (`Quest40`
+180 rows at `2023-02-14`, `Quest70` 231 at `2023-02-11`) are verified before
+anything is drawn from them. Chosen over drawing only what today's reader
+reads, and over a later build whose function is byte-identical.
+
+**539. Old editions are named in `overrides/wiki/event_editions.toml`.** The 14
+old-series editions are added: the wiki's event and year, the server key, the
+build read, and the evidence. The game gives a key and an end epoch only
+(`WintoOn` ends 2025-01-03 and is Giftmas 2024), so the year is the table's.
+The shop history names each edition from it, as ruling 453. Chosen over
+deriving names from the key and the epoch.
+
+**540. Summer Break 2025 is read from `O2.38`**, the build that ran it (ruling
+450): its shop, live minigame with odds, cooler and oyster. 1.00 held only its
+Buried Treasure. Where the game holds a table the wiki's text is replaced;
+where it does not, the wiki's text stays word for word.
