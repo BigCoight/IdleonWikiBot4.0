@@ -71,6 +71,23 @@ API_VAR = "IDLEON_WIKI_API"
 #: else pays for.
 BATCH = 50
 
+#: How many pages :meth:`Wiki.revisions` asks for with their text. Small,
+#: because the largest data page is 1.4 MB.
+REVISION_BATCH = 5
+
+#: How many titles one purge call names.
+PURGE_BATCH = 20
+
+
+@dataclass(frozen=True)
+class Revision:
+    """A page's newest revision."""
+
+    revid: int
+    #: The account that saved it.
+    user: str
+    text: str
+
 
 @dataclass
 class Wiki(FileCalls, SandboxCalls):
@@ -267,6 +284,110 @@ class Wiki(FileCalls, SandboxCalls):
             return False
         self.edit(title, text, summary)
         return True
+
+    def revisions(self, titles: Sequence[str]) -> dict[str, Revision | None]:
+        """The newest revision of each page: its id, its author and its text.
+
+        Asked a few pages at a time, because a data page runs to 1.4 MB and a
+        batch of fifty would be refused for size rather than count. **None is a
+        page that does not exist**; a title the wiki calls malformed is absent.
+
+        Args:
+            titles: Any number of page titles; they are split into batches
+                here, which is the one place this client does so, because the
+                caller is reading *its own* pages and not asking for others'.
+        """
+        found: dict[str, Revision | None] = {}
+        wanted = list(dict.fromkeys(titles))
+        for at in range(0, len(wanted), REVISION_BATCH):
+            batch = wanted[at : at + REVISION_BATCH]
+            body = self._call(
+                {
+                    "action": "query",
+                    "prop": "revisions",
+                    "rvprop": "ids|user|content",
+                    "rvslots": "main",
+                    "titles": "|".join(batch),
+                }
+            )
+            query = body.get("query", {})
+            asked_for = {one["to"]: one["from"] for one in query.get("normalized", [])}
+            for page in query.get("pages", {}).values():
+                asked = asked_for.get(page.get("title", ""), page.get("title", ""))
+                if "invalid" in page:
+                    continue
+                if "missing" in page or not page.get("revisions"):
+                    found[asked] = None
+                    continue
+                latest = page["revisions"][0]
+                found[asked] = Revision(
+                    revid=int(latest["revid"]),
+                    user=str(latest.get("user", "")),
+                    text=str(latest["slots"]["main"]["*"]),
+                )
+        return {title: found[title] for title in wanted if title in found}
+
+    def embedded_in(self, title: str, namespace: str | None = None) -> list[str]:
+        """Every page that transcludes this one, or loads it as data."""
+        found: list[str] = []
+        cont: str | None = None
+        while True:
+            asked = {
+                "action": "query",
+                "list": "embeddedin",
+                "eititle": title,
+                "eilimit": "500",
+            }
+            if namespace is not None:
+                asked["einamespace"] = namespace
+            if cont:
+                asked["eicontinue"] = cont
+            body = self._call(asked)
+            found += [one["title"] for one in body["query"]["embeddedin"]]
+            cont = body.get("continue", {}).get("eicontinue")
+            if not cont:
+                return found
+
+    def search_text(self, word: str, namespaces: str) -> list[str]:
+        """Titles whose text holds a word, in the given namespaces (``10|828``)."""
+        found: list[str] = []
+        offset = 0
+        while True:
+            body = self._call(
+                {
+                    "action": "query",
+                    "list": "search",
+                    "srsearch": word,
+                    "srnamespace": namespaces,
+                    "srlimit": "500",
+                    "srwhat": "text",
+                    "sroffset": str(offset),
+                }
+            )
+            found += [one["title"] for one in body["query"]["search"]]
+            if "continue" not in body:
+                return found
+            offset = int(body["continue"]["sroffset"])
+
+    def purge(self, titles: Sequence[str]) -> int:
+        """Re-render pages from their current text; returns how many were purged.
+
+        **A purge stores no Cargo rows** (see :meth:`null_edit`); it makes a
+        page show what its templates now say.
+        """
+        done = 0
+        for at in range(0, len(titles), PURGE_BATCH):
+            batch = titles[at : at + PURGE_BATCH]
+            answer = self._call(
+                {"action": "purge", "titles": "|".join(batch)}, post=True
+            )
+            done += sum(1 for one in answer.get("purge", []) if "purged" in one)
+        return done
+
+    def rendered(self, title: str) -> str:
+        """A page's rendered HTML, as a reader gets it."""
+        body = self._call({"action": "parse", "page": title, "prop": "text"})
+        return str(body["parse"]["text"]["*"])
 
     def log_in(self, username: str, password: str) -> None:
         """Log in with a bot password.
