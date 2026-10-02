@@ -1,6 +1,6 @@
-# Task W22 — Draw Killroy's Slaughterhouse from game data
+# Task W22 — Draw Killroy's Slaughterhouse and Spelunking's Lore Journal from game data
 
-**Model:** Opus · **Size:** L · **Touches:** `repos/misc/skull_shop_item_repo.py`, `models/misc/skull_shop_item.py`, new Killroy repositories, `overrides/`, `tests/`, `core/wiki/subjects/`, `wiki/`, the Killroy's Slaughterhouse article
+**Model:** Opus · **Size:** L · **Touches:** `repos/misc/skull_shop_item_repo.py`, `models/misc/skull_shop_item.py`, new Killroy repositories, `overrides/`, `tests/`, `core/wiki/subjects/`, `wiki/`, the Killroy's Slaughterhouse and Spelunking articles
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
 
@@ -98,3 +98,32 @@ per level" and the rest) **are wrong**: every upgrade from row 11 diminishes as
   is corrected; no render shows an error, `<BAD NUMBER>` or `1 in INF`.
 - Tests, `ruff` and `mypy --strict` on what this task touches; the 1.22 export
   checked for keys before and after.
+
+## Part 4: Spelunking's Lore Journal bonuses (was W21, merged 2026-10-02)
+
+> Add another table to Spelunking page describing the bonuses you get from
+> reading Spelunking Pages (the bonuses that show up under Lore Journal).
+> Display the minimum required page and chances to unlock each bonus for each
+> Chapter from 1 through 6.
+> Example: 12.5% chance to unlock the fourth bonus type from Chapter 4 pages,
+> with a minimum requirement of (number) pages per stack read.
+
+- **What there is**: the Spelunking article's "Lore Journal" section is two
+  sentences: chapter bonuses are earned by using Spelunky Pages from Cave
+  Nodes. "Cave Nodes" lists the six chapters' nodes (Chapter One 'The Fear
+  Within' to Chapter Six 'Kelp Primeval'); five batches of pages may be read a
+  day by default. No repository is named for the lore bonuses
+  (`SpelunkingTunnelRepo` and `TomeEpilogueBonusRepo` mention lore; neither is
+  known to hold them). W17 traced Spelunking's Auto mode the same way:
+  `context/decisions/forge_cards_and_auto_mode.md`.
+- **The finding (read-only, a stop)**: per chapter 1 to 6, each bonus type, its
+  unlock chance and the minimum pages per stack read, and what changes them,
+  traced to the code that reads a stack (function, branch, offset) and checked
+  against a value from the game.
+- **The table, with the maintainer's go**: under "Lore Journal", chances through
+  `{{Chancedisplay}}`, page counts through `{{Numdisplay}}`, drawn from data
+  (this task may add the code fact and repository it needs).
+- **Acceptance**: every chance and page count traced to the code with its
+  offset; chapters 1 to 6 and every bonus type in them; renders at 375px and
+  desktop with no error.
+

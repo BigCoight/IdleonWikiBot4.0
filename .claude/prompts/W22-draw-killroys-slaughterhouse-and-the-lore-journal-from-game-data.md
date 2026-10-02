@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| **Task** | W22 — Draw Killroy's Slaughterhouse from game data |
-| **Brief** | [`.claude/tasks/W22-draw-killroys-slaughterhouse-from-game-data.md`](../tasks/W22-draw-killroys-slaughterhouse-from-game-data.md) |
+| **Task** | W22 — Draw Killroy's Slaughterhouse and Spelunking's Lore Journal from game data |
+| **Brief** | [`.claude/tasks/W22-draw-killroys-slaughterhouse-and-the-lore-journal-from-game-data.md`](../tasks/W22-draw-killroys-slaughterhouse-and-the-lore-journal-from-game-data.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
@@ -24,8 +24,8 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W22 — Draw Killroy's Slaughterhouse from game data
-BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W22-draw-killroys-slaughterhouse-from-game-data.md
+TASK: W22 — Draw Killroy's Slaughterhouse and Spelunking's Lore Journal from game data
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W22-draw-killroys-slaughterhouse-and-the-lore-journal-from-game-data.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
@@ -84,6 +84,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      states both.
    - **Pages with the maintainer's go**, sandbox first; every wiki-only fact
      carried word for word.
+   - **Part 4, the Lore Journal (was W21)**: per chapter 1 to 6, each bonus,
+     its unlock chance and the minimum pages per stack, traced to the code
+     (function, branch, offset) and shown as a stop before the Spelunking
+     table is written.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 

@@ -81,7 +81,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
        Mush, Demented Spiritlord, Domeo Magmus), `Template:Boss`,
        `Module:Enemy` and `core/wiki/subjects/enemy.py`.
      Start with families on other pages: The Button, Colosseum, Post Office,
-     the dungeon subpages, dialogue, Gem Shop, the card packs, Events/Shop.
+     the dungeon subpages, dialogue, Gem Shop, the card packs. (`Events/Shop` is W20's.)
      The `{{Area}}` sweep skips `Module:Enemy` until W18 merges. When one of
      them merges, merge `main` into this branch before touching its pages.
    - **Part 1 is read-only and a stop**: per family, its tables, the
