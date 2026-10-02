@@ -49,6 +49,8 @@ def test_the_cast_to_a_number_is_as_number() -> None:
 
 def test_a_var_declaration_is_an_assignment() -> None:
     assert "{oa=b.engine,ua=1;" in rewritten("f(){var oa=b.engine,ua=1;}")
+    # After an `if` condition too (2022-09-21's Phone Box).
+    assert "if(x)_n=1;else" in rewritten("f(){if(x)var _n=1;else _n=2}")
 
 
 def test_an_alias_of_this_reads_as_this_in_its_function() -> None:
@@ -91,3 +93,9 @@ def test_the_box_dispatch_skips_a_not_this_box_test() -> None:
     ).encode()
     boxes = read_event_boxes(parse(source).root_node, source)["boxes"]
     assert [(one["box"], one["trigger"]) for one in boxes] == [("Quest64", "Xmas2021")]
+
+
+def test_an_attribute_alias_from_a_path_is_written_through() -> None:
+    # 2022-09-21's Phone Box: `rn=a.engine.gameAttributes;rn.h.DummyText2="Quest50"`.
+    code = 'f(){if(x){rn=a.engine.gameAttributes;rn.h.DummyText2="Quest50";}}'
+    assert 'a.engine.gameAttributes.h.DummyText2="Quest50"' in rewritten(code)

@@ -39,6 +39,17 @@
 # where one exists, and `link` the page the icon links to otherwise.
 
 [[edition]]
+event = "Giftmas"
+year = 2021
+key = "Winter"
+build = "2021-12-31"
+minigame = false
+shop = false
+boxes = ["Quest64"]
+uses = []
+why = """Server key `Winter`, end 2022-01-01 07:00 UTC. Its state is in 2021-12-12 to 2022-04-13a; 2021-12-31 is the last published before the end. Read through the earlier compiler's output, normalised."""
+
+[[edition]]
 event = "Summer Break"
 year = 2023
 key = "SummerOn"

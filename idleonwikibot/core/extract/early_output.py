@@ -92,7 +92,7 @@ REWRITES: tuple[tuple[str, re.Pattern[str], str], ...] = (
         ),
         r"c.asNumber(\1)",
     ),
-    ("var", re.compile(r"(?<=[;{}(])var (?=[A-Za-z_$])"), ""),
+    ("var", re.compile(r"(?<=[;{}()])var (?=[A-Za-z_$])"), ""),
     # T=X.engine.getGameAttribute("A"),S=Y.actor.getValue(..)<test>T[0|(c.asNumber(S))]
     #   -> the test indexes the attribute itself, as the minified form does
     (
@@ -107,7 +107,7 @@ REWRITES: tuple[tuple[str, re.Pattern[str], str], ...] = (
     #   in the same block)
     (
         "attribute-alias",
-        re.compile(rf"({_ID})=({_ID})\.gameAttributes([,;][^{{}}]{{0,400}}?)\b\1\.h\."),
+        re.compile(rf"({_ID})=({_PATH})\.gameAttributes([,;][^{{}}]{{0,400}}?)\b\1\.h\."),
         r"\1=\2.gameAttributes\3\2.gameAttributes.h.",
     ),
 )
