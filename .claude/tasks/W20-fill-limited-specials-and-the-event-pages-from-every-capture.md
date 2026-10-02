@@ -46,6 +46,26 @@ newest captures reach.
   only (8 editions, 88 sales, 56 upgrades); this task extends the history to
   `archive-old`, so each item carries every edition and year that sold it, and
   draws the page from it.
+- **W16 built most of Events/Shop before it moved here** (W16 stopped there,
+  2026-10-02). Build on it; do not redo it:
+  - **On the wiki**: `Module:EventShop/data.json` (56 upgrades, this build's
+    price, and an `earlier` list of each archived build's other price or
+    name), `Module:EventShop` (`p.shop`), `Data:Event Shop Notes` (44 notes:
+    every Source cell word for word, More Storage carried on Storage Chest's,
+    two "Works like Sacred Methods Pack" lines, two picture names, one typo
+    fix), seven uploaded pictures (Noble Sluggo, 6 Star Cardifiers, Elegant
+    Ribbons, Fishmaxxing, Dough Roller, Bejeweled Ladle, Boat Discount), and
+    the drawn table on `User:BigCoight/sandbox/Events/Shop`.
+  - **Not done**: the `Events/Shop` article itself (revision 93674), held by
+    the maintainer until the earlier builds were archived; they now are.
+  - **On W16's branch, reaching `main` when W16 merges**:
+    `core/wiki/subjects/event_shop.py`, `tests/test_wiki_event_shop.py`, and
+    the maintainer's three decisions in
+    `context/decisions/drawing_hand_written_tables.md`: price history on hover,
+    More Storage as a note, and the wiki's description additions as a line
+    under the game's text. Residue: W16's commit `a9a66872`.
+  - **Order**: the Events/Shop part starts after W16 merges (merge `main` into
+    this branch then). Limited Specials and the event editions need not wait.
 
 ## How it runs
 
