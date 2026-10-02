@@ -53,3 +53,19 @@ def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert (page["genes"][0]["name"], page["genes"][0]["cooldown"]) == ("Fighter", 5.0)
     # The Nebulon Mantle's fight group is named BRuh in the game.
     assert page["territories"][14]["group"] == "BRuh"
+
+
+def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: Callable[[str], Version]) -> None:
+    page = _page(breeding.breeding_data, extracted("1.22"))
+    # 3rdMulti: 1 + .25 * rarity ** 1.4 + (rarity / 3) ** 6; the wiki rounded these (Normal 1x, Godshard 2438x).
+    next_pet = [one["nextPet"] for one in page["eggs"]]
+    assert next_pet[0] == pytest.approx(1.2513717, rel=1e-6)
+    assert round(next_pet[9]) == 1379 and round(next_pet[10]) == 2438
+    assert page["eggs"][0]["rankUp"] == pytest.approx(0.09)
+    assert [one["heart"] for one in page["hearts"]] == list(range(1, 11))
+    assert page["shinyLevels"][0] == {"level": 1, "days": 0}
+    assert page["shinyLevels"][-1] == {"level": 20, "days": 2681786}
+    assert len(page["arenaWaves"]) == 50
+    assert page["arenaWaves"][0]["enemies"] == ["Dig Doug", "Dig Doug", "Dig Doug"]
+    # The arena's own health rule: wave 1 is 273 in cycle 0, where the wiki wrote 225.
+    assert round(page["arenaWaves"][0]["health"][0]) == 273

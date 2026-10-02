@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Numeric
-from idleonwikibot.models.world4.breeding_territory_enemy import BreedingTerritoryEnemy
 
 
 class BreedingInfiniteTerritory(Model):
@@ -13,12 +12,14 @@ class BreedingInfiniteTerritory(Model):
     The same four-column enemy groups as :class:`TerritoryFight`, but starting at
     column 0, because the row carries none of the battle's own details.
 
-    **The enemies' health is the shipped column, not what the arena fights.**
-    The wave setup replaces it with a formula of the wave and the cycle for
-    every real enemy.
+    **The arena keeps only each enemy's id.** The wave setup spawns every group
+    whose id does not begin ``Mob`` and replaces its health, colour and size;
+    the shipped columns past the first enemy are placeholders (``HP2``, ``A``,
+    ``B``).
     """
 
-    enemies: list[BreedingTerritoryEnemy] = []
+    #: The ids of the enemies the wave spawns, in slot order.
+    enemies: list[str] = []
     #: Unread: nothing in the game reads column 20, which is `0` in all 50 rows.
     unread_column_20: Numeric = column(20, asked=True)
     #: The wave's enemies' health summed as the arena fights them, for cycle
@@ -26,4 +27,4 @@ class BreedingInfiniteTerritory(Model):
     hp_by_cycle: list[Numeric] = []
 
     def render(self) -> str:
-        return ", ".join(enemy.render() for enemy in self.enemies)
+        return ", ".join(self.enemies)

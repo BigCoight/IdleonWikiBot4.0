@@ -8,6 +8,11 @@ from idleonwikibot.repos.code_facts import FACTS
 from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 FACT, EXP, POWER, RANK_UP = "egg_rules", "exp", "power", "rank_up"
+BREEDING, NEXT_PET = "breeding_rules", "3rdMulti"
+
+#: The breeding screen's switch the egg's multiplier tests, as the rule reads
+#: it: 1 once egg rarity counts toward the next pet.
+UNLOCKED = 'PixelHelperActor[22].behaviors.getBehavior("ActorEvents_548")._GenINFO[53][1]'
 
 #: The rarities: an egg rising a rarity is capped by ``Math.min(rarity + 1, 11)``.
 RARITIES = range(1, 12)
@@ -26,7 +31,8 @@ class BreedingEggRarityRepo(Repository[BreedingEggRarity]):
 
     def build(self) -> None:
         rules = game_rules(self, FACT)
-        if rules is None:
+        breeding_rules = game_rules(self, BREEDING)
+        if rules is None or breeding_rules is None:
             return
         for rarity in RARITIES:
             breeding = [[rarity], [], [0, 0, 0, 0, 0, 0]]
@@ -36,6 +42,7 @@ class BreedingEggRarityRepo(Repository[BreedingEggRarity]):
                     exp_multiplier=rules[EXP].run(bindings={"Breeding": breeding}),
                     power_multiplier=rules[POWER].run(0, rarity),
                     rank_up_chance=rules[RANK_UP].run(0, bindings={"Breeding": breeding}),
+                    next_pet_multiplier=breeding_rules[NEXT_PET].run(0, 0, 0, bindings={"Breeding": breeding, UNLOCKED: 1}),
                 )
             except RuleRefused as error:
                 self.version.problem(f"{FACT}: {error}")

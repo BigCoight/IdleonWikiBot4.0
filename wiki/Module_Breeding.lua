@@ -12,6 +12,12 @@
 -- p.arena        every Arena reward, in the game's order
 -- p.mobs         every breedable mob, a tab per world
 -- p.upgrades     every upgrade: level it opens at, costs, bonus per level
+-- p.eggs         every egg rarity: EXP, power cap, next-mob chance and rank-up
+--                chance for a new player; the eggs' names are the notes'
+-- p.hearts       every breedability heart: the multiplier and breedability it needs
+-- p.shinyLevels  the days each shiny level needs, five levels to a row
+-- p.arenaWaves   the fifty arena waves: enemies and health in each of the first
+--                four cycles
 
 local data = mw.loadJsonData('Module:Breeding/data.json')
 local T = require('Module:GameTable')
@@ -187,6 +193,62 @@ function p.upgrades(frame)
         columns = { { id = 'level', head = 'Level<br/>Unlocked' }, { id = 'name', head = 'Upgrade' },
             { id = 'max', head = 'Max Level' }, { id = 'costs', head = 'Total Upgrade Costs' },
             { id = 'description', head = 'Description' } }, rows = rows })
+end
+
+local function times(value)
+    return string.format('%.3g', value) .. 'x'
+end
+
+function p.eggs(frame)
+    local rows = {}
+    for _, one in ipairs(data.eggs) do
+        local named = (reader().get('eggs', one.rarity) or {}).egg or ('Rarity ' .. string.format('%d', one.rarity))
+        rows[#rows + 1] = { key = one.rarity, cells = {
+            egg = '[[File:Egg_Rarity_' .. string.format('%d', one.rarity) .. '.png]] ' .. named,
+            exp = string.format('%.2f', one.exp), power = times(one.power), nextPet = times(one.nextPet), rankUp = T.chance(one.rankUp),
+        } }
+    end
+    return T.draw(frame, { name = 'eggs', notes = reader(), class = 'wikitable mw-collapsible', rows = rows,
+        columns = { { id = 'egg', head = 'Egg' }, { id = 'exp', head = 'Base Exp' }, { id = 'power', head = 'Mob Power Cap' },
+            { id = 'nextPet', head = 'Next Mob Chance' }, { id = 'rankUp', head = 'Chance To Rank Up' } } })
+end
+
+function p.hearts(frame)
+    local rows = {}
+    for _, one in ipairs(data.hearts) do
+        local heart = string.format('%d', one.heart)
+        rows[#rows + 1] = { key = one.heart, cells = {
+            image = '[[File:Breeding_Heart_' .. heart .. '.png|link=]]', heart = heart,
+            multi = string.format('%.2f', one.multi), breedability = T.amount(one.breedability),
+        } }
+    end
+    return T.draw(frame, { name = 'hearts', notes = reader(), class = 'wikitable mw-collapsible', rows = rows,
+        columns = { { id = 'image', head = 'Image' }, { id = 'heart', head = 'Heart' },
+            { id = 'multi', head = 'Multi Required' }, { id = 'breedability', head = 'Days to Obtain' } } })
+end
+
+function p.shinyLevels(frame)
+    local rows = {}
+    for _, one in ipairs(data.shinyLevels) do
+        rows[#rows + 1] = { key = one.level, cells = { level = string.format('%d', one.level), days = T.amount(one.days) } }
+    end
+    return T.draw(frame, { name = 'shinyLevels', notes = reader(), perRow = 5, rows = rows,
+        columns = { { id = 'level', head = 'Level' }, { id = 'days', head = 'Days to Obtain' } } })
+end
+
+function p.arenaWaves(frame)
+    local rows = {
+        { raw = "!rowspan='2'|Wave!!rowspan='2'|Enemies!!colspan='4'|Wave Adjusted HP Totals" },
+        { raw = '!+0!!+50!!+100!!+150' },
+    }
+    for _, one in ipairs(data.arenaWaves) do
+        local cells = { wave = string.format('%d', one.wave), enemies = table.concat(one.enemies, ', ') }
+        for cycle, health in ipairs(one.health) do cells['hp' .. cycle] = T.amount(health) end
+        rows[#rows + 1] = { key = one.wave, cells = cells }
+    end
+    return T.draw(frame, { name = 'arenaWaves', notes = reader(), class = 'wikitable mw-collapsed mw-collapsible',
+        caption = 'Pet Arena First 200 Waves', head = false, rows = rows,
+        columns = { { id = 'wave' }, { id = 'enemies' }, { id = 'hp1' }, { id = 'hp2' }, { id = 'hp3' }, { id = 'hp4' } } })
 end
 
 return p

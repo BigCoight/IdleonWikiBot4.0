@@ -194,5 +194,10 @@ class TestInfiniteTerritory:
         # enemy whose id begins `Mob`; reading it would add a phantom third
         # enemy to the wave.
         wave = BreedingInfiniteTerritoryRepo.load(v122).require("1")
-        assert [str(enemy.id) for enemy in wave.enemies] == ["mushG", "beanG"]
+        assert wave.enemies == ["mushG", "beanG"]
         assert wave.unread_column_20 == 0
+
+    def test_a_wave_keeps_the_enemies_whose_health_is_a_placeholder(self, v122: Version) -> None:
+        # Wave 12 ships `HP2` for its second and third enemies' health; the
+        # arena spawns them and computes their health itself.
+        assert BreedingInfiniteTerritoryRepo.load(v122).require("11").enemies == ["mimicA", "mimicA", "jarSand"]

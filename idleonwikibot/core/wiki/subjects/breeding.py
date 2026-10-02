@@ -7,6 +7,16 @@
 - **Arena bonuses** (`BreedingArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at.
 - **Mobs** and **upgrades**: the Unlockable Mobs and the Upgrade Tab, built in
   :mod:`.breeding_tables`.
+- **Eggs** (`BreedingEggRarityRepo`): each rarity's EXP and power factors, its
+  factor on the chance to breed the next pet, and its base chance to rise a
+  rarity; the game names no rarity.
+- **Hearts** (`BreedingHeartRepo`): each breedability heart, the multiplier it
+  needs and the breedability that reaches it.
+- **Shiny levels** (`BreedingShinyLevelRepo`): the days each shiny level needs;
+  a shiny pet starts at level 1, with none.
+- **Arena waves** (`BreedingInfiniteTerritoryRepo`): the fifty waves the arena
+  repeats, their enemies by name and their health summed for each of the first
+  four cycles.
 """
 
 from __future__ import annotations
@@ -19,7 +29,13 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
+from idleonwikibot.repos.world4.breeding_egg_rarity_repo import BreedingEggRarityRepo
 from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo
+from idleonwikibot.repos.world4.breeding_heart_repo import BreedingHeartRepo
+from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
+    BreedingInfiniteTerritoryRepo,
+)
+from idleonwikibot.repos.world4.breeding_shiny_level_repo import BreedingShinyLevelRepo
 from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
     BreedingTerritoryFightRepo,
 )
@@ -32,7 +48,7 @@ def said(text: object) -> str:
 
 
 def breeding_data(source: Source, version: str) -> DataPage:
-    """Breeding's genetics, territories and arena bonuses."""
+    """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels."""
     monsters = source.repo(MonsterRepo)
 
     def monster(key: str) -> str:
@@ -68,6 +84,22 @@ def breeding_data(source: Source, version: str) -> DataPage:
         ],
         "mobs": mobs(source),
         "upgrades": upgrades(source),
+        "eggs": [
+            {"rarity": one.rarity, "exp": one.exp_multiplier, "power": one.power_multiplier,
+             "nextPet": one.next_pet_multiplier, "rankUp": one.rank_up_chance}
+            for one in source.repo(BreedingEggRarityRepo).as_list
+        ],
+        "hearts": [
+            {"heart": one.heart + 1, "multi": one.multi_required, "breedability": one.breedability_required}
+            for one in source.repo(BreedingHeartRepo).as_list
+        ],
+        "shinyLevels": [{"level": 1, "days": 0}] + [
+            {"level": one.level, "days": one.days_exceeded} for one in source.repo(BreedingShinyLevelRepo).as_list
+        ],
+        "arenaWaves": [
+            {"wave": at, "enemies": [monster(enemy) for enemy in one.enemies], "health": list(one.hp_by_cycle)}
+            for at, one in enumerate(source.repo(BreedingInfiniteTerritoryRepo).as_list, start=1)
+        ],
     }
     return DataPage(
         title="Module:Breeding/data.json",

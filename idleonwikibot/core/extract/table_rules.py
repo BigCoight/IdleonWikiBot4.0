@@ -168,8 +168,11 @@ WORSHIP_MOB_RULES = rules_fact(
 
 
 def read_breeding_rules(root: Node, source: bytes) -> Record:
-    """Breedability's multiplier and heart, and the shiny level's day requirement.
+    """Breedability's multiplier and heart, an egg's rarity's multiplier, and the shiny level's day requirement.
 
+    ``3rdMulti`` is the egg rarity's factor on the chance to breed the next pet,
+    ``1 + (.25 * rarity ** 1.4 + (rarity / 3) ** 6)`` of ``Breeding[0][0]``, once
+    the breeding screen's switch ``_GenINFO[53][1]`` is on.
     ``SpecialPassives`` answers ``"REQ"`` with the days a shiny level needs,
     given the level ``"Lv"`` counts; both are the one branch. ``heart`` is the
     heart a pet's breedability draws, ``"PetBrd" + Math.min(9, Math.floor(
@@ -178,7 +181,7 @@ def read_breeding_rules(root: Node, source: bytes) -> Record:
     counts hearts with a ``+1`` inside the cap, which is a different number.
     """
     body = function_body(root, source, "Breeding")
-    rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "SpecialPassives")}
+    rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "3rdMulti", "SpecialPassives")}
     heart = sub_expression(
         root, source, "the breedability heart",
         "^Math[.]min[(]9,Math[.]floor[(]Math[.]pow[(].*2ndMulti.*_GenINFO.44.*_GenINFO.46",
@@ -190,7 +193,7 @@ def read_breeding_rules(root: Node, source: bytes) -> Record:
 BREEDING_RULES = Fact(
     name="breeding_rules",
     block=None,
-    about="breedability's multiplier and the days each shiny level needs",
+    about="breedability's multiplier, an egg rarity's multiplier and the days each shiny level needs",
     read=read_breeding_rules,
 )
 
