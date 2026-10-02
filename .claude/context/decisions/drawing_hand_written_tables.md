@@ -217,3 +217,18 @@ and the Epilogue.
 **The Trophies row is the kill handler's
 `floor(6 + (difficulty + 1) / 3 + CloudBonus(1) + CloudBonus(11))` at each of
 the five difficulties, the clouds at 0, with a line naming the two clouds.**
+
+## Traps: each trap page shows every box type it can choose
+
+**A trap item lets the player choose box types 1 to its ID; its page draws all
+of them, the newest it adds marked.** Cardboard to Royal add one each (IDs 1
+to 7); Egalitarian, Forbidden, Containment of the Zrgyios and Prehistoric are
+ID 7 and choose the same seven as Royal. The Trapping page draws all seven.
+
+- **Rejected:** only the box a trap first unlocks; the newest box only.
+
+## Salt Lick: each upgrade's material is the section's own
+
+**The material is `SaltLicks[i][0]`, which the Salt Lick screen draws**: two
+upgrades per refinery salt. The wiki's Froge, Dune Soul, Mousey and the other
+odd rows' materials are listed in the report.
