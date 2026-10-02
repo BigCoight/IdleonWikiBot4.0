@@ -17,6 +17,11 @@ class EventShopEdition(Model):
     #: The game's own name for the event (``Event_Game_Name``); `None` before
     #: 1.09a, which states none.
     event_name: DisplayText | None = None
+    #: The edition as the wiki names it (``Summer Break 2025``), from
+    #: `overrides/wiki/event_editions.toml` by its server key; `None` where the
+    #: table names no edition for the key. The server key and the build label
+    #: are the game's internal names and are never shown on the wiki.
+    edition: str | None = None
     #: The upgrade's name in that build.
     name: DisplayText | None = None
     #: Event Points, in that build.

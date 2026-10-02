@@ -106,3 +106,13 @@ def test_a_capture_is_filed_with_its_edition(tmp_path: Path) -> None:
     assert entry is not None
     record = read_edition(archive.root / entry.directory)
     assert record is not None and record["event"] == "CropFun"
+
+
+def test_every_edition_is_named_as_the_wiki_names_it(v122: Version) -> None:
+    # The server key and the build label are internal names; the wiki shows
+    # the edition (`Summer Break 2025`), from event_editions.toml.
+    history = EventShopHistoryRepo.load(v122)
+    named = {one.event: one.edition for row in history.as_list for one in row.editions}
+    assert named["SummerFRlessgo"] == "Summer Break 2025"
+    assert named["WintoOn"] == "Giftmas 2024"
+    assert all(named.values())

@@ -19,6 +19,7 @@ from idleonwikibot.models.misc.event_shop_history import (
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.code_facts import FACTS
 
 
@@ -46,13 +47,20 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
 
     def build(self) -> None:
         editions = self._editions()
+        named = _wiki_names()
         rows: dict[int, list[EventShopEdition]] = {}
         for label, record in editions:
+            key = record.get("event")
+            if key not in named:
+                self.version.problem(
+                    f"event shop edition {label}: event_editions.toml names no edition for {key!r}"
+                )
             for position, sold in enumerate(record["lineup"]):
                 try:
                     one = EventShopEdition(
                         build=label,
-                        event=record.get("event"),
+                        event=key,
+                        edition=named.get(key),
                         event_name=record.get("name"),
                         name=sold.get("name"),
                         price=sold.get("price"),
@@ -97,6 +105,15 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
             index: str(flat[WIDTH * index]).partition(SEPARATOR)[0]
             for index in range(len(flat) // WIDTH)
         }
+
+
+def _wiki_names() -> dict[str, str]:
+    """``{server key: "Event Year"}`` from the editions table."""
+    return {
+        str(one["key"]): f"{one['event']} {one['year']}"
+        for one in load("event_editions").get("edition", [])
+        if one.get("key")
+    }
 
 
 def _same(one: dict[str, Any], other: dict[str, Any]) -> bool:
