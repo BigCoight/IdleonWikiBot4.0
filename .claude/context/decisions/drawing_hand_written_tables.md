@@ -159,3 +159,29 @@ Epilogue bonuses) and the `{{calculator}}` cost cell, built from the game's
 base cost and growth. The coral names stay the wiki's, as notes (W6).
 
 - **Rejected:** one flat table with the level lists below it.
+
+## Arcade: each reward is what the game's grant code hands out
+
+**A bucket reward's name and picture come from the code that grants it**,
+read as a code fact: an item reward is drawn with `{{ItemDisplay}}` from its
+item id; balls, portals and money by what the code adds. The panel itself
+shows only a picture, an amount and a chance.
+
+- **Rejected:** the wiki's names as notes.
+
+## Guild tasks: the game's guild points are a column
+
+**The guild task tables gain a GP column from `GuildTaskRepo`**: Task,
+Objective, GP, Notes, Rotates. Notes and Rotates are the wiki's, word for word,
+as `{{TableNote}}`s.
+
+- **Rejected:** the live four columns only.
+
+## The Tome: one table over three game lists
+
+**The Tome's bonus table stays one table in the live order**: the Tome pages
+(`TomeBonusRepo`), the Tome bubbles (Alchemy) and the Epilogue bonuses
+(`TomeEpilogueBonusRepo`), each row's effect from its own list; the Source
+cell is a note.
+
+- **Rejected:** three tables, one per list.

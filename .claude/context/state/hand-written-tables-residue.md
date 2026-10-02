@@ -22,6 +22,12 @@ from the notes page.
 | --- | --- | --- |
 | `Events/Shop` | Its data, module, notes and seven pictures are published; the drawn table is on `User:BigCoight/sandbox/Events/Shop`. The article still holds its hand-written table (revision 93674). | The maintainer's go, once the earlier builds are archived |
 
+## Handed to other tasks
+
+| Page | Task | Carried with it |
+| --- | --- | --- |
+| Killroy's Slaughterhouse (Skull Shop, Room Upgrades, Killroy Prime) | W22, after the Architect's Task 14 | The maintainer's answer for the Skull Shop: drawn as `Module:GameTable` cards (W13's board standard), all 20 offers, grouped by unlock. |
+
 ## To file as tasks
 
 | Item | Found on |
