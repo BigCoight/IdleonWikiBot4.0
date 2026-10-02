@@ -95,16 +95,19 @@ function p.ui(frame)
 end
 
 --- Which item a week's pick can be, by progress: a collapsed list, a line per
---- level, each item's picture with its chance on hover.
+--- level, each item's picture with its chance on hover. The game raises the
+--- level with each town whose kills left to advance reach 0.
 local function picked(levels)
     local lines = {}
+    local first = levels[2] and levels[2].map
     for _, level in ipairs(levels) do
         local icons = {}
         for _, one in ipairs(level.items) do
             icons[#icons + 1] = '[[File:' .. one.item .. '.png|24px|link=' .. one.item .. '|' .. one.item ..
                 ' (' .. string.format('%.3g', one.chance * 100) .. '%)]]'
         end
-        local when = level.map and ("Once '''" .. level.map .. "'''’s portal is open") or 'Before any portal is open'
+        local when = level.map and ("From '''" .. level.map .. "'''")
+            or (first and ("Before '''" .. first .. "'''") or 'At first')
         lines[#lines + 1] = when .. ': ' .. table.concat(icons, ' ')
     end
     return '<div class="mw-collapsible mw-collapsed"><small>Which type, by progress</small>' ..
