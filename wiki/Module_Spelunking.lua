@@ -12,11 +12,13 @@
 -- p.bosses  how many of them are a tunnel's lore boss.
 -- p.tunnels how many tunnels the game has named.
 -- p.upgrades how many upgrades the shop sells.
+-- p.chapters   the Lore Journal's chapters and each bonus's chance per read
 -- p.auto       the Auto button's speeds, from data.auto
 -- p.autoElixirs when Auto uses each elixir
 -- p.autoValue  one number of the Auto rule, for a sentence
 
 local data = mw.loadJsonData('Module:Spelunking/data.json')
+local T = require('Module:GameTable')
 local p = {}
 
 local function value(one)
@@ -361,75 +363,82 @@ end
 --
 -- Both of the game's marks here are the row's own curve: `{` where the game
 -- writes it as a percentage or a flat number, `}` where it writes it as a
--- multiplier -- "}x Total Spelunking POW". The curve is Form/X1/X2 from the
+-- multiplier -- "}x Total Spelunking POW". The curve is form/x1/x2 from the
 -- game's own row.
 --
--- An `add` curve is a flat amount per level, so it is written the way the shop
--- writes one, '''(N/Lvl)'''. Anything else takes both arguments and what the
+-- An `add` curve is a flat amount per level, written as every generated table
+-- writes one, '''{N per level}'''. Anything else takes both arguments and what the
 -- second means depends on the first, so both are shown with the function that
 -- reads them.
 --
 -- The mark is never simply dropped: "x Total Spelunking POW" is a finished
 -- sentence missing its number, which reads as if there were none.
 local function curved(row)
-    local text = row.Bonus or ''
-    local form = row.Form or ''
+    local text = row.bonus or ''
+    local form = row.form or ''
     if form == '' then
         return (text:gsub('[{}]', '?'))
     end
     local written
     if form == 'add' then
-        written = "'''(" .. tostring(row.X1 or '') .. "/Lvl)'''"
+        written = "'''{" .. tostring(row.x1 or '') .. " per level}'''"
     else
-        written = "'''(" .. tostring(row.X1 or '') .. '/' .. tostring(row.X2 or '')
+        written = "'''(" .. tostring(row.x1 or '') .. '/' .. tostring(row.x2 or '')
             .. ' ' .. form .. ")'''"
     end
     return (text:gsub('[{}]', function() return written end))
 end
 
--- The lore journal's chapters, one row each with its bonuses stacked in the
--- cell. Cargo returns one row per BONUS -- a chapter is a heading over three or
--- four of them -- and grouping rows back together is not what a query does.
-function p.chapters(frame)
-    local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingChapters',
-        'Chapter,ChapterName,ChapterItem,Ordering,Bonus,Form,X1,X2,'
-        .. 'RequiredPages',
-        { orderBy = 'Chapter, Ordering', limit = '200' })
-    if not ok or not rows or #rows == 0 then return '' end
+-- A page count as {{Numdisplay}} draws it.
+local function pages(count)
+    return '{{Numdisplay|' .. string.format('%d', count) .. '}}'
+end
 
+-- The Lore Journal's chapters: a heading per chapter, then a row per bonus
+-- with the fewest pages that can raise it and its chance per read of a stack
+-- of at least each of the chapter's thresholds. Read from the data itself,
+-- not from Cargo: a chapter is a heading over its bonuses, which a query
+-- does not group.
+function p.chapters(frame)
+    local chapters, order = {}, {}
+    for _, row in ipairs(data.chapters) do
+        if not chapters[row.chapter] then
+            chapters[row.chapter] = {}
+            order[#order + 1] = row.chapter
+        end
+        table.insert(chapters[row.chapter], row)
+    end
+    local widest = 0
+    for _, number in ipairs(order) do
+        widest = math.max(widest, #chapters[number][1].thresholds)
+    end
     local out = {
         '{| class="wikitable mw-collapsible"',
         '|+ ' .. (frame.args.caption or 'Chapter Bonuses'),
-        '!Page!!Chapter Bonuses',
     }
-    local seen, page, cell = nil, '', {}
-    local function flush()
-        if seen == nil then return end
+    for _, number in ipairs(order) do
+        local rows = chapters[number]
+        local first = rows[1]
+        local item = first.chapterItem
+        local page = (item and item ~= '') and ('[[File:' .. item .. '.png|link=]] [[' .. item .. ']]')
+            or first.chapterName
         out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. page
-        out[#out + 1] = '|' .. table.concat(cell, '<br>')
-        cell = {}
-    end
-    for _, row in ipairs(rows) do
-        if row.ChapterName ~= seen then
-            flush()
-            seen = row.ChapterName
-            -- The article's Page cell is the chapter's ITEM, with its picture:
-            -- what a reader collects and what the wiki has a page for.
-            local item = row.ChapterItem
-            if item == nil or item == '' then
-                page = seen
-            else
-                page = '[[File:' .. item .. '.png|link=]][[' .. item .. ']]'
-            end
+        out[#out + 1] = '! colspan="' .. tostring(widest + 2) .. '" | ' .. page
+        local heads = { 'Bonus', 'Min. pages per stack' }
+        for at, stack in ipairs(first.thresholds) do
+            heads[#heads + 1] = (at == 1 and 'Stack of ' or '') .. pages(stack) .. '+'
         end
-        local bonus = curved(row)
-        cell[#cell + 1] = table.concat({
-            "'''", bonus, "'''<br><small>Required pages: ",
-            '{{Numdisplay|', tostring(row.RequiredPages or ''), '}}</small>',
-        })
+        for _ = #first.thresholds + 1, widest do heads[#heads + 1] = '' end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '! ' .. table.concat(heads, ' !! ')
+        for _, row in ipairs(rows) do
+            local cells = { curved(row), pages(row.leastPages) }
+            for _, chance in ipairs(row.readChances) do cells[#cells + 1] = T.chance(chance) end
+            for _ = #row.readChances + 1, widest do cells[#cells + 1] = '' end
+            out[#out + 1] = '|-'
+            out[#out + 1] = '| ' .. table.concat(cells, ' || ')
+        end
     end
-    flush()
     out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
 end

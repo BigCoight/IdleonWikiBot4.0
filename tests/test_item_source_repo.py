@@ -120,7 +120,7 @@ def _repo() -> ItemSourceRepo:
     )
     repo.flurbo = _Rows({"Key0": SimpleNamespace(int_id="Key0")})  # type: ignore[assignment]
     repo.skulls = _Rows(  # type: ignore[assignment]
-        {"Ladle": SimpleNamespace(reward_id="Ladle", qty=1)}
+        {"9": SimpleNamespace(rewards=[SimpleNamespace(item="Ladle", share=1)], quantity=3)}
     )
     repo.weekly = _Rows(  # type: ignore[assignment]
         {
@@ -234,7 +234,7 @@ def test_the_shops_route_stamps_a_different_origin_per_shop() -> None:
         "VendorRepo",
         "GemShopItemRepo",
         "DungeonFlurboShopRepo",
-        "SkullShopItemRepo",
+        "KillroySkullShopRepo",
     }
 
 

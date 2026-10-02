@@ -316,7 +316,7 @@ sample = 6
 reason = "the weekly-boss shop sells it (Items section only)"
 
 [[route]]
-repository = "SkullShopItemRepo"
+repository = "KillroySkullShopRepo"
 verdict = "Source"
 fields = "rewardId"
 sample = 6

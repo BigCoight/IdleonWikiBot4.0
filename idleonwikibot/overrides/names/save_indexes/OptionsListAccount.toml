@@ -473,22 +473,26 @@ evidence = "`setDaysSinceLastKill(optionList[226])` under `mini6a`, data/domain/
 [[entry]]
 container = "OptionsListAccount"
 index = 228
-name = "Killroy artifact-find podiums"
+name = "Killroy Skull Shop purchases, Artifact Find"
 verdict = "confirmed"
-source = "idleon-efficiency"
-corroborated_by = "write"
-write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`artifactFindChanceBonus = 1 + o[228]/(300 + o[228])`, data/domain/world-2/killroy.tsx:30. The slot is the count the diminishing-returns curve is fed, not the bonus itself. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 11 (`SkullShopDesc[11]`, \"Permanently boosts Artifact Find Chance!\") here: `11==this._Qinfo[7]?OptionsListAccount[228]=OptionsListAccount[228]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus. Disagrees with idleon-efficiency, which names it \"Killroy artifact-find podiums\": the code counts purchases, not podiums."
 
 [[entry]]
 container = "OptionsListAccount"
 index = 229
-name = "Killroy farming-evolution podiums"
+name = "Killroy Skull Shop purchases, Crop Evolution"
 verdict = "confirmed"
-source = "idleon-efficiency"
-corroborated_by = "write"
-write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`farmingNextEvoChanceBonus = 1 + 9 * (o[229]/(300 + o[229]))`, data/domain/world-2/killroy.tsx:31. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 13 (`SkullShopDesc[13]`, \"Permanently boosts Crop Evolution Chance!\") here: `13==this._Qinfo[7]?OptionsListAccount[229]=OptionsListAccount[229]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus. Disagrees with idleon-efficiency, which names it \"Killroy farming-evolution podiums\": the code counts purchases, not podiums."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 230
+name = "Killroy Skull Shop purchases, Jade Gain"
+verdict = "confirmed"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 14 (`SkullShopDesc[14]`, \"Permanently boosts Jade Gain!\") here: `14==this._Qinfo[7]?OptionsListAccount[230]=OptionsListAccount[230]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus."
 
 [[entry]]
 container = "OptionsListAccount"
@@ -1034,52 +1038,42 @@ evidence = "`clamWork.promoLevel = optionList[464]`, data/domain/world-7/clamwor
 [[entry]]
 container = "OptionsListAccount"
 index = 467
-name = "Killroy podiums, tier 2"
+name = "Killroy Skull Shop purchases, Gallery"
 verdict = "confirmed"
-source = "idleon-efficiency"
-corroborated_by = "write"
-write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`podiumsOwnedLv2 = 10 * (o[467]/(200 + o[467]))`, data/domain/world-2/killroy.tsx:33. One of a run of five, 467-471, each a podium count fed to its own curve. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 15 (`SkullShopDesc[15]`, \"5% Chance for +1 Grade for your Gallery in World 7!\") here: `15==this._Qinfo[7]?OptionsListAccount[467]=OptionsListAccount[467]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus. Disagrees with idleon-efficiency, which names it \"Killroy podiums, tier 2\": the code counts purchases, not podiums."
 
 [[entry]]
 container = "OptionsListAccount"
 index = 468
-name = "Killroy master-class podiums"
+name = "Killroy Skull Shop purchases, Masterclass drops"
 verdict = "confirmed"
-source = "idleon-efficiency"
-corroborated_by = "write"
-write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`masterClassBonusDrop = 1 + 1.3 * (o[468]/(200 + o[468]))`, data/domain/world-2/killroy.tsx:34. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 16 (`SkullShopDesc[16]`, \"Permanently boosts the drops of Masterclasses\") here: `16==this._Qinfo[7]?OptionsListAccount[468]=OptionsListAccount[468]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus. Disagrees with idleon-efficiency, which names it \"Killroy master-class podiums\": the code counts purchases, not podiums."
 
 [[entry]]
 container = "OptionsListAccount"
 index = 469
-name = "Killroy spelunking-exp podiums"
+name = "Killroy Skull Shop purchases, World 7 skill EXP"
 verdict = "confirmed"
-source = "idleon-efficiency"
-corroborated_by = "write"
-write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`spelunkingExpMulti = 1 + .8 * (o[469]/(150 + o[469]))`, data/domain/world-2/killroy.tsx:35. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 17 (`SkullShopDesc[17]`, \"Permanently boosts EXP gain for all World 7 skills\") here: `17==this._Qinfo[7]?OptionsListAccount[469]=OptionsListAccount[469]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus. Disagrees with idleon-efficiency, which names it \"Killroy spelunking-exp podiums\": the code counts purchases, not podiums."
 
 [[entry]]
 container = "OptionsListAccount"
 index = 470
-name = "Killroy coral-reef podiums"
+name = "Killroy Skull Shop purchases, daily coral"
 verdict = "confirmed"
-source = "idleon-efficiency"
-corroborated_by = "write"
-write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`dailyCoralReefGains = 25 * (o[470]/(250 + o[470]))`, data/domain/world-2/killroy.tsx:36. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 18 (`SkullShopDesc[18]`, \"Permanently boosts daily coral gain\") here: `18==this._Qinfo[7]?OptionsListAccount[470]=OptionsListAccount[470]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus. Disagrees with idleon-efficiency, which names it \"Killroy coral-reef podiums\": the code counts purchases, not podiums."
 
 [[entry]]
 container = "OptionsListAccount"
 index = 471
-name = "Killroy next-update podiums"
+name = "Killroy Skull Shop purchases, last offer"
 verdict = "confirmed"
-source = "idleon-efficiency"
-corroborated_by = "write"
-write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`nextUpdateBonus = 1 + 2 * (o[471]/(200 + o[471]))`, data/domain/world-2/killroy.tsx:37. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
+source = "write"
+evidence = "The Skull Shop's purchase counts offer 19 (`SkullShopDesc[19]`, \"Permanently boosts something...\") here: `19==this._Qinfo[7]?OptionsListAccount[471]=OptionsListAccount[471]+1` in `_event_Click2` (scripts.ActorEvents_122), and `RandomEvent(\"KillroyBonuses\")` turns the count into the offer's bonus. Disagrees with idleon-efficiency, which names it \"Killroy next-update podiums\": the code counts purchases, not podiums."
 
 [[entry]]
 container = "OptionsListAccount"

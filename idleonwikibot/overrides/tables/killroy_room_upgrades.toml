@@ -1,0 +1,102 @@
+# Killroy's room upgrades: what each is called, the wiki's picture of it, and
+# what the terms of its formula stand for.
+#
+# The game names none of the six. Their names are drawn on their pictures, and
+# no string in the bundle holds them (checked on 1.22, 2026-10-02). So each is
+# named here by what its code does, read by `core.extract.killroy_room_rules`:
+# the slot it raises and the expression that reads it. The wiki's own names
+# ("+1 Second Timer" and the rest) are the wiki's, and live on its notes page.
+#
+# ## [[upgrade]]
+#
+#   slot     the OptionsListAccount slot that holds the upgrade's level.
+#            `KillroyRoomUpgradeRepo` refuses a slot the code does not read,
+#            and lists a read slot with no entry here as a problem.
+#   name     what the code does with the level, in a few words.
+#   picture  the wiki's file for it, as the article shows it. A file that is
+#            not on the wiki is not listed.
+#
+# ## [[term]]
+#
+# Every term of an upgrade's formula other than its own level, so the formula
+# prints with a symbol instead of the engine's text, and runs at a stated value.
+#
+#   term     the term as `core.logic.run_rule.term_name` names it.
+#   symbol   how the formula writes it.
+#   means    what it is, for the page's key.
+#   run_at   the value the upgrade's numbers are worked at, and why, in a
+#            comment beside it.
+#
+# Evidence for a new entry: the offset of the read in the build named, and the
+# function holding it.
+#
+# WRITTEN BY CODE: no.
+
+# 1.22: `ActorEvents_481`, pushed as the run's time limit (8,963,700).
+[[upgrade]]
+slot = 106
+name = "Run time"
+picture = "Killroy Upgrade 1.png"
+
+# 1.22: `ActorEvents_1._event_KILL`, a Talent Point dropped on a kill (3,435,491).
+[[upgrade]]
+slot = 107
+name = "Talent Point drops"
+picture = "Killroy Upgrade 2.png"
+
+# 1.22: `ActorEvents_1._event_KILL`, a Skull dropped on a kill (3,434,724).
+[[upgrade]]
+slot = 108
+name = "Skull drops"
+picture = "Killroy Upgrade 3.png"
+
+# 1.22: `ActorEvents_481`, extra mobs with each timed spawn (8,963,700).
+[[upgrade]]
+slot = 109
+name = "Extra spawns"
+picture = "Killroy Upgrade 4.png"
+
+# 1.22: `ActorEvents_1._event_KILL`, Dungeon Credits dropped on a kill (3,436,543).
+[[upgrade]]
+slot = 110
+name = "Dungeon Credit drops"
+picture = "Killroy Upgrade 5.png"
+
+# 1.22: `ActorEvents_1._event_KILL`, a pearl dropped on a kill (3,436,763).
+[[upgrade]]
+slot = 111
+name = "Pearl drops"
+picture = "Killroy Upgrade 6.png"
+
+# Counted in `_event_KILL` each time a room drops a Talent Point, and never
+# reset (3,436,449). Worked at 0: the first Talent Point.
+[[term]]
+term = "OptionsListAccount[114]"
+symbol = "T"
+means = "Talent Points this account has had from Killroy rooms"
+run_at = 0
+
+# The run's kills, raised on every kill (3,434,743) and set to 0 when a room
+# is entered (`ActorEvents_122`, 4,279,510). Worked far past 474, where
+# `max(0.1, 1 - 0.995 K / (K + 50))` reaches its floor of 0.1: the cap is
+# where the upgrade stops mattering.
+[[term]]
+term = "NONdummies[47]"
+symbol = "K"
+means = "kills so far in the run"
+run_at = 1000000000
+
+# Meritocracy's bonus 18. Worked at 0: the upgrade's own effect.
+[[term]]
+term = 'Summoning2("MeritocBonusz",18,0)'
+symbol = "M"
+means = "the Meritocracy bonus to Killroy Skulls, in percent"
+run_at = 0
+
+# The Equinox upgrade Shades of K, "Adds another choice at the end of each
+# Killroy Run". Worked at 0.
+[[term]]
+term = "Dream[4]"
+symbol = "S"
+means = "the level of the Equinox upgrade Shades of K"
+run_at = 0
