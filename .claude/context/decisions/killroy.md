@@ -69,3 +69,12 @@ says otherwise (Chapter 6, 5,000).
 `reward_id` is null on a row that drops nothing (the `Timecandy1` there is
 filler). The Lore chances are fields of `SpelunkingChapterRepo`, run from a
 `lore_page_read` code fact. The export's keys change: `format: true`.
+
+**569. Counts through `{{Numdisplay}}`; decimal bonuses as the game prints
+them.** Prices, purchases, runs, kills and page counts are drawn with
+`{{Numdisplay}}`. A multiplier the game prints to two decimals (1.44x, the
+Rift's 3.51x) is written to two decimals, and a multiplier a reader applies
+to four (×1.0143): three significant figures would write 1.10x as 1.1x and
+×1.0143 as ×1.01, which hides the bug the page states. Answered 2026-10-02,
+with the go for step 1 of the wiki writes.
+- **Rejected:** separators for the counts; Numdisplay for the multipliers.

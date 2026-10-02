@@ -389,9 +389,9 @@ local function curved(row)
     return (text:gsub('[{}]', function() return written end))
 end
 
--- A page count written in full: a stack is compared with it exactly.
-local function exact(count)
-    return mw.getContentLanguage():formatNum(count)
+-- A page count as {{Numdisplay}} draws it.
+local function pages(count)
+    return '{{Numdisplay|' .. string.format('%d', count) .. '}}'
 end
 
 -- The Lore Journal's chapters: a heading per chapter, then a row per bonus
@@ -426,13 +426,13 @@ function p.chapters(frame)
         out[#out + 1] = '! colspan="' .. tostring(widest + 2) .. '" | ' .. page
         local heads = { 'Bonus', 'Min. pages per stack' }
         for at, stack in ipairs(first.thresholds) do
-            heads[#heads + 1] = (at == 1 and 'Stack of ' or '') .. exact(stack) .. '+'
+            heads[#heads + 1] = (at == 1 and 'Stack of ' or '') .. pages(stack) .. '+'
         end
         for _ = #first.thresholds + 1, widest do heads[#heads + 1] = '' end
         out[#out + 1] = '|-'
         out[#out + 1] = '! ' .. table.concat(heads, ' !! ')
         for _, row in ipairs(rows) do
-            local cells = { curved(row), exact(row.leastPages) }
+            local cells = { curved(row), pages(row.leastPages) }
             for _, chance in ipairs(row.readChances) do cells[#cells + 1] = T.chance(chance) end
             for _ = #row.readChances + 1, widest do cells[#cells + 1] = '' end
             out[#out + 1] = '|-'

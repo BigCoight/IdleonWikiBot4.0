@@ -21,12 +21,13 @@ local NOTES = 'Data:Killroy Notes'
 -- The shop draws five offers to a row.
 local PER_ROW = 5
 
--- A count written in full, with separators: a price paid or a count compared.
-local function exact(value)
-    return mw.getContentLanguage():formatNum(value)
+-- A whole number as {{Numdisplay}} draws it: prices, purchases, runs, kills.
+local function count(value)
+    return '{{Numdisplay|' .. string.format('%d', value) .. '}}'
 end
 
--- A figure the game prints, as it prints it: two decimals ("1.44x").
+-- A multiplier the game prints, as it prints it: two decimals ("1.44x").
+-- Decimal bonuses stay out of {{Numdisplay}}, which would write 1.10x as 1.1x.
 local function printed(value)
     return string.format('%.2f', value)
 end
@@ -65,11 +66,11 @@ end
 local function bonusLines(notes, bonus)
     local lines = { "'''Bonus:''' " .. bonus.curve .. ', L = purchases' }
     if bonus.text then
-        lines[#lines + 1] = "'''After " .. exact(bonus.textFrom) .. " purchases:''' ''" ..
+        lines[#lines + 1] = "'''After " .. count(bonus.textFrom) .. " purchases:''' ''" ..
             (bonus.firstLine and (bonus.firstLine .. ' ') or '') .. shopText(bonus.text, bonus) .. "''"
     end
     if bonus.purchaseChance < 1 and bonus.rollWhileBelow then
-        lines[#lines + 1] = 'The first ' .. exact(bonus.rollWhileBelow) .. ' purchases count with ' ..
+        lines[#lines + 1] = 'The first ' .. count(bonus.rollWhileBelow) .. ' purchases count with ' ..
             T.chance(bonus.purchaseChance) .. ' each.'
     end
     if #bonus.readers == 0 then
@@ -79,7 +80,7 @@ local function bonusLines(notes, bonus)
         if reader.reading == 'Disagrees' then
             lines[#lines + 1] = "'''Applied to " .. readerName(notes, reader.place) .. ":''' " ..
                 reader.term .. ', up to ' .. taken(reader, reader.capApplied) .. '. The game reads ' ..
-                'this bonus as a percentage: ' .. exact(bonus.examplePurchases) .. ' purchases show ' ..
+                'this bonus as a percentage: ' .. count(bonus.examplePurchases) .. ' purchases show ' ..
                 printed(bonus.exampleShown) .. bonus.unit .. ' and apply ' .. taken(reader, reader.applied) .. '.'
         elseif reader.reading == 'Unstated' then
             lines[#lines + 1] = "'''Also " .. readerName(notes, reader.place) .. ":''' " .. reader.term ..
@@ -106,7 +107,7 @@ local function card(notes, offer, row)
     local link = note.link or ''
     local body = {
         '[[File:Killroy Skull Shop ' .. tostring(offer.offer + 1) .. '.png|link=' .. link .. ']]',
-        "'''" .. exact(offer.price) .. "''' {{Icons|Killroy Skull}}",
+        "'''" .. count(offer.price) .. "''' {{Icons|Killroy Skull}}",
         "''" .. shopText(offer.text, offer.bonus) .. "''",
     }
     local small = {}
@@ -133,7 +134,7 @@ local function heading(notes, tier, first)
     if note and note.header and note.header ~= '' then return note.header end
     if not first.unlockedBy then return 'Open from the start' end
     local words = OPENED_BY[first.unlockedBy] or (first.unlockedBy .. ' at %s')
-    return (words:gsub('%%s', exact(first.unlockedAt)))
+    return (words:gsub('%%s', count(first.unlockedAt)))
 end
 
 function p.shop(frame)
@@ -160,7 +161,7 @@ function p.shop(frame)
     end
     for _, line in ipairs(notes.problems('Shop')) do out[#out + 1] = line end
     for _, line in ipairs(notes.problems('Readers')) do out[#out + 1] = line end
-    return table.concat(out, '\n')
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 -- An upgrade's effect, from its kind and numbers.
@@ -187,7 +188,7 @@ local function effect(room)
         lines[#lines + 1] = '<small>Worked with ' .. table.concat(worked, ', ') .. '.</small>'
     end
     if room.capLevel then
-        lines[#lines + 1] = 'Levels past ' .. exact(room.capLevel) .. ' change nothing.'
+        lines[#lines + 1] = 'Levels past ' .. count(room.capLevel) .. ' change nothing.'
     end
     if #room.drops > 0 then
         local parts = {}
@@ -229,7 +230,7 @@ function p.rooms(frame)
         local name = (note.name and note.name ~= '') and note.name or room.name
         rows[#rows + 1] = { key = room.slot, cells = {
             upgrade = '[[File:' .. room.picture .. '|link=]] ' .. name,
-            runs = exact(room.runs),
+            runs = count(room.runs),
             effect = effect(room) .. ((note.note and note.note ~= '') and ('<br><small>' .. note.note .. '</small>') or ''),
             formula = formula(room),
         } }
@@ -276,7 +277,7 @@ function p.prime(frame)
             capped = capped or step
             shown = '{{Tooltip|' .. shown .. '|Damage takes ' .. printed(1 + step.damage / 100) .. 'x}}'
         end
-        cells[#cells + 1] = exact(step.kills) .. '||' .. shown
+        cells[#cells + 1] = count(step.kills) .. '||' .. shown
     end
     for start = 1, #cells, per do
         local row = {}
@@ -288,7 +289,7 @@ function p.prime(frame)
     out[#out + 1] = '|}'
     if capped then
         out[#out + 1] = "''Damage takes at most " .. printed(1 + capped.damage / 100) .. 'x: from ' ..
-            exact(capped.kills) .. ' kills on, the Rift shows a higher multiplier than damage uses.' .. "''"
+            count(capped.kills) .. ' kills on, the Rift shows a higher multiplier than damage uses.' .. "''"
     end
     for _, line in ipairs(notes.problems('Prime')) do out[#out + 1] = line end
     return frame:preprocess(table.concat(out, '\n'))
