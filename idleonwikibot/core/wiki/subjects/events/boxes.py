@@ -32,6 +32,7 @@ from idleonwikibot.core.wiki.subjects.events import counts
 from idleonwikibot.core.wiki.subjects.events.counts import Span
 from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
 from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
+from idleonwikibot.repos.overrides import load
 
 
 class BoxRefused(ValueError):
@@ -217,18 +218,41 @@ def _milestone(names: Source, leaf: _Leaf, slot: int | None) -> dict[str, Any]:
 def _items(names: Source, outcome: EventBoxOutcome) -> list[dict[str, Any]]:
     """The item, or every member of the family it picks one of."""
     if outcome.item is not None:
-        return [{"id": outcome.item, "name": names.item_name(outcome.item)}]
+        return [_named(names, outcome.item, outcome)]
     if outcome.family is not None and outcome.family_low is not None and outcome.family_high is not None:
         members = [
             f"{outcome.family}{number}"
             for number in range(int(outcome.family_low), int(outcome.family_high) + 1)
         ]
-        return [
-            {"id": one, "name": names.item_name(one)}
-            for one in members
-            if one not in outcome.family_except
-        ]
+        return [_named(names, one, outcome) for one in members if one not in outcome.family_except]
     raise BoxRefused(f"{outcome.box} leaf {outcome.index}: no item")
+
+
+def _named(names: Source, item: str, outcome: EventBoxOutcome) -> dict[str, Any]:
+    """An item as a page names it. **An internal id is never a name on the wiki.**
+
+    An id no item carries -- a build's misspelling -- is drawn as the item a
+    ``[[correction]]`` in `event_editions.toml` names, with its note; without
+    one the box is refused.
+
+    Raises:
+        BoxRefused: An id that names no item and has no correction.
+    """
+    name = names.item_name(item)
+    if name not in ("", item):
+        return {"id": item, "name": name}
+    fixed = corrections().get(item)
+    if fixed is None:
+        raise BoxRefused(f"{outcome.box} leaf {outcome.index}: {item} names no item and has no correction")
+    return {"id": fixed["item"], "name": names.item_name(fixed["item"]), "note": fixed["note"]}
+
+
+def corrections() -> dict[str, dict[str, str]]:
+    """``{id the game wrote: {"item", "note"}}`` from `event_editions.toml`."""
+    return {
+        str(one["wrote"]): {"item": str(one["item"]), "note": str(one["note"])}
+        for one in load("event_editions").get("correction", [])
+    }
 
 
 def _number(value: object) -> int | float:

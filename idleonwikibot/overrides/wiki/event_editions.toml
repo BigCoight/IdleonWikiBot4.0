@@ -222,6 +222,14 @@ uses = []
 why = """Ran 2026-08-26 to 09-21; server key `CropFun`, end 2026-09-21 07:00 UTC. \
 Its state is in 1.20c to 1.22."""
 
+[[correction]]
+# An item id a build wrote that no item carries, drawn as the item the game
+# later corrected it to, with a note. An id is never printed on the wiki.
+wrote = "EquipmentHats1116"
+item = "EquipmentHats116"
+note = "This edition's code named an item that does not exist; the game corrected it to Goldberry in version 1.00"
+evidence = """The Anniversary Box's open branch (`3rdYearAnni`) drops `EquipmentHats1116` up to 1.00d and `EquipmentHats116` (Goldberry) from 1.00e; no item is `EquipmentHats1116`."""
+
 [[currency]]
 slot = 310
 name = "Event Points"

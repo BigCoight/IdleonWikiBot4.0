@@ -190,8 +190,10 @@ function p.box(frame)
             cell = table.concat(lines, '<br>')
         end
         for _, entry in ipairs(row.items) do
+            local shown = item(entry.name)
+            if entry.note then shown = shown .. '{{Tooltip|' .. entry.note .. '|*}}' end
             rows[#rows + 1] = { key = entry.name, cells = {
-                item = item(entry.name), chance = T.chance(share), amount = cell,
+                item = shown, chance = T.chance(share), amount = cell,
             } }
         end
     end

@@ -181,3 +181,20 @@ the inventory's dispatch. W20 adds one pass that rewrites those forms before
 any fact reads a pre-2023 build, for every fact, not only the boxes. Chosen
 over scoping it to the box fact, and over leaving the four editions (Summer
 Break 2021, Giftmas 2021, Easter 2022, iOS Release 2022) as the wiki's.
+
+**546. No internal name is shown on the wiki (the maintainer, 2026-10-03).**
+Server keys (`SummerFRlessgo`), build labels and item ids are the game's
+internal names. An event shop edition carries its wiki name from
+`event_editions.toml` (`Summer Break 2025`), a key the table does not name
+being a recorded problem; the shop's price tooltip is drawn from that name once
+W16's `Events/Shop` work merges (its published `Module:EventShop/data.json`,
+99342, still shows keys and build labels). A box item whose id no item carries
+is never drawn: a `[[correction]]` names the item and a note, or the box is
+refused. Anniversary 2025's `EquipmentHats1116` (the game's misspelling,
+corrected at 1.00e) is drawn as Goldberry with the note "This edition's code
+named an item that does not exist; the game corrected it to Goldberry in
+version 1.00" (the maintainer's choice over dropping the row). Written:
+`Module:Events` 98647 -> 99508 (a row's note as a tooltip),
+`Module:Events/data.json` 99487 -> 99509; 15 pages purged, no error, the id
+on none. Giftmas 2021 was written before it: data 99476 -> 99487,
+`Events/Giftmas/2021` 98789 -> 99488 (17 datarows stored).
