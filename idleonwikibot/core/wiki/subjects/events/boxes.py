@@ -71,6 +71,8 @@ def box_table(edition: Source, names: Source, box: str) -> dict[str, Any]:
         raise BoxRefused(f"{box}: its counter is raised after the roll")
     slot = counter.slot if counter is not None else None
     sorted_out = classify(rows, names, edition)
+    if sorted_out.tangled is not None:
+        raise BoxRefused(f"{box}: {sorted_out.tangled}")
     leaves = [_leaf(box, row, slot) for row in sorted_out.rows]
     milestones, ordinary = _milestones(box, leaves, slot) if leaves else ([], counts.EVERY)
     table = [_row(names, box, group, ordinary) for group in _grouped(leaves, milestones)]
@@ -106,6 +108,8 @@ def box_table(edition: Source, names: Source, box: str) -> dict[str, Any]:
         ]
         stats = next((one.spawned for one in rows if one.spawned), {})
         out["spawned"] = {key: value.model_dump() for key, value in stats.items()}
+    if sorted_out.spawn_counts:
+        out["spawnCounts"] = sorted_out.spawn_counts
     return out
 
 

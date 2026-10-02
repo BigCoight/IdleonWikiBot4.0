@@ -45,9 +45,9 @@ key = "Summer"
 build = "2021-07-18"
 minigame = false
 shop = false
-boxes = ["Quest49"]
+boxes = ["Quest49", "Quest50"]
 uses = []
-why = """Server key `Summer`, end 2021-07-19 04:00 UTC. Its state is in 2021-06-27 to 2021-11-29; 2021-07-18 is the last published before the end. The Beach Oyster (`Quest50`) is not drawn: its spawn count, monster and pearl are one tangle of leaves the box table does not yet separate."""
+why = """Server key `Summer`, end 2021-07-19 04:00 UTC. Its state is in 2021-06-27 to 2021-11-29; 2021-07-18 is the last published before the end. The Beach Oyster's spawn count, monster and pearl are three independent rolls, drawn as three tables."""
 
 [[edition]]
 event = "Giftmas"

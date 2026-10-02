@@ -21,6 +21,11 @@ page rather than folded into the table:
 - **A spawned monster** in place of an item: a spawn table, with the monster's
   HP and EXP as the code computes them from the character's level.
 - **A dead branch** (a draw range the roll never reaches, chance 0) is dropped.
+- **A box that spawns and gives** (the 2021 Beach Oyster: 1 to 3 monsters, each
+  rolled afresh, and a pearl) holds every combination of its rolls as a leaf.
+  Where the rolls are independent -- every combination's chance is the product
+  of its parts' -- it is three tables: how many spawn, which, and the item.
+  Rolls that are not independent are refused (`Classified.tangled`).
 
 An item the code builds from a number (``"EquipmentHats"+Math.round(86+
 randomInt(0,2))``) is read as the family it names. Anything else stays for the
@@ -69,6 +74,10 @@ class Classified:
     once_while_event: bool = False
     override: dict[str, Any] | None = None
     spawns: list[EventBoxOutcome] = field(default_factory=list)
+    #: How many monsters spawn, ``{"count", "chance"}``, where the code draws it.
+    spawn_counts: list[dict[str, Any]] = field(default_factory=list)
+    #: Why the leaves cannot be stated as tables, where they cannot.
+    tangled: str | None = None
 
 
 def classify(rows: list[EventBoxOutcome], names: Source, maps: Source) -> Classified:
@@ -79,6 +88,8 @@ def classify(rows: list[EventBoxOutcome], names: Source, maps: Source) -> Classi
         names: The build whose names a page prints.
         maps: The box's own build, whose map numbers a guard reads.
     """
+    if any(row.spawns and row.item is not None and row.monster is not None for row in rows):
+        return _spawns_and_gives(rows, maps)
     out = Classified(rows=[])
     opening: dict[str, None] = {}
     rare = next((row.rare for row in rows if row.rare is not None), None)
@@ -139,6 +150,70 @@ def classify(rows: list[EventBoxOutcome], names: Source, maps: Source) -> Classi
         out.rows.append(row.model_copy(update={"chance": whole}))
     out.opening = list(opening)
     out.rare = _rare(rare) if rare is not None else None
+    return out
+
+
+def _spawns_and_gives(rows: list[EventBoxOutcome], maps: Source) -> Classified:
+    """A box whose every leaf spawns a monster and gives an item, as three tables."""
+    out = Classified(rows=[])
+    opening: dict[str, None] = {}
+    live: list[EventBoxOutcome] = []
+    for row in rows:
+        if not float(row.chance or 0):
+            continue
+        if not (row.spawns and row.item is not None and row.monster is not None):
+            out.tangled = f"leaf {row.index} does not both spawn and give"
+            return out
+        for state in row.states:
+            guard = _opening(state, maps)
+            if guard is None:
+                out.tangled = f"leaf {row.index}: a condition other than opening: {state}"
+                return out
+            if guard:
+                opening[guard] = None
+        live.append(row)
+    parts = ("item", "monster", "spawn_count")
+    marginal: dict[str, dict[Any, float]] = {part: {} for part in parts}
+    joint: dict[tuple[Any, ...], float] = {}
+    for row in live:
+        chance = float(row.chance or 0)
+        key = tuple(getattr(row, part) for part in parts)
+        joint[key] = joint.get(key, 0.0) + chance
+        for part, value in zip(parts, key, strict=True):
+            marginal[part][value] = marginal[part].get(value, 0.0) + chance
+    combinations = 1
+    for part in parts:
+        combinations *= len(marginal[part])
+    total = sum(joint.values())
+    if abs(total - 1) > 1e-6 or len(joint) != combinations:
+        out.tangled = "its rolls do not cover every combination"
+        return out
+    for key, chance in joint.items():
+        product = 1.0
+        for part, value in zip(parts, key, strict=True):
+            product *= marginal[part][value]
+        if abs(chance - product) > 1e-9:
+            out.tangled = f"its rolls are not independent: {key}"
+            return out
+    cleared: dict[str, Any] = {"ranges": [], "picks": [], "states": [], "account_tests": []}
+    for item, chance in marginal["item"].items():
+        first = next(row for row in live if row.item == item)
+        out.rows.append(
+            first.model_copy(
+                update={**cleared, "chance": chance, "monster": None, "spawns": False, "spawn_count": None}
+            )
+        )
+    for monster, chance in marginal["monster"].items():
+        first = next(row for row in live if row.monster == monster)
+        out.spawns.append(
+            first.model_copy(update={**cleared, "chance": chance, "item": None, "spawn_count": None})
+        )
+    if list(marginal["spawn_count"]) != [None]:
+        out.spawn_counts = [
+            {"count": count, "chance": chance}
+            for count, chance in sorted(marginal["spawn_count"].items(), key=lambda one: one[0] or 0)
+        ]
+    out.opening = list(opening)
     return out
 
 

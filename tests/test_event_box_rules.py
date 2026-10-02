@@ -165,3 +165,52 @@ def test_a_mask_built_from_a_number_is_its_family() -> None:
         88,
         None,
     )
+
+
+def _oyster(pearl_chances: dict[str, float]) -> list[EventBoxOutcome]:
+    """The 2021 Beach Oyster's leaves: count x monster x pearl, each a leaf."""
+    counts = {1: 63 / 99, 2: 26 / 99, 3: 10 / 99}
+    monsters = {"sheepB": 0.37, "snakeY": 0.63}
+    rows = []
+    for count, by_count in counts.items():
+        for monster, by_monster in monsters.items():
+            for pearl, by_pearl in pearl_chances.items():
+                rows.append(
+                    leaf(
+                        len(rows),
+                        pearl,
+                        by_count * by_monster * by_pearl,
+                        monster=monster,
+                        spawns=True,
+                        spawn_count=count,
+                        states=['-1==h.getCurrentSceneName().indexOf("Colosseum")'],
+                    )
+                )
+    return rows
+
+
+def test_a_box_that_spawns_and_gives_is_three_tables() -> None:
+    sorted_out = classify(_oyster({"Pearl4": 5 / 99, "Pearl1": 94 / 99}), Names(), None)  # type: ignore[arg-type]
+    assert sorted_out.tangled is None
+    assert sorted_out.opening == ["in the Colosseum"]
+    assert [(one.item, round(float(one.chance or 0), 6)) for one in sorted_out.rows] == [
+        ("Pearl4", round(5 / 99, 6)),
+        ("Pearl1", round(94 / 99, 6)),
+    ]
+    assert [(one.monster, round(float(one.chance or 0), 6)) for one in sorted_out.spawns] == [
+        ("sheepB", 0.37),
+        ("snakeY", 0.63),
+    ]
+    assert [(one["count"], round(one["chance"], 6)) for one in sorted_out.spawn_counts] == [
+        (1, round(63 / 99, 6)),
+        (2, round(26 / 99, 6)),
+        (3, round(10 / 99, 6)),
+    ]
+
+
+def test_a_box_whose_rolls_depend_on_each_other_is_refused() -> None:
+    rows = _oyster({"Pearl4": 5 / 99, "Pearl1": 94 / 99})
+    # The first monster's leaves with one pearl take chance from the other's.
+    rows[0] = rows[0].model_copy(update={"chance": float(rows[0].chance or 0) + 0.01})
+    rows[1] = rows[1].model_copy(update={"chance": float(rows[1].chance or 0) - 0.01})
+    assert classify(rows, Names(), None).tangled is not None  # type: ignore[arg-type]

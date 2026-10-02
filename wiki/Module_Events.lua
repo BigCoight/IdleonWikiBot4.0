@@ -216,10 +216,56 @@ local function chosen(list, wanted, name, id)
     return nil
 end
 
+--- A spawning box's tables: which monster, then (where the code draws it) how
+--- many, each rolled afresh.
+local function spawn_tables(frame, box, part)
+    local out = {}
+    if box.spawns and (part == '' or part == 'spawns') then
+        local spawned = {}
+        for _, one in ipairs(box.spawns) do
+            spawned[#spawned + 1] = { key = one.name, cells = {
+                monster = '{{Enemy|' .. one.name .. '}}', chance = T.chance(one.chance),
+            } }
+        end
+        out[#out + 1] = T.draw(frame, {
+            class = frame.args.class or 'wikitable',
+            caption = frame.args.caption,
+            columns = { { id = 'monster', head = 'Spawns' }, { id = 'chance', head = 'Chance' } },
+            rows = spawned,
+        })
+        if box.spawned and box.spawned.hp then
+            out[#out + 1] = frame:preprocess('The monster has ' .. formula(box.spawned.hp) .. ' HP and gives '
+                .. formula(box.spawned.exp) .. " EXP, the level being the opening character's.")
+        end
+    end
+    if box.spawnCounts and (part == '' or part == 'number') then
+        local counted = {}
+        for _, one in ipairs(box.spawnCounts) do
+            counted[#counted + 1] = { key = one.count, cells = {
+                count = exact(one.count), chance = T.chance(one.chance),
+            } }
+        end
+        out[#out + 1] = T.draw(frame, {
+            class = frame.args.class or 'wikitable',
+            caption = frame.args.caption,
+            columns = { { id = 'count', head = 'Monsters' }, { id = 'chance', head = 'Chance' } },
+            rows = counted,
+        })
+    end
+    return out
+end
+
+--- `part=drops`, `spawns` or `number` draws one of a box's tables; none draws all.
 function p.box(frame)
     local one = edition(frame)
     local box = chosen(one.boxes, frame.args.box, 'box', 'boxId')
     if not box then error('Module:Events: no box "' .. (frame.args.box or '') .. '" in ' .. one.key) end
+    local part = mw.text.trim(frame.args.part or '')
+    if part ~= '' and part ~= 'drops' then
+        local drawn = spawn_tables(frame, box, part)
+        if #drawn == 0 then error('Module:Events: ' .. one.key .. ' ' .. box.box .. ' has no part "' .. part .. '"') end
+        return table.concat(drawn, '\n\n')
+    end
     local out = {}
     for _, milestone in ipairs(box.milestones) do
         local given = {}
@@ -257,23 +303,8 @@ function p.box(frame)
             rows = rows,
         })
     end
-    if box.spawns then
-        local spawned = {}
-        for _, one in ipairs(box.spawns) do
-            spawned[#spawned + 1] = { key = one.name, cells = {
-                monster = '{{Enemy|' .. one.name .. '}}', chance = T.chance(one.chance),
-            } }
-        end
-        out[#out + 1] = T.draw(frame, {
-            class = frame.args.class or 'wikitable',
-            caption = frame.args.caption,
-            columns = { { id = 'monster', head = 'Spawns' }, { id = 'chance', head = 'Chance' } },
-            rows = spawned,
-        })
-        if box.spawned and box.spawned.hp then
-            out[#out + 1] = frame:preprocess('The monster has ' .. formula(box.spawned.hp) .. ' HP and gives '
-                .. formula(box.spawned.exp) .. " EXP, the level being the opening character's.")
-        end
+    if part == '' then
+        for _, drawn in ipairs(spawn_tables(frame, box, part)) do out[#out + 1] = drawn end
     end
     return table.concat(out, '\n\n')
 end
