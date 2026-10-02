@@ -46,8 +46,8 @@ from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
-from idleonwikibot.repos.misc.skull_shop_item_repo import SkullShopItemRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -155,7 +155,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     gems: GemShopItemRepo
     #: None for a build older than this table; see `Repository.optional_dependencies`.
     flurbo: DungeonFlurboShopRepo | None
-    skulls: SkullShopItemRepo | None
+    skulls: KillroySkullShopRepo | None
     quests: NpcRepo | None
     post: PostOfficeOrderRepo
     tables: DropTableRepo
@@ -544,32 +544,26 @@ class ItemSourceRepo(Repository[ItemSources]):
                     quantity=purchase.quantity,
                 )
             )
-        # The two token shops name what they give in different columns:
-        # `int_id` on a Flurbo row, `reward_id` on a skull one.
-        for kind, rows, field, origin in (
-            (
-                SourceKind.FlurboShop,
-                self.flurbo.as_list if self.flurbo else [],
-                "int_id",
-                "DungeonFlurboShopRepo",
-            ),
-            (
-                SourceKind.SkullShop,
-                self.skulls.as_list if self.skulls else [],
-                "reward_id",
-                "SkullShopItemRepo",
-            ),
-        ):
-            for row in rows:
-                item = str(getattr(row, field, "") or "")
-                if not item:
-                    continue
+        for row in self.flurbo.as_list if self.flurbo else []:
+            item = str(row.int_id or "")
+            if item:
                 found[item].append(
                     ItemSource(
-                        kind=kind,
+                        kind=SourceKind.FlurboShop,
                         named_by=SourceNamedBy.Kind,
-                        origin=origin,
-                        quantity=getattr(row, "qty", None),
+                        origin="DungeonFlurboShopRepo",
+                    )
+                )
+        # A skull offer's `reward_id` is a pattern where it holds `#`; its
+        # rewards are the items the purchase can drop, the pattern rolled out.
+        for offer in self.skulls.as_list if self.skulls else []:
+            for reward in offer.rewards:
+                found[reward.item].append(
+                    ItemSource(
+                        kind=SourceKind.SkullShop,
+                        named_by=SourceNamedBy.Kind,
+                        origin="KillroySkullShopRepo",
+                        quantity=offer.quantity,
                     )
                 )
 

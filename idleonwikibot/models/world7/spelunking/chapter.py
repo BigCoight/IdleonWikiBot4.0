@@ -33,6 +33,17 @@ class SpelunkingChapterBonus(Model):
     particle_hue: Numeric = at(6)
     #: Unread: nothing in the game reads column 7, which is `0`.
     unread_column_7: Numeric = at(7, asked=True)
+    #: The chance a read tries this bonus, when the read reaches it: the reads
+    #: try the bonuses last first. None for the first bonus, which is taken
+    #: whenever the read reaches it.
+    try_chance: Numeric | None = None
+    #: The fewest pages a stack must hold for a read to raise this bonus.
+    #: :attr:`required_pages`, except for the first bonus, whose column the
+    #: game never checks: any stack it reads at all can raise it.
+    least_pages: Count | None = None
+    #: The chance one read raises this bonus, for a stack of at least each of
+    #: the chapter's :attr:`SpelunkingChapter.thresholds`, in order.
+    read_chances: list[Numeric] = []
 
     class Meta:
         width = 8
@@ -53,6 +64,9 @@ class SpelunkingChapter(Model):
     index: Count
     name: str
     bonuses: list[SpelunkingChapterBonus] = []
+    #: The stack sizes at which a read's chances change: each bonus's
+    #: :attr:`SpelunkingChapterBonus.least_pages`, distinct, ascending.
+    thresholds: list[Count] = []
 
     class Meta:
         match_on = "name"
