@@ -37,7 +37,7 @@ renderer: false
   own branch (`core/extract/event_boxes.py`).
 - On the wiki (each with the maintainer's go): `Gem Shop/Limited Specials`,
   `Module:LimitedSpecials` and its data, nine pictures, `Module:Events` and
-  its data (19 editions), and fourteen edition pages. Revisions are in
+  its data (19 editions), and twelve edition pages. Revisions are in
   `context/decisions/limited_specials_and_event_history.md` (541 to 552).
 
 `format: true`: the export gains `Misc/LimitedSpecialsHistoryRepo`,
