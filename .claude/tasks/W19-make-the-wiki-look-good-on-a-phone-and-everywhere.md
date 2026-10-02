@@ -16,6 +16,9 @@ the board standard this task builds on.
 > We should try move as much as we can to cards or tables depending on how
 > things look, we should have a task dedicated to prettying up, and making the
 > wiki better for mobile users specifically but look better overall.
+>
+> I want the prettify task to include an OPT in way to see the new format, is
+> that possible?
 
 ## What there is, measured 2026-10-02
 
@@ -33,6 +36,29 @@ the board standard this task builds on.
   and Cargo queries are on many more.
 - The example that started this: Gaming's Palette, 8 columns at about 45px
   each on a 375px phone, words broken letter by letter (now a board).
+
+## The new look is opt-in first
+
+The wiki runs **Gadgets**: `MediaWiki:Gadgets-definition` has a Beta section
+(enhanced-search, sortable-table, tooltip) and a default hidden
+`theme-selector` that runs for every reader. The new look ships behind a
+switch until the maintainer makes it the default:
+
+- **Logged-in editors**: a Beta gadget, "New table and card look", off by
+  default, in Preferences → Gadgets.
+- **Every reader, logged out included** (most phone readers): a "Try the new
+  look" switch in the data notice (`{{TableNotes}}`), remembered in the browser
+  by a small default gadget, and `?newlook=1` in the address.
+- **How it switches**: the modules draw both forms during the trial (cards are
+  different markup, not only different CSS), each in its own wrapper, and the
+  opt-in class shows one. TemplateStyles scopes selectors inside
+  `.mw-parser-output`, so the switch sets its class there, not on `body`. Page
+  weight grows until the old look is retired; measure it on the largest pages.
+- **`MediaWiki:` pages are not the bot's to edit**: the gadget definition line,
+  its JS and CSS are written, tested on the sandbox, and handed to the
+  maintainer, as the `MediaWiki:Mobile.css` rule is.
+- **Retiring the old look** is the maintainer's call, after the trial; then
+  the old form and the switch are removed.
 
 ## How it runs
 
@@ -66,6 +92,8 @@ the board standard this task builds on.
 2. **Wide tables on a phone**: scroll sideways, or reflow into a card per row?
 3. **How far "looking better" goes**: the bot's tables and the survey's worst
    pages, or a pass over every page the bot draws?
+4. **The opt-in**: both switches (gadget and reader toggle), or the gadget
+   only? And the measure that ends the trial?
 
 ## Coordination
 
@@ -82,3 +110,5 @@ go. Merge `main` before touching the module.
 - Research's Grid is a board.
 - The `MediaWiki:Mobile.css` rule, tested, handed over with what it fixes.
 - The guide carries the cards-or-table rule and the two-width check.
+- The new look is opt-in: off by default, switched on by the gadget and by the
+  reader toggle, both tested logged out and logged in, at 375px and desktop.
