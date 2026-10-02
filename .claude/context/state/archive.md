@@ -180,3 +180,34 @@ pak path buys nothing.
   reading 14,196 assets at the wrong offsets and producing 14,196
   plausible-looking ones.** Its `blobs: 0` is a real zero; `--` elsewhere means
   not captured and is stored as `null`.
+
+## archive-old/ from a worktree (Task 13, measured 2026-10-02)
+
+- From `wt-13`, `OLD_ARCHIVE_ROOT` is the main checkout's `archive-old/`, and
+  `Archive(OLD_ARCHIVE_ROOT)` lists **167** captures. `archive-old/` held
+  **1,116 files** before three extractions and exports from the worktree and
+  the same 1,116 after, with identical paths, sizes and mtimes. No link exists in the
+  worktree.
+- One build from each era, extracted and exported from the worktree into its
+  own `generated/` (sections count matches `archive-old/index.json`):
+
+  | build | pak | sections | repositories (at capture) | absent | failed | problems |
+  |---|---|---|---|---|---|---|
+  | 2021-04-02 | none archived; installed | 157 | 143 (75) | 190 | 2 | 345 |
+  | O1.81 | archived | 259 | 207 (162) | 126 | 2 | 205 |
+  | O2.41 | archived | 290 | 279 (257) | 56 | 0 | 157 |
+
+  The four failures have a brief:
+  `tasks/stat-bonus-and-asset-repos-build-on-builds-before-their-tables.md`.
+- `extract --version 1.21` with the installed (1.22) pak writes **314**
+  sections: the pak does not match 1.21's manifest, so `_behaviours`,
+  `_gameattributes`, `_maps`, `_resources` and `_scenes` are dropped. With
+  1.21's archived pak it writes **319**, file for file the main checkout's
+  `generated/sections/1.21` but for `_manifest.json` and `_customblocks.json`
+  (the latter identical between the two codes).
+- 53 of `archive-old/`'s 167 captures hold no pak: every dated build from
+  2021-04-02 to 2023-01-30.
+- `overrides/archive/versions.toml` names O2.28, O2.32 and O2.35 under three
+  hashes no archive holds; `archive-old/` names them under three others. The
+  section above, "2.28, 2.32, 2.35 ... get no row", no longer describes the table.
+  Brief: `tasks/label-table-rows-for-bundles-no-archive-holds.md`.
