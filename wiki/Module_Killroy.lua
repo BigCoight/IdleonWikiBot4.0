@@ -73,9 +73,6 @@ local function bonusLines(notes, bonus)
         lines[#lines + 1] = 'The first ' .. count(bonus.rollWhileBelow) .. ' purchases count with ' ..
             T.chance(bonus.purchaseChance) .. ' each.'
     end
-    if #bonus.readers == 0 then
-        lines[#lines + 1] = 'Nothing in the game reads this bonus.'
-    end
     for _, reader in ipairs(bonus.readers) do
         if reader.reading == 'Disagrees' then
             lines[#lines + 1] = "'''Applied to " .. readerName(notes, reader.place) .. ":''' " ..
