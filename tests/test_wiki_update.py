@@ -1,0 +1,130 @@
+"""``wiki-update``: which data pages a run sends, and what it checks afterwards."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki import update_checks
+from idleonwikibot.core.wiki.client import Revision
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, DataPage
+from idleonwikibot.core.wiki.update_plan import State, classify
+
+TITLE = "Module:Thing/data.json"
+
+
+def _page(rows: list[Any], build: Any = "1.22", **extra: Any) -> DataPage:
+    body = {"_generated": {"from": build}, "rows": rows, **extra}
+    return DataPage(TITLE, json.dumps(body), JSON_MODEL, "Thing-data.json")
+
+
+def _live(rows: list[Any], user: str = "Bot", build: Any = "1.22", **extra: Any) -> Revision:
+    body = {"_generated": {"from": build}, "rows": rows, **extra}
+    # The wiki lays JSON out with tabs and writes -1.0 as -1.
+    return Revision(7, user, json.dumps(body, indent="\t"))
+
+
+def test_a_page_with_the_same_rows_is_not_sent() -> None:
+    entry = classify(_page([1.0, {"a": -1.0}]), _live([1, {"a": -1}]), "1.22", "Bot")
+    assert entry.state is State.UNCHANGED
+
+
+def test_a_new_build_label_alone_is_not_a_change() -> None:
+    entry = classify(_page([1], build="1.22"), _live([1], build="1.21"), "1.22", "Bot")
+    assert entry.state is State.UNCHANGED
+
+
+def test_a_number_beyond_a_double_compares_by_its_double() -> None:
+    # PHP prints 47439925651208488 as 47439925651208490; the same number.
+    entry = classify(
+        _page([47439925651208488]), _live([47439925651208490]), "1.22", "Bot"
+    )
+    assert entry.state is State.UNCHANGED
+
+
+def test_a_page_missing_from_the_wiki_is_created() -> None:
+    assert classify(_page([1]), None, "1.22", "Bot").state is State.NEW
+
+
+def test_a_changed_page_is_sent_and_says_how_many_rows() -> None:
+    entry = classify(_page([1, 2, 3]), _live([1, 2]), "1.22", "Bot")
+    assert entry.state is State.CHANGED
+    assert "rows: +1 -0 rows" in entry.note
+
+
+def test_an_editors_revision_stops_the_page_and_names_them() -> None:
+    entry = classify(_page([1, 2]), _live([1], user="Eleven"), "1.22", "Bot")
+    assert entry.state is State.EDITED
+    assert "Eleven" in entry.note
+
+
+def test_an_editors_revision_with_the_bots_rows_is_nothing_to_overwrite() -> None:
+    entry = classify(_page([1]), _live([1], user="Eleven"), "1.22", "Bot")
+    assert entry.state is State.UNCHANGED
+
+
+def test_take_over_sends_an_edited_page() -> None:
+    entry = classify(
+        _page([1, 2]), _live([1], user="Eleven"), "1.22", "Bot", take_over=[TITLE]
+    )
+    assert entry.state is State.CHANGED
+
+
+def test_a_dry_run_that_could_not_log_in_does_not_call_anything_edited() -> None:
+    entry = classify(_page([1, 2]), _live([1], user="Eleven"), "1.22", "")
+    assert entry.state is State.CHANGED
+
+
+def test_a_page_on_another_build_is_left_alone_until_included() -> None:
+    old = _live([1], build="1.21")
+    assert classify(_page([1, 2]), old, "1.22", "Bot").state is State.OTHER_BUILD
+    assert (
+        classify(_page([1, 2]), old, "1.22", "Bot", include=[TITLE]).state
+        is State.CHANGED
+    )
+
+
+def test_events_add_an_edition_but_do_not_move_one() -> None:
+    live = _live([1], build={"A": "1.00"})
+    assert (
+        classify(_page([1, 2], build={"A": "1.00", "B": "1.22"}), live, "1.22", "Bot").state
+        is State.CHANGED
+    )
+    assert (
+        classify(_page([1, 2], build={"A": "1.22"}), live, "1.22", "Bot").state
+        is State.OTHER_BUILD
+    )
+
+
+def test_a_page_that_would_lose_a_key_is_held() -> None:
+    live = _live([1], extra=[5])
+    entry = classify(_page([1, 2]), live, "1.22", "Bot")
+    assert entry.state is State.DROPS
+    assert "extra: DROPPED" in entry.note
+    assert classify(_page([1, 2]), live, "1.22", "Bot", include=[TITLE]).state is State.CHANGED
+
+
+def test_skip_leaves_a_page_alone() -> None:
+    assert classify(_page([1, 2]), _live([1]), "1.22", "Bot", skip=[TITLE]).state is State.SKIPPED
+
+
+class TestRender:
+    def test_each_sign_of_a_bad_render_is_named(self) -> None:
+        html = '<span class="error">x</span> &lt;BAD NUMBER&gt; 1 in INF'
+        assert update_checks.problems(html) == ["error", "<BAD NUMBER>", "1 in INF"]
+
+    def test_a_clean_render_has_none(self) -> None:
+        assert update_checks.problems("<p>12 K</p>") == []
+
+    def test_a_query_of_a_table_is_found_in_wikitext_and_lua(self) -> None:
+        assert update_checks._queries("{{#cargo_query:tables=Sushi|fields=a}}", "Sushi")
+        assert update_checks._queries("cargo.query('Sushi', {})", "Sushi")
+        assert update_checks._queries("tables = 'SushiUpgrades, Sushi'", "Sushi")
+        assert not update_checks._queries("see the Sushi page", "Sushi")
+
+    def test_the_sample_keeps_every_system_article_and_a_few_of_the_rest(self) -> None:
+        pages = [f"Item {n}" for n in range(400)]
+        picked = update_checks.chosen(pages + ["Bosses"], ["Bosses"], False)
+        assert "Bosses" in picked
+        assert len(picked) == 1 + update_checks.SAMPLE
+        assert update_checks.chosen(pages, [], True) == sorted(pages)

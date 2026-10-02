@@ -61,6 +61,7 @@ from idleonwikibot.core.wiki.subjects import (
     item_source,
     item_uses,
     jelly_operator,
+    killroy,
     laboratory,
     legend_talents,
     limited_specials,
@@ -187,6 +188,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     enemy.enemy_data,
     boss.boss_data,
     gaming.gaming_data,
+    killroy.killroy_data,
     dungeons.dungeons_data,
 )
 

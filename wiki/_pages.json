@@ -988,6 +988,10 @@
   "title": "Module:JellyOperator"
  },
  {
+  "file": "Module_Killroy.lua",
+  "title": "Module:Killroy"
+ },
+ {
   "file": "Template_AreaSection.wiki",
   "title": "Template:AreaSection"
  },
@@ -998,6 +1002,10 @@
  {
   "file": "Data_Jelly_Operator_Notes.wiki",
   "title": "Data:Jelly Operator Notes"
+ },
+ {
+  "file": "Data_Killroy_Notes.wiki",
+  "title": "Data:Killroy Notes"
  },
  {
   "file": "Template_AreaMapDisplay_styles.css",

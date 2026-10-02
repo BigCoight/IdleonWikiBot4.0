@@ -263,36 +263,94 @@ on the wiki — the modules, the store templates, the display templates, the not
 pages, the articles — is written once and then belongs to whoever maintains the
 wiki.
 
-One command puts the lot up:
+One command, after `update`, puts up what changed:
 
 ```bash
-python -m idleonwikibot wiki-data --upload
+python -m idleonwikibot wiki-update            # the plan; sends nothing
+python -m idleonwikibot wiki-update --upload   # sends it
 ```
 
-`--only <subject>` narrows it to one, which is what to reach for when a build is
-extracted at an older format than the code reads: put up the page that has been
-checked rather than rewriting eight nobody has looked at.
+It builds all 57 data pages and compares each with the live page (parsed
+values, so the wiki's re-laid-out JSON is not a difference). Then:
+
+| A page is | What the run does |
+|---|---|
+| the same rows as the wiki | nothing; it is not sent and its tables are not re-stored |
+| new, or its rows differ | sends it, null-edits the `Data:` pages that store its Cargo tables, and nothing else |
+| last saved by an account other than the bot's | **stops the run before anything is sent**, naming every such page. `--skip <titles>` leaves some out; `--take-over <titles>` overwrites them |
+| on another build than this run (the live `_generated.from` differs) | left alone and listed. `--include <titles>` sends them |
+| missing a key the live page holds | left alone and listed: it was published from a branch this checkout does not have. `--include <titles>` sends them |
+
+After sending, it purges every article that shows a sent page (found through
+the modules and templates that load it, and the templates that query its Cargo
+tables), then parses a sample of them, and every system article, for
+`class="error"`, `<BAD NUMBER>` and `1 in INF`. `--scan-all` parses every one.
+A run with a problem exits 1 and names the pages. `--only <subject>` narrows a
+run to the pages whose title mentions it.
+
+`wiki-data` builds the same pages into `generated/exported/<build>/wiki/` and
+sends nothing.
 
 | Data page | Cargo tables it fills |
 |---|---|
+| `Module:Alchemy/data.json` | none: drawn from the JSON |
 | `Module:Arcade/data.json` | `ArcadeShop` |
+| `Module:Area/data.json` | none: drawn from the JSON |
+| `Module:BonusBallot/data.json` | none: drawn from the JSON |
+| `Module:Bosses/data.json` | none: drawn from the JSON |
+| `Module:Breeding/data.json` | none: drawn from the JSON |
+| `Module:Bubba/data.json` | none: drawn from the JSON |
+| `Module:Caverns/data.json` | none: drawn from the JSON |
+| `Module:Clamworks/data.json` | none: drawn from the JSON |
 | `Module:Companion/data.json` | `Companions` |
+| `Module:Cooking/data.json` | none: drawn from the JSON |
+| `Module:CoralReef/data.json` | none: drawn from the JSON |
+| `Module:DungeonItems/data.json` | none: drawn from the JSON |
+| `Module:Dungeons/data.json` | none: drawn from the JSON |
 | `Module:Enemy/data.json` | `EnemyData`, `EnemyDrops` |
+| `Module:Equinox/data.json` | none: drawn from the JSON |
+| `Module:Events/data.json` | none: drawn from the JSON |
+| `Module:Farming/data.json` | none: drawn from the JSON |
+| `Module:Forging/data.json` | none: drawn from the JSON |
+| `Module:Gaming/data.json` | none: drawn from the JSON |
 | `Module:Gemshop/data.json` | `GemShop` |
+| `Module:Grimoire/data.json` | none: drawn from the JSON |
+| `Module:Guilds/data.json` | none: drawn from the JSON |
 | `Module:Item/data.json` | `ItemData` |
+| `Module:ItemExtras/data.json` | `CardData`, `FishingToolkits`, `GoldenFoods`, `ItemSets`, `StampData`, `StatueData`, `TrapBoxTiers` |
+| `Module:ItemRecipe/data.json` | `ItemRecipeSteps`, `ItemRecipes` |
 | `Module:ItemSource/data.json` | `ItemSourceData` |
-| `Module:ItemRecipe/data.json` | `ItemRecipes`, `ItemRecipeSteps` |
 | `Module:ItemUses/data.json` | `ItemUses` |
-| `Module:ItemExtras/data.json` | `ItemSets`, `CardData`, `StampData`, `StatueData`, `FishingToolkits`, `GoldenFoods`, `TrapBoxTiers` |
+| `Module:JellyOperator/data.json` | none: drawn from the JSON |
+| `Module:Killroy/data.json` | none: drawn from the JSON |
+| `Module:Laboratory/data.json` | none: drawn from the JSON |
+| `Module:LegendTalents/data.json` | none: drawn from the JSON |
+| `Module:Minehead/data.json` | none: drawn from the JSON |
+| `Module:MultiMeritocracy/data.json` | none: drawn from the JSON |
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
+| `Module:Orion/data.json` | none: drawn from the JSON |
+| `Module:Poppy/data.json` | none: drawn from the JSON |
 | `Module:Quest/data.json` | `QuestData` |
+| `Module:Research/data.json` | none: drawn from the JSON |
 | `Module:RoyalArmory/data.json` | `RoyalArmory` |
-| `Module:Spelunking/data.json` | `SpelunkingRocks`, `SpelunkingTunnels`, `SpelunkingShop`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingAmber`, `SpelunkingChapters` |
+| `Module:SailingShips/data.json` | none: drawn from the JSON |
+| `Module:SkillMastery/data.json` | none: drawn from the JSON |
+| `Module:Sneaking/data.json` | none: drawn from the JSON |
+| `Module:Spelunking/data.json` | `SpelunkingAmber`, `SpelunkingChapters`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingRocks`, `SpelunkingShop`, `SpelunkingTunnels` |
+| `Module:StarSigns/data.json` | none: drawn from the JSON |
+| `Module:Summoning/data.json` | none: drawn from the JSON |
 | `Module:SushiStation/data.json` | `Sushi`, `SushiUpgrades` |
 | `Module:Talent/data.json` | `Talents` |
 | `Module:TalentTab/data.json` | `TalentTabs` |
+| `Module:Tasks/data.json` | none: drawn from the JSON |
+| `Module:Tesseract/data.json` | none: drawn from the JSON |
 | `Module:Tome/data.json` | `Tome` |
+| `Module:UpgradeVault/data.json` | none: drawn from the JSON |
+| `Module:WeeklyBattles/data.json` | none: drawn from the JSON |
+| `Module:WindWalker/data.json` | none: drawn from the JSON |
+| `Module:Worship/data.json` | none: drawn from the JSON |
+| `Module:ZenithMarket/data.json` | none: drawn from the JSON |
 
 **A data page can fill more than one table.** Spelunking fills seven, because a
 rock, a tunnel, a shop upgrade, an elixir, a drop, an amber tier and a chapter

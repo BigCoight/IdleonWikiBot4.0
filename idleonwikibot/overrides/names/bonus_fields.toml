@@ -461,7 +461,7 @@ marked = 40
 reason = "a hundred unrelated lists; 39 of the 40 marked strings are the row `shiny_bonus`, which is the shiny pet bonus text with underscores for spaces"
 
 [[field]]
-repository = "SkullShopItemRepo"
+repository = "KillroySkullShopRepo"
 path = "description"
 verdict = "Reward"
 shape = "prose"
@@ -1522,7 +1522,7 @@ marked = 0
 reason = "names the statistic the class's account-wide bonus raises; `Z` on the row that has none"
 
 [[field]]
-repository = "SkullShopItemRepo"
+repository = "KillroySkullShopRepo"
 path = "rewardId"
 verdict = "Reward"
 shape = "none"

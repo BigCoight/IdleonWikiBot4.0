@@ -107,6 +107,12 @@ def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
     game writes it as a percentage or a flat number, ``}`` where it writes it as
     a multiplier. Without the curve a page can only drop the mark, and the
     sentence then reads *"x Total Spelunking POW"*.
+
+    ``thresholds`` are the stack sizes at which a read's chances change, the
+    chapter's own, and ``readChances`` this bonus's chance for a stack of at
+    least each: a page draws one column per threshold. ``leastPages`` is the
+    fewest pages that can raise the bonus, which for the first bonus is not
+    ``requiredPages``: the game never checks that one.
     """
     #: The chapter's own item -- `Chapter One 'The Fear Within'` -- which is what
     #: a reader collects and what the wiki has a page for. Matched on the words
@@ -131,6 +137,10 @@ def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
                     "bonus": str(bonus.name),
                     **scaling(bonus.scaling),
                     "requiredPages": whole(bonus.required_pages),
+                    "leastPages": bonus.least_pages,
+                    "tryChance": bonus.try_chance,
+                    "thresholds": list(chapter.thresholds),
+                    "readChances": list(bonus.read_chances),
                 }
             )
     return rows

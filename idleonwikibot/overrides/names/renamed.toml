@@ -103,7 +103,8 @@ SeedInfoRepo = "FarmingSeedRepo"
 ShrineRepo = "ConstructionShrineRepo"
 SigilRepo = "AlchemySigilRepo"
 SkillMasteryRepo = "RiftSkillMasteryRepo"
-SkullShopRepo = "SkullShopItemRepo"
+SkullShopItemRepo = "KillroySkullShopRepo"
+SkullShopRepo = "KillroySkullShopRepo"
 SlabItemSortRepo = "SlabItemOrderRepo"
 SneakMasteryRepo = "SneakingMasteryRepo"
 SourceRepo = "ItemSourceRepo"
@@ -221,6 +222,11 @@ x3 = "unreadColumn8"
 
 [fields.JarCollectibleRepo]
 x1 = "unreadValue2"
+
+[fields.KillroySkullShopRepo]
+baseCost = "price"
+costInc = "dropsItem"
+qty = "quantity"
 
 [fields.LampWishRepo]
 x1 = "baseCost"

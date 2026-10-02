@@ -70,7 +70,7 @@ reason = "The fork strips the game's `{` and `}` placeholders. 5 of 72."
 [changed.ConstructionShrineRepo.desc]
 reason = "The fork strips the game's `{` and `}` placeholders. All 9."
 
-[changed.SkullShopItemRepo.description]
+[changed.KillroySkullShopRepo.description]
 reason = "The fork strips the game's `{` placeholder. 7 of 20."
 
 [changed.StampDescriptionRepo.descriptions]

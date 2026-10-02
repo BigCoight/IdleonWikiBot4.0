@@ -82,6 +82,15 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **`Module:GameTable` is live on every bot table**: changes are additive,
      rendered on a page from each module before and after, and published
      with the maintainer's go. W16 is running; merge `main` first.
+   - **Several renderings to choose from**: at least three styles for each
+     kind of layout (a numbers table, a board or card grid, an upgrade list),
+     each drawn from real data on its own sandbox page, screenshotted at
+     375px and desktop, shown side by side with its cost. The maintainer
+     picks by looking.
+   - **The new look is opt-in first**: off by default; a Beta gadget for
+     logged-in editors and a "Try the new look" switch for every reader
+     (remembered in the browser, and `?newlook=1`). The `MediaWiki:` gadget
+     pages are written, tested on the sandbox and handed to the maintainer.
    - **Repositories**: this task builds none.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.

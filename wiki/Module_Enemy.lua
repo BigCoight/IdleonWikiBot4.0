@@ -349,7 +349,7 @@ function p.infobox(frame)
         return '<strong class="error">No monster in the EnemyData table has the article "' .. title .. '".</strong>'
     end
     local page = one.Page
-    local out = { '<infobox><title><default>' .. page .. '</default></title>' }
+    local out = { '{{TableNotes|note=EnemyNote}}' .. '<infobox><title><default>' .. page .. '</default></title>' }
     out[#out + 1] = '<panel><section><image><default>' .. gallery(page, given(args.idleonly))
         .. '</default></image></section></panel>'
     out[#out + 1] = '<header>Information</header><panel><section><label>Monster Stats</label><group row-items="2">'
