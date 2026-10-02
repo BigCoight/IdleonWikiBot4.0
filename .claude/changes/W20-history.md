@@ -28,13 +28,20 @@ renderer: false
 - **Events**: `event_editions.toml` gains eight old editions and a `key` per
   edition, and `[[correction]]` for an item id no item carries; Summer Break
   2025 reads O2.40a. `Module:LimitedSpecials` and its data subject are new.
+- **A box's rules beside its table** (`core/wiki/subjects/events/box_rules.py`):
+  where it cannot be opened, a once-per-account bonus, an override roll (a
+  line, the rows at their true chances), a prize whose chance moves with the
+  count opened (a line and its chance at real counts), spawns with the
+  monster's HP and EXP formulas, repeats as times x amount, and dead branches
+  dropped. `EventBoxOutcome` gains `rare` and `spawned`, read from the box's
+  own branch (`core/extract/event_boxes.py`).
 - On the wiki (each with the maintainer's go): `Gem Shop/Limited Specials`,
   `Module:LimitedSpecials` and its data, nine pictures, `Module:Events` and
-  its data, and eight edition pages. Revisions are in
-  `context/decisions/limited_specials_and_event_history.md` (541 to 546).
+  its data (19 editions), and fourteen edition pages. Revisions are in
+  `context/decisions/limited_specials_and_event_history.md` (541 to 552).
 
-`format: true`: the export gains `Misc/LimitedSpecialsHistoryRepo`, and
-`EventShopEdition` gains `edition` (compared: every registered repository's
+`format: true`: the export gains `Misc/LimitedSpecialsHistoryRepo`,
+`EventShopEdition` gains `edition`, and `EventBoxOutcome` gains `rare` and `spawned` (compared: every registered repository's
 model fields, `main` against this branch). `renderer: false`: no rendered logic
 text of a current build moved; the rules of the 53 early captures would read in
 the minified idiom if their facts were re-derived.
