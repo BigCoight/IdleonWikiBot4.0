@@ -397,7 +397,7 @@ function p.render(frame)
     -- The empty first argument is `{{#seo: |image=...}}`'s: the function
     -- refuses a call with no unnamed argument at all.
     frame:callParserFunction('#seo', { '', image = name .. '.png', description = summary })
-    return frame:preprocess('<infobox>' .. table.concat(out) .. '</infobox>')
+    return frame:preprocess('{{TableNotes|note=ItemWrittenSourceStore|what=source}}' .. '<infobox>' .. table.concat(out) .. '</infobox>')
 end
 
 return p

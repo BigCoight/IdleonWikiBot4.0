@@ -15,53 +15,20 @@ from __future__ import annotations
 import re
 
 from idleonwikibot import paths
-from idleonwikibot.core.wiki import handover
+from idleonwikibot.core.wiki import data_pages, data_tables, handover
 
 #: The document that has to agree with the code.
 DOC = paths.DOCS_ROOT / "publishing-to-the-wiki.md"
 
-#: `{{CompanionStore` -- a module calling a store template.
-#: A store template a module calls. Matched by name alone rather than by
-#: `{{Name`, because a module may build the call rather than write it out:
-#: `Module:ItemExtras` keeps its seven in a table of blocks and concatenates
-#: the braces on. A false match costs nothing -- every name is looked up among
-#: the templates that actually declare a table, and anything else is dropped.
-CALLS = re.compile(r"\b(\w+Store)\b")
-
-#: `#cargo_declare:_table=Companions` -- a store template declaring its table.
-DECLARES = re.compile(r"#cargo_declare:\s*_table\s*=\s*(\w+)")
+#: The subject modules, and the literal each builder names its page with.
+SUBJECTS = paths.REPO_ROOT / "idleonwikibot" / "core" / "wiki" / "subjects"
+TITLE = re.compile(r'title="(Module:[^"]+/data\.json)"')
 
 #: A row of the documented table: `| \`Module:X/data.json\` | \`A\`, \`B\` |`
 ROW = re.compile(r"^\|\s*`(Module:[^`]+/data\.json)`\s*\|(.+?)\|\s*$", re.MULTILINE)
 
-
-def _tables_by_store() -> dict[str, str]:
-    """Which table each store template declares."""
-    found: dict[str, str] = {}
-    for page in handover.read():
-        if not page.title.startswith("Template:"):
-            continue
-        for table in DECLARES.findall(page.text):
-            found[page.title.split(":", 1)[1]] = table
-    return found
-
-
-def _filled_by_data_page() -> dict[str, set[str]]:
-    """Which Cargo tables each data page fills, followed through its module."""
-    by_store = _tables_by_store()
-    found: dict[str, set[str]] = {}
-    for page in handover.read():
-        if not page.title.startswith("Module:"):
-            continue
-        stores = set(CALLS.findall(page.text))
-        if not stores:
-            continue
-        subject = page.title.split(":", 1)[1]
-        found[f"Module:{subject}/data.json"] = {
-            by_store[one] for one in stores if one in by_store
-        }
-    return found
-
+_tables_by_store = data_tables.tables_by_store
+_filled_by_data_page = data_tables.filled_by_data_page
 
 #: The heading the table sits under. Parsed from there rather than from the
 #: whole document, which also spells `Module:X/data.json` in prose as the shape
@@ -79,16 +46,31 @@ def _documented() -> dict[str, set[str]]:
     }
 
 
-def test_the_documented_pages_are_the_pages_that_exist() -> None:
+def _built_titles() -> set[str]:
+    """Every data page the builders produce, read from the subject modules.
+
+    Each builder names its page with one `title="Module:X/data.json"` literal,
+    so the list is found without a build to run it against.
+    """
+    found: set[str] = set()
+    for path in SUBJECTS.rglob("*.py"):
+        found.update(TITLE.findall(path.read_text(encoding="utf-8")))
+    return found
+
+
+def test_the_documented_pages_are_every_page_the_bot_builds() -> None:
     # Somebody on patch day needs the list, and a list only in code is one they
-    # have to read Python to get.
-    assert set(_documented()) == set(_filled_by_data_page())
+    # have to read Python to get. Draw-only pages are listed too: `wiki-update`
+    # sends all of them.
+    assert set(_documented()) == _built_titles()
+    assert len(_built_titles()) == len(data_pages.BUILDERS)
 
 
 def test_each_documented_page_fills_the_tables_it_says() -> None:
     # A subject that grows a table -- spelunking went from one to five -- has to
     # say so, because the tables are what goes empty if the page does not go up.
-    assert _documented() == _filled_by_data_page()
+    documented = {title: tables for title, tables in _documented().items() if tables}
+    assert documented == _filled_by_data_page()
 
 
 def test_a_data_page_is_named_for_its_module() -> None:

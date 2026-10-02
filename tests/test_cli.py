@@ -34,6 +34,7 @@ COMMANDS = (
     "wiki-upload",
     "wiki-prose",
     "wiki-data",
+    "wiki-update",
     "wiki-pages",
     "wiki-edit-once",
     "wiki-item-migrate",

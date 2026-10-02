@@ -1,0 +1,249 @@
+"""``wiki-update`` -- put the data pages that changed on the wiki, and check the result.
+
+One command after ``update``. It builds every data page, compares each with
+the page on the wiki, and with ``--upload`` sends **only the pages that differ**,
+re-stores **only those pages' Cargo tables**, purges the articles that show
+them, and parses those articles for errors. Without ``--upload`` it prints the
+plan and sends nothing.
+
+**An editor's change is never overwritten.** A page whose newest revision is
+not the bot's own stops the run before anything is sent, with every such page
+named. ``--skip`` leaves a page out; ``--take-over`` overwrites it, which is a
+decision somebody makes for that page.
+
+**A page on another build is left alone, and so is one that would lose a key.**
+A subject may sit on an older build on purpose, and sending it from a newer one
+publishes that build's rows too; a page published from another branch holds keys
+this checkout cannot build. ``--include`` sends one anyway.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from idleonwikibot.core.cli.common import (
+    add_api,
+    add_archive_root,
+    add_common,
+    api_for,
+    fail,
+)
+from idleonwikibot.core.cli.resolve import NotExtracted
+from idleonwikibot.core.cli.wiki_data import (
+    add_build_arguments,
+    build_pages,
+    write_local,
+)
+from idleonwikibot.core.store.archive import MissingArtefact
+from idleonwikibot.core.wiki import data_pages, data_tables, update_checks, update_plan
+from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.update_plan import SENDS, Entry, State
+
+#: The notice a system article carries; a reader that transcludes it is parsed
+#: whatever the sample says.
+NOTICE_TEMPLATE = "Template:TableNotes"
+
+
+def _titles(text: str) -> tuple[str, ...]:
+    """Page titles separated by commas."""
+    return tuple(one.strip() for one in text.split(",") if one.strip())
+
+
+def add_parser(
+    subcommands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
+    update = subcommands.add_parser(
+        "wiki-update",
+        help="Build every data page, compare each with the wiki, and with "
+        "--upload send only the ones that changed, re-store their tables, "
+        "purge their readers and scan them. Prints the plan otherwise.",
+    )
+    add_build_arguments(update)
+    update.add_argument(
+        "--skip",
+        type=_titles,
+        default=(),
+        metavar="TITLE,TITLE",
+        help="Leave these data pages alone. Separated by commas.",
+    )
+    update.add_argument(
+        "--take-over",
+        type=_titles,
+        default=(),
+        metavar="TITLE,TITLE",
+        help="Overwrite these pages although an editor saved last. Separated by commas.",
+    )
+    update.add_argument(
+        "--include",
+        type=_titles,
+        default=(),
+        metavar="TITLE,TITLE",
+        help="Send these pages although the live one is on another build or holds a key this build lacks. Separated by commas.",
+    )
+    update.add_argument(
+        "--scan-all",
+        action="store_true",
+        help="Parse every reader after the run, not a sample.",
+    )
+    add_api(update)
+    update.add_argument("--username", help="The wiki account.")
+    update.add_argument(
+        "--credentials", type=Path, help="A credentials file other than the default."
+    )
+    update.add_argument(
+        "--upload",
+        action="store_true",
+        help="Actually send. Without this nothing is sent.",
+    )
+    add_common(update)
+    add_archive_root(update)
+    update.set_defaults(handler=run_wiki_update)
+
+
+def _log_in(wiki: Wiki, args: argparse.Namespace, required: bool) -> str | None:
+    """Log in; the problem as text, or None when logged in or not required.
+
+    A dry run logs in when it can, because the last editor is judged against the
+    account; without credentials it still plans, and says it did not check.
+    """
+    from idleonwikibot.core.wiki import upload
+
+    try:
+        username, password = upload.credentials(args.username, args.credentials)
+    except upload.CredentialsProblem as error:
+        return str(error)
+    if not (username and password):
+        if required:
+            return (
+                f"no wiki account: pass --username or set ${upload.USER_VAR}, "
+                f"and ${upload.PASSWORD_VAR}"
+            )
+        return None
+    wiki.log_in(username, password)
+    return None
+
+
+def _print_plan(entries: list[Entry]) -> None:
+    for state in State:
+        group = [one for one in entries if one.state is state]
+        if not group:
+            continue
+        print(f"{state.value}: {len(group)}")
+        if state is State.UNCHANGED:
+            continue
+        for one in group:
+            print(f"  {one.page.title}  -- {one.note}")
+
+
+def run_wiki_update(args: argparse.Namespace) -> int:
+    try:
+        label, owned = build_pages(args)
+        data_pages.only_data(owned)
+    except (
+        MissingArtefact,
+        NotExtracted,
+        FileNotFoundError,
+        KeyError,
+        LookupError,
+        data_pages.NotOurs,
+    ) as error:
+        return fail(error)
+    write_local(args, label, owned)
+
+    wiki = Wiki(api_for(args.api))
+    try:
+        problem = _log_in(wiki, args, required=args.upload)
+        if problem:
+            return fail(problem)
+        live = wiki.revisions([one.title for one in owned])
+        entries = [
+            update_plan.classify(
+                page,
+                live.get(page.title),
+                label,
+                wiki.account,
+                args.skip,
+                args.take_over,
+                args.include,
+            )
+            for page in owned
+        ]
+    except WikiError as error:
+        return fail(error)
+
+    who = (
+        f"logged in as {wiki.account}"
+        if wiki.account
+        else "not logged in, so the last editor was NOT checked"
+    )
+    print(f"build {label}; {len(owned)} data pages; {who}")
+    _print_plan(entries)
+
+    edited = [one for one in entries if one.state is State.EDITED]
+    if edited:
+        print()
+        print(
+            f"STOPPED: {len(edited)} page(s) were last saved by someone other than "
+            f"{wiki.account}. Nothing was sent. Look at the change, then --skip or "
+            "--take-over each one:"
+        )
+        for one in edited:
+            print(f"  {one.page.title}")
+        return 1
+
+    sending = [one for one in entries if one.state in SENDS]
+    if not sending:
+        print()
+        print("nothing has changed; nothing was sent.")
+        return 0
+    if not args.upload:
+        print()
+        print(f"{len(sending)} page(s) would be sent. Pass --upload to send them.")
+        return 0
+    try:
+        return _send(wiki, sending, label, args.scan_all)
+    except WikiError as error:
+        return fail(error)
+
+
+def _send(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
+    filled = data_tables.filled_by_data_page()
+    sent: list[str] = []
+    for one in sending:
+        page = one.page
+        now = wiki.revisions([page.title])[page.title]
+        before = one.live.revid if one.live else None
+        if (now.revid if now else None) != before:
+            print(
+                f"  {page.title} moved while the run was working; stopped",
+                file=sys.stderr,
+            )
+            return 1
+        wiki.edit(
+            page.title,
+            page.text,
+            f"Generated from {label}",
+            content_model=page.content_model,
+        )
+        sent.append(page.title)
+        print(f"  wrote {page.title}")
+        module = page.title.removesuffix(data_pages.DATA_SUFFIX)
+        for stored in wiki.stored_by(module):
+            if wiki.null_edit(stored, f"Re-storing rows from {label}"):
+                print(f"    re-stored {stored}")
+
+    readers: set[str] = set()
+    for title in sent:
+        readers.update(update_checks.readers_of(wiki, title, filled.get(title, set())))
+    ordered = sorted(readers)
+    purged = wiki.purge(ordered)
+    print(f"purged {purged} of {len(ordered)} articles that show these pages")
+    system = set(wiki.embedded_in(NOTICE_TEMPLATE, "0")) & readers
+    checked = update_checks.chosen(ordered, system, scan_all)
+    bad = update_checks.scan(wiki, checked)
+    print(f"parsed {len(checked)} of {len(ordered)}; {len(bad)} with a problem")
+    for title, found in bad.items():
+        print(f"  {title}: {', '.join(found)}")
+    return 1 if bad else 0

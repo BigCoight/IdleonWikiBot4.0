@@ -381,17 +381,27 @@ pages are new, which change, which it will not touch.
 python -m idleonwikibot wiki-upload --tree changes --version 1.22 --diff
 ```
 
-### `wiki-data`
+### `wiki-update`
 
-Writes the data pages this project owns on the wiki (`Module:*/data.json`),
-and with `--upload` puts them there. See
+The one command after `update` for the wiki's data pages (`Module:*/data.json`).
+It builds all of them, compares each with the live page, and prints the plan.
+With `--upload` it sends only the pages that changed, re-stores only their Cargo
+tables, purges the articles that show them and parses those for errors. A page
+last saved by an editor stops the run, named. See
 [publishing-to-the-wiki.md](publishing-to-the-wiki.md).
 
 - `--only Spelunking` -- just the pages whose title mentions the text.
+- `--skip`, `--take-over`, `--include` -- page titles, separated by commas.
+- `--scan-all` -- parse every reader afterwards, not a sample.
 
 ```bash
-python -m idleonwikibot wiki-data --only Spelunking
+python -m idleonwikibot wiki-update
+python -m idleonwikibot wiki-update --upload
 ```
+
+### `wiki-data`
+
+Builds the same pages into `generated/exported/<build>/wiki/` and sends nothing.
 
 ### `wiki-pages`
 
