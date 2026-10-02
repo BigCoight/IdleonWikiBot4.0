@@ -94,3 +94,17 @@ deriving names from the key and the epoch.
 450): its shop, live minigame with odds, cooler and oyster. 1.00 held only its
 Buried Treasure. Where the game holds a table the wiki's text is replaced;
 where it does not, the wiki's text stays word for word.
+
+## Written
+
+**541. Limited Specials stage 1 is live (the maintainer's go, 2026-10-02).**
+Three new pages: `Module:LimitedSpecials/data.json` (revision 99418, 129,755
+bytes, 44 periods, from 1.22), `Module:LimitedSpecials` (99419) and
+`User:BigCoight/sandbox/Gem Shop/Limited Specials` (99420). Each read back
+equal to what was sent. The sandbox renders 44 tables and 359 rows with no
+error, `<BAD NUMBER>` or `1 in INF`; include size 85,912 of 2,097,152; 12
+pictures missing (old-series offers with no file on the wiki). The article
+is not edited. Before it, the manifests of 1.21 (`4532347902643306895`) and
+1.22 (`7258034139183582154`) were recorded in `archive/index.json` and
+`overrides/archive/versions.toml` (the maintainer's answer: W20 records them),
+from the two manifests Steam's depot cache holds for the depot.

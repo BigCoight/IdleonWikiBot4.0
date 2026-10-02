@@ -40,6 +40,25 @@ local NOTES = {
     },
 }
 
+--- The wiki's picture for an offer, by the offer's name, where it is not the
+--- item's own: the pictures the page's rows used, and a file the wiki already
+--- has for an offer whose name has none.
+local PICTURES = {
+    ['Legion Commander Hat'] = 'Legion Commander Hat',
+    ['World 6 Kills Ring'] = 'World 6 Kills Ring',
+    ['Exalted Stamps'] = 'Exalted Stamp',
+    ['Random Hyper Obol'] = 'Hyper Obol Stack',
+    ['Pardoned Turkey Hat'] = 'Pardoned Turkey Hat',
+    ['Siege Captain Hat'] = 'Siege Captain Hat',
+    ['Elemental Sorcerer Hat'] = 'Elemental Sorcerer Hat',
+    ['Deathbringer Hood'] = 'Deathbringer Hood',
+    ['Insta Onyx Statue'] = 'Insta Onyx Statue',
+    ['Helpful Pocketwatch'] = 'Helpful Pocketwatch',
+    ['Cosmic Balls'] = 'Cosmic Ball',
+    ['Equinox Pingy'] = 'Equinox Penguins',
+    ['Arcade Ballz'] = 'Arcade Ball',
+}
+
 local MONTHS = {
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
@@ -90,7 +109,7 @@ local function row(period, offer)
     local note = (NOTES[period.first] or {})[offer.slot] or ''
     return table.concat({
         '|-',
-        '|[[File:' .. offer.picture .. '.png|50px' .. link .. ']]',
+        '|[[File:' .. (PICTURES[offer.name] or offer.picture) .. '.png|50px' .. link .. ']]',
         '|' .. offer.name .. note,
         '|' .. lines(offer.description),
         '|' .. (offer.max and exact(offer.max) or '&infin;'),
