@@ -1,0 +1,45 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Tome's bonus table need that the game does not state. [[Module:Tome]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to
+show your own text in. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>bonuses</code>: row = <code>page</code> and the bonus's number in the game's rule (<code>page 0</code> is the Purple Tome Pages' DMG; <code>page 6</code> and <code>page 7</code> are the Golden and Singed Tome's multipliers), a bubble's name, or <code>epilogue</code> and its number from 1; <code>bonus</code> is drawn in place of the Bonus cell, <code>source</code> fills Source
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the table.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|bonuses|page 0|bonus={{Icons||20|text=Purple Tome Pages}}|source=Unlocked by default}}
+{{TableNote|bonuses|page 1|bonus={{Icons|Blue Tome Pages|20|text=Blue Tome Pages}}|source=Purchase 2x from the [[Vendors#Outer World Town|Outer World Town Shop]] and drop at The Tome to unlock}}
+{{TableNote|bonuses|page 2|bonus={{Icons|Red Tome Pages|20|text=Red Tome Pages}}|source=Purchase 7x from the [[Vendors#Magma Rivertown|Magma Rivertown Shop]] and drop at The Tome to unlock}}
+{{TableNote|bonuses|page 6|bonus={{Icons|Golden Tome|20|text=Golden Tome}}|source=Purchase from the [[Events/Shop|Event Shop]]}}
+{{TableNote|bonuses|page 7|bonus={{Icons|Singed Tome|20|text=Singed Tome}}|source=Purchase from the [[Events/Shop|Event Shop]]}}
+{{TableNote|bonuses|Tome Strength|source=Unlock the 28th [[Alchemy/Power Cauldron|Power Cauldron]] bubble}}
+{{TableNote|bonuses|Tome Agility|source=Unlock the 29th [[Alchemy/Quicc Cauldron|Quicc Cauldron]] bubble}}
+{{TableNote|bonuses|Tome Wisdom|source=Unlock the 29th [[Alchemy/High-IQ Cauldron|High-IQ Cauldron]] bubble}}
+{{TableNote|bonuses|Crop Chapter|source=Unlock the 30th [[Alchemy/Power Cauldron|Power Cauldron]] bubble}}
+{{TableNote|bonuses|Stealth Chapter|source=Unlock the 30th [[Alchemy/Quicc Cauldron|Quicc Cauldron]] bubble}}
+{{TableNote|bonuses|Essence Chapter|source=Unlock the 30th [[Alchemy/High-IQ Cauldron|High-IQ Cauldron]]  bubble}}
+{{TableNote|bonuses|epilogue 1|bonus={{Icons|Femur|20|text=Bones}}|source=Purchase level 1 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 2|bonus={{Icons|2=20|text=Villager EXP}}|source=Purchase level 2 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 3|bonus={{Icons|Moondust|20|text=Dust}}|source=Purchase level 3 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 4|bonus={{Icons|2=20|text=Artifact Find}}|source=Purchase level 4 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 5|bonus={{Icons|Spelunking_Amber_1|20|text=Amber}}|source=Purchase level 5 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 6|bonus={{Icons|2=20|text=Palette Luck}}|source=Purchase level 6 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 7|bonus={{Icons|Singulon|20|text=Tachyon}}|source=Purchase level 7 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 8|bonus={{Icons|Research Skill Icon|20|text=Research XP}}|source=Purchase level 8 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 9|bonus={{Icons|2=20|text=Equinox}}|source=Purchase level 9 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+{{TableNote|bonuses|epilogue 10|bonus=W7 Skill 3|source=Purchase level 10 of the [[Coral Reef#Anemone Coral|Anemone Coral]]}}
+|}

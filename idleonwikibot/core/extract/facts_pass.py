@@ -88,8 +88,10 @@ from idleonwikibot.core.extract.table_rules import TABLE_RULES
 from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.tier_chains import TIER_CHAINS
+from idleonwikibot.core.extract.tome_rules import TOME_RULES
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.core.extract.weekly_shop_picks import WEEKLY_SHOP_PICKS
+from idleonwikibot.core.extract.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
 
@@ -164,6 +166,8 @@ FACTS: tuple[Fact, ...] = (
     ARCADE_BALL,
     GUILD_GIFTBOX,
     WEEKLY_SHOP_PICKS,
+    WEEKLY_TROPHIES,
+    TOME_RULES,
     BOSS_RULES,
     FORGE_CARD_DROP,
     SPELUNKING_AUTO_MODE,

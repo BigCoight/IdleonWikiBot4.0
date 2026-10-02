@@ -9,7 +9,13 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import arcade, guilds, upgrade_vault, weekly_battles
+from idleonwikibot.core.wiki.subjects import (
+    arcade,
+    guilds,
+    tome,
+    upgrade_vault,
+    weekly_battles,
+)
 from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.version import Version
@@ -98,3 +104,22 @@ def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
     assert food[5][-1] == "FoodG10"
     statues = [p for p in picks if p.prefix == "EquipmentStatues" and p.level == 1]
     assert len(statues) == 13 and sum(p.chance for p in statues) == pytest.approx(1)
+
+
+def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> None:
+    trophies = _page(weekly_battles.weekly_battles_data, extracted("1.22"))["trophies"]
+    # floor(6 + (difficulty + 1) / 3): the wiki's row.
+    assert trophies["perDifficulty"] == [6, 7, 7, 7, 8]
+    assert len(trophies["clouds"]) == 2
+
+
+def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) -> None:
+    bonuses = _page(tome.tome_data, extracted("1.22"))["bonuses"]
+    pages = {one["bonus"]: one for one in bonuses["pages"]}
+    assert (pages[0]["coefficient"], pages[0]["step"], pages[0]["power"]) == (10, 100, 0.7)
+    # The Red pages count from 8000 points; the wiki wrote 4000.
+    assert (pages[2]["from"], pages[2]["slot"]) == (8000, 197)
+    assert (pages[6]["beside"], pages[6]["upgrade"]) == (0, "Golden Tome")
+    assert [one["name"] for one in bonuses["bubbles"]] == [
+        "TOME STRENGTH", "TOME AGILITY", "TOME WISDOM", "CROP CHAPTER", "STEALTH CHAPTER", "ESSENCE CHAPTER"]
+    assert (len(bonuses["epilogue"]), bonuses["epilogue"][0]["most"], bonuses["epilogue"][0]["half"]) == (10, 420, 25)

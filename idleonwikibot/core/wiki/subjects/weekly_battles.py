@@ -12,6 +12,8 @@
 - **Picks** (`WeeklyShopPickRepo`): for a purchase the week picks (Gold Food,
   Statues), each progress level: the map whose portal reaches it, and every
   item it can be with its chance.
+- **Trophies** (`WeeklyTrophiesRepo`): the Trophies each difficulty pays, the
+  Equinox clouds' bonuses at 0, and the clouds that add to it.
 """
 
 from __future__ import annotations
@@ -22,12 +24,14 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
 from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
+from idleonwikibot.repos.weeklyboss.weekly_trophies_repo import WeeklyTrophiesRepo
 
 
 def said(text: object) -> str:
@@ -46,6 +50,18 @@ def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
             levels.append({"level": one.level, "map": said(place) if place is not None else None, "items": []})
         levels[-1]["items"].append({"item": source.item_name(one.item), "chance": one.chance})
     return out
+
+
+def _trophies(source: Source) -> dict[str, Any] | None:
+    found = source.repo(WeeklyTrophiesRepo).by_key.get("trophies")
+    if found is None:
+        return None
+    clouds = source.repo(EquinoxChallengeRepo).as_list
+    return {
+        "perDifficulty": [found.at(at) for at in range(1, found.difficulties + 1)],
+        "clouds": [{"challenge": said(clouds[at].challenge), "reward": said(clouds[at].reward)}
+                   for at in found.clouds if at < len(clouds)],
+    }
 
 
 def weekly_battles_data(source: Source, version: str) -> DataPage:
@@ -74,6 +90,7 @@ def weekly_battles_data(source: Source, version: str) -> DataPage:
             for one in source.repo(WeeklyBossShopRepo).as_list
         ],
         "picks": _picks(source),
+        "trophies": _trophies(source),
     }
     return DataPage(
         title="Module:WeeklyBattles/data.json",

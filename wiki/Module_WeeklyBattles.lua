@@ -8,6 +8,7 @@
 -- p.tasks     every task: text, requirement
 -- p.actions   one type's actions (type=ATTACK, BUFF or MISC), in the game's order
 -- p.bosses    every boss as its {{WeeklyBoss}} box, one tab each
+-- p.trophies  the Trophies each difficulty pays
 -- p.ui        the shop's UI skins, {{UI/row}} each
 -- p.items     the shop's items: item, Trophy price, description
 
@@ -60,6 +61,27 @@ end
 -- {{WeeklyBoss/Req}}'s keys, by the task's place in the game's list from 0:
 -- a to w, then y and z. The template has no x; its keys name the Req Icon pictures.
 local REQUIREMENT_KEYS = 'abcdefghijklmnopqrstuvwyz'
+
+--- The Trophies each difficulty pays, and under it the Equinox clouds that
+--- add to every payment.
+function p.trophies(frame)
+    local trophies = data.trophies
+    if not trophies then return '' end
+    local heads, cells = {}, {}
+    for at, amount in ipairs(trophies.perDifficulty) do
+        heads[#heads + 1] = ({ '1st', '2nd', '3rd' })[at] or (at .. 'th')
+        cells[#cells + 1] = T.amount(amount)
+    end
+    local out = "{|class='wikitable' style='text-align:center'\n!" .. table.concat(heads, '!!') ..
+        '\n|-\n|' .. table.concat(cells, '||') .. '\n|}'
+    local clouds = {}
+    for _, one in ipairs(trophies.clouds) do clouds[#clouds + 1] = "''" .. one.challenge .. "''" end
+    if #clouds > 0 then
+        out = out .. '\n<small>Each of these Equinox clouds adds ' .. trophies.clouds[1].reward:lower() ..
+            ': ' .. table.concat(clouds, '; ') .. '.</small>'
+    end
+    return out
+end
 
 --- Every boss as its {{WeeklyBoss}} box, one tab each.
 function p.bosses(frame)
