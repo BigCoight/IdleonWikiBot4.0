@@ -6,14 +6,14 @@
 | **Brief** | [`.claude/tasks/W22-draw-killroys-slaughterhouse-from-game-data.md`](../tasks/W22-draw-killroys-slaughterhouse-from-game-data.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
-| **Status** | **Waits on Task 14** for the Skull Shop and room upgrades; Killroy Prime may go first. |
+| **Size** | **L** |
+| **Status** | **Ready.** Builds its own repositories (Task 14 merged in, 2026-10-02). Part 1, read-only, is the first stop. |
 
-**Why this model.** Opus: three tables onto an editor-owned page, two game-bug rows stated against what the shop shows, and every page claim the code contradicts corrected.
+**Why this model.** Opus: the Skull Shop's readers traced through the game's code (two rows a game bug), a room-upgrades repository from code, then three tables onto an editor-owned page.
 
-**Why this effort.** `high`: each value is checked against Task 14's repositories and `killroy.md` before it reaches the article.
+**Why this effort.** `high`: repositories and a page in one task, every value proved from the code before it is published.
 
-**Where it runs.** The worker branches from `main` after Task 14 merges, and reads the guide, the brief, Task 14's brief and `.claude/context/state/killroy.md`.
+**Where it runs.** The worker branches from `main`, reads the guide, the brief, Task 14's brief in `tasks/done/` and the bug write-up.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -71,15 +71,19 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
      counts.
-   - **Part 1 is read-only and a stop**: the page against Task 14's
-     repositories and `.claude/context/state/killroy.md`, every claim the
-     code contradicts, and the design, with the brief's questions, before
-     any code.
+   - **Part 1 is read-only and a stop**: the unlock tiers, each bonus's
+     readers, the six room upgrades and every page claim the code
+     contradicts, written into `.claude/context/state/killroy.md` and shown
+     with the brief's questions, before any code.
+   - **This task builds the repositories it needs** (the maintainer merged
+     Task 14 into it, 2026-10-02): the Skull Shop extended, a room upgrades
+     repository, named by Task 8's rule, with docstrings on what each value
+     means and how the game reads it.
    - **Rows 16 and 17 are a game bug**: the shop shows a multiplier and the
-     game applies `1 + v/100`; the page states both and the bug.
+     game applies `1 + v/100`; the repository records both and the page
+     states both.
    - **Pages with the maintainer's go**, sandbox first; every wiki-only fact
      carried word for word.
-   - **Repositories**: Task 14 builds them; gaps go to the Master Architect.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 
