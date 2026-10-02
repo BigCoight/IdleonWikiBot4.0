@@ -32,7 +32,9 @@ ANGLES = (
 )
 SPIN = (
     "_spin:function(){this._DN1=this._GenINFO[144]-360*Math.floor(this._GenINFO[144]/360),"
-    f"this._DN2={ANGLES},this._GenINFO[146]!=this._DN2&&(this._GenINFO[146]=this._DN2,x())}}"
+    f"this._DN2={ANGLES},this._GenINFO[146]!=this._DN2&&(this._GenINFO[146]=this._DN2,x()),"
+    # The same statement writes the scratch value elsewhere later on (O2.28).
+    "this._DN2=7,this._GenINFO[60]=this._DN2}"
 )
 #: ``_DN2`` is scratch: another method writes it to another entry.
 OTHER = "_other:function(){this._DN2=5,this._GenINFO[19]=this._DN2}"
@@ -78,6 +80,12 @@ def test_a_tiers_chance_is_its_share_of_the_turn() -> None:
         0.4089,
     ]
     assert sum(chances) == pytest.approx(1)
+
+
+def test_statements_folded_before_a_tiers_test_are_not_the_test() -> None:
+    # O2.30's first tier: "…,this._GenINFO[147]=2,0==this._GenINFO[146]".
+    chain = {"tiers": [{"test": "x(1,2),this._GenINFO[147]=2,0==this._GenINFO[146]"}, {"test": None}]}
+    assert wheel_chances(chain, {"slot": 146, "slices": [[90.0, 0], [360.0, 1]]}) == [0.25, 0.75]
 
 
 def test_a_chain_paying_from_elsewhere_is_not_the_wheels() -> None:

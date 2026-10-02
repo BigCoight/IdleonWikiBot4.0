@@ -81,7 +81,8 @@ class EventMinigamePrizeRepo(Repository[EventMinigamePrize]):
 def wheel_chances(chain: dict[str, Any], wheel: dict[str, Any]) -> list[float] | None:
     """Each tier's share of the wheel's turn, if ``chain`` pays from where it lands.
 
-    A tier tests ``n==this._GenINFO[<slot>]``; the last tests nothing and takes
+    A tier tests ``n==this._GenINFO[<slot>]`` (after any statements the minifier
+    folded in front of it); the last tests nothing and takes
     every slot the others do not. None if the chain tests anything else.
     """
     landed = f"this._GenINFO[{wheel['slot']}]"
@@ -96,7 +97,9 @@ def wheel_chances(chain: dict[str, Any], wheel: dict[str, Any]) -> list[float] |
         if test is None:
             tested.append(None)
             continue
-        number, _, read = str(test).partition("==")
+        # A minified condition can carry statements folded in front of its
+        # comparison with commas; the comparison is the last part.
+        number, _, read = str(test).rsplit(",", 1)[-1].partition("==")
         if read != landed or not number.isdigit():
             return None
         tested.append(int(number))

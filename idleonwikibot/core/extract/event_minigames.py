@@ -236,21 +236,24 @@ def _wheel(prototype: Node, source: bytes) -> dict[str, Any] | None:
 
 
 def _landed_in(chain: Node, source: bytes) -> int:
-    """The ``_GenINFO`` entry the chain's slot is written to, in the same statement.
+    """The ``_GenINFO`` entry the chain's slot is written to: the first write after it.
 
-    ``_DN2`` is a scratch variable the behaviour writes everywhere, so only the
-    write that follows the chain in its own statement is the wheel's.
+    ``_DN2`` is a scratch variable the behaviour writes everywhere, and the
+    chain can sit inside a long ``if`` condition whose statement writes it again
+    further on, so only the first write that follows the chain in its statement
+    is the wheel's (``this._GenINFO[146] = this._DN2``, read back by the prize
+    chain's tests).
 
     Raises:
-        FactNotFound: If that statement writes it to no entry, or to two.
+        FactNotFound: If that statement writes it to no entry.
     """
     statement: Node | None = chain
     while statement is not None and statement.type != "expression_statement":
         statement = statement.parent
     if statement is None:
         raise FactNotFound(f"{SCREEN}'s wheel chain is not in a statement")
-    written = {
-        int(literal(one["at"], source))
+    written = sorted(
+        (one["set"].start_byte, int(literal(one["at"], source)))
         for one in matches(
             statement,
             "((assignment_expression left: (subscript_expression object: (member_expression"
@@ -259,10 +262,10 @@ def _landed_in(chain: Node, source: bytes) -> int:
             ' (#eq? @p "_GenINFO") (#eq? @v "' + LANDED + '"))',
         )
         if one["set"].start_byte > chain.end_byte
-    }
-    if len(written) != 1:
-        raise FactNotFound(f"{SCREEN} writes its wheel's slot to {len(written)} _GenINFO entries")
-    return written.pop()
+    )
+    if not written:
+        raise FactNotFound(f"{SCREEN} writes its wheel's slot to no _GenINFO entry")
+    return written[0][1]
 
 
 def _slices(chain: Node, source: bytes) -> list[list[float | int]] | None:
