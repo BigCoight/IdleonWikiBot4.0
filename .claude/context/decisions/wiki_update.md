@@ -73,3 +73,15 @@ pages and are covered by the infobox; 68 more are neither.
 
 **613. The notice names the Discord, links `Help:Bot Data`, names `{{Outdated}}`.**
 No Discord link is known to the bot; the wording says "tell us on Discord".
+
+**614. The notice is inline-styled, not TemplateStyles, and the infobox row is a
+`<data>` row.**
+- A TemplateStyles sheet is not enabled for the `User:` namespace, so a sandbox
+  could not test one. `flex-wrap` gives the stacked form without a media query,
+  and `var(--accent-0)` and the other theme variables survive the sanitiser.
+- This wiki's PortableInfobox has no `<footer>` tag ("Unimplemented infobox
+  tag"); the row is `<data><default>{{TableNotes|form=compact|note=…}}</default></data>`.
+- The item and enemy infoboxes are Lua (`Module:ItemBox`, `Module:Enemy`); the
+  draft adds the row to the string they return. NPC is a template.
+- `{{#switch:}}` cannot carry the full form as its default: its `style="…"`
+  reads as a case. The template uses `{{#ifeq:}}`.
