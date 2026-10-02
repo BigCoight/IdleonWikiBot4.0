@@ -90,7 +90,7 @@ def read_arcade_ball(root: Node, source: bytes) -> Record:
     screen = text_of(_screen(root, source), source)
     constants = _constants(screen)
     tick = float(_one("tick", screen)[0])
-    kicks = [{"odds": int(n), "speed": float(vx), "time": float(t)}
+    kicks: list[dict[str, float | None]] = [{"odds": int(n), "speed": float(vx), "time": float(t)}
              for n, vx, _vy, t in sorted(set(re.findall(PATTERNS["kick"], screen)), key=lambda one: -float(one[1]))]
     last_speed, _vy, last_time = _one("lastKick", screen)
     kicks.append({"odds": None, "speed": float(last_speed), "time": float(last_time)})

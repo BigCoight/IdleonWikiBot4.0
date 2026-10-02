@@ -157,6 +157,14 @@ ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
 )
+FLAG_RULES = rules_fact(
+    "flag_rules", "WorkbenchStuff", ("FlagReq",),
+    "a Construction board slot's flag requirement by its slot",
+)
+WORSHIP_MOB_RULES = rules_fact(
+    "worship_mob_rules", "2inputs", ("WorshipMobHpMulti",),
+    "a Worship enemy's health multiplier by its size and rank",
+)
 
 
 def read_breeding_rules(root: Node, source: bytes) -> Record:
@@ -310,6 +318,8 @@ TABLE_RULES: tuple[Fact, ...] = (
     POST_OFFICE_RULES,
     DUNGEON_PARTY,
     ARCADE_COST,
+    FLAG_RULES,
+    WORSHIP_MOB_RULES,
     COIN_DROP,
     BREEDING_RULES,
     EGG_RULES,

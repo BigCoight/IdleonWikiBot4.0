@@ -19,6 +19,7 @@ from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.core.extract.arcade_ball import ARCADE_BALL
 from idleonwikibot.core.extract.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
+from idleonwikibot.core.extract.atom_rules import ATOM_RULES
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
 from idleonwikibot.core.extract.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
@@ -48,6 +49,7 @@ from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
+from idleonwikibot.core.extract.flag_board import FLAG_BOARD
 from idleonwikibot.core.extract.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
@@ -93,6 +95,7 @@ from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.core.extract.weekly_shop_picks import WEEKLY_SHOP_PICKS
 from idleonwikibot.core.extract.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.core.extract.windwalker_rules import WINDWALKER_RULES
+from idleonwikibot.core.extract.worship_enemies import WORSHIP_ENEMIES
 from idleonwikibot.core.extract.zenith_market_cost import ZENITH_MARKET_COST
 
 #: Where the records go, beside the game's own sections.
@@ -167,6 +170,9 @@ FACTS: tuple[Fact, ...] = (
     GUILD_GIFTBOX,
     WEEKLY_SHOP_PICKS,
     WEEKLY_TROPHIES,
+    ATOM_RULES,
+    FLAG_BOARD,
+    WORSHIP_ENEMIES,
     TOME_RULES,
     BOSS_RULES,
     FORGE_CARD_DROP,

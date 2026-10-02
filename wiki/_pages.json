@@ -260,6 +260,10 @@
   "title": "Data:Salt Lick Notes"
  },
  {
+  "file": "Data_Atom_Collider_Notes.wiki",
+  "title": "Data:Atom Collider Notes"
+ },
+ {
   "file": "Data_Tome_notes.wiki",
   "title": "Data:Tome notes"
  },
@@ -570,6 +574,14 @@
  {
   "file": "Module_SaltLick.lua",
   "title": "Module:SaltLick"
+ },
+ {
+  "file": "Module_AtomCollider.lua",
+  "title": "Module:AtomCollider"
+ },
+ {
+  "file": "Module_Construction.lua",
+  "title": "Module:Construction"
  },
  {
   "file": "Module_UpgradeVault.lua",

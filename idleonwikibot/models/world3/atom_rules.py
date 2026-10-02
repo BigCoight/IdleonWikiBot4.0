@@ -1,0 +1,31 @@
+"""How many atoms the Atom Collider offers and how high each levels."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count
+
+
+class AtomRuleSource(Model):
+    """One bonus a rule reads: ``<block>("<bonus>", <number>)``, times ``times``."""
+
+    block: str
+    bonus: str
+    number: Count
+    times: Count = 1
+
+
+class AtomRules(Model):
+    """The first ``available`` atoms are open; each of ``opens`` opens the next.
+
+    Every atom's level cap is ``max_base`` plus each of ``max_sources``' values
+    times its multiplier.
+    """
+
+    available: Count
+    opens: list[AtomRuleSource]
+    max_base: Count
+    max_sources: list[AtomRuleSource]
+
+    def render(self) -> str:
+        return f"{self.available} atoms open, {len(self.opens)} more to open"

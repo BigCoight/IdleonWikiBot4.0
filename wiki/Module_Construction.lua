@@ -1,0 +1,54 @@
+-- Draws Construction's flag requirements from the data IdleonWikiBot publishes.
+--
+-- The data lives at Module:Construction/data.json and is written by the bot
+-- from the game's own lists and rules. Do not edit that page: the next run
+-- replaces it. This module is safe to edit -- it is presentation.
+--
+-- p.flags      the main board: each slot's flag requirement, X for a slot a
+--              new account starts with open
+-- p.tinyFlags  the tiny columns' requirements, left column then right
+
+local data = mw.loadJsonData('Module:Construction/data.json')
+local T = require('Module:GameTable')
+
+local p = {}
+
+local function cell(slot)
+    return slot.open and 'X' or T.amount(slot.requirement)
+end
+
+local function count(list)
+    local n = 0
+    for _ in ipairs(list) do n = n + 1 end
+    return n
+end
+
+function p.flags(frame)
+    local width = count(data.flags[1])
+    local columns, rows = {}, { { raw = '! colspan="' .. width .. '" | Main Board Flag Requirements' } }
+    for column = 1, width do columns[column] = { id = tostring(column) } end
+    for at, slots in ipairs(data.flags) do
+        local cells = {}
+        for column = 1, width do cells[tostring(column)] = cell(slots[column]) end
+        rows[#rows + 1] = { key = at, cells = cells }
+    end
+    return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
+end
+
+function p.tinyFlags(frame)
+    local width = count(data.tinyFlags[1])
+    local columns, heads = {}, {}
+    for column = 1, width do
+        columns[column] = { id = tostring(column) }
+        heads[column] = 'Column ' .. column
+    end
+    local rows = { { raw = '! colspan="' .. width .. '" | Tiny Cogs' }, { raw = '! ' .. table.concat(heads, ' !! ') } }
+    for at, slots in ipairs(data.tinyFlags) do
+        local cells = {}
+        for column = 1, width do cells[tostring(column)] = cell(slots[column]) end
+        rows[#rows + 1] = { key = at, cells = cells }
+    end
+    return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
+end
+
+return p

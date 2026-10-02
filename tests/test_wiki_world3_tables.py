@@ -8,7 +8,13 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import salt_lick, trapping
+from idleonwikibot.core.wiki.subjects import (
+    atom_collider,
+    construction,
+    salt_lick,
+    trapping,
+    worship,
+)
 from idleonwikibot.repos.version import Version
 
 
@@ -45,3 +51,46 @@ def test_the_salt_lick_costs_every_level_by_the_game_rule(extracted: Callable[[s
     # The material is the game's: two upgrades to each refinery salt, not the wiki's Froge.
     assert [one["material"] for one in upgrades[:2]] == ["Redox Salts", "Redox Salts"]
     assert upgrades[10]["material"] == "Nullo Salt"
+
+
+def test_the_atom_collider_and_construction_pages_are_listed_once() -> None:
+    assert data_pages.BUILDERS.count(atom_collider.atom_collider_data) == 1
+    assert data_pages.BUILDERS.count(construction.construction_data) == 1
+
+
+def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], Version]) -> None:
+    page = _page(atom_collider.atom_collider_data, extracted("1.22"))
+    # 20, +10 from a superbit, +20 from the Compass's Atomic Potential, +20 from an event-shop item.
+    assert (page["baseLevel"], page["maxLevel"]) == (20, 70)
+    assert page["available"] == 11
+    assert [one["feature"] for one in page["opens"]] == ["Compass", "Compass", "Jelly Operation", "Minehead", "Sushi Station"]
+    hydrogen = page["atoms"][0]
+    # (2 + 1 * level) * 1.35 ** level summed over levels 0 to 69; the wiki summed to 50: 452014374.
+    assert hydrogen["totalCost"] == sum((2 + level) * 1.35**level for level in range(70))
+    assert int(sum((2 + level) * 1.35**level for level in range(50))) == 452014374
+
+
+def test_the_flag_board_is_the_game_s(extracted: Callable[[str], Version]) -> None:
+    page = _page(construction.construction_data, extracted("1.22"))
+    assert [len(row) for row in page["flags"]] == [12] * 8
+    assert [len(row) for row in page["tinyFlags"]] == [2] * 12
+    # The corner shows 250M, 25 times the stored 10M; the centre starts open.
+    assert page["flags"][0][0] == {"requirement": 250_000_000}
+    assert page["flags"][2][4] == {"open": True}
+    # Tiny slot 96 is 5M, slot 97 (the left column's second) 200M, slot 108 (the right column's first) about 1e16.
+    assert [page["tinyFlags"][0][0], page["tinyFlags"][1][0]] == [{"requirement": 5e6}, {"requirement": 2e8}]
+    assert page["tinyFlags"][0][1] == {"requirement": 10066329600000000}
+
+
+def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[str], Version]) -> None:
+    page = _page(worship.worship_data, extracted("1.22"))
+    assert [one["soul"] for one in page["totems"]][:2] == ["Forest Soul", "Dune Soul"]
+    assert page["totems"][0] == {"area": "Forest Outskirts", "level": 1, "charge": 25, "soul": "Forest Soul"}
+    assert page["towers"][0]["name"] == "Pulse Mage"
+    assert page["towers"][0]["materials"] == ["Redox Salts"]
+    assert page["towers"][0]["traits"][0] == {"text": "+{% chance to multi hit", "value": 25}
+    # (3 + 0.3 * rank) ** rank, to the sixteenth skull.
+    assert len(page["ranks"]) == 17
+    assert page["ranks"][10]["health"] == 6**10
+    assert [(one["name"], one["health"]) for one in page["sizes"]] == [
+        ("Zoomo", 1 / 3), ("Normo", 1), ("Largo", 3), ("Gigao", 9)]
