@@ -296,20 +296,27 @@ sends nothing.
 | `Module:Alchemy/data.json` | none: drawn from the JSON |
 | `Module:Arcade/data.json` | `ArcadeShop` |
 | `Module:Area/data.json` | none: drawn from the JSON |
+| `Module:AtomCollider/data.json` | none: drawn from the JSON |
 | `Module:BonusBallot/data.json` | none: drawn from the JSON |
 | `Module:Bosses/data.json` | none: drawn from the JSON |
 | `Module:Breeding/data.json` | none: drawn from the JSON |
 | `Module:Bubba/data.json` | none: drawn from the JSON |
+| `Module:Button/data.json` | none: drawn from the JSON |
+| `Module:CardPack/data.json` | none: drawn from the JSON |
 | `Module:Caverns/data.json` | none: drawn from the JSON |
 | `Module:Clamworks/data.json` | none: drawn from the JSON |
+| `Module:Colosseum/data.json` | none: drawn from the JSON |
 | `Module:Companion/data.json` | `Companions` |
+| `Module:Construction/data.json` | none: drawn from the JSON |
 | `Module:Cooking/data.json` | none: drawn from the JSON |
 | `Module:CoralReef/data.json` | none: drawn from the JSON |
+| `Module:Dungeon/data.json` | none: drawn from the JSON |
 | `Module:DungeonItems/data.json` | none: drawn from the JSON |
 | `Module:Dungeons/data.json` | none: drawn from the JSON |
 | `Module:Enemy/data.json` | `EnemyData`, `EnemyDrops` |
 | `Module:Equinox/data.json` | none: drawn from the JSON |
 | `Module:Events/data.json` | none: drawn from the JSON |
+| `Module:EventShop/data.json` | none: drawn from the JSON |
 | `Module:Farming/data.json` | none: drawn from the JSON |
 | `Module:Forging/data.json` | none: drawn from the JSON |
 | `Module:Gaming/data.json` | none: drawn from the JSON |
@@ -331,10 +338,12 @@ sends nothing.
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Orion/data.json` | none: drawn from the JSON |
 | `Module:Poppy/data.json` | none: drawn from the JSON |
+| `Module:PostOffice/data.json` | none: drawn from the JSON |
 | `Module:Quest/data.json` | `QuestData` |
 | `Module:Research/data.json` | none: drawn from the JSON |
 | `Module:RoyalArmory/data.json` | `RoyalArmory` |
 | `Module:SailingShips/data.json` | none: drawn from the JSON |
+| `Module:SaltLick/data.json` | none: drawn from the JSON |
 | `Module:SkillMastery/data.json` | none: drawn from the JSON |
 | `Module:Sneaking/data.json` | none: drawn from the JSON |
 | `Module:Spelunking/data.json` | `SpelunkingAmber`, `SpelunkingChapters`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingRocks`, `SpelunkingShop`, `SpelunkingTunnels` |
@@ -346,6 +355,7 @@ sends nothing.
 | `Module:Tasks/data.json` | none: drawn from the JSON |
 | `Module:Tesseract/data.json` | none: drawn from the JSON |
 | `Module:Tome/data.json` | `Tome` |
+| `Module:Trapping/data.json` | none: drawn from the JSON |
 | `Module:UpgradeVault/data.json` | none: drawn from the JSON |
 | `Module:WeeklyBattles/data.json` | none: drawn from the JSON |
 | `Module:WindWalker/data.json` | none: drawn from the JSON |
