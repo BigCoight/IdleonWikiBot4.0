@@ -185,3 +185,17 @@ as `{{TableNote}}`s.
 cell is a note.
 
 - **Rejected:** three tables, one per list.
+
+## Arcade: the rare reward odds are computed from the ball's motion
+
+**Each reward's chance is its expected count per ball launched, counting the
+balls its portals and the jackpot drop after it**, computed from the game's
+own ball rules: the launch kick, the ten peg rows (one way at .525, the left
+wall forcing it), the bucket edges, the portal gates and the jackpot's drops,
+times each bucket's chances. The table lists every reward but the portals.
+
+- **Why:** the code moves the ball itself; only the per-row draw and the kick
+  are random, so the odds are exact. They reproduce the wiki's measured
+  figures (Gold Food Coupon 1/58 against 1/54; Red Dice 1/106 against 1/116).
+- **Rejected:** per ball that lands; the wiki's selection of rewards; each
+  one-of item on its own row; leaving the wiki's measured table.
