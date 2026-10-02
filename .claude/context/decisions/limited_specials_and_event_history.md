@@ -231,3 +231,35 @@ spawn table alone.
 
 **550. Repeated gems read times x amount** ("10 x 1,000", "3 x 2-10",
 "2-4 x 1"), as the game gives them. Chosen over the total.
+
+**551. A wiki line the game's rule restates is dropped (the maintainer,
+2026-10-03).** Three lines said what a drawn rule now states from the code:
+Easter 2022's "Bunny Ears are calculated separately…" note, the iOS Release
+"1 in 30 (3.33%) chance for Apple Launch Hat" line (the game: 2.31% on the 5th
+box to 30% on the 200th, every 5th box), and its Gem Envelope footnote "These
+are given a range because…", written for the old table that now reads
+"10 x 1,000". Chosen over keeping them word for word. A wiki line the drawing
+does not restate is carried: Giftmas 2024's note that the Nametag sets opened
+Presents to 1,500 stays, word for word, under the Present.
+
+## Written (2026-10-03)
+
+**552. The five boxes are drawn (the maintainer's go, 2026-10-03).**
+`Module:Events` 99508 -> 99517 (the lines of rulings 547 to 550, a spawn
+table, a box with no ordinary row drawing none), `Module:Events/data.json`
+99509 -> 99518 (19 editions: Summer Break 2021, Easter 2022, iOS Release 2022
+and Falloween 2023 added; Giftmas 2024's Present and Summer Break 2023's Beach
+Oyster read; four rows of chance 0 dropped from Summer Break 2023's cooler,
+Summer Break 2026's cooler and Giftmas 2024's Golden Gift). Six pages, each
+built on its live text, guarded by its revision and read back equal:
+`Events/Summer Break/2021` 98799 -> 99519, `Events/Easter/2022` 98809 ->
+99520, `Events/iOS Release` 81646 -> 99521 (its last edit, by Kiokurashi on
+2025-02-12, only replaced `{{CraftReq}}` with `{{ItemDisplay}}`; 14 of 14
+datarows kept), `Events/Falloween/2023` 98812 -> 99522, `Events/Giftmas/2024`
+99480 -> 99523 (54 of 54 datarows kept), `Events/Summer Break/2023` 99477 ->
+99524. All 19 pages reading the data were purged and render with no error,
+`<BAD NUMBER>`, `1 in INF` or internal id. Kept as the wiki's: the three
+Beach Oyster tables of Summer Break 2021, whose spawn count, monster and pearl
+the 2021 code ties in one branch the reader does not separate. Pictures still
+missing on pages this write did not change: Storage Chest, Funny 2hr Fishy,
+Funny 2hr Feather, Skeleton Key and 16 others on the 2025 and 2026 editions.
