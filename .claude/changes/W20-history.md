@@ -45,7 +45,8 @@ renderer: false
   `context/decisions/limited_specials_and_event_history.md` (541 to 555).
 
 `format: true`: the export gains `Misc/LimitedSpecialsHistoryRepo`,
-`EventShopEdition` gains `edition`, and `EventBoxOutcome` gains `rare` and `spawned` (compared: every registered repository's
+`EventShopEdition` gains `edition`, `EventBoxOutcome` gains `rare` and `spawned`,
+and `RollOutcome` gains `spawn_count` (compared: every registered repository's
 model fields, `main` against this branch). `renderer: false`: no rendered logic
 text of a current build moved; the rules of the 53 early captures would read in
 the minified idiom if their facts were re-derived.
