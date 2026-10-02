@@ -90,8 +90,9 @@ build read, and the evidence. The game gives a key and an end epoch only
 The shop history names each edition from it, as ruling 453. Chosen over
 deriving names from the key and the epoch.
 
-**540. Summer Break 2025 is read from `O2.38`**, the build that ran it (ruling
-450): its shop, live minigame with odds, cooler and oyster. 1.00 held only its
+**540. Summer Break 2025 is read from the old series**, the builds that ran it
+(ruling 450): `O2.40a`, the last of `O2.38` to `O2.41` published before its
+end, by ruling 450's rule. Its shop, live minigame with odds, cooler and oyster. 1.00 held only its
 Buried Treasure. Where the game holds a table the wiki's text is replaced;
 where it does not, the wiki's text stays word for word.
 

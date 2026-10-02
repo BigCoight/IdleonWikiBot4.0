@@ -28,6 +28,13 @@ def test_the_page_is_listed_once() -> None:
 def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
     found = events.editions()
     assert [f"{one['event']} {one['year']}" for one in found] == [
+        "Summer Break 2023",
+        "Falloween 2023",
+        "Anniversary 2024",
+        "Summer Break 2024",
+        "Giftmas 2024",
+        "Valenslimes Day 2025",
+        "Anniversary 2025",
         "Summer Break 2025",
         "Cropfall 2025",
         "Giftmas 2025",
@@ -79,15 +86,17 @@ def edition(extracted: Callable[..., Version], names: Source, key: str) -> dict[
     return events._edition(entry, built, names, events.currencies(), [])
 
 
-def test_summer_break_2025_buried_treasure_from_1_00(
-    extracted: Callable[..., Version], names: Source
-) -> None:
-    one = edition(extracted, names, "Summer Break 2025")
-    best = one["minigame"]["tiers"][0]
-    assert best["shown"] == "1.108%"
-    assert [item["id"] for item in best["items"]] == ["EquipmentNametag20"]
-    assert best["currencies"] == [{"slot": "310", "quantity": 15}, {"slot": "383", "quantity": 20}]
-    assert "shop" not in one and one["boxes"] == []
+def test_an_old_series_edition_names_its_key_and_its_own_build() -> None:
+    # The builds before the renumbering live in archive-old/, which no test
+    # reads; their editions are checked as entries, and drawn where extracted.
+    old = {
+        f"{one['event']} {one['year']}": (one["key"], one["build"])
+        for one in events.editions()
+        if one["build"].startswith("O")
+    }
+    assert old["Giftmas 2024"] == ("WintoOn", "O2.25")
+    assert old["Summer Break 2025"] == ("SummerFRlessgo", "O2.40a")
+    assert all(one.get("key") for one in events.editions())
 
 
 def test_cropfall_2025_from_1_02(extracted: Callable[..., Version], names: Source) -> None:
