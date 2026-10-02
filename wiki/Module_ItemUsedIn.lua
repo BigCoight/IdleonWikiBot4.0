@@ -38,6 +38,14 @@ local VIAL_TOTAL = (function()
     return last and string.format('%.0f', last.totalMaterial) or nil
 end)()
 
+-- A Salt Lick upgrade takes its item at every level, so its quantity is the
+-- upgrade's total cost, from `Module:SaltLick/data.json` by the game's text.
+local SALT_LICK = (function()
+    local by_text = {}
+    for _, one in ipairs(mw.loadJsonData('Module:SaltLick/data.json').upgrades) do by_text[one.text] = one end
+    return by_text
+end)()
+
 -- Each cauldron's page, and the colour its bubble pictures
 -- (<Colour>Bubble<number>.png) are named after, as `Module:Alchemy` draws them.
 local CAULDRON_PAGE = 'Alchemy/'
@@ -227,6 +235,8 @@ function p.render(frame)
                 icon = (COLOURS[cauldron] or 'Orange') .. 'Bubble' ..
                     string.format('%.0f', found.number)
             end
+        elseif row.Kind == 'SaltLick' then
+            label, icon = '[[Salt Lick]]', 'Salt Lick'
         elseif row.Kind == 'PostOffice' and reference ~= '' then
             -- A company links its section of the Post Office page, with the
             -- delivery box its orders fill.
@@ -253,6 +263,13 @@ function p.render(frame)
         local plain = shown:match('^.*: (.*)$') or shown
         local mine = extra[mw.ustring.lower(plain)]
         local amount = quantity(row.Quantity, row.Kind)
+        -- Cargo hands text back HTML-escaped (`Doesn&#039;t`).
+        local upgrade = row.Kind == 'SaltLick' and SALT_LICK[mw.text.decode(reference)]
+        local tip
+        if upgrade then
+            amount = string.format('%.0f', upgrade.totalCost)
+            tip = T.text(upgrade.text, { ['{'] = T.perLevel(upgrade.perLevel) })
+        end
         if row.Kind == 'Vial' and amount == UNCOUNTED and VIAL_TOTAL then
             amount = VIAL_TOTAL
         end
@@ -271,7 +288,7 @@ function p.render(frame)
         local group = placed[row.Kind] or MIDDLE
         if row.Kind == 'Recipe' then group = SMITHING end
         if row.Kind == 'Quest' then group = QUESTS end
-        add(group, shown, label, icon, amount, kind)
+        add(group, shown, label, icon, amount, kind, tip)
     end
 
     for _, stamp in ipairs(stamps) do

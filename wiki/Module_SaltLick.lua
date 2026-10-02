@@ -7,8 +7,6 @@
 --
 -- p.upgrades  every upgrade: its text, material, the cost of every level,
 --             its bonus a level and at the most, and its most levels
--- p.usedin    each upgrade's {{Usedin/datarow}}: its material and total cost,
---             which the items' Used In tables read
 
 local data = mw.loadJsonData('Module:SaltLick/data.json')
 local T = require('Module:GameTable')
@@ -36,15 +34,6 @@ function p.upgrades(frame)
         caption = frame.args.caption, rows = rows, columns = {
             { id = 'text', head = 'Description' }, { id = 'material', head = 'Material' },
             { id = 'cost', head = 'Total Cost' }, { id = 'bonus', head = 'Bonus' }, { id = 'max', head = 'Max Level' } } })
-end
-
-function p.usedin(frame)
-    local out = {}
-    for _, one in ipairs(data.upgrades) do
-        out[#out + 1] = frame:expandTemplate { title = 'Usedin/datarow', args = {
-            icon = 'Salt Lick', item = one.material, amount = string.format('%d', one.totalCost), type = 'Construction' } }
-    end
-    return table.concat(out, '\n')
 end
 
 return p
