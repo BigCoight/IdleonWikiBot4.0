@@ -105,6 +105,22 @@ The applied value reads `v`, not the rounded figure: at 100 purchases row 16 is
 `OptionsListAccount.toml` names slots 228, 229 and 467 to 471 "… podiums"; the
 code reads them as purchase counts.
 
+**The readers are complete, and row 19 has none** (1.22, audited):
+
+- `"KillroyBonuses"` occurs 19 times: the rule's own branch, the shop's 8
+  printed terms (one per bonus, 0 to 7), and the 10 readers above. No reader
+  asks for bonus 7.
+- No call of `RandomEvent` takes a key built at run time; no block is called
+  by a name held in data.
+- `[471]` occurs 4 times: the purchase's write and read (4,278,158 and
+  4,278,233) and the rule's two reads. Slots 228–230 and 467–470 are likewise
+  read only by the purchase, the shop's text and the rule.
+- No index is computed into 467–471: the nearest computed run,
+  `OptionsListAccount[455 + t]`, is Clamworks's 9 upgrades, slots 455–463.
+
+Outside this audit: code the bundle does not hold (the game's servers), and
+later builds.
+
 ## 2. The room upgrades
 
 Chosen after a run (`ActorEvents_481`, `_event_killroy`, 8,774,500): choice
