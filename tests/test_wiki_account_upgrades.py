@@ -56,7 +56,7 @@ def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable
 def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
     page = _page(weekly_battles.weekly_battles_data, extracted("1.22"))
     lazlo = page["bosses"][0]
-    assert (lazlo["name"], lazlo["requires"], lazlo["health"]) == ("Eclectic Lazlo", ["c", "d", "s"], 200)
+    assert (lazlo["name"], lazlo["requires"], lazlo["health"]) == ("Eclectic Lazlo", [2, 3, 18], 200)
     sections = [one["section"] for one in page["shop"]]
     assert (sections.count("UI"), sections.count("Items")) == (12, 9)
     assert {one["name"]: one["item"] for one in page["shop"]}["Pink Headband"] == "Pink Headband"

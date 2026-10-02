@@ -57,12 +57,18 @@ function p.actions(frame)
         columns = { { id = 'action', head = 'Action' } }, rows = rows })
 end
 
+-- {{WeeklyBoss/Req}}'s keys, by the task's place in the game's list from 0:
+-- a to w, then y and z. The template has no x; its keys name the Req Icon pictures.
+local REQUIREMENT_KEYS = 'abcdefghijklmnopqrstuvwyz'
+
 --- Every boss as its {{WeeklyBoss}} box, one tab each.
 function p.bosses(frame)
     local tabs = {}
     for _, one in ipairs(data.bosses) do
         local requires = {}
-        for _, letter in ipairs(one.requires) do requires[#requires + 1] = '{{WeeklyBoss/Req|' .. letter .. '}}' end
+        for _, at in ipairs(one.requires) do
+            requires[#requires + 1] = '{{WeeklyBoss/Req|' .. REQUIREMENT_KEYS:sub(at + 1, at + 1) .. '}}'
+        end
         tabs[#tabs + 1] = one.name .. '={{WeeklyBoss|name=' .. one.name .. '\n|requirements=' ..
             -- Plain figures: the box computes each difficulty's health from them.
             table.concat(requires) .. '\n|health=' .. string.format('%.10g', one.health) .. '\n|healthmulti=' ..

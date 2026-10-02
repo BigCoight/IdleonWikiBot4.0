@@ -5,8 +5,7 @@
 - **Actions** (`WeeklyBossActionRepo`): each action, in the game's order, with its
   type (ATTACK, BUFF, MISC) and text.
 - **Bosses** (`WeeklyBossRepo`): each boss's name, health, health growth and
-  the tasks it requires, as the letters the game's tasks are known by
-  (``a`` is task 0).
+  the tasks it requires, by their place in ``tasks`` (from 0).
 - **Shop** (`WeeklyBossShopRepo`): each purchase's section (UI or items), name,
   Trophy cost and the game's text; an item purchase names the item it hands
   out where it hands out one.
@@ -46,7 +45,7 @@ def weekly_battles_data(source: Source, version: str) -> DataPage:
         ],
         "bosses": [
             {"name": said(one.name), "health": one.health, "healthMulti": one.health_multiplier,
-             "requires": [chr(ord("a") + at) for at in one.task_indices]}
+             "requires": list(one.task_indices)}
             for one in source.repo(WeeklyBossRepo).as_list
         ],
         "shop": [
