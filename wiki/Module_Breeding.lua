@@ -204,12 +204,12 @@ function p.eggs(frame)
     for _, one in ipairs(data.eggs) do
         local named = (reader().get('eggs', one.rarity) or {}).egg or ('Rarity ' .. string.format('%d', one.rarity))
         rows[#rows + 1] = { key = one.rarity, cells = {
-            egg = '[[File:Egg_Rarity_' .. string.format('%d', one.rarity) .. '.png]] ' .. named,
+            rarity = '[[File:Egg_Rarity_' .. string.format('%d', one.rarity) .. '.png]] ' .. named,
             exp = string.format('%.2f', one.exp), power = times(one.power), nextPet = times(one.nextPet), rankUp = T.chance(one.rankUp),
         } }
     end
     return T.draw(frame, { name = 'eggs', notes = reader(), class = 'wikitable mw-collapsible', rows = rows,
-        columns = { { id = 'egg', head = 'Egg' }, { id = 'exp', head = 'Base Exp' }, { id = 'power', head = 'Mob Power Cap' },
+        columns = { { id = 'rarity', head = 'Egg' }, { id = 'exp', head = 'Base Exp' }, { id = 'power', head = 'Mob Power Cap' },
             { id = 'nextPet', head = 'Next Mob Chance' }, { id = 'rankUp', head = 'Chance To Rank Up' } } })
 end
 
