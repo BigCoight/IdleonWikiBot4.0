@@ -70,6 +70,13 @@ per level" and the rest) **are wrong**: every upgrade from row 11 diminishes as
    the sandbox beside the live page, then the article; every wiki-only fact
    carried word for word; rows 16 and 17 state the bug.
 
+## Already answered
+
+- **The Skull Shop's layout** (the maintainer, in W16's question round): drawn
+  as `Module:GameTable` cards, W13's board standard (decisions 501–502), all 20
+  offers, grouped by unlock tier. Recorded in W16's
+  `.claude/context/state/hand-written-tables-residue.md` (`4cbc1cc0`).
+
 ## Open questions
 
 1. **The applied value of rows 16 and 17**: one field per reader, or one
