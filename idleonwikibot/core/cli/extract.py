@@ -11,7 +11,11 @@ the *new* build's sections under the old build's name with nothing saying so --
 and this command is upstream of ``export`` and all four diffs.
 
 Resolving the label through the archive is what removes the case rather than
-refusing it: all 49 captures have their bundle, so naming one now gets one.
+refusing it: all 49 captures have their bundle, so naming one now gets one. The
+pak is the capture's own where the archive holds one, for the same reason: the
+installed pak names another build's assets. An old-series label, `O1.81` or
+`2021-04-02`, is read from `archive-old/` (the main checkout's, from a
+worktree) and its sections are written under this checkout's `--sections-root`.
 
 ``--facts-only`` rereads only the facts the game keeps in its code
 (``_customblocks.json``, :mod:`core.extract.facts_pass`) into a build's existing
@@ -26,10 +30,10 @@ import time
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
-from idleonwikibot.core.cli.resolve import add_version, bundle_for
+from idleonwikibot.core.cli.resolve import Resolution, add_version, bundle_for
 from idleonwikibot.core.extract.facts_pass import facts_pass
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.pak import PakError, load_pak
+from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, GameNotFound
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
@@ -87,10 +91,16 @@ def run(args: argparse.Namespace) -> int:
     # names `sprite-673-54.png`. Its absence costs those names, nothing else.
     pak = None
     pak_error = None
-    try:
-        pak = load_pak(path=args.pak)
-    except (PakError, GameNotFound) as error:
-        pak_error = error
+    archived = _archived_pak(resolved) if args.pak is None else None
+    if archived is not None:
+        pak = Pak(data=archived.read_bytes(), origin=str(archived))
+    else:
+        if args.pak is None and resolved.version is not None:
+            print(f"no pak archived for {label}; reading the installed one")
+        try:
+            pak = load_pak(path=args.pak)
+        except (PakError, GameNotFound) as error:
+            pak_error = error
 
     started = time.monotonic()
     report = extract_bundle(source, label, args.sections_root, pak=pak)
@@ -105,10 +115,21 @@ def run(args: argparse.Namespace) -> int:
     print(f"  extracted         : {report.extracted}")
     print(f"  empty (skipped)   : {report.empty}")
     print(f"  not data          : {report.failed}")
+    if pak is not None:
+        print(f"  pak               : {pak.origin}")
     if pak_error is not None:
         print(f"  assets            : not named ({pak_error})")
     print(f"  elapsed           : {elapsed:.1f}s")
     return 0
+
+
+def _archived_pak(resolved: Resolution) -> Path | None:
+    """The pak archived beside the capture `resolved` names, or None."""
+    found = resolved.version
+    if found is None or found.archive is None:
+        return None
+    path = found.archive.pak_path(found.entry.sha256)
+    return path if path.is_file() else None
 
 
 def _facts_only(source: BundleSource, destination: Path) -> int:

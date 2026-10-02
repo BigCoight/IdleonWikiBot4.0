@@ -21,7 +21,58 @@ directory stays pointed there all the way through.
 
 from __future__ import annotations
 
+import os
+from collections.abc import Mapping
 from pathlib import Path
+
+#: Names a directory to use as :data:`OLD_ARCHIVE_ROOT` instead of the main
+#: checkout's `archive-old/`.
+OLD_ARCHIVE_VAR = "IDLEON_OLD_ARCHIVE"
+
+
+def main_checkout(checkout: Path) -> Path:
+    """The main checkout that `checkout` belongs to: itself unless it is a worktree.
+
+    A worktree's ``.git`` is a file, ``gitdir: <main>/.git/worktrees/<name>``,
+    and that directory's ``commondir`` names the shared ``.git``, whose parent
+    is the main checkout. Read in plain Python: no subprocess, no git on the
+    path. A ``.git`` file with no ``commondir`` beside its target belongs to a
+    repository with its own git directory, which is then its own main checkout.
+
+    Raises:
+        ValueError: If ``.git`` is a file that does not say ``gitdir:``. Git
+            writes nothing else there, so the checkout is broken rather than
+            unusual, and guessing would point the shared archive somewhere wrong.
+    """
+    marker = checkout / ".git"
+    if not marker.is_file():
+        return checkout
+    text = marker.read_text(encoding="utf-8").strip()
+    prefix = "gitdir:"
+    if not text.startswith(prefix):
+        raise ValueError(f"{marker} is a file but does not name a gitdir: {text[:80]!r}")
+    gitdir = checkout / text.removeprefix(prefix).strip()
+    common = gitdir / "commondir"
+    if not common.is_file():
+        return checkout
+    return (gitdir / common.read_text(encoding="utf-8").strip()).resolve().parent
+
+
+def old_archive_root(
+    checkout: Path, environ: Mapping[str, str] = os.environ
+) -> Path:
+    """Where `archive-old/` is for code running in `checkout`.
+
+    :data:`OLD_ARCHIVE_VAR` when it is set; otherwise the main checkout's
+    `archive-old/`, the same directory from every worktree. Never one inside a
+    worktree: `archive-old/` is ignored, and removing a worktree deletes its
+    ignored files without asking.
+    """
+    named = environ.get(OLD_ARCHIVE_VAR)
+    if named:
+        return Path(named)
+    return main_checkout(checkout) / "archive-old"
+
 
 #: The `idleonwikibot` package itself. Anything shipped *as part of the code*
 #: hangs off this -- the jinja2 templates, and the model and repository files
@@ -63,10 +114,19 @@ RUN_LOG = GENERATED_ROOT / "runs.jsonl"
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"
 
+#: The main checkout. :data:`REPO_ROOT` itself, unless the code runs from a
+#: worktree.
+MAIN_CHECKOUT = main_checkout(REPO_ROOT)
+
 #: Builds published before the renumbering of 6 November 2025: the maintainer's
 #: local copy, gitignored and read by no test. An archive of its own, with its
 #: own index and label table beside it.
-OLD_ARCHIVE_ROOT = REPO_ROOT / "archive-old"
+#:
+#: The one root shared between checkouts: a worktree reads the main checkout's
+#: copy in place, and nothing links to it or copies it. Every other root here
+#: stays with its own checkout, so one branch's code never overwrites another's
+#: output.
+OLD_ARCHIVE_ROOT = old_archive_root(REPO_ROOT)
 
 #: What the game's server said, dated, and the host's ``firebase.js`` that
 #: reads it. A sibling of :data:`ARCHIVE_ROOT` and not a child: it is game

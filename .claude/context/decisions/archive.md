@@ -962,6 +962,43 @@ new ones.
 
 ---
 
+## archive-old/ read in place (Task 13)
+
+Unnumbered: other workers are live, and the architect numbers at merge.
+
+**`OLD_ARCHIVE_ROOT` is the main checkout's `archive-old/` from every checkout.**
+The main checkout is found from a worktree's `.git` file (`gitdir: ...`) and that
+directory's `commondir`, in plain Python. `IDLEON_OLD_ARCHIVE` overrides it,
+named like `IDLEON_STEAM_USER`. Every other root stays with its own checkout.
+No link and no copy: a junction followed by `git worktree remove --force`
+destroyed the archive once, and `git worktree remove` deletes ignored files
+without asking.
+
+**A label's shape says which archive holds it; neither falls back to the
+other.** *(The maintainer: "O will always map to archive-old"; dated labels
+too.)* `O1.81` and a date before the renumbering's day, `2021-04-02`, are looked
+up in `archive-old/` only; every other label in `archive/` only. A date on
+2025-11-06 itself goes to `archive/`: the label cannot say which side of 18:01
+the build fell. A scratch `--archive-root` has no old counterpart and is the
+only archive asked.
+
+**`extract` reads the capture's own pak where the archive holds one, for every
+label.** *(The maintainer chose this over old builds only.)* The installed pak
+names another build's assets. A capture with no pak (53 of `archive-old/`'s 167,
+every dated build from 2021-04-02 to 2023-01-30) reads the installed one, said
+on a line.
+
+**`sweep` refuses to run from a worktree except as `--dry-run`.** `--names-only`
+is refused: it rewrites `archive-old/versions.toml`. A dry run in a worktree with
+nothing to fetch skips the naming pass, which writes.
+
+**`export` of an old label is tolerant unless `--strict`.** The rule
+`export_all`'s `tolerant` already states: a build years older than the
+repositories records a repository that raises and writes the rest. Measured:
+strict, 2021-04-02 exported nothing, stopped by `TalentLibraryVipRepo`.
+
+---
+
 ## Closed, do not reopen
 
 **37 / 71. The 93 historical bundles in the 3.0 tree are not back-filled.**

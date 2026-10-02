@@ -8,6 +8,9 @@ run skips what the first already got.
 
 Naming happens once at the end, over the whole run -- see :mod:`store.sweep` for
 why a label cannot be decided one build at a time.
+
+A sweep writes `archive-old/`, which exists only in the main checkout, so it
+refuses to run from a worktree. ``--dry-run`` writes nothing and runs anywhere.
 """
 
 from __future__ import annotations
@@ -56,7 +59,7 @@ from idleonwikibot.core.store.sweep import (
     plan_renames,
 )
 from idleonwikibot.core.store.versions import VersionLabel, VersionTable
-from idleonwikibot.paths import OLD_ARCHIVE_ROOT
+from idleonwikibot.paths import OLD_ARCHIVE_ROOT, REPO_ROOT, main_checkout
 from idleonwikibot.repos.version import Version
 
 #: The hand-transcribed manifest list. SteamDB serves 403 to a fetch and a
@@ -140,7 +143,27 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     sweep.set_defaults(handler=run)
 
 
+def worktree_refusal(checkout: Path) -> str | None:
+    """Why a sweep that writes may not run from `checkout`, or None when it may.
+
+    A worktree is refused, naming the main checkout to run from: `archive-old/`
+    lives only there, and a copy filed inside a worktree is deleted, unasked,
+    when the worktree is removed.
+    """
+    main = main_checkout(checkout)
+    if main == checkout:
+        return None
+    return (
+        f"sweep writes archive-old/, which lives only in the main checkout, and "
+        f"this is the worktree at {checkout}.\n"
+        f"Run it from {main}. `--dry-run` writes nothing and runs here."
+    )
+
+
 def run(args: argparse.Namespace) -> int:
+    refusal = worktree_refusal(REPO_ROOT)
+    if refusal is not None and (args.names_only or not args.dry_run):
+        return fail(refusal)
     archive = Archive(
         args.archive_root,
         None if args.version_table is None else VersionTable(args.version_table),
@@ -162,6 +185,10 @@ def run(args: argparse.Namespace) -> int:
         wanted = wanted[: args.limit]
     if not wanted:
         print("Nothing to fetch: the archive already holds every manifest in range.")
+        if refusal is not None:
+            # A dry run in a worktree. Naming writes the label tables, the old
+            # archive's among them, so it is left to the main checkout.
+            return 0
         return _name_both(archive, old, args, gaps=0)
 
     print(f"{len(wanted)} manifest(s) in range, newest first.")
