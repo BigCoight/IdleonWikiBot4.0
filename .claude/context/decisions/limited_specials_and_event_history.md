@@ -263,3 +263,18 @@ Beach Oyster tables of Summer Break 2021, whose spawn count, monster and pearl
 the 2021 code ties in one branch the reader does not separate. Pictures still
 missing on pages this write did not change: Storage Chest, Funny 2hr Fishy,
 Funny 2hr Feather, Skeleton Key and 16 others on the 2025 and 2026 editions.
+
+**553. Fourteen event pictures uploaded (the maintainer's go, 2026-10-03).**
+With `wiki-files --version 1.22`, each checked by SHA-1 against the wiki
+first and named as the wiki names its items: Blonde Hairpiece, Native
+Headdress, Starry Hairpins, IdleOn 5th Anniversary Card, Skeleton Key, Sun
+Hat, Lovely Top Hat, Polkadot Beanie, Luckulyte Card, Potluck Card, Fudd Hat,
+and three nametags whose asset was named by hand (All That Glitters
+`EquipmentNametag41`, Singed `EquipmentNametag42`, Sweet Chocolate
+`EquipmentNametag32`). Not uploaded, the wiki holding the same picture under
+another name: Storage Chest (`More Storage.png`, pixel-equal to
+`EventShopBuy10`), Another Page (`Extra Page.png`, `EventShopBuy17`), Funny
+2hr Feather and Funny 2hr Fishy (`2 Hours Of Feathers.png`, `2 Hours Of
+Fish.png`, the same bytes). No game asset: the three edition banners
+(5th Anniversary Celebration, Valenslimes day 2026, Goldrush 2026). Summer
+Break 2026 has no missing picture after the purge.
