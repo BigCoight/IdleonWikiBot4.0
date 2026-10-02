@@ -242,7 +242,10 @@ function p.arenaWaves(frame)
         { raw = '!+0!!+50!!+100!!+150' },
     }
     for _, one in ipairs(data.arenaWaves) do
-        local cells = { wave = string.format('%d', one.wave), enemies = table.concat(one.enemies, ', ') }
+        -- Copied out first: table.concat sees no entries in a mw.loadJsonData list.
+        local names = {}
+        for _, name in ipairs(one.enemies) do names[#names + 1] = name end
+        local cells = { wave = string.format('%d', one.wave), enemies = table.concat(names, ', ') }
         for cycle, health in ipairs(one.health) do cells['hp' .. cycle] = T.amount(health) end
         rows[#rows + 1] = { key = one.wave, cells = cells }
     end
