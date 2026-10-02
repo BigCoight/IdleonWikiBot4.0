@@ -399,6 +399,13 @@ end
 -- of at least each of the chapter's thresholds. Read from the data itself,
 -- not from Cargo: a chapter is a heading over its bonuses, which a query
 -- does not group.
+-- How many entries a list holds: `#` on mw.loadJsonData's tables is 0.
+local function count(list)
+    local n = 0
+    for _ in ipairs(list or {}) do n = n + 1 end
+    return n
+end
+
 function p.chapters(frame)
     local chapters, order = {}, {}
     for _, row in ipairs(data.chapters) do
@@ -410,7 +417,7 @@ function p.chapters(frame)
     end
     local widest = 0
     for _, number in ipairs(order) do
-        widest = math.max(widest, #chapters[number][1].thresholds)
+        widest = math.max(widest, count(chapters[number][1].thresholds))
     end
     local out = {
         '{| class="wikitable mw-collapsible"',
@@ -428,13 +435,13 @@ function p.chapters(frame)
         for at, stack in ipairs(first.thresholds) do
             heads[#heads + 1] = (at == 1 and 'Stack of ' or '') .. pages(stack) .. '+'
         end
-        for _ = #first.thresholds + 1, widest do heads[#heads + 1] = '' end
+        for _ = count(first.thresholds) + 1, widest do heads[#heads + 1] = '' end
         out[#out + 1] = '|-'
         out[#out + 1] = '! ' .. table.concat(heads, ' !! ')
         for _, row in ipairs(rows) do
             local cells = { curved(row), pages(row.leastPages) }
             for _, chance in ipairs(row.readChances) do cells[#cells + 1] = T.chance(chance) end
-            for _ = #row.readChances + 1, widest do cells[#cells + 1] = '' end
+            for _ = count(row.readChances) + 1, widest do cells[#cells + 1] = '' end
             out[#out + 1] = '|-'
             out[#out + 1] = '| ' .. table.concat(cells, ' || ')
         end
