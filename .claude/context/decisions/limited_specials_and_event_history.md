@@ -278,3 +278,32 @@ another name: Storage Chest (`More Storage.png`, pixel-equal to
 Fish.png`, the same bytes). No game asset: the three edition banners
 (5th Anniversary Celebration, Valenslimes day 2026, Goldrush 2026). Summer
 Break 2026 has no missing picture after the purge.
+
+**554. A picture the wiki holds under another name is a file redirect (the
+maintainer, 2026-10-03).** Four were written: `File:Storage Chest.png` ->
+`More Storage.png`, `File:Another Page.png` -> `Extra Page.png` (the game
+renamed those shop slots; each picture is pixel-equal to `EventShopBuy10` and
+`EventShopBuy17`), `File:Funny 2hr Feather.png` -> `2 Hours Of Feathers.png`,
+`File:Funny 2hr Fishy.png` -> `2 Hours Of Fish.png` (the same bytes). Chosen
+over a name-to-picture table in `Module:Events`. The three edition banners
+(5th Anniversary Celebration, Valenslimes day 2026, Goldrush 2026) have no
+game asset and stay red (the maintainer's call).
+
+**555. A box that spawns and gives is three tables (the maintainer's go,
+2026-10-03).** The 2021 Beach Oyster rolls how many monsters spawn (1 to 3),
+which, once per monster, and a pearl, independently; its leaves are every
+combination. The roll reader states a spawning loop's count
+(`RollOutcome.spawn_count`); where every combination's chance is the product
+of its parts', the box is drawn as which monster, how many and the item, and
+otherwise refused. Re-read with and without the loop rule, the 19 edition
+builds differ in that box only. Written: `Module:Events` 99517 -> 99557
+(`part=drops|spawns|number` draws one table; every other page renders as
+before), `Module:Events/data.json` 99518 -> 99558 (Summer Break 2021 only),
+`Events/Summer Break/2021` 99519 -> 99559, its three tables under their own
+headings. Published where the game and the page differed (ruling 537): Mr
+Blueberry 37% and Plasti Doug 63% (wiki 38/62); 1, 2 or 3 monsters at 63.6%,
+26.3%, 10.1% (wiki 64/26/10); Black, Shiny, Stained, Aqua Pearl at 5.05%,
+24.2%, 40.4%, 30.3% (wiki 6/24/40/30). All 19 pages purged, no error.
+Before the data was rebuilt, twelve edition builds' code facts were
+re-extracted (they predated the box rules); the published data was unchanged
+by it.

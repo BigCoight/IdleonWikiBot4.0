@@ -35,10 +35,14 @@ renderer: false
   monster's HP and EXP formulas, repeats as times x amount, and dead branches
   dropped. `EventBoxOutcome` gains `rare` and `spawned`, read from the box's
   own branch (`core/extract/event_boxes.py`).
+- **A box that spawns and gives** is drawn as three tables (which monster, how
+  many, the item) where its rolls are independent, and refused otherwise. The
+  roll reader states how many monsters a spawning loop makes
+  (`RollOutcome.spawn_count`). `Module:Events` takes `part=drops|spawns|number`.
 - On the wiki (each with the maintainer's go): `Gem Shop/Limited Specials`,
   `Module:LimitedSpecials` and its data, nine pictures, `Module:Events` and
   its data (19 editions), and twelve edition pages. Revisions are in
-  `context/decisions/limited_specials_and_event_history.md` (541 to 552).
+  `context/decisions/limited_specials_and_event_history.md` (541 to 555).
 
 `format: true`: the export gains `Misc/LimitedSpecialsHistoryRepo`,
 `EventShopEdition` gains `edition`, and `EventBoxOutcome` gains `rare` and `spawned` (compared: every registered repository's
