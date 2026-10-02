@@ -594,3 +594,21 @@ known = """The bundle ships rank icons `Dung_Rank0` to `Dung_Rank90`, with 72 to
 same picture as 71. The name plate draws `min(75, rank)`, and `RANDOlist[24]`,
 which the name plate checks a rank against, lists 0 to 60."""
 underived = "no table of ranks or their requirements ships in the bundle, and the three limits disagree"
+
+[[question]]
+about = "SkullShopDesc[19], RandomEvent(\"KillroyBonuses\", 7), OptionsListAccount[471]"
+ask = "Does anything use the Skull Shop's last offer, \"Permanently boosts something...\", yet?"
+known = """Buying it adds 1 to `OptionsListAccount[471]`, and `RandomEvent("KillroyBonuses", 7)`
+turns the count into `1 + L/(200+L)*2`, which the shop prints. In 1.22's code nothing else
+asks for bonus 7 or reads slot 471: not by a literal, a computed index, a loop over the
+whole list (those only replace a missing value with 0), or a name built at run time."""
+underived = "only code the client ships can be searched; a server-side use, or one planned, is not in it"
+
+[[question]]
+about = "RandomEvent(\"KillroyBonuses\", 4 and 5), AllMasterclassDropz, ResearchEXPmulti, SpelunkingExpMulti"
+ask = "Are the Skull Shop's Masterclass-drops and World 7 EXP offers meant to apply as the multiplier the shop shows?"
+known = """Bonuses 4 and 5 return `1 + L/(200+L)*1.3` and `1 + L/(150+L)*.8`, and the shop prints them as
+multipliers (1.44x at 100 purchases). `AllMasterclassDropz` and `ResearchEXPmulti` multiply by
+`1 + v/100` and `SpelunkingExpMulti` adds `v` to a percentage sum, so 1.44x applies as x1.0143.
+Bonuses 0, 1 and 2 are read as `Math.max(1, v)`."""
+underived = "the code is unambiguous; whether the shop's figure or the readers' is the intended one is a question of intent"

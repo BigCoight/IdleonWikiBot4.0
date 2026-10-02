@@ -48,15 +48,8 @@ Office orders, card packs, flags, forge, Worship, and the boss lines
   (W1, W2, W6, W11, W13, W14, W15) for place names written as plain text.
   `T.area` in `Module:GameTable` is the helper W6 used for Research and Coral
   Reef.
-- **`Events/Shop` drawn from every event's shop, past and present.** The page is
-  45 typed rows. The maintainer asked that the shop's history be kept and only
-  appended to when a patch brings a new event, rather than reading every old
-  build each time. The history is **Task 10, Part 4**: every item any event's
-  shop has sold, with its events and builds, filled once from the archived
-  builds and extended by `update`, reached through a repository. It builds on
-  `EventShopUpgradeRepo` (`NinjaInfo[39]`) and `EventShopLineupRepo` (each
-  build's lineup from code). It is built: `EventShopHistoryRepo`, one row per
-  upgrade with every edition that sold it (8 editions, 88 sales, 56 upgrades).
+- **`Events/Shop` moved to W20** (2026-10-02), which fills it from both archives
+  with the years each item was active.
 - **Tables written as HTML tags**, which the first inventory did not read: the
   card pack pages (`CardPackRepo`), Guild Giftbox (Task 10's giftbox rolls), and
   the rest the regenerated catalogue lists. Cooking's Unlocking Recipes is

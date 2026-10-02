@@ -505,7 +505,10 @@ class TestCorroboration:
     def test_the_agreement_is_recorded_on_the_entry(self) -> None:
         recorded = save_indexes()
         reached = [e for e in recorded.values() if e.corroborated_by]
-        assert len(reached) == 117
+        # 110: seven transcribed Killroy names ("... podiums") were wrong, and
+        # those slots are now named from the shop's own write, which is the
+        # entry's source rather than a corroboration of it.
+        assert len(reached) == 110
         assert all(e.corroborated_by == "write" for e in reached)
         assert all(e.write_evidence.strip() for e in reached)
 

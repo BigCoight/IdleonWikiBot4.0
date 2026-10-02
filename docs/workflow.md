@@ -144,7 +144,7 @@ prints its plan and sends nothing without `--upload`.
 | --- | --- | --- |
 | Entity pages -- one per repository | `wiki --version 1.22` | `wiki-upload --tree repo --upload` |
 | The changelog, one page per repository | `wiki-changes 1.21 1.22` | `wiki-upload --tree changes --upload` |
-| Data pages (`Module:*/data.json`) | -- | `wiki-data --upload` |
+| Data pages (`Module:*/data.json`) | -- | `wiki-update --upload` |
 
 Pictures go up with `wiki-files`. What the bot may write and what it leaves to
 the wiki's editors is in [publishing-to-the-wiki.md](publishing-to-the-wiki.md).

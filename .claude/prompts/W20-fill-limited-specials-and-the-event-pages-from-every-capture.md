@@ -9,11 +9,11 @@
 | **Size** | **L** |
 | **Status** | **Ready.** The per-capture inventory is the first stop, with the brief's four questions. |
 
-**Why this model.** Opus: 53 archived builds read for two subjects whose data the game may hold only per build, laid against editor-owned pages, with history repositories in Task 10 Part 4's shape.
+**Why this model.** Opus: 220 captures across `archive` and `archive-old` read for three subjects whose data the game may hold only per build, laid against editor-owned pages, with history repositories in Task 10 Part 4's shape.
 
 **Why this effort.** `high`: a long-horizon task across every capture, where each period or edition must be proved from the build it ran in.
 
-**Where it runs.** The worker branches from `main`, reads the archive from the main checkout (`archive/`, `archive/index.json`), the guide, the brief, W3's decisions and Task 10's brief.
+**Where it runs.** The worker branches from `main`, reads both archives from the main checkout (`archive/`, `archive-old/` and their `index.json`), the guide, the brief, W3's decisions and Task 10's brief.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -73,9 +73,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      counts.
    - **Part 1 is read-only and a stop**: for every capture, what it holds
      of the Gem Shop's limited offers and of each event, laid against
-     `Gem Shop/Limited Specials` and the `Events/` pages, with the brief's
-     questions, before any code. Read the archive from the main checkout;
-     a worktree has none.
+     `Gem Shop/Limited Specials`, the `Events/` pages and `Events/Shop`,
+     with the brief's questions, before any code. **Fill all of it**, from
+     both `archive/` and `archive-old/`, read from the main checkout; a
+     worktree has neither.
    - **The history data** follows Task 10 Part 4: filled once from the
      archive, appended by `update`, never re-read from scratch.
    - **Pages with the maintainer's go**: every wiki-only fact carried word

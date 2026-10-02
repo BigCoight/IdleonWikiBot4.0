@@ -1,0 +1,55 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Killroy tables need that the game does not state. [[Module:Killroy]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to show your own text in. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>Shop</code>: row = the offer's number in the game's list, from 0 (the picture <code>Killroy Skull Shop N.png</code> is offer N − 1); columns <code>link</code> (where its picture links) and <code>note</code> (a line under the offer). Row <code>tier 1</code>, <code>tier 2</code> or <code>tier 3</code>: column <code>header</code>, the heading over that row of offers.
+* <code>Readers</code>: row = a function of the game that uses a bonus, as the card names it (<code>Summoning.AllMasterclassDropz</code>); column <code>name</code>, what the card calls it.
+* <code>Rooms</code>: row = the upgrade's save slot (106 to 111); columns <code>name</code> (shown instead of the bot's name) and <code>note</code> (a line under its effect).
+* <code>Prime</code>: row <code>caption</code> or <code>head</code>; column <code>text</code>.
+
+A line that matches no row, or a call missing its closing <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|Shop|tier 1|header=Unlocked at the beginning}}
+{{TableNote|Shop|tier 2|header=After unlocking Killroy Prime from [[The Rift]] you will have access to these 5 additional upgrades}}
+{{TableNote|Shop|tier 3|header=Reach the [[Worlds#Plastic Basin|Plastic Basin]] map in [[Shimmerfin Deep]], then speak to Billroy and speak to Killroy to unlock these 5 additional upgrades}}
+{{TableNote|Shop|0|link=Time Candies}}
+{{TableNote|Shop|1|link=Black Pearl}}
+{{TableNote|Shop|2|link=Holy Pearl}}
+{{TableNote|Shop|4|link=Dungeon Loot Dice}}
+{{TableNote|Shop|5|link=Arcade|note='''(caps at 500 balls per week)'''}}
+{{TableNote|Shop|6|link=Talent Book Library}}
+{{TableNote|Shop|7|link=Construction#Refinery}}
+{{TableNote|Shop|8|link=Pet Egg}}
+{{TableNote|Shop|9|link=Cooking Ladle}}
+{{TableNote|Shop|11|link=Sailing}}
+{{TableNote|Shop|12|link=Gaming}}
+{{TableNote|Shop|13|link=Farming}}
+{{TableNote|Shop|14|link=Sneaking}}
+{{TableNote|Shop|15|link=The Gallery|note=(using a decay formula, similar to [[File:YellowBubble33.png|28px]][[Alchemy/Kazam_Cauldron|Codfrey Rulz Ok]], caps at +10%)}}
+{{TableNote|Shop|18|link=Coral Reef}}
+{{TableNote|Readers|Summoning.AllMasterclassDropz|name=Masterclass drops}}
+{{TableNote|Readers|ResearchStuff.ResearchEXPmulti|name=Research EXP}}
+{{TableNote|Readers|Spelunk.SpelunkingExpMulti|name=Spelunking EXP}}
+{{TableNote|Readers|Gallery.PodiumsOwned_Lv2|name=Lv2 podiums}}
+{{TableNote|Rooms|106|name=+1 Second Timer|note=Increases your maximum time in room. Base time is 100 seconds.}}
+{{TableNote|Rooms|107|name=+ Talent Drops|note=Increases the chance for Talent Point drop, depends on how many Talent Point drops already got}}
+{{TableNote|Rooms|108|name=+1% Bonus Skulls|note=Increases the chance of dropping skulls by mobs'''(Caps at lvl 900)'''}}
+{{TableNote|Rooms|109|name=Faster Respawn|note=Increases the chance to spawn more mobs everytime a [[Killroy%27s_Slaughterhouse#Mob Spawn|killroy Mob]] spawns.}}
+{{TableNote|Rooms|110|name=Dungeon Drops|note=Mobs can drop [[Dungeon Credits]] now}}
+{{TableNote|Rooms|111|name=Pearl Drops|note=Mobs can drop [[Consumables#Character_Consumables|Pearls]] now}}
+{{TableNote|Prime|caption|text=Damage Multiplier For Total Kills}}
+{{TableNote|Prime|head|text=Only Unique Amount Of First Million Total Kills Are Shown}}
+|}
