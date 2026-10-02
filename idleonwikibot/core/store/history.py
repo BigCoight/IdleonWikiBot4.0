@@ -35,6 +35,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.extract.early_output import normalise
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS
@@ -102,7 +103,10 @@ def values_of_sections(directory: Path) -> dict[str, Any]:
 def values_of_bundle(data: bytes) -> dict[str, Any]:
     """Each subject's value for a build, read from its ``N.js`` parsed once."""
     tree = parse(data)
-    facts, _refused = read_facts(tree, data, (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES))
+    code = normalise(data)
+    facts, _refused = read_facts(
+        tree if code is data else parse(code), code, (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES)
+    )
     extractor = Extractor(tree)
     sections = {
         extractor.section_name(one): one

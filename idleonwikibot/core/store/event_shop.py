@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.extract.early_output import normalise
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS
@@ -97,7 +98,10 @@ def edition_of_bundle(data: bytes) -> dict[str, Any] | None:
     extracting the build whole.
     """
     tree = parse(data)
-    records, _refused = read_facts(tree, data, (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES))
+    code = normalise(data)
+    records, _refused = read_facts(
+        tree if code is data else parse(code), code, (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES)
+    )
     extractor = Extractor(tree)
     ninja: Any = next(
         (

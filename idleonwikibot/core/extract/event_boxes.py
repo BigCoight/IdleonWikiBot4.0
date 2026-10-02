@@ -139,6 +139,11 @@ def _boxes(prototype: Node, source: bytes) -> list[tuple[str, str, str]]:
         if not strings_equal_to(dispatch["slot"], INVENTORY_ORDER):
             # A test of something else -- the item's type -- names no box.
             continue
+        named = dispatch["box"].parent
+        if named is None or source[named.end_byte : dispatch["slot"].start_byte].strip() != b"==":
+            # `"Quest49"!=…&&(…)` is "not this box, try the next": the
+            # branch it guards opens another one.
+            continue
         then = dispatch["then"]
         triggers = matches(
             then,
