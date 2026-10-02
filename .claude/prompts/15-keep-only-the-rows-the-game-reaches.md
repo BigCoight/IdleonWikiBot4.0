@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Waits on Task 11's merge.** Take a worktree. |
+| **Status** | **Ready.** Task 11 is merged. Take a worktree. |
 
 **Why this model.** Deciding which rows the game reaches means reading each table's readers: loop bounds, remaps, fixed indices and skip conditions across ~180 repositories. A wrong reading drops real data and still looks plausible.
 

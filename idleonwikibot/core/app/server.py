@@ -34,7 +34,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from idleonwikibot import paths
-from idleonwikibot.core.app import build_status, commands, runner, views
+from idleonwikibot.core.app import build_status, commands, handlers_view, runner, views
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
@@ -92,10 +92,17 @@ class ArchiveServer(ThreadingHTTPServer):
     """A `ThreadingHTTPServer` carrying the one thing every route needs."""
 
     def __init__(
-        self, address: tuple[str, int], handler: type[BaseHTTPRequestHandler], archive: Archive
+        self,
+        address: tuple[str, int],
+        handler: type[BaseHTTPRequestHandler],
+        archive: Archive,
+        exported_root: Path = paths.EXPORTED_ROOT,
     ) -> None:
         super().__init__(address, handler)
         self.archive = archive
+        #: Where the handler page reads from: handlers are re-derived from the
+        #: archived bundle, not archived themselves.
+        self.exported_root = exported_root
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -142,6 +149,8 @@ class Handler(BaseHTTPRequestHandler):
             self._changelog(archive, query.get("old"), query.get("new"))
         elif parts[0] == "rules" and len(parts) == 1:
             self._rules_page(archive, query.get("version"))
+        elif parts[0] == "handlers" and len(parts) == 1:
+            self._handlers_page(archive, query.get("version"))
         elif parts[0] == "review" and len(parts) == 1:
             self._review_page(archive, query.get("version"))
         elif parts[0] == "data" and len(parts) == 1:
@@ -153,6 +162,8 @@ class Handler(BaseHTTPRequestHandler):
             )
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "rules":
             self._api_rules(archive, parts[2])
+        elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "handlers":
+            self._api_handlers(archive, unquote(parts[2]))
         elif parts[0] == "api" and len(parts) == 4 and parts[1] == "data" and parts[3] == "links":
             self._api_data_links(archive, parts[2])
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "data":
@@ -253,6 +264,20 @@ class Handler(BaseHTTPRequestHandler):
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
+    def _handlers_page(self, archive: Archive, version: str | None) -> None:
+        """The rule browser's page over the handlers that read the game's tables."""
+        exported = self.server.exported_root
+        body = _html(
+            "rules.html",
+            kind="handlers",
+            nav_section="/handlers",
+            label=handlers_view.handler_label(archive, exported, version) or "",
+            versions=handlers_view.handler_versions(archive, exported),
+            key=views.colour_key(),
+            marks=False,
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
     def _data_page(
         self,
         archive: Archive,
@@ -285,6 +310,19 @@ class Handler(BaseHTTPRequestHandler):
     def _api_rules(self, archive: Archive, label: str) -> None:
         context = views.rule_browser_context(archive, label)
         payload = {"detailed": context.detailed, "rules": [asdict(r) for r in context.rules]}
+        self._send(HTTPStatus.OK, "application/json", _json(payload))
+
+    def _api_handlers(self, archive: Archive, label: str) -> None:
+        """One capture's handlers, or none where they were never written.
+
+        None is an answer and not a 404: the page says which command writes
+        them, which is what a reader asking needs.
+        """
+        try:
+            rows = handlers_view.handler_views(archive, self.server.exported_root, label)
+        except FileNotFoundError:
+            rows = []
+        payload = {"detailed": True, "rules": [asdict(one) for one in rows]}
         self._send(HTTPStatus.OK, "application/json", _json(payload))
 
     def _api_data(self, archive: Archive, label: str) -> None:

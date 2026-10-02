@@ -1034,3 +1034,71 @@ kill in each document.
 **`_customBlock_GiveItem` is the case the table cannot express.** It is defined
 twice, once returning a value (13,649 characters) and once not (610). Returning
 a value is a property of a definition and not of a name.
+
+## The handlers that read the game's tables, beside the rules (Task 11, 2026-09-30)
+
+Decision 257 stands for the rule corpus. These decide how the code outside it is
+rendered. Unnumbered: other workers were live when they were taken. Measured on
+1.22.
+
+**The set is every body that reads `CustomLists` and is not a rule: `_event_*`,
+`_customEvent_*`, a `_customBlock_*` that returns nothing, and `init`.** 467
+bodies: 297, 93, 25 and 52. `init` is in because the Lab's Chip Repository
+rotation is in `scripts.ActorEvents_548.init` and in no handler, and 62 table
+columns are read only in an `init`. No `update` or `draw` body reads
+`CustomLists`. Rendering all 1,463 non-returning bodies was declined: the other
+996 read no table, and the set is chosen for what it answers.
+
+**A body is named by its behaviour class: `ActorEvents_548.init`,
+`ActorEvents_1._event_KILL`.** A handler's own name repeats -- 702 names over
+1,463 bodies -- and the class resolves every one (A117: 1,391 of 1,391). The
+`scripts.` prefix carries nothing and is dropped.
+
+**Handlers stand beside the rules, never in their record set.** They have their
+own records (`logic/_handlers.json`), pages (`logic/handlers/`) and app page
+(`/handlers`), built on the rule browser's template. `_rules.json`, the rule
+browser, the logic diff and the checks do not see them, so no consumer has to
+filter to keep decision 257.
+
+**How statements render:**
+
+- **Statements folded into a condition unfold.** `if (A && (s1, s2, B)) body`
+  is `if A:` / `s1` / `s2` / `if B: body`. Exact because the compiler emits
+  that shape only where the `if` has no `else`: 132 on the handlers, none with
+  one.
+- **An assignment used as a value is lifted where it always runs first, and
+  parenthesised everywhere else.** `if (108 + (s = e++) <= 109 or ...)` becomes
+  `s = e`, `e += 1`, `if (108 + s <= 109 or ...)`. Where it does not always run
+  -- the right side of `and`/`or`, an arm of a conditional -- it keeps its
+  parentheses: `(s = e)`. No line shows an assignment without them.
+- **A function passed to a call is a block under that call.**
+  `runLater(700, function(e){...}, this.actor)` is `runLater(700, this.actor):`
+  with the body indented beneath. The call keeps the game's name, and one form
+  covers `runLater`, `runPeriodically` and the tween listeners alike. A closure
+  alias of `this` is `this`.
+- **A drawing handler's context is `graphics`.** `e.drawString(...)` is
+  `graphics.drawString(...)`; a bare `drawString` would leave `alpha = 0.5`
+  saying nothing. A write through the engine alias, `e.gameAttributes.X = v`,
+  is `save.X = v`.
+- **A guard that tests an assignment of a number literal folds away.**
+  `null == (r = _ = e = 0) && (r = 0)` is `r = _ = e = 0`: the value is never
+  null, so the guard never fires. `_` keeps `temp`, the name the rule gives the
+  compiler's scratch register everywhere else it appears.
+
+**A column read through a field is findable by that column.** Each handler
+carries a list of the `Section[column]` pairs it reads, following an alias set
+in straight-line code: `this._DummyList = CustomLists.TaskShopDesc[shop][t]`
+then `this._DummyList[5]` lists `TaskShopDesc[5]`. The text keeps
+`this._DummyList[5]`, because the field outlives the line and other code reads
+it; substituting would misstate the code.
+
+**The sharing and substitution passes do not cross an effect.** The
+simplifier was written for expressions, and on statement code it moved
+`this._DN2 = floor(1000 * getRandom())` above the `makeRandom` that seeds it,
+printed `len - 10 * (1 - d)` as `(len - 10) * (1 - d)` by substituting a
+shared name into text, and split `this._DN5 = i = t++` into two steps. These
+are bugs on either corpus and are fixed for both.
+
+**The changelog does not compare handlers.** How many changed between 1.21 and
+1.22 is measured and reported; comparing them is the maintainer's separate
+decision.

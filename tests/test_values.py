@@ -118,6 +118,61 @@ class TestWhatItDeclinesToName:
         assert "= 0, floor" not in simplify(text)
 
 
+class TestAValueIsNamedOnlyWhereItIsAWholeOperand:
+    def test_a_value_is_not_named_inside_a_tighter_operator(self) -> None:
+        # `RoyalG.OutpostROGbon`: `1 + X` is spelled at the front of
+        # `1 + X * 10`, where `X` belongs to the `*`. Naming it there printed
+        # `(1 + X) * 10` -- `value * 10` with `1 + ` inside the name.
+        x = "max(1, save.RoyalG[4] - 6) / (40 + max(1, save.RoyalG[4] - 6))"
+        text = (
+            f"if save.T == 0:\n    return 1 + {x} * 10\n"
+            f"elif save.T == 1:\n    return 1 + {x} * 2\n"
+            f"return 1 + {x}"
+        )
+        simplified = simplify(text)
+        assert "value = 1 + " not in simplified
+        assert "return 1 + " in simplified
+
+    def test_a_value_is_not_named_after_an_operator_of_its_own_strength(self) -> None:
+        # `z - x + y` is `(z - x) + y`, and `x + y` is not an operand of it.
+        first = "save.P = save.Z - save.LongName[0] + save.OtherLongName[1]"
+        text = (
+            f"{first}\n"
+            "save.Q = 2 * (save.LongName[0] + save.OtherLongName[1])\n"
+            "save.R = 3 * (save.LongName[0] + save.OtherLongName[1])\n"
+            "return 4 * (save.LongName[0] + save.OtherLongName[1])"
+        )
+        assert first in simplify(text).split("\n")
+
+
+class TestAValueThatActsIsNotNamed:
+    def test_an_assignment_is_not_a_value(self) -> None:
+        # The Lab's chip rotation: the whole line `this._DN2 = floor(...)` was
+        # named, moved above the `makeRandom` that seeds it, and each of its
+        # lines left as a bare `value`.
+        text = (
+            "FirebaseStorage.makeRandom(round(this._DN1))\n"
+            "this._DN2 = floor(1000 * FirebaseStorage.getRandom())\n"
+            "FirebaseStorage.makeRandom(round(this._DN1 + 500))\n"
+            "this._DN2 = floor(1000 * FirebaseStorage.getRandom())\n"
+            "FirebaseStorage.makeRandom(round(this._DN1 + 1000))\n"
+            "this._DN2 = floor(1000 * FirebaseStorage.getRandom())"
+        )
+        assert simplify(text) == text
+
+    def test_a_call_is_not_shared_across_a_call_made_for_its_effect(self) -> None:
+        # `makeRandom` changes what the next call reads, and nothing in the
+        # text says which calls it reaches.
+        value = "Breeding('PetUpgBONUS', '0', 6, 0) / 100 + save.LongName[0] * 2"
+        text = (
+            f"save.P = {value}\n"
+            "doSomething(1)\n"
+            f"save.Q = {value}\n"
+            f"return {value}"
+        )
+        assert "_value" not in simplify(text)
+
+
 def test_the_name_goes_under_the_write_even_past_a_block() -> None:
     # `CauldronStats.LiquidCap` sets `cache.DNSM.CauldStatDNh20` below two
     # `if`s and reads it in every branch after that. Stopping the search at the

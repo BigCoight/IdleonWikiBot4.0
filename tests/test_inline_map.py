@@ -61,9 +61,12 @@ class TestAValueNeverGoesIntoATarget:
     def test_an_inlined_name_keeps_its_letter_on_the_left(self) -> None:
         # In expression position the assignment is not dead -- its value is what
         # the expression evaluates to -- so it stays, and the target keeps its
-        # letter instead of having the value substituted into it.
+        # letter instead of having the value substituted into it. It runs before
+        # anything else the `return` reads, so it is its own statement ahead of
+        # it (Task 11); the expectation was `return s = t.getX() ...`, a line
+        # that read as a comparison chain.
         rendered = rewrite("return (s = t.getX()) + s;")
-        assert rendered.startswith("return s = t.getX()")
+        assert rendered.startswith("s = t.getX()\nreturn ")
         assert "t.getX() = " not in rendered
 
     def test_a_dead_assignment_goes_in_statement_position(self) -> None:
