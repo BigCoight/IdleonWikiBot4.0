@@ -56,12 +56,19 @@ record and its repository, `EventShopHistoryRepo` reading both archives, a
 code fact for the wheel's odds as angle slices, and the box reader extended to
 the older code shape. Chosen over the Master Architect building them.
 
-**536. The history is kept in each capture's folder**, as Part 4 keeps
-`event_shop.json`: a `limited_specials.json` per capture in `archive/` and
-`archive-old/`, written once and never overwritten, by an `archive
-limited-specials` fill run once from the main checkout with the maintainer's
-go, and by `archive capture` for every new build. Chosen over one committed
-history file.
+**536. The history is kept in `generated/exported/history/`, committed.**
+One file per subject (`limited_specials.json`, `event_shop.json`), one record
+per capture of both archives in build order -- label, `sha256`, manifest,
+publication, value -- every capture included, an empty value for one that sold
+nothing. `archive history` fills what a file lacks, reading each bundle once for
+every subject; `archive capture` adds the build it files. The history
+repositories read these files and the build itself, never an archive.
+`archive-old/` is never committed, so this folder is the only copy git holds of
+what the old series sold. Chosen, after the first answer (records in each
+capture's folder) was withdrawn for that reason, over the repositories'
+exported rows (an `update` could not extend a period from them) and over a copy
+in each capture folder as well. `event_shop.json` per capture folder, Task 10's,
+is still written and no longer read.
 
 **537. Where a capture and a page disagree, the capture's value is published**
 and the change is listed in the report, as ruling 459. On `Events/Shop`, 23 of

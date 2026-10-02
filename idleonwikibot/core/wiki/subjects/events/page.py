@@ -158,11 +158,10 @@ def _minigame(
         (one for one in edition.repo(EventMinigamePrizeRepo).as_list if one.live),
         key=lambda one: one.tier,
     )
-    if not tiers or any(one.chance_shown is None for one in tiers):
+    if not tiers or any(one.chance_shown is None and one.chance is None for one in tiers):
         raise EditionRefused(f"{key}: no live minigame with its odds in {edition.version.version}")
     out: list[dict[str, Any]] = []
     for one in tiers:
-        assert one.chance_shown is not None
         unknown = sorted(set(one.account_slots) - set(shown))
         if unknown:
             raise EditionRefused(f"{key} tier {one.tier}: account slots {unknown} have no currency")
@@ -170,7 +169,7 @@ def _minigame(
         out.append(
             {
                 "tier": one.tier + 1,
-                "chance": float(Decimal(one.chance_shown.strip().rstrip("%")) / 100),
+                "chance": _chance(one.chance_shown, one.chance),
                 "shown": one.chance_shown,
                 "ribbons": list(one.ribbons),
                 "currencies": [
@@ -213,6 +212,19 @@ def _shop(key: str, edition: Source) -> list[dict[str, Any]]:
             }
         )
     return out
+
+
+def _chance(shown: str | None, chance: float | None) -> float:
+    """The chance the screen shows, as a fraction; the computed one where it shows none.
+
+    The wheel before the selector shows no odds, and its tiers carry the share of
+    the turn their slices cover.
+    """
+    if shown is not None:
+        return float(Decimal(shown.strip().rstrip("%")) / 100)
+    if chance is None:
+        raise EditionRefused("a tier with neither odds shown nor a chance")
+    return float(chance)
 
 
 def _number(value: object) -> int | float:

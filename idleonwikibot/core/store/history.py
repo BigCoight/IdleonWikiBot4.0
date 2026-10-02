@@ -1,0 +1,231 @@
+"""What each build held of the game's time-limited content, kept in git across every build.
+
+Some of what the game sells lasts one build: the gem shop's Limited Specials, the
+event shop's lineup. The next build writes over the same slots, so **a past
+lineup is known only from a build that sold it**, and a history of them has to be
+kept rather than re-derived from the newest build.
+
+The history lives in ``exported/history/``, **one file per subject**, committed
+beside ``exported/latest/``:
+
+- ``limited_specials.json`` -- the Limited Specials panel's slots
+  (:mod:`core.store.limited_specials`);
+- ``event_shop.json`` -- the event shop's edition (:mod:`core.store.event_shop`).
+
+Each file is ``{"builds": [...]}``, **one record per capture, oldest build
+first**, every capture included: one that sold nothing records an empty value
+rather than being left out, so the history says where a lineup stopped. A record
+carries the capture's label, its bundle's `sha256`, the Steam manifest it came
+from and when that was published (:mod:`core.store.published`), so the history
+stands without either archive's register.
+
+**A record is written once and never re-derived.** :func:`fill` adds the captures
+a history lacks, reading each capture's archived bundle once for every subject,
+and inserts each in build order; ``archive capture`` adds the build it files.
+Both archives are read: `archive-old/` is never committed, so this folder is the
+only copy of its history that git holds.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable, Iterable
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
+from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS
+from idleonwikibot.core.extract.facts import read_facts
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.sections import Extractor
+from idleonwikibot.core.store import event_shop, limited_specials
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.entry import VersionEntry
+from idleonwikibot.core.store.published import published
+
+#: The folder under ``exported/``.
+FOLDER = "history"
+
+#: Each subject: its file, and the key its value is filed under in a record.
+LIMITED_SPECIALS = ("limited_specials.json", "lineup")
+EVENT_SHOP = ("event_shop.json", "edition")
+SUBJECTS = (LIMITED_SPECIALS, EVENT_SHOP)
+
+#: The sections a record is read from, by subject.
+_SECTIONS = (limited_specials.SECTION, event_shop.UPGRADES_SECTION)
+
+
+def folder(exported_root: Path) -> Path:
+    """Where the history files are, under an ``exported/`` tree."""
+    return exported_root / FOLDER
+
+
+def read(path: Path) -> list[dict[str, Any]]:
+    """Every record in one history file, oldest build first; empty if there is none."""
+    if not path.is_file():
+        return []
+    return list(json.loads(path.read_text(encoding="utf-8"))["builds"])
+
+
+def write(path: Path, records: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps({"builds": records}, indent=1, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
+def record(entry: VersionEntry, key: str, value: Any) -> dict[str, Any]:
+    """One capture's record: who it is, when it was published, and its value."""
+    when = published(entry)
+    return {
+        "build": entry.label,
+        "sha256": entry.sha256,
+        "manifest": entry.manifest,
+        "published": when.strftime("%Y-%m-%dT%H:%M:%SZ") if when else None,
+        key: value,
+    }
+
+
+def values_of_sections(directory: Path) -> dict[str, Any]:
+    """Each subject's value for a build extracted into ``directory``, by file."""
+    return {
+        LIMITED_SPECIALS[0]: limited_specials.lineup_of_sections(directory) or [],
+        EVENT_SHOP[0]: event_shop.edition_of_sections(directory),
+    }
+
+
+def values_of_bundle(data: bytes) -> dict[str, Any]:
+    """Each subject's value for a build, read from its ``N.js`` parsed once."""
+    tree = parse(data)
+    facts, _refused = read_facts(tree, data, (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES))
+    extractor = Extractor(tree)
+    sections = {
+        extractor.section_name(one): one
+        for one in extractor.candidates()
+        if extractor.section_name(one) in _SECTIONS
+    }
+    mtx = (
+        extractor.evaluate(sections[limited_specials.SECTION])
+        if limited_specials.SECTION in sections
+        else []
+    )
+    ninja = (
+        extractor.evaluate(sections[event_shop.UPGRADES_SECTION])
+        if event_shop.UPGRADES_SECTION in sections
+        else []
+    )
+    return {
+        LIMITED_SPECIALS[0]: limited_specials.lineup(mtx) or [],
+        EVENT_SHOP[0]: event_shop.edition(dict(facts), ninja),
+    }
+
+
+def add(root: Path, entry: VersionEntry, values: dict[str, Any]) -> list[str]:
+    """File one capture's values at the end of each history that lacks it.
+
+    For ``archive capture``, whose build is ordinarily the newest. A build filed
+    out of order -- a recovered old one -- lands at the end until :func:`fill`
+    next rewrites the histories in build order. A history that already holds the
+    capture keeps its record.
+
+    Returns:
+        The files that gained a record.
+    """
+    added = []
+    for name, key in SUBJECTS:
+        path = root / name
+        records = read(path)
+        if any(one["sha256"] == entry.sha256 for one in records):
+            continue
+        write(path, [*records, record(entry, key, values[name])])
+        added.append(name)
+    return added
+
+
+@dataclass(frozen=True, slots=True)
+class Filled:
+    """What :func:`fill` did for one capture."""
+
+    label: str
+    #: ``written``, ``kept`` (every history had it), ``no bundle``, or
+    #: ``failed:`` and why.
+    outcome: str
+
+
+def _read_bundle(job: tuple[str, str]) -> dict[str, Any] | str:
+    root, sha256 = job
+    try:
+        return values_of_bundle(Archive(Path(root)).read_bundle(sha256))
+    except (ExtractionError, ValueError, TypeError, KeyError, IndexError) as error:
+        return f"failed: {type(error).__name__}: {error}"
+
+
+def fill(
+    root: Path,
+    archives: Iterable[Archive],
+    workers: int = 1,
+    each: Callable[[Filled], None] | None = None,
+) -> list[Filled]:
+    """Add every capture the histories lack, read from its archived bundle.
+
+    ``archives`` are given oldest first; their captures are taken in that order,
+    each archive in its own build order, and every history is rewritten in it.
+    A record already held is kept as it is. A bundle takes fifteen seconds or
+    more to read, so ``workers`` reads that many at once and ``each`` is told of
+    every capture as it is done.
+
+    Returns:
+        One line per capture, oldest build first.
+    """
+    histories = {name: read(root / name) for name, _key in SUBJECTS}
+    held = {
+        name: {one["sha256"]: one for one in records}
+        for name, records in histories.items()
+    }
+    order: list[tuple[Archive, VersionEntry]] = [
+        (archive, entry) for archive in archives for entry in archive.in_build_order()
+    ]
+    todo = [
+        (archive, entry)
+        for archive, entry in order
+        if any(entry.sha256 not in held[name] for name in held)
+        and archive.has_bundle(entry.sha256)
+    ]
+    jobs = [(str(archive.root), entry.sha256) for archive, entry in todo]
+    done: dict[str, Filled] = {}
+    with ProcessPoolExecutor(max_workers=max(1, workers)) as pool:
+        for (_archive, entry), values in zip(
+            todo, pool.map(_read_bundle, jobs), strict=True
+        ):
+            if isinstance(values, str):
+                done[entry.sha256] = Filled(entry.label, values)
+            else:
+                for name, key in SUBJECTS:
+                    held[name].setdefault(entry.sha256, record(entry, key, values[name]))
+                done[entry.sha256] = Filled(entry.label, "written")
+            if each is not None:
+                each(done[entry.sha256])
+    for name, _key in SUBJECTS:
+        ranked = [
+            held[name][entry.sha256] for _a, entry in order if entry.sha256 in held[name]
+        ]
+        known = {entry.sha256 for _a, entry in order}
+        # A record of a capture neither archive lists stays, after the rest.
+        ranked += [one for one in histories[name] if one["sha256"] not in known]
+        write(root / name, ranked)
+    out = []
+    for archive, entry in order:
+        if entry.sha256 in done:
+            out.append(done[entry.sha256])
+        elif not archive.has_bundle(entry.sha256) and any(
+            entry.sha256 not in held[n] for n in held
+        ):
+            out.append(Filled(entry.label, "no bundle"))
+        else:
+            out.append(Filled(entry.label, "kept"))
+    return out
