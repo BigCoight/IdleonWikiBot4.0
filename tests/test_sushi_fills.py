@@ -1,0 +1,100 @@
+"""What the Sushi Station's screens fill their marks with, and the curves read from them.
+
+The Bonus screen fills a sushi's knowledge label from the game's own rule, and
+the Upgrades screen fills each upgrade's ``$`` row by row. Both are read from
+the code and run, never restated; these tests pin what that gives on 1.22.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.sushi_upgrade_fills import _read
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import sushi_station
+from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
+from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
+
+ROW = 'a.engine.getGameAttribute("CustomLists").h.Research[32][Math.round(c.asNumber(this._GenINFO[145])+i)]'
+
+#: The screen's shape, cut down: the description, a listed test, a single-row
+#: test, and the end of the fills.
+SCREEN = (
+    f'this._DT1=""+h.string(a.engine.getGameAttribute("CustomLists").h.SushiUPG[0|c.asNumber({ROW})][5]),'
+    'this._DT1=y.replace(this._DT1,"{","1"),'
+    f'D.contains("2 3".split(" "),{ROW})&&(this._DT1=y.replace(this._DT1,"$",""+Math.round(100*(1+'
+    f'c.asNumber(a.engine.getGameAttribute("Sushi")[2][0|c.asNumber({ROW})])/100))/100)),'
+    f'6==c.asNumber({ROW})&&(this._DT1=y.replace(this._DT1,"$",""+Math.round(m._customBlock_SushiStuff("MaxCookTier",0,0)+1))),'
+    "this._DL1=[]"
+)
+
+
+class TestTheScreensFills:
+    def test_every_filled_row_is_read_with_its_own_number(self) -> None:
+        dollar = _read(SCREEN)["dollar"]
+        assert list(dollar) == ["2", "3", "6"]
+        # The row expression is written as the row's number, so a repository can
+        # run it without knowing where on the screen the upgrade is listed.
+        assert 'Sushi")[2][0|c.asNumber(3)]' in dollar["3"]
+        assert dollar["6"] == '""+Math.round(m._customBlock_SushiStuff("MaxCookTier",0,0)+1)'
+
+    def test_a_screen_not_in_the_shape_is_refused(self) -> None:
+        with pytest.raises(FactNotFound):
+            _read(SCREEN.replace("[5]", "[6]"))
+
+
+class TestTheCurveFit:
+    def test_a_rounded_multiplier_is_one_plus_a_hundredth_per_level(self) -> None:
+        found = fit_level_curve(lambda level: round(100 * (1 + level / 100)) / 100)
+        assert found == LevelCurve(kind="add", base=1, per=0.01)
+
+    def test_a_value_that_does_not_move_is_a_constant(self) -> None:
+        assert fit_level_curve(lambda level: 1.5) == LevelCurve(kind="constant", base=1.5)
+
+    def test_the_games_discount_is_read_through_its_rounding(self) -> None:
+        found = fit_level_curve(lambda level: round(1e4 * (1 - 1 / (1 + 2 * level / 100))) / 100)
+        assert found == LevelCurve(kind="cheaper", per=2)
+
+    def test_a_value_on_no_curve_is_refused(self) -> None:
+        # A square is neither linear nor the discount: no notation is guessed.
+        assert fit_level_curve(lambda level: float(level * level)) is None
+
+
+class TestOnTheLatestBuild:
+    """Pinned to 1.22."""
+
+    @pytest.fixture
+    def source(self, extracted: Callable[[str], Version]) -> Source:
+        return Source.for_version(extracted("1.22"))
+
+    def test_a_sushis_bonus_per_level_grows_with_its_tier(self, source: Source) -> None:
+        bonus = {int(one.index): one for one in source.repo(SushiKnowledgeBonusRepo).as_list}
+        assert len(bonus) == 64
+        # Fish Eggs, base 20, tier 1; Live Squid, base 10, tier 20: 10 * (1 + 19/30).
+        assert bonus[0].per_level == 20
+        assert bonus[19].per_level == pytest.approx(10 * (1 + 19 / 30))
+        assert all(one.perfected_per_level == 2 * one.per_level for one in bonus.values())
+
+    def test_each_upgrades_dollar_is_what_the_screen_computes(self, source: Source) -> None:
+        fills = {int(one.row): one.curve for one in source.repo(SushiUpgradeFillsRepo).as_list}
+        assert fills[2] == LevelCurve(kind="add", base=1, per=0.01)
+        assert fills[6] == LevelCurve(kind="add", base=1, per=1)
+        assert fills[36] == LevelCurve(kind="cheaper", per=1)
+        assert fills[14] == LevelCurve(kind="constant", base=1.5)
+        # Fuel figures, sparks and sushi found are the station's own state.
+        assert {row for row, curve in fills.items() if curve is None} == {1, 8, 25, 28, 29}
+
+    def test_the_data_page_carries_each_fill(self, source: Source) -> None:
+        upgrades = {row["row"]: row for row in sushi_station.sushi_upgrade_rows(source)}
+        assert upgrades[36]["dollarCurve"] == {"kind": "cheaper", "per": 1}
+        assert upgrades[14]["dollarValue"] == 1.5
+        assert upgrades[8]["dollarReadsSave"] is True
+        assert "dollarCurve" not in upgrades[41]
+        sushi = sushi_station.sushi_rows(source)
+        assert sushi[0]["knowledgeCurve"] == {"kind": "add", "per": 20}
+        assert {row["perfectedTimes"] for row in sushi} == {2}

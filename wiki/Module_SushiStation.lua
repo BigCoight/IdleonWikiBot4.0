@@ -7,10 +7,16 @@
 -- p.store     emits one SushiStore per sushi and one SushiUpgradeStore per
 --             station upgrade. Data:Sushi Station calls this, and that is
 --             what fills the Sushi and SushiUpgrades Cargo tables.
--- p.sushi     draws every sushi by tier.
--- p.upgrades  draws the station's upgrades in the order the game lists them.
+-- p.sushi     draws every sushi by tier, from the data.
+-- p.upgrades  draws the station's upgrades in the order the game lists them,
+--             from the data.
+--
+-- The tables read the data directly and fill each mark through
+-- Module:PerLevel from the curve the bot publishes; the Cargo tables stay for
+-- whatever queries them.
 
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 local data = mw.loadJsonData('Module:SushiStation/data.json')
 local p = {}
 
@@ -61,16 +67,40 @@ function p.store(frame)
 end
 
 -- The game's text as a page shows it. `@` is the game's line break: a run of
--- them is one break, and one at either end is dropped. Every other mark stands
--- for a number the game fills from a save, and is shown as X.
-local function said(text)
+-- them is one break, and one at either end is dropped. A mark in `fill` is
+-- written as given; every other mark stands for a number the game fills from
+-- a save, and is shown as X.
+local function said(text, fill)
+    fill = fill or {}
     local out = tostring(text or '')
     out = (out:gsub('%s*@[%s@]*', '@'))
     out = (out:gsub('^@', ''))
     out = (out:gsub('@$', ''))
     out = (out:gsub('@', '<br>'))
-    out = (out:gsub('[{}%$%^~]', 'X'))
+    out = (out:gsub('[{}%$%^~]', function(mark) return fill[mark] or 'X' end))
     return out
+end
+
+-- The game's text without the lines that only report the station's own state
+-- at `$` ("Your current rate is $", a line that is nothing but `$`): the wiki
+-- has no save to fill them from. A `$` inside a sentence that states the bonus
+-- stays, and is shown as X.
+local function withoutReadouts(text)
+    local kept = {}
+    for line in mw.text.gsplit(tostring(text or ''), '@', true) do
+        local trimmed = mw.text.trim(line)
+        if not (trimmed == '$' or trimmed:find('^Your current .*%$$')) then kept[#kept + 1] = line end
+    end
+    return table.concat(kept, '@')
+end
+
+-- The marks a curve fills: `{` its value, `}` one plus it in hundredths. The
+-- Bonus screen also writes the value at `^`, in its small notation.
+local function marks(curve, small)
+    if not curve then return {} end
+    local fill = { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') }
+    if small then fill['^'] = fill['{'] end
+    return fill
 end
 
 -- Every amount is drawn as {{Numdisplay}} draws it: the game's own notation,
@@ -83,49 +113,58 @@ local function amount(text)
 end
 
 local function named(row)
-    return row.Name ~= nil and tostring(row.Name) ~= ''
+    return row.name ~= nil and tostring(row.name) ~= ''
 end
 
--- Every sushi, by tier.
+-- Every sushi, by tier. A knowledge bonus is per knowledge level; a perfected
+-- sushi gives a multiple of it, said once under the table where every sushi
+-- shares it.
 function p.sushi(frame)
-    local ok, rows = pcall(mw.ext.cargo.query, 'Sushi',
-        'Tier,Name,UnlockBonus,Knowledge,KnowledgeBase',
-        { orderBy = 'Tier', limit = '500' })
-    if not ok or not rows or #rows == 0 then return '' end
-
-    local drawn = {}
-    for _, row in ipairs(rows) do
-        if named(row) then
-            drawn[#drawn + 1] = { key = tostring(row.Name), cells = {
-                tier = tostring(row.Tier),
-                image = '[[File:Sushi Station Sushi ' .. tostring(row.Tier) .. '.png|link=]]',
-                name = "'''" .. tostring(row.Name) .. "'''",
-                bonus = said(row.UnlockBonus), knowledge = said(row.Knowledge), base = amount(row.KnowledgeBase),
+    local drawn, times = {}, {}
+    for _, one in ipairs(data.sushi) do
+        if named(one) then
+            drawn[#drawn + 1] = { key = tostring(one.name), cells = {
+                tier = tostring(one.tier),
+                image = '[[File:Sushi Station Sushi ' .. tostring(one.tier) .. '.png|link=]]',
+                name = "'''" .. tostring(one.name) .. "'''",
+                bonus = said(one.unlockBonus), knowledge = said(one.knowledge, marks(one.knowledgeCurve, true)),
+                base = amount(one.knowledgeBase),
             } }
+            if one.perfectedTimes then times[tostring(one.perfectedTimes)] = true end
         end
     end
-    return T.draw(frame, { name = 'sushi', rows = drawn, columns = {
+    local out = T.draw(frame, { name = 'sushi', rows = drawn, columns = {
         { id = 'tier', head = 'Tier' }, { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
         { id = 'bonus', head = 'Bonus' }, { id = 'knowledge', head = 'Knowledge Bonus' },
         { id = 'base', head = 'Base Value / Level' } } })
+    local shared = next(times)
+    if shared and next(times, shared) == nil then
+        out = out .. "\n''A Knowledge Bonus is per knowledge level, and " .. shared ..
+            "× that once the sushi is perfected.''"
+    end
+    return out
 end
 
 -- The station's upgrades, in the order the game lists them.
 function p.upgrades(frame)
-    local ok, rows = pcall(mw.ext.cargo.query, 'SushiUpgrades',
-        'Ordering,RowIndex,Name,Description,ResearchLevel,BonusPerLevel,' ..
-            'MaxLevel,CostExponent,FirstCost,CostToMax',
-        { orderBy = 'Ordering', limit = '500' })
-    if not ok or not rows or #rows == 0 then return '' end
-
     local drawn = {}
-    for _, row in ipairs(rows) do
-        if named(row) then
-            drawn[#drawn + 1] = { key = tostring(row.Name), cells = {
-                image = '[[File:SushiUpg' .. tostring(row.RowIndex) .. '.png|link=]]',
-                research = amount(row.ResearchLevel), name = "'''" .. tostring(row.Name) .. "'''",
-                bonus = said(row.Description), perLevel = amount(row.BonusPerLevel), max = amount(row.MaxLevel),
-                first = amount(row.FirstCost), mult = amount(row.CostExponent), toMax = amount(row.CostToMax),
+    for _, one in ipairs(data.upgrades) do
+        if named(one) then
+            -- `$` is a curve of the upgrade's level, a constant (the station's
+            -- multipliers on it read a save), or the station's own state.
+            local fill, text = marks(one.curve), one.description
+            if one.dollarCurve then
+                fill['$'] = PerLevel.text(one.dollarCurve)
+            elseif one.dollarValue then
+                fill['$'] = string.format('%.10g', one.dollarValue)
+            elseif one.dollarReadsSave then
+                text = withoutReadouts(text)
+            end
+            drawn[#drawn + 1] = { key = tostring(one.name), cells = {
+                image = '[[File:SushiUpg' .. tostring(one.row) .. '.png|link=]]',
+                research = amount(one.researchLevel), name = "'''" .. tostring(one.name) .. "'''",
+                bonus = said(text, fill), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
+                first = amount(one.firstCost), mult = amount(one.costExponent), toMax = amount(one.costToMax),
             } }
         end
     end

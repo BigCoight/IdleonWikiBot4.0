@@ -117,7 +117,8 @@ class TestWhereATableReadPoints:
             "ResearchPostyNoteRepo",
             "ResearchShapeRepo",
             "RoyalStatueRepo",
-            "SushiRepo",
+            "SushiKnowledgeBonusRepo",
+        "SushiRepo",
             "SushiStationUpgradeRepo",
             "TextMarkReadoutRepo",
         ]

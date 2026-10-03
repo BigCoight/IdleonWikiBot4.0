@@ -102,6 +102,7 @@ from idleonwikibot.core.extract.spelunking_auto_mode import SPELUNKING_AUTO_MODE
 from idleonwikibot.core.extract.sticker_depot import STICKER_DEPOT
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
+from idleonwikibot.core.extract.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
 from idleonwikibot.core.extract.table_rules import TABLE_RULES
 from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
@@ -170,6 +171,7 @@ FACTS: tuple[Fact, ...] = (
     KILLROY_ROOM,
     LORE_PAGE_READ,
     *TABLE_RULES,
+    SUSHI_UPGRADE_FILLS,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,
