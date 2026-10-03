@@ -76,10 +76,6 @@
   "title": "Data:Equinox Notes"
  },
  {
-  "file": "Data_Event_Shop_Notes.wiki",
-  "title": "Data:Event Shop Notes"
- },
- {
   "file": "Data_Farming_Notes.wiki",
   "title": "Data:Farming Notes"
  },
@@ -410,10 +406,6 @@
  {
   "file": "Module_Equinox.lua",
   "title": "Module:Equinox"
- },
- {
-  "file": "Module_EventShop.lua",
-  "title": "Module:EventShop"
  },
  {
   "file": "Module_Farming.lua",
