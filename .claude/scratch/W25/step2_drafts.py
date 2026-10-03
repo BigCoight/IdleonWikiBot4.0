@@ -233,8 +233,9 @@ def lua_replace(text: str) -> str:
 
     ParserFunctions caps #replace at 1,000 characters, and a field's markup is
     long: Cookin Roadkill's four marks passed it. Lua has no cap; plain=true
-    keeps a formula's % literal. A named argument is trimmed, so a mark's
-    trailing space stays in the text after the field.
+    keeps a formula's % literal. A named argument is trimmed, so a space the
+    old replacement added after the field is kept as &nbsp; (the statues' "@Base
+    Health" has none of its own).
     """
     out, at = "", 0
     while (start := text.find("{{#replace:", at)) >= 0:
@@ -244,7 +245,7 @@ def lua_replace(text: str) -> str:
         if len(args) == 3 and "{{GameCalculator" in args[2]:
             source, mark, field = args
             call = ("{{#invoke:String|replace|source=" + source + "|pattern=" + mark.rstrip(" ")
-                    + "|replace=" + field.removesuffix("&nbsp;") + "|plain=true}}")
+                    + "|replace=" + field + "|plain=true}}")
         out, at = out + text[at:start] + call, end
     return out + text[at:]
 
