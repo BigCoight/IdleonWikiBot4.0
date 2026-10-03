@@ -1294,5 +1294,9 @@
  {
   "file": "Template_GameTable_styles.css",
   "title": "Template:GameTable/styles.css"
+ },
+ {
+  "file": "Module_PerLevel.lua",
+  "title": "Module:PerLevel"
  }
 ]

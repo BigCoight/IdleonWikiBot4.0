@@ -236,9 +236,136 @@ def figure(value: float) -> str:
 def per_level(value: float, base: float = 0) -> str:
     """A game mark filled per level: ``{10 per level}``, or ``{50 + 10 per level}``
     over a base. The notation every generated table uses."""
+    return curve_text(curve("add", per=value, base=base))
+
+
+#: The shapes a per-level fill takes, and the fields each needs. ``Module:PerLevel``
+#: writes the same shapes from the same fields, and the wiki's Calculator gadget
+#: computes a value from them, so a shape is added in all three places or none.
+CURVES: dict[str, tuple[str, ...]] = {
+    "add": ("per",),
+    "addDecay": ("per",),
+    "decay": ("x1", "x2"),
+    "decayMulti": ("x1", "x2"),
+    "double": ("per", "every"),
+    "ceil": ("every",),
+}
+
+#: The game's ``addDECAY`` is ``per`` a level up to this level, and slows after it.
+ADD_DECAY_KNEE = 50_000
+
+
+def curve(
+    kind: str,
+    *,
+    per: float | None = None,
+    base: float = 0,
+    x1: float | None = None,
+    x2: float | None = None,
+    every: float | None = None,
+    offset: float = 0,
+    counter: str = "level",
+) -> dict[str, Any]:
+    """A per-level fill as data: the curve a table publishes in place of its text.
+
+    A data page carries this and never the notation, so the module that draws
+    it and the gadget that computes a level's value read the same fields.
+    ``counter`` names what the value grows with where it is not the level
+    (``tier``, ``rarity``); ``offset`` is added to the counter before it is
+    used (``ceil`` only). Fields left at their defaults are left out.
+
+    **Which mark a fill stands for is not part of the curve.** The game fills
+    ``{``, ``}`` and ``$`` of one row from one curve (an Exotic Market bonus
+    shows the bonus, ``1 + bonus/100`` and the bonus rounded up), so the form
+    is chosen where the fill is written: :func:`curve_text`'s ``form``.
+
+    Raises:
+        ValueError: The kind is not one of :data:`CURVES`, or a field it needs
+            is missing. A fill with a missing coefficient would draw a number
+            the game does not have.
+    """
+    given = {"per": per, "x1": x1, "x2": x2, "every": every}
+    if kind not in CURVES:
+        raise ValueError(f"no per-level curve {kind!r}; the shapes are {sorted(CURVES)}")
+    missing = [name for name in CURVES[kind] if given[name] is None]
+    if missing:
+        raise ValueError(f"a {kind!r} curve needs {', '.join(missing)}")
+    out: dict[str, Any] = {"kind": kind}
+    out.update({name: whole(float(value)) for name, value in given.items() if value is not None})
     if base:
-        return "{" + f"{figure(base)} + {figure(value)} per level" + "}"
-    return "{" + f"{figure(value)} per level" + "}"
+        out["base"] = whole(float(base))
+    if offset:
+        out["offset"] = whole(float(offset))
+    if counter != "level":
+        out["counter"] = counter
+    return out
+
+
+def notation_figure(value: float) -> str:
+    """A number as a per-level fill writes it.
+
+    Up to ten significant figures, so an exact coefficient (``0.0125``,
+    ``1500``) is written in full; a value with more than six is a repeating
+    fraction of the game's arithmetic (``16.3333...`` from ``10 * (1 + 19/30)``)
+    and is cut to four, never below its whole digits.
+    """
+    text = f"{float(value):.10g}"
+    mantissa = text.split("e")[0].lstrip("-").replace(".", "").lstrip("0")
+    if len(mantissa) <= 6:
+        return text
+    whole_digits = len(str(int(abs(value)))) if abs(value) >= 1 else 0
+    return f"{float(value):.{max(4, whole_digits)}g}"
+
+
+#: The forms a fill takes from its curve: the value (the game's ``{``), the
+#: multiplier ``1 + value / 100`` (its ``}``), and the value rounded up.
+FORMS = ("value", "multi", "up")
+
+
+def _expression(one: dict[str, Any], scale: float = 1) -> str:
+    """The curve's value as an expression, its coefficients times ``scale``."""
+    n, kind = notation_figure, one["kind"]
+    counter = one.get("counter", "level")
+    if kind in ("add", "addDecay"):
+        per, base = one["per"] * scale, one.get("base", 0) * scale
+        return f"{n(base)} + {n(per)} per {counter}" if base else f"{n(per)} per {counter}"
+    if kind in ("decay", "decayMulti"):
+        return f"{n(one['x1'] * scale)} × {counter} ÷ ({n(one['x2'])} + {counter})"
+    if kind == "double":
+        return f"{n(one['per'] * scale)} × {counter} × 2^⌊{counter} ÷ {n(one['every'])}⌋"
+    if kind == "ceil":
+        offset = one.get("offset", 0)
+        inner = f"({counter} + {n(offset)})" if offset else counter
+        steps = f"⌈{inner} ÷ {n(one['every'])}⌉"
+        per = one.get("per", 1) * scale
+        return steps if per == 1 else f"{n(per)} × {steps}"
+    raise ValueError(f"no per-level curve {kind!r}; the shapes are {sorted(CURVES)}")
+
+
+def curve_text(one: dict[str, Any], form: str = "value") -> str:
+    """The notation of a curve from :func:`curve`, as ``Module:PerLevel`` writes it.
+
+    ``form`` is the mark the fill stands for (:data:`FORMS`):
+
+    - ``value``: ``{20 per level}``, ``{25 + 2.5 per level}``,
+      ``{40 × level ÷ (70 + level)}``, ``{N × level × 2^⌊level ÷ 50⌋}``,
+      ``{⌈level ÷ 4⌉}``. A ``decayMulti`` curve is a multiplier already:
+      ``{1 + 2.4 × level ÷ (70 + level)}x``.
+    - ``multi``: ``{1 + 0.1633 per level}x``, the value in hundredths over 1.
+    - ``up``: ``{⌈5 × level ÷ (1000 + level)⌉}``, the value rounded up.
+
+    Raises:
+        ValueError: The kind is not one of :data:`CURVES`, or the form not
+            one of :data:`FORMS`.
+    """
+    if form not in FORMS:
+        raise ValueError(f"no fill form {form!r}; the forms are {FORMS}")
+    if one["kind"] == "decayMulti" or form == "multi":
+        scale = 1 if one["kind"] == "decayMulti" else 0.01
+        return "{1 + " + _expression(one, scale) + "}x"
+    if form == "up":
+        return "{⌈" + _expression(one) + "⌉}"
+    return "{" + _expression(one) + "}"
 
 
 def without_phrases(text: str, phrases: tuple[str, ...]) -> str:
