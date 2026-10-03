@@ -18,9 +18,6 @@ local STAMP = {
     { 'text', 'UpgradeText' },
 }
 
--- A trap box's tier times are seconds here and minutes in the template.
-local SECONDS_PER_MINUTE = 60
-
 local function one_row(table_name, fields, internal)
     local got = mw.ext.cargo.query(table_name, fields,
         { where = 'Item="' .. internal .. '"', limit = '1' })
@@ -62,39 +59,9 @@ local function stamp(internal)
     return table.concat(out)
 end
 
+-- A trap's table: every box type it can choose, from Module:Trapping.
 local function traps(internal)
-    local rows = mw.ext.cargo.query('TrapBoxTiers', 'Time,QtyX,ExpX,ShinyX',
-        {
-            where = 'Item="' .. internal .. '"',
-            orderBy = 'Ordering',
-            limit = '100',
-        })
-    if #rows == 0 then return nil end
-    local out = {
-        '{| class="wikitable mw-collapsible sortable" id="Trap Efficiency"',
-        '|+Trap Data',
-        '!Time',
-        '!Qty Multi',
-        '!XP Multi',
-        '!Shiny Multi',
-        '!Qty Eff',
-        '!XP Eff',
-        '!Shiny Eff',
-        '|-',
-    }
-    for _, row in ipairs(rows) do
-        local minutes = (tonumber(row.Time) or 0) / SECONDS_PER_MINUTE
-        local shiny = tonumber(row.ShinyX) or 0
-        -- `shiny` is left off where it is zero, as the hand-written rows leave
-        -- it off: `{{ItemTrapRow}}` draws the cell only when it is given, and a
-        -- `0x` in a multiplier column reads as a trap that gives nothing.
-        out[#out + 1] = '{{ItemTrapRow|minutes=' .. string.format('%g', minutes) ..
-            '|qty=' .. (row.QtyX or '1') ..
-            '|xp=' .. (row.ExpX or '1') ..
-            (shiny ~= 0 and ('|shiny=' .. row.ShinyX) or '') .. '}}'
-    end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    return require('Module:Trapping').forItem(internal)
 end
 
 function p.render(frame)
