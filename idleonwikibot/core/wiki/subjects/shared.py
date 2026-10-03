@@ -318,6 +318,21 @@ def notation_figure(value: float) -> str:
     return f"{float(value):.{max(4, whole_digits)}g}"
 
 
+def fitted_curve(found: Any) -> dict[str, Any] | None:
+    """A curve from a fit of the game's own expression (``models.common.level_curve``).
+
+    None for a constant, which a page writes as its number rather than as a
+    curve, and for no fit.
+    """
+    if found is None or found.kind == "constant":
+        return None
+    if found.kind == "ceil":
+        return curve("ceil", per=found.per, every=found.every)
+    if found.kind == "cheaper":
+        return curve("cheaper", per=found.per)
+    return curve("add", per=found.per, base=found.base)
+
+
 def scaling_curve(func: str, x1: float, x2: float) -> dict[str, Any] | None:
     """A curve from one of the game's scalings (a function name and two numbers).
 

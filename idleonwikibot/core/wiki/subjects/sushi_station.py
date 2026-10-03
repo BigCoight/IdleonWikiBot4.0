@@ -13,6 +13,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     NOTICE,
     DataPage,
     curve,
+    fitted_curve,
     geometric,
     name_key,
     price,
@@ -203,9 +204,7 @@ def _dollar(fill: SushiUpgradeFill | None) -> dict[str, Any]:
         return {"dollarReadsSave": True}
     if found.kind == "constant":
         return {"dollarValue": whole(found.base)}
-    if found.kind == "cheaper":
-        return {"dollarCurve": curve("cheaper", per=found.per)}
-    return {"dollarCurve": curve("add", per=found.per, base=found.base)}
+    return {"dollarCurve": fitted_curve(found)}
 
 
 def sushi_station_data(source: Source, version: str) -> DataPage:

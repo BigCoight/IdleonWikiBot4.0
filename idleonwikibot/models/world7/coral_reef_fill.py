@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.types import Count, Numeric
 
 
@@ -23,6 +24,9 @@ class CoralReefFill(Model):
     #: The screen's expression, as the bundle writes it.
     expression: str
     per_level: Numeric | None = None
+    #: The fill as a curve of the coral's level, with what other systems add
+    #: (Brain Coral's Clamworks, Minehead and Meritocracy shares) held at none.
+    curve: LevelCurve | None = None
 
     class Meta:
         match_on = "coral"

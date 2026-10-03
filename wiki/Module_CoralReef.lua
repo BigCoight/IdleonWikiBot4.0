@@ -15,6 +15,7 @@
 
 local data = mw.loadJsonData('Module:CoralReef/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -54,11 +55,11 @@ function p.fish(frame)
             { id = 'place', head = ' Location ' }, { id = 'pow', head = ' POW Required' } }, rows = rows })
 end
 
--- A Kid upgrade's bonus: an amount per level, or a curve that levels off at `most`.
-local function kidBonus(bonus)
-    if not bonus then return nil end
-    if bonus.kind == 'linear' then return T.perLevel(bonus.per) end
-    return '{' .. figure(bonus.most) .. ' × level ÷ (' .. figure(bonus.half) .. ' + level)}'
+-- The marks a curve fills: `{` its value, `}` one plus it in hundredths (the
+-- game's own text writes the x after it).
+local function marks(curve)
+    if not curve then return {} end
+    return { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') }
 end
 
 -- The game's text without the player's running totals: a "Total Bonus: ..."
@@ -75,7 +76,6 @@ end
 function p.kid(frame)
     local rows = {}
     for _, one in ipairs(data.kid) do
-        local per = kidBonus(one.bonus)
         local unlock, cost = '', ''
         if one.unlockCost then
             unlock = T.amount(one.unlockCost) .. ' Divinity PTS (' .. figure(100 * one.unlockChance) .. '% chance)'
@@ -87,8 +87,7 @@ function p.kid(frame)
         end
         rows[#rows + 1] = { key = tostring(one.index + 1), cells = {
             number = tostring(one.index + 1),
-            -- } is the bonus as a multiplier.
-            effect = T.text(withoutSaved(one.text), { ['{'] = per, ['}'] = per and ('(1 + ' .. per .. ' ÷ 100)') }),
+            effect = T.text(withoutSaved(one.text), marks(one.curve)),
             unlock = unlock, cost = cost,
         } }
     end
@@ -100,8 +99,7 @@ end
 function p.dancing(frame)
     local rows = {}
     for _, one in ipairs(data.dancing) do
-        local bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
-            ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' })
+        local bonus = T.text(one.text, marks(one.curve))
         local lines
         if one.shrineLevels then
             lines = { '+' .. figure(one.shrineLevels) .. ' Max LV for ' .. one.shrine,
@@ -153,8 +151,9 @@ function p.corals(frame)
         -- The coral's name is the wiki's, the fish table's coralName note.
         local named = reader().get('fish', key) or {}
         local name = named.coralName and named.coralName ~= '' and named.coralName or ('Coral ' .. key)
+        -- Each mark the screen fills, as a curve of the coral's level.
         local fill = {}
-        for mark, per in pairs(one.perLevel) do fill[mark] = T.perLevel(per) end
+        for mark, curve in pairs(one.fills or {}) do fill[mark] = PerLevel.text(curve) end
         local bonus = T.text(one.text, fill)
         if one.levels then bonus = bonus .. '<br/>\n' .. levelList(frame, one) .. '\n' end
         rows[#rows + 1] = { key = key, cells = {

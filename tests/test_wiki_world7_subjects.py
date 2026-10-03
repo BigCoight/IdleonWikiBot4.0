@@ -116,3 +116,15 @@ def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version])
     assert [one["label"] for one in page["bonuses"][:4]] == [
         "}x Res. XP", "}x Minehead", "}x Sushi", "}x Arti. Odds",
     ]
+
+
+def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], Version]) -> None:
+    page = _page(coral_reef.coral_reef_data, extracted("1.22"))
+    corals = {one["index"]: one for one in page["corals"]}
+    # Brain Coral's { is the coral's own 10 a level; the Clamworks, Minehead and
+    # Meritocracy shares the game adds read a save and are left out.
+    assert corals[0]["fills"]["{"] == {"kind": "add", "per": 10}
+    # The Gallery coral's } is a step, one slot every four levels.
+    assert corals[4]["fills"]["}"] == {"kind": "ceil", "per": 1, "every": 4}
+    kid = {one["index"]: one for one in page["kid"]}
+    assert kid[2]["curve"] == {"kind": "decay", "x1": 20, "x2": 25}

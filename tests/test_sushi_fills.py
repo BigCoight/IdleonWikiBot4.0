@@ -7,6 +7,7 @@ the code and run, never restated; these tests pin what that gives on 1.22.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable
 
 import pytest
@@ -59,6 +60,12 @@ class TestTheCurveFit:
     def test_the_games_discount_is_read_through_its_rounding(self) -> None:
         found = fit_level_curve(lambda level: round(1e4 * (1 - 1 / (1 + 2 * level / 100))) / 100)
         assert found == LevelCurve(kind="cheaper", per=2)
+
+    def test_a_step_is_read_where_the_small_levels_show_it(self) -> None:
+        # ceil(level / 4) lies on a quarter a level at 100, 200 and 700; levels 1
+        # to 3 show it is a step.
+        found = fit_level_curve(lambda level: float(math.ceil(level / 4)))
+        assert found == LevelCurve(kind="ceil", per=1, every=4)
 
     def test_a_value_on_no_curve_is_refused(self) -> None:
         # A square is neither linear nor the discount: no notation is guessed.

@@ -9,7 +9,9 @@
   and the shrine level its bonus counts from.
 - **Corals** (`CoralReefUpgradeRepo`, `CoralReefFillRepo`): each reef coral's text,
   most levels, base cost and cost growth (a level costs ``base * growth^level``,
-  ``ReefCost``), and each mark's amount per level where the screen fills it so.
+  ``ReefCost``), each mark's amount per level where the screen fills it so, and
+  ``fills``: each mark as a curve of the coral's level, the coral's own share
+  where another system adds to it.
   The game's placeholders (``Orange...``) are left out. Pillar Coral's levels
   unlock Sneaking upgrades (`SneakingUpgradeRepo`'s ``coral_level_required``);
   Anemone Coral's add the Tome Epilogue's bonuses in order (`TomeEpilogueBonusRepo`).
@@ -22,7 +24,7 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage, curve, fitted_curve
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
@@ -49,6 +51,15 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
+def _kid_curve(bonus: Any) -> dict[str, Any] | None:
+    """A Coral Kid bonus as a curve: so much per level, or ``most * level / (half + level)``."""
+    if bonus.kind == "linear" and bonus.per is not None:
+        return curve("add", per=bonus.per)
+    if bonus.most is not None and bonus.half is not None:
+        return curve("decay", x1=bonus.most, x2=bonus.half)
+    return None
+
+
 def kid_rules(rules: CoralRules | None, index: int) -> dict[str, Any]:
     """A Coral Kid upgrade's cost, cost growth, bonus curve and unlock, from the game's code."""
     if rules is None or index >= len(rules.kid_bonuses):
@@ -58,6 +69,7 @@ def kid_rules(rules: CoralRules | None, index: int) -> dict[str, Any]:
         "cost": rules.kid_base * rules.kid_position_growth**index,
         "costGrowth": rules.kid_level_growth[index],
         "bonus": rules.kid_bonuses[index].model_dump(exclude_none=True),
+        "curve": _kid_curve(rules.kid_bonuses[index]),
         "unlockLevel": None if first else rules.kid_unlock_levels[index],
         "unlockCost": rules.kid_first_cost if first else None,
         "unlockChance": rules.kid_first_chance if first else None,
@@ -75,6 +87,8 @@ def _corals(source: Source) -> list[dict[str, Any]]:
             "index": at, "text": text, "maxLevel": one.max_level,
             "costBase": one.cost_base, "costGrowth": one.cost_scaling,
             "perLevel": {fill.mark: fill.per_level for fill in fills if fill.coral == at and fill.per_level},
+            "fills": {fill.mark: drawn for fill in fills
+                      if fill.coral == at and (drawn := fitted_curve(fill.curve)) is not None},
         }
         if at == PILLAR:
             unlocks = [u for u in source.repo(SneakingUpgradeRepo).as_list if u.coral_level_required]
@@ -104,7 +118,8 @@ def coral_reef_data(source: Source, version: str) -> DataPage:
         ],
         "dancing": [
             {"index": one.index, "cost": one.cost, "text": said(one.bonus),
-             "perLevel": one.bonus_per_level, "shrine": said(one.shrine),
+             "perLevel": one.bonus_per_level, "curve": curve("add", per=one.bonus_per_level),
+             "shrine": said(one.shrine),
              "currency": (said(rules.dancing_currencies[one.index])
                           if rules and one.index < len(rules.dancing_currencies) else None),
              "shrineLevels": rules.shrine_levels if rules else None,

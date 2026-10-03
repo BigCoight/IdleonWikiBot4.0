@@ -407,6 +407,12 @@ SUSHI_RULES = rules_fact(
 )
 
 
+CORAL_SHARE_RULES = rules_fact(
+    "coral_share_rules", "Thingies", ("GrindTimeDaily",),
+    "the Grind Time levels a day gives, which Brain Coral's level adds to",
+)
+
+
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
     GAMING_RULES,
@@ -434,5 +440,6 @@ TABLE_RULES: tuple[Fact, ...] = (
     ANVIL_RULES,
     HARVEST_RULES,
     SUSHI_RULES,
+    CORAL_SHARE_RULES,
 )
 
