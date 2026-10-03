@@ -109,13 +109,14 @@ function p.grid(frame)
         cards = cards })
 end
 
--- Every observation lens: its picture and name, and what it does; the { a
--- lens's own value, which the screen fills, is X.
+-- Every observation lens: its picture and name, and what it does; the { is
+-- the figure the screen fills it with, where the data gives one.
 function p.lenses(frame)
     local rows = {}
     for _, one in ipairs(data.lenses) do
+        local fill = one.fill and { ['{'] = string.format('%.10g', one.fill) } or nil
         rows[#rows + 1] = { key = one.name, cells = {
-            lens = '[[File:Research Lens ' .. one.name .. '.png|40px]]' .. one.name, effect = T.text(one.text),
+            lens = '[[File:Research Lens ' .. one.name .. '.png|40px]]' .. one.name, effect = T.text(one.text, fill),
         } }
     end
     return T.draw(frame, { name = 'lenses', notes = reader(), rows = rows, columns = {

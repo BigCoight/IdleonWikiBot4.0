@@ -175,7 +175,9 @@ def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
 
 
 def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Version]) -> None:
-    from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import FountainUpgradeFillRepo
+    from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
+        FountainUpgradeFillRepo,
+    )
 
     fills = {(one.water, one.index): one.curve for one in Source.for_version(extracted("1.22")).repo(FountainUpgradeFillRepo).as_list}
     # Currency kept at capacity: 10 + 50 x bonus / (100 + bonus), a decay over a base.

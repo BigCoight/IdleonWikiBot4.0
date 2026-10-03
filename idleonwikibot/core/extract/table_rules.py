@@ -419,6 +419,12 @@ COMPASS_BONUS_RULE = rules_fact(
 )
 
 
+RESEARCH_LENS_RULES = rules_fact(
+    "research_lens_rules", "ResearchStuff", ("Kalei_MultiBase",),
+    "how much stronger the Kaleidoscope makes the lenses beside it",
+)
+
+
 JELLY_OPERATION_RULES = rules_fact(
     "jelly_operation_rules", "JellyOperation", ("UpgradeQTY", "VirusesAllowed", "RoidMulti"),
     "what a Jelly Operator upgrade's level gives",
@@ -468,6 +474,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     SUSHI_RULES,
     CORAL_SHARE_RULES,
     COMPASS_BONUS_RULE,
+    RESEARCH_LENS_RULES,
     JELLY_OPERATION_RULES,
     MINEHEAD_SCREEN_RULES,
     FOUNTAIN_RULES,

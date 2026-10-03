@@ -51,7 +51,8 @@ def legend_talents_data(source: Source, version: str) -> DataPage:
             (
                 {"index": index, "position": one.position, "name": said(one.name), "maxLevel": one.max_level,
                  "perLevel": one.bonus_value, "text": said(one.description),
-                 "curve": curve("add", per=float(one.bonus_value)), **_dollar(fills.get(index))}
+                 **({"curve": curve("add", per=float(one.bonus_value))} if one.bonus_value is not None else {}),
+                 **_dollar(fills.get(index))}
                 for index, one in enumerate(talents.as_list)
                 if talents.by_key.get(str(one.name)) is one
             ),
