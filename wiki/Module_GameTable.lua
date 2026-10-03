@@ -198,6 +198,8 @@ end
 -- `title` is the first plain column (a name), none where the table has no
 -- such column; `filled` the columns with a value in any row, a value a note
 -- gives included.
+local ROLES = { image = true, long = true, number = true, plain = true }
+
 local function roles(spec)
     local role, title, filled = {}, nil, {}
     local rows = {}
@@ -218,7 +220,10 @@ local function roles(spec)
             end
         end
         local kind = 'plain'
-        if count > 0 and images then kind = 'image'
+        -- A column's own role (`role = 'long'`) stands over the measurement,
+        -- which reads text before templates expand ({{ItemDisplay|...}}).
+        if ROLES[column.role] then kind = column.role
+        elseif count > 0 and images then kind = 'image'
         elseif count > 0 and length / count > 30 then kind = 'long'
         elseif count > 0 and numbers then kind = 'number' end
         role[column.id] = kind
@@ -464,8 +469,10 @@ end
 ---                       false where no column names a row
 ---   columns             a list of { id = 'effect', head = 'Effect', align = 'center' }; a
 ---                       column with no head sits under the one before it (a
----                       head written `colspan="2" | Upgrade`)
----   rows                a list of { key = <row key>, cells = { effect = '...', ... } };
+---                       head written `colspan="2" | Upgrade`); `role` ('long',
+---                       'plain', 'number' or 'image') sets the column's role
+---                       where measuring its text before expansion misreads it
+---   rows               a list of { key = <row key>, cells = { effect = '...', ... } };
 ---                       a row's `attrs` maps a column id to that cell's attributes
 ---                       (`id="Quick_Ref_Access"`), and a row with `raw` is written
 ---                       as it stands (a group's heading rows)
