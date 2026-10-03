@@ -252,3 +252,18 @@ ed9fceae; `MediaWiki:Gadgets-definition` 100428 carries
 below Calculator's line. On the sandbox, logged out, the module is "ready" and,
 with the content hook fired (the browser pane never fires it), takes the 11
 fields and computes as the test copy did.
+
+**25. The drafts are tested in the sandbox before any template is published
+(the maintainer, 2026-10-04).** `.claude/scratch/W25/sandbox_pages.py` built 25
+pages under `User:BigCoight/sandbox/W25 Calculators/` (100429-100453): the 11
+drafts copied to `/Template/<Name>`, and 14 test pages calling the copies with
+the articles' real arguments (stamps, statues and foods from
+`Module:ItemSections` run in the console with internal names; shipments and
+the market from their modules with the template call turned into text; guild
+bonuses and bubbles from `raw=1`; prayers, Stampdata and family bonuses from the
+articles; Squire's talents from Cargo; the cauldrons with their settings box as
+page fields). Parsed: 14 pages, 1,996 fields, 0 errors, 0 leaked braces, every
+page in the gadget's category; red links only the live page's own
+(`Bubble N Chains.png`) and Stampdata's picture named after its page. On the
+Power Cauldron page, the installed gadget took all 214 fields, and a settings
+change (cost reduction 120, then SMRT) recomputed the bubbles' costs.

@@ -1,0 +1,20 @@
+W25 sandbox test of the GameCalculator calculators: the draft of [[Template:Stampdata]] (copy at [[User:BigCoight/sandbox/W25 Calculators/Template/Stampdata]]) with the arguments written on the two stamp pages (the heading shows this page's name, as the template uses PAGENAME). Compare with [[Apple Stamp]] and [[Smartas Smithing Stamp]].
+
+=== [[Smartas Smithing Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/Stampdata|stype=% Smithing Exp
+|ftype=add
+|x1=1
+|x2=0
+|i4=5
+|material=Forest Fibres
+|i6=25
+|i7=6
+|i8=80
+|i9=1.35
+|i10=2
+|i11={}% Smithing Exp
+|i12=0
+}}
+
+=== [[Apple Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/Stampdata|stype=HFood|ftype=add|x1=1|x2=0|i4=5|material=Meat Pie|i6=50|i7=5.5|i8=200|i9=1.30|i10=0|i11={}% HP Food Effect|i12=3}}
