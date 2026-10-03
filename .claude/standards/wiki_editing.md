@@ -252,7 +252,7 @@ it means. A board keeps its shape on every screen.
 
 - **On a wide screen**, each card sits in its place on the board and holds its
   full text.
-- **On a narrow screen (720 px wide or less)**, each card is a tile with a number
+- **On a narrow screen (850 px wide or less, W19 decision 15)**, each card is a tile with a number
   in the game's order. It links to its line in a key drawn below the board,
   and that line's number links back. The key is hidden on a wide screen.
 - **Neither reflow nor sideways scrolling**: two cards to a row loses the
@@ -267,6 +267,28 @@ it means. A board keeps its shape on every screen.
 - **The CSS is `Template:GameTable/styles.css`** (TemplateStyles). Its closing
   braces show in the render's `<style>` tag, so a render scan reports one `}}`
   there. That one is not a leak.
+
+## Every bot table: `Module:GameTable`'s `T.draw` (W19)
+
+Decisions 17–28 in `context/decisions/look_w19.md`.
+
+- **A bot module draws every table with `T.draw`** (or `p.cards` for a board),
+  never by hand. Exceptions are named in decision 22: Summoning's `raw=1`
+  listing, and the editors' own modules (BubbleQuickLook, Emperor Bonuses
+  Table, HoleVillagers, Summoning Endless Table).
+- **Cards by default; `style` keeps a table.** A table with a text column (a
+  bonus, effect or description) takes upgrade cards; one of names and numbers
+  only takes number cards. `style = 'table'`, `'upgrade'` or `'numbers'` in the
+  `T.draw` spec overrides it, and an article's `#invoke` may override that with
+  `|style=`. Set `style` only on a table that reads badly as cards, chosen with
+  the maintainer. A table nested in a card is `form = 'table'`.
+- **One copy of every cell.** A look that differs by width is one markup
+  restyled by CSS, never two copies: the Calculator gadget finds its fields by
+  page-wide `id`, and a repeated id breaks it.
+- **Check at two widths before publishing**: 375 px (the browser pane's
+  `mobile` preset) and desktop. The narrow layout starts at 850 px. No word
+  breaks mid-word, no column squeezes.
+- **A template in a `TableNote` keeps its own pipes** (`|`, never `{{!}}`).
 
 ## Files
 

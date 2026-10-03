@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready after W16 and W19 merge.** Builds its own repositories and code facts. Part 1, read-only, is the first stop. |
+| **Status** | **Ready** (W16 and W19 merged 2026-10-03). Builds its own repositories and code facts. Part 1, read-only, is the first stop. |
 
 **Why this model.** Opus: per-level values and formulas traced through the game's code for 30 pages of placeholders, new repositories for four unread tables, and fills across bot modules and editor-owned prose.
 
