@@ -24,12 +24,20 @@
 -- {1 + 0.01 per level}x; one that wrote its own would read xx. A multiplier
 -- drawn with no game text around it adds its own x.
 --
--- The bot's own copy of these rules is `shared.curve_text` in
--- idleonwikibot/core/wiki/subjects/shared.py; a shape is added to both, and
--- to the gadget, or to none.
+-- `p.text` wraps the notation in a span carrying the curve as data- attributes
+-- (class gt-per), which the Calculator gadget turns into the fill's value in a
+-- row with a level box (data-gt-level); anywhere else the span is plain text.
+-- `p.plain` is the bare notation, for a place a span cannot go: an HTML
+-- attribute, a link label, a template argument that is itself markup.
 --
--- p.text(curve, form)   the notation, form defaulting to 'value'
--- p.perLevel(per, base) {per per level}, or {base + per per level}
+-- The bot's own copy of these rules is `shared.curve_text` in
+-- idleonwikibot/core/wiki/subjects/shared.py (the mirror of `p.plain`); a shape
+-- is added to both, and to the gadget (MediaWiki:Gadget-Calculator.js), or to
+-- none.
+--
+-- p.text(curve, form)   the notation in its span, form defaulting to 'value'
+-- p.plain(curve, form)  the notation alone
+-- p.perLevel(per, base) {per per level}, or {base + per per level}, in its span
 
 local p = {}
 
@@ -69,7 +77,7 @@ local function expression(curve, scale)
     error('Module:PerLevel: no per-level curve "' .. tostring(kind) .. '"')
 end
 
-function p.text(curve, form)
+function p.plain(curve, form)
     form = form or 'value'
     if curve.kind == 'decayMulti' or form == 'multi' then
         return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
@@ -79,6 +87,24 @@ function p.text(curve, form)
         return '{' .. expression(curve, 1) .. '}'
     end
     error('Module:PerLevel: no fill form "' .. tostring(form) .. '"')
+end
+
+-- The curve's fields as the span's data- attributes, in a fixed order; a number
+-- to 15 significant figures, so the gadget computes from the game's value.
+local FIELDS = { 'kind', 'per', 'base', 'x1', 'x2', 'every', 'offset', 'counter' }
+
+function p.text(curve, form)
+    local notation = p.plain(curve, form)
+    local attrs = {}
+    for _, key in ipairs(FIELDS) do
+        local value = curve[key]
+        if value ~= nil then
+            if type(value) == 'number' then value = string.format('%.15g', value) end
+            attrs[#attrs + 1] = 'data-' .. key .. '="' .. mw.text.encode(tostring(value)) .. '"'
+        end
+    end
+    if form and form ~= 'value' then attrs[#attrs + 1] = 'data-form="' .. form .. '"' end
+    return '<span class="gt-per" ' .. table.concat(attrs, ' ') .. '>' .. notation .. '</span>'
 end
 
 function p.perLevel(per, base)
