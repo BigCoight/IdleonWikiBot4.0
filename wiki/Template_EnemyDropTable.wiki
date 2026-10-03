@@ -21,6 +21,8 @@ each shared table it rolls expanded in place under a separator. Replaces
 |-
 | <code>id</code> || The monster's id instead, for a monster with no article of its own: a boss's Chaotic and third difficulties (<code>wolfB</code>). [[Template:BossDropTable]] passes it.
 |-
+| <code>name</code> || The name the caption gives, where the page's own differs from the game's (a skilling node: <code>Platinum Vein</code> for <code>Plat</code>). Defaults to the monster's article, then its name.
+|-
 | <code>rolls</code> || How many times a kill rolls the list; above 1 the caption says so. A boss kill rolls its list three times.
 |}
 

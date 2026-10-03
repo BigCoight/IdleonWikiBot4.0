@@ -13,6 +13,9 @@
 -- p.anvilPoints  the monster drops Anvil points are bought with, per step
 -- p.forgeTimes   each ore the forge smelts: ores and seconds a bar
 -- p.oils         each oil barrel's boost and the chance a bar uses it up
+-- p.nodeInfobox  Template:NodeInfobox: one node's box by its id ({{NodeInfobox|Bug7}}):
+--                its skill, the efficiency each yield needs, EXP, product, card
+--                and areas. The card is the node's in the EnemyData table.
 
 local data = mw.loadJsonData('Module:Skilling/data.json')
 local T = require('Module:GameTable')
@@ -122,6 +125,59 @@ function p.oils(frame)
     end
     return T.draw(frame, { name = 'oils', notes = reader(), rows = rows, columns = {
         { id = 'oil', head = 'Oil' }, { id = 'boost', head = 'Boost' }, { id = 'consumed', head = 'Consumption Chance' } } })
+end
+
+-- Each skill's header on a node's box: what its nodes are.
+local NODE_KINDS = { Mining = 'Ore Vein Info', Choppin = 'Tree Info', Catching = 'Nest Info', Spelunking = 'Info' }
+
+local function boxRow(label, value)
+    if value == nil or value == '' then return '' end
+    return '<data><label>' .. label .. '</label><default>' .. value .. '</default></data>'
+end
+
+function p.nodeInfobox(frame)
+    local id = mw.text.trim(frame.args[1] or '')
+    local skill, node
+    for name, list in pairs(data.nodes) do
+        for _, one in ipairs(list) do
+            if one.id == id then skill, node = name, one end
+        end
+    end
+    if not node then
+        return '<strong class="error">Module:Skilling: no node has the id "' .. mw.text.nowiki(id) .. '".</strong>'
+    end
+    local page = mw.title.getCurrentTitle().subpageText
+    local card = mw.ext.cargo.query('EnemyData', 'CardName,CardEffect,CardChance',
+        { where = 'Id="' .. id .. '"', limit = 1 })[1] or {}
+    local cardName = card.CardName and mw.text.decode(card.CardName) or nil
+    local areas = {}
+    for _, area in ipairs(node.areas) do areas[#areas + 1] = T.area(area) end
+    local out = { '<infobox><title><default>' .. page .. '</default></title>',
+        '<image><default>[[File:' .. page .. '.png]]</default></image>',
+        '<header>' .. NODE_KINDS[skill] .. '</header>',
+        boxRow('Skill', '{{Skillicon|' .. skill .. '|y}}'),
+        '<group layout="horizontal">',
+        boxRow('First Chance', T.amount(node.firstChance)), boxRow('Every Hit', T.amount(node.everyHit)),
+        '</group><group layout="horizontal">',
+        boxRow('2 Items', T.amount(node.twoItems)), boxRow('3 Items', T.amount(node.threeItems)),
+        boxRow('4 Items', T.amount(node.fourItems)),
+        '</group>',
+        boxRow('Base EXP', T.amount(node.exp)),
+        boxRow('Produces', '{{ItemDisplay|' .. node.product .. '|24px}}') }
+    if cardName then
+        out[#out + 1] = '<group><header>Card Info</header>'
+        out[#out + 1] = boxRow('Card', '{{ItemDisplay|' .. cardName .. '|24px}}')
+        out[#out + 1] = boxRow('Effect', card.CardEffect and mw.text.decode(card.CardEffect) or nil)
+        out[#out + 1] = '<data><default>{{#invoke:ItemLookup|cardStars|' .. cardName .. '}}</default></data>'
+        out[#out + 1] = boxRow('Category', '{{#invoke:ItemLookup|card|' .. cardName .. '|Category}}')
+        if card.CardChance then out[#out + 1] = boxRow('Dropchance', '{{Chancedisplay|' .. card.CardChance .. '}}') end
+        out[#out + 1] = '</group>'
+    end
+    out[#out + 1] = '<header>Location</header>'
+    out[#out + 1] = boxRow('Area', #areas > 0 and table.concat(areas, '<br>') or 'Unknown')
+    out[#out + 1] = '</infobox>'
+    if mw.title.getCurrentTitle().namespace == 0 then out[#out + 1] = '[[Category:' .. skill .. ']]' end
+    return frame:preprocess(table.concat(out))
 end
 
 return p
