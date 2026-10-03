@@ -1,11 +1,17 @@
-"""Build idleon.wiki's Calculator gadget: mediawiki.org's script plus the wiki's additions.
+"""Build idleon.wiki's GameCalculator gadget: mediawiki.org's script plus the wiki's additions.
 
 The base is `MediaWiki:Gadget-Global-Calculator.js` revision 8138392
 (mediawiki.org, CC BY-SA 3.0/4.0, by Bawolff), kept beside this file. Each
 addition is an exact replacement that must match once, so a changed base
 stops the build instead of being patched blind. The output is
-`wiki/MediaWiki_Gadget-Calculator.js`, which the maintainer installs as
-`MediaWiki:Gadget-Calculator.js`; the bot never writes it.
+`wiki/MediaWiki_Gadget-GameCalculator.js`, which the maintainer installs as
+`MediaWiki:Gadget-GameCalculator.js`; the bot never writes it.
+
+The gadget runs beside the wiki's `Calculator` gadget (mediawiki.org's script,
+unchanged): every class, id and CSS variable the script owns is renamed
+(`calculator-field` to `gtc-field`, `calculator-container` to
+`gtc-container`, ...), so each script sees only its own fields.
+`Template:GameCalculator` writes this gadget's fields.
 
     python .claude/scratch/W25/build_gadget.py            # writes the gadget
     python .claude/scratch/W25/build_gadget.py --patches  # prints the replacements as JSON
@@ -17,13 +23,15 @@ The additions (decisions 1, 4, 6 in `context/decisions/calculators_w25.md`):
   `intervaladd`, `bigbase`, `reduce`, each `(level, x1, x2)`, and `cheaper`
   (`100 * (1 - 1 / (1 + x1 * level / 100))`, the game's "X% cheaper").
 - `data-calculator-format`: `game` writes a number as `{{Numdisplay}}` does
-  (Module:NumberFormater's ladder), `full` with thousands separators. The
-  title holds the fill's notation and, where the ladder rounded, the full
-  figure.
+  (Module:NumberFormater's ladder), `full` with thousands separators. Its
+  hover is the wiki's own (Extension:SimpleTooltip): the fill's formula and,
+  where the ladder rounded, the full figure.
 - A per-level fill (`<span class="gt-per" data-kind ...>` from
   Module:PerLevel) inside a row naming its level box (`data-gt-level="lvl5"`)
   becomes a formula field reading that box. Before a level is typed it keeps
   its notation, and an emptied box brings the notation back.
+- That level box holds whole levels from its min (0 unless the page sets one)
+  to its max (the game's, where it has one); a level outside them is clamped.
 """
 
 from __future__ import annotations
@@ -36,13 +44,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "Global-Calculator-8138392.js"
 BASE_SHA256 = "db346e8487127f39"
-OUT = HERE.parents[2] / "wiki" / "MediaWiki_Gadget-Calculator.js"
+OUT = HERE.parents[2] / "wiki" / "MediaWiki_Gadget-GameCalculator.js"
 
 HEADER_AT = "(function () {\n"
 HEADER = """/*
- * idleon.wiki's Calculator gadget: mediawiki.org's MediaWiki:Gadget-Global-Calculator.js
+ * idleon.wiki's GameCalculator gadget: mediawiki.org's MediaWiki:Gadget-Global-Calculator.js
  * (revision 8138392, by Bawolff, CC BY-SA 3.0/4.0) with the wiki's additions, each
- * marked "idleon.wiki". Built by IdleonWikiBot's .claude/scratch/W25/build_gadget.py;
+ * marked "idleon.wiki". It runs beside the Calculator gadget: its classes and ids
+ * are gtc-field, gtc-container, ... (Template:GameCalculator writes them), so each
+ * script sees only its own fields. Built by IdleonWikiBot's .claude/scratch/W25/build_gadget.py;
  * a change goes there, not here.
  *
  * Additions:
@@ -50,9 +60,10 @@ HEADER = """/*
  *    intervaladd, bigbase, reduce, each (level, x1, x2), as MediaWiki:Common.js's lavaFunc,
  *    and cheaper (level, x1): the game's "X% cheaper", 100 x (1 - 1 / (1 + x1 x level / 100));
  *  - data-calculator-format: "game" writes a number as {{Numdisplay}} does, "full" with
- *    thousands separators; the title holds the notation and the full figure;
+ *    thousands separators; the wiki's hover (SimpleTooltip) holds the formula and full figure;
  *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
- *    (data-gt-level) becomes a formula field reading that box.
+ *    (data-gt-level) becomes a formula field reading that box, and the box keeps to
+ *    whole levels within its min and max.
  */
 """
 
@@ -194,19 +205,48 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t\twhole = whole.replace( /\\B(?=(\\d{3})+(?!\\d))/g, ',' );
 \t\treturn ( value < 0 ? '-' : '' ) + whole + ( decimals === '0' ? '' : decimals.slice( 1 ) );
 \t};
-\t// A field's value in its format, titled with its notation and, where the ladder
-\t// rounded, the full figure: "5 per level = 7,500".
+\t// A value with the wiki's hover (Extension:SimpleTooltip, as {{Numdisplay}} draws
+\t// it): one span.simple-tooltip per field, its tooltip made once and its text
+\t// replaced after. The extension binds tooltips at page load only, so the gadget
+\t// binds its own with the extension's options. The hover is set as text, never
+\t// as markup. Until the extension has loaded, the span's title holds the same text.
+\tvar hover = function ( elm, shown, text ) {
+\t\tvar tip = elm.firstElementChild;
+\t\tif ( !tip || !tip.classList.contains( 'simple-tooltip' ) ) {
+\t\t\tif ( !text ) {
+\t\t\t\telm.textContent = shown;
+\t\t\t\treturn;
+\t\t\t}
+\t\t\telm.textContent = '';
+\t\t\ttip = document.createElement( 'span' );
+\t\t\ttip.className = 'simple-tooltip simple-tooltip-inline';
+\t\t\telm.appendChild( tip );
+\t\t}
+\t\ttip.textContent = shown;
+\t\tif ( tip.getAttribute( 'data-calculator-hover' ) === text ) {
+\t\t\treturn;
+\t\t}
+\t\ttip.setAttribute( 'data-calculator-hover', text );
+\t\tif ( !$( tip ).hasClass( 'tooltipstered' ) ) {
+\t\t\ttip.title = text;
+\t\t}
+\t\tmw.loader.using( 'ext.SimpleTooltip' ).then( function () {
+\t\t\tvar content = $( '<span>' ).text( tip.getAttribute( 'data-calculator-hover' ) );
+\t\t\ttip.removeAttribute( 'title' );
+\t\t\tif ( $( tip ).hasClass( 'tooltipstered' ) ) {
+\t\t\t\t$( tip ).tooltipster( 'content', content );
+\t\t\t} else {
+\t\t\t\t$( tip ).tooltipster( $.extend( {}, mw.libs.SimpleTooltip.defaultOptions, { content: content } ) );
+\t\t\t}
+\t\t} );
+\t};
+\t// A field's value in its format. The hover holds the fill's formula and, where
+\t// the ladder rounded, the full figure: "5 per level = 7,500".
 \tvar gameFormat = function ( elm, res ) {
 \t\tvar shown = elm.dataset.calculatorFormat === 'full' ? fullNumber( res ) : gameNumber( res );
 \t\tvar note = ( elm.dataset.calculatorNote || '' ).replace( /^\\{/, '' ).replace( /\\}$/, '' );
 \t\tvar full = Math.abs( res ) >= 1000 ? fullNumber( Math.round( res ) ) : shown;
-\t\tvar title = full !== shown ? ( note ? note + ' = ' : '' ) + full : note;
-\t\telm.textContent = shown;
-\t\tif ( title ) {
-\t\t\telm.title = title;
-\t\t} else {
-\t\t\telm.removeAttribute( 'title' );
-\t\t}
+\t\thover( elm, shown, full !== shown ? ( note ? note + ' = ' : '' ) + full : note );
 \t};
 
 \t// idleon.wiki: a per-level fill's curve as a formula on its row's level box.
@@ -258,6 +298,22 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t// Each fill in a row that names its level box (data-gt-level) becomes a formula
 \t// field on it. A fill counted by something other than the level is left as text.
 \tvar levelFills = function ( $content ) {
+\t\t// The row's level box: whole levels from 0 unless the page says otherwise,
+\t\t// held to its limits by clampLevel.
+\t\t$content.find( '[data-gt-level]' ).each( function () {
+\t\t\tvar level = this.getAttribute( 'data-gt-level' );
+\t\t\tvar box = /^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) && this.querySelector( '#calculator-field-' + level );
+\t\t\tif ( !box || !box.classList.contains( 'calculator-field' ) ) {
+\t\t\t\treturn;
+\t\t\t}
+\t\t\tbox.classList.add( 'calculator-level' );
+\t\t\tif ( !box.dataset.calculatorMin ) {
+\t\t\t\tbox.dataset.calculatorMin = '0';
+\t\t\t}
+\t\t\tif ( !box.dataset.calculatorStep ) {
+\t\t\t\tbox.dataset.calculatorStep = '1';
+\t\t\t}
+\t\t} );
 \t\t$content.find( '[data-gt-level] .gt-per' ).each( function () {
 \t\t\tvar level = this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-level' );
 \t\t\tif ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || this.classList.contains( 'calculator-field' ) ||
@@ -278,8 +334,32 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t\t} );
 \t};
 
+\t// A level box keeps to whole levels within its min and max, as the game does: a
+\t// typed 80 where the max is 50 reads 50, and the row computes there.
+\tvar clampLevel = function ( input ) {
+\t\tif ( !input.classList || !input.classList.contains( 'calculator-level' ) || input.value === '' ) {
+\t\t\treturn;
+\t\t}
+\t\tvar value = Number( input.value );
+\t\tif ( isNaN( value ) ) {
+\t\t\treturn;
+\t\t}
+\t\tvar low = input.min === '' ? 0 : Number( input.min );
+\t\tvar high = input.max === '' ? Infinity : Number( input.max );
+\t\tvar kept = Math.min( high, Math.max( low, Math.floor( value ) ) );
+\t\tif ( kept !== value ) {
+\t\t\tinput.value = String( kept );
+\t\t}
+\t};
+
 \tvar setup = function ( $content ) {
 \t\tlevelFills( $content );
+"""
+
+CHANGE_OLD = "\tCalculatorWidgets.prototype.changeHandler = function(e) {\n"
+CHANGE_NEW = """\tCalculatorWidgets.prototype.changeHandler = function(e) {
+\t\t// idleon.wiki: a level box keeps to its limits and to whole levels.
+\t\tclampLevel( e.target );
 """
 
 
@@ -291,16 +371,39 @@ def patches() -> list[tuple[str, str]]:
         (EVAL_AT, EVAL + EVAL_AT),
         (FORMAT_OLD, FORMAT_NEW),
         (SETUP_OLD, SETUP_NEW),
+        (CHANGE_OLD, CHANGE_NEW),
     ]
 
 
+#: The names the script owns, renamed so it runs beside the Calculator gadget.
+#: The `data-calculator-*` attributes keep their names: a script reads them only
+#: on fields it owns.
+RENAMES = [
+    ("calculator-field", "gtc-field"),
+    ("calculator-container", "gtc-container"),
+    ("calculator-button-", "gtc-button-"),
+    ("calcdisambig-", "gtcdisambig-"),
+    ("calcgadget-", "gtcgadget-"),
+    ("'--calculator-'", "'--gtc-'"),
+]
+
+
 def build(base: str) -> str:
-    """The gadget: `base` with every addition, each matched exactly once."""
+    """The gadget: `base` with every addition, each matched exactly once, then renamed."""
     for old, new in patches():
         if base.count(old) != 1:
             raise SystemExit(f"the base does not hold this exactly once:\n{old}")
         base = base.replace(old, new, 1)
-    return base
+    header, _, body = base.partition("*/")
+    for old, new in RENAMES:
+        if old not in body:
+            raise SystemExit(f"nothing to rename: {old}")
+        body = body.replace(old, new)
+    # The header names the Calculator gadget's classes on purpose; the code may not.
+    for old, _new in RENAMES[:2]:
+        if old in body:
+            raise SystemExit(f"a Calculator name survived the rename: {old}")
+    return header + "*/" + body
 
 
 def main() -> None:

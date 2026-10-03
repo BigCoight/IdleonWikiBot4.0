@@ -14,9 +14,11 @@
  * Essentially the code works by replacing certain <span> tags with <input>, parsing a custom formula language, setting up a dependency graph based on identifiers, and re-evaluating formulas on change.
  */
 /*
- * idleon.wiki's Calculator gadget: mediawiki.org's MediaWiki:Gadget-Global-Calculator.js
+ * idleon.wiki's GameCalculator gadget: mediawiki.org's MediaWiki:Gadget-Global-Calculator.js
  * (revision 8138392, by Bawolff, CC BY-SA 3.0/4.0) with the wiki's additions, each
- * marked "idleon.wiki". Built by IdleonWikiBot's .claude/scratch/W25/build_gadget.py;
+ * marked "idleon.wiki". It runs beside the Calculator gadget: its classes and ids
+ * are gtc-field, gtc-container, ... (Template:GameCalculator writes them), so each
+ * script sees only its own fields. Built by IdleonWikiBot's .claude/scratch/W25/build_gadget.py;
  * a change goes there, not here.
  *
  * Additions:
@@ -24,9 +26,10 @@
  *    intervaladd, bigbase, reduce, each (level, x1, x2), as MediaWiki:Common.js's lavaFunc,
  *    and cheaper (level, x1): the game's "X% cheaper", 100 x (1 - 1 / (1 + x1 x level / 100));
  *  - data-calculator-format: "game" writes a number as {{Numdisplay}} does, "full" with
- *    thousands separators; the title holds the notation and the full figure;
+ *    thousands separators; the wiki's hover (SimpleTooltip) holds the formula and full figure;
  *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
- *    (data-gt-level) becomes a formula field reading that box.
+ *    (data-gt-level) becomes a formula field reading that box, and the box keeps to
+ *    whole levels within its min and max.
  */
 (function () {
 
@@ -317,7 +320,7 @@
 				console.log( "Calculator: Reference to '" + ast.value + "' but there is no field by that name" );
 				return NaN;
 			}
-			return getValueOfElm( elm, this.mappingInput[elm.id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' )] );
+			return getValueOfElm( elm, this.mappingInput[elm.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' )] );
 		}
 		if ( ast instanceof Operator ) {
 			// Special case, index() does not directly eval first arg
@@ -335,7 +338,7 @@
 				if ( res === undefined ) {
 					return ast.args.length >= 3 ? this.evaluate( ast.args[2] ) : NaN;
 				}
-				return getValueOfElm( res, this.mappingInput[res.id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' )] );
+				return getValueOfElm( res, this.mappingInput[res.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' )] );
 			}
 			// Get the value of the checked element of a radio group or NaN if none checked
 			// Unlike most things, first args identifies the radio group name and not an id.
@@ -344,11 +347,11 @@
 					return NaN;
 				}
 				var radioName = ast.args[0].value;
-				elm = this.parent.querySelector( 'input:checked[type=radio][name=' + CSS.escape( 'calcgadget-' + this.rand + '-' + radioName ) + ']' );
+				elm = this.parent.querySelector( 'input:checked[type=radio][name=' + CSS.escape( 'gtcgadget-' + this.rand + '-' + radioName ) + ']' );
 				if ( !elm ) {
 					return NaN;
 				}
-				return this.evaluate( new Ident( elm.id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' ) ) );
+				return this.evaluate( new Ident( elm.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' ) ) );
 			}
 			if ( ast.op === 'getclick' ) {
 				if ( ast.args.length < 1 || !( ast.args[0] instanceof Ident ) ) {
@@ -844,19 +847,48 @@
 		whole = whole.replace( /\B(?=(\d{3})+(?!\d))/g, ',' );
 		return ( value < 0 ? '-' : '' ) + whole + ( decimals === '0' ? '' : decimals.slice( 1 ) );
 	};
-	// A field's value in its format, titled with its notation and, where the ladder
-	// rounded, the full figure: "5 per level = 7,500".
+	// A value with the wiki's hover (Extension:SimpleTooltip, as {{Numdisplay}} draws
+	// it): one span.simple-tooltip per field, its tooltip made once and its text
+	// replaced after. The extension binds tooltips at page load only, so the gadget
+	// binds its own with the extension's options. The hover is set as text, never
+	// as markup. Until the extension has loaded, the span's title holds the same text.
+	var hover = function ( elm, shown, text ) {
+		var tip = elm.firstElementChild;
+		if ( !tip || !tip.classList.contains( 'simple-tooltip' ) ) {
+			if ( !text ) {
+				elm.textContent = shown;
+				return;
+			}
+			elm.textContent = '';
+			tip = document.createElement( 'span' );
+			tip.className = 'simple-tooltip simple-tooltip-inline';
+			elm.appendChild( tip );
+		}
+		tip.textContent = shown;
+		if ( tip.getAttribute( 'data-calculator-hover' ) === text ) {
+			return;
+		}
+		tip.setAttribute( 'data-calculator-hover', text );
+		if ( !$( tip ).hasClass( 'tooltipstered' ) ) {
+			tip.title = text;
+		}
+		mw.loader.using( 'ext.SimpleTooltip' ).then( function () {
+			var content = $( '<span>' ).text( tip.getAttribute( 'data-calculator-hover' ) );
+			tip.removeAttribute( 'title' );
+			if ( $( tip ).hasClass( 'tooltipstered' ) ) {
+				$( tip ).tooltipster( 'content', content );
+			} else {
+				$( tip ).tooltipster( $.extend( {}, mw.libs.SimpleTooltip.defaultOptions, { content: content } ) );
+			}
+		} );
+	};
+	// A field's value in its format. The hover holds the fill's formula and, where
+	// the ladder rounded, the full figure: "5 per level = 7,500".
 	var gameFormat = function ( elm, res ) {
 		var shown = elm.dataset.calculatorFormat === 'full' ? fullNumber( res ) : gameNumber( res );
 		var note = ( elm.dataset.calculatorNote || '' ).replace( /^\{/, '' ).replace( /\}$/, '' );
 		var full = Math.abs( res ) >= 1000 ? fullNumber( Math.round( res ) ) : shown;
-		var title = full !== shown ? ( note ? note + ' = ' : '' ) + full : note;
-		elm.textContent = shown;
-		if ( title ) {
-			elm.title = title;
-		} else {
-			elm.removeAttribute( 'title' );
-		}
+		hover( elm, shown, full !== shown ? ( note ? note + ' = ' : '' ) + full : note );
 	};
 
 	// idleon.wiki: a per-level fill's curve as a formula on its row's level box.
@@ -908,9 +940,25 @@
 	// Each fill in a row that names its level box (data-gt-level) becomes a formula
 	// field on it. A fill counted by something other than the level is left as text.
 	var levelFills = function ( $content ) {
+		// The row's level box: whole levels from 0 unless the page says otherwise,
+		// held to its limits by clampLevel.
+		$content.find( '[data-gt-level]' ).each( function () {
+			var level = this.getAttribute( 'data-gt-level' );
+			var box = /^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) && this.querySelector( '#gtc-field-' + level );
+			if ( !box || !box.classList.contains( 'gtc-field' ) ) {
+				return;
+			}
+			box.classList.add( 'calculator-level' );
+			if ( !box.dataset.calculatorMin ) {
+				box.dataset.calculatorMin = '0';
+			}
+			if ( !box.dataset.calculatorStep ) {
+				box.dataset.calculatorStep = '1';
+			}
+		} );
 		$content.find( '[data-gt-level] .gt-per' ).each( function () {
 			var level = this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-level' );
-			if ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || this.classList.contains( 'calculator-field' ) ||
+			if ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || this.classList.contains( 'gtc-field' ) ||
 				( this.dataset.counter && this.dataset.counter !== 'level' ) ) {
 				return;
 			}
@@ -924,28 +972,46 @@
 			if ( !this.dataset.calculatorFormat ) {
 				this.dataset.calculatorFormat = 'game';
 			}
-			this.classList.add( 'calculator-field' );
+			this.classList.add( 'gtc-field' );
 		} );
+	};
+
+	// A level box keeps to whole levels within its min and max, as the game does: a
+	// typed 80 where the max is 50 reads 50, and the row computes there.
+	var clampLevel = function ( input ) {
+		if ( !input.classList || !input.classList.contains( 'calculator-level' ) || input.value === '' ) {
+			return;
+		}
+		var value = Number( input.value );
+		if ( isNaN( value ) ) {
+			return;
+		}
+		var low = input.min === '' ? 0 : Number( input.min );
+		var high = input.max === '' ? Infinity : Number( input.max );
+		var kept = Math.min( high, Math.max( low, Math.floor( value ) ) );
+		if ( kept !== value ) {
+			input.value = String( kept );
+		}
 	};
 
 	var setup = function ( $content ) {
 		levelFills( $content );
-		// We allow users to group calculator widgets inside a <div class="calculator-container"> to scope
+		// We allow users to group calculator widgets inside a <div class="gtc-container"> to scope
 		// ids just to that group. That way you can use a specific template multiple times on the same page.
 		// (Perhaps we should turn it into a <fieldset>?).
-		var containers = Array.from( $content.find( '.calculator-container' ) );
+		var containers = Array.from( $content.find( '.gtc-container' ) );
 		for ( var i = 0; i < containers.length; i++ ) {
-			var calc = new CalculatorWidgets( Array.from( containers[i].getElementsByClassName( 'calculator-field' ) ), containers[i] );
+			var calc = new CalculatorWidgets( Array.from( containers[i].getElementsByClassName( 'gtc-field' ) ), containers[i] );
 		}
 		// Anything not in a container is scoped to the page.
-		var elms = Array.from( $content.find( '.calculator-field' ) );
+		var elms = Array.from( $content.find( '.gtc-field' ) );
 		new CalculatorWidgets( elms, $content[0] );
 
-		$content.find( '.calculator-field-label').replaceWith( function() {
+		$content.find( '.gtc-field-label').replaceWith( function() {
 			var l = $( '<label>' );
 			// For accessibility reasons with codex, we sometimes have to make a label with no for attribute (e.g. radiogroups)
 			if ( this.dataset.for !== undefined ) {
-				if (  !this.dataset.for.match( /^(?:calcdisambig-\d+-)?calculator-field-[a-zA-Z_][a-zA-Z0-9_]*$/ ) || !$content.find( '#' + $.escapeSelector( this.dataset.for ) ).length ) {
+				if (  !this.dataset.for.match( /^(?:gtcdisambig-\d+-)?gtc-field-[a-zA-Z_][a-zA-Z0-9_]*$/ ) || !$content.find( '#' + $.escapeSelector( this.dataset.for ) ).length ) {
 					return this;
 				}
 				l.attr( 'for', this.dataset.for );
@@ -962,9 +1028,9 @@
 			if ( this.classList.contains( 'cdx-label__label' ) ) {
 				mw.loader.load( '@wikimedia/codex' );
 			}
-			if ( this.className !== 'calculator-field-label' ) {
+			if ( this.className !== 'gtc-field-label' ) {
 				var extraClass = this.dataset.calculatorClass === undefined ? '' : ' ' + this.dataset.calculatorClass;
-				l.attr( 'class', this.className.replace( /(^| )calculator-field-label( |$)/g, ' ' ) + extraClass );
+				l.attr( 'class', this.className.replace( /(^| )gtc-field-label( |$)/g, ' ' ) + extraClass );
 			}
 
 			l.append( this.childNodes );
@@ -1056,24 +1122,24 @@
 			var type = elm.dataset.calculatorType;
 			var readonly = !!elm.dataset.calculatorReadonly;
 			var id = elm.id.toString();
-			if ( id.match( /^(?:calcdisambig-\d+-)?calculator-field-__proto__$/ ) || elm.dataset.calculatorName === '__proto__' ) {
+			if ( id.match( /^(?:gtcdisambig-\d+-)?gtc-field-__proto__$/ ) || elm.dataset.calculatorName === '__proto__' ) {
 				// be paranoid
 				throw new Error( "Invalid calculator id: " + id );
 			}
 			if ( !id ) {
-				id = 'calculator-field-auto' + Math.floor( Math.random()*10000000 ) + 'unnamed';
+				id = 'gtc-field-auto' + Math.floor( Math.random()*10000000 ) + 'unnamed';
 			}
-			if ( this.parent.classList.contains( 'calculator-container' ) && document.getElementById( id ) !== elm ) {
+			if ( this.parent.classList.contains( 'gtc-container' ) && document.getElementById( id ) !== elm ) {
 				// There is a duplicate id, and we are not at the top level.
 				// This is not ideal, as you can't reference it using other attributes (e.g. aria-labelledby, aria-describedby) or link targets, but at least we won't label the wrong thing.
-				var labelsToUpdate = this.parent.querySelectorAll( ":scope .calculator-field-label[data-for=\"" + CSS.escape( id ) + "\"]" );
-				id = 'calcdisambig-' + this.rand + '-' + id;
+				var labelsToUpdate = this.parent.querySelectorAll( ":scope .gtc-field-label[data-for=\"" + CSS.escape( id ) + "\"]" );
+				id = 'gtcdisambig-' + this.rand + '-' + id;
 				for ( var l = 0; l < labelsToUpdate.length; l++ ) {
 					labelsToUpdate[l].dataset.for = id;
 				}
 			}
 			var defaultVal = ("" + elm.textContent).trim();
-			if ( type === undefined || !id.match( /^(?:calcdisambig-\d+-)?calculator-field-[a-zA-Z_][a-zA-Z0-9_]*$/ ) ) {
+			if ( type === undefined || !id.match( /^(?:gtcdisambig-\d+-)?gtc-field-[a-zA-Z_][a-zA-Z0-9_]*$/ ) ) {
 				console.log( "Skipping " + id );
 				continue;
 			}
@@ -1092,8 +1158,8 @@
 			}
 			if ( type !== 'plain' && type !== 'passthru' ) {
 				var input = type === 'select' ? createSelect( elm ) : document.createElement( 'input' );
-				input.className = 'calculator-field-live';
-				if ( elm.className !== 'calculator-field' ) input.className += ' ' + elm.className.replace( /(^| )calculator-field($| )/g, ' ' );
+				input.className = 'gtc-field-live';
+				if ( elm.className !== 'gtc-field' ) input.className += ' ' + elm.className.replace( /(^| )gtc-field($| )/g, ' ' );
 				input.readOnly = readonly;
 				// If defaultVal is empty, we start the textbox value out as empty instead of NaN.
 				if ( defaultVal !== '' ) {
@@ -1121,11 +1187,11 @@
 				if ( elm.dataset.calculatorNanText ) input.dataset.calculatorNanText = elm.dataset.calculatorNanText;
 				if ( type === 'radio' ) {
 					// Name is primarily for radio groups. Prefix to prevent dom clobbering or in case it ends up in a form somehow. Add rand to make unique between scoping containers
-					if ( elm.dataset.calculatorName ) input.name = 'calcgadget-' + this.rand + '-' + elm.dataset.calculatorName;
+					if ( elm.dataset.calculatorName ) input.name = 'gtcgadget-' + this.rand + '-' + elm.dataset.calculatorName;
 					if ( radioGroups[elm.dataset.calculatorName] === undefined ) {
 						radioGroups[elm.dataset.calculatorName] = [];
 					}
-					radioGroups[elm.dataset.calculatorName][radioGroups[elm.dataset.calculatorName].length] = id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' );
+					radioGroups[elm.dataset.calculatorName][radioGroups[elm.dataset.calculatorName].length] = id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' );
 				}
 				if ( elm.dataset.calculatorInputmode ) input.inputMode = elm.dataset.calculatorInputmode;
 				if ( elm.dataset.calculatorEnterkeyhint ) input.enterKeyHint = elm.dataset.calculatorEnterkeyhint;
@@ -1184,7 +1250,7 @@
 					}
 				}
 				if ( elm.dataset.calculatorMapping && type === 'text') {
-					this.processMapping( elm.dataset.calculatorMapping, id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' ) );
+					this.processMapping( elm.dataset.calculatorMapping, id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' ) );
 				}
 
 				input.id = id;
@@ -1192,8 +1258,8 @@
 				elm = input;
 				input.addEventListener( 'input', this.changeHandler.bind(this) );
 			} else {
-				elm.classList.remove( 'calculator-field' );
-				elm.classList.add( 'calculator-field-live' );
+				elm.classList.remove( 'gtc-field' );
+				elm.classList.add( 'gtc-field-live' );
 				if ( elm.dataset.calculatorClass ) elm.className += ' ' + elm.dataset.calculatorClass;
 				if ( ['off', 'polite', 'assertive' ].indexOf( elm.dataset.calculatorAriaLive ) !== -1 ) {
 					elm.setAttribute( 'aria-live', elm.dataset.calculatorAriaLive );
@@ -1210,10 +1276,10 @@
 					elm.id = id;
 				}
 				if ( elm.dataset.calculatorMapping && type === 'plain') {
-					this.processMapping( elm.dataset.calculatorMapping, id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' ) );
+					this.processMapping( elm.dataset.calculatorMapping, id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' ) );
 				}
 			}
-			var itemId = id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' );
+			var itemId = id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' );
 			this.itemList[itemId] = formulaAST;
 			this.elmList[itemId] = elm;
 		}
@@ -1541,12 +1607,12 @@
 
 	CalculatorWidgets.prototype.setupButtons = function() {
 		var calc = this;
-		$( this.parent ).find( '.calculator-field-button' ).replaceWith( function () {
+		$( this.parent ).find( '.gtc-field-button' ).replaceWith( function () {
 			var b = $( '<button type="button">' );
 			if ( this.id && this.id !== '__proto__' ) {
 				b.attr( 'id', this.id );
 			} else {
-				b.attr( 'id', 'calculator-button-' + Math.ceil(Math.random()*100000000000) );
+				b.attr( 'id', 'gtc-button-' + Math.ceil(Math.random()*100000000000) );
 			}
 			if ( this.title ) {
 				b.attr( 'title', this.title );
@@ -1557,9 +1623,9 @@
 			if ( this.classList.contains( 'cdx-button' ) ) {
 				mw.loader.load( '@wikimedia/codex' );
 			}
-			if ( this.className !== 'calculator-field-button' ) {
+			if ( this.className !== 'gtc-field-button' ) {
 				var extraClass = this.dataset.calculatorClass === undefined ? '' : ' ' + this.dataset.calculatorClass;
-				b.attr( 'class', this.className.replace( /(^| )calculator-field-button( |$)/g, ' ' ) + extraClass );
+				b.attr( 'class', this.className.replace( /(^| )gtc-field-button( |$)/g, ' ' ) + extraClass );
 			}
 			if ( this.dataset.calculatorAlt ) {
 				b.attr( 'aria-label', this.dataset.calculatorAlt );
@@ -1601,12 +1667,12 @@
 			return b;
 		} );
 		// This is meant to allow image map type things.
-		$( this.parent ).find( '.calculator-field-buttonraw' ).each( function () {
+		$( this.parent ).find( '.gtc-field-buttonraw' ).each( function () {
 			if (!this.id || this.id === '__proto__') {
-				this.id = 'calculator-button-' + Math.ceil(Math.random()*100000000000);
+				this.id = 'gtc-button-' + Math.ceil(Math.random()*100000000000);
 			}
 			// Make sure we do not process twice.
-			this.classList.remove( 'calculator-field-buttonraw' );
+			this.classList.remove( 'gtc-field-buttonraw' );
 			connectButtonToFormula(
 				calc,
 				$(this),
@@ -1616,20 +1682,22 @@
 				this.dataset.calculatorMaxIterations,
 				this.dataset.calculatorToggle,
 				this.dataset.calculatorUntil,
-				this.classList.contains( 'calculator-field-buttondraggable' )
+				this.classList.contains( 'gtc-field-buttondraggable' )
 			);
 		} );
 	};
 
 	CalculatorWidgets.prototype.changeHandler = function(e) {
+		// idleon.wiki: a level box keeps to its limits and to whole levels.
+		clampLevel( e.target );
 		this.inProgressRefresh = Object.create(null);
 		var unsetBusy = this.setBusy();
 		doStats();
 		e.target.removeAttribute( 'data-calculator-real-value' );
-		var itemId = e.target.id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' );
+		var itemId = e.target.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' );
 		var itemsToRefresh = [ this.backlinks[itemId] ];
 		this.inProgressRefresh[itemId] = true;
-		this.setValueProperties( e.target, getValueOfElm( e.target, this.mappingInput[e.target.id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' )] ) );
+		this.setValueProperties( e.target, getValueOfElm( e.target, this.mappingInput[e.target.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' )] ) );
 
 		var staritem = itemId.replace( /[0-9]+$/, '*' );
 		if ( itemId.match( /[0-9]+$/ ) && this.backlinks[staritem]  ) {
@@ -1712,10 +1780,10 @@
 
 	// Set a data attribute, classes, etc. For ease of targeting via CSS.
 	CalculatorWidgets.prototype.setValueProperties = function ( elm, value ) {
-			var itemId = elm.id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' );
+			var itemId = elm.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' );
 			elm.dataset.calculatorFieldValue = value.toFixed(5);
 			if ( !itemId.match( /^auto\d\d\d\d+unnamed$/ ) ) {
-				this.parent.style.setProperty( '--calculator-' + itemId, value );
+				this.parent.style.setProperty( '--gtc-' + itemId, value );
 			}
 			if ( !isNaN( value ) && !almostEquals( value, 0 ) ) {
 				elm.classList.remove( 'calculator-value-false' );
@@ -1796,7 +1864,7 @@
 			// Special handling for radio buttons to prevent loops from indirect clicks.
 			// If someone clicked a different radio button, we want to refresh dependencies of the unclicked button that is now deselected
 			// but we don't want to re-evaluate its formula which might reselect it.
-			if ( elm.type === 'radio' && this.inProgressRefresh['--radio-' + elm.name.replace( /^calcgadget-\d+-/, '' )] ) {
+			if ( elm.type === 'radio' && this.inProgressRefresh['--radio-' + elm.name.replace( /^gtcgadget-\d+-/, '' )] ) {
 				this.setValueProperties( elm, getValueOfElm( elm, this.mappingInput[itemId] ) );
 				continue;
 			}
@@ -1808,7 +1876,7 @@
 
 	CalculatorWidgets.prototype.setValue = function( elm, res ) {
 		this.setValueProperties( elm, res );
-		var mappingOut = this.mappingOutput[elm.id.replace( /^(?:calcdisambig-\d+-)?calculator-field-/, '' )]
+		var mappingOut = this.mappingOutput[elm.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' )]
 		if ( elm.tagName === 'INPUT' ) {
 			if ( elm.type === 'range' ) {
 				elm.value = res;
