@@ -20,10 +20,20 @@ the opt-in.)
 become cards or lists, and tables of numbers stay tables. Few readers
 compare one column across rows, so a table is not kept only for comparison.
 
-**3. The style for each kind is open.** It is chosen from the renderings
-page. Recommended: T2 compact table (with T1's scroll box for wider
-tables), U3 two-column list, and B3 coordinate tiles on a phone with B2's
-named board and key on a desktop.
+**3. The looks, chosen 2026-10-03 on the sandbox.**
+- **Upgrade lists**: U2 (a card per upgrade, fields as chips above the
+  effect text) on a phone, U3 (two-column list) on a desktop.
+- **Numbers tables**: T3, a card per row on a phone (label and value lines)
+  and T1 (refined table) on a desktop.
+- **Cards or a table is decided table by table.** Cards are used where they
+  look good; a table that reads better as a table stays one. No kind is
+  converted wholesale.
+- **Boards**: Research's Grid uses coordinate tiles (B3), because its
+  coordinates are the game's own. No other board carries coordinates;
+  Gaming's Palette, and any other board, uses numbered tiles (B1, the W13
+  standard).
+- Cards are one height per row, content at the top, spare height below;
+  every card lists the same fields, an empty one as a dash.
 
 **4. Scope.** The bot's tables, through `Module:GameTable`. Research's Grid
 becomes a board. The phone rule covers every other table. Hand-written
@@ -56,3 +66,12 @@ is still being decided.
 **11. Off-centre pictures are open.** `Singulon.png` (32 x 32) has its ring
 drawn in rows 10 to 30, so it sits 12.5% low in a box centred on the file.
 Options: a CSS shift per affected picture, a trimmed upload, or leaving it.
+
+**12. The Calculator gadget needs each field once per page (2026-10-03).**
+The gadget (mediawiki.org's Global-Calculator, loaded by
+`MediaWiki:Gadget-Calculator.js`) finds fields by `id`. Drawing a table twice
+on one page, as decision 9's both-forms plan does, repeats every
+`calculator-field-*` id: on the sandbox each of Arcane Cultist's ids appeared
+8 times, and the Wand Drops calculator showed "?". How the new look is drawn
+without repeating them is open (the gadget builds it in the browser, or ids
+renamed in one copy, or the calculator in one form only).
