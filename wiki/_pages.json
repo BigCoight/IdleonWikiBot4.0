@@ -640,6 +640,10 @@
   "title": "Module:QuestItems"
  },
  {
+  "file": "Module_ItemRows.lua",
+  "title": "Module:ItemRows"
+ },
+ {
   "file": "Module_Beanstalk.lua",
   "title": "Module:Beanstalk"
  },
