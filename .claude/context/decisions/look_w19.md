@@ -93,3 +93,20 @@ list the same lines.
 
 **15. The narrow layout starts at 850 px**, the wiki's own breakpoint, for the
 looks and for the phone rule (was 720 px).
+
+**16. No opt-in: the new look replaces the old (the maintainer, 2026-10-03).**
+The bot's tables change for every reader; there is no Beta gadget, no
+"Try the new look" switch and no `?newlook=1`. This supersedes the brief's
+"The new look is opt-in first" and its acceptance line on the opt-in, and
+decisions 9 (both looks kept), 10 (what needs the opt-in) and 12's
+browser-built look. The architect updates the brief.
+
+**17. Cards by default; `style` keeps a table.** A table drawn by
+`Module:GameTable` takes the card looks; a `style` parameter is set only on
+the tables that look bad as cards, and keeps them a table (T1 on every
+width, with the phone rule). Chosen table by table with the maintainer.
+
+**18. One copy of every cell.** With no switch, each table is drawn once; a
+look that differs by width (U2 on a phone, U3 on a desktop; T3) is one
+markup restyled by CSS, never two copies, so every calculator field exists
+once (decision 12's rule).
