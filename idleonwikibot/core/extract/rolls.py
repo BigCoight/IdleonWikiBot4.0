@@ -96,6 +96,8 @@ class Path:
     slot: int | None = None
     #: Account slots the path sets to a literal: ``{"slot", "value"}``.
     settings: list[dict[str, Any]] = field(default_factory=list)
+    #: How many monsters a loop spawns, each through its own pass.
+    spawn_count: Any = None
 
     def fork(self, *added: dict[str, Any]) -> Path:
         return Path(
@@ -110,6 +112,7 @@ class Path:
             self.times,
             self.slot,
             list(self.settings),
+            self.spawn_count,
         )
 
 
@@ -177,6 +180,10 @@ class RollReader:
             parts = [head.child_by_field_name(name) for name in ("initializer", "body")]
             if self.uses:
                 path.times = self._count(head, path)
+            if self._spawns_in(head):
+                # Each pass spawns one monster, rolling which afresh: the
+                # count is stated, and the leaf holds one pass's roll.
+                path.spawn_count = self._count(head, path, spawning=True)
             return self._run([*(part for part in parts if part is not None), *rest], path)
         if kind in ("expression_statement", "lexical_declaration", "variable_declaration"):
             return self._run([*head.named_children, *rest], path)
@@ -259,6 +266,14 @@ class RollReader:
                 return True
         return any(self._touches(child, before) for child in node.named_children)
 
+    def _spawns_in(self, loop: Node) -> bool:
+        """Whether a loop's body spawns a monster."""
+        body = loop.child_by_field_name("body")
+        return body is not None and any(
+            text_of(one["call"], self.source).endswith(SPAWN)
+            for one in matches(body, "((call_expression function: (_) @call))")
+        )
+
     def _may_draw(self, value: Node) -> bool:
         """Whether an assigned value can be a draw: a random call, or a temporary."""
         value = unwrapped(value)
@@ -336,8 +351,12 @@ class RollReader:
             return self._value(right, path)
         return {"computed": text_of(value, self.source)}
 
-    def _count(self, loop: Node, path: Path) -> Any:
-        """How many times ``for(i=0; N>i;)`` or ``for(i=0,m=draw; i<m;)`` runs."""
+    def _count(self, loop: Node, path: Path, spawning: bool = False) -> Any:
+        """How many times ``for(i=0; N>i;)`` or ``for(i=0,m=draw; i<m;)`` runs.
+
+        A spawning loop may run as many times as the draw attribute holds
+        (``for(i=0,m=0|DummyNumber; i<m;)``): that is the quantity the path set.
+        """
         condition = loop.child_by_field_name("condition")
         initializer = loop.child_by_field_name("initializer")
         if condition is None:
@@ -359,8 +378,21 @@ class RollReader:
             for one in matches(initializer, "((assignment_expression) @set)"):
                 target = one["set"].child_by_field_name("left")
                 if target is not None and text_of(target, self.source) == name:
-                    return self._value(self._field(one["set"], "right"), path)
-        return self._value(bound, path)
+                    return self._bound(self._field(one["set"], "right"), path, spawning)
+        return self._bound(bound, path, spawning)
+
+    def _bound(self, value: Node, path: Path, spawning: bool) -> Any:
+        """A loop's bound; in a spawning loop ``0|DummyNumber`` is the path's quantity."""
+        value = unwrapped(value)
+        if not spawning:
+            return self._value(value, path)
+        if value.type == "binary_expression" and self._operator(value) == "|":
+            left = unwrapped(self._field(value, "left"))
+            if left.type == "number" and literal(left, self.source) == 0:
+                value = unwrapped(self._field(value, "right"))
+        if self._reads_attribute(value, DRAW) and isinstance(path.quantity, (int, float)):
+            return path.quantity
+        return self._value(value, path)
 
     def _assign_name(self, name: str, value: Node, rest: list[Node], path: Path) -> list[Path]:
         path.env[name] = value
@@ -680,6 +712,7 @@ class RollReader:
             "effects": path.effects,
             "account_settings": path.settings,
             **({"times": path.times, "slot": path.slot} if self.uses else {}),
+            **({"spawn_count": path.spawn_count} if path.spawn_count is not None else {}),
         }
 
     def _field(self, node: Node, name: str) -> Node:
@@ -864,6 +897,7 @@ def _key(leaf: dict[str, Any], states: list[str], extra: str | None = None) -> s
             leaf["account_settings"],
             leaf.get("times"),
             leaf.get("slot"),
+            leaf.get("spawn_count"),
             shown,
         )
     )

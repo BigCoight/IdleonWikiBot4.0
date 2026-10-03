@@ -40,6 +40,7 @@ from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import ASSETS_SECTION
 from idleonwikibot.core.logic.rules import RULES_FILE
+from idleonwikibot.core.store import history
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import digest_of
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -291,6 +292,9 @@ def capture(
         stated=stated,
     )
     _store_inputs(archive, sha256, inputs, result)
+    history.add(
+        history.folder(exported_root), result.entry, history.values_of_sections(roots["sections"])
+    )
     # No label, no row in the version table -- but the register always gets a
     # line, because what the archive holds is not the same question as what
     # somebody has decided to call it.

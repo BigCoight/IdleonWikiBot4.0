@@ -55,6 +55,8 @@ def use_table(
             entry["quantity"] = _number(row.quantity if row.quantity is not None else 1)
         if row.times is not None:
             entry["times"] = _number(row.times)
+        elif row.times_low is not None and row.times_high is not None:
+            entry["timesLow"], entry["timesHigh"] = _number(row.times_low), _number(row.times_high)
         out.append(entry)
     return {"item": names.item_name(item), "itemId": item, "rows": out}
 

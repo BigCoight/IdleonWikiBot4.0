@@ -47,17 +47,23 @@ def v122(extracted: Callable[..., Version]) -> Version:
     return extracted("1.22")
 
 
-def test_the_history_to_1_22_holds_eight_editions(v122: Version) -> None:
+def test_the_history_to_1_22_holds_both_series_twelve_editions(v122: Version) -> None:
+    # The old series' last edition, Summer Break 2025, runs on into 1.00 with
+    # the same key and lineup: one edition, dated by its first build.
     history = EventShopHistoryRepo.load(v122)
-    builds = sorted({one.build for row in history.as_list for one in row.editions})
-    assert builds == ["1.00", "1.00e", "1.04", "1.06", "1.09", "1.13", "1.19", "1.20c"]
+    builds = {one.build for row in history.as_list for one in row.editions}
+    assert builds == {
+        "O2.12b", "O2.24", "O2.28", "O2.34b", "O2.38",
+        "1.00e", "1.04", "1.06", "1.09", "1.13", "1.19", "1.20c",
+    }
 
 
 def test_a_returning_upgrade_is_one_row_with_every_event(v122: Version) -> None:
     history = EventShopHistoryRepo.load(v122)
     storage = history.require("10")
     assert [(one.build, one.event, one.price) for one in storage.editions] == [
-        ("1.00", "SummerFRlessgo", 15),
+        ("O2.28", "ValOn", 10),
+        ("O2.38", "SummerFRlessgo", 15),
         ("1.06", "LovelyDovey", 15),
         ("1.20c", "CropFun", 20),
     ]
@@ -68,7 +74,7 @@ def test_a_renamed_upgrade_keeps_its_old_name_in_its_old_edition(v122: Version) 
     # upgrade: keyed by name, it would be two rows.
     page = EventShopHistoryRepo.load(v122).require("17")
     assert [(one.build, str(one.name), one.price) for one in page.editions] == [
-        ("1.00", "Extra Page", 22),
+        ("O2.38", "Extra Page", 22),
         ("1.13", "Another Page", 50),
     ]
 
@@ -100,3 +106,13 @@ def test_a_capture_is_filed_with_its_edition(tmp_path: Path) -> None:
     assert entry is not None
     record = read_edition(archive.root / entry.directory)
     assert record is not None and record["event"] == "CropFun"
+
+
+def test_every_edition_is_named_as_the_wiki_names_it(v122: Version) -> None:
+    # The server key and the build label are internal names; the wiki shows
+    # the edition (`Summer Break 2025`), from event_editions.toml.
+    history = EventShopHistoryRepo.load(v122)
+    named = {one.event: one.edition for row in history.as_list for one in row.editions}
+    assert named["SummerFRlessgo"] == "Summer Break 2025"
+    assert named["WintoOn"] == "Giftmas 2024"
+    assert all(named.values())

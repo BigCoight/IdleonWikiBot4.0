@@ -214,3 +214,30 @@ def test_a_milestone_sets_its_slot_past_the_band() -> None:
     assert milestone
     assert all(one["account_settings"] == [{"slot": 25, "value": 1001}] for one in milestone)
     assert all(one["account_settings"] == [] for one in found if one["item"] != "N")
+
+
+def test_a_spawning_loop_states_how_many_it_spawns() -> None:
+    # The 2021 Beach Oyster draws 1 to 3 into the draw attribute, then loops
+    # that many times, each pass spawning one monster; a reader that takes one
+    # pass without the count publishes one monster per oyster.
+    found = leaves(
+        f"var e=a.engine,t=c.randomFloatBetween(1,100);e.gameAttributes.h.DummyNumber=t;"
+        f"if(64>{DRAW}){SET_DRAW}=1;else {SET_DRAW}=2;"
+        f"for(i=0,n=0|{DRAW};i<n;){{i++;"
+        f'if(38>c.randomInt(1,100))a.engine.gameAttributes.h.DummyText="crabcakeB";'
+        f'else a.engine.gameAttributes.h.DummyText="shovelY";'
+        f"r._customBlock_CreateMonster(a.engine.getGameAttribute(\"DummyText\"),1,0)}}"
+        f'{ITEM}="Pearl1";{SET_DRAW}=1'
+    )
+    assert sorted((one["monster"], one["spawn_count"]) for one in found) == [
+        ("crabcakeB", 1),
+        ("crabcakeB", 2),
+        ("shovelY", 1),
+        ("shovelY", 2),
+    ]
+    assert all(one["item"] == "Pearl1" and one["quantity"] == 1 for one in found)
+
+
+def test_a_loop_that_spawns_nothing_states_no_count() -> None:
+    found = leaves(f'for(o=0;o<3;)o++;{ITEM}="A"')
+    assert "spawn_count" not in found[0]

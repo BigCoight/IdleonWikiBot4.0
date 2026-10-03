@@ -45,6 +45,7 @@ from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
 from idleonwikibot.core.extract.dungeon_ranks import DUNGEON_RANKS
+from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.enemy_rules import ENEMY_RULES
 from idleonwikibot.core.extract.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
@@ -70,6 +71,7 @@ from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
 from idleonwikibot.core.extract.killroy_shop_rules import KILLROY_SHOP
 from idleonwikibot.core.extract.lab_board import LAB_BOARD
 from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
+from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.core.extract.master_class_tasks import MASTER_CLASS_TASKS
 from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
@@ -231,7 +233,14 @@ def facts_pass(
     A fact that cannot be read is recorded as failed **by name** and the others
     are still written: one relocated constant should cost that constant, not
     the rest.
+
+    A build of the game's earlier compiler is read through
+    :func:`~core.extract.early_output.normalise`, which rewrites its forms into
+    the ones the facts are written for; ``tree`` is then not used.
     """
+    if is_early(source):
+        source = normalise(source)
+        tree = parse(source)
     records, refused = read_facts(tree, source, FACTS)
     results = [
         SectionResult(

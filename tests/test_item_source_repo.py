@@ -179,6 +179,34 @@ def _repo() -> ItemSourceRepo:
     repo.maps = _Rows(  # type: ignore[assignment]
         {"GrasslandaTown": SimpleNamespace(id=0, name="Blunder Hills")}
     )
+    repo.timely = _Rows(  # type: ignore[assignment]
+        {
+            "EventBox:Quest49:Quest50": SimpleNamespace(
+                item="Quest50",
+                kind=SourceKind.EventBox,
+                reference="Quest49",
+                when=["Summer Break 2021"],
+                chance=0.05,
+                quantity=1,
+                name="",
+                available=False,
+                runtime=False,
+            )
+        }
+    )
+    repo.uses = _Rows(  # type: ignore[assignment]
+        {
+            "Quest71:0": SimpleNamespace(
+                used="Quest71", item="PremiumGem", quantity=1000, chance=0.0001, states=[]
+            )
+        }
+    )
+    repo.random_events = _Rows(  # type: ignore[assignment]
+        {"EquipmentHats78": SimpleNamespace(item="EquipmentHats78", boss="mushG", one_in=80)}
+    )
+    repo.names = SimpleNamespace(  # type: ignore[assignment]
+        resolved=lambda _source, key: {"Quest49": "Summer Cooler", "Quest71": "Gem Envelope"}.get(key)
+    )
     return repo
 
 
@@ -213,6 +241,9 @@ ROUTES = (
     ("_post_office", "PostOfficeOrderRepo"),
     ("_code", "ItemCodeGrantRepo"),
     ("_custom", "overrides/tables/custom_sources.toml"),
+    ("_timely", "TimelySourceRepo"),
+    ("_item_uses", "ItemUseOutcomeRepo"),
+    ("_random_events", "RandomEventRewardRepo"),
 )
 
 
@@ -249,6 +280,47 @@ def test_every_route_build_runs_is_checked_above() -> None:
         if name.startswith("_") and callable(getattr(ItemSourceRepo, name, None))
     }
     assert called == {name for name, _ in ROUTES} | {"_shops"}
+
+
+def test_a_timely_source_is_named_after_its_box_and_says_when_it_ran() -> None:
+    [one] = _run("_timely")
+    assert (one.kind, one.name, one.named_by) == (
+        SourceKind.EventBox,
+        "Summer Cooler",
+        SourceNamedBy.Item,
+    )
+    assert (one.when, one.available, one.chance) == (["Summer Break 2021"], False, 0.05)
+
+
+def test_a_named_route_replaces_the_code_grant_from_the_same_behaviour() -> None:
+    # The box's own branch hands the item over in the inventory's behaviour; that
+    # grant is the box's, unnamed, and goes. A grant elsewhere stays.
+    repo = _repo()
+    repo.code = _Rows(  # type: ignore[assignment]
+        {
+            "Quest50": SimpleNamespace(
+                item="Quest50",
+                grants=[
+                    SimpleNamespace(
+                        reference="scripts.ActorEvents_38._customEvent_OpenEventBox",
+                        bundle="",
+                        quantity=1,
+                        runtime=False,
+                    ),
+                    SimpleNamespace(
+                        reference="scripts.ActorEvents_1._event_KILL",
+                        bundle="",
+                        quantity=1,
+                        runtime=False,
+                    ),
+                ],
+            )
+        }
+    )
+    found = _DefaultDict()
+    repo._timely(found)
+    repo._code(found)
+    assert [str(one.kind) for one in found["Quest50"]] == ["EventBox", "Code"]
 
 
 def test_a_monster_the_game_defines_is_named_from_its_own_table() -> None:

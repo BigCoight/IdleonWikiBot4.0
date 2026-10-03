@@ -319,10 +319,31 @@ Writes the event shop edition -- the upgrades on sale, at that build's prices --
 into every capture that has none, from its archived bundle. A capture filed by
 `archive capture` or `update` gets its edition when it is filed; this is for the
 captures filed before that, and leaves any capture with an edition untouched.
-`EventShopHistoryRepo` reads the editions.
+`EventShopHistoryRepo` reads the history in `exported/history/event_shop.json`
+(`archive history`), not these files.
 
 ```bash
 python -m idleonwikibot archive event-shop
+```
+
+### `archive history`
+
+Adds every capture that `exported/history/` lacks: what each build sold of the
+game's time-limited content, one record per capture -- the Gem Shop's Limited
+Specials (`limited_specials.json`), the event shop's edition
+(`event_shop.json`), and each event box's table with the live minigame's prizes
+(`event_prizes.json`, a box unchanged from the record before written as the
+same). Each capture's archived bundle is read once for all three, from
+`archive-old/` first, where this checkout has it, then `archive/`; a record
+already held is never re-derived. The folder is committed: it is the only copy
+git holds of what the builds before the renumbering sold. A capture filed by
+`archive capture` or `update` is added when it is filed.
+`LimitedSpecialsHistoryRepo`, `EventShopHistoryRepo` and `TimelySourceRepo`
+read it. A bundle takes fifteen seconds or more, so `--workers` reads several at
+once.
+
+```bash
+python -m idleonwikibot archive history --workers 6
 ```
 
 ### `server fetch`
