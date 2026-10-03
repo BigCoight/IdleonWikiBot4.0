@@ -216,10 +216,10 @@ function p.tab(frame)
         end
         rows[#rows + 1] = { key = recipe.item, cells = cells }
     end
-    -- A table, as the anvil's own list reads: the recipe across the row, where it
-    -- is unlocked in its own last column. Cards put the long source text first.
-    return T.draw(frame, { name = 'tab' .. string.format('%d', n), form = 'table',
-        class = 'wikitable sortable mw-collapsible stickyHeader',
+    -- Number cards: the item names each card, every other field labelled under
+    -- it -- the recipe's resources first, where the recipe is unlocked last.
+    return T.draw(frame, { name = 'tab' .. string.format('%d', n), form = 'numbers',
+        class = 'wikitable sortable mw-collapsible',
         caption = '[[File:' .. tab.tier .. ' Tier.png|300px]]', rows = rows, columns = {
             { id = 'craft', head = '#', align = 'center' }, { id = 'item', head = 'Item' }, { id = 'exp', head = 'Exp' },
             { id = 'level', head = '[[File:Smithing.png|25px|link=Smithing]]LV', align = 'center' },
