@@ -79,7 +79,7 @@ function p.compass(frame)
             end
             local picture = shown and ('[[File:Compass ' .. one.name .. '.png|link=]]<br>') or ''
             local cost = dust(one.dust) .. "<br>'''Base Cost: '''" .. T.amount(one.cost) ..
-                "<br>'''Increment: '''" .. string.format('%.10g', one.growth) .. 'x' ..
+                "<br>'''Increment: '''" .. string.format('%.10g', one.growth) .. '&times;' ..
                 "<br>'''Total Cost: '''" .. T.amount(one.costToMax)
             local row = { key = one.name, cells = {
                 name = picture .. one.name,
@@ -148,7 +148,7 @@ function p.drops(frame)
             one.area and ('<p style="margin: 0;">' .. T.area(one.area) .. '</p>') or '',
             '<p style="margin: 0;">[[File:Weakness ' .. one.weakness .. '.png|link=]] <b>' .. one.weakness .. '</b></p>',
             '<p style="margin: 0;">[[File:' .. one.dust.name .. '.png|25px|link=]] ' .. one.dust.name ..
-                ' (x' .. T.amount(one.dust.quantity) .. ')</p>',
+                ' (&times;' .. T.amount(one.dust.quantity) .. ')</p>',
             '<p style="margin: 0;">{{Icons|HP Icon|25}} Health: ' .. T.amount(one.hp) .. '</p>',
             '<p style="margin: 0;">{{Icons|Accuracy Icon|25}} ACC Req: ' .. T.amount(one.accuracy[1]) .. '-' ..
                 T.amount(one.accuracy[2]) .. '</p>',
