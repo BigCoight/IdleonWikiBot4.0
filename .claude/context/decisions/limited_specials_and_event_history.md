@@ -315,3 +315,39 @@ is. `Funny 2hr Feather` (`GemP37`, a usable) had its data on the wiki and no
 page: created with the item skeleton `Funny 2hr Fishy` carries (ItemInfobox,
 ItemSources, ItemRecipe, ItemSections, ItemUsedIn), no error. The event pages
 now link no missing page; their only red links are the three banners.
+
+## Rulings of 2026-10-03 (item sources from what W20 found)
+
+**557. Event boxes, Limited Specials, event minigames, item uses and random
+event bosses are item sources (the maintainer).** `ItemSourceRepo` takes them
+as routes: `TimelySourceRepo` (boxes, minigames, Limited Specials),
+`ItemUseOutcomeRepo` and `RandomEventRewardRepo`, each with an entry in
+`item_routes.toml` and its own `SourceKind`.
+
+**558. A named route replaces what it now states (the maintainer).** A code
+grant compiled into the behaviour the route reads -- the inventory's
+(`scripts.ActorEvents_38`) for a box or an item use, the event screen's
+(`scripts.ActorEvents_670`) for a minigame -- is left out where the route gives
+the item. A `custom_sources.toml` entry is removed where every item it lists
+has a source naming the same box, the same item used, or an edition of the same
+event: Summer Cooler, Guild Giftbox, Beach Oyster, Giftmas Event, Valenslimes
+Day Event, Easter Event, Summer Break Event. 2021 Giftmas Box keeps the three
+items the game's 2021 box does not give (FoodEvent6 to 8); Choco Box and
+Giftmas Box describe editions no build holds and stay. Chosen over adding the
+routes beside both.
+
+**559. Every edition is a source, and one the current build no longer gives
+says so (the maintainer).** `TimelySourceRepo` reads each edition of
+`event_editions.toml` from the build that ran it, out of a third history file,
+`exported/history/event_prizes.json` (each capture's box tables and live
+minigame tiers; a box unchanged from the record before is written as the same,
+367 KB for 220 captures). A row carries the editions or periods it ran in
+(`when`) and whether the current build still gives the item that way
+(`available`): the box still gives it, the minigame still pays it, the current
+lineup still sells it. Chosen over the current build only.
+
+**560. Box folding is a repository (the maintainer's sign-off).**
+`EventBoxTableRepo` folds each box's leaves (`repos/misc/event_box_fold.py`,
+`event_box_rules.py`, `event_box_counts.py`, moved from the wiki layer), ids
+only; the event pages and the history both read it. `Module:Events/data.json`
+is unchanged in meaning.

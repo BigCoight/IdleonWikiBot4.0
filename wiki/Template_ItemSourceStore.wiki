@@ -70,6 +70,13 @@ section that offers it (<code>([[Picnic Stowaway#Beating Up Frogs for some Sauce
 or the game's own words for a condition (<code>(Enter World 4)</code>). Empty
 for a source that waits on nothing.
 
+=== When and Gone ===
+Set on a time-limited source: an event box, an event minigame, a Limited
+Special. <code>When</code> is the event editions it ran in
+(<code>Summer Break 2021, Summer Break 2023</code>), or the Limited Specials
+periods by the day each started. <code>Gone</code> is 1 where the game's current
+build no longer gives the item that way, and absent otherwise.
+
 === Cargo Declare ===
 {{#cargo_declare:_table=ItemSourceData
  |Item=String
@@ -86,6 +93,8 @@ for a source that waits on nothing.
  |Origin=String
  |Runtime=Integer
  |WaitsOn=Wikitext
+ |When=String
+ |Gone=Integer
 }}</noinclude><includeonly>{{#cargo_store:_table=ItemSourceData
  |Item={{{item|}}}
  |Ordering={{{ordering|}}}
@@ -101,4 +110,6 @@ for a source that waits on nothing.
  |Origin={{{origin|}}}
  |Runtime={{{runtime|}}}
  |WaitsOn={{{condition|}}}
+ |When={{{when|}}}
+ |Gone={{{gone|}}}
 }}</includeonly>

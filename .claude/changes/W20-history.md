@@ -39,6 +39,15 @@ renderer: false
   many, the item) where its rolls are independent, and refused otherwise. The
   roll reader states how many monsters a spawning loop makes
   (`RollOutcome.spawn_count`). `Module:Events` takes `part=drops|spawns|number`.
+- **Item sources from every event edition and Limited Specials period.**
+  `TimelySourceRepo` (new) reads each edition from the build that ran it,
+  through a third history file, `event_prizes.json` (`archive history` fills
+  it); `ItemSourceRepo` gains it, `ItemUseOutcomeRepo` and
+  `RandomEventRewardRepo` as routes, `SourceKind` five kinds and `ItemSource`
+  `when` and `available`. On 1.22: 531 more source rows, 93 items with a first
+  published source. A code grant a named route states is replaced by it, and
+  seven `custom_sources.toml` entries are removed. Box folding moves into
+  `EventBoxTableRepo`.
 - On the wiki (each with the maintainer's go): `Gem Shop/Limited Specials`,
   `Module:LimitedSpecials` and its data, nine pictures, `Module:Events` and
   its data (19 editions), and twelve edition pages. Revisions are in
@@ -46,7 +55,8 @@ renderer: false
 
 `format: true`: the export gains `Misc/LimitedSpecialsHistoryRepo`,
 `EventShopEdition` gains `edition`, `EventBoxOutcome` gains `rare` and `spawned`,
-and `RollOutcome` gains `spawn_count` (compared: every registered repository's
+`RollOutcome` gains `spawn_count`, `ItemSource` gains `when` and `available`,
+and the export gains `EventBoxTableRepo` and `TimelySourceRepo` (compared: every registered repository's
 model fields, `main` against this branch). `renderer: false`: no rendered logic
 text of a current build moved; the rules of the 53 early captures would read in
 the minified idiom if their facts were re-derived.

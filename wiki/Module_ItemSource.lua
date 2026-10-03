@@ -25,6 +25,7 @@ end
 local FIELDS = {
     'item', 'ordering', 'kind', 'reference', 'name', 'page',
     'quantity', 'chance', 'table', 'rolls', 'namedBy', 'origin', 'runtime', 'condition',
+    'when', 'gone',
 }
 
 -- One slice of the rows, as ItemSourceStore calls.
