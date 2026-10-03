@@ -55,6 +55,35 @@ re-measured 2026-10-03):
 | Cogs (names, roll odds) | 14 | Construction | **blocked** in Task 10 (`_customEvent_WorkbenchStuff2`); try once, else name it |
 | Kill caps | 46 | Game Mechanics, Game Mechanics AFK | depend on the player's state; **stay hand-written** unless the code says otherwise |
 
+## Tables whose rows live in a module call or a notes page (added 2026-10-03)
+
+> This does not count as a table built from game code, its essentially hand
+> maintained […] Give it to w24, but have a look if theres anything else that is
+> a table like this, even one that draws a lot of information from its notes
+> table
+
+Measured in [`context/state/rows-in-calls-and-notes.md`](../context/state/rows-in-calls-and-notes.md):
+
+- **Module calls that carry rows in their arguments**: `Caverns|collectibles`
+  (`page:`/`image:` for 40 collectibles and a divider), `Caverns|lampWishes`,
+  `Caverns|monumentRewards` on three pages, `Caverns|braveryLines`, and the four
+  Alchemy Chart pages' `BubbleGraph|render` (each bubble's `x1`, `x2`). The call
+  ends as options only (`{{#invoke:Caverns|collectibles}}`): game facts (a
+  collectible's page, a monument's buff, a bubble's formula numbers) from data;
+  pictures from the subject's file mapping (keeping misspelt file names such as
+  `Minecraft_Gem`, `Tabule_Rasastone`); the wiki's text (Kaipu's divider) as
+  `TableNote`s on `Data:Caverns Notes`.
+- **Notes pages that fill data columns** (`.claude/scratch/notes_fields.py`): each
+  field judged against the game. A game fact carried by hand moves to data
+  (likely: Dungeon Items `world`/`achievement`, Dungeon `pass`/`wazam`, Breeding
+  `territory`/`egg`, Bonus Ballot `type`, Guilds `rotates`/`task`, Equinox
+  `unlocks`/`dream`, Tome Bonus `bonus`, Dungeons `unlock`, Laboratory, Random
+  Events, Legend Talents and Weekly Battles `description`); the wiki's own stays
+  (Farming crop names, Area map positions, Skilling `wikiName`, Alchemy
+  `colorName`). Each table must stand with its notes page emptied of game facts.
+- **The check stays**: the inventory counts a call carrying row arguments as
+  hand-written, and `notes_fields.py` is re-run at the end.
+
 ## How it runs
 
 1. **Read-only, a stop**: for each placeholder, whether the game fills it from a
