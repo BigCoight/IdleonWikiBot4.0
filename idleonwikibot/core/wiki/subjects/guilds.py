@@ -3,6 +3,10 @@
 - **Bonuses** (`GuildBonusRepo`): each bonus in the game's order, with its text,
   its growth (the game's function and two coefficients), highest level, the
   bonus and level it needs first (by name), and its GP cost and increase.
+  ``curve`` is its ``{`` as a curve of the level; where the guild screen
+  (`GuildBonusScreenRepo`) writes more, ``inverseCurve`` is its ``}`` (a number
+  less the value), ``membersCurve`` its ``]`` (the level plus a number), and
+  ``screenText`` the text with the screen's second line joined to it.
 - **Tasks** (`GuildTaskRepo`): each task's name, objective and the guild points
   it pays, in the game's order. **A weekly task pays 30 GP, a daily one 10**:
   that is how the game's list tells them apart, and ``kind`` says which. The
@@ -18,10 +22,17 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    curve,
+    scaling_curve,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
+from idleonwikibot.repos.misc.guild_bonus_screen_repo import GuildBonusScreenRepo
 from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
 from idleonwikibot.repos.world3.guild_task_repo import GuildTaskRepo
 
@@ -55,12 +66,39 @@ def _giftbox(source: Source) -> list[dict[str, Any]]:
     return out
 
 
+#: How the game marks a text it cuts and the line that finishes it.
+CUT = "..."
+
+
+def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
+    """A bonus's fills as curves, and its text joined to the screen's second line.
+
+    The two lines are joined with one ``...``, as the screen shows them in turn.
+    """
+    if scaling is None:
+        return {}
+    out: dict[str, Any] = {}
+    drawn = scaling_curve(scaling.func, scaling.x1, scaling.x2)
+    if drawn is not None:
+        out["curve"] = drawn
+    if screen is None:
+        return out
+    if screen.inverse_of is not None and scaling.func == "decay":
+        out["inverseCurve"] = curve("decay", x1=-scaling.x1, x2=scaling.x2, base=float(screen.inverse_of))
+    if screen.members_from is not None:
+        out["membersCurve"] = curve("add", per=1, base=float(screen.members_from))
+    if screen.continued:
+        out["screenText"] = f"{text.removesuffix(CUT).rstrip()}{CUT} {screen.continued.removeprefix(CUT).lstrip()}"
+    return out
+
+
 def guilds_data(source: Source, version: str) -> DataPage:
     """The guild bonuses, tasks and Giftbox."""
     bonuses = source.repo(GuildBonusRepo).as_list
     names = [said(one.name) for one in bonuses]
+    screens = source.repo(GuildBonusScreenRepo)
     out: list[dict[str, Any]] = []
-    for one in bonuses:
+    for index, one in enumerate(bonuses):
         scaling = one.scaling
         out.append(
             {
@@ -77,6 +115,7 @@ def guilds_data(source: Source, version: str) -> DataPage:
                 "needsLevel": one.req_level,
                 "baseCost": one.gp_base_cost,
                 "costIncrease": one.gp_increase,
+                **_screen(said(one.bonus), scaling, screens.get(str(index))),
             }
         )
     tasks = [

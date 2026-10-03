@@ -186,3 +186,19 @@ def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Versi
     assert fills[(0, 12)] == LevelCurve(kind="add", base=5, per=0.1)
     # min(16, 1 + bonus) is capped past the levels it is run at: no curve.
     assert fills[(0, 10)] is None
+
+
+def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
+    from idleonwikibot.core.extract.guild_bonus_screen import _read
+
+    code = (
+        'y.replace(this._DummyText,"}",""+w._customBlock_FormatBonuses(100-x._customBlock_ArbitraryCode5Inputs(a,b,c)),'
+        'this._DummyText=y.replace(this._DummyText,"]",""+Math.round(c.asNumber(this._GenINFO[59][0|c.asNumber(this._GenINFO[64])])+10)),'
+        '0==this._GenINFO[64]?0<w._customBlock_SinTime(.6)&&(this._DummyText="...Storage_Chest_every_week._Next_in_"+w.t()):'
+        '9==this._GenINFO[64]?0<w._customBlock_SinTime(.5)&&(this._DummyText="...Upgrading_this_DECREASES_the_bonus_%@GP,_but_raises_the_Cap"):0'
+    )
+    # A line running into a readout (a timer) ends at its last sentence.
+    assert _read(code) == {"inverseOf": 100, "membersFrom": 10, "continued": {
+        "0": "...Storage Chest every week.",
+        "9": "...Upgrading this DECREASES the bonus % GP, but raises the Cap"}}
+

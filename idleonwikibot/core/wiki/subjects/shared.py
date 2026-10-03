@@ -371,9 +371,11 @@ def _expression(one: dict[str, Any], scale: float = 1) -> str:
         per, base = one["per"] * scale, one.get("base", 0) * scale
         return f"{n(base)} + {n(per)} per {counter}" if base else f"{n(per)} per {counter}"
     if kind in ("decay", "decayMulti"):
-        base = one.get("base", 0) * scale
-        decay = f"{n(one['x1'] * scale)} × {counter} ÷ ({n(one['x2'])} + {counter})"
-        return f"{n(base)} + {decay}" if base else decay
+        x1, base = one["x1"] * scale, one.get("base", 0) * scale
+        decay = f"{n(abs(x1))} × {counter} ÷ ({n(one['x2'])} + {counter})"
+        if base:
+            return f"{n(base)} {'−' if x1 < 0 else '+'} {decay}"
+        return f"−{decay}" if x1 < 0 else decay
     if kind == "power":
         return f"{n(one['per'])}^{counter}"
     if kind == "double":

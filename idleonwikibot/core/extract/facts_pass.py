@@ -62,6 +62,7 @@ from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.core.extract.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.core.extract.gaming_pictures import SEASHELL_PICTURES
+from idleonwikibot.core.extract.guild_bonus_screen import GUILD_BONUS_SCREEN
 from idleonwikibot.core.extract.guild_giftbox import GUILD_GIFTBOX
 from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.core.extract.item_uses import ITEM_USES
@@ -184,6 +185,7 @@ FACTS: tuple[Fact, ...] = (
     MINEHEAD_UPGRADE_FILLS,
     LEGEND_TALENT_FILLS,
     FOUNTAIN_FILLS,
+    GUILD_BONUS_SCREEN,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,

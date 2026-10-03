@@ -35,6 +35,7 @@ CASES = [
     (curve("cheaper", per=1), "value", "{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}"),
     (curve("power", per=3), "value", "{3^level}"),
     (curve("decay", x1=50, x2=10, base=10), "value", "{10 + 50 × level ÷ (10 + level)}"),
+    (curve("decay", x1=-200, x2=50, base=100), "value", "{100 − 200 × level ÷ (50 + level)}"),
 ]
 
 
