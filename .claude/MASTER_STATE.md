@@ -552,6 +552,7 @@ So a landed decision keeps three things and drops the rest:
 | --- | --- |
 | The rule, stated once, in bold | Implementation directions -- the code holds them |
 | Why, including the measurement that proved it | The rejected alternatives, restated |
+| W24 | [Fill every bonus to the per-level standard, and read the last game tables](tasks/W24-fill-every-bonus-to-the-per-level-standard-and-read-the-last-game-tables.md) | [dispatch](prompts/W24-fill-every-bonus-to-the-per-level-standard-and-read-the-last-game-tables.md) | **Opus** | **high** | L | ⏳ **After W16 and W19 merge; builds its own repositories.** Raw game markers on 8 pages (Drop Rate `+{%`, the cauldrons' `$`, Farming/Market `}x`); 335 `X`/`x` placeholders on 30 pages (Sushi Station 102, cauldron Quick Looks 106); the last unread game tables: Worlds area features 129, Guild giftboxes 18, two formula tables 13, Caverns 12, cogs 14 (blocked). `bonus_sweep.py` kept as a check | repositories, bot modules, `.claude/scratch/bonus_sweep.py`, articles |
 | Any limit that still binds | The quote that prompted it, once the rule says the same thing |
 | | "This folds into Task N", once N has landed |
 | | Consequences already stated by the rule |
