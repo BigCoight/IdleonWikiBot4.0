@@ -112,3 +112,8 @@ Every fill in every subject is marked with no subject change; the gadget acts
 only on a fill inside a row naming its level box (`data-gt-level`).
 `p.plain(curve, form)` returns the bare notation for a place a span cannot go
 (an HTML attribute, a link label). Built on the live module with W24.
+Published 2026-10-03: `Module:PerLevel` 100302 (built on W24's 100298;
+`p.plain` equal to the old `p.text` on 13 curves), `Module:Farming` 100303
+(`p.exotic` calls `p.plain`: its fills sit in its own calculator fields). W24
+merges the module text into its copy; a new curve key goes into the module's
+`FIELDS` and the gadget's `curveFormula` together.
