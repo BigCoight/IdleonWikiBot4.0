@@ -51,6 +51,9 @@ def split(args):
 
 
 def text(fragment):
+    # A console render carries its own parser's strip markers, which the second
+    # parse cannot resolve; on a page they resolve in the one parse.
+    fragment = re.sub(r"\?'\"`UNIQ--[\w-]+-QINU`\"'\?", "", fragment)
     fragment = re.sub(r"<style.*?</style>|<!--.*?-->", "", fragment, flags=re.S)
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
 
