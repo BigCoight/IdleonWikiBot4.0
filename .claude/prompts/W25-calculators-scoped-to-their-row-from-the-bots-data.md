@@ -79,6 +79,11 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      the maintainer.
    - **`Module:GameTable` is live on every bot table**: the level box is
      additive, rendered before and after, published with the maintainer's go.
+   - **W24 and W26 run alongside.** W26 is reshaping the cards (layout,
+     quantities, order) in `Module:GameTable`: **hold every change to the
+     module until W26 has merged**, then merge `main` and build the level box
+     into the new card markup. The inventory, the gadget and its sandbox
+     tests need not wait. Coral Reef is also W24's: build on the live page.
    - **Repositories**: this task builds none.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.

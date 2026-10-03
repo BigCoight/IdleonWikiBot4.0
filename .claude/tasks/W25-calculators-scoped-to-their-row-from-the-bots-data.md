@@ -57,6 +57,12 @@ filed 2026-10-03.
 2. **The old gadget**: removed from the definition once no page uses it, or
    kept?
 
+## Coordination
+
+W24 and W26 run alongside (2026-10-03). W26 reshapes the cards in
+`Module:GameTable`; this task's module changes wait until W26 merges, then build
+on the new markup. W24 also edits Coral Reef.
+
 ## Acceptance
 
 - A field drawn twice on one page computes in both places.

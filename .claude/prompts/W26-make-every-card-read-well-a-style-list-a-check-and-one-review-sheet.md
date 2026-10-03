@@ -83,6 +83,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      `var(--base-2)`, `var(--accent-2)`).
    - **The check stays**: `.claude/scratch/card_check.py` flags what a script
      can see, and is re-run at the end.
+   - **W24, W25 and W26 run at the same time.** Build every live edit on the
+     current page with its revision guard; merge `main` before touching a
+     module another of them has changed. W25 holds its `Module:GameTable`
+     changes until W26 merges.
    - **Repositories**: this task builds none.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
