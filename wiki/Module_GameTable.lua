@@ -179,6 +179,7 @@ local function headText(head)
     return mw.text.trim(rest or head)
 end
 
+
 -- A row's cells with the editors' notes applied, and the note itself.
 local function noted(spec, row)
     local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
@@ -192,23 +193,27 @@ local function noted(spec, row)
     return cells, note
 end
 
--- Each column's role, read from the first rows: image (pictures only), long
--- (running text), number, or plain; `title` is the first column that is not
--- a picture, and `filled` the columns with a value in any row.
+-- Each column's role, read from the first rows with the editors' notes
+-- applied: image (pictures only), long (running text), number, or plain.
+-- `title` is the first plain column (a name), none where the table has no
+-- such column; `filled` the columns with a value in any row, a value a note
+-- gives included.
 local function roles(spec)
     local role, title, filled = {}, nil, {}
+    local rows = {}
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then rows[#rows + 1] = (noted(spec, row)) end
+    end
     for _, column in ipairs(spec.columns) do
         local images, numbers, count, length = true, true, 0, 0
-        for at, row in ipairs(spec.rows) do
-            if not row.raw then
-                local cell = row.cells[column.id]
-                if not blank(cell) then filled[column.id] = true end
-                if at <= 12 and cell and cell ~= '' then
-                    count = count + 1
-                    images = images and isImage(cell)
-                    numbers = numbers and isNumber(cell)
-                    length = length + #plain(cell)
-                end
+        for at, cells in ipairs(rows) do
+            local cell = cells[column.id]
+            if not blank(cell) then filled[column.id] = true end
+            if at <= 12 and cell and cell ~= '' then
+                count = count + 1
+                images = images and isImage(cell)
+                numbers = numbers and isNumber(cell)
+                length = length + #plain(cell)
             end
         end
         local kind = 'plain'
@@ -216,7 +221,7 @@ local function roles(spec)
         elseif count > 0 and length / count > 30 then kind = 'long'
         elseif count > 0 and numbers then kind = 'number' end
         role[column.id] = kind
-        if not title and kind ~= 'image' then title = column.id end
+        if not title and kind == 'plain' then title = column.id end
     end
     return role, title, filled
 end
@@ -353,7 +358,8 @@ end
 -- wider one. A field with no data has no chip; a group's heading row is a
 -- heading across the cards.
 local function drawUpgrades(frame, spec, role, title, filled)
-    local out = { '<div class="gt-up">' }
+    -- A list with no name column sizes its first column to the picture.
+    local out = { '<div class="gt-up' .. (title and '' or ' gt-up-untitled') .. '">' }
     if spec.caption and spec.caption ~= '' then
         out[#out + 1] = '<div class="gt-caption">' .. spec.caption .. '</div>'
     end
@@ -373,25 +379,35 @@ local function drawUpgrades(frame, spec, role, title, filled)
                 local id = attr:match('id="([^"]*)"')
                 if id then line = line .. ' id="' .. id .. '"' end
             end
-            local image, body, chips = '', '', {}
+            local image, body, chips, more = '', '', {}, {}
             for _, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
                 if column.id == title then
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
                     if image == '' and cell ~= '' then image = cell end
+                elseif blank(cell) then
+                    -- no chip or line for a field with no data
                 elseif role[column.id] == 'long' and body == '' then
-                    if plain(cell) ~= '' then body = cell end
-                elseif filled[column.id] and not blank(cell) then
+                    body = cell
+                elseif role[column.id] == 'long' then
+                    -- A further text column: a labelled line under the text.
+                    more[#more + 1] = '<div class="gt-more"><span class="gt-label">' .. headText(column.head) ..
+                        '</span>\n' .. cell .. '\n</div>'
+                elseif filled[column.id] then
                     chips[#chips + 1] = '<span class="gt-chip"><span class="gt-label">' .. headText(column.head) ..
                         '</span><span class="gt-value">' .. cell .. '</span></span>'
                 end
             end
-            out[#out + 1] = '<div class="gt-item"' .. line .. '><div class="gt-head">' ..
-                (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
-                '<span class="gt-name">' .. (cells[title] or '') .. '</span></div>' ..
-                '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' ..
-                (body ~= '' and ('<div class="gt-body">\n' .. body .. '\n</div>') or '') .. '</div>'
+            local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
+                (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '')
+            local text = body ~= '' and ('<div class="gt-body">\n' .. body .. '\n</div>') or ''
+            if #more > 0 then
+                text = text .. '<div class="gt-body">' .. table.concat(more, '') .. '</div>'
+            end
+            out[#out + 1] = '<div class="gt-item"' .. line .. '>' ..
+                (head ~= '' and ('<div class="gt-head">' .. head .. '</div>') or '') ..
+                '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text .. '</div>'
         end
     end
     out[#out + 1] = '</div>'

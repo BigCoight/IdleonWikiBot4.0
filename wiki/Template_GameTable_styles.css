@@ -193,6 +193,27 @@
 	border-bottom: 0;
 }
 
+/* A list with no name column: the first column as wide as its picture. */
+.gt-up-untitled .gt-item {
+	grid-template-columns: max-content 1fr;
+}
+
+/* A further text column: a labelled line under the text. */
+.gt-more {
+	margin-top: 4px;
+}
+
+.gt-more .gt-label {
+	opacity: 0.75;
+	font-size: 0.85em;
+	margin-right: 6px;
+}
+
+.gt-more p {
+	display: inline;
+	margin: 0;
+}
+
 .gt-head {
 	grid-area: head;
 	display: flex;
@@ -203,7 +224,7 @@
 
 .gt-pic img {
 	display: block;
-	max-height: 32px;
+	max-height: 80px;
 	width: auto;
 }
 
@@ -228,8 +249,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
+	min-width: 0;
 	line-height: 1.4;
-	white-space: nowrap;
 }
 
 .gt-chip .gt-label {
