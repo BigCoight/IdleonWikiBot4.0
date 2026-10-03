@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Self
 
-from idleonwikibot.core.wiki.values import number
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.models.numbers import positional
 from idleonwikibot.models.types import Numeric
 
 #: What the game writes in the quest column when a drop is not gated on one.
@@ -76,5 +76,5 @@ class Drop(Model):
         chance of a card that falls once in three million, and a reader shown
         that is being shown the notation Python prints rather than the number.
         """
-        quantity = f"{number(self.quantity)}x " if self.quantity != 1 else ""
-        return f"{quantity}{self.item} ({number(self.chance)})"
+        quantity = f"{positional(self.quantity)}x " if self.quantity != 1 else ""
+        return f"{quantity}{self.item} ({positional(self.chance)})"
