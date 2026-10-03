@@ -351,3 +351,23 @@ lineup still sells it. Chosen over the current build only.
 `event_box_rules.py`, `event_box_counts.py`, moved from the wiki layer), ids
 only; the event pages and the history both read it. `Module:Events/data.json`
 is unchanged in meaning.
+
+## Written (2026-10-03, item sources)
+
+**561. The new sources are live (the maintainer's go).**
+`Template:ItemSourceStore` 99115 -> 99651 -> 99655 declares `RanIn` (the
+editions or periods, from the `when` parameter; `When` is an SQL keyword, the
+maintainer's catch) and `Gone`; `Module:ItemSource` 99116 -> 99652 stores them;
+`Module:ItemSource/data.json` 99177 -> 99653 (5,846 -> 6,367 rows, 93 items with
+a first published source; the Skull Shop rows move with main's Killroy work,
+merged before). The table was recreated with `action=cargorecreatetables` (the
+maintainer's choice, after Recreate data from the special page left the old
+columns). With the two columns, 2,000 rows no longer expand -- the request
+dies at once with an empty answer -- and 1,500 do: `Data:ItemSource 1` to `4`
+re-sliced at 1,500 and `Data:ItemSource 5` created for row 6,001 on; 6,367
+rows stored. `Module:ItemSources` 99119 -> 99663: labels for the five kinds,
+box, item-used and boss names linked, the editions or periods and "no longer
+available" after a source's name, a chance drawn for any row with one, and a
+list's limited flag for the timely kinds; the draft rendered on eight items at
+`Module:ItemSources/sandbox` first, with no error. Every page using the module
+was purged.
