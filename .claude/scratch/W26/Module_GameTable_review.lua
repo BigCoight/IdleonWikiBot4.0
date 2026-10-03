@@ -7,8 +7,9 @@
 -- gt_module and gt_fn name the subject module and its function; every other
 -- argument is the subject's own, passed both as the function's arguments and
 -- as its caller's (a subject reading frame:getParent().args finds them too).
--- The first table the function draws is cut to its first card, with any
--- group heading before it, and any further tables are left out; a board
+-- The first table the function draws is cut to its first cards (gt_rows,
+-- default 1), with any group heading before them, and any further tables are
+-- left out; a board
 -- (p.cards) is drawn whole. Section headings the function writes (a period
 -- per table) are dropped. Notes on the rows cut away are not reported as stray.
 --
@@ -21,15 +22,17 @@ local p = {}
 local DRAFT = true
 local DRAFT_SUBJECTS = { Anvil = true, Breeding = true, Colosseum = true, Dungeon = true, Events = true, Laboratory = true, Skilling = true }
 
-local CONTROL = { gt_module = true, gt_fn = true }
+local CONTROL = { gt_module = true, gt_fn = true, gt_rows = true }
 
--- The first card, with the group headings before it; at most two rows where
--- a table writes its rows raw (a row opening with its own heading cell).
-local function firstCard(rows)
-    local out = {}
+-- The first `count` cards, with the group headings among them; at most
+-- count + 1 rows where a table writes its rows raw (a row opening with its
+-- own heading cell).
+local function firstCards(rows, count)
+    local out, cards = {}, 0
     for _, row in ipairs(rows or {}) do
         out[#out + 1] = row
-        if not row.raw or #out == 2 then break end
+        if not row.raw then cards = cards + 1 end
+        if cards == count or #out == count + 1 then break end
     end
     return out
 end
@@ -40,12 +43,13 @@ function p.card(frame)
     if name == '' or fn == '' then
         return '<strong class="error">Module:GameTable/review: gt_module and gt_fn are needed</strong>'
     end
+    local count = math.max(1, math.floor(tonumber(frame.args.gt_rows) or 1))
     local T = require(DRAFT and 'Module:GameTable/sandbox' or 'Module:GameTable')
     local draw, drawn = T.draw, false
     T.draw = function(f, spec)
         if drawn then return '' end
         drawn = true
-        spec.rows = firstCard(spec.rows)
+        spec.rows = firstCards(spec.rows, count)
         if spec.notes then
             local reader = spec.notes
             spec.notes = { get = reader.get, problems = function() return {} end }
