@@ -17,11 +17,19 @@ local Numbers = require('Module:NumberFormater')
 --: A chance whose denominator is beyond counting.
 local NEVER = '1 in INF'
 
+--: The most decimal places a percentage is written out to: down to about
+--: 0.00000001%, one in ten billion. Smaller ones (a late crop's evolution
+--: chance is near 1e-110) keep the formatter's exponent: a longer row of zeros
+--: is unreadable, and `string.format` refuses a precision over 99.
+local MOST_PLACES = 10
+
 --- A percentage below 0.001, written out in full to three significant figures
---- with trailing zeros dropped; nil for a larger one, which the formatter takes.
+--- with trailing zeros dropped; nil for a larger one, or one too small to
+--- write out, which the formatter takes.
 local function small_percent(value)
     if value <= 0 or value >= 0.001 then return nil end
     local places = 2 - math.floor(math.log10(value))
+    if places > MOST_PLACES then return nil end
     local text = string.format('%.' .. places .. 'f', value)
     text = text:gsub('0+$', ''):gsub('%.$', '')
     return text .. '%'
