@@ -1,4 +1,4 @@
-/* A board of cards drawn by Module:GameTable's p.cards. The board keeps the
+/* A board of cards drawn by Module:GameTable's p.cards (narrow from 850 px). The board keeps the
    game's shape on every screen: each card's place is set on the card itself
    (grid-row, grid-column). On a wide screen each card holds its full text and
    the key is hidden; on a narrow one each card is a numbered tile linking to
@@ -26,7 +26,7 @@
 	display: none;
 }
 
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 850px) {
 	.gt-cards {
 		gap: 3px;
 	}
@@ -74,5 +74,267 @@
 		min-width: 1.6em;
 		font-weight: bold;
 		text-align: center;
+	}
+}
+/* The forms Module:GameTable's p.draw gives a table. Each table is drawn once
+   and restyled by width; the narrow layout starts at 850 px, the wiki's own
+   breakpoint. Colours are translucent so each form reads on the light and
+   dark themes alike. */
+
+/* Form table: a table in its own scrolling box, headers that wrap, numbers
+   aligned right, the name column in view while the table scrolls. */
+.gt-scroll {
+	overflow-x: auto;
+	max-width: 100%;
+	margin: 0.5em 0;
+}
+
+.gt-scroll > table.gt-table {
+	margin: 0;
+}
+
+.gt-table th {
+	white-space: normal;
+	vertical-align: bottom;
+}
+
+.gt-table td {
+	overflow-wrap: normal;
+	word-break: normal;
+}
+
+.gt-table td.gt-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.gt-table td.gt-long {
+	min-width: 13em;
+}
+
+.gt-table td.gt-title {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background: var(--base-2, #202020);
+}
+
+.gt-cell-label {
+	display: none;
+}
+
+/* A caption or group heading over cards, as a table's caption. */
+.gt-caption,
+.gt-group {
+	grid-column: 1 / -1;
+	font-weight: bold;
+	text-align: center;
+	margin: 0.3em 0;
+}
+
+.gt-group {
+	padding: 4px 10px;
+	text-align: left;
+	background: rgba(128, 128, 128, 0.12);
+}
+
+/* Form upgrade, wider screen: a two-column list, name left, text and
+   fields right. */
+.gt-up {
+	margin: 0.5em 0;
+	border: 1px solid rgba(128, 128, 128, 0.45);
+	border-radius: 6px;
+}
+
+.gt-item {
+	display: grid;
+	grid-template-columns: minmax(9em, 14em) 1fr;
+	grid-template-areas: "head body" "head chips";
+	align-items: start;
+	gap: 2px 12px;
+	padding: 6px 10px;
+	border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.gt-item:last-child {
+	border-bottom: 0;
+}
+
+.gt-head {
+	grid-area: head;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: bold;
+}
+
+.gt-pic img {
+	display: block;
+	max-height: 32px;
+	width: auto;
+}
+
+.gt-body {
+	grid-area: body;
+	line-height: 1.45;
+}
+
+.gt-body p {
+	margin: 0;
+}
+
+.gt-chips {
+	grid-area: chips;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 14px;
+	font-size: 0.85em;
+}
+
+.gt-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.gt-chip .gt-label {
+	opacity: 0.75;
+}
+
+.gt-chip .gt-value,
+.gt-chip .gt-value span,
+.gt-chip .gt-value a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-weight: bold;
+}
+
+.gt-chip img {
+	display: block;
+	height: 1.4em;
+	width: auto;
+}
+
+@media screen and (max-width: 850px) {
+	/* Form upgrade, narrow: a card per row, the fields as chips above the
+	   text; cards one height per row, content at the top. */
+	.gt-up {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		align-items: stretch;
+		gap: 8px;
+		border: 0;
+	}
+
+	.gt-item {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding: 8px 10px;
+		border: 1px solid rgba(128, 128, 128, 0.45);
+		border-radius: 6px;
+		background: rgba(128, 128, 128, 0.06);
+	}
+
+	.gt-item:last-child {
+		border-bottom: 1px solid rgba(128, 128, 128, 0.45);
+	}
+
+	.gt-head {
+		margin-bottom: 6px;
+	}
+
+	.gt-chips {
+		gap: 6px;
+		margin: 0 0 6px;
+	}
+
+	.gt-chip {
+		padding: 2px 10px;
+		border: 1px solid rgba(128, 128, 128, 0.45);
+		border-radius: 999px;
+		background: rgba(128, 128, 128, 0.12);
+	}
+
+	/* Form numbers, narrow: each row a card, each cell a label and value
+	   line; the heading row is hidden. */
+	.gt-ncards,
+	.gt-ncards > tbody,
+	.gt-ncards tr,
+	.gt-ncards td {
+		display: block;
+	}
+
+	table.gt-ncards {
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	table.gt-ncards > caption {
+		display: block;
+		max-width: none;
+		position: static;
+		text-align: center;
+		white-space: normal;
+	}
+
+	.gt-ncards > tbody {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		align-items: stretch;
+		gap: 8px;
+	}
+
+	.gt-ncards tr.gt-headrow {
+		display: none;
+	}
+
+	.gt-ncards tr {
+		padding: 8px 10px;
+		border: 1px solid rgba(128, 128, 128, 0.45);
+		border-radius: 6px;
+		background: rgba(128, 128, 128, 0.06);
+	}
+
+	.gt-ncards td,
+	.gt-ncards td.gt-num {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px;
+		padding: 1px 0;
+		border: 0;
+		font-size: 0.9em;
+		text-align: right;
+		white-space: normal;
+	}
+
+	.gt-ncards td.gt-title {
+		position: static;
+		justify-content: flex-start;
+		margin-bottom: 6px;
+		font-size: 1em;
+		font-weight: bold;
+		text-align: left;
+		background: transparent;
+	}
+
+	.gt-ncards td.gt-none {
+		display: none;
+	}
+
+	.gt-ncards .gt-cell-label {
+		display: inline;
+		opacity: 0.75;
+		text-align: left;
+	}
+
+	.gt-ncards .gt-cell-value {
+		font-variant-numeric: tabular-nums;
 	}
 }
