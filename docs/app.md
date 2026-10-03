@@ -119,6 +119,20 @@ one of its repositories, because a section is not always one repository and
 picking one would be a confident wrong answer in the one form a reader goes and
 checks.
 
+### The handler browser — `/handlers`
+
+What the game does when something happens -- a screen drawn, a purchase made, a
+scene set up -- wherever that code reads a shipped table, on the rule browser's
+page. Beside the rules and never among them: a handler computes no answer and
+no check runs it. Each lists the table columns it reads as `Section[column]`,
+`*` for a computed index, and the search covers them, so `TaskShopDesc[*][*][5]`
+finds the code that reads that column.
+
+Handlers are not archived. They are re-derived from the archived bundle by
+`python -m idleonwikibot logic --version <label> --markdown`, which writes
+`generated/exported/<label>/logic/_handlers.json`; the page offers the captures
+that have one, and says which command writes it for one that does not.
+
 ### The data browser — `/data`
 
 One capture's exported rows, a repository at a time, up to 500 at once with
@@ -190,11 +204,13 @@ Nine names, and everything under them.
 | `/changelog` | GET | One patch, as four comparisons. `?old=` and `?new=`. |
 | `/changelog/<kind>/<slug>` | GET | One repository's or one function's page of that patch. |
 | `/rules` | GET | The rule browser. `?version=` |
+| `/handlers` | GET | The handler browser. `?version=` |
 | `/data` | GET | The data browser. `?version=`, `?repo=`, `?section=` |
 | `/review` | GET | The review queue. `?version=` |
 | `/commands` | GET | Every command. |
 | `/commands/<name>...` | GET | One command's form. |
 | `/api/rules/<label>` | GET | That capture's rules, as JSON, for the rule browser's own search. |
+| `/api/handlers/<label>` | GET | That capture's handlers, as JSON, from its export; none where they were never written. |
 | `/api/data/<label>` | GET | That capture's exported rows, as JSON. |
 | `/api/data/<label>/links` | GET | Which rules read each repository's sections, all at once. |
 | `/api/running` | GET | What is running, or `{}`. Every page asks every two seconds. |

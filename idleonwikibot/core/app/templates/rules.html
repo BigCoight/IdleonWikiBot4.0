@@ -1,9 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Rules {{ label }}{% endblock %}
+{% block title %}{{ "Handlers" if kind == "handlers" else "Rules" }} {{ label }}{% endblock %}
 {% block content %}
-<h1>Rules -- {{ label }}</h1>
+{% set kind = kind|default("rules") %}
+{% set noun = "handlers" if kind == "handlers" else "rules" %}
+{% set group = "behaviour" if kind == "handlers" else "function" %}
+<h1>{{ noun|capitalize }} -- {{ label }}</h1>
+{% if kind == "handlers" %}
+<p class="dim">What the game does when something happens -- a screen drawn, a
+purchase made, a scene set up -- wherever that code reads a shipped table.
+Beside the rules and not among them: a handler computes no answer, and no check
+runs it. <strong>Tables</strong> lists the columns each reads, <code>*</code>
+for a computed index.</p>
+{% endif %}
 
-<form method="get" action="/rules" class="toolbar">
+<form method="get" action="/{{ kind }}" class="toolbar">
   <label class="dim">version <select name="version" style="width:auto"
     onchange="this.form.submit()">
     {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
@@ -11,20 +21,23 @@
 </form>
 
 <div class="toolbar">
-  <label class="dim">function <select id="function" style="width:auto"></select></label>
-  <input type="search" id="q" placeholder="search name, formula, calls, reads...">
-  <label class="dim"><input type="checkbox" id="residue-only" style="width:auto">
+  <label class="dim">{{ group }} <select id="function" style="width:auto"></select></label>
+  <input type="search" id="q" placeholder="search name, formula, calls, reads{% if kind == 'handlers' %}, tables{% endif %}...">
+  <label class="dim" {% if kind == "handlers" %}hidden{% endif %}><input type="checkbox" id="residue-only" style="width:auto">
     residue only</label>
   <span id="count" class="count"></span>
 </div>
 
 <div id="notice"></div>
-<div id="results" class="empty"><p>Reading {{ label }}&rsquo;s rules&hellip;</p></div>
+<div id="results" class="empty"><p>Reading {{ label }}&rsquo;s {{ noun }}&hellip;</p></div>
 
 {% include "_colour_key.html" %}
 
 <script>
 const LABEL = {{ label|tojson }};
+const KIND = {{ kind|tojson }};
+const NOUN = {{ noun|tojson }};
+const GROUP = {{ group|tojson }};
 let ALL = [];
 
 function esc(s) {
@@ -42,7 +55,7 @@ function tag(cls, text) {
 // anything failing. `formula` is the fallback for a payload built before this.
 function render(rows) {
   const results = document.getElementById("results");
-  document.getElementById("count").textContent = rows.length + " of " + ALL.length + " rules";
+  document.getElementById("count").textContent = rows.length + " of " + ALL.length + " " + NOUN;
   // An empty region that says nothing reads as broken rather than as empty
   // (awkwardness 6). The two ways of being empty are different questions --
   // "this build has no rules archived" and "your search matched none" -- so
@@ -50,10 +63,14 @@ function render(rows) {
   if (!rows.length) {
     results.className = "empty";
     results.innerHTML = ALL.length
-      ? `<p><strong>No rule matches that.</strong></p>
-         <p>${ALL.length} rules are loaded for this build.
-            Clear the search, pick "all functions", or untick "residue
+      ? `<p><strong>Nothing matches that.</strong></p>
+         <p>${ALL.length} ${NOUN} are loaded for this build.
+            Clear the search, pick "all", or untick "residue
             only".</p>`
+      : KIND === "handlers"
+      ? `<p><strong>This build's handlers have not been written.</strong></p>
+         <p>They are written by
+            <code>python -m idleonwikibot logic --version ${LABEL} --markdown</code>.</p>`
       : `<p><strong>This capture has no rules archived.</strong></p>
          <p>They are written by
             <code>python -m idleonwikibot logic --version ${LABEL} --markdown</code>,
@@ -65,6 +82,7 @@ function render(rows) {
     <section id="${esc(r.name)}">
       <h3>${esc(r.name)}${r.residue.length ? " " + r.residue.map(f => tag("residue", f)).join("") : ""}</h3>
       ${r.params.length ? `<p class="dim">inputs: ${r.params.map(esc).join(", ")}</p>` : ""}
+      ${(r.tables || []).length ? `<p><strong>Tables:</strong> ${r.tables.map(t => tag("", t)).join("")}</p>` : ""}
       <pre class="rule">${r.formula_html || esc(r.formula)}</pre>
       ${r.calls.length ? `<p><strong>Uses:</strong> ${r.calls.map(c => tag("", c)).join("")}</p>` : ""}
       ${r.state.length ? `<p><strong>Reads:</strong> ${r.state.map(c => tag("", c)).join("")}</p>` : ""}
@@ -96,7 +114,8 @@ function apply() {
       // whitespace collapsed, which is how it was searched when it was one line.
       || r.formula.replace(/\s+/g, " ").toLowerCase().includes(q)
       || r.calls.some(c => c.toLowerCase().includes(q))
-      || r.state.some(c => c.toLowerCase().includes(q));
+      || r.state.some(c => c.toLowerCase().includes(q))
+      || (r.tables || []).some(c => c.toLowerCase().includes(q));
   });
   render(rows);
 }
@@ -115,16 +134,16 @@ function fillFunctions() {
   for (const rule of ALL) counts.set(rule.function, (counts.get(rule.function) || 0) + 1);
   const names = Array.from(counts.keys()).sort();
   document.getElementById("function").innerHTML =
-    `<option value="">all functions (${ALL.length})</option>`
+    `<option value="">all (${ALL.length})</option>`
     + names.map(n => `<option value="${esc(n)}">${esc(n)} (${counts.get(n)})</option>`).join("");
 }
 
-fetch(`/api/rules/${encodeURIComponent(LABEL)}`)
+fetch(`/api/${KIND}/${encodeURIComponent(LABEL)}`)
   .then(r => r.json())
   .then(payload => {
     ALL = payload.rules;
     fillFunctions();
-    if (!payload.detailed) {
+    if (KIND === "rules" && !payload.detailed) {
       document.getElementById("notice").innerHTML =
         '<p class="warn">This capture predates Uses/Reads/Inputs -- re-run '
         + '<code>logic --markdown</code> and re-capture to see them.</p>';

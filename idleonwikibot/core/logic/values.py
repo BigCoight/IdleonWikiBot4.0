@@ -74,10 +74,12 @@ _LEVELS = (
 #: A standalone identifier in this project's own rendered text.
 _NAMES = re.compile(r"(?<![\w.])([A-Za-z_]\w*)")
 
-#: The head of a path into one of the game's four containers. Unlike the read
-#: pass's own pattern this does not require a subscript: `cache.DNSM.SailzCR`
-#: is a value the game keeps and this pass has to know it is read.
-_CONTAINER = re.compile(r"\b(?:save|cache|CustomLists|CustomMaps)(?:\.\w+)+")
+#: The head of a path into one of the game's four containers, or into the
+#: behaviour's own fields. Unlike the read pass's own pattern this does not
+#: require a subscript: `cache.DNSM.SailzCR` is a value the game keeps and this
+#: pass has to know it is read. `this._DN2` is kept the same way: a handler
+#: writes its fields as freely as a rule writes the cache.
+_CONTAINER = re.compile(r"\b(?:save|cache|CustomLists|CustomMaps|this)(?:\.\w+)+")
 
 #: The last named segment of a container path, which is what a name is taken
 #: from when the value has one.
@@ -121,15 +123,53 @@ def name_repeated_values(statements: list[Statement]) -> list[Statement]:
     assigned = _assigned_names(statements)
     written = _written_containers(statements)
     frozen = _frozen_containers(statements)
+    acting = _calls_for_effect(statements)
     taken: set[str] = set()
     for _round in range(_MOST_NAMES):
-        chosen = _next_value(statements, assigned, written, frozen, taken)
+        chosen = _next_value(statements, assigned, written, frozen, taken, acting)
         if chosen is None:
             break
         name = _value_name(chosen, taken)
         taken.add(name)
         statements = _place(statements, chosen, name)
     return statements
+
+
+def _calls_for_effect(statements: list[Statement]) -> bool:
+    """Whether any statement here is a call made for what it does.
+
+    `makeRandom(seed)` on a line of its own changes what the next call reads,
+    and nothing in the text says which calls it reaches. Where a rule or a
+    handler has one, a value holding a call is not known to be one value, so
+    it is not named.
+    """
+    for statement in statements:
+        if isinstance(statement, Block):
+            if _calls_for_effect(statement.body):
+                return True
+            continue
+        text = statement.text.strip()
+        if text.startswith(("return ", "break", "continue")):
+            continue
+        if _MUTATION.match(text):
+            continue
+        if len(_split_top(text, " = ")) == 1 and _calls_something(text):
+            return True
+    return False
+
+
+#: A statement that changes a container through one of its own methods:
+#: `cache.DNSM.AFKfoodTimesDum2.push(...)`. It writes that container and
+#: nothing else, so it is a write, not a call whose reach is unknown.
+_MUTATION = re.compile(
+    r"((?:save|cache|CustomLists|CustomMaps|this)(?:\.\w+)+(?:\[[^\]]*\])*)"
+    r"\.(?:push|splice|sort|reverse|unshift|shift|pop)\("
+)
+
+
+def _calls_something(text: str) -> bool:
+    """Whether this text calls anything but the plain arithmetic helpers."""
+    return any(one not in _PLAIN_CALLS for one in _CALL.findall(text))
 
 
 def _is_one_expression(statements: list[Statement]) -> bool:
@@ -155,6 +195,7 @@ def _next_value(
     written: set[str],
     frozen: dict[str, int],
     taken: set[str],
+    acting: bool = False,
 ) -> str | None:
     """The most worthwhile value left, or ``None`` when there is none.
 
@@ -180,6 +221,8 @@ def _next_value(
             continue
         if not _stable(candidate, lines, assigned, written, frozen):
             continue
+        if acting and _calls_something(candidate):
+            continue
         saved = _saved(candidate, count, _value_name(candidate, taken))
         if saved <= 0:
             continue
@@ -190,12 +233,12 @@ def _next_value(
 
 def _times(text: str, value: str) -> int:
     """How often this value is spelled here, as a value and not as a prefix."""
-    return len(_pattern(value).findall(text))
+    return len(_operands_spelled(text, value))
 
 
 def _holds(text: str, value: str) -> bool:
     """Whether this text spells the value at all."""
-    return _pattern(value).search(text) is not None
+    return bool(_operands_spelled(text, value))
 
 
 def _pattern(value: str) -> re.Pattern[str]:
@@ -207,6 +250,48 @@ def _pattern(value: str) -> re.Pattern[str]:
     """
     body = re.escape(value)
     return re.compile(rf"(?<![\w.]){body}(?![\w.([])")
+
+
+def _operands_spelled(text: str, value: str) -> list[re.Match[str]]:
+    """Every place this text spells the value **as a whole operand**.
+
+    Matching the characters is not enough. `len(ChipDesc) - 10` is spelled at
+    the front of `len(ChipDesc) - 10 * (1 - d)`, where `10` belongs to the `*`
+    and the value is not an operand at all; naming it there printed
+    `(len - 10) * (1 - d)` for `len - 10 * (1 - d)` in the Lab's chip rotation.
+    So a place counts only where no operator that binds tighter than the
+    value's own loosest one reaches into it from either side, and none of the
+    same strength reaches in from the left -- `z - x + y` is `(z - x) + y`,
+    and `x + y` is not an operand of it.
+    """
+    level = _level_of(value)
+    return [
+        found
+        for found in _pattern(value).finditer(text)
+        if _whole_operand(text[: found.start()], text[found.end() :], level)
+    ]
+
+
+def _level_of(value: str) -> int:
+    """The index in `_LEVELS` of the loosest operator outside every bracket."""
+    for at, level in enumerate(_LEVELS):
+        if len(_split_level(value, level)) > 1:
+            return at
+    return len(_LEVELS)
+
+
+def _whole_operand(before: str, after: str, level: int) -> bool:
+    """Whether a value of this binding strength stands whole between these."""
+    tighter_after = tuple(op for ops in _LEVELS[level + 1 :] for op in ops)
+    if after.startswith(tighter_after):
+        return False
+    held_before = tuple(op.rstrip() for ops in _LEVELS[level:] for op in ops)
+    if before.endswith(" ") and before.rstrip().endswith(held_before):
+        return False
+    # A sign or a `not` is the rewriter's spelling of `-x` and `!x`, and binds
+    # tighter than any operator a value can have at its top.
+    compound = level < len(_LEVELS)
+    return not (compound and (before.endswith("-") or before.endswith("not ")))
 
 
 def _saved(value: str, count: int, name: str) -> int:
@@ -239,8 +324,23 @@ def _candidates(lines: list[str]) -> set[str]:
         text = line.strip().rstrip(":")
         for keyword in _KEYWORDS:
             text = text.removeprefix(keyword)
+        # What an assignment stores, never the assignment. Taking the whole
+        # line named `this._DN2 = floor(1000 * getRandom())` in the Lab's chip
+        # rotation and left each of its lines a bare `value`.
+        text = _split_top(text, " = ")[-1]
         _operands(text, found)
-    return {one for one in found if _worth_naming(one)}
+    return {one for one in found if _worth_naming(one) and not _acts(one)}
+
+
+#: What makes a spelling do something rather than stand for a value: an
+#: assignment, a step, or a draw from the random stream. Each spelling of one
+#: of these is a separate act, so no two of them are the same value.
+_ACTS = re.compile(r"(?<![=!<>]) = |\+\+|--|\brandom\w*\(|\bgetRandom\(")
+
+
+def _acts(candidate: str) -> bool:
+    """Whether spelling this value does something, so naming it would merge acts."""
+    return _ACTS.search(candidate) is not None
 
 
 def _operands(text: str, found: set[str]) -> None:
@@ -451,7 +551,9 @@ def _swap(text: str, value: str, name: str) -> str:
     """
     body = re.escape(value)
     text = re.sub(rf"(?<![\w.])\({body}\)(?![\w.([])", lambda _m: name, text)
-    return re.sub(rf"(?<![\w.]){body}(?![\w.([])", lambda _m: name, text)
+    for found in reversed(_operands_spelled(text, value)):
+        text = text[: found.start()] + name + text[found.end() :]
+    return text
 
 
 def _assigned_names(statements: list[Statement]) -> set[str]:
@@ -480,6 +582,12 @@ def _written_containers(statements: list[Statement]) -> set[str]:
     for statement in statements:
         if isinstance(statement, Block):
             written |= _written_containers(statement.body)
+            continue
+        mutated = _MUTATION.match(statement.text.strip())
+        if mutated is not None:
+            found = _CONTAINER.match(mutated.group(1))
+            if found is not None:
+                written.add(found.group(0))
             continue
         parts = _split_top(statement.text, " = ")
         if len(parts) < 2:
