@@ -6,7 +6,7 @@
 --   { kind = 'add', per = 20 }                       {20 per level}
 --   { kind = 'add', per = 2.5, base = 25 }           {25 + 2.5 per level}
 --   { kind = 'decay', x1 = 40, x2 = 70 }             {40 × level ÷ (70 + level)}
---   { kind = 'decayMulti', x1 = 2.4, x2 = 70 }       {1 + 2.4 × level ÷ (70 + level)}x
+--   { kind = 'decayMulti', x1 = 2.4, x2 = 70 }       {1 + 2.4 × level ÷ (70 + level)}
 --   { kind = 'double', per = 3, every = 50 }         {3 × level × 2^⌊level ÷ 50⌋}
 --   { kind = 'ceil', every = 4 }                     {⌈level ÷ 4⌉}
 -- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
@@ -15,8 +15,13 @@
 --
 -- Which of the game's marks a fill stands for is chosen where it is written,
 -- not in the curve: one curve can fill `{` (form 'value'), `}` (form 'multi',
--- 1 + value/100, written {1 + 0.01 per level}x) and a value rounded up
+-- 1 + value/100, written {1 + 0.01 per level}) and a value rounded up
 -- (form 'up', {⌈...⌉}).
+--
+-- A multiplier is written without its x: the game's own text carries it after
+-- the mark (}x higher Fuel Capacity, {x Worship Charge), so a fill reads
+-- {1 + 0.01 per level}x; one that wrote its own would read xx. A multiplier
+-- drawn with no game text around it adds its own x.
 --
 -- The bot's own copy of these rules is `shared.curve_text` in
 -- idleonwikibot/core/wiki/subjects/shared.py; a shape is added to both, and
@@ -64,7 +69,7 @@ end
 function p.text(curve, form)
     form = form or 'value'
     if curve.kind == 'decayMulti' or form == 'multi' then
-        return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}x'
+        return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
     elseif form == 'up' then
         return '{⌈' .. expression(curve, 1) .. '⌉}'
     elseif form == 'value' then

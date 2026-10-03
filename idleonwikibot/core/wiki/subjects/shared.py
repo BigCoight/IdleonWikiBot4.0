@@ -350,9 +350,15 @@ def curve_text(one: dict[str, Any], form: str = "value") -> str:
     - ``value``: ``{20 per level}``, ``{25 + 2.5 per level}``,
       ``{40 × level ÷ (70 + level)}``, ``{N × level × 2^⌊level ÷ 50⌋}``,
       ``{⌈level ÷ 4⌉}``. A ``decayMulti`` curve is a multiplier already:
-      ``{1 + 2.4 × level ÷ (70 + level)}x``.
-    - ``multi``: ``{1 + 0.1633 per level}x``, the value in hundredths over 1.
+      ``{1 + 2.4 × level ÷ (70 + level)}``.
+    - ``multi``: ``{1 + 0.1633 per level}``, the value in hundredths over 1.
     - ``up``: ``{⌈5 × level ÷ (1000 + level)⌉}``, the value rounded up.
+
+    **A multiplier is written without its ``x``.** The game's own text carries
+    it after the mark (``}x higher Fuel Capacity``, ``{x Worship Charge``), so
+    the fill reads ``{1 + 0.1633 per level}x higher Fuel Capacity``; a fill
+    that wrote one too would read ``xx``. A multiplier drawn with no game text
+    around it adds its own ``x``.
 
     Raises:
         ValueError: The kind is not one of :data:`CURVES`, or the form not
@@ -362,7 +368,7 @@ def curve_text(one: dict[str, Any], form: str = "value") -> str:
         raise ValueError(f"no fill form {form!r}; the forms are {FORMS}")
     if one["kind"] == "decayMulti" or form == "multi":
         scale = 1 if one["kind"] == "decayMulti" else 0.01
-        return "{1 + " + _expression(one, scale) + "}x"
+        return "{1 + " + _expression(one, scale) + "}"
     if form == "up":
         return "{⌈" + _expression(one) + "⌉}"
     return "{" + _expression(one) + "}"

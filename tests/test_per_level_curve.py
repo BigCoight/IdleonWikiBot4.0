@@ -20,8 +20,8 @@ CASES = [
     (curve("add", per=20), "value", "{20 per level}"),
     (curve("add", per=2.5, base=25), "value", "{25 + 2.5 per level}"),
     (curve("decay", x1=40, x2=70), "value", "{40 × level ÷ (70 + level)}"),
-    (curve("decayMulti", x1=2.4, x2=70), "value", "{1 + 2.4 × level ÷ (70 + level)}x"),
-    (curve("add", per=10 * (1 + 19 / 30)), "multi", "{1 + 0.1633 per level}x"),
+    (curve("decayMulti", x1=2.4, x2=70), "value", "{1 + 2.4 × level ÷ (70 + level)}"),
+    (curve("add", per=10 * (1 + 19 / 30)), "multi", "{1 + 0.1633 per level}"),
     (curve("add", per=2 * 31 / 30), "value", "{2.067 per level}"),
     (curve("double", per=3, every=50), "value", "{3 × level × 2^⌊level ÷ 50⌋}"),
     (curve("ceil", every=4), "value", "{⌈level ÷ 4⌉}"),
@@ -30,8 +30,8 @@ CASES = [
     (curve("add", per=2, counter="tier"), "value", "{2 per tier}"),
     (curve("addDecay", per=1), "value", "{1 per level}"),
     (curve("add", per=0.0125), "value", "{0.0125 per level}"),
-    (curve("add", per=1500), "multi", "{1 + 15 per level}x"),
-    (curve("decay", x1=40, x2=70), "multi", "{1 + 0.4 × level ÷ (70 + level)}x"),
+    (curve("add", per=1500), "multi", "{1 + 15 per level}"),
+    (curve("decay", x1=40, x2=70), "multi", "{1 + 0.4 × level ÷ (70 + level)}"),
 ]
 
 
