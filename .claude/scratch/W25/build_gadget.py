@@ -297,7 +297,8 @@ def build(base: str) -> str:
 
 
 def main() -> None:
-    raw = BASE.read_bytes()
+    # A checkout may write the base with CRLF; the revision is LF.
+    raw = BASE.read_bytes().replace(b"\r\n", b"\n")
     if hashlib.sha256(raw).hexdigest()[:16] != BASE_SHA256:
         raise SystemExit(f"{BASE.name} is not revision 8138392")
     if "--patches" in sys.argv:
