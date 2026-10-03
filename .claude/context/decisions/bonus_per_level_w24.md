@@ -192,3 +192,18 @@ note keeps only what it adds (links, a remark).
 
 **671. Order: part 1's fills, then part 2's calls, then the notes fields**, all
 in W24; each "confirm" field gets a code read before it moves to data.
+
+**672. A go is asked for after a sandbox pass and a change list.** Each draft
+is saved under the bot account's `User:<account>/sandbox/W24/<page>` and its
+render scanned; a draft module's output goes there as static wikitext. One
+page, `User:<account>/sandbox/W24/Changes`, lists every changed line with the
+removed text in red and its replacement in green, unchanged context in grey.
+The maintainer reviews on the wiki: a chat widget is not shown to them.
+
+**673. Hand-written formulas name their counter.** A value that grows with
+something other than the level writes that counter: `{1 + 0.05 per God Rank}x`,
+Golden Bread's `{1.5 × log(1 + stack) × (1 + log(1 + stack) ÷ 2.14)}%`, stack
+being the foods in the slot. A prayer's round(base × max(1, 1 + (level − 1)/10))
+is written `{18 + 2 per level}` for base 20. A bonus compounding per God Rank
+says so: Coral Kid's `{1 + 0.2 × level ÷ (25 + level)}x Class EXP per God
+Rank, multiplied together`.
