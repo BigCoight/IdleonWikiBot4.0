@@ -9,6 +9,7 @@
 
 local data = mw.loadJsonData('Module:LegendTalents/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -16,16 +17,21 @@ function p.talents(frame)
     local notes = T.notes('Data:Legend Talents Notes')
     local rows = {}
     for at, one in ipairs(data.talents) do
-        local per = T.perLevel(one.perLevel)
-        -- { is the bonus, } the bonus as a multiplier; Double Aint Enough's $
-        -- is 2 plus the bonus in hundredths.
-        local fill = { ['{'] = per, ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }
-        if one.index == 2 then fill['$'] = '(2 + ' .. T.perLevel(one.perLevel / 100) .. ')' end
+        -- { is the bonus, } the bonus as a multiplier, $ what the screen fills
+        -- from the talent's level. A clause or sentence reporting the player's
+        -- own figure is left out; a $ read from the player inside a sentence
+        -- that states the bonus stays, as X.
+        local fill = { ['{'] = PerLevel.text(one.curve), ['}'] = PerLevel.text(one.curve, 'multi') }
+        if one.dollarCurve then fill['$'] = PerLevel.text(one.dollarCurve) end
+        local text = one.text
+        if one.dollarReadsSave then
+            text = text:gsub(' for a total bonus speed of %$x', ''):gsub('%s*You currently get %$ daily guaranteed%.', '')
+        end
         rows[#rows + 1] = { key = one.name, cells = {
             -- Pictures are numbered by the talent's place on the screen.
             image = '[[File:Legend Talent ' .. ((one.position or (at - 1)) + 1) .. '.png|link=]]',
             name = one.name,
-            description = T.text(one.text, fill),
+            description = T.text(text, fill),
             max = T.amount(one.maxLevel),
         } }
     end

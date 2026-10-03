@@ -73,6 +73,7 @@ from idleonwikibot.core.extract.jewel_rules import JEWEL_RULES
 from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
 from idleonwikibot.core.extract.killroy_shop_rules import KILLROY_SHOP
 from idleonwikibot.core.extract.lab_board import LAB_BOARD
+from idleonwikibot.core.extract.legend_talent_fills import LEGEND_TALENT_FILLS
 from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.lore_page_read import LORE_PAGE_READ
@@ -180,6 +181,7 @@ FACTS: tuple[Fact, ...] = (
     COMPASS_FILLS,
     JELLY_UPGRADE_FILLS,
     MINEHEAD_UPGRADE_FILLS,
+    LEGEND_TALENT_FILLS,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,

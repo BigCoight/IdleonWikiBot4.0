@@ -108,3 +108,38 @@ def read_screen_fills(code: str, upgrades: str) -> Record:
     if not dollar:
         raise FactNotFound(f"the {upgrades} screen's $ fills: none in the known shape")
     return {"dollar": dict(sorted(dollar.items(), key=lambda item: int(item[0])))}
+
+
+def read_indexed_fills(code: str, start: re.Pattern[str], test: re.Pattern[str], what: str) -> Record:
+    """``{"dollar": {index: expression}}`` for a screen that tests one index at a time.
+
+    A screen that draws one upgrade at a time fills ``$`` by a chain of tests on
+    the upgrade's index (``4 == GenINFO[0] ? DT1 = replace(DT1, "$", ...) : ...``
+    or ``33 == GenINFO[133] && (DT1 = replace(...))``). ``start`` matches the
+    last fill every upgrade gets, ``test`` one index's test (its group 1 the
+    index); each test's ``$`` is read up to the next test. Where one index is
+    tested twice, the first is kept.
+
+    Raises:
+        FactNotFound: If the screen's fills are not in the build once.
+    """
+    starts = list(start.finditer(code))
+    if len(starts) != 1:
+        raise FactNotFound(f"the {what} screen's fills: {len(starts)} matches of the known shape")
+    begin = starts[0].end()
+    end = code.find(END, begin)
+    stop = code.find("e.setFont(", begin)
+    end = min(one for one in (end, stop) if one >= 0) if max(end, stop) >= 0 else -1
+    if end < 0:
+        raise FactNotFound(f"the {what} screen's fills have no end")
+    segment = code[begin:end]
+    tests = list(test.finditer(segment))
+    dollar: dict[str, str] = {}
+    for at, one in enumerate(tests):
+        body = segment[one.end():tests[at + 1].start() if at + 1 < len(tests) else len(segment)]
+        fill = DOLLAR.search(body)
+        if fill is not None and one.group(1) not in dollar:
+            dollar[one.group(1)] = argument(body, fill.end())
+    if not dollar:
+        raise FactNotFound(f"the {what} screen fills no $ in the known shape")
+    return {"dollar": dict(sorted(dollar.items(), key=lambda item: int(item[0])))}

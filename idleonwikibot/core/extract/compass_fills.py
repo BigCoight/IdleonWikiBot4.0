@@ -22,42 +22,20 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
-from idleonwikibot.core.extract.screen_fills import argument
+from idleonwikibot.core.extract.facts import Fact, Record
+from idleonwikibot.core.extract.screen_fills import read_indexed_fills
 
 #: The screen's multiplier fill, which every upgrade gets, just before the
 #: ``$`` fills.
 START = re.compile(r'this\._DT1=\w+\.replace\(this\._DT1,"\}",\w+\.replace\(""\+\w+\._customBlock_NotateNumber\(1\+'
                    r'\w+\._customBlock_Windwalker\("CompassBonus",\w+\.asNumber\(this\._GenINFO\[0\]\),0\)/100')
-#: Where the screen stops filling and lays the text out.
-END = "this._DL1=[]"
 #: One upgrade's test.
 TEST = re.compile(r"(\d+)==this\._GenINFO\[0\](?:\?|&&\()")
-#: A fill of ``$``.
-DOLLAR = re.compile(r'\w+\.replace\(this\._DT1,"\$",')
 
 
 def _read(code: str) -> Record:
     """The record from the bundle's text; see :func:`read_compass_fills`."""
-    starts = list(START.finditer(code))
-    if len(starts) != 1:
-        raise FactNotFound(f"the compass screen's fills: {len(starts)} matches of the known shape")
-    begin = starts[0].end()
-    end = code.find(END, begin)
-    if end < 0:
-        raise FactNotFound("the compass screen's fills have no end")
-    segment = code[begin:end]
-    tests = list(TEST.finditer(segment))
-    dollar: dict[str, str] = {}
-    for at, test in enumerate(tests):
-        body = segment[test.end():tests[at + 1].start() if at + 1 < len(tests) else len(segment)]
-        fill = DOLLAR.search(body)
-        if fill is None or test.group(1) in dollar:
-            continue
-        dollar[test.group(1)] = argument(body, fill.end())
-    if not dollar:
-        raise FactNotFound("the compass screen fills no $ in the known shape")
-    return {"dollar": dict(sorted(dollar.items(), key=lambda item: int(item[0])))}
+    return read_indexed_fills(code, START, TEST, "compass")
 
 
 def read_compass_fills(root: Node, source: bytes) -> Record:
