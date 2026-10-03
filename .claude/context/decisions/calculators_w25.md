@@ -161,3 +161,10 @@ levels), and functions for formulas too long to write inline (bubble
 material cost). Their `Common.js` code is removed by the maintainer once
 nothing uses it. Then every `{{Calculator}}` moves to the new gadget. The old
 gadget runs beside the new one until the last page has moved.
+Measured 2026-10-03 on `User:BigCoight/sandbox/W25 Calculator` (100349;
+`Template:GameCalculator` 100347, test gadget 100348), both scripts loaded and
+the content hook fired once: GameCalculator took 11 fields and Calculator 36,
+none left unclaimed; Wand Drops 1500 `7.5 K%` (hover `5 per level = 7,500`),
+Fractal Tesseract typed 80 reads 50 and `1.5x`, typed -3 reads 0, Gallery 9
+`+27%` and next level `2,749`, Sproutluck I `3.5x`, Datadigging `+3`; the old
+gadget's two Tesseract copies 50% and 500%.
