@@ -209,7 +209,6 @@ function p.marketCalc(frame)
         rows = { { raw = "!colspan='4'|" .. title }, unpack(rows) }, columns = { { id = 'card' } } })
 end
 
-
 -- An Exotic upgrade's bonus over a level, from its curve: per x level (add),
 -- or x1 x level / (x2 + level) (decay). `scale` divides the bonus (100 for the
 -- game's } multiplier); `level` is the formula's level field. `exoticNotation`
