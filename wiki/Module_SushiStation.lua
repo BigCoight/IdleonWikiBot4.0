@@ -10,6 +10,7 @@
 -- p.sushi     draws every sushi by tier.
 -- p.upgrades  draws the station's upgrades in the order the game lists them.
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:SushiStation/data.json')
 local p = {}
 
@@ -92,27 +93,21 @@ function p.sushi(frame)
         { orderBy = 'Tier', limit = '500' })
     if not ok or not rows or #rows == 0 then return '' end
 
-    local out = {
-        '{| class="wikitable"',
-        '! Tier !! Image !! Name !! Bonus !! Knowledge Bonus !! ' ..
-            'Base Value / Level',
-    }
+    local drawn = {}
     for _, row in ipairs(rows) do
         if named(row) then
-            out[#out + 1] = '|-'
-            out[#out + 1] = table.concat({
-                '| ', tostring(row.Tier),
-                ' || [[File:Sushi Station Sushi ', tostring(row.Tier),
-                '.png|link=]]',
-                " || '''", tostring(row.Name), "'''",
-                ' || ', said(row.UnlockBonus),
-                ' || ', said(row.Knowledge),
-                ' || ', amount(row.KnowledgeBase),
-            })
+            drawn[#drawn + 1] = { key = tostring(row.Name), cells = {
+                tier = tostring(row.Tier),
+                image = '[[File:Sushi Station Sushi ' .. tostring(row.Tier) .. '.png|link=]]',
+                name = "'''" .. tostring(row.Name) .. "'''",
+                bonus = said(row.UnlockBonus), knowledge = said(row.Knowledge), base = amount(row.KnowledgeBase),
+            } }
         end
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'sushi', rows = drawn, columns = {
+        { id = 'tier', head = 'Tier' }, { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
+        { id = 'bonus', head = 'Bonus' }, { id = 'knowledge', head = 'Knowledge Bonus' },
+        { id = 'base', head = 'Base Value / Level' } } })
 end
 
 -- The station's upgrades, in the order the game lists them.
@@ -123,29 +118,22 @@ function p.upgrades(frame)
         { orderBy = 'Ordering', limit = '500' })
     if not ok or not rows or #rows == 0 then return '' end
 
-    local out = {
-        '{| class="wikitable"',
-        '! Image !! Research Lv !! Upgrade !! Bonus !! Bonus per Lv !! ' ..
-            'Max Lv !! First Cost !! Cost Mult !! Cost to Max',
-    }
+    local drawn = {}
     for _, row in ipairs(rows) do
         if named(row) then
-            out[#out + 1] = '|-'
-            out[#out + 1] = table.concat({
-                '| [[File:SushiUpg', tostring(row.RowIndex), '.png|link=]]',
-                ' || ', amount(row.ResearchLevel),
-                " || '''", tostring(row.Name), "'''",
-                ' || ', said(row.Description),
-                ' || ', amount(row.BonusPerLevel),
-                ' || ', amount(row.MaxLevel),
-                ' || ', amount(row.FirstCost),
-                ' || ', amount(row.CostExponent),
-                ' || ', amount(row.CostToMax),
-            })
+            drawn[#drawn + 1] = { key = tostring(row.Name), cells = {
+                image = '[[File:SushiUpg' .. tostring(row.RowIndex) .. '.png|link=]]',
+                research = amount(row.ResearchLevel), name = "'''" .. tostring(row.Name) .. "'''",
+                bonus = said(row.Description), perLevel = amount(row.BonusPerLevel), max = amount(row.MaxLevel),
+                first = amount(row.FirstCost), mult = amount(row.CostExponent), toMax = amount(row.CostToMax),
+            } }
         end
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'upgrades', rows = drawn, columns = {
+        { id = 'image', head = 'Image' }, { id = 'research', head = 'Research Lv' }, { id = 'name', head = 'Upgrade' },
+        { id = 'bonus', head = 'Bonus' }, { id = 'perLevel', head = 'Bonus per Lv' }, { id = 'max', head = 'Max Lv' },
+        { id = 'first', head = 'First Cost' }, { id = 'mult', head = 'Cost Mult' },
+        { id = 'toMax', head = 'Cost to Max' } } })
 end
 
 return p

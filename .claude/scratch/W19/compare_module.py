@@ -72,21 +72,72 @@ def scan(h):
 w = Wiki(DEFAULT_API)
 w.log_in(*upload.credentials(None, None))
 token = w._call({"action": "query", "meta": "tokens"})["query"]["tokens"]["csrftoken"]
-pages, cont = [], {}
-while True:
-    got = w._call({"action": "query", "list": "embeddedin", "eititle": f"Module:{module}", "eilimit": "500",
-                   "einamespace": "0", **cont})
-    pages += [p["title"] for p in got["query"]["embeddedin"]]
-    if "continue" not in got:
-        break
-    cont = got["continue"]
-pages = pages[:limit]
+def embedded(title, namespace):
+    out, cont = [], {}
+    while True:
+        got = w._call({"action": "query", "list": "embeddedin", "eititle": title, "eilimit": "500",
+                       "einamespace": namespace, **cont})
+        out += [p["title"] for p in got["query"]["embeddedin"]]
+        if "continue" not in got:
+            return out
+        cont = got["continue"]
+
+
+def read_all(titles):
+    texts = {}
+    for at in range(0, len(titles), 50):
+        texts.update(w.read_many(titles[at:at + 50]))
+    return texts
+
+
+def fill(text, args):
+    """A template's text with its {{{params}}} filled from one call's args."""
+    def one(m):
+        name, _, default = m[1].partition("|")
+        return args.get(name.strip(), default)
+    previous = None
+    while previous != text:
+        previous, text = text, re.sub(r"\{\{\{([^{}]*)\}\}\}", one, text)
+    return text
+
+
 pat = re.compile(r"\{\{#invoke:\s*" + re.escape(module) + r"\s*\|([^|}]+)([^}]*)\}\}")
+pages = embedded(f"Module:{module}", "0")[:limit]
+texts = read_all(pages)
+# The calls: each article's own, and each a template makes for the articles
+# calling it, its parameters filled from the article's call.
+calls = [(page, m[0]) for page in pages for m in pat.finditer(texts.get(page) or "")]
+# A template's own page does not list the module it invokes inside
+# <includeonly>; a source search finds it.
+found = w._call({"action": "query", "list": "search", "srsearch": f'insource:"#invoke:{module}"',
+                 "srnamespace": "10", "srlimit": "100", "srwhat": "text"})["query"]["search"]
+for template in [one["title"] for one in found]:
+    body = w.read(template) or ""
+    body = re.sub(r"<noinclude>.*?</noinclude>", "", body, flags=re.S)
+    invokes = [m[0] for m in pat.finditer(body)]
+    if not invokes:
+        continue
+    name = template.split(":", 1)[1]
+    head = "[" + name[0].upper() + name[0].lower() + "]" + re.escape(name[1:]).replace(r"\ ", "[ _]")
+    call_pat = re.compile(r"\{\{\s*" + head + r"\s*(\|[^{}]*)?\}\}")
+    for page in pages:
+        for m in call_pat.finditer(texts.get(page) or ""):
+            args, n = {}, 0
+            for part in split((m[1] or "")[1:]):
+                k, sep, v = part.partition("=")
+                if sep and re.fullmatch(r"\s*[\w ]+\s*", k):
+                    args[k.strip()] = v.strip()
+                else:
+                    n += 1
+                    args[str(n)] = part.strip()
+            calls += [(page, fill(invoke, args)) for invoke in invokes]
 checked, problems = 0, []
-for i in range(0, len(pages), 50):
-    texts = w.read_many(pages[i:i + 50])
-    for page in pages[i:i + 50]:
-        for m in pat.finditer(texts.get(page) or ""):
+for page, call in calls:
+    for m in [pat.fullmatch(call)]:
+        if m is None:
+            problems.append((page, call[:60], "a call the check cannot read"))
+            continue
+        if True:
             fn, rest = m[1].strip(), m[2]
             before = w._call({"action": "parse", "title": page, "text": m[0], "prop": "text",
                               "contentmodel": "wikitext"}, post=True)["parse"]["text"]["*"]
@@ -113,10 +164,11 @@ for i in range(0, len(pages), 50):
             # Each cell's text as often in the draft's render as in the live
             # one: a table's cells counted as cells, a card's as text.
             whole, after_cells = text(after), collections.Counter(cells(after))
-            # Cards print no heading row: a heading cell is not looked for there.
+            # Cards print no heading row, and no chip for a field with no data
+            # (a dash): neither is looked for there.
             carded = 'class="gt-up' in after
             missing = [c for c, n in collections.Counter(cells(before, heads=not carded)).items()
-                       if after_cells[c] < n and whole.count(c) < n]
+                       if after_cells[c] < n and whole.count(c) < n and not (carded and c in ('—', '-'))]
             sb, sa = scan(before), scan(after)
             worse = {k: (sb[k], sa[k]) for k in sb if sa[k] > sb[k]}
             if missing or worse:
