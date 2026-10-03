@@ -35,5 +35,5 @@ A line that matches no row, or a call missing its closing
 {{TableNote|mutations|7|plant=Evergreen}}
 {{TableNote|mutations|8|plant=Chemical}}
 {{TableNote|mutations|9|plant=Royale}}
-{{TableNote|paletteTips|1|tip=YOU HAVE NO COLOURS ON YOUR PALETTE!!! Double click a colour to start growing colourful plants!{{Tooltip{{!}}Only displayed if no colors are selected{{!}}*}}}}
+{{TableNote|paletteTips|1|tip=YOU HAVE NO COLOURS ON YOUR PALETTE!!! Double click a colour to start growing colourful plants! <small>''(Only displayed if no colours are selected.)''</small>}}
 |}
