@@ -18,6 +18,7 @@
 
 local data = mw.loadJsonData('Module:WindWalker/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -61,6 +62,28 @@ local function tabOf(one)
     return 'Misc'
 end
 
+-- A compass upgrade's text with its marks filled: `{` the bonus as a curve of
+-- the upgrade's level, `}` one plus it in hundredths, `$` where the game
+-- computes it from the level. Lines and sentences that only report the
+-- player's state ("Total Bonus: $", "Your current element is $", "is giving
+-- you $ DMG") are dropped; a `$` the game reads from the player inside a
+-- sentence that states the bonus stays, as X.
+local function compassText(one)
+    local text = T.withoutTotals(one.text)
+    if one.dollarReadsSave then
+        text = text:gsub('%s*Your current [^.!@]-is %$[.!]?', ''):gsub('[^@]-is giving you %$ DMG!', '')
+    end
+    local fill = {}
+    if one.curve then
+        fill['{'] = PerLevel.text(one.curve)
+        fill['}'] = PerLevel.text(one.curve, 'multi')
+    else
+        fill['{'] = T.perLevel(one.value)
+    end
+    if one.dollarCurve then fill['$'] = PerLevel.text(one.dollarCurve) end
+    return T.text(text, fill)
+end
+
 function p.compass(frame)
     local wanted = frame.args.group or 'Misc'
     local rows, opening = {}, {}
@@ -83,7 +106,7 @@ function p.compass(frame)
                 "<br>'''Total Cost: '''" .. T.amount(one.costToMax)
             local row = { key = one.name, cells = {
                 name = picture .. one.name,
-                text = T.text(one.text, { ['{'] = T.perLevel(one.value) }),
+                text = compassText(one),
                 cost = cost,
                 max = one.costToMax and T.amount(one.maxLevel) or '&mdash;',
             } }

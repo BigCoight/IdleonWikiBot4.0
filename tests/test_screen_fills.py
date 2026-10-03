@@ -1,8 +1,9 @@
-"""What the Sushi Station's screens fill their marks with, and the curves read from them.
+"""What the game's screens fill their marks with, and the curves read from them.
 
-The Bonus screen fills a sushi's knowledge label from the game's own rule, and
-the Upgrades screen fills each upgrade's ``$`` row by row. Both are read from
-the code and run, never restated; these tests pin what that gives on 1.22.
+The Sushi Station's Bonus screen fills a sushi's knowledge label from the
+game's own rule; its Upgrades screen, the bubble screen and the Wind Walker's
+Compass fill ``$`` row by row. Each is read from the code and run, never
+restated; these tests pin what that gives on 1.22.
 """
 
 from __future__ import annotations
@@ -67,6 +68,10 @@ class TestTheCurveFit:
         found = fit_level_curve(lambda level: float(math.ceil(level / 4)))
         assert found == LevelCurve(kind="ceil", per=1, every=4)
 
+    def test_a_doubling_is_read_at_the_interval_the_game_doubles_on(self) -> None:
+        found = fit_level_curve(lambda level: 3.0 * level * 2 ** math.floor(level / 50))
+        assert found == LevelCurve(kind="double", per=3, every=50)
+
     def test_a_value_on_no_curve_is_refused(self) -> None:
         # A square is neither linear nor the discount: no notation is guessed.
         assert fit_level_curve(lambda level: float(level * level)) is None
@@ -121,3 +126,26 @@ class TestTheBubbleScreensDollar:
 
         assert read_bubbles(self.SCREEN) == {
             "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}
+
+
+def test_every_fact_has_its_own_name() -> None:
+    # Two facts under one name write one record over the other in
+    # _customblocks.json, and the repository reading the first then fails on
+    # the second's shape.
+    from collections import Counter
+
+    from idleonwikibot.core.extract.facts_pass import FACTS
+
+    assert [name for name, n in Counter(one.name for one in FACTS).items() if n > 1] == []
+
+
+def test_build_122_gives_every_compass_upgrade_its_curve(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
+
+    fills = {one.index: one for one in Source.for_version(extracted("1.22")).repo(CompassUpgradeFillRepo).as_list}
+    assert len(fills) == 173 and all(one.bonus is not None for one in fills.values())
+    # Moon of Sneak doubles every 50 levels; Knockoff Compass's $ is its bonus
+    # as the game's discount; a drop chance's $ reads the player.
+    assert fills[45].bonus == LevelCurve(kind="double", per=1, every=50)
+    assert fills[36].dollar == LevelCurve(kind="cheaper", per=1)
+    assert fills[4].dollar is None and fills[4].dollar_reads_save

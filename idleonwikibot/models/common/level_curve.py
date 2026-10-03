@@ -4,9 +4,9 @@ A screen fills a mark from an expression of the upgrade's level, often wrapped
 in other blocks and in its own display rounding. Rather than restate the
 expression, a repository runs the game's text at a few levels and this module
 says which curve the values lie on: so much per level over a base, the
-game's discount ``100 * (1 - 1 / (1 + per * level / 100))``, or a step,
-``per * ceil(level / every)``. A value that does not change with the level is
-a constant.
+game's discount ``100 * (1 - 1 / (1 + per * level / 100))``, a step,
+``per * ceil(level / every)``, or a doubling, ``per * level * 2^floor(level /
+every)``. A value that does not change with the level is a constant.
 
 **A fit is checked at every level it was run at, never assumed**: values that
 lie on no curve here are refused, and the mark is then a number a page cannot
@@ -29,13 +29,17 @@ LEVELS = (0, 1, 2, 3, 100, 200, 700)
 #: How far a run value may sit from its curve: the screen rounds to a tenth.
 TOLERANCE = 0.051
 
+#: The intervals a doubling is tried at: those the game's code doubles on.
+DOUBLING_EVERY = (10, 20, 25, 50, 100)
+
 
 class LevelCurve(Model):
     """A number the game computes from a level, as the curve it lies on.
 
     ``kind`` is ``constant`` (``base`` at every level), ``add`` (``base`` plus
     ``per`` a level), ``cheaper`` (``100 * (1 - 1 / (1 + per * level / 100))``)
-    or ``ceil`` (``per * ceil(level / every)``).
+    ``ceil`` (``per * ceil(level / every)``) or ``double``
+    (``per * level * 2^floor(level / every)``).
     """
 
     kind: str
@@ -49,6 +53,8 @@ class LevelCurve(Model):
             return 100 * (1 - 1 / (1 + self.per * level / 100))
         if self.kind == "ceil":
             return self.per * math.ceil(level / self.every)
+        if self.kind == "double":
+            return self.per * level * math.pow(2, math.floor(level / self.every))
         return self.base + self.per * level
 
     def render(self) -> str:
@@ -83,4 +89,8 @@ def fit_level_curve(value_at: Callable[[int], float]) -> LevelCurve | None:
         step = LevelCurve(kind="ceil", per=per, every=_snap(top * per / values[top], figures=6))
         if all(abs(step.at(level) - value) <= TOLERANCE for level, value in values.items()):
             return step
+        for every in DOUBLING_EVERY:
+            doubling = LevelCurve(kind="double", per=per, every=every)
+            if all(abs(doubling.at(level) - value) <= TOLERANCE for level, value in values.items()):
+                return doubling
     return None

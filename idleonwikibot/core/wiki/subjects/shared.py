@@ -328,6 +328,8 @@ def fitted_curve(found: Any) -> dict[str, Any] | None:
         return None
     if found.kind == "ceil":
         return curve("ceil", per=found.per, every=found.every)
+    if found.kind == "double":
+        return curve("double", per=found.per, every=found.every)
     if found.kind == "cheaper":
         return curve("cheaper", per=found.per)
     return curve("add", per=found.per, base=found.base)

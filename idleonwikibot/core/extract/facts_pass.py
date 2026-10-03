@@ -37,6 +37,7 @@ from idleonwikibot.core.extract.colosseum_chests import COLOSSEUM_CHESTS
 from idleonwikibot.core.extract.companion_food import COMPANION_FOOD
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+from idleonwikibot.core.extract.compass_fills import COMPASS_FILLS
 from idleonwikibot.core.extract.cooking_spices import COOKING_SPICES
 from idleonwikibot.core.extract.coral_fills import CORAL_FILLS
 from idleonwikibot.core.extract.coral_rules import CORAL_RULES
@@ -174,6 +175,7 @@ FACTS: tuple[Fact, ...] = (
     *TABLE_RULES,
     SUSHI_UPGRADE_FILLS,
     ALCHEMY_BUBBLE_FILLS,
+    COMPASS_FILLS,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,

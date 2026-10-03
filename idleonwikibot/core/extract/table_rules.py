@@ -413,6 +413,12 @@ CORAL_SHARE_RULES = rules_fact(
 )
 
 
+COMPASS_BONUS_RULE = rules_fact(
+    "compass_bonus_rule", "Windwalker", ("CompassBonus",),
+    "a compass upgrade's bonus by its level",
+)
+
+
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
     GAMING_RULES,
@@ -441,5 +447,6 @@ TABLE_RULES: tuple[Fact, ...] = (
     HARVEST_RULES,
     SUSHI_RULES,
     CORAL_SHARE_RULES,
+    COMPASS_BONUS_RULE,
 )
 
