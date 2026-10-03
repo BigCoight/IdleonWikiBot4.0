@@ -18,14 +18,16 @@
   amount per level, highest level, cost and cost growth, the crop it is paid in
   and how fast that crop moves on, and the crops found that open it.
 - **Exotic Market** (`ExoticMarketUpgradeRepo`): each upgrade in the game's
-  order, its text, the crop it is paid in, and its bonus: ``value * level``,
-  or ``value * level / (1000 + level)`` where ``diminishing``. The game's
-  twenty placeholder rows (named ``NAME_MAGNI``) are left out.
+  order, its text, the crop it is paid in, and its bonus curve in the shared
+  curve shape: ``add`` (``per * level``), or ``decay`` (``x1 * level / (x2 +
+  level)``, x2 the game's 1000) where the game marks it diminishing. The
+  game's twenty placeholder rows (named ``NAME_MAGNI``) are left out.
 """
 
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
@@ -51,6 +53,17 @@ def said(text: object) -> str:
 
 #: The name the game gives its unfilled Exotic Market rows.
 EXOTIC_PLACEHOLDER = "NAME_MAGNI"
+
+#: The level at which a diminishing Exotic bonus reaches half its most:
+#: the game's ``value * level / (1000 + level)``.
+EXOTIC_HALF = 1000
+
+
+def exotic_curve(value: float, diminishing: bool) -> dict[str, Any]:
+    """An Exotic upgrade's bonus curve, in the shape every per-level fill shares."""
+    if diminishing:
+        return {"kind": "decay", "x1": value, "x2": EXOTIC_HALF}
+    return {"kind": "add", "per": value}
 
 
 def picture(name: str) -> str:
@@ -124,7 +137,7 @@ def farming_data(source: Source, version: str) -> DataPage:
         ],
         "exotic": [
             {"index": index, "name": said(one.name), "text": said(one.bonus), "cropId": one.cost_type,
-             "value": one.bonus_value, "diminishing": one.diminishing == 1}
+             "curve": exotic_curve(one.bonus_value, one.diminishing == 1)}
             for index, one in enumerate(source.repo(ExoticMarketUpgradeRepo).as_list)
             if said(one.name) != said(EXOTIC_PLACEHOLDER)
         ],
