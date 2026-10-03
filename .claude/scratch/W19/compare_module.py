@@ -8,6 +8,8 @@ the draft's render, and the draft may add no error, leaked brace,
 
 --page-arg passes the article's title as NAME= where a call gives none: in
 the console the current title is the module's, not the article's.
+--subpage runs the console as Module:<X>/<article>, so a module reading the
+title's last segment (ItemLookup) reads the article's name.
 """
 
 import collections
@@ -179,7 +181,7 @@ for page, call in calls:
             # The draft module runs as the console's own; Module:GameTable is the
             # local draft too, loaded in its place.
             question = (f"print(p[ {lua(fn)} ](mw.getCurrentFrame():newChild{{title = {lua(page)}, args = {{{q}}}}}))")
-            got = w._call({"action": "scribunto-console", "title": f"Module:{module}", "content": draft,
+            got = w._call({"action": "scribunto-console", "title": f"Module:{module}/{page}" if "--subpage" in sys.argv else f"Module:{module}", "content": draft,
                            "question": question, "token": token, "clear": "1"}, post=True)
             if got.get("type") != "normal":
                 problems.append((page, fn, "console", got.get("message")))

@@ -1,4 +1,5 @@
 local p = {}
+local T = require('Module:GameTable')
 
 -- Lists the cards of a set. Called by {{CardTable}}.
 --
@@ -100,35 +101,29 @@ function p.render(frame)
     local caption = frame.args.caption
     if caption == nil or caption == '' then caption = rows[1].Category or 'Cards' end
 
-    local out = {
-        '{|class="wikitable sortable mw-collapsible"',
-        -- The anchor a page's navigation links to.
-        '|+class="nowrap" | <span id="' .. caption .. '">' .. caption .. '</span>',
-        '|-',
-        '! Name',
-        '! Img',
-        '!style="width:10%;"|Effect',
-        '!style="width:10%;"|Base',
+    local columns = {
+        { id = 'name', head = 'Name', align = 'center' },
+        { id = 'img', head = 'Img', align = 'center' },
+        { id = 'effect', head = 'style="width:10%;"|Effect', align = 'center' },
+        { id = 'star0', head = 'style="width:10%;"|Base', align = 'center' },
     }
     for at = 1, STARS do
-        out[#out + 1] = '!style="width:10%;"|{{Icons|Star' .. at ..
-            (at == 1 and '|16' or '') .. '}}'
+        columns[#columns + 1] = { id = 'star' .. at, align = 'center',
+            head = 'style="width:10%;"|{{Icons|Star' .. at .. (at == 1 and '|16' or '') .. '}}' }
     end
-    out[#out + 1] = '!style="width:10%;"|Tier Requirements'
-    out[#out + 1] = '!style="width:10%;"|Dropchance'
+    columns[#columns + 1] = { id = 'tiers', head = 'style="width:10%;"|Tier Requirements' }
+    columns[#columns + 1] = { id = 'chance', head = 'style="width:10%;"|Dropchance' }
 
+    local drawn = {}
     for _, row in ipairs(rows) do
         local name = row.Name or ''
         local bonus = tonumber(row.Bonus)
-        out[#out + 1] = '|-'
-        out[#out + 1] = '| align="center"|[[' .. name .. ']]'
-        out[#out + 1] = '| align="center"|[[File:' .. name .. '.png|center|50px|link=]]'
-        out[#out + 1] = '| align="center"|' .. unmarked(row.Effect)
+        local cells = { name = '[[' .. name .. ']]', img = '[[File:' .. name .. '.png|center|50px|link=]]',
+            effect = unmarked(row.Effect) }
         -- Base, then what the card is worth at each star: the bonus once more
         -- for every star it carries.
         for at = 0, STARS do
-            out[#out + 1] = '| align="center"|' ..
-                (bonus and figure(bonus * (at + 1)) or '')
+            cells['star' .. at] = bonus and figure(bonus * (at + 1)) or ''
         end
         -- `{{Numdisplay}}` for the far end of the curve: a seventh star can
         -- cost six figures, and the tooltip still carries the exact number.
@@ -136,20 +131,21 @@ function p.render(frame)
         for _, cost in ipairs(costs) do
             said[#said + 1] = '{{Numdisplay|' .. figure(cost) .. '}}'
         end
-        -- Sorted by what the card asks for, not by the six numbers as text.
-        out[#out + 1] = '| align="center" data-sort-value="' ..
-            figure(tonumber(row.TierRequirement) or 0) .. '"|' ..
-            table.concat(said, '/')
-        -- Sorted by the number, not by the words `1 in 20`. A rate of zero
-        -- is the game carrying none, and draws nothing rather than `1 in INF`.
+        cells.tiers = table.concat(said, '/')
+        -- A rate of zero is the game carrying none, and draws nothing rather
+        -- than `1 in INF`.
         local chance = tonumber(row.DropChance)
         if chance == 0 then chance = nil end
-        out[#out + 1] = '| align="center" data-sort-value="' ..
-            (chance and figure(chance) or '0') .. '"|' ..
-            (chance and ('{{Chancedisplay|' .. figure(chance) .. '}}') or '')
+        cells.chance = chance and ('{{Chancedisplay|' .. figure(chance) .. '}}') or ''
+        -- Sorted by what the card asks for, not by the six numbers as text;
+        -- and by the rate, not by the words `1 in 20`.
+        drawn[#drawn + 1] = { key = name, cells = cells, attrs = {
+            tiers = 'align="center" data-sort-value="' .. figure(tonumber(row.TierRequirement) or 0) .. '"',
+            chance = 'align="center" data-sort-value="' .. (chance and figure(chance) or '0') .. '"' } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'cards', title = 'name', class = 'wikitable sortable mw-collapsible',
+        -- The anchor a page's navigation links to.
+        caption = '<span id="' .. caption .. '">' .. caption .. '</span>', rows = drawn, columns = columns })
 end
 
 return p

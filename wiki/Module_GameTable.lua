@@ -498,10 +498,16 @@ end
 --- row: `|-`, then cells separated by `||` or on lines of their own), as a
 --- list, so a module can hand them to p.draw. The template stays the source of
 --- what it computes. A cell's own attributes (`style="..." | text`) are dropped.
+--- A template writing an HTML row (`<tr><td>...</td></tr>`) is read the same way.
 function p.templateCells(frame, title, args)
     local text = frame:expandTemplate({ title = title, args = args })
-    text = mw.text.trim(text):gsub('^|%-[^\n]*\n?', '')
+    text = mw.text.trim(text)
     local cells = {}
+    if text:sub(1, 3) == '<tr' then
+        for content in text:gmatch('<t[dh][^>]*>(.-)</t[dh]>') do cells[#cells + 1] = mw.text.trim(content) end
+        return cells
+    end
+    text = text:gsub('^|%-[^\n]*\n?', '')
     for line in mw.text.gsplit(text, '\n', true) do
         local first = line:sub(1, 1)
         if first == '|' or first == '!' then
