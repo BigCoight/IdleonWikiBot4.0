@@ -18,6 +18,7 @@
 
 local data = mw.loadJsonData('Module:JellyOperator/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -33,14 +34,26 @@ local function cost(text)
 end
 
 -- The upgrade's text with its marks filled: { the bonus, } the bonus as a
--- multiplier, $ what the game fills from the upgrade's own level.
+-- multiplier, $ what the game fills from the upgrade's own level. A line that
+-- only reports the operation's state ("Total bonus: ...", "You currently have
+-- $ ...") is left out; a $ the game reads from the save inside a sentence that
+-- states the bonus stays, as X.
 local function effect(one, marks)
-    return T.text(T.withoutTotals(one.text), marks)
+    local kept = {}
+    for line in mw.text.gsplit(T.withoutTotals(one.text), '@', true) do
+        if not (one.dollarReadsSave and mw.text.trim(line):find('^You currently')) then kept[#kept + 1] = line end
+    end
+    return T.text(table.concat(kept, '@'), marks)
 end
 
 local function perLevelMarks(one)
-    return { ['{'] = T.perLevel(one.perLevel), ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')',
-        ['$'] = one.dollar }
+    local marks = {}
+    if one.curve then
+        marks['{'] = PerLevel.text(one.curve)
+        marks['}'] = PerLevel.text(one.curve, 'multi')
+    end
+    if one.dollarCurve then marks['$'] = PerLevel.text(one.dollarCurve) end
+    return marks
 end
 
 function p.upgrades(frame)

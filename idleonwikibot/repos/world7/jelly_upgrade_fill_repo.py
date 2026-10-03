@@ -1,0 +1,77 @@
+"""What each Jelly Operator upgrade's ``$`` is, run from the screen's own expressions."""
+
+from __future__ import annotations
+
+from functools import partial
+from typing import Any
+
+from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.models.common.level_curve import fit_level_curve
+from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.code_rules import game_rules
+from idleonwikibot.repos.screen_fill import FORMATTING, number_part
+
+FILLS, RULES = "jelly_upgrade_fills", "jelly_operation_rules"
+SECTION = "JellyUPG"
+
+#: The row of the save that holds each upgrade's level: ``Research[17][row]``.
+LEVEL = 17
+
+
+class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
+    """One row per upgrade the screen fills ``$`` for, keyed by its row.
+
+    Each expression is the screen's text (``core.extract.jelly_upgrade_fills``),
+    its display formatting taken off (`repos.screen_fill`), run at several
+    levels of the upgrade with the game's own ``JellyOperation`` branches (the
+    ``jelly_operation_rules`` fact) and fitted. One that reads anything else is
+    refused, and its row holds no curve. A row past the list (the screen tests
+    for rows 999 and 9999, which no upgrade has) is left out.
+    """
+
+    sections = (FACTS, SECTION)
+    category = "Worlds/7"
+
+    def build(self) -> None:
+        fills = code_fact(self, FILLS)
+        rules = game_rules(self, RULES)
+        if fills is None or rules is None:
+            return
+        upgrades = self.section(SECTION)
+        for row, expression in fills["dollar"].items():
+            number = int(row)
+            if number >= len(upgrades):
+                continue
+            try:
+                found = fit_level_curve(partial(_run, number_part(expression), rules, upgrades, number))
+            except RuleRefused:
+                found = None
+            self.add(row, JellyUpgradeFill(row=number, curve=found))
+
+
+def _run(expression: str, rules: Any, upgrades: Any, row: int, level: int) -> float:
+    """``expression`` with upgrade ``row`` at ``level`` and every other upgrade at 0.
+
+    Raises:
+        RuleRefused: The expression reads the operation's state, or returns no number.
+    """
+    levels = [0] * len(upgrades)
+    levels[row] = level
+    bindings: dict[str, Any] = {
+        "CustomLists": {"h": {SECTION: upgrades}},
+        "Research": {LEVEL: levels},
+        **FORMATTING,
+    }
+
+    def jelly(name: Any, t: Any = 0, i: Any = 0, *_: Any) -> Any:
+        if name not in rules:
+            raise RuleRefused(f"JellyOperation({name!r}) reads the operation's state")
+        return rules[name].run(t, i, bindings=bindings)
+
+    bindings["JellyOperation(...)"] = jelly
+    value = run_rule(expression, bindings=bindings)
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise RuleRefused(f"the fill is {value!r}, not a number")
+    return float(value)

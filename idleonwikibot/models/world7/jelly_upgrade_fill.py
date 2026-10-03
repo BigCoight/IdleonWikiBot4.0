@@ -1,0 +1,27 @@
+"""What the Jelly Operator's upgrades screen fills an upgrade's ``$`` with."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models.types import Count
+
+
+class JellyUpgradeFill(Model):
+    """One upgrade's ``$``, as the screen fills it.
+
+    ``curve`` is the value as a curve of the upgrade's own level. None where
+    the screen's number reads the operation's state -- the slots left to buy,
+    the EXP and Bloodcell multipliers, the cells' total levels, the daily
+    Bloodcells -- and a page has nothing to fill.
+    """
+
+    #: The upgrade's own row in ``JellyUPG``.
+    row: Count
+    curve: LevelCurve | None = None
+
+    class Meta:
+        match_on = "row"
+
+    def render(self) -> str:
+        return f"jelly upgrade {self.row}: {self.curve.render() if self.curve else 'reads the save'}"

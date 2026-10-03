@@ -165,7 +165,10 @@ def test_build_122_upgrades(page: dict[str, Any]) -> None:
     rift = upgrades[-1]
     assert (rift["name"], rift["maxLevel"], rift["firstCost"]) == ("Rift Guy's Upgrade", 0, None)
     viral = next(one for one in upgrades if one["name"] == "Viral Injection")
-    assert viral["dollar"] == "1 + {1 per level}"
+    # The screen's own expression, run: 1 + UpgradeQTY(15), the cap on Virus cells.
+    assert viral["dollarCurve"] == {"kind": "add", "per": 1, "base": 1}
+    slots = next(one for one in upgrades if one["name"] == "Slot Unlocking")
+    assert slots["dollarReadsSave"] is True
     assert [level["marks"]["$"] for level in viral["levels"]] == ["2", "3", "4", "5"]
 
 

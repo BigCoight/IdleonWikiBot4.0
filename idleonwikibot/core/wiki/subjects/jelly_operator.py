@@ -7,8 +7,11 @@
   (the game's ``UpgCost``, before the Lower Cholesterol discount), and every
   level's price summed where the levels stop (``costToMax``, none past 998,
   which the game never stops). An upgrade capped at 0 cannot be bought and has
-  no price. ``dollar`` fills the text's ``$`` where the game fills it from the
-  upgrade's own level. An upgrade with 2 to ``TIERED_MOST`` levels carries
+  no price. ``curve`` is what the text's ``{`` stands for (and ``}``, one plus
+  it in hundredths); ``dollarCurve`` what ``$`` stands for where the screen
+  fills it from the upgrade's own level (`JellyUpgradeFillRepo`), and
+  ``dollarReadsSave`` where it reads the operation's state. An upgrade with 2
+  to ``TIERED_MOST`` levels carries
   ``levels``: each level's marks filled, its price and the sum to it.
 - **Fevers** (`JellyFeverRepo`): the Feverizer's level *L* lets the player pick
   among the first *L*; each level of its table names the fever it adds. A
@@ -36,6 +39,8 @@ from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
     DataPage,
+    curve,
+    fitted_curve,
     geometric,
     multiplier,
     price,
@@ -43,11 +48,13 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.jelly_rules import JellyRules
+from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.world7.jelly_cell_repo import JellyCellRepo
 from idleonwikibot.repos.world7.jelly_fever_repo import JellyFeverRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 from idleonwikibot.repos.world7.jelly_rules_repo import ONLY, JellyRulesRepo
+from idleonwikibot.repos.world7.jelly_upgrade_fill_repo import JellyUpgradeFillRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
 
 #: A max level above this is none: ``CanWeBuyUpg`` lets any level through.
@@ -77,18 +84,15 @@ def number(value: float) -> str:
     return f"{value:.10g}"
 
 
-def per_level(value: float) -> str:
-    """``{5 per level}``, as ``Module:GameTable``'s ``perLevel`` writes it."""
-    return "{" + number(value) + " per level}"
-
-
 def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
-    """The upgrades whose ``$`` the screen fills from their own level.
+    """The upgrades whose ``$`` the screen fills from their own level, for the levels table.
 
-    Each is the ``JellyUPG`` row, the fill for the upgrades table, and a
-    function of the upgrade's total bonus giving the fill at one level:
-    Viral Injection's cap on Virus cells, Cell Mutilation's damage per cell
-    level, Stronkroid's Steroid speed and Lower Cholesterol's discount.
+    Each is the ``JellyUPG`` row and a function of the upgrade's total bonus
+    giving the fill at one level, as the screen formats it: Viral Injection's
+    cap on Virus cells, Cell Mutilation's damage per cell level, Stronkroid's
+    Steroid speed and Lower Cholesterol's discount. The first of each pair is
+    no longer published: the notation is ``dollarCurve``, from
+    `JellyUpgradeFillRepo`, which runs the screen's own expressions.
     """
     return {
         rules.viruses_upgrade: (
@@ -110,6 +114,7 @@ def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
 def upgrade_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
     """Every upgrade, in the buying order."""
     fills = dollars(rules)
+    screen = {int(one.row): one for one in source.repo(JellyUpgradeFillRepo).as_list}
     fevers = [
         {"name": said(one.name), "effect": [said(line).replace("{", "") for line in one.effect]}
         for one in source.repo(JellyFeverRepo).as_list
@@ -122,6 +127,7 @@ def upgrade_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
             continue
         fever = fevers if row == rules.fever_upgrade else None
         rows.append(_upgrade(one, row, position, rules, fills.get(row), fever, cells.get(row)))
+        rows[-1].update(_dollar(screen.get(row)))
     rows.sort(key=lambda upgrade: int(upgrade["order"]))
     return rows
 
@@ -164,13 +170,12 @@ def _upgrade(
         "text": said(one.description),
         "maxLevel": most,
         "perLevel": whole(per),
+        "curve": curve("add", per=per),
         "researchLevel": rules.research_level(position),
         "firstCost": price(first) if first is not None else None,
         "costMultiplier": whole(growth),
         "costToMax": price(total) if total is not None else None,
     }
-    if fill is not None:
-        upgrade["dollar"] = fill[0].replace("{per}", per_level(per)).replace("{per100}", per_level(per / 100))
     if cell:
         upgrade["cell"] = cell
     if 1 < most <= TIERED_MOST:
@@ -189,6 +194,15 @@ def _upgrade(
             levels.append(entry)
         upgrade["levels"] = levels
     return upgrade
+
+
+def _dollar(fill: JellyUpgradeFill | None) -> dict[str, Any]:
+    """An upgrade's ``$``: ``dollarCurve`` where the screen fills it from the
+    upgrade's level, ``dollarReadsSave`` where it reads the operation's state."""
+    if fill is None:
+        return {}
+    drawn = fitted_curve(fill.curve)
+    return {"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}
 
 
 def obstruction_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:

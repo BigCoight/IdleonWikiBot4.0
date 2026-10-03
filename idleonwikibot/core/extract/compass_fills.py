@@ -23,7 +23,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
-from idleonwikibot.core.extract.sushi_upgrade_fills import _argument
+from idleonwikibot.core.extract.screen_fills import argument
 
 #: The screen's multiplier fill, which every upgrade gets, just before the
 #: ``$`` fills.
@@ -54,7 +54,7 @@ def _read(code: str) -> Record:
         fill = DOLLAR.search(body)
         if fill is None or test.group(1) in dollar:
             continue
-        dollar[test.group(1)] = _argument(body, fill.end())
+        dollar[test.group(1)] = argument(body, fill.end())
     if not dollar:
         raise FactNotFound("the compass screen fills no $ in the known shape")
     return {"dollar": dict(sorted(dollar.items(), key=lambda item: int(item[0])))}

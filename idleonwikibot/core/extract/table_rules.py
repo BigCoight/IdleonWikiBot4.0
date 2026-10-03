@@ -419,6 +419,12 @@ COMPASS_BONUS_RULE = rules_fact(
 )
 
 
+JELLY_OPERATION_RULES = rules_fact(
+    "jelly_operation_rules", "JellyOperation", ("UpgradeQTY", "VirusesAllowed", "RoidMulti"),
+    "what a Jelly Operator upgrade's level gives",
+)
+
+
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
     GAMING_RULES,
@@ -448,5 +454,6 @@ TABLE_RULES: tuple[Fact, ...] = (
     SUSHI_RULES,
     CORAL_SHARE_RULES,
     COMPASS_BONUS_RULE,
+    JELLY_OPERATION_RULES,
 )
 

@@ -67,6 +67,7 @@ from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.core.extract.jelly_rules import JELLY_RULES
 from idleonwikibot.core.extract.jelly_screen import JELLY_SCREEN
+from idleonwikibot.core.extract.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
 from idleonwikibot.core.extract.jewel_cog_roll import JEWEL_COG_ROLL
 from idleonwikibot.core.extract.jewel_rules import JEWEL_RULES
 from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
@@ -176,6 +177,7 @@ FACTS: tuple[Fact, ...] = (
     SUSHI_UPGRADE_FILLS,
     ALCHEMY_BUBBLE_FILLS,
     COMPASS_FILLS,
+    JELLY_UPGRADE_FILLS,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,
