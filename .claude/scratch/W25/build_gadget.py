@@ -83,7 +83,97 @@ FUNCS = """\t// idleon.wiki: the game's formula kinds, (level, x1, x2), as Media
 \t\tbigbase: function ( l, x1, x2 ) { return x1 + x2 * l; },
 \t\treduce: function ( l, x1, x2 ) { return x1 - x2 * l; },
 \t\t// "X% cheaper": 100 x (1 - 1 / (1 + x1 x level / 100)).
-\t\tcheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); }
+\t\tcheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); },
+\t\t// The percent of its most a decay or decayMulti bonus reaches at a level, and
+\t\t// the level that reaches a percent (999999 for 100 or more), as Common.js's
+\t\t// stamp and bubble calculators had them; addDecay's pair likewise.
+\t\tdecaypct: function ( l, x1, x2 ) { return l <= 0 ? 0 : Math.min( 100, l / ( l + x2 ) * 100 ); },
+\t\tdecaylevel: function ( p, x1, x2 ) {
+\t\t\tif ( p <= 0 ) {
+\t\t\t\treturn 0;
+\t\t\t}
+\t\t\tif ( p >= 100 ) {
+\t\t\t\treturn 999999;
+\t\t\t}
+\t\t\tvar target = x1 * p / 100;
+\t\t\treturn Math.round( target * x2 / ( x1 - target ) );
+\t\t},
+\t\tadddecaypct: function ( l, x1 ) {
+\t\t\treturn l <= 0 ? 0 : Math.min( 100, gameFuncs.adddecay( l, x1 ) / ( x1 * 100000 ) * 100 );
+\t\t},
+\t\tadddecaylevel: function ( p, x1 ) {
+\t\t\tif ( p <= 0 ) {
+\t\t\t\treturn 0;
+\t\t\t}
+\t\t\tif ( p >= 100 ) {
+\t\t\t\treturn 999999;
+\t\t\t}
+\t\t\tvar target = x1 * 100000 * p / 100;
+\t\t\tif ( target <= x1 * 50000 ) {
+\t\t\t\treturn Math.round( target / x1 );
+\t\t\t}
+\t\t\tvar diff = target - x1 * 50000, coef = x1 * 50000;
+\t\t\treturn Math.round( ( -coef * 50000 - diff * 100000 ) / ( diff - coef ) );
+\t\t},
+\t\tlavalog: function ( x ) { return Math.log( Math.max( x, 1 ) ) / 2.303; },
+\t\t// A golden food's bonus for a stack, and the smallest stack reaching a target.
+\t\tgoldfood: function ( amount, stack ) {
+\t\t\tvar log = gameFuncs.lavalog( 1 + stack );
+\t\t\treturn Math.round( ( amount * 0.05 * log * ( 1 + log / 2.14 ) + Number.EPSILON ) * 100 ) / 100;
+\t\t},
+\t\tgoldfoodstack: function ( amount, target ) {
+\t\t\tfor ( var stack = 1; stack <= 10000; stack++ ) {
+\t\t\t\tif ( gameFuncs.goldfood( amount, stack ) >= target ) {
+\t\t\t\t\treturn stack;
+\t\t\t\t}
+\t\t\t}
+\t\t\treturn 0;
+\t\t},
+\t\t// A bubble's cost in one material (type 1 liquids, 2 bits, else materials),
+\t\t// with the cauldron's eight cost settings, as Common.js's calcBubbleMatCost.
+\t\tbubblecost: function ( l, base, type, number, cauld, costBubble, costVial, bargain, multClass, shopBargain, riftMastery, smrt ) {
+\t\t\tvar shop = Math.max( 0.1, Math.pow( 0.75, shopBargain ) );
+\t\t\tif ( type === 1 ) {
+\t\t\t\treturn base + Math.floor( l / 20 );
+\t\t\t}
+\t\t\tif ( type === 2 ) {
+\t\t\t\treturn base * Math.pow( 2, l ) * shop * ( 1 - 0.1 * smrt );
+\t\t\t}
+\t\t\tvar first = number > 15 ?
+\t\t\t\tbase * Math.pow( 1.37 - ( 0.28 * l ) / ( 60 + l ), l ) :
+\t\t\t\tbase * Math.pow( 1.35 - ( 0.3 * l ) / ( 50 + l ), l );
+\t\t\tvar cauldBoost = Math.max( 0.1, 1 - ( Math.round( 10 * gameFuncs.decay( cauld, 90, 100 ) ) / 10 ) / 100 );
+\t\t\tvar bubbleBoost = Math.max( 0.05, 1 - ( gameFuncs.decay( costBubble, 40, 70 ) +
+\t\t\t\tgameFuncs.add( costVial, 1, 0 ) * ( 1 + 0.02 * riftMastery ) ) / 100 );
+\t\t\tvar bargainBoost = Math.max( 0.05, 1 - ( gameFuncs.decay( bargain, 40, 12 ) / 100 ) *
+\t\t\t\tgameFuncs.decaymulti( multClass, 2, 50 ) );
+\t\t\treturn Math.min( 1000000000, Math.round( first * cauldBoost * bargainBoost * bubbleBoost * shop * ( 1 - 0.1 * smrt ) ) );
+\t\t},
+\t\t// The atoms a bubble's first material cost buys out, from 1e8; NaN below.
+\t\tatomcost: function ( cost, number ) {
+\t\t\treturn cost >= 1e8 ? Math.floor( ( cost / 1e9 ) * number * Math.pow( 1.04, number - 1 ) * 100 ) : NaN;
+\t\t},
+\t\t// A stamp's gold cost and its material cost at a level.
+\t\tstampgold: function ( l, i4, i8, i9 ) {
+\t\t\treturn i8 * Math.pow( i9 - ( l / ( l + 5 * i4 ) ) * 0.25, l * ( 10 / i4 ) );
+\t\t},
+\t\tstampmaterial: function ( l, i4, i6, i7 ) {
+\t\t\treturn i6 * Math.pow( i7, Math.pow( Math.round( l / i4 ) - 1, 0.8 ) );
+\t\t},
+\t\t// A prayer's cost at a level (royal: The Royal Sampler's own factors).
+\t\tprayercost: function ( l, mult, id, royal ) {
+\t\t\tif ( l < 6 ) {
+\t\t\t\treturn Math.round( mult * ( 1 + ( 4 + id / 25 ) * l ) );
+\t\t\t}
+\t\t\treturn Math.round( Math.min( 2000000000, mult * ( 1 + ( ( royal ? 2 : 1 ) + id / 25 ) * l ) * Math.pow( royal ? 1.3 : 1.12, l - 5 ) ) );
+\t\t},
+\t\tstatuecost: function ( l ) { return Math.round( Math.pow( l, 1.17 ) * Math.pow( 1.35, l / 10 ) + 1 ); },
+\t\t// A guild bonus's total cost to a level: the sum of base + i x step, i < level.
+\t\tguildtotal: function ( base, l, step ) { return l <= 0 ? 0 : l * base + step * l * ( l - 1 ) / 2; },
+\t\t// The crop a Farm Market upgrade is paid in at a level (first: the Land Plots row).
+\t\tcrop: function ( l, id, step, first ) {
+\t\t\treturn Math.floor( id + step * ( first ? l + 2 * Math.floor( l / 3 ) + Math.floor( l / 4 ) : l ) );
+\t\t}
 \t};
 \tallFuncs = allFuncs.concat( Object.keys( gameFuncs ) );
 """
@@ -242,7 +332,46 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t};
 \t// A field's value in its format. The hover holds the fill's formula and, where
 \t// the ladder rounded, the full figure: "5 per level = 7,500".
+\t// A file by name, as the wiki serves it.
+\tvar picture = function ( name, size ) {
+\t\tvar img = document.createElement( 'img' );
+\t\timg.src = mw.config.get( 'wgArticlePath' ).replace( '$1', 'Special:FilePath/' + encodeURIComponent( name ) );
+\t\timg.alt = name;
+\t\tif ( size ) {
+\t\t\timg.width = Number( size );
+\t\t}
+\t\treturn img;
+\t};
+\t// Coins as the game draws them, from Polarity down to Copper, as Common.js's
+\t// coindisplay: each coin is a hundred of the one below.
+\tvar COINS = [ 'Copper', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void', 'Lustre', 'Starfire', 'Dreadlo',
+\t\t'Godshard', 'Sunder', 'Tydal', 'Marbiglass', 'Orberal', 'Eclipse', 'Neuro', 'Isometric', 'Cyber', 'Synthesis',
+\t\t'Polarity' ];
+\tvar coins = function ( elm, res ) {
+\t\tvar n = Math.floor( res );
+\t\telm.textContent = '';
+\t\tfor ( var i = 38; i >= 0; i -= 2 ) {
+\t\t\tvar expo = Math.pow( 10, i );
+\t\t\tif ( n > expo ) {
+\t\t\t\telm.appendChild( picture( COINS[i / 2] + '_Coin.png' ) );
+\t\t\t\telm.appendChild( document.createTextNode( Math.floor( n / expo ) + ' ' ) );
+\t\t\t\tn = n % expo;
+\t\t\t}
+\t\t}
+\t\telm.title = fullNumber( Math.floor( res ) );
+\t};
 \tvar gameFormat = function ( elm, res ) {
+\t\tif ( elm.dataset.calculatorFormat === 'coins' ) {
+\t\t\tcoins( elm, res );
+\t\t\treturn;
+\t\t}
+\t\tif ( elm.dataset.calculatorFormat === 'picture' ) {
+\t\t\t// data-calculator-picture names the file, $1 standing for the value.
+\t\t\telm.textContent = '';
+\t\t\telm.appendChild( picture( ( elm.dataset.calculatorPicture || '$1' ).replace( '$1', String( Math.floor( res ) ) ),
+\t\t\t\telm.dataset.calculatorPictureSize ) );
+\t\t\treturn;
+\t\t}
 \t\tvar shown = elm.dataset.calculatorFormat === 'full' ? fullNumber( res ) : gameNumber( res );
 \t\tvar note = ( elm.dataset.calculatorNote || '' ).replace( /^\\{/, '' ).replace( /\\}$/, '' );
 \t\tvar full = Math.abs( res ) >= 1000 ? fullNumber( Math.round( res ) ) : shown;
@@ -352,9 +481,61 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t\t}
 \t};
 
+\t// idleon.wiki: page fields. Every field outside a gtc-container is the page's;
+\t// a name a scope does not define is read from them, and a change to one
+\t// refreshes every scope that reads it (a cauldron page's settings box).
+\tvar pageScope = null, scopes = [];
+\tvar refreshReaders = function ( name ) {
+\t\tfor ( var i = 0; i < scopes.length; i++ ) {
+\t\t\tvar scope = scopes[i];
+\t\t\tif ( scope.backlinks && scope.backlinks[name] ) {
+\t\t\t\tscope.inProgressRefresh = Object.create( null );
+\t\t\t\tscope.refresh( scope.backlinks[name] );
+\t\t\t\tscope.inProgressRefresh = undefined;
+\t\t\t}
+\t\t}
+\t};
+
 \tvar setup = function ( $content ) {
 \t\tlevelFills( $content );
+\t\tscopes = [];
 """
+
+IDENT_OLD = """\t\t\telm = elmList[ast.value];
+\t\t\tif ( elm === undefined ) {
+\t\t\t\tconsole.log( "Calculator: Reference to '" + ast.value + "' but there is no field by that name" );"""
+IDENT_NEW = """\t\t\telm = elmList[ast.value];
+\t\t\t// idleon.wiki: a name this scope does not define is read from the page fields.
+\t\t\tif ( elm === undefined && pageScope && pageScope !== this && pageScope.elmList[ast.value] !== undefined ) {
+\t\t\t\treturn pageScope.evaluate( ast );
+\t\t\t}
+\t\t\tif ( elm === undefined ) {
+\t\t\t\tconsole.log( "Calculator: Reference to '" + ast.value + "' but there is no field by that name" );"""
+
+SCOPES_OLD = """\t\t\tvar calc = new CalculatorWidgets( Array.from( containers[i].getElementsByClassName( 'calculator-field' ) ), containers[i] );
+\t\t}
+\t\t// Anything not in a container is scoped to the page.
+\t\tvar elms = Array.from( $content.find( '.calculator-field' ) );
+\t\tnew CalculatorWidgets( elms, $content[0] );"""
+SCOPES_NEW = """\t\t\tvar calc = new CalculatorWidgets( Array.from( containers[i].getElementsByClassName( 'calculator-field' ) ), containers[i] );
+\t\t\tscopes.push( calc );
+\t\t}
+\t\t// Anything not in a container is scoped to the page.
+\t\tvar elms = Array.from( $content.find( '.calculator-field' ) );
+\t\tpageScope = new CalculatorWidgets( elms, $content[0] );"""
+
+READERS_OLD = """\t\tthis.refresh( itemsToRefresh.flat() );
+\t\tthis.inProgressRefresh = undefined;
+\t\tunsetBusy();
+\t};"""
+READERS_NEW = """\t\tthis.refresh( itemsToRefresh.flat() );
+\t\tthis.inProgressRefresh = undefined;
+\t\tunsetBusy();
+\t\t// idleon.wiki: a page field's change reaches every scope that reads it.
+\t\tif ( this === pageScope ) {
+\t\t\trefreshReaders( itemId );
+\t\t}
+\t};"""
 
 CHANGE_OLD = "\tCalculatorWidgets.prototype.changeHandler = function(e) {\n"
 CHANGE_NEW = """\tCalculatorWidgets.prototype.changeHandler = function(e) {
@@ -372,6 +553,9 @@ def patches() -> list[tuple[str, str]]:
         (FORMAT_OLD, FORMAT_NEW),
         (SETUP_OLD, SETUP_NEW),
         (CHANGE_OLD, CHANGE_NEW),
+        (IDENT_OLD, IDENT_NEW),
+        (SCOPES_OLD, SCOPES_NEW),
+        (READERS_OLD, READERS_NEW),
     ]
 
 

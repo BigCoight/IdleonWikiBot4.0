@@ -170,8 +170,8 @@ Fractal Tesseract typed 80 reads 50 and `1.5x`, typed -3 reads 0, Gallery 9
 gadget's two Tesseract copies 50% and 500%.
 
 **18. Page-wide inputs are page fields, read by name (the maintainer,
-2026-10-03).** A field marked page-wide (`{{GameCalculator|page=yes}}`, outside
-any `gtc-container`) can be read by any formula on the page: a name a scope does
+2026-10-03).** Every GameCalculator field outside a `gtc-container` is a page
+field, and can be read by any formula on the page: a name a scope does
 not define is looked up among the page fields, and a change to one refreshes
 every scope that reads it. A cauldron page's settings box (cost reduction, vial
 and bargain levels, Prisma bonus, the SMRT checkbox) is such a set, and may sit
@@ -193,3 +193,9 @@ each page is one edit with a go; the maintainer removes a calculator's
 **21. Pictures are kept.** `format=coins` writes a number as the game's coin
 pictures (Common.js's `coindisplay`); a picture field shows a file named from a
 computed number (the Farm Market's `FarmCrop<N>.png`), by `Special:FilePath`.
+
+Built 2026-10-03: the gadget's functions `decaypct`, `decaylevel`,
+`adddecaypct`, `adddecaylevel`, `lavalog`, `goldfood`, `goldfoodstack`,
+`bubblecost`, `atomcost`, `stampgold`, `stampmaterial`, `prayercost`,
+`statuecost`, `guildtotal` and `crop` equal `Common.js` revision 91245's own
+code on 75,000 random inputs (`.claude/scratch/W25/functions.test.js`).

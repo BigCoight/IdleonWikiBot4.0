@@ -55,7 +55,97 @@
 		bigbase: function ( l, x1, x2 ) { return x1 + x2 * l; },
 		reduce: function ( l, x1, x2 ) { return x1 - x2 * l; },
 		// "X% cheaper": 100 x (1 - 1 / (1 + x1 x level / 100)).
-		cheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); }
+		cheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); },
+		// The percent of its most a decay or decayMulti bonus reaches at a level, and
+		// the level that reaches a percent (999999 for 100 or more), as Common.js's
+		// stamp and bubble calculators had them; addDecay's pair likewise.
+		decaypct: function ( l, x1, x2 ) { return l <= 0 ? 0 : Math.min( 100, l / ( l + x2 ) * 100 ); },
+		decaylevel: function ( p, x1, x2 ) {
+			if ( p <= 0 ) {
+				return 0;
+			}
+			if ( p >= 100 ) {
+				return 999999;
+			}
+			var target = x1 * p / 100;
+			return Math.round( target * x2 / ( x1 - target ) );
+		},
+		adddecaypct: function ( l, x1 ) {
+			return l <= 0 ? 0 : Math.min( 100, gameFuncs.adddecay( l, x1 ) / ( x1 * 100000 ) * 100 );
+		},
+		adddecaylevel: function ( p, x1 ) {
+			if ( p <= 0 ) {
+				return 0;
+			}
+			if ( p >= 100 ) {
+				return 999999;
+			}
+			var target = x1 * 100000 * p / 100;
+			if ( target <= x1 * 50000 ) {
+				return Math.round( target / x1 );
+			}
+			var diff = target - x1 * 50000, coef = x1 * 50000;
+			return Math.round( ( -coef * 50000 - diff * 100000 ) / ( diff - coef ) );
+		},
+		lavalog: function ( x ) { return Math.log( Math.max( x, 1 ) ) / 2.303; },
+		// A golden food's bonus for a stack, and the smallest stack reaching a target.
+		goldfood: function ( amount, stack ) {
+			var log = gameFuncs.lavalog( 1 + stack );
+			return Math.round( ( amount * 0.05 * log * ( 1 + log / 2.14 ) + Number.EPSILON ) * 100 ) / 100;
+		},
+		goldfoodstack: function ( amount, target ) {
+			for ( var stack = 1; stack <= 10000; stack++ ) {
+				if ( gameFuncs.goldfood( amount, stack ) >= target ) {
+					return stack;
+				}
+			}
+			return 0;
+		},
+		// A bubble's cost in one material (type 1 liquids, 2 bits, else materials),
+		// with the cauldron's eight cost settings, as Common.js's calcBubbleMatCost.
+		bubblecost: function ( l, base, type, number, cauld, costBubble, costVial, bargain, multClass, shopBargain, riftMastery, smrt ) {
+			var shop = Math.max( 0.1, Math.pow( 0.75, shopBargain ) );
+			if ( type === 1 ) {
+				return base + Math.floor( l / 20 );
+			}
+			if ( type === 2 ) {
+				return base * Math.pow( 2, l ) * shop * ( 1 - 0.1 * smrt );
+			}
+			var first = number > 15 ?
+				base * Math.pow( 1.37 - ( 0.28 * l ) / ( 60 + l ), l ) :
+				base * Math.pow( 1.35 - ( 0.3 * l ) / ( 50 + l ), l );
+			var cauldBoost = Math.max( 0.1, 1 - ( Math.round( 10 * gameFuncs.decay( cauld, 90, 100 ) ) / 10 ) / 100 );
+			var bubbleBoost = Math.max( 0.05, 1 - ( gameFuncs.decay( costBubble, 40, 70 ) +
+				gameFuncs.add( costVial, 1, 0 ) * ( 1 + 0.02 * riftMastery ) ) / 100 );
+			var bargainBoost = Math.max( 0.05, 1 - ( gameFuncs.decay( bargain, 40, 12 ) / 100 ) *
+				gameFuncs.decaymulti( multClass, 2, 50 ) );
+			return Math.min( 1000000000, Math.round( first * cauldBoost * bargainBoost * bubbleBoost * shop * ( 1 - 0.1 * smrt ) ) );
+		},
+		// The atoms a bubble's first material cost buys out, from 1e8; NaN below.
+		atomcost: function ( cost, number ) {
+			return cost >= 1e8 ? Math.floor( ( cost / 1e9 ) * number * Math.pow( 1.04, number - 1 ) * 100 ) : NaN;
+		},
+		// A stamp's gold cost and its material cost at a level.
+		stampgold: function ( l, i4, i8, i9 ) {
+			return i8 * Math.pow( i9 - ( l / ( l + 5 * i4 ) ) * 0.25, l * ( 10 / i4 ) );
+		},
+		stampmaterial: function ( l, i4, i6, i7 ) {
+			return i6 * Math.pow( i7, Math.pow( Math.round( l / i4 ) - 1, 0.8 ) );
+		},
+		// A prayer's cost at a level (royal: The Royal Sampler's own factors).
+		prayercost: function ( l, mult, id, royal ) {
+			if ( l < 6 ) {
+				return Math.round( mult * ( 1 + ( 4 + id / 25 ) * l ) );
+			}
+			return Math.round( Math.min( 2000000000, mult * ( 1 + ( ( royal ? 2 : 1 ) + id / 25 ) * l ) * Math.pow( royal ? 1.3 : 1.12, l - 5 ) ) );
+		},
+		statuecost: function ( l ) { return Math.round( Math.pow( l, 1.17 ) * Math.pow( 1.35, l / 10 ) + 1 ); },
+		// A guild bonus's total cost to a level: the sum of base + i x step, i < level.
+		guildtotal: function ( base, l, step ) { return l <= 0 ? 0 : l * base + step * l * ( l - 1 ) / 2; },
+		// The crop a Farm Market upgrade is paid in at a level (first: the Land Plots row).
+		crop: function ( l, id, step, first ) {
+			return Math.floor( id + step * ( first ? l + 2 * Math.floor( l / 3 ) + Math.floor( l / 4 ) : l ) );
+		}
 	};
 	allFuncs = allFuncs.concat( Object.keys( gameFuncs ) );
 
@@ -316,6 +406,10 @@
 		}
 		if ( ast instanceof Ident ) {
 			elm = elmList[ast.value];
+			// idleon.wiki: a name this scope does not define is read from the page fields.
+			if ( elm === undefined && pageScope && pageScope !== this && pageScope.elmList[ast.value] !== undefined ) {
+				return pageScope.evaluate( ast );
+			}
 			if ( elm === undefined ) {
 				console.log( "Calculator: Reference to '" + ast.value + "' but there is no field by that name" );
 				return NaN;
@@ -884,7 +978,46 @@
 	};
 	// A field's value in its format. The hover holds the fill's formula and, where
 	// the ladder rounded, the full figure: "5 per level = 7,500".
+	// A file by name, as the wiki serves it.
+	var picture = function ( name, size ) {
+		var img = document.createElement( 'img' );
+		img.src = mw.config.get( 'wgArticlePath' ).replace( '$1', 'Special:FilePath/' + encodeURIComponent( name ) );
+		img.alt = name;
+		if ( size ) {
+			img.width = Number( size );
+		}
+		return img;
+	};
+	// Coins as the game draws them, from Polarity down to Copper, as Common.js's
+	// coindisplay: each coin is a hundred of the one below.
+	var COINS = [ 'Copper', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void', 'Lustre', 'Starfire', 'Dreadlo',
+		'Godshard', 'Sunder', 'Tydal', 'Marbiglass', 'Orberal', 'Eclipse', 'Neuro', 'Isometric', 'Cyber', 'Synthesis',
+		'Polarity' ];
+	var coins = function ( elm, res ) {
+		var n = Math.floor( res );
+		elm.textContent = '';
+		for ( var i = 38; i >= 0; i -= 2 ) {
+			var expo = Math.pow( 10, i );
+			if ( n > expo ) {
+				elm.appendChild( picture( COINS[i / 2] + '_Coin.png' ) );
+				elm.appendChild( document.createTextNode( Math.floor( n / expo ) + ' ' ) );
+				n = n % expo;
+			}
+		}
+		elm.title = fullNumber( Math.floor( res ) );
+	};
 	var gameFormat = function ( elm, res ) {
+		if ( elm.dataset.calculatorFormat === 'coins' ) {
+			coins( elm, res );
+			return;
+		}
+		if ( elm.dataset.calculatorFormat === 'picture' ) {
+			// data-calculator-picture names the file, $1 standing for the value.
+			elm.textContent = '';
+			elm.appendChild( picture( ( elm.dataset.calculatorPicture || '$1' ).replace( '$1', String( Math.floor( res ) ) ),
+				elm.dataset.calculatorPictureSize ) );
+			return;
+		}
 		var shown = elm.dataset.calculatorFormat === 'full' ? fullNumber( res ) : gameNumber( res );
 		var note = ( elm.dataset.calculatorNote || '' ).replace( /^\{/, '' ).replace( /\}$/, '' );
 		var full = Math.abs( res ) >= 1000 ? fullNumber( Math.round( res ) ) : shown;
@@ -994,18 +1127,35 @@
 		}
 	};
 
+	// idleon.wiki: page fields. Every field outside a gtc-container is the page's;
+	// a name a scope does not define is read from them, and a change to one
+	// refreshes every scope that reads it (a cauldron page's settings box).
+	var pageScope = null, scopes = [];
+	var refreshReaders = function ( name ) {
+		for ( var i = 0; i < scopes.length; i++ ) {
+			var scope = scopes[i];
+			if ( scope.backlinks && scope.backlinks[name] ) {
+				scope.inProgressRefresh = Object.create( null );
+				scope.refresh( scope.backlinks[name] );
+				scope.inProgressRefresh = undefined;
+			}
+		}
+	};
+
 	var setup = function ( $content ) {
 		levelFills( $content );
+		scopes = [];
 		// We allow users to group calculator widgets inside a <div class="gtc-container"> to scope
 		// ids just to that group. That way you can use a specific template multiple times on the same page.
 		// (Perhaps we should turn it into a <fieldset>?).
 		var containers = Array.from( $content.find( '.gtc-container' ) );
 		for ( var i = 0; i < containers.length; i++ ) {
 			var calc = new CalculatorWidgets( Array.from( containers[i].getElementsByClassName( 'gtc-field' ) ), containers[i] );
+			scopes.push( calc );
 		}
 		// Anything not in a container is scoped to the page.
 		var elms = Array.from( $content.find( '.gtc-field' ) );
-		new CalculatorWidgets( elms, $content[0] );
+		pageScope = new CalculatorWidgets( elms, $content[0] );
 
 		$content.find( '.gtc-field-label').replaceWith( function() {
 			var l = $( '<label>' );
@@ -1708,6 +1858,10 @@
 		this.refresh( itemsToRefresh.flat() );
 		this.inProgressRefresh = undefined;
 		unsetBusy();
+		// idleon.wiki: a page field's change reaches every scope that reads it.
+		if ( this === pageScope ) {
+			refreshReaders( itemId );
+		}
 	};
 
 	// The subset of formatting that still returns a float-like thing.
