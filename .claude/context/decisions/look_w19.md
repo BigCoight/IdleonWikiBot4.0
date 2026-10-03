@@ -72,6 +72,16 @@ The gadget (mediawiki.org's Global-Calculator, loaded by
 `MediaWiki:Gadget-Calculator.js`) finds fields by `id`. Drawing a table twice
 on one page, as decision 9's both-forms plan does, repeats every
 `calculator-field-*` id: on the sandbox each of Arcane Cultist's ids appeared
-8 times, and the Wand Drops calculator showed "?". How the new look is drawn
-without repeating them is open (the gadget builds it in the browser, or ids
-renamed in one copy, or the calculator in one form only).
+8 times, and the Wand Drops calculator showed "?". **The new look is built in the browser** (the
+maintainer, 2026-10-03): the page keeps today's table; for a reader who has
+switched to the new look, the gadget rearranges that table's own cells into
+cards or a list. `Module:GameTable` marks each column's role (title, picture,
+effect text, number) for it. Every field exists once, page weight does not
+grow, and a reader without JavaScript keeps today's table. This supersedes
+decision 9's "every changed table draws both forms"; both looks are still
+kept for good. Rejected: renaming ids in a second copy (the formulas, in the
+editors' notes, would need rewriting) and the calculator in one form only.
+
+**13. A calculator task of its own.** Calculators scoped to their row and
+drawn from the bot's data: proposed to the architect in
+[`state/calculator-task-proposal.md`](../state/calculator-task-proposal.md).
