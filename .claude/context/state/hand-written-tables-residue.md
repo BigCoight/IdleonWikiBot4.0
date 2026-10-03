@@ -28,3 +28,21 @@ Items a drawn table leaves open. Each names what reopens it and who acts.
 | mypy: 80 errors in 7 files this change does not touch | Baseline |
 | Bubba Bonus 1, 2, 4, 5, 6 and 7 have no picture on the wiki (`Module:Bubba`'s bonuses table, drawn before this task) | W6 |
 | Brain Coral's bonus shows "+X LVs": the screen fills it with the whole Grind Time total, so the coral's own 10 per level is not readable on its own | Open |
+
+## Laboratory Mainframe board (in progress, 2026-10-03)
+
+Traced in 1.22's bundle:
+
+- Pictures: `LabBG.png` (background), `LabBGa0/1.png`, `Prism.png` (the start),
+  `LabBonus<i>.png` per node (`LabBonusB0.png` its frame), `ConsoleJwl<i>.png`
+  per jewel, `LabLine.png` (connection lines), `LabSc.png`/`LabScB.png`.
+- Placement: a node's image x is `LabMainBonus[i][1] - 38 + 6 - scroll`, a
+  jewel's `JewelDesc[i][0] - 34 - scroll` (`_GenINFO[88]` is the scroll).
+- Connection range, `Labb("Dist", "Gem"|"Bonus", i)`: jewels 9 and 19 are 80,
+  21-23 are 100, nodes 8 and 13 are 80; every other is
+  `floor(80 * (1 + (MainframeBonus(109) + MainframeBonus(13)) / 100) + ...)`,
+  80 with no bonus. The repositories' `reach` column (90) is not this.
+- Hovering jewel 5 (Sapphire Rhombol) draws a 150 px circle (stroke 3,
+  colour 0x0099CC): its line-width radius.
+- Decision: circles as the game draws them; name on hover linking to the row;
+  the game's own pictures uploaded fresh.

@@ -232,3 +232,24 @@ ID 7 and choose the same seven as Royal. The Trapping page draws all seven.
 **The material is `SaltLicks[i][0]`, which the Salt Lick screen draws**: two
 upgrades per refinery salt. The wiki's Froge, Dune Soul, Mousey and the other
 odd rows' materials are listed in the report.
+
+## The Lore Journal's curves and levels per read
+
+**A chapter bonus's curve is written in the per-level notation**, as Alchemy's
+vials and the Tome's bubbles write theirs: `decay` is `{x1 × level ÷ (x2 +
+level)}`, `decayMulti` is `{1 + x1 × level ÷ (x2 + level)}`. **A "Levels per
+Read" table sits under the Lore Journal**: per count of levels, the fewest pages
+that can give it and the fewest that always give it, with no chapter bonus, to
+the game's stack cap (`MaxCapacity("HardCappy")`).
+
+## The Laboratory's Mainframe board
+
+**Drawn as the star charts are (decision 423 of the area maps): the game's
+background with `Module:Laboratory` placing each node and jewel from data**,
+replacing the static `Laboratory Mainframe Full Board.png`. The maintainer's
+answers:
+
+- **Circles as the game draws them**, traced from the screen's code.
+- **Each icon has its name on hover and links to its row** in the tables below.
+- **The pictures are the game's own set, uploaded fresh** (the background, every
+  `LabBonus` and `ConsoleJwl` picture), not the wiki's existing files.
