@@ -333,9 +333,9 @@ function p.shop(frame)
     end
     return T.draw(frame, { name = 'shop', class = 'wikitable mw-collapsible', title = 'name',
         caption = frame.args.caption or 'Spelunking Shop Upgrades', rows = drawn, columns = {
-            { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Description' },
+            { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Description', role = 'long' },
             { id = 'cost', head = "[[File:Spelunking Amber 1.png|" .. AMBER .. "|link=]] Cost{{Tooltip|Base cost. " ..
-                "A talent, a meal, bonuses from Sushi and Jelly Operator each discount what you actually pay.|*}}" },
+                "A talent, a meal, bonuses from Sushi and Jelly Operator each discount what you actually pay.|*}}", role = 'plain' },
             { id = 'max', head = 'Max Lv' }, { id = 'unlock', head = 'Upgrades To Unlock' } } })
 end
 

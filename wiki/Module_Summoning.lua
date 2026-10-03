@@ -97,7 +97,7 @@ function p.battles(frame)
     -- One form for every colour: a picture, a name (the opponent's, which runs
     -- long enough to read as text), the bonus, and the battle's numbers as chips.
     local out = T.draw(frame, { name = name, form = 'upgrade', title = 'name', rows = rows, columns = {
-        { id = 'name', head = 'Name' }, { id = 'enemy', head = 'Enemy' }, { id = 'bonus', head = 'Bonus' },
+        { id = 'name', head = 'Name' }, { id = 'enemy', head = 'Enemy' }, { id = 'bonus', head = 'Bonus', role = 'long' },
         { id = 'attack', head = 'Attack' }, { id = 'hp', head = 'HP' }, { id = 'speed', head = 'Speed' } } })
     local problems = reads.problems(name)
     if #problems > 0 then out = out .. '\n' .. table.concat(problems, '\n') end

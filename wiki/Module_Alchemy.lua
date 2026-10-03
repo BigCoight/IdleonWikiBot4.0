@@ -272,8 +272,9 @@ function p.sigils(frame)
         } }
     end
     return T.draw(frame, { name = 'sigils', notes = reader(), caption = frame.args.caption,
-        columns = { { id = 'name', head = 'Sigil Name' }, { id = 'costs', head = 'Points to Unlock<br>Points to Boost' },
-            { id = 'effect', head = 'Effect (Unlocked/Boosted/Ionized/Ethereal/Eclectic)' } }, rows = rows })
+        columns = { { id = 'name', head = 'Sigil Name' },
+            { id = 'effect', head = 'Effect (Unlocked/Boosted/Ionized/Ethereal/Eclectic)', role = 'long' },
+            { id = 'costs', head = 'Points to Unlock<br>Points to Boost', role = 'long' } }, rows = rows })
 end
 
 -- What a gift band's named conditions say.
