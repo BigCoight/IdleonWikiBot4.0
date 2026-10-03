@@ -45,9 +45,13 @@ end
 -- `@` is how the game writes a new line, and it pads a box with runs of them
 -- -- `better the boost! @ @ @ @ @ @ @ @ @ You can view` is one line break in
 -- the game. A run, spaces and all, is one break here.
+-- An item's description as the tooltip shows it: `@` breaks a line, and a `{`
+-- beside a digit is the tooltip font's plus sign ("Dungeon Rank 10{" reads
+-- "Dungeon Rank 10+", "give it {1 all stat" reads "give it +1 all stat").
 local function lines(text)
     if text == nil then return '' end
     local said = mw.ustring.gsub(text, '%s*@[%s@]*', '<br>')
+    said = mw.ustring.gsub(mw.ustring.gsub(said, '(%d){', '%1+'), '{(%d)', '+%1')
     return (mw.ustring.gsub(said, '^<br>', ''))
 end
 
