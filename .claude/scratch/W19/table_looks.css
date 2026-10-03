@@ -5,7 +5,7 @@
 .gtl-wide { display: block; }
 .gtl-phone { display: none; }
 
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 850px) {
 	.gtl-wide { display: none; }
 	.gtl-phone { display: block; }
 }
@@ -236,7 +236,7 @@
 	width: auto;
 }
 
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 850px) {
 	.gtl-list-row {
 		grid-template-columns: 1fr;
 	}
@@ -317,7 +317,7 @@
 	break-inside: avoid;
 }
 
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 850px) {
 	.gtl-board {
 		gap: 3px;
 	}

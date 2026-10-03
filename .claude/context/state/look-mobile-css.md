@@ -13,7 +13,7 @@ Appended to the end of `MediaWiki:Mobile.css`:
 /* Tables on a phone: each table scrolls sideways in its own box instead of
    widening the page; headers, captions and cells wrap only between words, and
    a caption stays in view while its table scrolls. */
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 850px) {
 	.mw-parser-output table.wikitable {
 		display: block;
 		overflow-x: auto;
@@ -40,8 +40,11 @@ Appended to the end of `MediaWiki:Mobile.css`:
 }
 ```
 
-The `max-width: 720px` query keeps tablets that load the mobile skin at full
-width unchanged.
+The `max-width: 850px` query is the wiki's own narrow-layout breakpoint
+(`MediaWiki:Timeless.css` and `MediaWiki:Mobile.css` use it eight times);
+wider screens that load the mobile skin are unchanged. Raised from 720 px on
+2026-10-03 at the maintainer's request (sandbox revision 99643); the
+measurements below were taken at 375 px, where both widths apply.
 
 ## What it fixes, measured 2026-10-03 at 375 px
 

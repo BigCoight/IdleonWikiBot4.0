@@ -110,6 +110,13 @@ end
 
 -- One card or list line per row. `kind` is 'cards' (U2: fields as chips),
 -- 'pairs' (T3: fields as label and value lines) or 'list' (U3).
+-- A field with no data: empty, or only a dash. A chip or list field is not
+-- drawn for it; a card's label and value lines (T3, T4) keep it as a dash.
+local function blank(cell)
+    local s = plain(cell)
+    return s == '' or s == '—'
+end
+
 local function entries(frame, spec, kind)
     local cellsOf = reader(spec)
     local role, title = roles(spec, cellsOf)
@@ -150,8 +157,10 @@ local function entries(frame, spec, kind)
             local parts = {}
             if kind == 'list' then
                 for _, field in ipairs(fields) do
-                    parts[#parts + 1] = '<span class="gtl-meta-item"><span class="gtl-label">' .. field.head ..
-                        '</span> <span class="gtl-value">' .. field.cell .. '</span></span>'
+                    if not blank(field.cell) then
+                        parts[#parts + 1] = '<span class="gtl-meta-item"><span class="gtl-label">' .. field.head ..
+                            '</span> <span class="gtl-value">' .. field.cell .. '</span></span>'
+                    end
                 end
                 out[#out + 1] = '<div class="gtl-list-row">' .. head .. '<div class="gtl-list-main">' ..
                     (body ~= '' and ('<div class="gtl-body">\n' .. body .. '\n</div>') or '') ..
@@ -159,8 +168,10 @@ local function entries(frame, spec, kind)
             else
                 for _, field in ipairs(fields) do
                     if kind == 'cards' then
-                        parts[#parts + 1] = '<span class="gtl-chip"><span class="gtl-label">' .. field.head ..
-                            '</span><span class="gtl-value">' .. field.cell .. '</span></span>'
+                        if not blank(field.cell) then
+                            parts[#parts + 1] = '<span class="gtl-chip"><span class="gtl-label">' .. field.head ..
+                                '</span><span class="gtl-value">' .. field.cell .. '</span></span>'
+                        end
                     else
                         parts[#parts + 1] = '<div class="gtl-pair"><span class="gtl-label">' .. field.head ..
                             '</span><span class="gtl-value">' .. field.cell .. '</span></div>'

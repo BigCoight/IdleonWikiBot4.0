@@ -85,3 +85,11 @@ editors' notes, would need rewriting) and the calculator in one form only.
 **13. A calculator task of its own.** Calculators scoped to their row and
 drawn from the bot's data: proposed to the architect in
 [`state/calculator-task-proposal.md`](../state/calculator-task-proposal.md).
+
+**14. Fields with no data are not drawn as chips (2026-10-03).** A U2 chip or
+U3 list field whose value is empty or only a dash is left out ("Max level —"
+no longer shows). T3 and T4 label-and-value lines keep their dash, so cards
+list the same lines.
+
+**15. The narrow layout starts at 850 px**, the wiki's own breakpoint, for the
+looks and for the phone rule (was 720 px).
