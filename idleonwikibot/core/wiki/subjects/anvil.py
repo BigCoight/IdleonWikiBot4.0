@@ -26,6 +26,7 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
     RECIPE_ITEM,
     AnvilRecipeSourceRepo,
 )
+from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 
@@ -38,14 +39,16 @@ def _said(text: object) -> str:
 
 
 def _source(one: RecipeSource, source: Source, names: dict[str, str], tables: dict[str, list[str]],
-            quests: dict[tuple[str, str], tuple[str, str]], maps: dict[str, str]) -> dict[str, Any]:
+            quests: dict[tuple[str, str], tuple[str, str]], maps: dict[str, str],
+            worlds: dict[str, str]) -> dict[str, Any]:
     kind = one.kind
     if kind is RecipeSourceKind.Start:
         return {"kind": kind.value}
     if kind is RecipeSourceKind.Crafting:
         return {"kind": kind.value, "name": source.item_name(one.reference)}
     if kind is RecipeSourceKind.Achievement:
-        return {"kind": kind.value, "name": _said(one.reference)}
+        name = _said(one.reference)
+        return {"kind": kind.value, "name": name, "world": worlds.get(name, "")}
     if kind is RecipeSourceKind.Map:
         return {"kind": kind.value, "name": maps.get(one.reference) or _said(one.reference)}
     if kind is RecipeSourceKind.Monster:
@@ -70,6 +73,7 @@ def anvil_data(source: Source, version: str) -> DataPage:
     quests = {(npc.internal_name, quest.internal_name): (_said(npc.name), _said(quest.name))
               for npc in source.repo(NpcRepo).as_list for quest in npc.quests}
     maps = {str(one.internal_name): _said(one.name) for one in source.repo(MapRepo).as_list if one.name}
+    worlds = {_said(one.name): str(one.world) for one in source.repo(AchievementRepo).as_list}
     sources = source.repo(AnvilRecipeSourceRepo)
     tabs: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for one in sorted(source.repo(AnvilRecipeRepo).as_list, key=lambda r: (r.tab, r.craft_number)):
@@ -78,7 +82,7 @@ def anvil_data(source: Source, version: str) -> DataPage:
             "craft": one.craft_number, "item": source.item_name(one.internal_name),
             "exp": one.exp_given, "level": one.level_req_to_craft,
             "costs": [{"item": source.item_name(str(part.item)), "quantity": part.quantity} for part in one.components],
-            "from": [_source(s, source, names, tables, quests, maps) for s in (found.sources if found else [])],
+            "from": [_source(s, source, names, tables, quests, maps, worlds) for s in (found.sources if found else [])],
         })
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},

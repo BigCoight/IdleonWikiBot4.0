@@ -31,7 +31,7 @@ def test_anvil_tabs_and_recipe_sources(extracted: Callable[[str], Version]) -> N
     # Code: a tab's first recipes, crafting the one before, an achievement, a map entered.
     assert _recipe(tabs, "Boxing Gloves")["from"] == [{"kind": "Start"}]
     assert _recipe(tabs, "Copper Boots")["from"] == [{"kind": "Crafting", "name": "Copper Platelegs"}]
-    assert _recipe(tabs, "Acorn Topper")["from"] == [{"kind": "Achievement", "name": "Based Roots"}]
+    assert _recipe(tabs, "Acorn Topper")["from"] == [{"kind": "Achievement", "name": "Based Roots", "world": "Blunder Hills"}]
     assert _recipe(tabs, "Wooden Traps")["from"] == [{"kind": "Map", "name": "Frostbite Towndra"}]
     # Only the last tab's two Emperor recipes have nothing in the code that unlocks them.
     assert [one["item"] for tab in tabs for one in tab["recipes"] if not one["from"]] == [
