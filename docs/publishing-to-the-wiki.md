@@ -337,6 +337,7 @@ sends nothing.
 | `Module:MultiMeritocracy/data.json` | none: drawn from the JSON |
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
+| `Module:Obols/data.json` | none: drawn from the JSON |
 | `Module:Orion/data.json` | none: drawn from the JSON |
 | `Module:Poppy/data.json` | none: drawn from the JSON |
 | `Module:PostOffice/data.json` | none: drawn from the JSON |

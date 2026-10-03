@@ -604,6 +604,10 @@
   "title": "Module:BigFish"
  },
  {
+  "file": "Module_Obols.lua",
+  "title": "Module:Obols"
+ },
+ {
   "file": "Module_UpgradeVault.lua",
   "title": "Module:UpgradeVault"
  },
