@@ -15,6 +15,7 @@
 --               column's word>, caption=. The efficiency the screen shows and
 --               the resource each layer takes, in two column pairs.
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:Caverns/data.json')
 local Numbers = require('Module:NumberFormater')
 local p = {}
@@ -50,6 +51,21 @@ local function villager(name)
     return nil
 end
 
+-- Entries the page lays down its columns, `groups` side by side, listed in
+-- the order a reader meets them across each row (for Module:GameTable's
+-- perRow), and how many rows that makes.
+local function acrossRows(list, groups)
+    local per = math.ceil(#list / groups)
+    local ordered = {}
+    for at = 1, per do
+        for group = 0, groups - 1 do
+            local one = list[at + group * per]
+            if one then ordered[#ordered + 1] = one end
+        end
+    end
+    return ordered, per
+end
+
 function p.villagerExp(frame)
     local one = villager(frame.args.villager)
     local first = tonumber(frame.args.from) or 2
@@ -60,28 +76,15 @@ function p.villagerExp(frame)
     -- `exp[k]` finishes level k, so reaching level L takes `exp[L - 1]`.
     local exp = {}
     for level, value in ipairs(one.exp) do exp[level + 1] = value end
-
-    local per = math.ceil((last - first + 1) / COLUMNS)
-    local heads = {}
-    for _ = 1, COLUMNS do heads[#heads + 1] = 'Level!!Xp required' end
-    local out = {
-        '{| class="wikitable mw-collapsible"',
-        '|+ EXP Requirements',
-        '!' .. table.concat(heads, '!!'),
-    }
-    for row = 0, per - 1 do
-        local cells = {}
-        for column = 0, COLUMNS - 1 do
-            local level = first + column * per + row
-            if level <= last then
-                cells[#cells + 1] = tostring(level) .. '||' .. amount(exp[level])
-            end
-        end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. table.concat(cells, '||')
+    local levels = {}
+    for level = first, last do levels[#levels + 1] = level end
+    local ordered = acrossRows(levels, COLUMNS)
+    local rows = {}
+    for _, level in ipairs(ordered) do
+        rows[#rows + 1] = { key = level, cells = { level = tostring(level), exp = amount(exp[level]) } }
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    return T.draw(frame, { name = 'villagerExp', class = 'wikitable mw-collapsible', caption = 'EXP Requirements',
+        perRow = COLUMNS, rows = rows, columns = { { id = 'level', head = 'Level' }, { id = 'exp', head = 'Xp required' } } })
 end
 
 function p.layers(frame)
@@ -95,32 +98,17 @@ function p.layers(frame)
     if cavern == nil or last == nil or resource == '' then
         return '<span class="error">Caverns layers needs cavern=, to= and resource=</span>'
     end
-    local rows = {}
+    local list = {}
     for _, row in ipairs(cavern.layers) do
-        if row.layer <= last then rows[row.layer] = row end
+        if row.layer <= last then list[row.layer] = row end
     end
-    local pairs_ = 2
-    local per = math.ceil(last / pairs_)
-    local heads = {}
-    for _ = 1, pairs_ do heads[#heads + 1] = 'Layer!!Eff!!' .. resource end
-    local out = { '{| class="wikitable"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!' .. table.concat(heads, '!!')
-    for at = 1, per do
-        local cells = {}
-        for column = 0, pairs_ - 1 do
-            local row = rows[at + column * per]
-            if row then
-                cells[#cells + 1] = tostring(row.layer) .. '||' .. amount(row.efficiency) ..
-                    '||' .. amount(row.required)
-            end
-        end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. table.concat(cells, '||')
+    local rows = {}
+    for _, row in ipairs((acrossRows(list, 2))) do
+        rows[#rows + 1] = { key = row.layer, cells = { layer = tostring(row.layer), eff = amount(row.efficiency),
+            needs = amount(row.required) } }
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    return T.draw(frame, { name = 'layers', caption = frame.args.caption, perRow = 2, rows = rows, columns = {
+        { id = 'layer', head = 'Layer' }, { id = 'eff', head = 'Eff' }, { id = 'needs', head = resource } } })
 end
 
 -- One rule-per-step table: grid=<name in the data's grids>, heads=<the
@@ -135,30 +123,20 @@ function p.grid(frame)
     end
     local list = {}
     for _, row in ipairs(rows) do list[#list + 1] = row end
-    local per = math.ceil(#list / groups)
-    local head = {}
-    for _ = 1, groups do head[#head + 1] = table.concat(heads, '!!') end
+    local columns = {}
+    for i, head in ipairs(heads) do columns[i] = { id = 'c' .. i, head = head } end
+    local drawn = {}
+    for _, row in ipairs((acrossRows(list, groups))) do
+        local cells = { c1 = tostring(row.at) }
+        for i, value in ipairs(row.values) do cells['c' .. (i + 1)] = amount(value) end
+        drawn[#drawn + 1] = { key = row.at, cells = cells }
+    end
     local class = 'wikitable'
     if frame.args.collapsible == 'yes' then class = class .. ' mw-collapsible' end
-    local out = { '{| class="' .. class .. '"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!' .. table.concat(head, '!!')
-    for at = 1, per do
-        local cells = {}
-        for group = 0, groups - 1 do
-            local row = list[at + group * per]
-            if row then
-                local one = { tostring(row.at) }
-                for _, value in ipairs(row.values) do one[#one + 1] = amount(value) end
-                cells[#cells + 1] = table.concat(one, '||')
-            end
-        end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. table.concat(cells, '||')
-    end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    -- One step per row, groups side by side when asked: a table read down its
+    -- columns.
+    return T.draw(frame, { name = frame.args.grid, form = 'table', class = class, caption = frame.args.caption,
+        perRow = groups, columns = columns, rows = drawn })
 end
 
 -- The tables read from the game's own tables, below. Each takes, besides its
@@ -416,24 +394,33 @@ end
 
 -- A table from rows of cells: head is the column names, rows a list of cells.
 local function drawn(frame, class, caption, head, rows)
-    local out = { '{| class="' .. class .. '"' }
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!' .. table.concat(headed(frame, withExtras(frame, head, 0, true)), '!!')
-    local width = #head + #extras(frame)
+    local heads = headed(frame, withExtras(frame, head, 0, true))
+    -- A table with no headings (a list of lines) takes its columns from its
+    -- widest row and draws no heading row.
+    local count = #heads
+    for _, cells in ipairs(rows) do count = math.max(count, #cells) end
+    local columns = {}
+    for i = 1, count do columns[i] = { id = 'c' .. i, head = heads[i] or '' } end
+    local width, out, raw = #heads, {}, false
     for k, cells in ipairs(rows) do
         local before = frame.args['before' .. k]
         if before and before ~= '' then
-            out[#out + 1] = '|-'
-            out[#out + 1] = '!colspan="' .. width .. '"|' .. before
+            out[#out + 1] = { raw = '!colspan="' .. width .. '"|' .. before }
         end
-        out[#out + 1] = '|-'
+        local filled = withExtras(frame, cells, k)
         if cells.header then
-            out[#out + 1] = cells.header
+            -- A row opening with a heading cell of its own (a level spanning
+            -- rows) is written as it stands, so the table stays a table.
+            raw = true
+            out[#out + 1] = { raw = '|-\n' .. cells.header .. '\n|' .. table.concat(filled, '||') }
+        else
+            local row = {}
+            for i, cell in ipairs(filled) do row['c' .. i] = cell end
+            out[#out + 1] = { key = k, cells = row }
         end
-        out[#out + 1] = '|' .. table.concat(withExtras(frame, cells, k), '||')
     end
-    out[#out + 1] = '|}'
-    return styled(table.concat(out, '\n'))
+    return styled(T.draw(frame, { name = 'drawn', form = raw and 'table' or nil, class = class, caption = caption,
+        head = #heads > 0, columns = columns, rows = out }))
 end
 
 local function list(rows)
@@ -615,9 +602,8 @@ function p.braveryLines(frame)
     else
         return '<span class="error">Caverns braveryLines needs part=foes, defeat or fled</span>'
     end
-    local out = drawn(frame, classOf(frame), frame.args.caption, head or {}, rows)
-    if head == nil then out = out:gsub('\n!\n', '\n', 1) end
-    return out
+    -- A list of lines has no heading row: drawn leaves it out.
+    return drawn(frame, classOf(frame), frame.args.caption, head or {}, rows)
 end
 
 function p.harpStrings(frame)
@@ -669,33 +655,27 @@ function p.lampWishes(frame)
 end
 
 function p.rupies(frame)
-    local out = { '{| class="' .. classOf(frame, 'wikitable mw-collapsible') .. '"' }
-    if frame.args.caption then out[#out + 1] = '|+ ' .. frame.args.caption end
-    out[#out + 1] = '!' .. table.concat(headed(frame, { 'Type', 'Rupie', 'Req', 'Source' }), '!!')
+    local heads = headed(frame, { 'Rupie', 'Req' })
+    local rows = {}
     local rupies = list(data.jars.rupies)
     local at = 1
     while at <= #rupies do
         local jar, span = rupies[at].jar, 0
         while rupies[at + span] and rupies[at + span].jar == jar do span = span + 1 end
+        -- Each jar's rupies under a heading: its kind, and the jar that
+        -- holds them.
+        rows[#rows + 1] = { raw = '!colspan="2"|' .. (RUPIE_KINDS[jar] or '') .. ' &mdash; ' ..
+            picture('HoleJar' .. jar) .. ' ' .. (JARS[jar] or '') }
         for k = at, at + span - 1 do
-            local one, cells = rupies[k], {}
-            if k == at then
-                local lead = span > 1 and ('rowspan="' .. span .. '"|') or ''
-                cells[#cells + 1] = lead .. (RUPIE_KINDS[jar] or '')
-            end
-            cells[#cells + 1] = rupie(one.rupie)
-            cells[#cells + 1] = one.needs and (figure(one.needs[2]) .. ' ' .. rupie(one.needs[1])) or 'NA'
-            if k == at then
-                local lead = span > 1 and ('rowspan="' .. span .. '"|') or ''
-                cells[#cells + 1] = lead .. picture('HoleJar' .. jar) .. '<br>' .. (JARS[jar] or '')
-            end
-            out[#out + 1] = '|-'
-            out[#out + 1] = '|' .. table.concat(cells, '||')
+            local one = rupies[k]
+            rows[#rows + 1] = { key = one.rupie, cells = { rupie = rupie(one.rupie),
+                needs = one.needs and (figure(one.needs[2]) .. ' ' .. rupie(one.needs[1])) or 'NA' } }
         end
         at = at + span
     end
-    out[#out + 1] = '|}'
-    return styled(table.concat(out, '\n'))
+    return styled(T.draw(frame, { name = 'rupies', class = classOf(frame, 'wikitable mw-collapsible'),
+        caption = frame.args.caption, rows = rows,
+        columns = { { id = 'rupie', head = heads[1] }, { id = 'needs', head = heads[2] } } }))
 end
 
 function p.jars(frame)
@@ -712,27 +692,22 @@ function p.jars(frame)
 end
 
 function p.collectibles(frame)
-    local rows = {}
     -- The picture and the page are the wiki's, given by the collectible's name
     -- (image:<Name>=, page:<Name>=): the article need not list them in the
     -- game's order. A divider row before a collectible is before:<Name>=.
-    local out = { '{| class="' .. classOf(frame, 'wikitable mw-collapsible') .. '"' }
-    if frame.args.caption then out[#out + 1] = '|+ ' .. frame.args.caption end
-    out[#out + 1] = '!' .. table.concat(headed(frame, { 'Name', 'Bonus', 'Page' }), '!!')
+    local heads = headed(frame, { 'Name', 'Bonus', 'Page' })
+    local rows = {}
     for _, one in ipairs(data.jars.collectibles) do
         local name = titled(one.name)
         local before = frame.args['before:' .. name]
-        if before and before ~= '' then
-            out[#out + 1] = '|-'
-            out[#out + 1] = '!colspan="3"|' .. before
-        end
+        if before and before ~= '' then rows[#rows + 1] = { raw = '!colspan="3"|' .. before } end
         local file = frame.args['image:' .. name] or (name:gsub(' ', '_'))
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. picture(file) .. ' ' .. name .. '||' .. said(one.bonus, one.value)
-            .. '||' .. (frame.args['page:' .. name] or '')
+        rows[#rows + 1] = { key = name, cells = { name = picture(file) .. ' ' .. name, bonus = said(one.bonus, one.value),
+            page = frame.args['page:' .. name] or '' } }
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    return T.draw(frame, { name = 'collectibles', title = 'name', class = classOf(frame, 'wikitable mw-collapsible'),
+        caption = frame.args.caption, rows = rows, columns = {
+            { id = 'name', head = heads[1] }, { id = 'bonus', head = heads[2] }, { id = 'page', head = heads[3] } } })
 end
 
 function p.gambitBonuses(frame)
@@ -809,20 +784,16 @@ end
 
 -- The Bell's four actions: picture and what each does.
 function p.bellActions(frame)
-    local out = { '{| class=' .. classOf(frame) }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!Action!!Description'
-    local keys = {}
+    local rows, keys = {}, {}
     for _, one in ipairs(data.bellActions) do
         keys[tostring(one.action)] = true
         local note = note_for('bell', one.action)
         local text = given(note, 'display') or one.text
         if given(note, 'note') then text = text .. given(note, 'note') end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. picture('HoleBellAction' .. one.action) .. '||' .. text
+        rows[#rows + 1] = { key = one.action, cells = { action = picture('HoleBellAction' .. one.action), text = text } }
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = 'bellActions', class = classOf(frame), caption = frame.args.caption,
+        rows = rows, columns = { { id = 'action', head = 'Action' }, { id = 'text', head = 'Description' } } }) }
     notes_problems(out, { bell = keys })
     return frame:preprocess(table.concat(out, '\n'))
 end
@@ -867,35 +838,28 @@ function p.justiceCases(frame)
         table.insert(groups[key], case)
     end
     table.sort(order)
-    local out = { '{| class="' .. classOf(frame, 'wikitable wikitable-sortable mw-collapsible') .. '"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!Image!!Name!!Possible Text!![[File:justice_Act0.png|link=]]!![[File:justice_Act1.png|link=]]!!Notes'
-    local case_keys, npc_keys = {}, {}
+    local rows, case_keys, npc_keys = {}, {}, {}
     for _, npc in ipairs(order) do
         local cases = groups[npc]
         npc_keys[tostring(npc)] = true
         local name = given(note_for('justicenpc', npc), 'display') or cases[1].npc or ('NPC ' .. npc)
-        for k, case in ipairs(cases) do
+        -- Each NPC's cases under a heading: the NPC's picture and name.
+        rows[#rows + 1] = { raw = '!colspan="4"|' .. picture('Justice npc' .. npc) .. ' ' .. name }
+        for _, case in ipairs(cases) do
             case_keys[tostring(case.case)] = true
             local note = note_for('justice', case.case)
-            local text = given(note, 'text') or (case.text:gsub('[{}]', 'X'))
-            local cells = {
-                text,
-                given(note, 'approve') or verdict(case.approve),
-                given(note, 'reject') or verdict(case.reject),
-                given(note, 'note') or '',
-            }
-            out[#out + 1] = '|-'
-            if k == 1 then
-                out[#out + 1] = '|rowspan="' .. #cases .. '"|' .. picture('Justice npc' .. npc) ..
-                    '||rowspan="' .. #cases .. '"|' .. name .. '||' .. table.concat(cells, '||')
-            else
-                out[#out + 1] = '|' .. table.concat(cells, '||')
-            end
+            rows[#rows + 1] = { key = case.case, cells = {
+                text = given(note, 'text') or (case.text:gsub('[{}]', 'X')),
+                approve = given(note, 'approve') or verdict(case.approve),
+                reject = given(note, 'reject') or verdict(case.reject),
+                note = given(note, 'note') or '' } }
         end
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = 'justiceCases', title = false,
+        class = classOf(frame, 'wikitable wikitable-sortable mw-collapsible'), caption = frame.args.caption,
+        rows = rows, columns = { { id = 'text', head = 'Possible Text' },
+            { id = 'approve', head = '[[File:justice_Act0.png|link=]]' },
+            { id = 'reject', head = '[[File:justice_Act1.png|link=]]' }, { id = 'note', head = 'Notes' } } }) }
     notes_problems(out, { justice = case_keys, justicenpc = npc_keys })
     return frame:preprocess(table.concat(out, '\n'))
 end
@@ -903,19 +867,16 @@ end
 -- The Gambit cavern's challenges. The game writes none of this table; every
 -- row is the editors', from Data:Caverns Notes, in the order they list them.
 function p.gambitChallenges(frame)
-    local out = { '{| class="' .. classOf(frame) .. '"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!Name!!Description!!Challenge'
-    local keys = {}
+    local rows, keys = {}, {}
     for _, name in ipairs(notes().order.gambit or {}) do
         keys[name] = true
         local note = note_for('gambit', name)
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. name .. '||' .. (given(note, 'description') or '') ..
-            '||' .. (given(note, 'challenge') or '')
+        rows[#rows + 1] = { key = name, cells = { name = name, description = given(note, 'description') or '',
+            challenge = given(note, 'challenge') or '' } }
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = 'gambitChallenges', title = 'name', class = classOf(frame),
+        caption = frame.args.caption, rows = rows, columns = { { id = 'name', head = 'Name' },
+            { id = 'description', head = 'Description' }, { id = 'challenge', head = 'Challenge' } } }) }
     notes_problems(out, { gambit = keys })
     return frame:preprocess(table.concat(out, '\n'))
 end

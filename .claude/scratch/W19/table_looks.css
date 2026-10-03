@@ -1,0 +1,380 @@
+/* The new look for Module:GameTable/sandbox (W19). Every table is drawn once
+   and restyled by width: the narrow layout starts at 850 px, the wiki's own
+   breakpoint. Colours are translucent so each form reads on the wiki's light
+   and dark themes alike. */
+
+/* A or B by width (boards): .gtl-phone narrow, .gtl-wide wider. */
+.gtl-wide { display: block; }
+.gtl-phone { display: none; }
+
+@media screen and (max-width: 850px) {
+	.gtl-wide { display: none; }
+	.gtl-phone { display: block; }
+}
+
+/* T1: a table in its own scrolling box. */
+.gtl-scroll {
+	overflow-x: auto;
+	max-width: 100%;
+	margin: 0.5em 0;
+}
+
+.gtl-scroll > table.wikitable {
+	margin: 0;
+}
+
+.gtl-t1 th {
+	white-space: normal;
+	vertical-align: bottom;
+}
+
+.gtl-t1 td {
+	overflow-wrap: normal;
+	word-break: normal;
+}
+
+.gtl-t1 td.gtl-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.gtl-t1 td.gtl-long {
+	min-width: 13em;
+}
+
+.gtl-t1 td.gtl-img {
+	width: 48px;
+}
+
+/* The name column stays in view while the table scrolls. */
+.gtl-t1 td.gtl-sticky {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background: var(--base-2, #202020);
+}
+
+/* A caption over cards and lists, as a table's caption. */
+.gtl-caption {
+	grid-column: 1 / -1;
+	font-weight: bold;
+	text-align: center;
+	margin: 0.3em 0;
+}
+
+/* Picture and name, shared by both card forms. */
+.gtl-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: bold;
+}
+
+.gtl-pic img {
+	display: block;
+	max-height: 32px;
+	width: auto;
+}
+
+.gtl-body {
+	line-height: 1.45;
+}
+
+.gtl-body p {
+	margin: 0;
+}
+
+/* Upgrade cards, wider screen: a two-column list, name left, text and
+   fields right. */
+.gtl-up {
+	margin: 0.5em 0;
+	border: 1px solid rgba(128, 128, 128, 0.45);
+	border-radius: 6px;
+}
+
+.gtl-item {
+	display: grid;
+	grid-template-columns: minmax(9em, 14em) 1fr;
+	grid-template-areas: "head body" "head chips";
+	align-items: start;
+	gap: 2px 12px;
+	padding: 6px 10px;
+	border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.gtl-item:last-child {
+	border-bottom: 0;
+}
+
+.gtl-item .gtl-head {
+	grid-area: head;
+}
+
+.gtl-item .gtl-body {
+	grid-area: body;
+}
+
+.gtl-item .gtl-chips {
+	grid-area: chips;
+}
+
+.gtl-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 14px;
+	font-size: 0.85em;
+}
+
+.gtl-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.gtl-chip .gtl-label {
+	opacity: 0.75;
+}
+
+.gtl-chip .gtl-value,
+.gtl-chip .gtl-value span,
+.gtl-chip .gtl-value a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-weight: bold;
+}
+
+.gtl-chip img {
+	display: block;
+	height: 1.4em;
+	width: auto;
+}
+
+/* Number cards, wider screen: the T1 table; the cells' labels are hidden. */
+.gtl-cell-label {
+	display: none;
+}
+
+@media screen and (max-width: 850px) {
+	/* Upgrade cards, narrow: a card per row, the fields as chips above the
+	   text; cards one height per row, content at the top. */
+	.gtl-up {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		align-items: stretch;
+		gap: 8px;
+		border: 0;
+	}
+
+	.gtl-item {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding: 8px 10px;
+		border: 1px solid rgba(128, 128, 128, 0.45);
+		border-radius: 6px;
+		background: rgba(128, 128, 128, 0.06);
+	}
+
+	.gtl-item:last-child {
+		border-bottom: 1px solid rgba(128, 128, 128, 0.45);
+	}
+
+	.gtl-item .gtl-head {
+		margin-bottom: 6px;
+	}
+
+	.gtl-item .gtl-chips {
+		gap: 6px;
+		margin: 0 0 6px;
+	}
+
+	.gtl-chip {
+		padding: 2px 10px;
+		border: 1px solid rgba(128, 128, 128, 0.45);
+		border-radius: 999px;
+		background: rgba(128, 128, 128, 0.12);
+	}
+
+	/* Number cards, narrow: each row a card, each cell a label and value
+	   line; the heading row is hidden. */
+	.gtl-ncards,
+	.gtl-ncards > tbody,
+	.gtl-ncards tr,
+	.gtl-ncards td {
+		display: block;
+	}
+
+	table.gtl-ncards {
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.gtl-ncards > tbody {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		align-items: stretch;
+		gap: 8px;
+	}
+
+	.gtl-ncards tr.gtl-headrow {
+		display: none;
+	}
+
+	table.gtl-ncards > caption {
+		display: block;
+		max-width: none;
+		position: static;
+		text-align: center;
+	}
+
+	.gtl-ncards tr {
+		padding: 8px 10px;
+		border: 1px solid rgba(128, 128, 128, 0.45);
+		border-radius: 6px;
+		background: rgba(128, 128, 128, 0.06);
+	}
+
+	.gtl-ncards td,
+	.gtl-ncards td.gtl-num {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px;
+		padding: 1px 0;
+		border: 0;
+		font-size: 0.9em;
+		text-align: right;
+		white-space: normal;
+	}
+
+	.gtl-ncards td.gtl-title {
+		position: static;
+		justify-content: flex-start;
+		margin-bottom: 6px;
+		font-size: 1em;
+		font-weight: bold;
+		text-align: left;
+		background: transparent;
+	}
+
+	.gtl-ncards td.gtl-none {
+		display: none;
+	}
+
+	.gtl-ncards .gtl-cell-label {
+		display: inline;
+		opacity: 0.75;
+		text-align: left;
+	}
+
+	.gtl-ncards .gtl-cell-value {
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+/* B1, B2, B3: a board in the grid's shape, tiles placed on the tile itself,
+   a key below. */
+.gtl-board {
+	display: grid;
+	gap: 4px;
+	margin: 0.5em 0;
+}
+
+.gtl-tile {
+	min-width: 0;
+	padding: 6px 8px;
+	border: 1px solid rgba(128, 128, 128, 0.45);
+	border-radius: 6px;
+	text-align: center;
+	font-size: 0.85em;
+	overflow-wrap: normal;
+	word-break: normal;
+}
+
+.gtl-tile-label,
+.gtl-key {
+	display: none;
+}
+
+.gtl-tile-label a {
+	display: block;
+	padding: 0.6em 0;
+}
+
+.gtl-key-line {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	margin: 3px 0;
+	padding: 6px 8px;
+	border: 1px solid rgba(128, 128, 128, 0.45);
+	border-radius: 6px;
+}
+
+.gtl-key-line p {
+	margin: 0;
+}
+
+.gtl-key-label {
+	flex: none;
+	min-width: 2.2em;
+	font-weight: bold;
+	text-align: center;
+}
+
+.gtl-board-named .gtl-tile {
+	padding: 0;
+}
+
+.gtl-board-named .gtl-tile-text {
+	display: none;
+}
+
+.gtl-board-named .gtl-tile-label {
+	display: block;
+	font-size: 0.85em;
+	line-height: 1.15;
+	font-weight: bold;
+}
+
+.gtl-board-named .gtl-tile-label a {
+	padding: 0.4em 0.2em;
+}
+
+.gtl-board-named + .gtl-key {
+	display: block;
+	columns: 2 22em;
+	column-gap: 8px;
+}
+
+.gtl-board-named + .gtl-key .gtl-key-line {
+	break-inside: avoid;
+}
+
+@media screen and (max-width: 850px) {
+	.gtl-board {
+		gap: 3px;
+	}
+
+	.gtl-tile {
+		padding: 0;
+	}
+
+	.gtl-tile-text {
+		display: none;
+	}
+
+	.gtl-tile-label {
+		display: block;
+		font-weight: bold;
+	}
+
+	.gtl-key {
+		display: block;
+	}
+}

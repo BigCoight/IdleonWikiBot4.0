@@ -10,6 +10,7 @@
 --          shelf are stored but not drawn.
 -- p.count  how many upgrades the data holds.
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:RoyalArmory/data.json')
 local p = {}
 
@@ -94,25 +95,22 @@ local function resource(index)
 end
 
 -- Kingdom Sovereignty's recruits, one row per level, collapsed until opened.
-local function units(list)
-    local out = {
-        '{| class="wikitable mw-collapsible mw-collapsed"',
-        '|+ Unit recruited at each level',
-        '! Level !! Unit !! World',
-    }
+local function units(frame, list)
+    local rows = {}
     for _, one in ipairs(list) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '| ' .. amount(one.level) .. ' || ' .. one.unit ..
-            ' || World ' .. tostring(one.world)
+        rows[#rows + 1] = { key = one.level, cells = {
+            level = amount(one.level), unit = one.unit, world = 'World ' .. tostring(one.world) } }
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    -- A short list inside a card's text: it stays a table.
+    return T.draw(frame, { name = 'units', form = 'table', class = 'wikitable mw-collapsible mw-collapsed',
+        caption = 'Unit recruited at each level', rows = rows, columns = {
+            { id = 'level', head = 'Level' }, { id = 'unit', head = 'Unit' }, { id = 'world', head = 'World' } } })
 end
 
 -- The Bonus cell: the bot's filled text, what its values follow in small
 -- type, and Kingdom Sovereignty's recruits. `{4 per level}` is the level times
 -- 4; a line under it names another upgrade a value follows.
-local function bonus(row)
+local function bonus(frame, row)
     if row.bonus == nil then return said(row.description) end
     local out = lines(row.bonus)
     if row.explain then
@@ -121,38 +119,30 @@ local function bonus(row)
         out = out .. (out ~= '' and '<br>' or '') ..
             '<small>' .. table.concat(small, '<br>') .. '</small>'
     end
-    if row.units then out = out .. '\n' .. units(row.units) end
+    if row.units then out = out .. '\n' .. units(frame, row.units) end
     return out
 end
 
 -- The shelves, in the game's order, read from the data page. An upgrade on no
 -- shelf is left out, as the game leaves it out.
 function p.table(frame)
-    local out = {
-        '{| class="wikitable"',
-        '|+ Royal Armory',
-        '! Shelf !! Image !! Name !! Bonus !! Resource ' ..
-            '!! Unlocks at !! Max Lv !! First Cost !! Cost Scaling !! Cost to Max',
-    }
+    local rows = {}
     for _, row in ipairs(data.upgrades) do
         if row.shelf ~= nil then
             local shelf = tostring(row.shelf)
-            out[#out + 1] = '|-'
-            out[#out + 1] = '| ' .. shelf
-            out[#out + 1] = '| [[File:Royal Armory Upgrade ' .. shelf .. '.png|link=]]'
-            out[#out + 1] = "| '''" .. tostring(row.name) .. "'''"
-            out[#out + 1] = '| ' .. bonus(row)
-            out[#out + 1] = '| ' .. resource(row.resource)
-            out[#out + 1] = '| ' .. amount(row.requires)
-            out[#out + 1] = '| ' .. amount(row.maxLevel)
-            out[#out + 1] = '| ' .. amount(row.firstCost)
-            out[#out + 1] = '| ' .. amount(row.costScaling)
-            out[#out + 1] = '| ' .. amount(row.costToMax)
+            rows[#rows + 1] = { key = tostring(row.name), cells = {
+                shelf = shelf, image = '[[File:Royal Armory Upgrade ' .. shelf .. '.png|link=]]',
+                name = "'''" .. tostring(row.name) .. "'''", bonus = bonus(frame, row), resource = resource(row.resource),
+                requires = amount(row.requires), max = amount(row.maxLevel), first = amount(row.firstCost),
+                scaling = amount(row.costScaling), toMax = amount(row.costToMax),
+            } }
         end
     end
-    out[#out + 1] = '|}'
-
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'upgrades', caption = 'Royal Armory', rows = rows, columns = {
+        { id = 'shelf', head = 'Shelf' }, { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
+        { id = 'bonus', head = 'Bonus' }, { id = 'resource', head = 'Resource' }, { id = 'requires', head = 'Unlocks at' },
+        { id = 'max', head = 'Max Lv' }, { id = 'first', head = 'First Cost' }, { id = 'scaling', head = 'Cost Scaling' },
+        { id = 'toMax', head = 'Cost to Max' } } })
 end
 
 return p

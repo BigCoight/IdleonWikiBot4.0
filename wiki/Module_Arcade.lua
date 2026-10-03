@@ -14,6 +14,7 @@
 --          wiki's, on Data:Arcade Notes (see Template:TableNote).
 -- p.odds   each reward's chance per ball launched, from the ball's motion
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:Arcade/data.json')
 local T = require('Module:GameTable')
 local p = {}
@@ -124,40 +125,34 @@ function p.shop(frame)
         caption = 'Bonuses'
     end
 
-    local out = { '{| class="' .. classes .. '"' }
-    if caption and caption ~= '' then
-        out[#out + 1] = '|+ ' .. caption
-    end
-    local missing = {}
-    for at, id in ipairs(ids) do
-        if (at - 1) % ACROSS == 0 then out[#out + 1] = '|-' end
+    local rows = {}
+    for _, id in ipairs(ids) do
         local row = byId[id]
         if row == nil then
             -- Named but not in the table. Drawn as a gap rather than skipped,
             -- so the grid is not silently short.
-            missing[#missing + 1] = tostring(id)
-            out[#out + 1] = "|style='vertical-align:top'|<span class=\"error\">" ..
-                'no bonus ' .. tostring(id) .. '</span>'
+            rows[#rows + 1] = { key = tostring(id), cells = {
+                bonus = '<span class="error">no bonus ' .. tostring(id) .. '</span>' } }
         else
             local most = tostring(row.MaxBonus or '')
             if tostring(row.IsPercent) == '1' then most = most .. '%' end
-            out[#out + 1] = table.concat({
-                "|style='vertical-align:top'|",
-                '[[File:Gold Ball Shop ', tostring(row.Ordering), '.png|', ICON,
-                '|link=]] ',
-                "'''", tostring(row.Bonus or ''), "'''<br>",
+            rows[#rows + 1] = { key = tostring(id), cells = {
+                icon = '[[File:Gold Ball Shop ' .. tostring(row.Ordering) .. '.png|' .. ICON .. '|link=]]',
+                bonus = "'''" .. tostring(row.Bonus or '') .. "'''",
                 -- No max level on a card: it is 100 for every bonus in the
                 -- shop. `MaxLevel` is in Cargo for a page that wants to state
                 -- it once.
-                "<small>'''Max Bonus:''' ", most, '<br>',
+                most = most,
                 -- No ball beside the number: the wiki has no file for a plain
                 -- gold ball, and a red link is worse than a bare figure.
-                "'''Cost to Max:''' ", commas(row.CostToMax), '</small>',
-            })
+                cost = commas(row.CostToMax),
+            } }
         end
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    -- A card per bonus, the bonus naming it.
+    return T.draw(frame, { name = 'shop', form = 'upgrade', title = 'bonus', class = classes, caption = caption,
+        rows = rows, columns = { { id = 'icon', head = 'Icon' }, { id = 'bonus', head = 'Bonus' },
+            { id = 'most', head = 'Max Bonus' }, { id = 'cost', head = 'Cost to Max' } } })
 end
 
 -- Every bonus the shop sells, as one searchable table, with the ones on offer
@@ -181,37 +176,30 @@ function p.all(frame)
         buying[tonumber(one)] = true
     end
 
-    local out = {
-        '{| class="wikitable wikitable-sortable" ' ..
-            'data-sortable-options="Purchasable" ' ..
-            'data-sortable-default="Purchasable"',
-    }
-    if frame.args.caption and frame.args.caption ~= '' then
-        out[#out + 1] = '|+ ' .. frame.args.caption
-    end
-    -- The last heading is left empty, as the hand-written table left it: the
-    -- word itself is in the cells, which is what the filter matches on.
-    out[#out + 1] = '! Bonus !! Max Bonus !! Cost to Max !! '
+    local drawn = {}
     for _, row in ipairs(rows) do
         -- A row with no Ordering is not a bonus. Saving `Module:Arcade` leaves
         -- one empty row behind in the table every time -- it clears on the next
         -- `Special:RecreateCargoData` -- and drawing it would put a blank line
         -- and a red picture link in the middle of the shop.
         if row.Ordering ~= nil and tostring(row.Ordering) ~= '' then
-        local most = tostring(row.MaxBonus or '')
-        if tostring(row.IsPercent) == '1' then most = most .. '%' end
-        out[#out + 1] = '|-'
-        out[#out + 1] = table.concat({
-            '|{{Icons|Gold Ball Shop ', tostring(row.Ordering),
-            '|text=', tostring(row.Bonus or ''), '}}',
-            '||', most,
-            '||', commas(row.CostToMax),
-            '||', buying[tonumber(row.Ordering)] and 'Purchasable' or '',
-        })
+            local most = tostring(row.MaxBonus or '')
+            if tostring(row.IsPercent) == '1' then most = most .. '%' end
+            drawn[#drawn + 1] = { key = tostring(row.Ordering), cells = {
+                bonus = '{{Icons|Gold Ball Shop ' .. tostring(row.Ordering) .. '|text=' .. tostring(row.Bonus or '') .. '}}',
+                most = most, cost = commas(row.CostToMax),
+                buying = buying[tonumber(row.Ordering)] and 'Purchasable' or '',
+            } }
         end
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    -- The sortable gadget filters this table on its last column: it stays a
+    -- table. The last heading is left empty, as the hand-written table left
+    -- it: the word itself is in the cells, which is what the filter matches on.
+    return T.draw(frame, { name = 'all', form = 'table', class = 'wikitable wikitable-sortable',
+        attrs = 'data-sortable-options="Purchasable" data-sortable-default="Purchasable"',
+        caption = frame.args.caption, rows = drawn, columns = {
+            { id = 'bonus', head = ' Bonus ' }, { id = 'most', head = ' Max Bonus ' },
+            { id = 'cost', head = ' Cost to Max ' }, { id = 'buying', head = ' ' } } })
 end
 
 -- A bucket's amount as the panel writes it: a number, or "50xLV" (that much

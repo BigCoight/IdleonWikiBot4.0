@@ -143,27 +143,147 @@ function p.notes(page)
     return reader
 end
 
---- One table. `spec` holds:
----   caption, class      the table's caption and class
----   style               the table's style (text-align:center)
----   columns             a list of { id = 'effect', head = 'Effect', align = 'center' }; a
----                       column with no head sits under the one before it (a
----                       head written `colspan="2" | Upgrade`)
----   rows                a list of { key = <row key>, cells = { effect = '...', ... } };
----                       a row's `attrs` maps a column id to that cell's attributes
----                       (`id="Quick_Ref_Access"`), and a row with `raw` is written
----                       as it stands (a group's heading rows)
----   head                false leaves out the heading row (the rows' own `raw` heads)
----   perRow              entries drawn side by side in one row (default 1); the
----                       columns (and their heads, repeated) are one entry's
----   notes, name         the notes reader and the table's name in it; a note on
----                       row `before <row>` with `raw=` draws that wikitext as a
----                       row of its own before <row>
---- A note's argument named after a column replaces that cell; `note` fills a
---- column whose id is `note`; `row` is written on the row's own |- line.
-function p.draw(frame, spec)
-    local out = { '{| class="' .. (spec.class or 'wikitable') .. '"' ..
-        (spec.style and (' style="' .. spec.style .. '"') or '') }
+-- The forms a table takes (Template:GameTable/styles.css). Each table is drawn
+-- once and restyled by width, so a field the Calculator gadget finds by id
+-- exists once on the page.
+
+-- The text a cell shows, without links, files, tags or templates.
+local function plain(cell)
+    local s = tostring(cell or '')
+    s = s:gsub('&mdash;', '—')
+    s = s:gsub('%[%[File:[^%]]*%]%]', ''):gsub('%[%[[^|%]]*|([^%]]*)%]%]', '%1'):gsub('%[%[([^%]]*)%]%]', '%1')
+    s = s:gsub('<[^>]*>', ''):gsub('{{[^}]*}}', 'X'):gsub('&[%w#]+;', ' ')
+    return mw.text.trim(s)
+end
+
+local function isImage(cell)
+    return tostring(cell or ''):match('^%s*%[%[File:[^%]]*%]%]%s*$') ~= nil
+end
+
+local function isNumber(cell)
+    local s = plain(cell)
+    return s == '' or s == '—' or s:match('^[%+%-]?[%d%.,]+%s*[KMBTQE%d%%x]*$') ~= nil
+end
+
+-- A field with no data: empty, or only a dash.
+local function blank(cell)
+    local s = plain(cell)
+    return s == '' or s == '—'
+end
+
+-- A head as a card labels it: without the cell attributes written before it
+-- (`colspan="2" | Upgrade`, `style="width:5%"|GP`).
+local function headText(head)
+    head = mw.text.trim(tostring(head or ''))
+    local rest = head:match('^[^|{%[]*=[^|{%[]*|(.*)$')
+    return mw.text.trim(rest or head)
+end
+
+
+-- A row's cells with the editors' notes applied, and the note itself.
+local function noted(spec, row)
+    local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
+    if not note then return row.cells, nil end
+    local cells = {}
+    for _, column in ipairs(spec.columns) do
+        local cell = row.cells[column.id]
+        if note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+        cells[column.id] = cell
+    end
+    return cells, note
+end
+
+-- Each column's role, read from the first rows with the editors' notes
+-- applied: image (pictures only), long (running text), number, or plain.
+-- `title` is the first plain column (a name), none where the table has no
+-- such column; `filled` the columns with a value in any row, a value a note
+-- gives included.
+local ROLES = { image = true, long = true, number = true, plain = true }
+
+local function roles(spec)
+    local role, title, filled = {}, nil, {}
+    local rows = {}
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then rows[#rows + 1] = (noted(spec, row)) end
+    end
+    for _, column in ipairs(spec.columns) do
+        local images, numbers, count, length = true, true, 0, 0
+        for at, cells in ipairs(rows) do
+            local cell = cells[column.id]
+            -- A picture fills its cell, though it has no text.
+            if not blank(cell) or tostring(cell or ''):find('[[File:', 1, true) then filled[column.id] = true end
+            if at <= 12 and cell and cell ~= '' then
+                count = count + 1
+                images = images and isImage(cell)
+                numbers = numbers and isNumber(cell)
+                length = length + #plain(cell)
+            end
+        end
+        local kind = 'plain'
+        -- A column's own role (`role = 'long'`) stands over the measurement,
+        -- which reads text before templates expand ({{ItemDisplay|...}}).
+        if ROLES[column.role] then kind = column.role
+        elseif count > 0 and images then kind = 'image'
+        elseif count > 0 and length / count > 30 then kind = 'long'
+        elseif count > 0 and numbers then kind = 'number' end
+        role[column.id] = kind
+        if not title and kind == 'plain' then title = column.id end
+    end
+    return role, title, filled
+end
+
+local FORMS = { table = true, upgrade = true, numbers = true }
+
+-- The form: the article's `style=` over the subject's `form` over the rule.
+-- The rule keeps a table where cards would not help: entries side by side,
+-- columns without headings, one column, or three short columns or fewer; a
+-- text column makes upgrade cards; names and numbers make number cards.
+local function formOf(frame, spec, role)
+    local style = frame and frame.args and frame.args.style
+    if style and FORMS[style] then return style end
+    if spec.form and FORMS[spec.form] then return spec.form end
+    if (spec.perRow or 1) > 1 or spec.head == false then return 'table' end
+    -- A table with no rows keeps its headings, so a reader sees it is empty.
+    local any = false
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then any = true break end
+    end
+    if not any then return 'table' end
+    local columns, unnamed, long = 0, 0, false
+    for _, column in ipairs(spec.columns) do
+        if column.head then
+            columns = columns + 1
+            if headText(column.head) == '' and role[column.id] ~= 'image' then unnamed = unnamed + 1 end
+        end
+        if role[column.id] == 'long' then long = true end
+    end
+    if unnamed > 1 or columns <= 1 then return 'table' end
+    if long then return 'upgrade' end
+    if columns <= 3 then return 'table' end
+    return 'numbers'
+end
+
+-- A raw row (a group's heading) as text: its last cell's content.
+local function rawText(raw)
+    local text = tostring(raw):gsub('^|%-[^\n]*\n', '')
+    text = text:gsub('^%s*[!|]%s*', '')
+    return headText(text)
+end
+
+local function cellClass(column, role, title)
+    local classes = {}
+    if column.id == title then classes[#classes + 1] = 'gt-title' end
+    if role[column.id] == 'number' then classes[#classes + 1] = 'gt-num' end
+    if role[column.id] == 'image' then classes[#classes + 1] = 'gt-img' end
+    if role[column.id] == 'long' then classes[#classes + 1] = 'gt-long' end
+    return table.concat(classes, ' ')
+end
+
+-- A table (form table), or number cards (form numbers: the same table, each
+-- cell carrying its column's name, shown as a card on a narrow screen).
+local function drawTable(frame, spec, role, title, filled, cards)
+    local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') .. '"' ..
+        (spec.style and (' style="' .. spec.style .. '"') or '') .. (spec.attrs and (' ' .. spec.attrs) or '') }
     -- A caption does not wrap (the site's caption.nowrap): a collapsed table hides
     -- what overflows it, and a wrapped caption pushes its [Expand] below the fold.
     if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ class="nowrap" | ' .. spec.caption end
@@ -174,7 +294,10 @@ function p.draw(frame, spec)
             if column.head then heads[#heads + 1] = column.head end
         end
     end
-    if spec.head ~= false then out[#out + 1] = '!' .. table.concat(heads, '!!') end
+    if spec.head ~= false then
+        if cards then out[#out + 1] = '|- class="gt-headrow"' end
+        out[#out + 1] = '!' .. table.concat(heads, '!!')
+    end
     local perRow = spec.perRow or 1
     local waiting, count, rowAttr = {}, 0, nil
     local function flush()
@@ -188,6 +311,13 @@ function p.draw(frame, spec)
         -- read as a caption (|+) or a row break (|-).
         out[#out + 1] = '| ' .. table.concat(waiting, '\n| ')
         waiting, count = {}, 0
+    end
+    -- A column's label on a number card: the head over it, or for a column
+    -- sitting under the one before it, that head.
+    local labels, last = {}, ''
+    for _, column in ipairs(spec.columns) do
+        if column.head then last = headText(column.head) end
+        labels[column.id] = last
     end
     for _, row in ipairs(spec.rows) do
         if row.raw then
@@ -204,16 +334,25 @@ function p.draw(frame, spec)
                 out[#out + 1] = '|-'
                 out[#out + 1] = before.raw
             end
-            local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
+            local cells, note = noted(spec, row)
             -- The row's own attributes (a highlight): drawn from the data as
             -- row.line, or the editors' TableNote ...|row=style='...'.
             if row.line and row.line ~= '' then rowAttr = row.line end
             if note and note.row and note.row ~= '' then rowAttr = note.row end
             local attrs = row.attrs or {}
             for _, column in ipairs(spec.columns) do
-                local cell = row.cells[column.id] or ''
-                if note and note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+                local cell = cells[column.id] or ''
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
+                local class = cellClass(column, role, title)
+                if cards and not filled[column.id] then class = class .. ' gt-none' end
+                if class ~= '' and not (attr and attr:find('class=', 1, true)) then
+                    attr = 'class="' .. mw.text.trim(class) .. '"' .. (attr and (' ' .. attr) or '')
+                end
+                if cards and column.id ~= title and role[column.id] ~= 'image' then
+                    if plain(cell) == '' then cell = '&mdash;' end
+                    cell = '<span class="gt-cell-label">' .. labels[column.id] .. '</span>' ..
+                        '<span class="gt-cell-value">' .. cell .. '</span>'
+                end
                 waiting[#waiting + 1] = (attr and (attr .. ' |') or '') .. cell
             end
             count = count + 1
@@ -222,10 +361,173 @@ function p.draw(frame, spec)
     end
     flush()
     out[#out + 1] = '|}'
+    -- The table's {| opens a line of its own, or it is not read as a table.
+    return '<div class="gt-scroll">\n' .. table.concat(out, '\n') .. '\n</div>'
+end
+
+-- Upgrade cards: a card per row on a narrow screen (picture and name, the
+-- fields as chips, then the text), the same markup a two-column list on a
+-- wider one. A field with no data has no chip; a group's heading row is a
+-- heading across the cards.
+local function drawUpgrades(frame, spec, role, title, filled)
+    -- Every picture sits in one box of the table's size, so the names beside
+    -- them line up: the largest size a picture cell asks for (|40px), rounded
+    -- up to 32, 48, 64 or 80 px; 48 where none asks.
+    local asked = 0
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then
+            for _, column in ipairs(spec.columns) do
+                if role[column.id] == 'image' then
+                    for px in tostring(row.cells[column.id] or ''):gmatch('|%s*(%d+)px') do
+                        asked = math.max(asked, tonumber(px))
+                    end
+                end
+            end
+        end
+    end
+    local box = 48
+    for _, size in ipairs({ 32, 48, 64, 80 }) do
+        if asked > 0 and asked <= size then box = size break end
+        if asked > 80 then box = 80 end
+    end
+    -- A list with no name column sizes its first column to the picture.
+    -- A table written to fold (mw-collapsible, mw-collapsed to start folded)
+    -- folds as cards too: the caption stays, the cards are the folding content.
+    local class = ' ' .. (spec.class or '') .. ' '
+    local folds = class:find(' mw-collapsible ', 1, true) and
+        (' mw-collapsible' .. (class:find(' mw-collapsed ', 1, true) and ' mw-collapsed' or '')) or ''
+    local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. folds .. '">' }
+    if spec.caption and spec.caption ~= '' then
+        out[#out + 1] = '<div class="gt-caption">' .. spec.caption .. '</div>'
+    end
+    out[#out + 1] = '<div class="gt-list' .. (folds ~= '' and ' mw-collapsible-content' or '') .. '">'
+    for _, row in ipairs(spec.rows) do
+        if row.raw then
+            out[#out + 1] = '<div class="gt-group">' .. rawText(row.raw) .. '</div>'
+        else
+            local before = spec.notes and spec.notes.get(spec.name, 'before ' .. tostring(row.key)) or nil
+            if before and before.raw and before.raw ~= '' then
+                out[#out + 1] = '<div class="gt-group">' .. rawText(before.raw) .. '</div>'
+            end
+            local cells, note = noted(spec, row)
+            local line = row.line or ''
+            if note and note.row and note.row ~= '' then line = ' ' .. note.row end
+            -- A cell's id (an anchor other pages link to) moves to the card.
+            for _, attr in pairs(row.attrs or {}) do
+                local id = attr:match('id="([^"]*)"')
+                if id then line = line .. ' id="' .. id .. '"' end
+            end
+            local image, body, chips, more = '', '', {}, {}
+            for _, column in ipairs(spec.columns) do
+                local cell = cells[column.id] or ''
+                if column.id == title then
+                    -- drawn in the head
+                elseif role[column.id] == 'image' then
+                    if image == '' and cell ~= '' then image = cell end
+                elseif blank(cell) then
+                    -- no chip or line for a field with no data
+                elseif role[column.id] == 'long' and body == '' then
+                    body = cell
+                elseif role[column.id] == 'long' then
+                    -- A further text column: a labelled line under the text.
+                    more[#more + 1] = '<div class="gt-more"><span class="gt-label">' .. headText(column.head) ..
+                        '</span>\n' .. cell .. '\n</div>'
+                elseif filled[column.id] then
+                    chips[#chips + 1] = '<span class="gt-chip"><span class="gt-label">' .. headText(column.head) ..
+                        '</span><span class="gt-value">' .. cell .. '</span></span>'
+                end
+            end
+            local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
+                (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '')
+            -- The text and any further text lines in one block: on a wide screen
+            -- the block fills one grid cell, and two blocks there overlap.
+            local text = ''
+            if body ~= '' or #more > 0 then
+                text = '<div class="gt-body">' .. (body ~= '' and ('\n' .. body .. '\n') or '') ..
+                    table.concat(more, '') .. '</div>'
+            end
+            -- A card with no text (gt-bare) is its fields alone, laid out as a grid.
+            out[#out + 1] = '<div class="gt-item' .. (text == '' and ' gt-bare' or '') .. '"' .. line .. '>' ..
+                (head ~= '' and ('<div class="gt-head">' .. head .. '</div>') or '') ..
+                '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text .. '</div>'
+        end
+    end
+    out[#out + 1] = '</div></div>'
+    return table.concat(out, '\n')
+end
+
+--- One table, in the form that suits it (Template:GameTable/styles.css).
+--- `spec` holds:
+---   caption, class      the table's caption and class
+---   style               the table's style (text-align:center)
+---   attrs               further attributes on the table's tag, as written
+---                       (`data-sortable-options="Purchasable"` for the sortable gadget)
+---   form                the form the subject chooses: table, upgrade or numbers;
+---                       an article's `|style=` overrides it, and without either
+---                       the content chooses (see formOf)
+---   title               the id of the column that names a row, where the first
+---                       plain column is not it (a long name read as text);
+---                       false where no column names a row
+---   columns             a list of { id = 'effect', head = 'Effect', align = 'center' }; a
+---                       column with no head sits under the one before it (a
+---                       head written `colspan="2" | Upgrade`); `role` ('long',
+---                       'plain', 'number' or 'image') sets the column's role
+---                       where measuring its text before expansion misreads it
+---   rows               a list of { key = <row key>, cells = { effect = '...', ... } };
+---                       a row's `attrs` maps a column id to that cell's attributes
+---                       (`id="Quick_Ref_Access"`), and a row with `raw` is written
+---                       as it stands (a group's heading rows)
+---   head                false leaves out the heading row (the rows' own `raw` heads)
+---   perRow              entries drawn side by side in one row (default 1); the
+---                       columns (and their heads, repeated) are one entry's
+---   notes, name         the notes reader and the table's name in it; a note on
+---                       row `before <row>` with `raw=` draws that wikitext as a
+---                       row of its own before <row>
+--- A note's argument named after a column replaces that cell; `note` fills a
+--- column whose id is `note`; `row` is written on the row's own |- line.
+function p.draw(frame, spec)
+    local role, title, filled = roles(spec)
+    if spec.title == false then title = nil elseif spec.title then title = spec.title end
+    local form = formOf(frame, spec, role)
+    local drawn
+    if form == 'upgrade' then
+        drawn = drawUpgrades(frame, spec, role, title, filled)
+    else
+        drawn = drawTable(frame, spec, role, title, filled, form == 'numbers')
+    end
+    local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }), drawn }
     if spec.notes then
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
     end
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+--- The cells a row template draws (an editors' template that writes one table
+--- row: `|-`, then cells separated by `||` or on lines of their own), as a
+--- list, so a module can hand them to p.draw. The template stays the source of
+--- what it computes. A cell's own attributes (`style="..." | text`) are dropped.
+--- A template writing an HTML row (`<tr><td>...</td></tr>`) is read the same way.
+function p.templateCells(frame, title, args)
+    local text = frame:expandTemplate({ title = title, args = args })
+    text = mw.text.trim(text)
+    local cells = {}
+    if text:sub(1, 3) == '<tr' then
+        for content in text:gmatch('<t[dh][^>]*>(.-)</t[dh]>') do cells[#cells + 1] = mw.text.trim(content) end
+        return cells
+    end
+    text = text:gsub('^|%-[^\n]*\n?', '')
+    for line in mw.text.gsplit(text, '\n', true) do
+        local first = line:sub(1, 1)
+        if first == '|' or first == '!' then
+            for cell in mw.text.gsplit(line:sub(2), first .. first, true) do
+                local content = cell:match('^[^|{%[]*=[^|{%[]*|(.*)$') or cell
+                cells[#cells + 1] = mw.text.trim(content)
+            end
+        elseif #cells > 0 then
+            cells[#cells] = cells[#cells] .. '\n' .. line
+        end
+    end
+    return cells
 end
 
 --- A game's board of cards, in the board's shape on every screen
@@ -235,25 +537,30 @@ end
 --- row the game draws half a card across sits half a column over. `spec` holds:
 ---   id        the board's anchor, unique on the page; key lines are id-1, id-2..
 ---   columns   the board's width in cards
+---   compact   true for tiles and a key at every width (a board too wide
+---             for its full text on a desktop: the Research Grid)
 ---   cards     a list of { row = 0.., column = 0.., half = true for a card
 ---             set half a card to the right, style = the card's own CSS,
----             body = its wikitext }, in the game's order, which numbers them
+---             body = its wikitext, label = the tile's and key line's label
+---             in place of its number (the Research Grid's coordinates) },
+---             in the game's order, which numbers them
 function p.cards(frame, spec)
+    local compact = spec.compact and ' gt-cards-compact' or ''
     local board = {
-        '<div class="gt-cards" id="' .. spec.id .. '" style="grid-template-columns: repeat(' ..
+        '<div class="gt-cards' .. compact .. '" id="' .. spec.id .. '" style="grid-template-columns: repeat(' ..
             tostring(spec.columns * 2) .. ', minmax(0, 1fr))">',
     }
-    local key = { '<div class="gt-cards-key">' }
+    local key = { '<div class="gt-cards-key' .. compact .. '">' }
     for number, card in ipairs(spec.cards) do
         local anchor = spec.id .. '-' .. tostring(number)
         local start = card.column * 2 + 1 + (card.half and 1 or 0)
         local style = card.style or ''
         board[#board + 1] = '<div class="gt-card" style="grid-row: ' .. tostring(card.row + 1) ..
             '; grid-column: ' .. tostring(start) .. ' / span 2;' .. style .. '">' ..
-            '<div class="gt-card-number">[[#' .. anchor .. '|' .. tostring(number) .. ']]</div>' ..
+            '<div class="gt-card-number">[[#' .. anchor .. '|' .. (card.label or tostring(number)) .. ']]</div>' ..
             '<div class="gt-card-text">\n' .. card.body .. '\n</div></div>'
         key[#key + 1] = '<div class="gt-cards-line" id="' .. anchor .. '" style="' .. style .. '">' ..
-            '<div class="gt-cards-line-number">[[#' .. spec.id .. '|' .. tostring(number) .. ']]</div>' ..
+            '<div class="gt-cards-line-number">[[#' .. spec.id .. '|' .. (card.label or tostring(number)) .. ']]</div>' ..
             '<div>\n' .. card.body .. '\n</div></div>'
     end
     board[#board + 1] = '</div>'

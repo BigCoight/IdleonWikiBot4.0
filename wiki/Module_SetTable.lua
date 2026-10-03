@@ -1,6 +1,7 @@
 local p = {}
 
 local Box = require('Module:ItemBox')
+local T = require('Module:GameTable')
 
 -- One equipment set, as {{SetTable}} draws it: a {{Toggle}} headed by the set,
 -- its members in the game's three groups, and its effect.
@@ -65,33 +66,28 @@ function p.render(frame)
         image = first.Name or ''
     end
 
-    local out = {
-        '{{Toggle|image=' .. image .. '|title=' .. name ..
-            ((frame.args.collapsed or '') ~= '' and '|collapsed=y' or '') .. '}}',
-        "{|class='wikitable wikitablecellborders'",
-    }
-    local head = {}
-    for _, group in ipairs(GROUPS) do head[#head + 1] = group.label end
-    out[#out + 1] = '!' .. table.concat(head, '\n!')
-    out[#out + 1] = "|-style='vertical-align: top;'"
+    local columns, cells = {}, {}
     for _, group in ipairs(GROUPS) do
+        columns[#columns + 1] = { id = group.slot, head = group.label }
         local members = by[group.slot]
-        local cell = {}
+        local names = {}
         for _, one in ipairs(members) do
-            cell[#cell + 1] = '{{ItemDisplay|' .. (one.Name or '') .. '}}'
+            names[#names + 1] = '{{ItemDisplay|' .. (one.Name or '') .. '}}'
         end
-        local text = #members > 0 and
-            (asked(group.slot, rows[1], #members) .. table.concat(cell, '<br>')) or '&mdash;'
-        out[#out + 1] = '|' .. text
+        cells[group.slot] = #members > 0 and
+            (asked(group.slot, rows[1], #members) .. table.concat(names, '<br>')) or '&mdash;'
     end
-    out[#out + 1] = '|-'
-    out[#out + 1] = "!colspan=\"3\" style='text-align: center;'|Set Effect"
-    out[#out + 1] = '|-'
-    out[#out + 1] = "|colspan=\"3\" style='text-align: center; font-size: 24px'|" ..
-        Box.filled(rows[1].Effect, rows[1].Bonus)
-    out[#out + 1] = '|}'
-    out[#out + 1] = '</div></div>'
-    return frame:preprocess(table.concat(out, '\n'))
+    -- One row of the set's members, then its effect across the three columns:
+    -- it stays a table.
+    local drawn = T.draw(frame, { name = 'set', form = 'table', class = 'wikitable wikitablecellborders',
+        columns = columns, rows = {
+            { key = name, cells = cells, line = " style='vertical-align: top;'" },
+            { raw = "!colspan=\"3\" style='text-align: center;'|Set Effect" },
+            { raw = "|colspan=\"3\" style='text-align: center; font-size: 24px'|" ..
+                Box.filled(rows[1].Effect, rows[1].Bonus) },
+        } })
+    return frame:preprocess('{{Toggle|image=' .. image .. '|title=' .. name ..
+        ((frame.args.collapsed or '') ~= '' and '|collapsed=y' or '') .. '}}\n' .. drawn .. '\n</div></div>')
 end
 
 return p

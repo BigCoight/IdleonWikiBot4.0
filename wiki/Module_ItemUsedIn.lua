@@ -18,7 +18,6 @@ local KIND = {
     Chip = 'Chip Repository Purchase',
     SaltLick = 'Salt Lick',
     Prayer = '[[Worship#Prayers|Prayers]]',
-    AnvilPoint = 'Smithing Points (per character)',
 }
 
 -- Kinds whose `Reference` is an item's internal name, joined to `ItemData`
@@ -168,14 +167,11 @@ function p.render(frame)
             where = 'StampData.MaterialItem="' .. one.InternalName .. '"',
             limit = '200',
         })
-    -- The bonus a stamp gives, for the row's tooltip. Read from the wiki's own
-    -- `Stamps` table, which is where `Module:Usedin` reads it and where it is
-    -- already written out in words -- `StampData.EffectText` still carries the
-    -- game's `{` and would need a level to fill it in.
+    -- The bonus a stamp gives, for the row's tooltip: StampData's text with the
+    -- game's `{` taken out (Module:ItemRows).
     local bonus = {}
-    for _, got in ipairs(mw.ext.cargo.query('Stamps', '_pageName=Page,Bonus',
-        { where = 'Material="' .. likeness(one.Name or '') .. '"', limit = '200' })) do
-        bonus[got.Page] = got.Bonus
+    for _, got in ipairs(require('Module:ItemRows').stampsUsing(one.Name or '')) do
+        bonus[got.name] = got.bonus
     end
 
     local name = one.Name or mw.title.getCurrentTitle().subpageText
@@ -238,10 +234,6 @@ function p.render(frame)
             end
         elseif row.Kind == 'SaltLick' then
             label, icon = '[[Salt Lick]]', 'Salt Lick'
-        elseif row.Kind == 'AnvilPoint' then
-            -- A step of Anvil points: the drops it costs, the points it buys on hover.
-            shown = 'Smithing'
-            label, icon = '[[Smithing#Anvil Points|Smithing]]', 'Smithing'
         elseif row.Kind == 'PostOffice' and reference ~= '' then
             -- A company links its section of the Post Office page, with the
             -- delivery box its orders fill.
@@ -271,9 +263,6 @@ function p.render(frame)
         -- Cargo hands text back HTML-escaped (`Doesn&#039;t`).
         local upgrade = row.Kind == 'SaltLick' and SALT_LICK[mw.text.decode(reference)]
         local tip
-        if row.Kind == 'AnvilPoint' then
-            tip = 'Anvil points ' .. reference
-        end
         if upgrade then
             amount = string.format('%.0f', upgrade.totalCost)
             tip = T.text(upgrade.text, { ['{'] = T.perLevel(upgrade.perLevel) })
@@ -322,18 +311,16 @@ function p.render(frame)
         return a.sort < b.sort
     end)
 
+    -- Each row as the editors' Template:ItemUsedInRow draws it.
     local drawn = {}
-    for _, row in ipairs(out) do
-        drawn[#drawn + 1] = '{{ItemUsedInRow|1=' .. row.label ..
-            '|2=' .. row.amount .. '|3=' .. row.kind ..
-            (row.icon ~= '' and ('|Icon=' .. row.icon) or '') ..
-            (row.tip ~= '' and ('|TooltipString=' .. row.tip) or '') .. '}}'
+    for at, row in ipairs(out) do
+        local cells = T.templateCells(frame, 'ItemUsedInRow', { row.label, row.amount, row.kind,
+            Icon = row.icon ~= '' and row.icon or nil, TooltipString = row.tip ~= '' and row.tip or nil })
+        drawn[#drawn + 1] = { key = at, cells = { name = cells[1], quantity = cells[2], type = cells[3] } }
     end
-    local header = "<table class='wikitable sortable mw-collapsible' " ..
-        "style='min-width:45%'><caption class='nowrap'>What " .. name ..
-        " is used in</caption><tr><th>Name</th><th>Quantity</th>" ..
-        "<th>Type</th></tr>"
-    return frame:preprocess(header .. table.concat(drawn) .. '</table>')
+    return T.draw(frame, { name = 'usedIn', title = 'name', class = 'wikitable sortable mw-collapsible',
+        style = 'min-width:45%', caption = 'What ' .. name .. ' is used in', rows = drawn, columns = {
+            { id = 'name', head = 'Name' }, { id = 'quantity', head = 'Quantity' }, { id = 'type', head = 'Type' } } })
 end
 
 return p

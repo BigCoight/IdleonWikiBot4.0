@@ -18,6 +18,7 @@
 -- p.trophies  the task trophies each unlock needs
 -- p.tabs      the unlocks each anvil tab needs
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:Tasks/data.json')
 local Numbers = require('Module:NumberFormater')
 local Notes = require('Module:Notes')
@@ -111,11 +112,9 @@ local function world_of(frame)
     return nil
 end
 
-local function open(caption, head)
-    local out = { '{|class="wikitable sortable mw-collapsible" style="width:100%"' }
-    out[#out + 1] = '|+class="nowrap" | <span id="' .. caption .. '">' .. caption .. '</span>'
-    out[#out + 1] = head
-    return out
+-- A task table's caption: an anchor other tables link to (#Task name).
+local function anchored(caption)
+    return '<span id="' .. caption .. '">' .. caption .. '</span>'
 end
 
 -- The game's text as drawn: `{` is the amount, `}` the tier's word. Words the
@@ -148,17 +147,20 @@ function p.task(frame)
             ' in world ' .. mw.text.nowiki(frame.args.world or '') .. '</span>'
     end
     local caption = (frame.args.caption and frame.args.caption ~= '') and frame.args.caption or task.name
-    local out = open(caption, '! style="width:10%;"|#\n! style="width:40%;"|Description\n' ..
-        '! style="width:10%;"|Rewards\n! style="width:40%;"|Notes')
+    local rows = {}
     for _, tier in ipairs(task.tiers) do
         local note = note_for(world.world, task.name, tier.tier)
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|align="center"|' .. tier.tier ..
-            '\n|align="center"|' .. filled(task.text, tier.threshold, tier.word) ..
-            '\n|align="center"|' .. rewards(world.world, tier.points, tier.merits) ..
-            '\n|align="center"|' .. given(note, 'note')
+        rows[#rows + 1] = { key = tier.tier, cells = {
+            tier = tostring(tier.tier), text = filled(task.text, tier.threshold, tier.word),
+            rewards = rewards(world.world, tier.points, tier.merits), note = given(note, 'note') } }
     end
-    out[#out + 1] = '|}'
+    -- No column names a tier: its number is a field like the rest.
+    local out = { T.draw(frame, { name = task.name, title = false, class = 'wikitable sortable mw-collapsible',
+        style = 'width:100%', caption = anchored(caption), rows = rows, columns = {
+            { id = 'tier', head = 'style="width:10%;"|#', align = 'center' },
+            { id = 'text', head = 'style="width:40%;"|Description', align = 'center' },
+            { id = 'rewards', head = 'style="width:10%;"|Rewards', align = 'center' },
+            { id = 'note', head = 'style="width:40%;"|Notes', align = 'center' } } }) }
     problems_after(out, world.world, task.name)
     return frame:preprocess(table.concat(out, '\n'))
 end
@@ -167,17 +169,19 @@ function p.dailies(frame)
     local world = world_of(frame)
     if not world then return '<span class="error">Tasks needs world=0 to 6</span>' end
     local caption = (frame.args.caption and frame.args.caption ~= '') and frame.args.caption or 'Daily Tasks'
-    local out = open(caption, '! style="width:10%;"|Name\n! style="width:40%;"|Description\n' ..
-        '! style="width:10%;"|Rewards\n! style="width:40%;"|Notes')
+    local rows = {}
     for _, daily in ipairs(world.dailies) do
         local note = note_for(world.world, daily.name, 1)
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|align="center"|' .. daily.name ..
-            '\n|align="center"|' .. filled(daily.text, daily.threshold) ..
-            '\n|align="center"|' .. rewards(world.world, daily.points) ..
-            '\n|align="center"|' .. given(note, 'note')
+        rows[#rows + 1] = { key = daily.name, cells = {
+            name = daily.name, text = filled(daily.text, daily.threshold),
+            rewards = rewards(world.world, daily.points), note = given(note, 'note') } }
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = 'dailies', title = 'name', class = 'wikitable sortable mw-collapsible',
+        style = 'width:100%', caption = anchored(caption), rows = rows, columns = {
+            { id = 'name', head = 'style="width:10%;"|Name', align = 'center' },
+            { id = 'text', head = 'style="width:40%;"|Description', align = 'center' },
+            { id = 'rewards', head = 'style="width:10%;"|Rewards', align = 'center' },
+            { id = 'note', head = 'style="width:40%;"|Notes', align = 'center' } } }) }
     for _, daily in ipairs(world.dailies) do problems_after(out, world.world, daily.name) end
     return frame:preprocess(table.concat(out, '\n'))
 end
@@ -197,9 +201,7 @@ function p.shop(frame)
     local world = world_of(frame)
     if not world then return '<span class="error">Tasks needs world=0 to 6</span>' end
     local caption = (frame.args.caption and frame.args.caption ~= '') and frame.args.caption or 'Merit Shop'
-    local out = { '{|class="wikitable sortable mw-collapsible "' }
-    out[#out + 1] = '|+class="nowrap" | <span id="' .. caption .. '">' .. caption .. '</span>'
-    out[#out + 1] = '!style="width:15%"|Img\n! Description\n! Cost\n! Tiers\n!|Notes'
+    local rows = {}
     for _, one in ipairs(world.shop) do
         local note = note_for(world.world, 'Merit Shop', one.position + 1)
         -- The shop draws the reward's picture: an item's own, or the game's
@@ -212,14 +214,18 @@ function p.shop(frame)
             needs = "<br><small>''Requires [[#" .. one.requiredTask .. '|' .. one.requiredTask .. ']] tier ' ..
                 amount(one.requiredTier) .. ", one more for each purchase''</small>"
         end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|align="center"|' .. (image ~= '' and ('[[File:' .. image .. '.png|50px|link=]]') or '') ..
-            '\n|align="center"|' .. purchase_text(one) .. needs ..
-            '\n|align="center"|[[File:' .. WORLDS[world.world] .. ' Merit.png|20px|link=]] ' .. amount(one.cost) ..
-            '\n|align="center"|' .. amount(one.maxPurchases) ..
-            '\n| ' .. given(note, 'note')
+        rows[#rows + 1] = { key = one.position + 1, cells = {
+            image = image ~= '' and ('[[File:' .. image .. '.png|50px|link=]]') or '',
+            text = purchase_text(one) .. needs,
+            cost = '[[File:' .. WORLDS[world.world] .. ' Merit.png|20px|link=]] ' .. amount(one.cost),
+            tiers = amount(one.maxPurchases), note = given(note, 'note') } }
     end
-    out[#out + 1] = '|}'
+    -- No column names a purchase: its picture and text say what it is.
+    local out = { T.draw(frame, { name = 'Merit Shop', title = false, class = 'wikitable sortable mw-collapsible',
+        caption = anchored(caption), rows = rows, columns = {
+            { id = 'image', head = 'style="width:15%"|Img', align = 'center' },
+            { id = 'text', head = 'Description', align = 'center' }, { id = 'cost', head = 'Cost', align = 'center' },
+            { id = 'tiers', head = 'Tiers', align = 'center' }, { id = 'note', head = 'Notes' } } }) }
     problems_after(out, world.world, 'Merit Shop')
     return frame:preprocess(table.concat(out, '\n'))
 end
@@ -231,12 +237,7 @@ function p.unlocks(frame)
         if one.world == set then chosen = one end
     end
     if not chosen then return '<span class="error">Tasks needs set=0 to 6</span>' end
-    local out = { '{|class="wikitable sortable mw-collapsible "' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then
-        out[#out + 1] = '|+class="nowrap" | <span id="' .. caption .. '">' .. caption .. '</span>'
-    end
-    out[#out + 1] = '!style="width:15%"|Number\n! Unlock 1\n!|Unlock 2'
+    local rows = {}
     for _, tier in ipairs(chosen.tiers) do
         local cells = {}
         for _, opened in ipairs(tier.opens) do
@@ -246,33 +247,35 @@ function p.unlocks(frame)
                 cells[#cells + 1] = '[[File:' .. opened.item .. '.png|50px|link=]] [[' .. opened.item .. ']]'
             end
         end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|align="center"|' .. tier.tier .. '\n|' .. (cells[1] or '') .. '\n|' .. (cells[2] or '')
+        rows[#rows + 1] = { key = tier.tier, cells = { number = tostring(tier.tier), first = cells[1] or '',
+            second = cells[2] or '' } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    local caption = frame.args.caption
+    return T.draw(frame, { name = 'unlocks', class = 'wikitable sortable mw-collapsible',
+        caption = (caption and caption ~= '') and anchored(caption) or nil, rows = rows, columns = {
+            { id = 'number', head = 'style="width:15%"|Number', align = 'center' },
+            { id = 'first', head = 'Unlock 1' }, { id = 'second', head = 'Unlock 2' } } })
 end
 
 function p.trophies(frame)
-    local out = { '{| class="wikitable"', '! Unlock !! Task Trophies Required !! From Previous' }
-    local previous = 0
+    local rows, previous = {}, 0
     for _, row in ipairs(data.trophies) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '| ' .. row.unlock .. ' || ' .. amount(row.trophies) .. ' || ' .. amount(row.trophies - previous)
+        rows[#rows + 1] = { key = row.unlock, cells = { unlock = row.unlock, trophies = amount(row.trophies),
+            step = amount(row.trophies - previous) } }
         previous = row.trophies
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'trophies', rows = rows, columns = {
+        { id = 'unlock', head = 'Unlock' }, { id = 'trophies', head = 'Task Trophies Required' },
+        { id = 'step', head = 'From Previous' } } })
 end
 
 function p.tabs(frame)
-    local out = { '{| class="wikitable"', '! Tab !! Unlocks Required' }
+    local rows = {}
     for _, row in ipairs(data.tabs) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '| ' .. row.tab .. ' || ' .. amount(row.unlocks)
+        rows[#rows + 1] = { key = row.tab, cells = { tab = row.tab, unlocks = amount(row.unlocks) } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'tabs', rows = rows, columns = {
+        { id = 'tab', head = 'Tab' }, { id = 'unlocks', head = 'Unlocks Required' } } })
 end
 
 return p

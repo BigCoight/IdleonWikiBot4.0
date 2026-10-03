@@ -259,14 +259,11 @@ function p.prime(frame)
     local head = notes.get('Prime', 'head')
     local caption = notes.get('Prime', 'caption')
     local per = 5
-    local out = {
-        '{| class="wikitable mw-collapsible"',
-        '|+ ' .. ((caption and caption.text) or 'Damage Multiplier For Total Kills'),
-    }
+    local rows = {}
     if head and head.text and head.text ~= '' then
-        out[#out + 1] = "!colspan='" .. tostring(per * 2) .. "'|" .. head.text
+        rows[1] = { raw = "!colspan='" .. tostring(per * 2) .. "'|" .. head.text }
     end
-    local cells, capped = {}, nil
+    local capped
     for _, step in ipairs(data.prime) do
         -- The Rift prints the multiplier to two decimals, as written here.
         local shown = printed(1 + step.percent / 100) .. 'x'
@@ -274,16 +271,12 @@ function p.prime(frame)
             capped = capped or step
             shown = '{{Tooltip|' .. shown .. '|Damage takes ' .. printed(1 + step.damage / 100) .. 'x}}'
         end
-        cells[#cells + 1] = count(step.kills) .. '||' .. shown
+        rows[#rows + 1] = { key = step.kills, cells = { kills = count(step.kills), multiplier = shown } }
     end
-    for start = 1, #cells, per do
-        local row = {}
-        for at = start, math.min(start + per - 1, #cells) do row[#row + 1] = cells[at] end
-        for _ = #row + 1, per do row[#row + 1] = '||' end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. table.concat(row, '||')
-    end
-    out[#out + 1] = '|}'
+    -- Five steps to a row, each its kills and multiplier: it stays a table.
+    local out = { T.draw(frame, { class = 'wikitable mw-collapsible', head = false, perRow = per,
+        caption = (caption and caption.text) or 'Damage Multiplier For Total Kills',
+        columns = { { id = 'kills' }, { id = 'multiplier' } }, rows = rows }) }
     if capped then
         out[#out + 1] = "''Damage takes at most " .. printed(1 + capped.damage / 100) .. 'x: from ' ..
             count(capped.kills) .. ' kills on, the Rift shows a higher multiplier than damage uses.' .. "''"
