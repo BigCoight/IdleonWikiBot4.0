@@ -75,9 +75,13 @@ replaced by `Data:Tesseract Notes` (revid 98413) with calculator fields:
 - Every formula is the game's diminishing form, written by hand per row:
   `a * (lvl / (1000 + lvl))`, or `1 + (a * (lvl/(1000+lvl)))/100` for an
   `x` bonus.
-- The game holds **80** Exotic Market upgrades (`MarketExoticInfo`, 1.22;
-  `ExoticMarketUpgradeRepo`: `bonus_value`, `diminishing`); the wiki's table
-  has 60. No `data.json` page carries them.
+- The game holds 80 `MarketExoticInfo` rows (1.22; `ExoticMarketUpgradeRepo`:
+  `bonus_value`, `diminishing`). Rows 60-79 are all the placeholder
+  `NAME_MAGNI`, so the game has 60 upgrades, the wiki's 60. No `data.json`
+  page carried them before W25.
+- Datadigging's text is `+$`: the game fills `$` with the bonus rounded up;
+  the wiki's formula shows the unrounded fraction (level 1000: game 3, wiki
+  2.5).
 - The Day and Night markets (`{{#invoke:Farming|market}}`) have no calculator
   on the page. `p.marketCalc` (`Template:FarmUpg`, a `Common.js`
   calculator) exists in `Module:Farming` and is not invoked.

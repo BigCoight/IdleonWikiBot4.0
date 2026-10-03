@@ -54,8 +54,11 @@ level 5 shows `+15%`, hover `3 per level`.
 
 **7. The Exotic Market is drawn from the bot's data, in W25 and first** (the
 maintainer, overriding the brief's scope for this item). The repository
-exists (`ExoticMarketUpgradeRepo`, 80 rows in 1.22; the wiki's hand-written
-table has 60). W25 adds an `exotic` table to `Module:Farming/data.json`
+exists (`ExoticMarketUpgradeRepo`: 80 rows in 1.22, of which rows 60-79 are
+the placeholder `NAME_MAGNI` and are left out; 60 upgrades, as the wiki's
+hand-written table). Each row publishes its curve in the shape agreed with
+W24 (W24 decisions 666-667: W24 owns `shared.curve()` and `Module:PerLevel`'s
+notation, W25 the `data-` markup and the gadget). W25 adds an `exotic` table to `Module:Farming/data.json`
 (`subjects/farming.py`), a `Module:Farming` function drawing it, keeps the
 editors' `Module:ExoticMarket` `when` for the Next Available column, and
 replaces the 60 hand-written rows on Farming with one edit. Each wiki write
