@@ -117,20 +117,31 @@ local function entries(frame, spec, kind)
     if spec.caption and spec.caption ~= '' then
         out[#out + 1] = '<div class="gtl-caption">' .. spec.caption .. '</div>'
     end
+    -- A column with a value in any row is a field on every card, an empty
+    -- cell drawn as a dash, so every card lists the same fields.
+    local filled = {}
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then
+            local cells = cellsOf(row)
+            for _, column in ipairs(spec.columns) do
+                if plain(cells[column.id]) ~= '' then filled[column.id] = true end
+            end
+        end
+    end
     for _, row in ipairs(spec.rows) do
         if not row.raw then
             local cells = cellsOf(row)
             local image, body, fields = '', '', {}
             for _, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
-                if column.id ~= title and plain(cell) ~= '' or (role[column.id] == 'image' and cell ~= '') then
-                    if role[column.id] == 'image' and image == '' then
-                        image = cell
-                    elseif role[column.id] == 'long' and body == '' then
-                        body = cell
-                    elseif column.id ~= title then
-                        fields[#fields + 1] = { head = column.head or '', cell = cell }
-                    end
+                if column.id == title then
+                    -- drawn in the head
+                elseif role[column.id] == 'image' then
+                    if image == '' and cell ~= '' then image = cell end
+                elseif role[column.id] == 'long' and body == '' then
+                    if plain(cell) ~= '' then body = cell end
+                elseif filled[column.id] then
+                    fields[#fields + 1] = { head = column.head or '', cell = plain(cell) ~= '' and cell or '&mdash;' }
                 end
             end
             local name = '<span class="gtl-name">' .. (cells[title] or '') .. '</span>'
@@ -155,10 +166,13 @@ local function entries(frame, spec, kind)
                             '</span><span class="gtl-value">' .. field.cell .. '</span></div>'
                     end
                 end
+                local text = body ~= '' and ('<div class="gtl-body">\n' .. body .. '\n</div>') or ''
+                local block = '<div class="gtl-' .. (kind == 'cards' and 'chips' or 'fields') .. '">' ..
+                    table.concat(parts, '') .. '</div>'
+                -- U2 draws its chips above the effect text, so the chips line up
+                -- across a row and the text that varies comes last.
                 out[#out + 1] = '<div class="gtl-card">' .. head ..
-                    (body ~= '' and ('<div class="gtl-body">\n' .. body .. '\n</div>') or '') ..
-                    '<div class="gtl-' .. (kind == 'cards' and 'chips' or 'fields') .. '">' ..
-                    table.concat(parts, '') .. '</div></div>'
+                    (kind == 'cards' and (block .. text) or (text .. block)) .. '</div>'
             end
         end
     end
