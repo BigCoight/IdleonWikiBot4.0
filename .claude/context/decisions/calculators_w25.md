@@ -214,3 +214,33 @@ shows stack 0 with bonus 0 (`Common.js` kept the previous stack's bonus beside a
 float); a stamp bonus drops `toFixed`'s trailing zeros (12, not 12.000). The
 gadget's functions equal `Common.js` on 507,000 random inputs, the inverse ones
 computed in its own order so a .5 level rounds as it did.
+
+**23. Step 2's drafts give `Common.js`'s results (measured 2026-10-03/04).** Built by
+`.claude/scratch/W25/step2_drafts.py` from each live template (kept beside it):
+`Template:Talent`, `FamilyBonus`, `Guildbonus`, `Prayer`, `Stampdata`, `FarmUpg`,
+`Bubble`, and the four cauldron articles' settings boxes as page fields with
+the `cauldDiv` wrapper removed. Compared on the live pages with `Common.js`'s own
+code bound to the old blocks: Squire's 15 talents (120 inputs), FamilyBonus on
+five class pages covering decay, intervalAdd, decayMulti and no talent box (35
+inputs, to the two decimals), Guild Bonuses 103 of 108 (the 5 others the
+`special1` bonus, a kind since added), Prayers 171 of 171, Apple Stamp 9 of 9,
+Farming/Market 126 of 128 (two costs past 1e18 written differently) and Power
+Cauldron's 35 bubbles in two settings scenarios (every material cost and atom
+count equal). Every article using the eleven drafted templates renders with its
+draft: 233 articles, 3,086 fields, 0 errors, 0 leaked braces
+(`.claude/scratch/W25/coverage.py`).
+
+**Rules found on the way (for the wiki guide):**
+- A `#replace` (ParserFunctions) is capped at 1,000 characters; a replacement
+  that inserts a GameCalculator field is `{{#invoke:String|replace|source=…|pattern=…|replace=…|plain=true}}`
+  (Lua, no cap; `plain` keeps `%` literal; a named argument is trimmed).
+- A replacement must not run over text that already holds an expanded field
+  when its mark is `]`: the field's category link ends in `]]`.
+- TemplateSandbox renders an article with one template replaced by a draft:
+  `action=parse` with `page`, `templatesandboxtitle`, `templatesandboxtext`,
+  `templatesandboxcontentmodel=wikitext`. Nothing is saved.
+- idleon.wiki answers `index.php?action=raw` with 403 and does not run a
+  user's `common.js`; a test script is loaded from the console through
+  `api.php` (revision content) and `$.globalEval`.
+- In the browser pane a page's scripts sometimes fail to load (`mw.hook`
+  missing); reload the page.
