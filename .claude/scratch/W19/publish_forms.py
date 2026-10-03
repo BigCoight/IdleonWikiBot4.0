@@ -45,7 +45,7 @@ def rev(title):
 
 def committed(path):
     import subprocess
-    return subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{path}"], capture_output=True, text=True,
+    return subprocess.run(["git", "-C", str(ROOT), "show", f"f0532c6a^:{path}"], capture_output=True, text=True,
                           encoding="utf-8").stdout
 
 

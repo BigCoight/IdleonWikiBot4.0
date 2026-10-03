@@ -172,14 +172,14 @@ function p.shopCosts(frame)
                 first = n + 1
             end
         end
-        return T.draw(frame, { name = 'costs', class = 'wikitable', caption = frame.args.caption,
+        return T.draw(frame, { name = 'costs', form = 'table', class = 'wikitable', caption = frame.args.caption,
             columns = { { id = 'number', head = 'Purchase' }, { id = 'cost', head = 'Cost' } }, rows = rows })
     end
     for n = 1, count do
         rows[#rows + 1] = { key = tostring(n), cells = { number = tostring(n), cost = written(prices[n]),
             total = written(totals[n]), average = written(totals[n], n) } }
     end
-    return T.draw(frame, { name = 'costs', class = 'wikitable', caption = frame.args.caption,
+    return T.draw(frame, { name = 'costs', form = 'table', class = 'wikitable', caption = frame.args.caption,
         columns = { { id = 'number', head = 'Purchase' }, { id = 'cost', head = 'Cost' },
             { id = 'total', head = 'Cumulative Cost' }, { id = 'average', head = 'Average Cost' } }, rows = rows })
 end

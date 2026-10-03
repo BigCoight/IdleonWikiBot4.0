@@ -122,7 +122,7 @@ function p.tiers(frame)
             if fevers then columns[#columns + 1] = { id = 'fever', head = 'Fever Unlocked' } end
             columns[#columns + 1] = { id = 'cost', head = 'Cost of LV', align = 'center' }
             columns[#columns + 1] = { id = 'total', head = 'Total Cost', align = 'center' }
-            out[#out + 1] = marks .. ' ' .. one.name .. ' ' .. marks .. '\n' .. T.draw(frame, { name = 'tiers', notes = notes,
+            out[#out + 1] = marks .. ' ' .. one.name .. ' ' .. marks .. '\n' .. T.draw(frame, { name = 'tiers', form = 'table', notes = notes,
                 columns = columns, rows = rows })
         end
     end
@@ -187,7 +187,7 @@ function p.cellLevels(frame)
             damage = '+' .. T.amount(one.damageBonus) .. '%',
         } }
     end
-    return T.draw(frame, { name = 'cellLevels', notes = notes, caption = frame.args.caption,
+    return T.draw(frame, { name = 'cellLevels', form = 'table', notes = notes, caption = frame.args.caption,
         columns = { { id = 'level', head = 'LV', align = 'center' },
             { id = 'next', head = 'EXP to Next LV', align = 'center' },
             { id = 'total', head = 'EXP from LV 0', align = 'center' },
