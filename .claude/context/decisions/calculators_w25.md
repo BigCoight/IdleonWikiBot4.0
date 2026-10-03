@@ -85,5 +85,7 @@ raw script into a blank tab with the page's rendered rows.
 666-667). The bot publishes a fill's curve
 (`{"kind", "per" | "x1", "x2", "base", ...}`); `PerLevel.text(curve, form)`
 writes it (`value`, `multi`, `up`); W25 adds the `data-` markup inside it
-and the gadget reads it. `'multi'` writes its own `x`; where the game's text
-already has `}x`, the caller drops one (W24 asked to settle the rule).
+and the gadget reads it. A multiplier fill writes no `x` (W24's rule, live
+2026-10-03): the game's own `x` after `}` completes it, and a bare cell adds
+its `x` at the call. `p.exotic`'s strip of a trailing `x` is a no-op since,
+and goes with the next `Module:Farming` edit.
