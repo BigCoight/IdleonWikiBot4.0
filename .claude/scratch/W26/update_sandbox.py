@@ -26,6 +26,12 @@ FILES = {
     "Module:Laboratory/sandbox": ("Module_Laboratory_sandbox.lua", ""),
     "Module:Skilling/sandbox": ("Module_Skilling_sandbox.lua", ""),
     "Module:Breeding/sandbox": ("Module_Breeding_sandbox.lua", ""),
+    "Module:Alchemy/sandbox": ("Module_Alchemy_sandbox.lua", ""),
+    "Module:Construction/sandbox": ("Module_Construction_sandbox.lua", ""),
+    "Module:Dungeons/sandbox": ("Module_Dungeons_sandbox.lua", ""),
+    "Module:Obols/sandbox": ("Module_Obols_sandbox.lua", ""),
+    "Module:Caverns/sandbox": ("Module_Caverns_sandbox.lua", ""),
+    "Module:GameTable/sandbox/titles.json": ("titles.json", "json"),
 }
 GO = "--go" in sys.argv
 asked = dict(one.rsplit("=", 1) for one in sys.argv[1:] if "=" in one)

@@ -83,3 +83,20 @@ became cards (23 number tables, 13 plain tables), no overflow at 375 px or
 1440 px; this supersedes W19 decision 3's number table on a desktop for
 those tables. The sheet keeps 105: the two flagged tables, 8 number
 tables, 4 boards and 91 tables.
+
+**9. Every table has a title; four more tables are cards (the maintainer,
+2026-10-03).** A table or board drawn without a caption takes a default
+title from `Module:GameTable/titles.json`, keyed `<module>|<table name>`
+(a board's id), a `*` matching any run of text for tables named per tab,
+period or colour; an article's `|caption=` stands over it. Each title is
+the article's heading over the table, reworded where that heading names
+something else or one page's range, and the game screen's name where the
+article has none (122 keys). Nine tables with no name or a shared one
+(Events box parts and uses, Alchemy quick look, Construction flags and
+tiny flags, Obols fragmenting, Caverns majiks and measurements) take a
+default caption in their own module. Rejected: a default caption in each
+subject module (60 module edits beside W24 and W25's), article `|caption=`
+edits, and titles generated from table names. Alchemy vials by level,
+Colosseum waves, Construction salts and Dungeons shop draw as cards
+(`form = 'upgrade'`), as the checklist asked. Measured over all 230
+sample tables: no error, every table titled.

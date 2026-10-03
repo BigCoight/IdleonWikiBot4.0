@@ -15,7 +15,59 @@ HERE = Path(__file__).parent
 STYLES = "src = 'Template:GameTable/styles.css'"
 SANDBOX_STYLES = "src = 'User:BigCoight/sandbox/Card Review/styles.css'"
 
+TITLES = "'Module:GameTable/titles.json'"
+SANDBOX_TITLES = "'Module:GameTable/sandbox/titles.json'"
+
 CHANGES = [
+    # Every table has a title (W26 decision 9): one a table is drawn without
+    # comes from Module:GameTable/titles.json, keyed by module and table name.
+    (
+        r"""local Notes = require('Module:Notes')
+""",
+        r"""local Notes = require('Module:Notes')
+
+-- Default titles: "<module>|<table name>" (a board's id) to the title a table
+-- drawn without a caption takes; a `*` in a key matches any run of text
+-- ("Arcade|bucket*"). An article's |caption= stands over it.
+local TITLES = 'Module:GameTable/titles.json'
+
+local function defaultTitle(frame, name)
+    local ok, titles = pcall(mw.loadJsonData, TITLES)
+    if not ok or not titles or not frame then return nil end
+    local key = (frame:getTitle() or ''):gsub('^Module:', '') .. '|' .. tostring(name or '')
+    if titles[key] then return titles[key] end
+    for pattern, title in pairs(titles) do
+        if pattern:find('*', 1, true) then
+            local lua = '^' .. pattern:gsub('[%^%$%(%)%%%.%[%]%+%-%?]', '%%%0'):gsub('%*', '.*') .. '$'
+            if key:match(lua) then return title end
+        end
+    end
+    return nil
+end
+""",
+    ),
+    (
+        r"""function p.draw(frame, spec)
+    local role, title, filled = roles(spec)
+""",
+        r"""function p.draw(frame, spec)
+    if not spec.caption or spec.caption == '' then spec.caption = defaultTitle(frame, spec.name) end
+    local role, title, filled = roles(spec)
+""",
+    ),
+    (
+        r"""    return frame:preprocess(frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        '\n' .. table.concat(board, '\n') .. '\n' .. table.concat(key, '\n'))""",
+        r"""    local caption = (spec.caption and spec.caption ~= '') and spec.caption or defaultTitle(frame, spec.id)
+    return frame:preprocess(frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        (caption and ('\n<div class="gt-caption">' .. caption .. '</div>') or '') ..
+        '\n' .. table.concat(board, '\n') .. '\n' .. table.concat(key, '\n'))""",
+    ),
+    (
+        r"""---   id        the board's anchor, unique on the page; key lines are id-1, id-2..""",
+        r"""---   id        the board's anchor, unique on the page; key lines are id-1, id-2..
+---   caption   the board's title (else Module:GameTable/titles.json's, keyed by id)""",
+    ),
     # A row that leads with a name reads as a card (W26 decision 8): name,
     # small fields, text, costs at the foot. A table of levels or steps (a
     # row opening with a number) stays a table, as does one whose raw rows
@@ -182,7 +234,7 @@ if __name__ == "__main__":
     live = Wiki(DEFAULT_API).read("Module:GameTable")
     (HERE / "live_Module_GameTable.lua").write_text(live, encoding="utf-8", newline="\n")
     draft = apply(live)
-    assert draft.count(STYLES) == 2
-    (HERE / "Module_GameTable_sandbox.lua").write_text(draft.replace(STYLES, SANDBOX_STYLES), encoding="utf-8",
-                                                       newline="\n")
+    assert draft.count(STYLES) == 2 and draft.count(TITLES) == 1
+    sandbox = draft.replace(STYLES, SANDBOX_STYLES).replace(TITLES, SANDBOX_TITLES)
+    (HERE / "Module_GameTable_sandbox.lua").write_text(sandbox, encoding="utf-8", newline="\n")
     print("Module:GameTable draft written")

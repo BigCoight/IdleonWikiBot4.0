@@ -10,6 +10,7 @@ pages named with --page) with action=parse, and reports, per card:
   empty        an empty line or field: an empty paragraph, two line breaks in a
                row, a chip with no value or only a dash
   wide         a table of three columns or fewer drawn at full width
+  untitled     a table or board drawn with no title (no caption)
   nameless     an upgrade card whose name is a picture alone, while a field
                holds the row's name (set the picture column's role = 'image')
 
@@ -114,6 +115,24 @@ def cards(page: str) -> list[tuple[str, str]]:
     return out
 
 
+def untitled(page: str) -> list[str]:
+    """Each bot table or board drawn without a title; a table inside a card is not one."""
+    found = []
+    inner = " ".join(elements(page, "div", "gt-item"))
+    for block in elements(page, "div", "gt-up"):
+        if 'class="gt-caption"' not in block[:600]:
+            found.append("cards: " + text(block)[:40])
+    for table in elements(page, "table", "gt-table"):
+        if table in inner:
+            continue
+        if not re.search(r"<caption[^>]*>.*?\S.*?</caption>", table[:2000], re.S):
+            found.append("table: " + text(table)[:40])
+    for at in re.finditer(r'<div class="gt-cards(?: gt-cards-compact)?" id="([^"]*)"', page):
+        if 'class="gt-caption"' not in page[max(0, at.start() - 400):at.start()]:
+            found.append("board: " + at.group(1))
+    return found
+
+
 def wide_tables(page: str) -> list[str]:
     found = []
     for table in elements(page, "table", "gt-table"):
@@ -168,8 +187,10 @@ def main() -> int:
                 found[kind].append((title, f"{form}: {name_of(card)}", detail))
         for caption in wide_tables(page):
             found["wide"].append((title, "table", caption))
+        for what in untitled(page):
+            found["untitled"].append((title, "title", what))
     print("cards:", dict(counted))
-    for kind in ("quantity", "placeholder", "empty", "wide", "nameless"):
+    for kind in ("quantity", "placeholder", "empty", "wide", "nameless", "untitled"):
         hits = found.get(kind, [])
         print(f"\n{kind}: {len(hits)}")
         by_page = collections.Counter(page for page, _, _ in hits)

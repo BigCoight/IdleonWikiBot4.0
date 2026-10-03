@@ -95,6 +95,109 @@ CHANGES = {
 }
 
 
+# W26 decision 9: tables the maintainer asked to see as cards, and default
+# titles for tables Module:GameTable/titles.json cannot key (no name, or a
+# name shared by several tables).
+CHANGES.setdefault("Events", []).extend([
+    (
+        """        out[#out + 1] = T.draw(frame, {
+            columns = { { id = 'opened', head = 'Opened' }, { id = 'chance', head = 'Chance on that one' } },""",
+        """        out[#out + 1] = T.draw(frame, { caption = 'Rare Drop Chance by Box Opened',
+            columns = { { id = 'opened', head = 'Opened' }, { id = 'chance', head = 'Chance on that one' } },""",
+    ),
+    (
+        """            caption = frame.args.caption,
+            columns = { { id = 'monster', head = 'Spawns' }, { id = 'chance', head = 'Chance' } },""",
+        """            caption = frame.args.caption or 'Spawned Monsters',
+            columns = { { id = 'monster', head = 'Spawns' }, { id = 'chance', head = 'Chance' } },""",
+    ),
+    (
+        """            caption = frame.args.caption,
+            columns = { { id = 'count', head = 'Monsters' }, { id = 'chance', head = 'Chance' } },""",
+        """            caption = frame.args.caption or 'Monsters Spawned',
+            columns = { { id = 'count', head = 'Monsters' }, { id = 'chance', head = 'Chance' } },""",
+    ),
+    (
+        """            class = frame.args.class or 'wikitable',
+            caption = frame.args.caption,
+        """,
+        """            class = frame.args.class or 'wikitable',
+            caption = frame.args.caption or 'Box Drops',
+        """,
+    ),
+    (
+        """        caption = frame.args.caption,
+        columns = { { id = 'item', head = 'Outcome' }, { id = 'chance', head = 'Chance' },""",
+        """        caption = frame.args.caption or 'Outcomes',
+        columns = { { id = 'item', head = 'Outcome' }, { id = 'chance', head = 'Chance' },""",
+    ),
+])
+CHANGES["Alchemy"] = [
+    (
+        "    return T.draw(frame, { name = 'vialLevels', notes = reader(), caption = frame.args.caption,",
+        "    return T.draw(frame, { name = 'vialLevels', notes = reader(), caption = frame.args.caption, form = 'upgrade',",
+    ),
+    (
+        r"    return '==Quick Look==\n' .. T.draw(frame, { form = 'table',",
+        r"    return '==Quick Look==\n' .. T.draw(frame, { form = 'table', caption = frame.args.caption or 'Quick Look',",
+    ),
+]
+CHANGES.setdefault("Colosseum", []).append((
+    "    return T.draw(frame, { name = 'enemies', notes = notes, form = 'table', caption = caption,",
+    "    return T.draw(frame, { name = 'enemies', notes = notes, form = 'upgrade', caption = caption,",
+))
+CHANGES["Construction"] = [
+    (
+        """    return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
+end
+
+function p.tinyFlags(frame)""",
+        """    return T.draw(frame, { style = 'text-align:center;', head = false, caption = frame.args.caption or 'Flags',
+        columns = columns, rows = rows })
+end
+
+function p.tinyFlags(frame)""",
+    ),
+    (
+        """    return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
+end
+""",
+        """    return T.draw(frame, { style = 'text-align:center;', head = false, caption = frame.args.caption or 'Tiny Flags',
+        columns = columns, rows = rows })
+end
+""",
+    ),
+    (
+        "    return T.draw(frame, { name = 'salts', form = 'table', class = 'wikitable sortable mw-collapsible', style = 'clear:left; width:100%;',",
+        "    return T.draw(frame, { name = 'salts', form = 'upgrade', class = 'wikitable sortable mw-collapsible', style = 'clear:left; width:100%;',",
+    ),
+]
+CHANGES["Dungeons"] = [
+    (
+        "    return T.draw(frame, { name = group, notes = reader(), form = 'table', rows = rows, columns = columns })",
+        "    return T.draw(frame, { name = group, notes = reader(), form = 'upgrade', rows = rows, columns = columns })",
+    ),
+]
+CHANGES["Obols"] = [
+    (
+        "    return T.draw(frame, { rows = rows, columns = { { id = 'tier', head = 'Tier' },",
+        "    return T.draw(frame, { caption = frame.args.caption or 'Obol Fragmenting', rows = rows, columns = { { id = 'tier', head = 'Tier' },",
+    ),
+]
+CHANGES["Caverns"] = [
+    (
+        "    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Max Level' }, rows)",
+        "    return drawn(frame, classOf(frame), frame.args.caption or 'Hole Majik', { 'Name', 'Bonus', 'Max Level' }, rows)",
+    ),
+    (
+        """    return drawn(frame, classOf(frame), frame.args.caption,
+        { 'Level', 'Image', 'Bonus', 'Multi Stat', 'Cost' }, rows)""",
+        """    return drawn(frame, classOf(frame), frame.args.caption or 'Measurements',
+        { 'Level', 'Image', 'Bonus', 'Multi Stat', 'Cost' }, rows)""",
+    ),
+]
+
+
 def apply(module: str, text: str) -> str:
     for old, new in CHANGES[module]:
         count = text.count(old)
