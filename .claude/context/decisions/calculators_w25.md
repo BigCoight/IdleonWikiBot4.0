@@ -94,8 +94,16 @@ and goes with the next `Module:Farming` edit.
 bot wrote the build to `User:BigCoight/Calculator.js` (100296, identical to
 `wiki/MediaWiki_Gadget-Calculator.js`) and the fixture page
 `User:BigCoight/sandbox/W25 Calculator` (100297). The maintainer unticks
-Calculator in Special:Preferences and loads the user JS from their own
-`common.js`, so the old and new scripts never run on one page. The built file
+Calculator in Special:Preferences (and saves) and loads the user JS from their
+own `common.js`, so the old and new scripts never run on one page. **idleon.wiki
+refuses `index.php?action=raw` with 403** (an HTML page, which a browser will
+not run as a script), so a user JS page is loaded through `api.php`'s
+revision content and `$.globalEval`. Measured on the live sandbox, logged out,
+with the hook fired by hand (the browser pane never fires
+`wikipage.content`): Wand Drops 1500 shows `7.5 K%` (hover `5 per level =
+7,500`), Gallery 10 `+30%`, Sproutluck I 1000 `3.5x`, Datadigging 1000 `+3`,
+the two Tesseract copies 50% and 500%, and an emptied box restores the
+notation. The built file
 comes from `.claude/scratch/W25/build_gadget.py`: mediawiki.org's revision
 8138392 plus five exact replacements, each asserted to match once.
 
