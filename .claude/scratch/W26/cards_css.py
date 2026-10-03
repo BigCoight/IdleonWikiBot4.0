@@ -21,6 +21,58 @@ FRAME = """	border: 1px solid var(--accent-1);
 	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);"""
 
 CHANGES = [
+    # A card's big fields (a cost, a material) at its foot: label beside
+    # value, under a rule, at the bottom of the card so they line up across
+    # a row (W26 decision 6).
+    (
+        """.gt-chip img {
+	display: block;
+	height: 1.4em;
+	width: auto;
+}""",
+        """.gt-chip img {
+	display: block;
+	height: 1.4em;
+	width: auto;
+}
+
+.gt-costs {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: auto;
+	padding-top: 6px;
+	border-top: 1px solid rgba(128, 128, 128, 0.35);
+	font-size: 0.9em;
+}
+
+.gt-body {
+	padding-bottom: 6px;
+}
+
+.gt-cost {
+	display: grid;
+	grid-template-columns: minmax(5.5em, max-content) minmax(0, 1fr);
+	gap: 2px 10px;
+	align-items: baseline;
+}
+
+.gt-cost .gt-label {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.gt-cost .gt-value {
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.gt-cost .gt-value img {
+	vertical-align: middle;
+	max-height: 1.6em;
+	width: auto;
+}""",
+    ),
     # A chip's value keeps its line breaks (a list of costs): a block of
     # inline pieces, each piece a picture-and-number pair.
     (

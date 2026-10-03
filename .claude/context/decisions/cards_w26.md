@@ -50,3 +50,16 @@ stay tables on a desktop (W19 decision 3); the frame goes on their phone
 cards, on every upgrade card and on board cards, a board card's own colour
 winning. The Main Page's picture square also frames an item picture drawn
 inside the name (`{{ItemDisplay}}`).
+
+**6. Small fields at the top, big fields at the foot (the maintainer,
+2026-10-03, from the review checklist).** A field that names a cost or a
+material is big: its head says cost, price, currency, item, liquid,
+material, ingredient, recipe or requirement, or its value holds a line
+break, an item (`{{ItemDisplay}}`, `{{Icons|...|text=}}`) or a picture with
+a name. Big fields sit at the card's foot under a rule, label beside value,
+pushed to the bottom so they line up across a row; small fields (a number,
+a level, a word) stay as chips under the name. A column's `chip = 'big'` or
+`'small'` overrides the rule. Checked against the ten cards the maintainer
+marked: Alchemy shop, Alchemy vials, Breeding upgrades, Caverns cove and
+fountain to the foot; Atom Collider, Beanstalk, Breeding genetics, Button,
+Caverns amplifiers at the top.

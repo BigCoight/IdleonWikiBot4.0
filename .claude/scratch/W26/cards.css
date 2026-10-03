@@ -341,6 +341,43 @@
 	width: auto;
 }
 
+.gt-costs {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: auto;
+	padding-top: 6px;
+	border-top: 1px solid rgba(128, 128, 128, 0.35);
+	font-size: 0.9em;
+}
+
+.gt-body {
+	padding-bottom: 6px;
+}
+
+.gt-cost {
+	display: grid;
+	grid-template-columns: minmax(5.5em, max-content) minmax(0, 1fr);
+	gap: 2px 10px;
+	align-items: baseline;
+}
+
+.gt-cost .gt-label {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.gt-cost .gt-value {
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.gt-cost .gt-value img {
+	vertical-align: middle;
+	max-height: 1.6em;
+	width: auto;
+}
+
 @media screen and (max-width: 850px) {
 	/* A table's caption wraps and stays in view while the table scrolls, so
 	   its [Collapse] is on the screen. */
