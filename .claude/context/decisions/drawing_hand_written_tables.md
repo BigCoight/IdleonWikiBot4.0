@@ -270,3 +270,25 @@ its portal's kills. The maintainer's answers:
   shown as 0.
 - **Every target an area holds is listed**, read from the game rather than one
   AFK target per map.
+
+## Item pages with hand-typed drop rows
+
+The 13 item pages whose drop rows W16 replaces also carry a hand-written
+infobox (`{{Fishingaccessory}}`, `{{InfoItem}}`). The maintainer's answer: they
+move to the generated item blocks within W16.
+
+- **Each page becomes what `wiki-item-migrate` builds**: `{{ItemInfobox}}`,
+  the hub pages' written sources as `{{ItemWrittenSourceStore}}`, then
+  `{{ItemSources}}`, `{{ItemRecipe}}`, `{{ItemSections}}` and `{{ItemUsedIn}}`.
+  The generated infobox gives the fishing stats the old box typed.
+- **Gem Envelope is built by hand**, because the command refuses it: its gem
+  table is read as the infobox's notes and again as residue, so a second build
+  differs. The page keeps its line "can drop:" over
+  `{{#invoke:Events|uses|edition=iOS Release 2022|item=Gem Envelope}}` in place
+  of the typed table.
+
+## Seashell ranks
+
+The Gaming screen shows the stored rank plus one (`"Rank_" + (rank + 1)`), so
+the table labels each row by that number. The picture is chosen on the stored
+rank, and the last picture covers Ranks 40 and up. The table runs to Rank 45.
