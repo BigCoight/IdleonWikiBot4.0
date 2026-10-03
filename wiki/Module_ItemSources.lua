@@ -93,11 +93,11 @@ end
 
 --- When a time-limited source ran, and whether it still gives the item.
 --
--- `When` is the event editions, or the Limited Specials periods by the day each
+-- `RanIn` is the event editions, or the Limited Specials periods by the day each
 -- started; `Gone` is set where the current build no longer gives the item that
 -- way.
 local function timely(one)
-    local when = one.When or ''
+    local when = one.RanIn or ''
     local gone = (one.Gone or '') == '1'
     if when == '' and not gone then return '' end
     local said = when
@@ -355,7 +355,7 @@ function p.bulk(wanted)
 
     local read, hand = {}, {}
     for _, row in ipairs(mw.ext.cargo.query('ItemSourceData',
-        'Item,Kind,Reference,SourceName,Page,Chance,Quantity,When,Gone',
+        'Item,Kind,Reference,SourceName,Page,Chance,Quantity,RanIn,Gone',
         { where = 'Item IN (' .. table.concat(internals, ',') .. ')',
           orderBy = 'Item,Ordering', limit = '5000' })) do
         read[row.Item] = read[row.Item] or {}
@@ -499,7 +499,7 @@ function p.render(frame)
     if problem then return problem end
     local rows = mw.ext.cargo.query(
         'ItemSourceData',
-        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls,WaitsOn,When,Gone',
+        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls,WaitsOn,RanIn,Gone',
         {
             where = 'Item="' .. one.InternalName .. '"',
             orderBy = 'Ordering',
@@ -533,7 +533,7 @@ function p.render(frame)
                 SharedTable = row.SharedTable,
                 Rolls = row.Rolls,
                 WaitsOn = row.WaitsOn,
-                When = row.When,
+                RanIn = row.RanIn,
                 Gone = row.Gone,
                 Chance = measured(mine.Chance) ~= '' and mine.Chance or row.Chance,
                 Quantity = (mine.Quantity or '') ~= '' and mine.Quantity
