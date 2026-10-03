@@ -67,13 +67,14 @@ local REQUIREMENT_KEYS = 'abcdefghijklmnopqrstuvwyz'
 function p.trophies(frame)
     local trophies = data.trophies
     if not trophies then return '' end
-    local heads, cells = {}, {}
+    -- One row: each difficulty a column.
+    local columns, cells = {}, {}
     for at, amount in ipairs(trophies.perDifficulty) do
-        heads[#heads + 1] = ({ '1st', '2nd', '3rd' })[at] or (at .. 'th')
-        cells[#cells + 1] = T.amount(amount)
+        columns[#columns + 1] = { id = 'd' .. at, head = ({ '1st', '2nd', '3rd' })[at] or (at .. 'th') }
+        cells['d' .. at] = T.amount(amount)
     end
-    local out = "{|class='wikitable' style='text-align:center'\n!" .. table.concat(heads, '!!') ..
-        '\n|-\n|' .. table.concat(cells, '||') .. '\n|}'
+    local out = T.draw(frame, { name = 'trophies', form = 'table', title = false, style = 'text-align:center',
+        rows = { { key = 1, cells = cells } }, columns = columns })
     local clouds = {}
     for _, one in ipairs(trophies.clouds) do clouds[#clouds + 1] = "''" .. one.challenge .. "''" end
     if #clouds > 0 then

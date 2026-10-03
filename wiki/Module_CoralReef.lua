@@ -121,19 +121,19 @@ function p.dancing(frame)
 end
 
 -- A coral's levels and what each unlocks, folded into its Bonus cell.
-local function levelList(one)
-    local lines = { "{|class='wikitable mw-collapsible mw-collapsed'" }
+-- A table inside a coral's bonus: a table at every width, never cards in a card.
+local function levelList(frame, one)
     local pillar = one.levels[1] and one.levels[1].upgrade ~= nil
-    lines[#lines + 1] = '!Level||' .. (pillar and 'Upgrade Unlocked' or 'Upgrade')
+    local rows = {}
     for _, level in ipairs(one.levels) do
         local cell = pillar
             and ('[[File:' .. level.upgrade .. '.png|link=]] [[Sneaking|' .. level.upgrade .. ']]')
             or T.text(level.bonus)
-        lines[#lines + 1] = '|-'
-        lines[#lines + 1] = '|' .. level.level .. '||' .. cell
+        rows[#rows + 1] = { key = level.level, cells = { level = level.level, upgrade = cell } }
     end
-    lines[#lines + 1] = '|}'
-    return table.concat(lines, '\n')
+    return T.draw(frame, { name = 'levels', form = 'table', title = false,
+        class = 'wikitable mw-collapsible mw-collapsed', rows = rows, columns = {
+            { id = 'level', head = 'Level' }, { id = 'upgrade', head = pillar and 'Upgrade Unlocked' or 'Upgrade' } } })
 end
 
 -- The {{calculator}} pair: a level, and that level's cost. A level costs
@@ -156,7 +156,7 @@ function p.corals(frame)
         local fill = {}
         for mark, per in pairs(one.perLevel) do fill[mark] = T.perLevel(per) end
         local bonus = T.text(one.text, fill)
-        if one.levels then bonus = bonus .. '<br/>\n' .. levelList(one) .. '\n' end
+        if one.levels then bonus = bonus .. '<br/>\n' .. levelList(frame, one) .. '\n' end
         rows[#rows + 1] = { key = key, cells = {
             coral = (CORAL_FILES[one.index] and ('[[File:' .. CORAL_FILES[one.index] .. '|link=|40px]] ') or '') .. name,
             bonus = bonus, max = figure(one.maxLevel), cost = figure(one.costBase),
