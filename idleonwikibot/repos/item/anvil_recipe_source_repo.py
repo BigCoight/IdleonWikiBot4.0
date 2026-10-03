@@ -6,7 +6,11 @@ from collections import defaultdict
 
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
-from idleonwikibot.models.item.anvil_recipe_source import AnvilRecipeSources, RecipeSource, RecipeSourceKind
+from idleonwikibot.models.item.anvil_recipe_source import (
+    AnvilRecipeSources,
+    RecipeSource,
+    RecipeSourceKind,
+)
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
