@@ -7,6 +7,7 @@
 -- p.ranks  every Dungeon rank's icon, ten to a row
 
 local data = mw.loadJsonData('Module:Dungeons/data.json')
+local T = require('Module:GameTable')
 
 local p = {}
 
@@ -24,19 +25,19 @@ function p.ranks(frame)
         icons[one.rank] = SAME[one.icon] or one.icon
         most = math.max(most, one.rank)
     end
-    local out = { "{| class='wikitable'", '! + !! 0 !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9' }
+    local columns = { { id = 'tens', head = '+' } }
+    for units = 0, 9 do columns[#columns + 1] = { id = 'u' .. units, head = tostring(units) } end
+    local rows = {}
     for tens = 0, most, 10 do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '!' .. tostring(tens)
-        local cells = {}
+        local cells = { tens = "'''" .. tostring(tens) .. "'''" }
         for units = 0, 9 do
             local icon = icons[tens + units]
-            cells[#cells + 1] = icon and ('{{Icons|' .. icon .. '|20}}') or ' '
+            cells['u' .. units] = icon and ('{{Icons|' .. icon .. '|20}}') or ''
         end
-        out[#out + 1] = '|' .. table.concat(cells, '||')
+        rows[#rows + 1] = { key = tens, cells = cells }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    -- A grid read by its row and column headings: it stays a table.
+    return T.draw(frame, { name = 'ranks', form = 'table', columns = columns, rows = rows })
 end
 
 return p
