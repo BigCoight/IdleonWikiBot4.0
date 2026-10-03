@@ -80,6 +80,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **Fills with the maintainer's go**: a bot module's change reaches every
      page that uses it; render each before and after. Hand-written pages are
      one-off edits.
+   - **W24, W25 and W26 run at the same time.** Build every live edit on the
+     current page with its revision guard; merge `main` before touching a
+     module another of them has changed. W25 holds its `Module:GameTable`
+     changes until W26 merges.
    - **The check stays**: `bonus_sweep.py` fails on a raw game marker or an
      `X` the bot could fill, and is re-run at the end.
    - A behaviour the guide does not cover: state it in the report as a rule,
