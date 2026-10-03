@@ -197,6 +197,21 @@
 	border-bottom: 0;
 }
 
+/* A card with no text: its fields beside the name, centred, in a grid of
+   columns that line up from row to row. */
+@media screen and (min-width: 851px) {
+	.gt-item.gt-bare {
+		grid-template-areas: "head chips";
+		align-items: center;
+	}
+
+	.gt-bare .gt-chips {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
+		gap: 2px 14px;
+	}
+}
+
 /* A list with no name column: the first column as wide as its picture. */
 .gt-up-untitled .gt-item {
 	grid-template-columns: max-content 1fr;

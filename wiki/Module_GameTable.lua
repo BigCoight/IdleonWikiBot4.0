@@ -446,7 +446,8 @@ local function drawUpgrades(frame, spec, role, title, filled)
                 text = '<div class="gt-body">' .. (body ~= '' and ('\n' .. body .. '\n') or '') ..
                     table.concat(more, '') .. '</div>'
             end
-            out[#out + 1] = '<div class="gt-item"' .. line .. '>' ..
+            -- A card with no text (gt-bare) is its fields alone, laid out as a grid.
+            out[#out + 1] = '<div class="gt-item' .. (text == '' and ' gt-bare' or '') .. '"' .. line .. '>' ..
                 (head ~= '' and ('<div class="gt-head">' .. head .. '</div>') or '') ..
                 '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text .. '</div>'
         end
