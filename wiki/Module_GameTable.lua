@@ -277,7 +277,7 @@ end
 -- cell carrying its column's name, shown as a card on a narrow screen).
 local function drawTable(frame, spec, role, title, filled, cards)
     local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') .. '"' ..
-        (spec.style and (' style="' .. spec.style .. '"') or '') }
+        (spec.style and (' style="' .. spec.style .. '"') or '') .. (spec.attrs and (' ' .. spec.attrs) or '') }
     -- A caption does not wrap (the site's caption.nowrap): a collapsed table hides
     -- what overflows it, and a wrapped caption pushes its [Expand] below the fold.
     if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ class="nowrap" | ' .. spec.caption end
@@ -453,6 +453,8 @@ end
 --- `spec` holds:
 ---   caption, class      the table's caption and class
 ---   style               the table's style (text-align:center)
+---   attrs               further attributes on the table's tag, as written
+---                       (`data-sortable-options="Purchasable"` for the sortable gadget)
 ---   form                the form the subject chooses: table, upgrade or numbers;
 ---                       an article's `|style=` overrides it, and without either
 ---                       the content chooses (see formOf)
