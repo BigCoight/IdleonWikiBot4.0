@@ -25,6 +25,7 @@
 -- Where the game places a monster on no map, EnemyData holds the wiki's answer;
 -- an EnemyNote on the monster's article (the EnemyNotes table) overrides it.
 
+local T = require('Module:GameTable')
 local p = {}
 
 local WORLD_NUMBER = {
@@ -309,7 +310,7 @@ local function nav(one)
 end
 
 --- The Master Classes table: what a kill gives each class, from the class rows.
-local function masterClasses(rows)
+local function masterClasses(frame, rows)
     local byClass = {}
     for _, row in ipairs(rows) do
         if row.Kind == 'Class' then
@@ -317,28 +318,30 @@ local function masterClasses(rows)
             table.insert(byClass[row.Class], row)
         end
     end
-    local out = {}
+    local drawn = {}
     for _, class in ipairs(CLASSES) do
         local list = byClass[class.name]
         if list then
             local bar = string.format('border-left: 4px solid rgb(%s);', class.colour)
-            out[#out + 1] = string.format('<tr><th colspan="4" style="%s background: rgba(%s, 0.35); text-align: left;">'
-                .. '[[File:%s_Class_Icon.png|28x28px|link=%s]] %s <small>(in [[%s|%s]])</small></th></tr>',
-                bar, class.colour, (class.name:gsub(' ', '_')), class.link, class.name, class.link, class.form)
+            drawn[#drawn + 1] = { raw = string.format('|- class="gt-group"\n! colspan="4" style="%s background: rgba(%s, 0.35); '
+                .. 'text-align: left;" | [[File:%s_Class_Icon.png|28x28px|link=%s]] %s <small>(in [[%s|%s]])</small>',
+                bar, class.colour, (class.name:gsub(' ', '_')), class.link, class.name, class.link, class.form) }
             for _, row in ipairs(list) do
                 local quantity = row.Quantity and amount(row.Quantity) or '1'
                 if row.Most then quantity = quantity .. ' ×1–' .. row.Most end
-                out[#out + 1] = string.format('<tr style="background: rgba(%s, 0.12);">'
-                    .. '<td style="%s text-align: center; width: 44px;">[[File:%s.png|%s|link=%s]]</td>'
-                    .. '<td>[[%s]]</td><td style="text-align: center;">%s</td><td>%s</td></tr>',
-                    class.colour, bar, row.Name, ICON, row.Name, row.Name, quantity, chance(row.Chance))
+                drawn[#drawn + 1] = { key = class.name .. ' ' .. row.Name,
+                    line = string.format(' style="background: rgba(%s, 0.12);"', class.colour),
+                    attrs = { icon = string.format('style="%s text-align: center; width: 44px;"', bar) },
+                    cells = { icon = string.format('[[File:%s.png|%s|link=%s]]', row.Name, ICON, row.Name),
+                        item = '[[' .. row.Name .. ']]', amount = quantity, chance = chance(row.Chance) } }
             end
         end
     end
-    if #out == 0 then return '' end
-    return '<table class="wikitable mw-collapsible mw-collapsed" style="min-width: 60%;">'
-        .. "<caption>Master Classes' Related Info</caption>"
-        .. '<tr><th>Icon</th><th>Item</th><th>Amount</th><th>Chance</th></tr>' .. table.concat(out) .. '</table>'
+    if #drawn == 0 then return '' end
+    return T.draw(frame, { name = 'classes', class = 'wikitable mw-collapsible mw-collapsed', style = 'min-width: 60%;',
+        caption = "Master Classes' Related Info", rows = drawn, columns = { { id = 'icon', head = 'Icon' },
+            { id = 'item', head = 'Item' }, { id = 'amount', head = 'Amount', align = 'center' },
+            { id = 'chance', head = 'Chance' } } })
 end
 
 function p.infobox(frame)
@@ -396,7 +399,7 @@ function p.infobox(frame)
     end
     out[#out + 1] = data_row('Also found', one.AlsoFound)
     out[#out + 1] = '</infobox>'
-    local after = { nav(one), masterClasses(dropsOf(one.Id, 'Enemy')) }
+    local after = { nav(one), masterClasses(frame, dropsOf(one.Id, 'Enemy')) }
     after[#after + 1] = '{{#seo:|image=' .. page .. ' Idle.gif|description=Attack: '
         .. (one.Attack or '') .. '&#10;Health: ' .. (one.Health or '') .. '&#10;World: ' .. (one.World or '') .. '}}'
     if onArticle() then
@@ -445,14 +448,17 @@ local function cells(drop)
     return icon(drop.Name .. '.png', drop.Name), tooltip(drop.Name), amount(drop.Quantity)
 end
 
+-- A shared table's heading inside the drops: its rolls and its chance.
 local function separator(drop, effective)
     local mega = mw.ustring.sub(drop.SubTable, 1, #MEGA_PREFIX) == MEGA_PREFIX
     local arrow = mega and 'Magenta' or 'Blue'
     local label = mega and 'Mega Rare Drops' or 'Rare Drops'
-    return string.format('<tr><td colspan="4" class="drop-separator" style="text-align:center;">'
-        .. '[[File:Arrow Down %s.png|link=]][[File:%s.png|link=%s]][[File:Arrow Down %s.png|link=]]<br/>'
-        .. '{{Tooltip|text=[[File:Dungeon Loot Dice.png|18px|link=]]x%s:|Rolls x times}} %s - [[%s]]</td></tr>',
-        arrow, label, drop.SubTable, arrow, drop.Rolls or '1', chance(positional(effective)), drop.SubTable)
+    local inside = string.format('[[File:Arrow Down %s.png|link=]][[File:%s.png|link=%s]]'
+        .. '[[File:Arrow Down %s.png|link=]]<br/>{{Tooltip|text=[[File:Dungeon Loot Dice.png|18px|link=]]x%s:|'
+        .. 'Rolls x times}} %s - [[%s]]', arrow, label, drop.SubTable, arrow, drop.Rolls or '1',
+        chance(positional(effective)), drop.SubTable)
+    return { raw = '|- class="gt-group"\n| colspan="4" class="drop-separator" style="text-align:center;" | ' .. inside,
+        html = '<tr><td colspan="4" class="drop-separator" style="text-align:center;">' .. inside .. '</td></tr>' }
 end
 
 local function mainDrops(frame, name, source, rate, quantity, recipe)
@@ -474,8 +480,8 @@ local function rows(frame, list, times, out, depth, page, storing)
                 end
             else
                 local icon, name, quantity = cells(drop)
-                out[#out + 1] = string.format('<tr><td>%s</td><td>%s%s</td><td style="text-align:center;">%s</td>'
-                    .. '<td>%s</td></tr>', icon, name, gate(drop), quantity, chance(positional(effective)))
+                out[#out + 1] = { key = drop.Name or drop.Kind, cells = { icon = icon, item = name .. gate(drop),
+                    quantity = quantity, chance = chance(positional(effective)) } }
                 if storing then
                     mainDrops(frame, drop.Kind == 'Coin' and 'Coin' or drop.Name, page, drop.Chance, drop.Quantity,
                         drop.Kind == 'Recipe')
@@ -485,19 +491,24 @@ local function rows(frame, list, times, out, depth, page, storing)
     end
 end
 
+local DROP_COLUMNS = { { id = 'icon', head = 'Icon', align = 'center' }, { id = 'item', head = 'Item' },
+    { id = 'quantity', head = 'Quantity', align = 'center' }, { id = 'chance', head = 'Chance' } }
+
+-- A droptable: its rows, with each shared table's rows under its heading.
+local function dropTable(frame, caption, drawn)
+    local out = T.draw(frame, { name = 'drops', class = 'wikitable mw-collapsible CenterColumn1Image',
+        style = 'min-width:60%', caption = caption, rows = drawn, columns = DROP_COLUMNS })
+    if onArticle() then out = out .. '\n[[Category:Droptables]]' end
+    return out
+end
+
 function p.drops(frame)
     local args = arguments(frame)
     -- A shared table's own page: its rows, as a monster rolling it once would see them.
     if given(args.table) then
-        local out = {
-            '<table class="wikitable mw-collapsible CenterColumn1Image" style="min-width:60%">',
-            '<caption class="nowrap">Droptable for ' .. args.table .. '</caption>',
-            '<tr><th>Icon</th><th>Item</th><th>Quantity</th><th>Chance</th></tr>',
-        }
-        rows(frame, dropsOf(args.table, 'Table'), 1, out, 0, args.table, false)
-        out[#out + 1] = '</table>'
-        if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
-        return frame:preprocess(table.concat(out, '\n'))
+        local drawn = {}
+        rows(frame, dropsOf(args.table, 'Table'), 1, drawn, 0, args.table, false)
+        return dropTable(frame, 'Droptable for ' .. args.table, drawn)
     end
     local title = given(args.enemy) or mw.title.getCurrentTitle().text
     local one = given(args.id) and enemyById(args.id) or (not given(args.id) and enemy(title))
@@ -511,15 +522,9 @@ function p.drops(frame)
     local rolled = tonumber(args.rolls)
     local caption = 'Droptable for ' .. name
     if rolled and rolled > 1 then caption = caption .. ' (rolled ' .. rolled .. ' times per kill)' end
-    local out = {
-        '<table class="wikitable mw-collapsible CenterColumn1Image" style="min-width:60%">',
-        '<caption class="nowrap">' .. caption .. '</caption>',
-        '<tr><th>Icon</th><th>Item</th><th>Quantity</th><th>Chance</th></tr>',
-    }
-    rows(frame, dropsOf(one.Id, 'Enemy'), 1, out, 0, name, true)
-    out[#out + 1] = '</table>'
-    if onArticle() then out[#out + 1] = '[[Category:Droptables]]' end
-    return frame:preprocess(table.concat(out, '\n'))
+    local drawn = {}
+    rows(frame, dropsOf(one.Id, 'Enemy'), 1, drawn, 0, name, true)
+    return dropTable(frame, caption, drawn)
 end
 
 --- Everything that rolls a shared table: each monster, at its chance and rolls,
@@ -547,35 +552,39 @@ end
 function p.sources(frame)
     local args = arguments(frame)
     local name = given(args.table) or mw.title.getCurrentTitle().text
-    local out = { '<table class="wikitable sortable mw-collapsible" style="float:right; margin-left:1em;">',
-        '<caption>Sources Using This Table</caption>',
-        '<tr><th>Source</th><th>Rolls</th><th>Chance</th></tr>' }
-    local count = 0
+    local drawn = {}
     for _, row in ipairs(rollers(name)) do
-        count = count + 1
-        out[#out + 1] = string.format('<tr><td>%s</td><td style="text-align:center;">×%s</td><td>%s</td></tr>',
-            sourceName(row), row.Rolls or '1', chance(row.Chance))
+        drawn[#drawn + 1] = { key = row.Source, cells = { source = sourceName(row), rolls = '×' .. (row.Rolls or '1'),
+            chance = chance(row.Chance) } }
         if row.SourceKind == 'Table' then
             for _, inner in ipairs(rollers(row.Source)) do
                 if inner.SourceKind ~= 'Table' then
-                    out[#out + 1] = string.format('<tr><td>&nbsp;&nbsp;↳ %s</td><td style="text-align:center;">×%s</td>'
-                        .. '<td>%s</td></tr>', sourceName(inner), inner.Rolls or '1',
-                        chance(positional(tonumber(inner.Chance) * tonumber(row.Chance))))
+                    drawn[#drawn + 1] = { key = row.Source .. ' ' .. inner.Source, cells = {
+                        source = '&nbsp;&nbsp;↳ ' .. sourceName(inner), rolls = '×' .. (inner.Rolls or '1'),
+                        chance = chance(positional(tonumber(inner.Chance) * tonumber(row.Chance))) } }
                 end
             end
         end
     end
-    if count == 0 then out[#out + 1] = '<tr><td colspan="3">No sources.</td></tr>' end
-    out[#out + 1] = '</table>'
-    return frame:preprocess(table.concat(out, '\n'))
+    if #drawn == 0 then drawn[1] = { raw = '| colspan="3" | No sources.' } end
+    return T.draw(frame, { name = 'sources', class = 'wikitable sortable mw-collapsible',
+        style = 'float:right; margin-left:1em;', caption = 'Sources Using This Table', rows = drawn, columns = {
+            { id = 'source', head = 'Source' }, { id = 'rolls', head = 'Rolls', align = 'center' },
+            { id = 'chance', head = 'Chance' } } })
 end
 
 --- Template:DropTable/append, on the pages not drawn from the data yet: a shared
 --- table's rows at the chance of reaching it, as DropTable/row drew them.
 function p.appendRows(frame)
     local args = arguments(frame)
+    local drawn = {}
+    rows(frame, dropsOf(args.table or '', 'Table'), tonumber(args.rate) or 1, drawn, 1, args.table or '', false)
+    -- Rows inside the editors' own table, as DropTable/row draws them.
     local out = {}
-    rows(frame, dropsOf(args.table or '', 'Table'), tonumber(args.rate) or 1, out, 1, args.table or '', false)
+    for _, row in ipairs(drawn) do
+        out[#out + 1] = row.html or string.format('<tr><td>%s</td><td>%s</td><td style="text-align:center;">%s</td>'
+            .. '<td>%s</td></tr>', row.cells.icon, row.cells.item, row.cells.quantity, row.cells.chance)
+    end
     return frame:preprocess(table.concat(out, '\n'))
 end
 

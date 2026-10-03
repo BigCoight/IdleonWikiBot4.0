@@ -208,7 +208,8 @@ local function roles(spec)
         local images, numbers, count, length = true, true, 0, 0
         for at, cells in ipairs(rows) do
             local cell = cells[column.id]
-            if not blank(cell) then filled[column.id] = true end
+            -- A picture fills its cell, though it has no text.
+            if not blank(cell) or tostring(cell or ''):find('[[File:', 1, true) then filled[column.id] = true end
             if at <= 12 and cell and cell ~= '' then
                 count = count + 1
                 images = images and isImage(cell)

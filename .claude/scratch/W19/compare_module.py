@@ -4,7 +4,10 @@ scribunto-console, saving nothing). Every cell of the live render must reach
 the draft's render, and the draft may add no error, leaked brace,
 <BAD NUMBER>, 1 in INF or repeated calculator id.
 
-    compare_module.py Dungeons [--pages N]
+    compare_module.py Dungeons [--pages N] [--page-arg NAME]
+
+--page-arg passes the article's title as NAME= where a call gives none: in
+the console the current title is the module's, not the article's.
 """
 
 import collections
@@ -18,6 +21,7 @@ from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 
 ROOT = Path(__file__).resolve().parents[3]
 module = sys.argv[1]
+page_arg = sys.argv[sys.argv.index("--page-arg") + 1] if "--page-arg" in sys.argv else None
 limit = int(sys.argv[sys.argv.index("--pages") + 1]) if "--pages" in sys.argv else 10_000
 gametable = (ROOT / "wiki" / "Module_GameTable.lua").read_text(encoding="utf-8")
 # The module under test reads the local Module:GameTable draft, inlined in
@@ -169,6 +173,8 @@ for page, call in calls:
                 else:
                     n += 1
                     args[str(n)] = part.strip()
+            if page_arg and page_arg not in args:
+                args[page_arg] = page
             q = ", ".join(f"[ {lua(k)} ] = {lua(v)}" for k, v in args.items())
             # The draft module runs as the console's own; Module:GameTable is the
             # local draft too, loaded in its place.
@@ -195,6 +201,6 @@ for page, call in calls:
             worse = {k: (sb[k], sa[k]) for k in sb if sa[k] > sb[k]}
             if missing or worse:
                 problems.append((page, fn, f"{len(missing)} cells missing", missing[:3], worse))
-print(f"Module:{module}: {len(pages)} pages, {checked} calls compared, {len(problems)} with a difference")
+print(collections.Counter(p[1] for p in problems)); print(f"Module:{module}: {len(pages)} pages, {checked} calls compared, {len(problems)} with a difference")
 for one in problems[:20]:
     print(" ", one)

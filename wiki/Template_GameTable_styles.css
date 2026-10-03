@@ -416,6 +416,24 @@
 		display: none;
 	}
 
+	/* A group's heading row (|- class="gt-group") spans the cards' grid. */
+	.gt-ncards tr.gt-group {
+		grid-column: 1 / -1;
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+
+	.gt-ncards tr.gt-group > td,
+	.gt-ncards tr.gt-group > th {
+		display: block;
+		padding: 6px 10px;
+		border: 0;
+		border-radius: 6px;
+		font-size: 1em;
+		text-align: center;
+	}
+
 	.gt-ncards .gt-cell-label {
 		display: inline;
 		opacity: 0.75;
