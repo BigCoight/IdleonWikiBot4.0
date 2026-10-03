@@ -39,38 +39,48 @@ local function linked(name)
     return exists[name] and ('[[' .. name .. ']]') or name
 end
 
---- One way a recipe is unlocked, as wikitext. Plain is links and text only, for a
---- caller whose output is not preprocessed: no templates.
+--- One way a recipe is unlocked, as wikitext that says what it is. Plain is
+--- links and text only, for a caller whose output is not preprocessed: no
+--- templates. A monster's drop is written by `sources`, which groups them.
 local function from(one, plain)
     local kind = one.kind
-    if kind == 'Monster' then
-        -- A chest or a boss phase has no page of its own.
-        return linked(one.name)
-    elseif kind == 'Table' then
+    if kind == 'Table' then
+        if plain then return 'Drop table: [[' .. one.name .. ']]' end
         local monsters = {}
         for _, name in ipairs(one.monsters) do monsters[#monsters + 1] = name end
-        if plain then return '[[' .. one.name .. ']]' end
-        return '{{Tooltip|' .. table.concat(monsters, ', ') .. '|[[' .. one.name .. ']]|nocolor=true|nospace=1}}'
+        return 'Drop table: {{Tooltip|' .. table.concat(monsters, ', ') .. '|[[' .. one.name .. ']]|nocolor=true|nospace=1}}'
     elseif kind == 'TaskUnlock' then
         return '[[Tasks/Unlocks|' .. world(one.world) .. ' Task Unlocks]]'
     elseif kind == 'MeritShop' then
         return '[[Tasks/' .. world(one.world) .. '#Merit_Shop|' .. world(one.world) .. ' Merit Shop]] (purchase ' ..
             string.format('%d', one.order) .. ')'
     elseif kind == 'Quest' then
-        return '[[' .. one.npc .. '#' .. one.quest .. '|' .. one.quest .. ']]'
+        return 'Quest: [[' .. one.npc .. '#' .. one.quest .. '|' .. one.quest .. ']]'
     elseif kind == 'Item' then
-        if plain then return '[[' .. one.name .. ']]' end
-        return '{{ItemDisplay|' .. one.name .. '}} ' .. T.chance(one.chance)
+        if plain then return 'Using [[' .. one.name .. ']]' end
+        return 'Using {{ItemDisplay|' .. one.name .. '}} ' .. T.chance(one.chance)
     elseif kind == 'Equinox' then
         return '[[Equinox|Equinox Dream ' .. string.format('%d', one.order) .. ']]'
     end
     return ''
 end
 
+--- Every way a recipe is unlocked: the monsters that drop it as one "Dropped by"
+--- entry, then the rest, comma-separated.
 local function sources(recipe, plain)
+    local monsters, rest = {}, {}
+    for _, one in ipairs(recipe['from']) do
+        if one.kind == 'Monster' then
+            -- A chest or a boss phase has no page of its own.
+            monsters[#monsters + 1] = linked(one.name)
+        else
+            rest[#rest + 1] = from(one, plain)
+        end
+    end
     local out = {}
-    for _, one in ipairs(recipe['from']) do out[#out + 1] = from(one, plain) end
-    return table.concat(out, ', ')
+    if #monsters > 0 then out[1] = 'Dropped by ' .. table.concat(monsters, ', ') end
+    for _, text in ipairs(rest) do out[#out + 1] = text end
+    return table.concat(out, '; ')
 end
 
 local byItem
@@ -206,7 +216,10 @@ function p.tab(frame)
         end
         rows[#rows + 1] = { key = recipe.item, cells = cells }
     end
-    return T.draw(frame, { name = 'tab' .. string.format('%d', n), class = 'wikitable sortable mw-collapsible stickyHeader',
+    -- A table, as the anvil's own list reads: the recipe across the row, where it
+    -- is unlocked in its own last column. Cards put the long source text first.
+    return T.draw(frame, { name = 'tab' .. string.format('%d', n), form = 'table',
+        class = 'wikitable sortable mw-collapsible stickyHeader',
         caption = '[[File:' .. tab.tier .. ' Tier.png|300px]]', rows = rows, columns = {
             { id = 'craft', head = '#', align = 'center' }, { id = 'item', head = 'Item' }, { id = 'exp', head = 'Exp' },
             { id = 'level', head = '[[File:Smithing.png|25px|link=Smithing]]LV', align = 'center' },
