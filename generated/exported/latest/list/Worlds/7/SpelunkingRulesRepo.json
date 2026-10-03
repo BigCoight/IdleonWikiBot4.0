@@ -1,0 +1,36 @@
+[
+  {
+    "characterSlots": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      10,
+      10,
+      11,
+      11,
+      12,
+      12,
+      12
+    ],
+    "runBonusTexts": [
+      "$% Stamina Returned",
+      "NA",
+      "Stamina Shield Active",
+      "$% Bonus Amber",
+      "$x Total POW",
+      "$ Booms Left",
+      "$% Chance for 2x Amber",
+      "Shadower Mach $",
+      "NA",
+      "5x Grand Discoveries",
+      "$",
+      "NA",
+      "$x Extra Amber"
+    ]
+  }
+]

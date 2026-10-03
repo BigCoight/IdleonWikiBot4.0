@@ -6,5 +6,6 @@ export interface BreedingPetStatModel {
     filler3?: number,
     unlockOrder: number,
     world: number,
-    displayName?: string
+    displayName?: string,
+    breedChanceDivisor?: number
 }

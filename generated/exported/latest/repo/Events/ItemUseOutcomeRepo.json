@@ -20,12 +20,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest71",
     "accountSlot": null,
     "times": 10,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest71:1": {
     "index": 1,
@@ -48,12 +51,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest71",
     "accountSlot": null,
     "times": 4,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest71:2": {
     "index": 2,
@@ -76,12 +82,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest71",
     "accountSlot": null,
     "times": 4,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest71:3": {
     "index": 3,
@@ -104,12 +113,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest71",
     "accountSlot": null,
     "times": 3,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest71:4": {
     "index": 4,
@@ -132,12 +144,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest71",
     "accountSlot": null,
     "times": null,
     "timesLow": 2,
     "timesHigh": 4,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:0": {
     "index": 0,
@@ -160,12 +175,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:1": {
     "index": 1,
@@ -188,12 +206,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:2": {
     "index": 2,
@@ -216,12 +237,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:3": {
     "index": 3,
@@ -244,12 +268,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:4": {
     "index": 4,
@@ -272,12 +299,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:5": {
     "index": 5,
@@ -300,12 +330,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:6": {
     "index": 6,
@@ -328,12 +361,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:7": {
     "index": 7,
@@ -356,12 +392,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:8": {
     "index": 8,
@@ -384,12 +423,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:9": {
     "index": 9,
@@ -412,12 +454,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:10": {
     "index": 10,
@@ -440,12 +485,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:11": {
     "index": 11,
@@ -468,12 +516,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:12": {
     "index": 12,
@@ -496,12 +547,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:13": {
     "index": 13,
@@ -524,12 +578,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:14": {
     "index": 14,
@@ -552,12 +609,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:15": {
     "index": 15,
@@ -580,12 +640,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:16": {
     "index": 16,
@@ -608,12 +671,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:17": {
     "index": 17,
@@ -636,12 +702,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:18": {
     "index": 18,
@@ -664,12 +733,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest38:19": {
     "index": 19,
@@ -692,12 +764,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest38",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "GemP19:0": {
     "index": 0,
@@ -718,12 +793,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "GemP19",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": ["ObolAmarokA", "ObolEfauntA", "ObolChizoarA", "ObolSlush", "ObolTroll"]
   },
   "GemP25:0": {
     "index": 0,
@@ -744,12 +822,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "GemP25",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "GemP35:0": {
     "index": 0,
@@ -770,12 +851,15 @@
     "picks": [],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "GemP35",
     "accountSlot": null,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest120:0": {
     "index": 0,
@@ -796,12 +880,15 @@
     "picks": [".22>c.randomFloat()"],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest120",
     "accountSlot": 383,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest120:1": {
     "index": 1,
@@ -822,12 +909,15 @@
     "picks": ["!(.22>c.randomFloat())", ".16>c.randomFloat()"],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest120",
     "accountSlot": 324,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   },
   "Quest120:2": {
     "index": 2,
@@ -848,11 +938,14 @@
     "picks": ["!(.22>c.randomFloat())", "!(.16>c.randomFloat())"],
     "states": [],
     "grants": [],
+    "accountTests": [],
+    "accountSettings": [],
     "used": "Quest120",
     "accountSlot": 75,
     "times": null,
     "timesLow": null,
     "timesHigh": null,
-    "timesComputed": null
+    "timesComputed": null,
+    "itemPool": []
   }
 }

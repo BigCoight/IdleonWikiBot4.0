@@ -1,0 +1,178 @@
+[
+  {
+    "owner": "orion",
+    "index": 0,
+    "name": "Maple Megafeather",
+    "description": "Multiplies all Feather generation by 10x. Multiplicative, so extra powerful!",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 1,
+    "name": "Amethyst Megafeather",
+    "description": "Boosts all of Orion's Bonuses by double their base amount.",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 2,
+    "name": "Frostraven Megafeather",
+    "description": "All upgrades cost 1% less feathers per LV of Feather Generation.",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 3,
+    "name": "Phoenix Megafeather",
+    "description": "Instead of double, all of Orion's Bonuses are now triple.",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 4,
+    "name": "Obsidian Megafeather",
+    "description": "The Feather Cheapener upgrades now give +2 and +4 Feathers/sec each LV, respectively.",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 5,
+    "name": "Evergreen Megafeather",
+    "description": "Forget triple, Orion's Bonuses are now quadruple!",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 6,
+    "name": "Pristine Megafeather",
+    "description": "The upgrade Feather Restart now gives a 5x feather bonus instead of the previous 3x.",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 7,
+    "name": "Lavathian Megafeather",
+    "description": "Quadruple? Pfft more like Noobruple, Orion's Bonuses are now Quintuple as big, that's 5x!",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 8,
+    "name": "Midas Megafeather",
+    "description": "The cost of Feather Generation upgrade now goes up 25% slower.",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "orion",
+    "index": 9,
+    "name": "Fractal Megafeather",
+    "description": "Orion's bonuses are now {x higher than they were at first.",
+    "repeatFirst": 6,
+    "repeatStep": 0.5
+  },
+  {
+    "owner": "poppy",
+    "index": 0,
+    "name": "Squid Megafish",
+    "description": "Unlocks the first 3 upgrades in the Tar Pit, visit through top left corner",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 1,
+    "name": "Sequin Megafish",
+    "description": "Boosts all of Poppy's Bonuses by 1.5x their base amount",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 2,
+    "name": "Nautilus Megafish",
+    "description": "Adds two more Reset Spirals to upgrade, and gives +5 Pts when Fisheroo Resetting",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 3,
+    "name": "Koi Megafish",
+    "description": "Boosts all of Poppy's Bonuses by 2x their base amount.",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 4,
+    "name": "Angler Megafish",
+    "description": "Unlocks another 3 upgrades in the Tar Pit, and boosts Tartar Fish gain by 3x",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 5,
+    "name": "Leech Megafish",
+    "description": "The Fishing Buddy upgrade now gives +50% Bluefin caught and +50% Shiny Speed per Lv past Lv.5!",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 6,
+    "name": "Aquaray Megafish",
+    "description": "Boosts all of Poppy's Bonuses by 2.5x their base amount",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 7,
+    "name": "Jettison Megafish",
+    "description": "Unlocks the final 2 upgrades in the Tar Pit, and boosts Tartar Fish gain by another 3x",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 8,
+    "name": "Shoal Megafish",
+    "description": "Boosts all of Poppy's Bonuses by 3x their base amount",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 9,
+    "name": "Eel Megafish",
+    "description": "Shiny fishing is 1% faster per upgrade LV of the Tasty Fishbait upgrade",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 10,
+    "name": "Marlin Megafish",
+    "description": "All upgrades, including Tar Pit upgrades, are 5% cheaper per LV of King Worm upgrade",
+    "repeatFirst": null,
+    "repeatStep": null
+  },
+  {
+    "owner": "poppy",
+    "index": 11,
+    "name": "Eclectic Megafish",
+    "description": "Poppy's bonuses are now {x higher than they were at first",
+    "repeatFirst": 3.5,
+    "repeatStep": 0.25
+  }
+]

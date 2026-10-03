@@ -1,0 +1,12 @@
+{
+  "0": {"heart": 0, "multiRequired": 1, "breedabilityRequired": 0},
+  "1": {"heart": 1, "multiRequired": 2.000000001, "breedabilityRequired": 2.9722},
+  "2": {"heart": 2, "multiRequired": 3.378414231, "breedabilityRequired": 25.591},
+  "3": {"heart": 3, "multiRequired": 4.94822204, "breedabilityRequired": 230.7881},
+  "4": {"heart": 4, "multiRequired": 6.65685425, "breedabilityRequired": 2445.852},
+  "5": {"heart": 5, "multiRequired": 8.476743907, "breedabilityRequired": 30113.1433},
+  "6": {"heart": 6, "multiRequired": 10.39050748, "breedabilityRequired": 421857.0282},
+  "7": {"heart": 7, "multiRequired": 12.386035932, "breedabilityRequired": 6615176.2319},
+  "8": {"heart": 8, "multiRequired": 14.454342645, "breedabilityRequired": 114686627.0217},
+  "9": {"heart": 9, "multiRequired": 16.588457269, "breedabilityRequired": 2177232410.1512}
+}

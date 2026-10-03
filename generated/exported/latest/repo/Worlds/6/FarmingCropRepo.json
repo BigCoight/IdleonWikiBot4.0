@@ -1,0 +1,3302 @@
+{
+  "0": {
+    "cropId": 0,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 0,
+    "last": false,
+    "evolveChance": 0.3,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "1": {
+    "cropId": 1,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 1,
+    "last": false,
+    "evolveChance": 0.22499999999999998,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "2": {
+    "cropId": 2,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 2,
+    "last": false,
+    "evolveChance": 0.16874999999999998,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "3": {
+    "cropId": 3,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 3,
+    "last": false,
+    "evolveChance": 0.1265625,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "4": {
+    "cropId": 4,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 4,
+    "last": false,
+    "evolveChance": 0.094921875,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "5": {
+    "cropId": 5,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 5,
+    "last": false,
+    "evolveChance": 0.07119140624999999,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "6": {
+    "cropId": 6,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 6,
+    "last": false,
+    "evolveChance": 0.0533935546875,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "7": {
+    "cropId": 7,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 7,
+    "last": false,
+    "evolveChance": 0.040045166015625,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "8": {
+    "cropId": 8,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 8,
+    "last": false,
+    "evolveChance": 0.03003387451171875,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "9": {
+    "cropId": 9,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 9,
+    "last": false,
+    "evolveChance": 0.02252540588378906,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "10": {
+    "cropId": 10,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 10,
+    "last": false,
+    "evolveChance": 0.016894054412841798,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "11": {
+    "cropId": 11,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 11,
+    "last": false,
+    "evolveChance": 0.012670540809631347,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "12": {
+    "cropId": 12,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 12,
+    "last": false,
+    "evolveChance": 0.00950290560722351,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "13": {
+    "cropId": 13,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 13,
+    "last": false,
+    "evolveChance": 0.0071271792054176325,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "14": {
+    "cropId": 14,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 14,
+    "last": false,
+    "evolveChance": 0.005345384404063225,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "15": {
+    "cropId": 15,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 15,
+    "last": false,
+    "evolveChance": 0.004009038303047418,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "16": {
+    "cropId": 16,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 16,
+    "last": false,
+    "evolveChance": 0.0030067787272855637,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "17": {
+    "cropId": 17,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 17,
+    "last": false,
+    "evolveChance": 0.002255084045464173,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "18": {
+    "cropId": 18,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 18,
+    "last": false,
+    "evolveChance": 0.0016913130340981298,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "19": {
+    "cropId": 19,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 19,
+    "last": false,
+    "evolveChance": 0.0012684847755735972,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "20": {
+    "cropId": 20,
+    "seed": "BASIC",
+    "seedId": 0,
+    "place": 20,
+    "last": true,
+    "evolveChance": 0,
+    "growSeconds": 14400,
+    "baseExp": 5
+  },
+  "21": {
+    "cropId": 21,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 0,
+    "last": false,
+    "evolveChance": 0.3,
+    "growSeconds": 21600,
+    "baseExp": 55
+  },
+  "22": {
+    "cropId": 22,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 1,
+    "last": false,
+    "evolveChance": 0.189,
+    "growSeconds": 21600,
+    "baseExp": 67.5
+  },
+  "23": {
+    "cropId": 23,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 2,
+    "last": false,
+    "evolveChance": 0.11907000000000001,
+    "growSeconds": 21600,
+    "baseExp": 83.125
+  },
+  "24": {
+    "cropId": 24,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 3,
+    "last": false,
+    "evolveChance": 0.0750141,
+    "growSeconds": 21600,
+    "baseExp": 102.65625
+  },
+  "25": {
+    "cropId": 25,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 4,
+    "last": false,
+    "evolveChance": 0.047258883,
+    "growSeconds": 21600,
+    "baseExp": 127.0703125
+  },
+  "26": {
+    "cropId": 26,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 5,
+    "last": false,
+    "evolveChance": 0.02977309629,
+    "growSeconds": 21600,
+    "baseExp": 157.587890625
+  },
+  "27": {
+    "cropId": 27,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 6,
+    "last": false,
+    "evolveChance": 0.0187570506627,
+    "growSeconds": 21600,
+    "baseExp": 195.73486328125
+  },
+  "28": {
+    "cropId": 28,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 7,
+    "last": false,
+    "evolveChance": 0.011816941917501,
+    "growSeconds": 21600,
+    "baseExp": 243.4185791015625
+  },
+  "29": {
+    "cropId": 29,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 8,
+    "last": false,
+    "evolveChance": 0.00744467340802563,
+    "growSeconds": 21600,
+    "baseExp": 303.0232238769531
+  },
+  "30": {
+    "cropId": 30,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 9,
+    "last": false,
+    "evolveChance": 0.0046901442470561475,
+    "growSeconds": 21600,
+    "baseExp": 377.5290298461914
+  },
+  "31": {
+    "cropId": 31,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 10,
+    "last": false,
+    "evolveChance": 0.0029547908756453727,
+    "growSeconds": 21600,
+    "baseExp": 470.66128730773926
+  },
+  "32": {
+    "cropId": 32,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 11,
+    "last": false,
+    "evolveChance": 0.0018615182516565848,
+    "growSeconds": 21600,
+    "baseExp": 587.0766091346741
+  },
+  "33": {
+    "cropId": 33,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 12,
+    "last": false,
+    "evolveChance": 0.0011727564985436485,
+    "growSeconds": 21600,
+    "baseExp": 732.5957614183426
+  },
+  "34": {
+    "cropId": 34,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 13,
+    "last": false,
+    "evolveChance": 0.0007388365940824985,
+    "growSeconds": 21600,
+    "baseExp": 914.4947017729282
+  },
+  "35": {
+    "cropId": 35,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 14,
+    "last": false,
+    "evolveChance": 0.0004654670542719741,
+    "growSeconds": 21600,
+    "baseExp": 1141.8683772161603
+  },
+  "36": {
+    "cropId": 36,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 15,
+    "last": false,
+    "evolveChance": 0.0002932442441913437,
+    "growSeconds": 21600,
+    "baseExp": 1426.0854715202004
+  },
+  "37": {
+    "cropId": 37,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 16,
+    "last": false,
+    "evolveChance": 0.00018474387384054652,
+    "growSeconds": 21600,
+    "baseExp": 1781.3568394002505
+  },
+  "38": {
+    "cropId": 38,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 17,
+    "last": false,
+    "evolveChance": 0.0001163886405195443,
+    "growSeconds": 21600,
+    "baseExp": 2225.446049250313
+  },
+  "39": {
+    "cropId": 39,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 18,
+    "last": false,
+    "evolveChance": 7.33248435273129e-05,
+    "growSeconds": 21600,
+    "baseExp": 2780.5575615628914
+  },
+  "40": {
+    "cropId": 40,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 19,
+    "last": false,
+    "evolveChance": 4.6194651422207136e-05,
+    "growSeconds": 21600,
+    "baseExp": 3474.446951953614
+  },
+  "41": {
+    "cropId": 41,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 20,
+    "last": false,
+    "evolveChance": 2.9102630395990495e-05,
+    "growSeconds": 21600,
+    "baseExp": 4341.808689942018
+  },
+  "42": {
+    "cropId": 42,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 21,
+    "last": false,
+    "evolveChance": 1.8334657149474012e-05,
+    "growSeconds": 21600,
+    "baseExp": 5426.010862427522
+  },
+  "43": {
+    "cropId": 43,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 22,
+    "last": false,
+    "evolveChance": 1.1550834004168628e-05,
+    "growSeconds": 21600,
+    "baseExp": 6781.263578034403
+  },
+  "44": {
+    "cropId": 44,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 23,
+    "last": false,
+    "evolveChance": 7.277025422626235e-06,
+    "growSeconds": 21600,
+    "baseExp": 8475.329472543004
+  },
+  "45": {
+    "cropId": 45,
+    "seed": "EARTHY",
+    "seedId": 1,
+    "place": 24,
+    "last": true,
+    "evolveChance": 0,
+    "growSeconds": 21600,
+    "baseExp": 10592.911840678755
+  },
+  "46": {
+    "cropId": 46,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 0,
+    "last": false,
+    "evolveChance": 0.3,
+    "growSeconds": 32400,
+    "baseExp": 205
+  },
+  "47": {
+    "cropId": 47,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 1,
+    "last": false,
+    "evolveChance": 0.09,
+    "growSeconds": 32400,
+    "baseExp": 255
+  },
+  "48": {
+    "cropId": 48,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 2,
+    "last": false,
+    "evolveChance": 0.027,
+    "growSeconds": 32400,
+    "baseExp": 317.5
+  },
+  "49": {
+    "cropId": 49,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 3,
+    "last": false,
+    "evolveChance": 0.008099999999999998,
+    "growSeconds": 32400,
+    "baseExp": 395.625
+  },
+  "50": {
+    "cropId": 50,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 4,
+    "last": false,
+    "evolveChance": 0.00243,
+    "growSeconds": 32400,
+    "baseExp": 493.28125
+  },
+  "51": {
+    "cropId": 51,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 5,
+    "last": false,
+    "evolveChance": 0.0007289999999999998,
+    "growSeconds": 32400,
+    "baseExp": 615.3515625
+  },
+  "52": {
+    "cropId": 52,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 6,
+    "last": false,
+    "evolveChance": 0.00021869999999999995,
+    "growSeconds": 32400,
+    "baseExp": 767.939453125
+  },
+  "53": {
+    "cropId": 53,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 7,
+    "last": false,
+    "evolveChance": 6.560999999999998e-05,
+    "growSeconds": 32400,
+    "baseExp": 958.67431640625
+  },
+  "54": {
+    "cropId": 54,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 8,
+    "last": false,
+    "evolveChance": 1.968299999999999e-05,
+    "growSeconds": 32400,
+    "baseExp": 1197.0928955078125
+  },
+  "55": {
+    "cropId": 55,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 9,
+    "last": false,
+    "evolveChance": 5.904899999999998e-06,
+    "growSeconds": 32400,
+    "baseExp": 1495.1161193847656
+  },
+  "56": {
+    "cropId": 56,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 10,
+    "last": false,
+    "evolveChance": 1.771469999999999e-06,
+    "growSeconds": 32400,
+    "baseExp": 1867.645149230957
+  },
+  "57": {
+    "cropId": 57,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 11,
+    "last": false,
+    "evolveChance": 5.314409999999998e-07,
+    "growSeconds": 32400,
+    "baseExp": 2333.3064365386963
+  },
+  "58": {
+    "cropId": 58,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 12,
+    "last": false,
+    "evolveChance": 1.5943229999999992e-07,
+    "growSeconds": 32400,
+    "baseExp": 2915.3830456733704
+  },
+  "59": {
+    "cropId": 59,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 13,
+    "last": false,
+    "evolveChance": 4.782968999999997e-08,
+    "growSeconds": 32400,
+    "baseExp": 3642.978807091713
+  },
+  "60": {
+    "cropId": 60,
+    "seed": "BULBO",
+    "seedId": 2,
+    "place": 14,
+    "last": true,
+    "evolveChance": 0,
+    "growSeconds": 32400,
+    "baseExp": 4552.473508864641
+  },
+  "61": {
+    "cropId": 61,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 0,
+    "last": false,
+    "evolveChance": 0.3,
+    "growSeconds": 48600,
+    "baseExp": 605
+  },
+  "62": {
+    "cropId": 62,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 1,
+    "last": false,
+    "evolveChance": 0.12,
+    "growSeconds": 48600,
+    "baseExp": 755
+  },
+  "63": {
+    "cropId": 63,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 2,
+    "last": false,
+    "evolveChance": 0.04800000000000001,
+    "growSeconds": 48600,
+    "baseExp": 942.5
+  },
+  "64": {
+    "cropId": 64,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 3,
+    "last": false,
+    "evolveChance": 0.019200000000000005,
+    "growSeconds": 48600,
+    "baseExp": 1176.875
+  },
+  "65": {
+    "cropId": 65,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 4,
+    "last": false,
+    "evolveChance": 0.007680000000000001,
+    "growSeconds": 48600,
+    "baseExp": 1469.84375
+  },
+  "66": {
+    "cropId": 66,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 5,
+    "last": false,
+    "evolveChance": 0.0030720000000000005,
+    "growSeconds": 48600,
+    "baseExp": 1836.0546875
+  },
+  "67": {
+    "cropId": 67,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 6,
+    "last": false,
+    "evolveChance": 0.0012288000000000004,
+    "growSeconds": 48600,
+    "baseExp": 2293.818359375
+  },
+  "68": {
+    "cropId": 68,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 7,
+    "last": false,
+    "evolveChance": 0.0004915200000000002,
+    "growSeconds": 48600,
+    "baseExp": 2866.02294921875
+  },
+  "69": {
+    "cropId": 69,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 8,
+    "last": false,
+    "evolveChance": 0.0001966080000000001,
+    "growSeconds": 48600,
+    "baseExp": 3581.2786865234375
+  },
+  "70": {
+    "cropId": 70,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 9,
+    "last": false,
+    "evolveChance": 7.864320000000004e-05,
+    "growSeconds": 48600,
+    "baseExp": 4475.348358154297
+  },
+  "71": {
+    "cropId": 71,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 10,
+    "last": false,
+    "evolveChance": 3.145728000000001e-05,
+    "growSeconds": 48600,
+    "baseExp": 5592.935447692871
+  },
+  "72": {
+    "cropId": 72,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 11,
+    "last": false,
+    "evolveChance": 1.2582912000000007e-05,
+    "growSeconds": 48600,
+    "baseExp": 6989.919309616089
+  },
+  "73": {
+    "cropId": 73,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 12,
+    "last": false,
+    "evolveChance": 5.033164800000003e-06,
+    "growSeconds": 48600,
+    "baseExp": 8736.149137020111
+  },
+  "74": {
+    "cropId": 74,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 13,
+    "last": false,
+    "evolveChance": 2.013265920000001e-06,
+    "growSeconds": 48600,
+    "baseExp": 10918.936421275139
+  },
+  "75": {
+    "cropId": 75,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 14,
+    "last": false,
+    "evolveChance": 8.053063680000006e-07,
+    "growSeconds": 48600,
+    "baseExp": 13647.420526593924
+  },
+  "76": {
+    "cropId": 76,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 15,
+    "last": false,
+    "evolveChance": 3.2212254720000026e-07,
+    "growSeconds": 48600,
+    "baseExp": 17058.025658242404
+  },
+  "77": {
+    "cropId": 77,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 16,
+    "last": false,
+    "evolveChance": 1.288490188800001e-07,
+    "growSeconds": 48600,
+    "baseExp": 21321.282072803006
+  },
+  "78": {
+    "cropId": 78,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 17,
+    "last": false,
+    "evolveChance": 5.153960755200005e-08,
+    "growSeconds": 48600,
+    "baseExp": 26650.352591003757
+  },
+  "79": {
+    "cropId": 79,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 18,
+    "last": false,
+    "evolveChance": 2.061584302080002e-08,
+    "growSeconds": 48600,
+    "baseExp": 33311.690738754696
+  },
+  "80": {
+    "cropId": 80,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 19,
+    "last": false,
+    "evolveChance": 8.246337208320009e-09,
+    "growSeconds": 48600,
+    "baseExp": 41638.36342344337
+  },
+  "81": {
+    "cropId": 81,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 20,
+    "last": false,
+    "evolveChance": 3.2985348833280036e-09,
+    "growSeconds": 48600,
+    "baseExp": 52046.70427930421
+  },
+  "82": {
+    "cropId": 82,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 21,
+    "last": false,
+    "evolveChance": 1.3194139533312016e-09,
+    "growSeconds": 48600,
+    "baseExp": 65057.13034913027
+  },
+  "83": {
+    "cropId": 83,
+    "seed": "SUSHI",
+    "seedId": 3,
+    "place": 22,
+    "last": true,
+    "evolveChance": 0,
+    "growSeconds": 48600,
+    "baseExp": 81320.16293641283
+  },
+  "84": {
+    "cropId": 84,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 0,
+    "last": false,
+    "evolveChance": 0.3,
+    "growSeconds": 72900,
+    "baseExp": 1605
+  },
+  "85": {
+    "cropId": 85,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 1,
+    "last": false,
+    "evolveChance": 0.06,
+    "growSeconds": 72900,
+    "baseExp": 2005
+  },
+  "86": {
+    "cropId": 86,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 2,
+    "last": false,
+    "evolveChance": 0.012000000000000002,
+    "growSeconds": 72900,
+    "baseExp": 2505
+  },
+  "87": {
+    "cropId": 87,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 3,
+    "last": false,
+    "evolveChance": 0.0024000000000000007,
+    "growSeconds": 72900,
+    "baseExp": 3130
+  },
+  "88": {
+    "cropId": 88,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 4,
+    "last": false,
+    "evolveChance": 0.00048000000000000007,
+    "growSeconds": 72900,
+    "baseExp": 3911.25
+  },
+  "89": {
+    "cropId": 89,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 5,
+    "last": false,
+    "evolveChance": 9.600000000000002e-05,
+    "growSeconds": 72900,
+    "baseExp": 4887.8125
+  },
+  "90": {
+    "cropId": 90,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 6,
+    "last": false,
+    "evolveChance": 1.9200000000000006e-05,
+    "growSeconds": 72900,
+    "baseExp": 6108.515625
+  },
+  "91": {
+    "cropId": 91,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 7,
+    "last": false,
+    "evolveChance": 3.840000000000001e-06,
+    "growSeconds": 72900,
+    "baseExp": 7634.39453125
+  },
+  "92": {
+    "cropId": 92,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 8,
+    "last": false,
+    "evolveChance": 7.680000000000004e-07,
+    "growSeconds": 72900,
+    "baseExp": 9541.7431640625
+  },
+  "93": {
+    "cropId": 93,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 9,
+    "last": false,
+    "evolveChance": 1.5360000000000008e-07,
+    "growSeconds": 72900,
+    "baseExp": 11925.928955078125
+  },
+  "94": {
+    "cropId": 94,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 10,
+    "last": false,
+    "evolveChance": 3.072000000000001e-08,
+    "growSeconds": 72900,
+    "baseExp": 14906.161193847656
+  },
+  "95": {
+    "cropId": 95,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 11,
+    "last": false,
+    "evolveChance": 6.144000000000004e-09,
+    "growSeconds": 72900,
+    "baseExp": 18631.45149230957
+  },
+  "96": {
+    "cropId": 96,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 12,
+    "last": false,
+    "evolveChance": 1.2288000000000008e-09,
+    "growSeconds": 72900,
+    "baseExp": 23288.064365386963
+  },
+  "97": {
+    "cropId": 97,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 13,
+    "last": false,
+    "evolveChance": 2.4576000000000014e-10,
+    "growSeconds": 72900,
+    "baseExp": 29108.830456733704
+  },
+  "98": {
+    "cropId": 98,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 14,
+    "last": false,
+    "evolveChance": 4.9152000000000036e-11,
+    "growSeconds": 72900,
+    "baseExp": 36384.78807091713
+  },
+  "99": {
+    "cropId": 99,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 15,
+    "last": false,
+    "evolveChance": 9.830400000000008e-12,
+    "growSeconds": 72900,
+    "baseExp": 45479.73508864641
+  },
+  "100": {
+    "cropId": 100,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 16,
+    "last": false,
+    "evolveChance": 1.9660800000000017e-12,
+    "growSeconds": 72900,
+    "baseExp": 56848.418860808015
+  },
+  "101": {
+    "cropId": 101,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 17,
+    "last": false,
+    "evolveChance": 3.932160000000004e-13,
+    "growSeconds": 72900,
+    "baseExp": 71059.27357601002
+  },
+  "102": {
+    "cropId": 102,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 18,
+    "last": false,
+    "evolveChance": 7.864320000000007e-14,
+    "growSeconds": 72900,
+    "baseExp": 88822.84197001252
+  },
+  "103": {
+    "cropId": 103,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 19,
+    "last": false,
+    "evolveChance": 1.5728640000000017e-14,
+    "growSeconds": 72900,
+    "baseExp": 111027.30246251565
+  },
+  "104": {
+    "cropId": 104,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 20,
+    "last": false,
+    "evolveChance": 3.1457280000000035e-15,
+    "growSeconds": 72900,
+    "baseExp": 138782.87807814457
+  },
+  "105": {
+    "cropId": 105,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 21,
+    "last": false,
+    "evolveChance": 6.291456000000008e-16,
+    "growSeconds": 72900,
+    "baseExp": 173477.3475976807
+  },
+  "106": {
+    "cropId": 106,
+    "seed": "MUSHIE",
+    "seedId": 4,
+    "place": 22,
+    "last": true,
+    "evolveChance": 0,
+    "growSeconds": 72900,
+    "baseExp": 216845.43449710088
+  },
+  "107": {
+    "cropId": 107,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 0,
+    "last": false,
+    "evolveChance": 0.3,
+    "growSeconds": 109350,
+    "baseExp": 4005
+  },
+  "108": {
+    "cropId": 108,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 1,
+    "last": false,
+    "evolveChance": 0.015,
+    "growSeconds": 109350,
+    "baseExp": 5005
+  },
+  "109": {
+    "cropId": 109,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 2,
+    "last": false,
+    "evolveChance": 0.0007500000000000001,
+    "growSeconds": 109350,
+    "baseExp": 6255
+  },
+  "110": {
+    "cropId": 110,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 3,
+    "last": false,
+    "evolveChance": 3.750000000000001e-05,
+    "growSeconds": 109350,
+    "baseExp": 7817.5
+  },
+  "111": {
+    "cropId": 111,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 4,
+    "last": false,
+    "evolveChance": 1.8750000000000003e-06,
+    "growSeconds": 109350,
+    "baseExp": 9770.625
+  },
+  "112": {
+    "cropId": 112,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 5,
+    "last": false,
+    "evolveChance": 9.375000000000002e-08,
+    "growSeconds": 109350,
+    "baseExp": 12212.03125
+  },
+  "113": {
+    "cropId": 113,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 6,
+    "last": false,
+    "evolveChance": 4.6875000000000014e-09,
+    "growSeconds": 109350,
+    "baseExp": 15263.7890625
+  },
+  "114": {
+    "cropId": 114,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 7,
+    "last": false,
+    "evolveChance": 2.343750000000001e-10,
+    "growSeconds": 109350,
+    "baseExp": 19078.486328125
+  },
+  "115": {
+    "cropId": 115,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 8,
+    "last": false,
+    "evolveChance": 1.1718750000000006e-11,
+    "growSeconds": 109350,
+    "baseExp": 23846.85791015625
+  },
+  "116": {
+    "cropId": 116,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 9,
+    "last": false,
+    "evolveChance": 5.859375000000003e-13,
+    "growSeconds": 109350,
+    "baseExp": 29807.322387695312
+  },
+  "117": {
+    "cropId": 117,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 10,
+    "last": false,
+    "evolveChance": 2.929687500000001e-14,
+    "growSeconds": 109350,
+    "baseExp": 37257.90298461914
+  },
+  "118": {
+    "cropId": 118,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 11,
+    "last": false,
+    "evolveChance": 1.4648437500000009e-15,
+    "growSeconds": 109350,
+    "baseExp": 46571.128730773926
+  },
+  "119": {
+    "cropId": 119,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 12,
+    "last": false,
+    "evolveChance": 7.324218750000005e-17,
+    "growSeconds": 109350,
+    "baseExp": 58212.66091346741
+  },
+  "120": {
+    "cropId": 120,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 13,
+    "last": false,
+    "evolveChance": 3.662109375000002e-18,
+    "growSeconds": 109350,
+    "baseExp": 72764.57614183426
+  },
+  "121": {
+    "cropId": 121,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 14,
+    "last": false,
+    "evolveChance": 1.8310546875000013e-19,
+    "growSeconds": 109350,
+    "baseExp": 90954.47017729282
+  },
+  "122": {
+    "cropId": 122,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 15,
+    "last": false,
+    "evolveChance": 9.155273437500007e-21,
+    "growSeconds": 109350,
+    "baseExp": 113691.83772161603
+  },
+  "123": {
+    "cropId": 123,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 16,
+    "last": false,
+    "evolveChance": 4.577636718750004e-22,
+    "growSeconds": 109350,
+    "baseExp": 142113.54715202004
+  },
+  "124": {
+    "cropId": 124,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 17,
+    "last": false,
+    "evolveChance": 2.2888183593750022e-23,
+    "growSeconds": 109350,
+    "baseExp": 177640.68394002505
+  },
+  "125": {
+    "cropId": 125,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 18,
+    "last": false,
+    "evolveChance": 1.144409179687501e-24,
+    "growSeconds": 109350,
+    "baseExp": 222049.6049250313
+  },
+  "126": {
+    "cropId": 126,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 19,
+    "last": false,
+    "evolveChance": 5.722045898437506e-26,
+    "growSeconds": 109350,
+    "baseExp": 277560.75615628914
+  },
+  "127": {
+    "cropId": 127,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 20,
+    "last": false,
+    "evolveChance": 2.861022949218753e-27,
+    "growSeconds": 109350,
+    "baseExp": 346949.6951953614
+  },
+  "128": {
+    "cropId": 128,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 21,
+    "last": false,
+    "evolveChance": 1.4305114746093768e-28,
+    "growSeconds": 109350,
+    "baseExp": 433685.86899420177
+  },
+  "129": {
+    "cropId": 129,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 22,
+    "last": false,
+    "evolveChance": 7.152557373046883e-30,
+    "growSeconds": 109350,
+    "baseExp": 542106.0862427523
+  },
+  "130": {
+    "cropId": 130,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 23,
+    "last": false,
+    "evolveChance": 3.576278686523442e-31,
+    "growSeconds": 109350,
+    "baseExp": 677631.3578034403
+  },
+  "131": {
+    "cropId": 131,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 24,
+    "last": false,
+    "evolveChance": 1.788139343261721e-32,
+    "growSeconds": 109350,
+    "baseExp": 847037.9472543004
+  },
+  "132": {
+    "cropId": 132,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 25,
+    "last": false,
+    "evolveChance": 8.940696716308606e-34,
+    "growSeconds": 109350,
+    "baseExp": 1058796.1840678756
+  },
+  "133": {
+    "cropId": 133,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 26,
+    "last": false,
+    "evolveChance": 4.4703483581543035e-35,
+    "growSeconds": 109350,
+    "baseExp": 1323493.9800848444
+  },
+  "134": {
+    "cropId": 134,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 27,
+    "last": false,
+    "evolveChance": 2.2351741790771518e-36,
+    "growSeconds": 109350,
+    "baseExp": 1654366.2251060554
+  },
+  "135": {
+    "cropId": 135,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 28,
+    "last": false,
+    "evolveChance": 1.117587089538576e-37,
+    "growSeconds": 109350,
+    "baseExp": 2067956.531382569
+  },
+  "136": {
+    "cropId": 136,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 29,
+    "last": false,
+    "evolveChance": 5.58793544769288e-39,
+    "growSeconds": 109350,
+    "baseExp": 2584944.414228211
+  },
+  "137": {
+    "cropId": 137,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 30,
+    "last": false,
+    "evolveChance": 2.7939677238464403e-40,
+    "growSeconds": 109350,
+    "baseExp": 3231179.2677852646
+  },
+  "138": {
+    "cropId": 138,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 31,
+    "last": false,
+    "evolveChance": 1.39698386192322e-41,
+    "growSeconds": 109350,
+    "baseExp": 4038972.83473158
+  },
+  "139": {
+    "cropId": 139,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 32,
+    "last": false,
+    "evolveChance": 6.984919309616101e-43,
+    "growSeconds": 109350,
+    "baseExp": 5048714.793414475
+  },
+  "140": {
+    "cropId": 140,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 33,
+    "last": false,
+    "evolveChance": 3.4924596548080504e-44,
+    "growSeconds": 109350,
+    "baseExp": 6310892.241768094
+  },
+  "141": {
+    "cropId": 141,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 34,
+    "last": false,
+    "evolveChance": 1.7462298274040253e-45,
+    "growSeconds": 109350,
+    "baseExp": 7888614.052210118
+  },
+  "142": {
+    "cropId": 142,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 35,
+    "last": false,
+    "evolveChance": 8.731149137020127e-47,
+    "growSeconds": 109350,
+    "baseExp": 9860766.315262647
+  },
+  "143": {
+    "cropId": 143,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 36,
+    "last": false,
+    "evolveChance": 4.365574568510064e-48,
+    "growSeconds": 109350,
+    "baseExp": 12325956.64407831
+  },
+  "144": {
+    "cropId": 144,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 37,
+    "last": false,
+    "evolveChance": 2.1827872842550322e-49,
+    "growSeconds": 109350,
+    "baseExp": 15407444.555097885
+  },
+  "145": {
+    "cropId": 145,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 38,
+    "last": false,
+    "evolveChance": 1.0913936421275161e-50,
+    "growSeconds": 109350,
+    "baseExp": 19259304.44387236
+  },
+  "146": {
+    "cropId": 146,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 39,
+    "last": false,
+    "evolveChance": 5.456968210637582e-52,
+    "growSeconds": 109350,
+    "baseExp": 24074129.304840446
+  },
+  "147": {
+    "cropId": 147,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 40,
+    "last": false,
+    "evolveChance": 2.7284841053187906e-53,
+    "growSeconds": 109350,
+    "baseExp": 30092660.38105056
+  },
+  "148": {
+    "cropId": 148,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 41,
+    "last": false,
+    "evolveChance": 1.3642420526593954e-54,
+    "growSeconds": 109350,
+    "baseExp": 37615824.2263132
+  },
+  "149": {
+    "cropId": 149,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 42,
+    "last": false,
+    "evolveChance": 6.821210263296977e-56,
+    "growSeconds": 109350,
+    "baseExp": 47019779.032891504
+  },
+  "150": {
+    "cropId": 150,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 43,
+    "last": false,
+    "evolveChance": 3.410605131648489e-57,
+    "growSeconds": 109350,
+    "baseExp": 58774722.541114375
+  },
+  "151": {
+    "cropId": 151,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 44,
+    "last": false,
+    "evolveChance": 1.7053025658242444e-58,
+    "growSeconds": 109350,
+    "baseExp": 73468401.92639297
+  },
+  "152": {
+    "cropId": 152,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 45,
+    "last": false,
+    "evolveChance": 8.526512829121223e-60,
+    "growSeconds": 109350,
+    "baseExp": 91835501.1579912
+  },
+  "153": {
+    "cropId": 153,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 46,
+    "last": false,
+    "evolveChance": 4.263256414560612e-61,
+    "growSeconds": 109350,
+    "baseExp": 114794375.19748901
+  },
+  "154": {
+    "cropId": 154,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 47,
+    "last": false,
+    "evolveChance": 2.131628207280306e-62,
+    "growSeconds": 109350,
+    "baseExp": 143492967.74686128
+  },
+  "155": {
+    "cropId": 155,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 48,
+    "last": false,
+    "evolveChance": 1.0658141036401531e-63,
+    "growSeconds": 109350,
+    "baseExp": 179366208.43357658
+  },
+  "156": {
+    "cropId": 156,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 49,
+    "last": false,
+    "evolveChance": 5.329070518200766e-65,
+    "growSeconds": 109350,
+    "baseExp": 224207759.29197073
+  },
+  "157": {
+    "cropId": 157,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 50,
+    "last": false,
+    "evolveChance": 2.664535259100383e-66,
+    "growSeconds": 109350,
+    "baseExp": 280259697.8649634
+  },
+  "158": {
+    "cropId": 158,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 51,
+    "last": false,
+    "evolveChance": 1.3322676295501916e-67,
+    "growSeconds": 109350,
+    "baseExp": 350324621.0812043
+  },
+  "159": {
+    "cropId": 159,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 52,
+    "last": false,
+    "evolveChance": 6.661338147750959e-69,
+    "growSeconds": 109350,
+    "baseExp": 437905775.10150534
+  },
+  "160": {
+    "cropId": 160,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 53,
+    "last": false,
+    "evolveChance": 3.3306690738754794e-70,
+    "growSeconds": 109350,
+    "baseExp": 547382217.6268817
+  },
+  "161": {
+    "cropId": 161,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 54,
+    "last": false,
+    "evolveChance": 1.6653345369377395e-71,
+    "growSeconds": 109350,
+    "baseExp": 684227770.7836021
+  },
+  "162": {
+    "cropId": 162,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 55,
+    "last": false,
+    "evolveChance": 8.326672684688699e-73,
+    "growSeconds": 109350,
+    "baseExp": 855284712.2295026
+  },
+  "163": {
+    "cropId": 163,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 56,
+    "last": false,
+    "evolveChance": 4.1633363423443496e-74,
+    "growSeconds": 109350,
+    "baseExp": 1069105889.0368783
+  },
+  "164": {
+    "cropId": 164,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 57,
+    "last": false,
+    "evolveChance": 2.0816681711721752e-75,
+    "growSeconds": 109350,
+    "baseExp": 1336382360.046098
+  },
+  "165": {
+    "cropId": 165,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 58,
+    "last": false,
+    "evolveChance": 1.0408340855860875e-76,
+    "growSeconds": 109350,
+    "baseExp": 1670477948.8076222
+  },
+  "166": {
+    "cropId": 166,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 59,
+    "last": false,
+    "evolveChance": 5.204170427930439e-78,
+    "growSeconds": 109350,
+    "baseExp": 2088097434.7595277
+  },
+  "167": {
+    "cropId": 167,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 60,
+    "last": false,
+    "evolveChance": 2.602085213965219e-79,
+    "growSeconds": 109350,
+    "baseExp": 2610121792.1994095
+  },
+  "168": {
+    "cropId": 168,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 61,
+    "last": false,
+    "evolveChance": 1.3010426069826097e-80,
+    "growSeconds": 109350,
+    "baseExp": 3262652238.9992623
+  },
+  "169": {
+    "cropId": 169,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 62,
+    "last": false,
+    "evolveChance": 6.50521303491305e-82,
+    "growSeconds": 109350,
+    "baseExp": 4078315297.499078
+  },
+  "170": {
+    "cropId": 170,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 63,
+    "last": false,
+    "evolveChance": 3.2526065174565243e-83,
+    "growSeconds": 109350,
+    "baseExp": 5097894120.623848
+  },
+  "171": {
+    "cropId": 171,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 64,
+    "last": false,
+    "evolveChance": 1.6263032587282624e-84,
+    "growSeconds": 109350,
+    "baseExp": 6372367649.529809
+  },
+  "172": {
+    "cropId": 172,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 65,
+    "last": false,
+    "evolveChance": 8.131516293641311e-86,
+    "growSeconds": 109350,
+    "baseExp": 7965459560.662261
+  },
+  "173": {
+    "cropId": 173,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 66,
+    "last": false,
+    "evolveChance": 4.065758146820656e-87,
+    "growSeconds": 109350,
+    "baseExp": 9956824449.577826
+  },
+  "174": {
+    "cropId": 174,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 67,
+    "last": false,
+    "evolveChance": 2.0328790734103283e-88,
+    "growSeconds": 109350,
+    "baseExp": 12446030560.722282
+  },
+  "175": {
+    "cropId": 175,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 68,
+    "last": false,
+    "evolveChance": 1.0164395367051642e-89,
+    "growSeconds": 109350,
+    "baseExp": 15557538199.652853
+  },
+  "176": {
+    "cropId": 176,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 69,
+    "last": false,
+    "evolveChance": 5.082197683525821e-91,
+    "growSeconds": 109350,
+    "baseExp": 19446922748.31607
+  },
+  "177": {
+    "cropId": 177,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 70,
+    "last": false,
+    "evolveChance": 2.5410988417629107e-92,
+    "growSeconds": 109350,
+    "baseExp": 24308653434.14509
+  },
+  "178": {
+    "cropId": 178,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 71,
+    "last": false,
+    "evolveChance": 1.2705494208814555e-93,
+    "growSeconds": 109350,
+    "baseExp": 30385816791.43136
+  },
+  "179": {
+    "cropId": 179,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 72,
+    "last": false,
+    "evolveChance": 6.352747104407278e-95,
+    "growSeconds": 109350,
+    "baseExp": 37982270988.03919
+  },
+  "180": {
+    "cropId": 180,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 73,
+    "last": false,
+    "evolveChance": 3.1763735522036392e-96,
+    "growSeconds": 109350,
+    "baseExp": 47477838733.798996
+  },
+  "181": {
+    "cropId": 181,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 74,
+    "last": false,
+    "evolveChance": 1.5881867761018196e-97,
+    "growSeconds": 109350,
+    "baseExp": 59347298415.99874
+  },
+  "182": {
+    "cropId": 182,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 75,
+    "last": false,
+    "evolveChance": 7.940933880509099e-99,
+    "growSeconds": 109350,
+    "baseExp": 74184123018.74843
+  },
+  "183": {
+    "cropId": 183,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 76,
+    "last": false,
+    "evolveChance": 3.9704669402545493e-100,
+    "growSeconds": 109350,
+    "baseExp": 92730153772.18553
+  },
+  "184": {
+    "cropId": 184,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 77,
+    "last": false,
+    "evolveChance": 1.985233470127275e-101,
+    "growSeconds": 109350,
+    "baseExp": 115912692213.98192
+  },
+  "185": {
+    "cropId": 185,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 78,
+    "last": false,
+    "evolveChance": 9.926167350636374e-103,
+    "growSeconds": 109350,
+    "baseExp": 144890865266.2274
+  },
+  "186": {
+    "cropId": 186,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 79,
+    "last": false,
+    "evolveChance": 4.963083675318187e-104,
+    "growSeconds": 109350,
+    "baseExp": 181113581581.53424
+  },
+  "187": {
+    "cropId": 187,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 80,
+    "last": false,
+    "evolveChance": 2.481541837659094e-105,
+    "growSeconds": 109350,
+    "baseExp": 226391976975.66782
+  },
+  "188": {
+    "cropId": 188,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 81,
+    "last": false,
+    "evolveChance": 1.240770918829547e-106,
+    "growSeconds": 109350,
+    "baseExp": 282989971218.3347
+  },
+  "189": {
+    "cropId": 189,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 82,
+    "last": false,
+    "evolveChance": 6.203854594147735e-108,
+    "growSeconds": 109350,
+    "baseExp": 353737464021.66846
+  },
+  "190": {
+    "cropId": 190,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 83,
+    "last": false,
+    "evolveChance": 3.101927297073868e-109,
+    "growSeconds": 109350,
+    "baseExp": 442171830025.8356
+  },
+  "191": {
+    "cropId": 191,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 84,
+    "last": false,
+    "evolveChance": 1.550963648536934e-110,
+    "growSeconds": 109350,
+    "baseExp": 552714787531.0444
+  },
+  "192": {
+    "cropId": 192,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 85,
+    "last": false,
+    "evolveChance": 7.754818242684671e-112,
+    "growSeconds": 109350,
+    "baseExp": 690893484412.5555
+  },
+  "193": {
+    "cropId": 193,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 86,
+    "last": false,
+    "evolveChance": 3.8774091213423353e-113,
+    "growSeconds": 109350,
+    "baseExp": 863616855514.4445
+  },
+  "194": {
+    "cropId": 194,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 87,
+    "last": false,
+    "evolveChance": 1.938704560671168e-114,
+    "growSeconds": 109350,
+    "baseExp": 1079521069391.8055
+  },
+  "195": {
+    "cropId": 195,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 88,
+    "last": false,
+    "evolveChance": 9.693522803355839e-116,
+    "growSeconds": 109350,
+    "baseExp": 1349401336738.5068
+  },
+  "196": {
+    "cropId": 196,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 89,
+    "last": false,
+    "evolveChance": 4.84676140167792e-117,
+    "growSeconds": 109350,
+    "baseExp": 1686751670921.8838
+  },
+  "197": {
+    "cropId": 197,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 90,
+    "last": false,
+    "evolveChance": 2.4233807008389603e-118,
+    "growSeconds": 109350,
+    "baseExp": 2108439588651.1045
+  },
+  "198": {
+    "cropId": 198,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 91,
+    "last": false,
+    "evolveChance": 1.2116903504194802e-119,
+    "growSeconds": 109350,
+    "baseExp": 2635549485812.631
+  },
+  "199": {
+    "cropId": 199,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 92,
+    "last": false,
+    "evolveChance": 6.058451752097401e-121,
+    "growSeconds": 109350,
+    "baseExp": 3294436857264.5386
+  },
+  "200": {
+    "cropId": 200,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 93,
+    "last": false,
+    "evolveChance": 3.029225876048701e-122,
+    "growSeconds": 109350,
+    "baseExp": 4118046071579.4233
+  },
+  "201": {
+    "cropId": 201,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 94,
+    "last": false,
+    "evolveChance": 1.5146129380243505e-123,
+    "growSeconds": 109350,
+    "baseExp": 5147557589473.029
+  },
+  "202": {
+    "cropId": 202,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 95,
+    "last": false,
+    "evolveChance": 7.573064690121754e-125,
+    "growSeconds": 109350,
+    "baseExp": 6434446986840.036
+  },
+  "203": {
+    "cropId": 203,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 96,
+    "last": false,
+    "evolveChance": 3.7865323450608766e-126,
+    "growSeconds": 109350,
+    "baseExp": 8043058733548.796
+  },
+  "204": {
+    "cropId": 204,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 97,
+    "last": false,
+    "evolveChance": 1.8932661725304386e-127,
+    "growSeconds": 109350,
+    "baseExp": 10053823416934.744
+  },
+  "205": {
+    "cropId": 205,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 98,
+    "last": false,
+    "evolveChance": 9.466330862652193e-129,
+    "growSeconds": 109350,
+    "baseExp": 12567279271167.18
+  },
+  "206": {
+    "cropId": 206,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 99,
+    "last": false,
+    "evolveChance": 4.7331654313260966e-130,
+    "growSeconds": 109350,
+    "baseExp": 15709099088957.725
+  },
+  "207": {
+    "cropId": 207,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 100,
+    "last": false,
+    "evolveChance": 2.3665827156630487e-131,
+    "growSeconds": 109350,
+    "baseExp": 19636373861195.906
+  },
+  "208": {
+    "cropId": 208,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 101,
+    "last": false,
+    "evolveChance": 1.1832913578315243e-132,
+    "growSeconds": 109350,
+    "baseExp": 24545467326493.633
+  },
+  "209": {
+    "cropId": 209,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 102,
+    "last": false,
+    "evolveChance": 5.916456789157622e-134,
+    "growSeconds": 109350,
+    "baseExp": 30681834158115.79
+  },
+  "210": {
+    "cropId": 210,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 103,
+    "last": false,
+    "evolveChance": 2.958228394578811e-135,
+    "growSeconds": 109350,
+    "baseExp": 38352292697643.49
+  },
+  "211": {
+    "cropId": 211,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 104,
+    "last": false,
+    "evolveChance": 1.4791141972894058e-136,
+    "growSeconds": 109350,
+    "baseExp": 47940365872053.11
+  },
+  "212": {
+    "cropId": 212,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 105,
+    "last": false,
+    "evolveChance": 7.395570986447028e-138,
+    "growSeconds": 109350,
+    "baseExp": 59925457340065.13
+  },
+  "213": {
+    "cropId": 213,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 106,
+    "last": false,
+    "evolveChance": 3.697785493223514e-139,
+    "growSeconds": 109350,
+    "baseExp": 74906821675080.19
+  },
+  "214": {
+    "cropId": 214,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 107,
+    "last": false,
+    "evolveChance": 1.8488927466117573e-140,
+    "growSeconds": 109350,
+    "baseExp": 93633527093848.97
+  },
+  "215": {
+    "cropId": 215,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 108,
+    "last": false,
+    "evolveChance": 9.244463733058787e-142,
+    "growSeconds": 109350,
+    "baseExp": 117041908867309.97
+  },
+  "216": {
+    "cropId": 216,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 109,
+    "last": false,
+    "evolveChance": 4.622231866529394e-143,
+    "growSeconds": 109350,
+    "baseExp": 146302386084136.2
+  },
+  "217": {
+    "cropId": 217,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 110,
+    "last": false,
+    "evolveChance": 2.311115933264697e-144,
+    "growSeconds": 109350,
+    "baseExp": 182877982605169
+  },
+  "218": {
+    "cropId": 218,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 111,
+    "last": false,
+    "evolveChance": 1.1555579666323487e-145,
+    "growSeconds": 109350,
+    "baseExp": 228597478256460
+  },
+  "219": {
+    "cropId": 219,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 112,
+    "last": false,
+    "evolveChance": 5.777789833161743e-147,
+    "growSeconds": 109350,
+    "baseExp": 285746847820573.75
+  },
+  "220": {
+    "cropId": 220,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 113,
+    "last": false,
+    "evolveChance": 2.888894916580872e-148,
+    "growSeconds": 109350,
+    "baseExp": 357183559775715.94
+  },
+  "221": {
+    "cropId": 221,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 114,
+    "last": false,
+    "evolveChance": 1.444447458290436e-149,
+    "growSeconds": 109350,
+    "baseExp": 446479449719643.7
+  },
+  "222": {
+    "cropId": 222,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 115,
+    "last": false,
+    "evolveChance": 7.22223729145218e-151,
+    "growSeconds": 109350,
+    "baseExp": 558099312149553.3
+  },
+  "223": {
+    "cropId": 223,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 116,
+    "last": false,
+    "evolveChance": 3.6111186457260904e-152,
+    "growSeconds": 109350,
+    "baseExp": 697624140186940.4
+  },
+  "224": {
+    "cropId": 224,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 117,
+    "last": false,
+    "evolveChance": 1.8055593228630454e-153,
+    "growSeconds": 109350,
+    "baseExp": 872030175233674.2
+  },
+  "225": {
+    "cropId": 225,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 118,
+    "last": false,
+    "evolveChance": 9.027796614315227e-155,
+    "growSeconds": 109350,
+    "baseExp": 1090037719042091.5
+  },
+  "226": {
+    "cropId": 226,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 119,
+    "last": false,
+    "evolveChance": 4.5138983071576137e-156,
+    "growSeconds": 109350,
+    "baseExp": 1362547148802613.2
+  },
+  "227": {
+    "cropId": 227,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 120,
+    "last": false,
+    "evolveChance": 2.2569491535788072e-157,
+    "growSeconds": 109350,
+    "baseExp": 1703183936003265.2
+  },
+  "228": {
+    "cropId": 228,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 121,
+    "last": false,
+    "evolveChance": 1.1284745767894035e-158,
+    "growSeconds": 109350,
+    "baseExp": 2128979920004080.5
+  },
+  "229": {
+    "cropId": 229,
+    "seed": "GLASSY",
+    "seedId": 5,
+    "place": 122,
+    "last": true,
+    "evolveChance": 0,
+    "growSeconds": 109350,
+    "baseExp": 2661224900005099
+  },
+  "230": {
+    "cropId": 230,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 0,
+    "last": false,
+    "evolveChance": 0.3,
+    "growSeconds": 25200,
+    "baseExp": 9605
+  },
+  "231": {
+    "cropId": 231,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 1,
+    "last": false,
+    "evolveChance": 0.0009,
+    "growSeconds": 25200,
+    "baseExp": 12005
+  },
+  "232": {
+    "cropId": 232,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 2,
+    "last": false,
+    "evolveChance": 2.7e-06,
+    "growSeconds": 25200,
+    "baseExp": 15005
+  },
+  "233": {
+    "cropId": 233,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 3,
+    "last": false,
+    "evolveChance": 8.1e-09,
+    "growSeconds": 25200,
+    "baseExp": 18755
+  },
+  "234": {
+    "cropId": 234,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 4,
+    "last": false,
+    "evolveChance": 2.43e-11,
+    "growSeconds": 25200,
+    "baseExp": 23442.5
+  },
+  "235": {
+    "cropId": 235,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 5,
+    "last": false,
+    "evolveChance": 7.290000000000001e-14,
+    "growSeconds": 25200,
+    "baseExp": 29301.875
+  },
+  "236": {
+    "cropId": 236,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 6,
+    "last": false,
+    "evolveChance": 2.1870000000000003e-16,
+    "growSeconds": 25200,
+    "baseExp": 36626.09375
+  },
+  "237": {
+    "cropId": 237,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 7,
+    "last": false,
+    "evolveChance": 6.561000000000001e-19,
+    "growSeconds": 25200,
+    "baseExp": 45781.3671875
+  },
+  "238": {
+    "cropId": 238,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 8,
+    "last": false,
+    "evolveChance": 1.9683e-21,
+    "growSeconds": 25200,
+    "baseExp": 57225.458984375
+  },
+  "239": {
+    "cropId": 239,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 9,
+    "last": false,
+    "evolveChance": 5.904900000000001e-24,
+    "growSeconds": 25200,
+    "baseExp": 71530.57373046875
+  },
+  "240": {
+    "cropId": 240,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 10,
+    "last": false,
+    "evolveChance": 1.7714700000000003e-26,
+    "growSeconds": 25200,
+    "baseExp": 89411.96716308594
+  },
+  "241": {
+    "cropId": 241,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 11,
+    "last": false,
+    "evolveChance": 5.314410000000001e-29,
+    "growSeconds": 25200,
+    "baseExp": 111763.70895385742
+  },
+  "242": {
+    "cropId": 242,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 12,
+    "last": false,
+    "evolveChance": 1.5943230000000004e-31,
+    "growSeconds": 25200,
+    "baseExp": 139703.38619232178
+  },
+  "243": {
+    "cropId": 243,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 13,
+    "last": false,
+    "evolveChance": 4.782969000000002e-34,
+    "growSeconds": 25200,
+    "baseExp": 174627.98274040222
+  },
+  "244": {
+    "cropId": 244,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 14,
+    "last": false,
+    "evolveChance": 1.4348907000000002e-36,
+    "growSeconds": 25200,
+    "baseExp": 218283.72842550278
+  },
+  "245": {
+    "cropId": 245,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 15,
+    "last": false,
+    "evolveChance": 4.304672100000001e-39,
+    "growSeconds": 25200,
+    "baseExp": 272853.4105318785
+  },
+  "246": {
+    "cropId": 246,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 16,
+    "last": false,
+    "evolveChance": 1.2914016300000003e-41,
+    "growSeconds": 25200,
+    "baseExp": 341065.5131648481
+  },
+  "247": {
+    "cropId": 247,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 17,
+    "last": false,
+    "evolveChance": 3.874204890000001e-44,
+    "growSeconds": 25200,
+    "baseExp": 426330.6414560601
+  },
+  "248": {
+    "cropId": 248,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 18,
+    "last": false,
+    "evolveChance": 1.1622614670000004e-46,
+    "growSeconds": 25200,
+    "baseExp": 532912.0518200751
+  },
+  "249": {
+    "cropId": 249,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 19,
+    "last": false,
+    "evolveChance": 3.486784401000001e-49,
+    "growSeconds": 25200,
+    "baseExp": 666138.8147750939
+  },
+  "250": {
+    "cropId": 250,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 20,
+    "last": false,
+    "evolveChance": 1.0460353203000004e-51,
+    "growSeconds": 25200,
+    "baseExp": 832672.2684688674
+  },
+  "251": {
+    "cropId": 251,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 21,
+    "last": false,
+    "evolveChance": 3.1381059609000013e-54,
+    "growSeconds": 25200,
+    "baseExp": 1040839.0855860843
+  },
+  "252": {
+    "cropId": 252,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 22,
+    "last": false,
+    "evolveChance": 9.414317882700004e-57,
+    "growSeconds": 25200,
+    "baseExp": 1301047.6069826053
+  },
+  "253": {
+    "cropId": 253,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 23,
+    "last": false,
+    "evolveChance": 2.8242953648100012e-59,
+    "growSeconds": 25200,
+    "baseExp": 1626308.2587282567
+  },
+  "254": {
+    "cropId": 254,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 24,
+    "last": false,
+    "evolveChance": 8.472886094430005e-62,
+    "growSeconds": 25200,
+    "baseExp": 2032884.0734103208
+  },
+  "255": {
+    "cropId": 255,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 25,
+    "last": false,
+    "evolveChance": 2.5418658283290013e-64,
+    "growSeconds": 25200,
+    "baseExp": 2541103.8417629013
+  },
+  "256": {
+    "cropId": 256,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 26,
+    "last": false,
+    "evolveChance": 7.625597484987004e-67,
+    "growSeconds": 25200,
+    "baseExp": 3176378.5522036264
+  },
+  "257": {
+    "cropId": 257,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 27,
+    "last": false,
+    "evolveChance": 2.2876792454961014e-69,
+    "growSeconds": 25200,
+    "baseExp": 3970471.9402545327
+  },
+  "258": {
+    "cropId": 258,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 28,
+    "last": false,
+    "evolveChance": 6.863037736488304e-72,
+    "growSeconds": 25200,
+    "baseExp": 4963088.675318166
+  },
+  "259": {
+    "cropId": 259,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 29,
+    "last": false,
+    "evolveChance": 2.058911320946491e-74,
+    "growSeconds": 25200,
+    "baseExp": 6203859.594147707
+  },
+  "260": {
+    "cropId": 260,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 30,
+    "last": false,
+    "evolveChance": 6.176733962839474e-77,
+    "growSeconds": 25200,
+    "baseExp": 7754823.242684634
+  },
+  "261": {
+    "cropId": 261,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 31,
+    "last": false,
+    "evolveChance": 1.853020188851842e-79,
+    "growSeconds": 25200,
+    "baseExp": 9693527.803355793
+  },
+  "262": {
+    "cropId": 262,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 32,
+    "last": false,
+    "evolveChance": 5.559060566555527e-82,
+    "growSeconds": 25200,
+    "baseExp": 12116908.504194742
+  },
+  "263": {
+    "cropId": 263,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 33,
+    "last": false,
+    "evolveChance": 1.6677181699666578e-84,
+    "growSeconds": 25200,
+    "baseExp": 15146134.380243426
+  },
+  "264": {
+    "cropId": 264,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 34,
+    "last": false,
+    "evolveChance": 5.003154509899974e-87,
+    "growSeconds": 25200,
+    "baseExp": 18932666.725304283
+  },
+  "265": {
+    "cropId": 265,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 35,
+    "last": false,
+    "evolveChance": 1.5009463529699922e-89,
+    "growSeconds": 25200,
+    "baseExp": 23665832.156630352
+  },
+  "266": {
+    "cropId": 266,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 36,
+    "last": false,
+    "evolveChance": 4.5028390589099765e-92,
+    "growSeconds": 25200,
+    "baseExp": 29582288.945787944
+  },
+  "267": {
+    "cropId": 267,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 37,
+    "last": false,
+    "evolveChance": 1.350851717672993e-94,
+    "growSeconds": 25200,
+    "baseExp": 36977859.93223493
+  },
+  "268": {
+    "cropId": 268,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 38,
+    "last": false,
+    "evolveChance": 4.0525551530189794e-97,
+    "growSeconds": 25200,
+    "baseExp": 46222323.66529366
+  },
+  "269": {
+    "cropId": 269,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 39,
+    "last": false,
+    "evolveChance": 1.2157665459056939e-99,
+    "growSeconds": 25200,
+    "baseExp": 57777903.33161707
+  },
+  "270": {
+    "cropId": 270,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 40,
+    "last": false,
+    "evolveChance": 3.6472996377170814e-102,
+    "growSeconds": 25200,
+    "baseExp": 72222377.91452135
+  },
+  "271": {
+    "cropId": 271,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 41,
+    "last": false,
+    "evolveChance": 1.0941898913151245e-104,
+    "growSeconds": 25200,
+    "baseExp": 90277971.14315169
+  },
+  "272": {
+    "cropId": 272,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 42,
+    "last": false,
+    "evolveChance": 3.282569673945373e-107,
+    "growSeconds": 25200,
+    "baseExp": 112847462.67893961
+  },
+  "273": {
+    "cropId": 273,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 43,
+    "last": false,
+    "evolveChance": 9.84770902183612e-110,
+    "growSeconds": 25200,
+    "baseExp": 141059327.0986745
+  },
+  "274": {
+    "cropId": 274,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 44,
+    "last": false,
+    "evolveChance": 2.954312706550836e-112,
+    "growSeconds": 25200,
+    "baseExp": 176324157.62334314
+  },
+  "275": {
+    "cropId": 275,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 45,
+    "last": false,
+    "evolveChance": 8.862938119652508e-115,
+    "growSeconds": 25200,
+    "baseExp": 220405195.7791789
+  },
+  "276": {
+    "cropId": 276,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 46,
+    "last": false,
+    "evolveChance": 2.6588814358957528e-117,
+    "growSeconds": 25200,
+    "baseExp": 275506493.47397363
+  },
+  "277": {
+    "cropId": 277,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 47,
+    "last": false,
+    "evolveChance": 7.976644307687258e-120,
+    "growSeconds": 25200,
+    "baseExp": 344383115.59246707
+  },
+  "278": {
+    "cropId": 278,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 48,
+    "last": false,
+    "evolveChance": 2.3929932923061775e-122,
+    "growSeconds": 25200,
+    "baseExp": 430478893.24058384
+  },
+  "279": {
+    "cropId": 279,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 49,
+    "last": false,
+    "evolveChance": 7.178979876918533e-125,
+    "growSeconds": 25200,
+    "baseExp": 538098615.3007298
+  },
+  "280": {
+    "cropId": 280,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 50,
+    "last": false,
+    "evolveChance": 2.15369396307556e-127,
+    "growSeconds": 25200,
+    "baseExp": 672623267.8759122
+  },
+  "281": {
+    "cropId": 281,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 51,
+    "last": false,
+    "evolveChance": 6.461081889226681e-130,
+    "growSeconds": 25200,
+    "baseExp": 840779083.5948902
+  },
+  "282": {
+    "cropId": 282,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 52,
+    "last": false,
+    "evolveChance": 1.9383245667680038e-132,
+    "growSeconds": 25200,
+    "baseExp": 1050973853.2436128
+  },
+  "283": {
+    "cropId": 283,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 53,
+    "last": false,
+    "evolveChance": 5.814973700304012e-135,
+    "growSeconds": 25200,
+    "baseExp": 1313717315.304516
+  },
+  "284": {
+    "cropId": 284,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 54,
+    "last": false,
+    "evolveChance": 1.7444921100912035e-137,
+    "growSeconds": 25200,
+    "baseExp": 1642146642.880645
+  },
+  "285": {
+    "cropId": 285,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 55,
+    "last": false,
+    "evolveChance": 5.233476330273611e-140,
+    "growSeconds": 25200,
+    "baseExp": 2052683302.3508062
+  },
+  "286": {
+    "cropId": 286,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 56,
+    "last": false,
+    "evolveChance": 1.5700428990820834e-142,
+    "growSeconds": 25200,
+    "baseExp": 2565854126.688508
+  },
+  "287": {
+    "cropId": 287,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 57,
+    "last": false,
+    "evolveChance": 4.71012869724625e-145,
+    "growSeconds": 25200,
+    "baseExp": 3207317657.110635
+  },
+  "288": {
+    "cropId": 288,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 58,
+    "last": false,
+    "evolveChance": 1.413038609173875e-147,
+    "growSeconds": 25200,
+    "baseExp": 4009147070.1382933
+  },
+  "289": {
+    "cropId": 289,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 59,
+    "last": false,
+    "evolveChance": 4.2391158275216253e-150,
+    "growSeconds": 25200,
+    "baseExp": 5011433836.422867
+  },
+  "290": {
+    "cropId": 290,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 60,
+    "last": false,
+    "evolveChance": 1.2717347482564876e-152,
+    "growSeconds": 25200,
+    "baseExp": 6264292294.278584
+  },
+  "291": {
+    "cropId": 291,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 61,
+    "last": false,
+    "evolveChance": 3.815204244769463e-155,
+    "growSeconds": 25200,
+    "baseExp": 7830365366.598229
+  },
+  "292": {
+    "cropId": 292,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 62,
+    "last": false,
+    "evolveChance": 1.144561273430839e-157,
+    "growSeconds": 25200,
+    "baseExp": 9787956706.997787
+  },
+  "293": {
+    "cropId": 293,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 63,
+    "last": false,
+    "evolveChance": 3.433683820292517e-160,
+    "growSeconds": 25200,
+    "baseExp": 12234945882.497234
+  },
+  "294": {
+    "cropId": 294,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 64,
+    "last": false,
+    "evolveChance": 1.0301051460877551e-162,
+    "growSeconds": 25200,
+    "baseExp": 15293682351.871542
+  },
+  "295": {
+    "cropId": 295,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 65,
+    "last": false,
+    "evolveChance": 3.090315438263265e-165,
+    "growSeconds": 25200,
+    "baseExp": 19117102938.589428
+  },
+  "296": {
+    "cropId": 296,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 66,
+    "last": false,
+    "evolveChance": 9.270946314789796e-168,
+    "growSeconds": 25200,
+    "baseExp": 23896378671.986782
+  },
+  "297": {
+    "cropId": 297,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 67,
+    "last": false,
+    "evolveChance": 2.781283894436939e-170,
+    "growSeconds": 25200,
+    "baseExp": 29870473338.73348
+  },
+  "298": {
+    "cropId": 298,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 68,
+    "last": false,
+    "evolveChance": 8.343851683310817e-173,
+    "growSeconds": 25200,
+    "baseExp": 37338091672.16685
+  },
+  "299": {
+    "cropId": 299,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 69,
+    "last": false,
+    "evolveChance": 2.5031555049932448e-175,
+    "growSeconds": 25200,
+    "baseExp": 46672614588.958565
+  },
+  "300": {
+    "cropId": 300,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 70,
+    "last": false,
+    "evolveChance": 7.509466514979736e-178,
+    "growSeconds": 25200,
+    "baseExp": 58340768234.948204
+  },
+  "301": {
+    "cropId": 301,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 71,
+    "last": false,
+    "evolveChance": 2.2528399544939206e-180,
+    "growSeconds": 25200,
+    "baseExp": 72925960292.43526
+  },
+  "302": {
+    "cropId": 302,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 72,
+    "last": false,
+    "evolveChance": 6.758519863481762e-183,
+    "growSeconds": 25200,
+    "baseExp": 91157450364.29407
+  },
+  "303": {
+    "cropId": 303,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 73,
+    "last": false,
+    "evolveChance": 2.0275559590445286e-185,
+    "growSeconds": 25200,
+    "baseExp": 113946812954.11758
+  },
+  "304": {
+    "cropId": 304,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 74,
+    "last": false,
+    "evolveChance": 6.082667877133586e-188,
+    "growSeconds": 25200,
+    "baseExp": 142433516191.39697
+  },
+  "305": {
+    "cropId": 305,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 75,
+    "last": false,
+    "evolveChance": 1.824800363140076e-190,
+    "growSeconds": 25200,
+    "baseExp": 178041895237.99622
+  },
+  "306": {
+    "cropId": 306,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 76,
+    "last": false,
+    "evolveChance": 5.474401089420227e-193,
+    "growSeconds": 25200,
+    "baseExp": 222552369046.2453
+  },
+  "307": {
+    "cropId": 307,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 77,
+    "last": false,
+    "evolveChance": 1.6423203268260683e-195,
+    "growSeconds": 25200,
+    "baseExp": 278190461306.5566
+  },
+  "308": {
+    "cropId": 308,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 78,
+    "last": false,
+    "evolveChance": 4.926960980478205e-198,
+    "growSeconds": 25200,
+    "baseExp": 347738076631.94574
+  },
+  "309": {
+    "cropId": 309,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 79,
+    "last": false,
+    "evolveChance": 1.4780882941434618e-200,
+    "growSeconds": 25200,
+    "baseExp": 434672595788.6822
+  },
+  "310": {
+    "cropId": 310,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 80,
+    "last": false,
+    "evolveChance": 4.4342648824303847e-203,
+    "growSeconds": 25200,
+    "baseExp": 543340744734.6027
+  },
+  "311": {
+    "cropId": 311,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 81,
+    "last": false,
+    "evolveChance": 1.3302794647291155e-205,
+    "growSeconds": 25200,
+    "baseExp": 679175930917.0034
+  },
+  "312": {
+    "cropId": 312,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 82,
+    "last": false,
+    "evolveChance": 3.990838394187347e-208,
+    "growSeconds": 25200,
+    "baseExp": 848969913645.0043
+  },
+  "313": {
+    "cropId": 313,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 83,
+    "last": false,
+    "evolveChance": 1.197251518256204e-210,
+    "growSeconds": 25200,
+    "baseExp": 1061212392055.0054
+  },
+  "314": {
+    "cropId": 314,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 84,
+    "last": false,
+    "evolveChance": 3.591754554768612e-213,
+    "growSeconds": 25200,
+    "baseExp": 1326515490067.5068
+  },
+  "315": {
+    "cropId": 315,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 85,
+    "last": false,
+    "evolveChance": 1.0775263664305837e-215,
+    "growSeconds": 25200,
+    "baseExp": 1658144362583.1333
+  },
+  "316": {
+    "cropId": 316,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 86,
+    "last": false,
+    "evolveChance": 3.2325790992917506e-218,
+    "growSeconds": 25200,
+    "baseExp": 2072680453227.6667
+  },
+  "317": {
+    "cropId": 317,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 87,
+    "last": false,
+    "evolveChance": 9.697737297875253e-221,
+    "growSeconds": 25200,
+    "baseExp": 2590850566533.3335
+  },
+  "318": {
+    "cropId": 318,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 88,
+    "last": false,
+    "evolveChance": 2.909321189362576e-223,
+    "growSeconds": 25200,
+    "baseExp": 3238563208165.4165
+  },
+  "319": {
+    "cropId": 319,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 89,
+    "last": false,
+    "evolveChance": 8.727963568087728e-226,
+    "growSeconds": 25200,
+    "baseExp": 4048204010205.521
+  },
+  "320": {
+    "cropId": 320,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 90,
+    "last": false,
+    "evolveChance": 2.6183890704263185e-228,
+    "growSeconds": 25200,
+    "baseExp": 5060255012755.651
+  },
+  "321": {
+    "cropId": 321,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 91,
+    "last": false,
+    "evolveChance": 7.855167211278956e-231,
+    "growSeconds": 25200,
+    "baseExp": 6325318765943.314
+  },
+  "322": {
+    "cropId": 322,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 92,
+    "last": false,
+    "evolveChance": 2.356550163383687e-233,
+    "growSeconds": 25200,
+    "baseExp": 7906648457427.893
+  },
+  "323": {
+    "cropId": 323,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 93,
+    "last": false,
+    "evolveChance": 7.06965049015106e-236,
+    "growSeconds": 25200,
+    "baseExp": 9883310571783.615
+  },
+  "324": {
+    "cropId": 324,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 94,
+    "last": false,
+    "evolveChance": 2.1208951470453182e-238,
+    "growSeconds": 25200,
+    "baseExp": 12354138214728.27
+  },
+  "325": {
+    "cropId": 325,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 95,
+    "last": false,
+    "evolveChance": 6.362685441135955e-241,
+    "growSeconds": 25200,
+    "baseExp": 15442672768409.088
+  },
+  "326": {
+    "cropId": 326,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 96,
+    "last": false,
+    "evolveChance": 1.9088056323407865e-243,
+    "growSeconds": 25200,
+    "baseExp": 19303340960510.11
+  },
+  "327": {
+    "cropId": 327,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 97,
+    "last": false,
+    "evolveChance": 5.72641689702236e-246,
+    "growSeconds": 25200,
+    "baseExp": 24129176200636.387
+  },
+  "328": {
+    "cropId": 328,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 98,
+    "last": false,
+    "evolveChance": 1.7179250691067078e-248,
+    "growSeconds": 25200,
+    "baseExp": 30161470250794.23
+  },
+  "329": {
+    "cropId": 329,
+    "seed": "MEDAL",
+    "seedId": 6,
+    "place": 99,
+    "last": true,
+    "evolveChance": 0,
+    "growSeconds": 25200,
+    "baseExp": 37701837813491.54
+  }
+}

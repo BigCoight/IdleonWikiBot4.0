@@ -7,5 +7,8 @@ export interface SpelunkingChapterBonusModel {
     artifactBoosted: number,
     requiredPages: number,
     particleHue: number,
-    unreadColumn7: number
+    unreadColumn7: number,
+    tryChance?: number,
+    leastPages?: number,
+    readChances?: number[]
 }

@@ -6,6 +6,841 @@
   "ships": 20,
   "upgrades": 150
  },
+ "islands": [
+  {
+   "index": 0,
+   "name": "Safari Island",
+   "distance": 25,
+   "cloudUnlock": 10,
+   "captainExp": 2,
+   "treasures": [
+    1,
+    2
+   ],
+   "artifacts": [
+    "Moai Head",
+    "Maneki Kat",
+    "Ruble Cuble",
+    "Fauxory Tusk"
+   ]
+  },
+  {
+   "index": 1,
+   "name": "Beachy Coast",
+   "distance": 100,
+   "cloudUnlock": 200,
+   "captainExp": 6,
+   "treasures": [
+    3,
+    4
+   ],
+   "artifacts": [
+    "Gold Relic",
+    "Genie Lamp",
+    "Silver Ankh"
+   ]
+  },
+  {
+   "index": 2,
+   "name": "Isolated Woods",
+   "distance": 250,
+   "cloudUnlock": 800,
+   "captainExp": 10,
+   "treasures": [
+    5,
+    6
+   ],
+   "artifacts": [
+    "Emerald Relic",
+    "Fun Hippoete"
+   ]
+  },
+  {
+   "index": 3,
+   "name": "Rocky Peaks",
+   "distance": 1000,
+   "cloudUnlock": 6000,
+   "captainExp": 20,
+   "treasures": [
+    7,
+    8
+   ],
+   "artifacts": [
+    "Arrowhead",
+    "10 AD Tablet",
+    "Ashen Urn"
+   ]
+  },
+  {
+   "index": 4,
+   "name": "Stormy North",
+   "distance": 3000,
+   "cloudUnlock": 30000,
+   "captainExp": 30,
+   "treasures": [
+    9,
+    10
+   ],
+   "artifacts": [
+    "Amberite",
+    "Triagulon",
+    "Billcye Tri"
+   ]
+  },
+  {
+   "index": 5,
+   "name": "Snowy South",
+   "distance": 10000,
+   "cloudUnlock": 120000,
+   "captainExp": 55,
+   "treasures": [
+    11,
+    12
+   ],
+   "artifacts": [
+    "Frost Relic",
+    "Chilled Yarn"
+   ]
+  },
+  {
+   "index": 6,
+   "name": "Toxic Bay Inc",
+   "distance": 25000,
+   "cloudUnlock": 400000,
+   "captainExp": 85,
+   "treasures": [
+    13,
+    14
+   ],
+   "artifacts": [
+    "Causticolumn",
+    "Jade Rock"
+   ]
+  },
+  {
+   "index": 7,
+   "name": "Candied Island",
+   "distance": 100000,
+   "cloudUnlock": 2000000,
+   "captainExp": 150,
+   "treasures": [
+    15,
+    16
+   ],
+   "artifacts": [
+    "Dreamcatcher",
+    "Gummy Orb"
+   ]
+  },
+  {
+   "index": 8,
+   "name": "Fungi Meadows",
+   "distance": 300000,
+   "cloudUnlock": 8000000,
+   "captainExp": 300,
+   "treasures": [
+    17,
+    18
+   ],
+   "artifacts": [
+    "Fury Relic"
+   ]
+  },
+  {
+   "index": 9,
+   "name": "Cloudy Quay",
+   "distance": 1000000,
+   "cloudUnlock": 30000000,
+   "captainExp": 600,
+   "treasures": [
+    19,
+    20
+   ],
+   "artifacts": [
+    "Cloud Urn",
+    "Weatherbook"
+   ]
+  },
+  {
+   "index": 10,
+   "name": "Dungeon Cove",
+   "distance": 2000000,
+   "cloudUnlock": 60000000,
+   "captainExp": 900,
+   "treasures": [
+    21,
+    22
+   ],
+   "artifacts": [
+    "Giants Eye"
+   ]
+  },
+  {
+   "index": 11,
+   "name": "Crystal Enclave",
+   "distance": 5000000,
+   "cloudUnlock": 120000000,
+   "captainExp": 1500,
+   "treasures": [
+    23,
+    24
+   ],
+   "artifacts": [
+    "Crystal Steak"
+   ]
+  },
+  {
+   "index": 12,
+   "name": "Petulent Garage",
+   "distance": 15000000,
+   "cloudUnlock": 400000000,
+   "captainExp": 3000,
+   "treasures": [
+    25,
+    26
+   ],
+   "artifacts": [
+    "Trilobite Rock"
+   ]
+  },
+  {
+   "index": 13,
+   "name": "Isle of Note",
+   "distance": 40000000,
+   "cloudUnlock": 1200000000,
+   "captainExp": 5000,
+   "treasures": [
+    27,
+    28
+   ],
+   "artifacts": [
+    "Opera Mask",
+    "Socrates"
+   ]
+  },
+  {
+   "index": 14,
+   "name": "The Edge",
+   "distance": 100000000,
+   "cloudUnlock": 2000000000,
+   "captainExp": 10000,
+   "treasures": [
+    29,
+    30
+   ],
+   "artifacts": [
+    "The True Lantern",
+    "The Onyx Lantern",
+    "The Shim Lantern",
+    "The Winz Lantern"
+   ]
+  },
+  {
+   "index": 15,
+   "name": "World's End",
+   "distance": 5000000000,
+   "cloudUnlock": 2000000000,
+   "captainExp": 100000,
+   "treasures": [
+    31,
+    32
+   ],
+   "artifacts": [
+    "Deathskull",
+    "Obsidian",
+    "Pointagon",
+    "Ender Pearl"
+   ]
+  },
+  {
+   "index": 16,
+   "name": "The Maw",
+   "distance": 200000000000,
+   "cloudUnlock": 2000000000,
+   "captainExp": 250000,
+   "treasures": [
+    33,
+    34
+   ],
+   "artifacts": [
+    "Fang of the Gods",
+    "Nomenclature",
+    "Me First Dollar",
+    "Enigma Fragment"
+   ]
+  }
+ ],
+ "artifacts": [
+  {
+   "name": "Moai Head",
+   "bonusQty": 1,
+   "bonus": "Get bonuses from all shrines from any map! You must be in same map/world to level them up though.",
+   "forms": [
+    "All shrines level up +100% faster!",
+    "All shrines level up +200% faster!",
+    "All shrines level up +300% faster!",
+    "All shrines level up +400% faster!",
+    "All shrines level up +500% faster!"
+   ]
+  },
+  {
+   "name": "Maneki Kat",
+   "bonusQty": 2,
+   "bonus": "+{% coins from all monsters per class level of your highest leveled character. Total Bonus: +}% coins",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Ruble Cuble",
+   "bonusQty": 1,
+   "bonus": "+{% Total Dmg for every 10 items found after 500, as shown at The Slab. @ Total Bonus: +}% dmg",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Fauxory Tusk",
+   "bonusQty": 1,
+   "bonus": "+{% artifact find chance per sailing LV. @ Total Bonus: +}% artifact chance",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Gold Relic",
+   "bonusQty": 1,
+   "bonus": "All 3d printer samples grow by +2% per day for 40 days. Resets when taking a sample. Bonus shown in 3d Printer.",
+   "forms": [
+    "Samples grow by 2.5% for 60 days instead!",
+    "Samples grow by 3% for 80 days instead!",
+    "Samples grow by 5% for 100 days instead!",
+    "Samples grow by 6% for 120 days instead!",
+    "Samples grow by 7% for 140 days instead!"
+   ]
+  },
+  {
+   "name": "Genie Lamp",
+   "bonusQty": 2,
+   "bonus": "+{% loot value from sailing chests per Sailing Lv. @ Total Bonus: +}% loot value",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Silver Ankh",
+   "bonusQty": 1,
+   "bonus": "Unlocks a new Post Office crate to spend P.O. boxes on!",
+   "forms": [
+    "25% chance for +1 box when completing post office orders!",
+    "50% chance for +1 box when completing post office orders!",
+    "75% chance for +1 box when completing post office orders!",
+    "90% chance for +1 box when completing post office orders!",
+    "95% chance for +1 box when completing post office orders!"
+   ]
+  },
+  {
+   "name": "Emerald Relic",
+   "bonusQty": 1,
+   "bonus": "Convert treasures into gold bars! Go see Blobby G, the goldbar blobulyte, on the docks for info.",
+   "forms": [
+    "Get 1.30x more gold bars from converting!",
+    "Get 1.60x more gold bars from converting!",
+    "Get 1.90x more gold bars from converting!",
+    "Get 2.50x more gold bars from converting!",
+    "Get 3.20x more gold bars from converting!"
+   ]
+  },
+  {
+   "name": "Fun Hippoete",
+   "bonusQty": 6,
+   "bonus": "+{% total dmg per power of 10 Construction Build Rate. @ Total Bonus: +}% dmg",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Arrowhead",
+   "bonusQty": 1,
+   "bonus": "Enables you to manage which chest rarities your captains deliver! Helps declutter your loot pile.",
+   "forms": [
+    "1.25x higher chance to get rare chests!",
+    "1.50x higher chance to get rare chests!",
+    "1.70x higher chance to get rare chests!",
+    "1.90x higher chance to get rare chests!",
+    "2.10x higher chance to get rare chests!"
+   ]
+  },
+  {
+   "name": "10 AD Tablet",
+   "bonusQty": 4,
+   "bonus": "+{% Sailing Speed for every 10 items found after 500, as shown at The Slab. @ Total Bonus: +}% speed",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Ashen Urn",
+   "bonusQty": 1,
+   "bonus": "+{% Divinity gain per class level of your highest leveled character, up to Lv 200.",
+   "forms": [
+    "Applies up to character level 400 instead!",
+    "Applies up to character level 600 instead!",
+    "Applies up to character level 800 instead!",
+    "Applies up to character level 1000 instead!",
+    "Applies up to character level 1200 instead!"
+   ]
+  },
+  {
+   "name": "Amberite",
+   "bonusQty": 1,
+   "bonus": "The lab bonus 'No Bubble Left Behind' affects +{ more bubbles!",
+   "forms": [
+    "Affects +1 additional bubbles per day!",
+    "Affects +2 additional bubbles per day!",
+    "Affects +3 additional bubbles per day!",
+    "Affects +4 additional bubbles per day!",
+    "Affects +5 additional bubbles per day!"
+   ]
+  },
+  {
+   "name": "Triagulon",
+   "bonusQty": 15,
+   "bonus": "+{% cooking speed per power of 10 Turkey owned. @ Total Bonus: +}% Spd",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Billcye Tri",
+   "bonusQty": 1,
+   "bonus": "Unlocks a new Post Office crate to spend P.O. boxes on!",
+   "forms": [
+    "25% chance for +1 box when completing post office orders!",
+    "50% chance for +1 box when completing post office orders!",
+    "75% chance for +1 box when completing post office orders!",
+    "90% chance for +1 box when completing post office orders!",
+    "95% chance for +1 box when completing post office orders!"
+   ]
+  },
+  {
+   "name": "Frost Relic",
+   "bonusQty": 30,
+   "bonus": "+{% Efficiency for all skills in World 1, World 2, and World 3!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Chilled Yarn",
+   "bonusQty": 1,
+   "bonus": "All the Sigils in alchemy give 2x their displayed bonus. Ancient will give 3x, not 4x, just FYI",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Causticolumn",
+   "bonusQty": 10,
+   "bonus": "+{ Max Level for all cooking meals. Jade plates here we come!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Jade Rock",
+   "bonusQty": 3,
+   "bonus": "+{% Divinity for every 10 items found after 500, as shown at The Slab. @ Total Bonus: +}% Divinity",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Dreamcatcher",
+   "bonusQty": 2,
+   "bonus": "Your loot pile can hold +{ more sailing chests at once! What a dream situation!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Gummy Orb",
+   "bonusQty": 15,
+   "bonus": "+{% bits for every 10 items found after 500, as shown at The Slab. @ Total Bonus: +}% bits",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Fury Relic",
+   "bonusQty": 25,
+   "bonus": "+{ Max Talent Book LV at the library.",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Cloud Urn",
+   "bonusQty": 1,
+   "bonus": "Unlocks a new Post Office crate to spend P.O. boxes on!",
+   "forms": [
+    "25% chance for +1 box when completing post office orders!",
+    "50% chance for +1 box when completing post office orders!",
+    "80% chance for +1 box when completing post office orders!",
+    "95% chance for +1 box when completing post office orders!",
+    "97% chance for +1 box when completing post office orders!"
+   ]
+  },
+  {
+   "name": "Weatherbook",
+   "bonusQty": 10,
+   "bonus": "+{% bits gained in the Gaming Garden per gaming lv. @ Total Bonus: +}% bits",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Giants Eye",
+   "bonusQty": 25,
+   "bonus": "+{% Shiny Mob breed chance per day. Stacks until successfully breeding a shiny!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Crystal Steak",
+   "bonusQty": 2,
+   "bonus": "+{% total damage per 100 main stat, STR AGI WIS or LUK based on your class. Total Bonus: +}% dmg",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Trilobite Rock",
+   "bonusQty": 25,
+   "bonus": "+{% multikill per damage tier.",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Opera Mask",
+   "bonusQty": 1,
+   "bonus": "+{% total damage per power of 10 gold bars owned in sailing. Total Bonus: +}% dmg",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Socrates",
+   "bonusQty": 10,
+   "bonus": "+{% all stats. STR, AGI, WIS and LUK.",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "The True Lantern",
+   "bonusQty": 15,
+   "bonus": "+{% total dmg per power of 10 Particles owned in atom collider. @ Total Bonus: +}% dmg",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "The Onyx Lantern",
+   "bonusQty": 30,
+   "bonus": "Onyx Statues now give 2.30x their bonus, instead of just 2.0x!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "The Shim Lantern",
+   "bonusQty": 1,
+   "bonus": "Shimmer bonuses from World 2 Islands give 2x their bonus! Further boosts to this are 3x, 4x, etc",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "The Winz Lantern",
+   "bonusQty": 25,
+   "bonus": "All Winner Bonuses from Summoning are 1.25x Bigger!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Deathskull",
+   "bonusQty": 1,
+   "bonus": "$",
+   "forms": [
+    "The artifact gives +2 Gallery Slots instead of just 1!",
+    "The artifact also gives +1 Grade to a Gallery Slot!",
+    "The artifact also gives +1 Grade to 1 more Gallery Slots!",
+    "The artifact also gives +2 Grades to a Gallery Slot!",
+    "The artifact also gives +3 Grades to a Gallery Slot!"
+   ]
+  },
+  {
+   "name": "Obsidian",
+   "bonusQty": 1,
+   "bonus": "+1 Legend Talent PTS to spend at Whallamus in World 7!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Pointagon",
+   "bonusQty": 30,
+   "bonus": "All Chapter Lore bonuses in Spelunking are 1.30x Bigger!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Ender Pearl",
+   "bonusQty": 25,
+   "bonus": "+1% Research AFK gains rate!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Fang of the Gods",
+   "bonusQty": 1,
+   "bonus": "+1 Research PTS to spend on buying Research Grid upgrades in World 7!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Nomenclature",
+   "bonusQty": 50,
+   "bonus": "All damage dealt in Mr. Minehead's Depth Charge is 1.50x bigger!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Me First Dollar",
+   "bonusQty": 100,
+   "bonus": "You earn 2.00x more Bucks from the Sushi Station!",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  },
+  {
+   "name": "Enigma Fragment",
+   "bonusQty": 25,
+   "bonus": "The Maw has its secrets to keep... this is one of them...",
+   "forms": [
+    "The artifact's main bonus is doubled!",
+    "The artifact's main bonus is tripled!",
+    "The artifact's main bonus is quadrupled!",
+    "The artifact's main bonus is quintupled!",
+    "The artifact's main bonus is sixtupled!"
+   ]
+  }
+ ],
+ "captains": [
+  {
+   "index": 0,
+   "bonus": "+{% Boat Speed",
+   "least": 1,
+   "leastTopTier": 30,
+   "most": [
+    4,
+    11,
+    18,
+    26,
+    33,
+    40,
+    47
+   ]
+  },
+  {
+   "index": 1,
+   "bonus": "+{% Loot Value",
+   "least": 4,
+   "leastTopTier": 51,
+   "most": [
+    7,
+    19,
+    31,
+    43,
+    55,
+    67,
+    79
+   ]
+  },
+  {
+   "index": 2,
+   "bonus": "+{% Cloud Discover Rate",
+   "least": 4,
+   "leastTopTier": 51,
+   "most": [
+    7,
+    19,
+    31,
+    43,
+    55,
+    67,
+    79
+   ]
+  },
+  {
+   "index": 3,
+   "bonus": "+{% Artifact Find Chance",
+   "least": 1,
+   "leastTopTier": 25,
+   "most": [
+    3,
+    9,
+    15,
+    21,
+    27,
+    33,
+    39
+   ]
+  },
+  {
+   "index": 4,
+   "bonus": "+{% Rare Chest Chance",
+   "least": 1,
+   "leastTopTier": 20,
+   "most": [
+    3,
+    7,
+    12,
+    17,
+    22,
+    27,
+    31
+   ]
+  }
+ ],
  "loot": {
   "costTypes": [
    0,

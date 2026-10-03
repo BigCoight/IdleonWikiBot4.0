@@ -1,0 +1,249 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "upgrades": [
+  {
+   "name": "Base Damage I",
+   "maxLevel": 9999,
+   "perLevel": 1.0,
+   "costExponent": 1.1,
+   "text": "Boosts your base damage in the classic game of Depth Charge by +{",
+   "research": 1.0
+  },
+  {
+   "name": "Numbahs",
+   "maxLevel": 17,
+   "perLevel": 1.0,
+   "costExponent": 6.0,
+   "text": "Increase the max possible Tile Number you can find to $! These are a MULTI for damage!",
+   "research": 4.0
+  },
+  {
+   "name": "Grid Expansion",
+   "maxLevel": 16,
+   "perLevel": 1.0,
+   "costExponent": 7.5,
+   "text": "$",
+   "research": 7.0
+  },
+  {
+   "name": "Bettah Numbahs",
+   "maxLevel": 9999,
+   "perLevel": 10.0,
+   "costExponent": 1.15,
+   "text": "Boosts your odds of getting bigger Tile Numbers by }x",
+   "research": 11.0
+  },
+  {
+   "name": "Mega Damage I",
+   "maxLevel": 9999,
+   "perLevel": 5.0,
+   "costExponent": 1.12,
+   "text": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
+   "research": 14.0
+  },
+  {
+   "name": "Miney Farmey I",
+   "maxLevel": 9999,
+   "perLevel": 10.0,
+   "costExponent": 1.1,
+   "text": "Boosts the amount of Mine Currency you generate per hour by +{%",
+   "research": 17.0
+  },
+  {
+   "name": "Extra Lives",
+   "maxLevel": 7,
+   "perLevel": 1.0,
+   "costExponent": 250.0,
+   "text": "Start each game with +1 extra life!",
+   "research": 21.0
+  },
+  {
+   "name": "Base Damage II",
+   "maxLevel": 9999,
+   "perLevel": 3.0,
+   "costExponent": 1.1,
+   "text": "Boosts your base damage in the classic game of Depth Charge by +{",
+   "research": 24.0
+  },
+  {
+   "name": "Golden Tiles",
+   "maxLevel": 16,
+   "perLevel": 1.0,
+   "costExponent": 8.0,
+   "text": "Click on up to { Golden Tiles per game, which are guaranteed to be safe from Depth Charges!",
+   "research": 27.0
+  },
+  {
+   "name": "Big Hit Combos",
+   "maxLevel": 9999,
+   "perLevel": 1.0,
+   "costExponent": 1.3,
+   "text": "Increases damage by +{% for every tile revealed, resetting at the start of each turn.",
+   "research": 31.0
+  },
+  {
+   "name": "Boom Blocker",
+   "maxLevel": 2,
+   "perLevel": 1.0,
+   "costExponent": 1000000000.0,
+   "text": "Start each game of Depth Charge with +{ Blocks. Depth Charges HATE this feature!",
+   "research": 34.0
+  },
+  {
+   "name": "Final Round Fury",
+   "maxLevel": 9999,
+   "perLevel": 2.0,
+   "costExponent": 1.3,
+   "text": "Your damage is }x higher when down to your last life!",
+   "research": 38.0
+  },
+  {
+   "name": "Multiplier Madness",
+   "maxLevel": 10,
+   "perLevel": 1.0,
+   "costExponent": 35.0,
+   "text": "You can now find Multiplier Tiles, up to $! These multiply damage for the current turn.",
+   "research": 42.0
+  },
+  {
+   "name": "Moar Moar Multi's",
+   "maxLevel": 9999,
+   "perLevel": 6.0,
+   "costExponent": 1.15,
+   "text": "Boosts your odds of getting bigger Multiplier Tiles by }x",
+   "research": 45.0
+  },
+  {
+   "name": "Triple Crown Hunter",
+   "maxLevel": 250,
+   "perLevel": 1.0,
+   "costExponent": 1.16,
+   "text": "Tiles can now have a Blue Crown background, reveal 3 to multiply current damage by $",
+   "research": 48.0
+  },
+  {
+   "name": "Crown Craze",
+   "maxLevel": 100,
+   "perLevel": 1.0,
+   "costExponent": 1.4,
+   "text": "Boosts your odds of revealing Blue Crown backgrounds by }x",
+   "research": 52.0
+  },
+  {
+   "name": "Legal Cheating Button",
+   "maxLevel": 20,
+   "perLevel": 1.0,
+   "costExponent": 6.0,
+   "text": "Reveals a Depth Charges, has { uses, but has a 25% chance to break until next turn!",
+   "research": 55.0
+  },
+  {
+   "name": "Awesome Additives",
+   "maxLevel": 10,
+   "perLevel": 1.0,
+   "costExponent": 35.0,
+   "text": "You can now find Additive Tiles, up to $! These boost your damage for the ENTIRE game!",
+   "research": 58.0
+  },
+  {
+   "name": "Always Adding",
+   "maxLevel": 9999,
+   "perLevel": 5.0,
+   "costExponent": 1.15,
+   "text": "Boosts your odds of revealing bigger Additive Tiles by }x",
+   "research": 62.0
+  },
+  {
+   "name": "Clutch Overtime Block",
+   "maxLevel": 1,
+   "perLevel": 1.0,
+   "costExponent": 100000.0,
+   "text": "When down to your last life, get +{ Block! Depth Charges STILL HATE this feature!!!",
+   "research": 65.0
+  },
+  {
+   "name": "Classic Flags",
+   "maxLevel": 8,
+   "perLevel": 1.0,
+   "costExponent": 500.0,
+   "text": "You can place down { Flags, which show the amount of surrounding Depth Charges!",
+   "research": 68.0
+  },
+  {
+   "name": "Mega Damage II",
+   "maxLevel": 9999,
+   "perLevel": 20.0,
+   "costExponent": 1.1,
+   "text": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
+   "research": 72.0
+  },
+  {
+   "name": "Miney Farmey II",
+   "maxLevel": 9999,
+   "perLevel": 15.0,
+   "costExponent": 1.15,
+   "text": "Boosts the amount of Mine Currency you generate per hour by +{%",
+   "research": 76.0
+  },
+  {
+   "name": "Jackpot Time",
+   "maxLevel": 9999,
+   "perLevel": 1.0,
+   "costExponent": 1.14,
+   "text": "Boosts your odds of finding Jackpot tiles! You've currently got a 1 in $ chance!",
+   "research": 79.0
+  },
+  {
+   "name": "Record Breaking Jackpots",
+   "maxLevel": 6,
+   "perLevel": 1.0,
+   "costExponent": 1000.0,
+   "text": "Jackpot Tiles now reveal $ tiles when found!",
+   "research": 83.0
+  },
+  {
+   "name": "Base Damage III",
+   "maxLevel": 9999,
+   "perLevel": 12.0,
+   "costExponent": 1.1,
+   "text": "Boosts your base damage in the classic game of Depth Charge by +{",
+   "research": 86.0
+  },
+  {
+   "name": "El' Cheapo Upgrado",
+   "maxLevel": 9999,
+   "perLevel": 1.0,
+   "costExponent": 1.15,
+   "text": "All upgrades are $% cheaper, now and forever!",
+   "research": 89.0
+  },
+  {
+   "name": "Mega Damage III",
+   "maxLevel": 9999,
+   "perLevel": 50.0,
+   "costExponent": 1.12,
+   "text": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
+   "research": 93.0
+  },
+  {
+   "name": "Miney Damagey Synergy",
+   "maxLevel": 9999,
+   "perLevel": 2.0,
+   "costExponent": 1.25,
+   "text": "$",
+   "research": 96.0
+  },
+  {
+   "name": "Rift Guy's Upgrade",
+   "maxLevel": 0,
+   "perLevel": 1.0,
+   "costExponent": 9999999.0,
+   "text": "Uh, yea. This is MY upgrade, NOT yours. I maxed it out because I'm me, duh.",
+   "research": 99.0
+  }
+ ]
+}

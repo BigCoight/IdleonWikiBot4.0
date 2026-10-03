@@ -1,0 +1,614 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "upgrades": [
+  {
+   "name": "Wraith Damage",
+   "text": "+{ Base Damage in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 0,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Accuracy",
+   "text": "+{ Base Accuracy in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 1,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Defence",
+   "text": "+{ Base Defence in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 5,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Health",
+   "text": "+{ Base HP in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 10,
+   "maxLevel": null
+  },
+  {
+   "name": "Ribbon Shelf",
+   "text": "Unlocks Ribbons for Meals, found at Le Menu in W4",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 25,
+   "maxLevel": 1
+  },
+  {
+   "name": "Ribbon Winning",
+   "text": "Get +1 Daily Ribbon, +{% chance for rare quality",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 26,
+   "maxLevel": 50
+  },
+  {
+   "name": "Wraith Damage II",
+   "text": "+{ Base Damage in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 3.0,
+   "requires": 80,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith of all Trades",
+   "text": "+{% Accuracy, Defence, and HP in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 125,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Destruction",
+   "text": "+{% Total Damage in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 155,
+   "maxLevel": null
+  },
+  {
+   "name": "Land Rank Database Maxim",
+   "text": "+{ Max LV for 5th column Land Rank upgrades",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 190,
+   "maxLevel": 10
+  },
+  {
+   "name": "Wraith Crits",
+   "text": "+{% Crit Chance in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 220,
+   "maxLevel": 40
+  },
+  {
+   "name": "Pure Opals",
+   "text": "+{ Opals to give to your Villagers in World 5",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 255,
+   "maxLevel": 25
+  },
+  {
+   "name": "Wraith Accuracy II",
+   "text": "+{ Base Accuracy in Wraith Form",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 3.0,
+   "requires": 290,
+   "maxLevel": null
+  },
+  {
+   "name": "Knockout! (#)",
+   "text": "+{% Wraith DMG per KO! Target:$",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 330,
+   "maxLevel": null
+  },
+  {
+   "name": "Sacrifice of Harvest",
+   "text": "}x higher Crop Evo chance",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 5.0,
+   "requires": 380,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Defence II",
+   "text": "+{ Base Defence in Wraith Form",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 425,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Damage III",
+   "text": "+{ Base Damage in Wraith Form",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 15.0,
+   "requires": 470,
+   "maxLevel": null
+  },
+  {
+   "name": "Grey Tome Book",
+   "text": "}x higher bonuses from the Tome",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 500,
+   "maxLevel": 150
+  },
+  {
+   "name": "Femur Hoarding",
+   "text": "+{% Wraith DMG per POW 10 Femurs owned",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 2.0,
+   "requires": 550,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Health II",
+   "text": "+{ Base HP in Wraith Form",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 2.0,
+   "requires": 650,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Strikeforce",
+   "text": "+{% Crit DMG in Wraith Form",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 2.0,
+   "requires": 770,
+   "maxLevel": null
+  },
+  {
+   "name": "Elimination! (#)",
+   "text": "+{% Wraith DMG per elim! Target:$",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 900,
+   "maxLevel": null
+  },
+  {
+   "name": "Superior Crop Research",
+   "text": "}x higher bonuses from the Crop Scientist",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 1050,
+   "maxLevel": 200
+  },
+  {
+   "name": "Bones o' Plenty",
+   "text": "+{% Extra Bones",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 2.0,
+   "requires": 1250,
+   "maxLevel": null
+  },
+  {
+   "name": "Skull of Major Experience",
+   "text": "+{% Class EXP bonus for all characters, always!",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 8.0,
+   "requires": 1475,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Accuracy III",
+   "text": "+{ Base Accuracy in Wraith Form",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 5.0,
+   "requires": 1700,
+   "maxLevel": null
+  },
+  {
+   "name": "Supreme Head Chef Status",
+   "text": "+{ Max LV for all Meals. Go max them!",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 1900,
+   "maxLevel": 20
+  },
+  {
+   "name": "Ribcage Hoarding",
+   "text": "+{% Wraith DEF per POW 10 Ribcages owned",
+   "cost": {
+    "id": "Bone0",
+    "name": "Femur"
+   },
+   "perLevel": 1.0,
+   "requires": 2150,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Destruction II",
+   "text": "+{% Total Damage in Wraith Form",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 3.0,
+   "requires": 2300,
+   "maxLevel": null
+  },
+  {
+   "name": "Villager Extraciricular",
+   "text": "}x Villager EXP gain in World 5",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 1.0,
+   "requires": 2500,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Defence III",
+   "text": "+{ Base Defence in Wraith Form",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 2.0,
+   "requires": 2800,
+   "maxLevel": null
+  },
+  {
+   "name": "Annihilation! (#)",
+   "text": "+{% Wraith DMG per stack! Target:$",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 1.0,
+   "requires": 2900,
+   "maxLevel": null
+  },
+  {
+   "name": "Talents for Me, not for Thee",
+   "text": "+{ Talent PTS for the Death Bringer class only",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 1.0,
+   "requires": 3150,
+   "maxLevel": 200
+  },
+  {
+   "name": "Wraith Damage IV",
+   "text": "+{ Base Damage in Wraith Form",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 50.0,
+   "requires": 3300,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Health III",
+   "text": "+{ Base HP in Wraith Form",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 3.0,
+   "requires": 3500,
+   "maxLevel": null
+  },
+  {
+   "name": "Skull of Major Damage",
+   "text": "+{% Total DMG bonus for all characters, always!",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 3.0,
+   "requires": 3750,
+   "maxLevel": null
+  },
+  {
+   "name": "Writhing Grimoire",
+   "text": "}x higher bonuses from most Grimoire upgrades",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 4100,
+   "maxLevel": 50
+  },
+  {
+   "name": "Wraith Accuracy IV",
+   "text": "+{ Base Accuracy in Wraith Form",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 5.0,
+   "requires": 4200,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith of all Trades II",
+   "text": "+{% Accuracy, Defence, and HP in Wraith Form",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 1.0,
+   "requires": 4500,
+   "maxLevel": null
+  },
+  {
+   "name": "Skull of Major Talent",
+   "text": "+{ Talent LVs for all characters, always!",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 1.0,
+   "requires": 4600,
+   "maxLevel": 30
+  },
+  {
+   "name": "Wraith Defence IV",
+   "text": "+{ Base Defence in Wraith Form",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 3.0,
+   "requires": 4800,
+   "maxLevel": null
+  },
+  {
+   "name": "Cranium Hoarding",
+   "text": "+{% Wraith Accuracy per POW 10 Craniums owned",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 1.0,
+   "requires": 5000,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Health IV",
+   "text": "+{ Base HP in Wraith Form",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 5.0,
+   "requires": 5200,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Destruction III",
+   "text": "+{% Total Damage in Wraith form",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 5.0,
+   "requires": 5400,
+   "maxLevel": null
+  },
+  {
+   "name": "Skull of Major Droprate",
+   "text": "+{% Drop Rate bonus for all characters, always!",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 1.0,
+   "requires": 5600,
+   "maxLevel": null
+  },
+  {
+   "name": "Ok fine, Talents for Thee too",
+   "text": "+{ Talent PTS for all other Master Classes",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 1.0,
+   "requires": 5850,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Damage V",
+   "text": "+{ Base Damage in Wraith Form",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 80.0,
+   "requires": 6200,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Accuracy V",
+   "text": "+{ Base Accuracy in Wraith Form",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 8.0,
+   "requires": 6500,
+   "maxLevel": null
+  },
+  {
+   "name": "Bovinae Hoarding",
+   "text": "+{% Extra Bones per POW 10 Bovinae owned",
+   "cost": {
+    "id": "Bone2",
+    "name": "Cranium"
+   },
+   "perLevel": 1.0,
+   "requires": 6800,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Defence V",
+   "text": "+{ Base Defence in Wraith Form",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 5.0,
+   "requires": 7100,
+   "maxLevel": null
+  },
+  {
+   "name": "Wraith Destruction IV",
+   "text": "+{% Total Damage in Wraith Form",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 8.0,
+   "requires": 7200,
+   "maxLevel": null
+  },
+  {
+   "name": "Death of the Atom Price",
+   "text": "All Atoms are +{% cheaper to upgrade",
+   "cost": {
+    "id": "Bone3",
+    "name": "Bovinae"
+   },
+   "perLevel": 1.0,
+   "requires": 7500,
+   "maxLevel": null
+  },
+  {
+   "name": "Ripped Page",
+   "text": "These pages are missing...",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 7600,
+   "maxLevel": 1
+  },
+  {
+   "name": "Ripped Page",
+   "text": "These pages are missing...",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 7700,
+   "maxLevel": 1
+  },
+  {
+   "name": "Ripped Page",
+   "text": "These pages are missing...",
+   "cost": {
+    "id": "Bone1",
+    "name": "Ribcage"
+   },
+   "perLevel": 1.0,
+   "requires": 7800,
+   "maxLevel": 1
+  }
+ ]
+}

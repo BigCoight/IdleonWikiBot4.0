@@ -10,6 +10,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(0, <FountainUpgradeModel>{
             "group": 0,
             "index": 0,
+            "canMarbleize": true,
             "name": new GameText("Yellow_Water"),
             "unlockedBy": 6,
             "position": "85,169",
@@ -22,6 +23,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(1, <FountainUpgradeModel>{
             "group": 0,
             "index": 1,
+            "canMarbleize": true,
             "name": new GameText("Currency_Booster_I"),
             "unlockedBy": 4,
             "position": "171,145",
@@ -34,6 +36,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(2, <FountainUpgradeModel>{
             "group": 0,
             "index": 2,
+            "canMarbleize": true,
             "name": new GameText("Penny_Lane"),
             "unlockedBy": 9,
             "position": "390,86",
@@ -46,6 +49,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(3, <FountainUpgradeModel>{
             "group": 0,
             "index": 3,
+            "canMarbleize": true,
             "name": new GameText("Nickel_and_Diming"),
             "unlockedBy": 12,
             "position": "301,161",
@@ -58,6 +62,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(4, <FountainUpgradeModel>{
             "group": 0,
             "index": 4,
+            "canMarbleize": true,
             "name": new GameText("Dubloon_Desires"),
             "unlockedBy": 8,
             "position": "229,171",
@@ -70,6 +75,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(5, <FountainUpgradeModel>{
             "group": 0,
             "index": 5,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Silver"),
             "unlockedBy": 3,
             "position": "326,223",
@@ -82,6 +88,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(6, <FountainUpgradeModel>{
             "group": 0,
             "index": 6,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Gold"),
             "unlockedBy": 19,
             "position": "101,232",
@@ -94,6 +101,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(7, <FountainUpgradeModel>{
             "group": 0,
             "index": 7,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Dollars"),
             "unlockedBy": 6,
             "position": "24,183",
@@ -106,6 +114,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(8, <FountainUpgradeModel>{
             "group": 0,
             "index": 8,
+            "canMarbleize": false,
             "name": new GameText("Money_Back_Guarantee"),
             "unlockedBy": 5,
             "position": "260,228",
@@ -118,6 +127,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(9, <FountainUpgradeModel>{
             "group": 0,
             "index": 9,
+            "canMarbleize": true,
             "name": new GameText("Fountain_Filling"),
             "unlockedBy": -1,
             "position": "457,110",
@@ -130,6 +140,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(10, <FountainUpgradeModel>{
             "group": 0,
             "index": 10,
+            "canMarbleize": false,
             "name": new GameText("Extra_Space"),
             "unlockedBy": 2,
             "position": "328,63",
@@ -142,6 +153,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(11, <FountainUpgradeModel>{
             "group": 0,
             "index": 11,
+            "canMarbleize": false,
             "name": new GameText("Taller_Stacks"),
             "unlockedBy": 3,
             "position": "267,104",
@@ -154,6 +166,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(12, <FountainUpgradeModel>{
             "group": 0,
             "index": 12,
+            "canMarbleize": true,
             "name": new GameText("Water_Bender"),
             "unlockedBy": 2,
             "position": "364,147",
@@ -166,6 +179,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(13, <FountainUpgradeModel>{
             "group": 0,
             "index": 13,
+            "canMarbleize": true,
             "name": new GameText("Monumental_Boost"),
             "unlockedBy": 18,
             "position": "698,225",
@@ -178,6 +192,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(14, <FountainUpgradeModel>{
             "group": 0,
             "index": 14,
+            "canMarbleize": true,
             "name": new GameText("Cosmological_Boost"),
             "unlockedBy": 9,
             "position": "520,83",
@@ -190,6 +205,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(15, <FountainUpgradeModel>{
             "group": 0,
             "index": 15,
+            "canMarbleize": true,
             "name": new GameText("Golden_Bucket_Boost"),
             "unlockedBy": 16,
             "position": "644,78",
@@ -202,6 +218,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(16, <FountainUpgradeModel>{
             "group": 0,
             "index": 16,
+            "canMarbleize": true,
             "name": new GameText("Class_EXP_Boost"),
             "unlockedBy": 14,
             "position": "581,64",
@@ -214,6 +231,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(17, <FountainUpgradeModel>{
             "group": 0,
             "index": 17,
+            "canMarbleize": true,
             "name": new GameText("Treasure_Boost"),
             "unlockedBy": 15,
             "position": "709,112",
@@ -226,6 +244,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(18, <FountainUpgradeModel>{
             "group": 0,
             "index": 18,
+            "canMarbleize": true,
             "name": new GameText("Orion_Boost"),
             "unlockedBy": 17,
             "position": "670,167",
@@ -238,6 +257,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(19, <FountainUpgradeModel>{
             "group": 0,
             "index": 19,
+            "canMarbleize": true,
             "name": new GameText("Mythril_Transience"),
             "unlockedBy": 4,
             "position": "159,205",
@@ -250,6 +270,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(20, <FountainUpgradeModel>{
             "group": 1,
             "index": 0,
+            "canMarbleize": true,
             "name": new GameText("Green_Water"),
             "unlockedBy": 1,
             "position": "104,239",
@@ -262,6 +283,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(21, <FountainUpgradeModel>{
             "group": 1,
             "index": 1,
+            "canMarbleize": true,
             "name": new GameText("Currency_Booster_II"),
             "unlockedBy": 4,
             "position": "166,218",
@@ -274,6 +296,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(22, <FountainUpgradeModel>{
             "group": 1,
             "index": 2,
+            "canMarbleize": true,
             "name": new GameText("Dolla_Dolla_Bills"),
             "unlockedBy": 10,
             "position": "404,145",
@@ -286,6 +309,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(23, <FountainUpgradeModel>{
             "group": 1,
             "index": 3,
+            "canMarbleize": true,
             "name": new GameText("Credit_Swisse"),
             "unlockedBy": 12,
             "position": "328,140",
@@ -298,6 +322,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(24, <FountainUpgradeModel>{
             "group": 1,
             "index": 4,
+            "canMarbleize": true,
             "name": new GameText("In_Gov_We_Trust"),
             "unlockedBy": 9,
             "position": "190,160",
@@ -310,6 +335,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(25, <FountainUpgradeModel>{
             "group": 1,
             "index": 5,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Creds"),
             "unlockedBy": 3,
             "position": "300,80",
@@ -322,6 +348,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(26, <FountainUpgradeModel>{
             "group": 1,
             "index": 6,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_T-Bills"),
             "unlockedBy": 4,
             "position": "134,146",
@@ -334,6 +361,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(27, <FountainUpgradeModel>{
             "group": 1,
             "index": 7,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Monayy"),
             "unlockedBy": 0,
             "position": "41,227",
@@ -346,6 +374,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(28, <FountainUpgradeModel>{
             "group": 1,
             "index": 8,
+            "canMarbleize": false,
             "name": new GameText("Royal_Stacks"),
             "unlockedBy": 5,
             "position": "238,97",
@@ -358,6 +387,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(29, <FountainUpgradeModel>{
             "group": 1,
             "index": 9,
+            "canMarbleize": true,
             "name": new GameText("Regal_Riches"),
             "unlockedBy": 8,
             "position": "249,153",
@@ -370,6 +400,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(30, <FountainUpgradeModel>{
             "group": 1,
             "index": 10,
+            "canMarbleize": false,
             "name": new GameText("Marble_Filling"),
             "unlockedBy": -1,
             "position": "463,113",
@@ -382,6 +413,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(31, <FountainUpgradeModel>{
             "group": 1,
             "index": 11,
+            "canMarbleize": true,
             "name": new GameText("Greatest_Desire"),
             "unlockedBy": 9,
             "position": "274,210",
@@ -394,6 +426,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(32, <FountainUpgradeModel>{
             "group": 1,
             "index": 12,
+            "canMarbleize": true,
             "name": new GameText("Turn_and_Push"),
             "unlockedBy": 2,
             "position": "374,85",
@@ -406,6 +439,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(33, <FountainUpgradeModel>{
             "group": 1,
             "index": 13,
+            "canMarbleize": true,
             "name": new GameText("Judicial_Boost"),
             "unlockedBy": 18,
             "position": "653,64",
@@ -418,6 +452,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(34, <FountainUpgradeModel>{
             "group": 1,
             "index": 14,
+            "canMarbleize": true,
             "name": new GameText("Skim_Reading"),
             "unlockedBy": 10,
             "position": "524,98",
@@ -430,6 +465,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(35, <FountainUpgradeModel>{
             "group": 1,
             "index": 15,
+            "canMarbleize": true,
             "name": new GameText("Fine_Tuning"),
             "unlockedBy": 16,
             "position": "642,139",
@@ -442,6 +478,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(36, <FountainUpgradeModel>{
             "group": 1,
             "index": 16,
+            "canMarbleize": true,
             "name": new GameText("Swingy_O'_Sword"),
             "unlockedBy": 14,
             "position": "582,117",
@@ -454,6 +491,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(37, <FountainUpgradeModel>{
             "group": 1,
             "index": 17,
+            "canMarbleize": true,
             "name": new GameText("Summoneer"),
             "unlockedBy": 15,
             "position": "702,149",
@@ -466,6 +504,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(38, <FountainUpgradeModel>{
             "group": 1,
             "index": 18,
+            "canMarbleize": true,
             "name": new GameText("Better_Poppy"),
             "unlockedBy": 17,
             "position": "711,92",
@@ -478,6 +517,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(39, <FountainUpgradeModel>{
             "group": 1,
             "index": 19,
+            "canMarbleize": true,
             "name": new GameText("Sharp_Surrogate"),
             "unlockedBy": 6,
             "position": "79,157",
@@ -490,6 +530,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(40, <FountainUpgradeModel>{
             "group": 2,
             "index": 0,
+            "canMarbleize": true,
             "name": new GameText("Red_Water"),
             "unlockedBy": 6,
             "position": "53,142",
@@ -502,6 +543,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(41, <FountainUpgradeModel>{
             "group": 2,
             "index": 1,
+            "canMarbleize": true,
             "name": new GameText("Currency_Booster_III"),
             "unlockedBy": 5,
             "position": "154,209",
@@ -514,6 +556,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(42, <FountainUpgradeModel>{
             "group": 2,
             "index": 2,
+            "canMarbleize": true,
             "name": new GameText("Moolahleluja"),
             "unlockedBy": 12,
             "position": "390,151",
@@ -526,6 +569,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(43, <FountainUpgradeModel>{
             "group": 2,
             "index": 3,
+            "canMarbleize": true,
             "name": new GameText("Shillin_Grillin"),
             "unlockedBy": 8,
             "position": "275,209",
@@ -538,6 +582,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(44, <FountainUpgradeModel>{
             "group": 2,
             "index": 4,
+            "canMarbleize": true,
             "name": new GameText("Rob_Greane"),
             "unlockedBy": 1,
             "position": "95,230",
@@ -550,6 +595,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(45, <FountainUpgradeModel>{
             "group": 2,
             "index": 5,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Shillin"),
             "unlockedBy": 3,
             "position": "217,225",
@@ -562,6 +608,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(46, <FountainUpgradeModel>{
             "group": 2,
             "index": 6,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Gbacks"),
             "unlockedBy": 4,
             "position": "33,199",
@@ -574,6 +621,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(47, <FountainUpgradeModel>{
             "group": 2,
             "index": 7,
+            "canMarbleize": true,
             "name": new GameText("Stackin'_Funds"),
             "unlockedBy": 19,
             "position": "121,142",
@@ -586,6 +634,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(48, <FountainUpgradeModel>{
             "group": 2,
             "index": 8,
+            "canMarbleize": true,
             "name": new GameText("Luck_fo'_REAL"),
             "unlockedBy": 2,
             "position": "333,181",
@@ -598,6 +647,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(49, <FountainUpgradeModel>{
             "group": 2,
             "index": 9,
+            "canMarbleize": true,
             "name": new GameText("Skilluck"),
             "unlockedBy": 11,
             "position": "364,64",
@@ -610,6 +660,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(50, <FountainUpgradeModel>{
             "group": 2,
             "index": 10,
+            "canMarbleize": true,
             "name": new GameText("Lucky_Ducky"),
             "unlockedBy": 11,
             "position": "247,127",
@@ -622,6 +673,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(51, <FountainUpgradeModel>{
             "group": 2,
             "index": 11,
+            "canMarbleize": true,
             "name": new GameText("Ducktactular"),
             "unlockedBy": 8,
             "position": "309,106",
@@ -634,6 +686,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(52, <FountainUpgradeModel>{
             "group": 2,
             "index": 12,
+            "canMarbleize": true,
             "name": new GameText("Rubber_Ducky"),
             "unlockedBy": -1,
             "position": "447,117",
@@ -646,6 +699,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(53, <FountainUpgradeModel>{
             "group": 2,
             "index": 13,
+            "canMarbleize": true,
             "name": new GameText("Wisdom_Boost"),
             "unlockedBy": 18,
             "position": "640,136",
@@ -658,6 +712,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(54, <FountainUpgradeModel>{
             "group": 2,
             "index": 14,
+            "canMarbleize": true,
             "name": new GameText("Minaus_Costs"),
             "unlockedBy": 12,
             "position": "505,82",
@@ -670,6 +725,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(55, <FountainUpgradeModel>{
             "group": 2,
             "index": 15,
+            "canMarbleize": true,
             "name": new GameText("Enchanterest"),
             "unlockedBy": 17,
             "position": "685,74",
@@ -682,6 +738,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(56, <FountainUpgradeModel>{
             "group": 2,
             "index": 16,
+            "canMarbleize": true,
             "name": new GameText("Pen_N_Paper"),
             "unlockedBy": 14,
             "position": "565,94",
@@ -694,6 +751,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(57, <FountainUpgradeModel>{
             "group": 2,
             "index": 17,
+            "canMarbleize": true,
             "name": new GameText("Cook_Maxxing"),
             "unlockedBy": 16,
             "position": "623,61",
@@ -706,6 +764,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(58, <FountainUpgradeModel>{
             "group": 2,
             "index": 18,
+            "canMarbleize": true,
             "name": new GameText("Bubba_Forever"),
             "unlockedBy": 15,
             "position": "706,133",
@@ -718,6 +777,7 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(59, <FountainUpgradeModel>{
             "group": 2,
             "index": 19,
+            "canMarbleize": true,
             "name": new GameText("Rupie_Monie"),
             "unlockedBy": 1,
             "position": "185,149",

@@ -11,5 +11,6 @@ export interface SummoningUpgradeModel {
     summonLevelReq: number,
     maxLevel: number,
     idReq: number,
-    bonus: GameText
+    bonus: GameText,
+    discount?: boolean
 }

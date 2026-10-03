@@ -17,7 +17,8 @@
       25000000,
       50000000
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Just One More Before Bed",
@@ -37,7 +38,8 @@
       15000,
       25000
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Super Explosive Gameplay",
@@ -57,7 +59,8 @@
       140000,
       250000
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Nakedknuckle Boxing",
@@ -77,7 +80,8 @@
       5,
       5
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Pack Mule Crafter",
@@ -97,7 +101,8 @@
       90,
       110
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Stamp Coolection",
@@ -117,7 +122,8 @@
       3000,
       5000
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Such Rock Very Dog Wow",
@@ -137,16 +143,16 @@
       1,
       1
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Achievement Hunter",
     "description": "Complete { Blunder Hills achievements, accessed with that button in the top left!",
     "levelText": "",
-    "pointsBase": 5,
+    "pointsBase": 2,
     "secondLine": "2 0 Filler lol",
     "thresholds": [
-      5,
       10,
       15,
       20,
@@ -157,7 +163,8 @@
       60,
       70
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "It's a me, Regularigi!",
@@ -177,7 +184,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Sayin' yo to your bro",
@@ -197,7 +205,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Cant stop my Chop A",
@@ -217,7 +226,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Cant stop my Chop B",
@@ -237,7 +247,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Cant stop my Chop C",
@@ -257,7 +268,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Cant stop my Chop D",
@@ -277,7 +289,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Cant stop my Chop E",
@@ -297,7 +310,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Cant stop my Chop F",
@@ -317,7 +331,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "... so I started swingin A",
@@ -337,7 +352,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "... so I started swingin B",
@@ -357,7 +373,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "... so I started swingin C",
@@ -377,7 +394,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "... so I started swingin D",
@@ -397,7 +415,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Escapin' the 'laws",
@@ -417,7 +436,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Spiketrap Strikeout",
@@ -437,7 +457,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Lol get rekt rocco doggo",
@@ -457,7 +478,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Oh no, not mikey!",
@@ -477,7 +499,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Baboon Yoda",
@@ -497,7 +520,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Pranking the prankster",
@@ -517,7 +541,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "No Purchase Necessary",
@@ -537,7 +562,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Here Friend!",
@@ -557,7 +583,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Best Friend Forever!",
@@ -577,7 +604,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Look son, a legend!",
@@ -597,7 +625,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Statue Simp",
@@ -617,7 +646,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Forge Foreman Grillin",
@@ -637,7 +667,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "The sun burns my eyes!",
@@ -657,7 +688,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "The grass ticles my feet!",
@@ -677,7 +709,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "The thorns cut my ankle!",
@@ -697,7 +730,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "The wind chills my body!",
@@ -717,7 +751,8 @@
       null,
       null
     ],
-    "group": 0
+    "group": 0,
+    "targets": null
   },
   {
     "name": "Road to Max Damage",
@@ -737,7 +772,8 @@
       750000,
       999999
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Investing in... bubbles?",
@@ -757,7 +793,8 @@
       10000,
       16000
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Avast, Bankruptcy Ho!",
@@ -777,7 +814,8 @@
       25000,
       100000
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Maximum Efficiency",
@@ -797,7 +835,8 @@
       6,
       6
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "No Time to Brews!",
@@ -817,7 +856,8 @@
       50000,
       150000
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "The Unstoppable USPS",
@@ -837,7 +877,8 @@
       750,
       1111
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Twilight Tombstone",
@@ -857,7 +898,8 @@
       1,
       1
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Achievement Cowboy",
@@ -877,7 +919,8 @@
       60,
       70
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Fishin for Fishies A",
@@ -897,7 +940,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Fishin for Fishies B",
@@ -917,7 +961,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Fishin for Fishies C",
@@ -937,7 +982,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Fishin for Fishies D",
@@ -957,7 +1003,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Doing the Dev's Job A",
@@ -977,7 +1024,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Doing the Dev's Job B",
@@ -997,7 +1045,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Doing the Dev's Job C",
@@ -1017,7 +1066,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Doing the Dev's Job D",
@@ -1037,7 +1087,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Obol, More like Garbo!",
@@ -1057,7 +1108,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Well Yes, but Actually No",
@@ -1077,7 +1129,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Lol Gottem!",
@@ -1097,7 +1150,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Into the Mix You Go!",
@@ -1117,7 +1171,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Lift with your Back!",
@@ -1137,7 +1192,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Take a Breather",
@@ -1157,7 +1213,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Pie is Better!",
@@ -1177,7 +1234,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "I am the High Tide",
@@ -1197,7 +1255,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Boppin' Spuds",
@@ -1217,7 +1276,8 @@
       null,
       null
     ],
-    "group": 1
+    "group": 1,
+    "targets": null
   },
   {
     "name": "Why so Salty?",
@@ -1237,7 +1297,8 @@
       750000,
       2000000
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Poof, Cogone!",
@@ -1257,7 +1318,8 @@
       4500,
       8000
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "My Shrines, m'lord.",
@@ -1277,7 +1339,8 @@
       120,
       150
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Printer go Brrrr",
@@ -1297,7 +1360,8 @@
       40000000,
       100000000
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "The True TD Wizard",
@@ -1317,7 +1381,8 @@
       370,
       500
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Come 'ere Critters!",
@@ -1337,7 +1402,8 @@
       15000,
       30000
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Chill Out Big Boy!",
@@ -1357,7 +1423,8 @@
       1,
       4
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Achievement Inuit",
@@ -1377,7 +1444,8 @@
       60,
       70
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Critter Collector A",
@@ -1397,7 +1465,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Critter Collector B",
@@ -1417,7 +1486,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Critter Collector C",
@@ -1437,7 +1507,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Critter Collector D",
@@ -1457,7 +1528,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Worship my Skill A",
@@ -1477,7 +1549,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Worship my Skill B",
@@ -1497,7 +1570,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Worship my Skill C",
@@ -1517,7 +1591,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Worship my Skill D",
@@ -1537,7 +1612,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Cogs, Crocs, Clocks!",
@@ -1557,7 +1633,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Star Spangled Bookworm",
@@ -1577,7 +1654,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Begone, Skeleton!",
@@ -1597,7 +1675,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Wizard Boom Boom Pow",
@@ -1617,7 +1696,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "LMNOP Up in Here",
@@ -1637,7 +1717,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Dying To Refine",
@@ -1657,7 +1738,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "But they're so Cute!",
@@ -1677,7 +1759,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "You're So Hot!",
@@ -1697,7 +1780,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "You broke my Glasses!",
@@ -1717,7 +1801,8 @@
       null,
       null
     ],
-    "group": 2
+    "group": 2,
+    "targets": null
   },
   {
     "name": "Firing Up Le Grill",
@@ -1737,7 +1822,8 @@
       200000000,
       1750000000
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Dishin' Out Some Meals",
@@ -1757,7 +1843,20 @@
       27,
       30
     ],
-    "group": 3
+    "group": 3,
+    "targets": [
+      "0",
+      "2",
+      "7",
+      "13",
+      "22",
+      "31",
+      "38",
+      "48",
+      "54",
+      "62",
+      "62"
+    ]
   },
   {
     "name": "Cracking Eggs",
@@ -1777,7 +1876,20 @@
       600,
       1500
     ],
-    "group": 3
+    "group": 3,
+    "targets": [
+      "Pet0",
+      "Pet1",
+      "Pet3",
+      "Pet2",
+      "Pet7",
+      "w4b4",
+      "Pet10",
+      "Pet5",
+      "Pet8",
+      "Pet11",
+      "PetNA"
+    ]
   },
   {
     "name": "Mob Bullet Bursting",
@@ -1797,7 +1909,8 @@
       75000000,
       300000000
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Light 'em Up Up Up",
@@ -1817,7 +1930,8 @@
       37,
       42
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Consolidating Chips",
@@ -1837,7 +1951,8 @@
       60,
       70
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Begone Troll!",
@@ -1857,7 +1972,8 @@
       10,
       1
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Achievement Astronaut",
@@ -1877,7 +1993,8 @@
       60,
       70
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Cracked Crystals",
@@ -1897,7 +2014,8 @@
       null,
       null
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Miniboss Masher",
@@ -1917,7 +2035,8 @@
       null,
       null
     ],
-    "group": 3
+    "group": 3,
+    "targets": null
   },
   {
     "name": "Sailin' Round Town",
@@ -1937,7 +2056,8 @@
       400000000,
       2000000000
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Decked out Decks",
@@ -1957,7 +2077,8 @@
       3600,
       5000
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Divinilicious Licks",
@@ -1977,7 +2098,8 @@
       750,
       900
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Truly Riveting Gaming",
@@ -1997,7 +2119,8 @@
       75000,
       200000
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Now I Aint Sayin You A...",
@@ -2017,7 +2140,8 @@
       200000,
       999999
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Slab of Legend",
@@ -2037,7 +2161,8 @@
       1300,
       1405
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Cracking The Kruk!",
@@ -2057,7 +2182,8 @@
       1,
       10
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Achievement Promethean",
@@ -2077,7 +2203,8 @@
       60,
       70
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Nope",
@@ -2097,7 +2224,8 @@
       null,
       null
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Nuh uh",
@@ -2117,7 +2245,8 @@
       null,
       null
     ],
-    "group": 4
+    "group": 4,
+    "targets": null
   },
   {
     "name": "Crop Numbah",
@@ -2137,7 +2266,8 @@
       1000,
       1400
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "OG, Oh Geez",
@@ -2157,7 +2287,8 @@
       100000,
       250000
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Peak Sneak",
@@ -2177,7 +2308,8 @@
       180,
       210
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Gold's Charm",
@@ -2197,7 +2329,8 @@
       400,
       500
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Essential Digits",
@@ -2217,7 +2350,8 @@
       100,
       125
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "I'll Take It",
@@ -2237,7 +2371,8 @@
       7500,
       15000
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Pillaging The Emperor!",
@@ -2257,7 +2392,8 @@
       1,
       1
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Achievement Theist",
@@ -2277,7 +2413,8 @@
       60,
       70
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Nope",
@@ -2297,7 +2434,8 @@
       null,
       null
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Nuh uh",
@@ -2317,7 +2455,8 @@
       null,
       null
     ],
-    "group": 5
+    "group": 5,
+    "targets": null
   },
   {
     "name": "Marathon Delver",
@@ -2337,7 +2476,8 @@
       250000,
       500000
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Record Depths",
@@ -2357,7 +2497,8 @@
       100000,
       10000
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Minehead 1HKO",
@@ -2377,7 +2518,8 @@
       1000000000,
       2000000000
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Smarti Sushi",
@@ -2397,7 +2539,8 @@
       2000,
       2500
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Undisclosed Task",
@@ -2417,7 +2560,8 @@
       100,
       125
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Undisclosed Task",
@@ -2437,7 +2581,8 @@
       7500,
       15000
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Sinking the Nautilus!",
@@ -2457,7 +2602,8 @@
       1,
       1
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Achievement Diver",
@@ -2477,7 +2623,8 @@
       60,
       70
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Nope",
@@ -2497,7 +2644,8 @@
       null,
       null
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   },
   {
     "name": "Nuh uh",
@@ -2517,6 +2665,7 @@
       null,
       null
     ],
-    "group": 6
+    "group": 6,
+    "targets": null
   }
 ]

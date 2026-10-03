@@ -1,0 +1,9 @@
+[
+  {"index": 0, "name": "Hammer", "reach": 23, "strength": 1, "staminaCost": 1},
+  {"index": 1, "name": "Mace", "reach": 40, "strength": 2, "staminaCost": 2},
+  {"index": 2, "name": "Mallet", "reach": 50, "strength": 4, "staminaCost": 3},
+  {"index": 3, "name": "Flail", "reach": 60, "strength": 7, "staminaCost": 4},
+  {"index": 4, "name": "Warhammer", "reach": 85, "strength": 15, "staminaCost": 7},
+  {"index": 5, "name": "Scepter", "reach": 130, "strength": 50, "staminaCost": 15},
+  {"index": 6, "name": "Mjolnir", "reach": 35, "strength": 250, "staminaCost": 25}
+]

@@ -10,6 +10,7 @@ export interface ItemSourceModel {
     chance?: number,
     table?: string,
     rolls?: number,
+    condition?: string,
     origin?: string,
     namedBy?: SourceNamedByEnum,
     runtime?: boolean

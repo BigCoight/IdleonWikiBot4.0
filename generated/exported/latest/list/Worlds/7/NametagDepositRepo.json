@@ -1,0 +1,7 @@
+[
+  {"deposited": 1, "multiplier": 1},
+  {"deposited": 2, "multiplier": 1.6},
+  {"deposited": 3, "multiplier": 2},
+  {"deposited": 4, "multiplier": 2.3},
+  {"deposited": 5, "multiplier": 2.5}
+]

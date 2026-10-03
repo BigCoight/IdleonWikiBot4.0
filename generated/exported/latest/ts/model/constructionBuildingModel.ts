@@ -9,5 +9,7 @@ export interface ConstructionBuildingModel {
     maxLevel: number,
     costIncrement: number,
     bonusIncrement?: number[],
-    misc: number
+    misc: number,
+    buildRequirementBase?: number,
+    unbuiltDescription?: string
 }

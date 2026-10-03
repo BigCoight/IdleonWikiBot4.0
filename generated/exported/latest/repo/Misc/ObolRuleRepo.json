@@ -1,0 +1,1102 @@
+{
+  "ObolHyper0": {
+    "item": "ObolHyper0",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolHyper1": {
+    "item": "ObolHyper1",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolHyper2": {
+    "item": "ObolHyper2",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolHyper3": {
+    "item": "ObolHyper3",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolHyperB0": {
+    "item": "ObolHyperB0",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolHyperB1": {
+    "item": "ObolHyperB1",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolHyperB2": {
+    "item": "ObolHyperB2",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolHyperB3": {
+    "item": "ObolHyperB3",
+    "tier": 5,
+    "combineChance": 0.1111111111111111,
+    "lossChance": 0,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolBronze0": {
+    "item": "ObolBronze0",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilver0": {
+    "item": "ObolSilver0",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGold0": {
+    "item": "ObolGold0",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinum0": {
+    "item": "ObolPlatinum0",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPink0": {
+    "item": "ObolPink0",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronze1": {
+    "item": "ObolBronze1",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilver1": {
+    "item": "ObolSilver1",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGold1": {
+    "item": "ObolGold1",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinum1": {
+    "item": "ObolPlatinum1",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPink1": {
+    "item": "ObolPink1",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronze2": {
+    "item": "ObolBronze2",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilver2": {
+    "item": "ObolSilver2",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGold2": {
+    "item": "ObolGold2",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinum2": {
+    "item": "ObolPlatinum2",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPink2": {
+    "item": "ObolPink2",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronze3": {
+    "item": "ObolBronze3",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilver3": {
+    "item": "ObolSilver3",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGold3": {
+    "item": "ObolGold3",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinum3": {
+    "item": "ObolPlatinum3",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPink3": {
+    "item": "ObolPink3",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeDamage": {
+    "item": "ObolBronzeDamage",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverDamage": {
+    "item": "ObolSilverDamage",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldDamage": {
+    "item": "ObolGoldDamage",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumDamage": {
+    "item": "ObolPlatinumDamage",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkDamage": {
+    "item": "ObolPinkDamage",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolPlatinumSpeed": {
+    "item": "ObolPlatinumSpeed",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolSilverMoney": {
+    "item": "ObolSilverMoney",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldMoney": {
+    "item": "ObolGoldMoney",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolBronzeMining": {
+    "item": "ObolBronzeMining",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverMining": {
+    "item": "ObolSilverMining",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldMining": {
+    "item": "ObolGoldMining",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumMining": {
+    "item": "ObolPlatinumMining",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkMining": {
+    "item": "ObolPinkMining",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeChoppin": {
+    "item": "ObolBronzeChoppin",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverChoppin": {
+    "item": "ObolSilverChoppin",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldChoppin": {
+    "item": "ObolGoldChoppin",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumChoppin": {
+    "item": "ObolPlatinumChoppin",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkChoppin": {
+    "item": "ObolPinkChoppin",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeFishing": {
+    "item": "ObolBronzeFishing",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverFishing": {
+    "item": "ObolSilverFishing",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldFishing": {
+    "item": "ObolGoldFishing",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumFishing": {
+    "item": "ObolPlatinumFishing",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkFishing": {
+    "item": "ObolPinkFishing",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeCatching": {
+    "item": "ObolBronzeCatching",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverCatching": {
+    "item": "ObolSilverCatching",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldCatching": {
+    "item": "ObolGoldCatching",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumCatching": {
+    "item": "ObolPlatinumCatching",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkCatching": {
+    "item": "ObolPinkCatching",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolSilverLuck": {
+    "item": "ObolSilverLuck",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldLuck": {
+    "item": "ObolGoldLuck",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumLuck": {
+    "item": "ObolPlatinumLuck",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkLuck": {
+    "item": "ObolPinkLuck",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzePop": {
+    "item": "ObolBronzePop",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverPop": {
+    "item": "ObolSilverPop",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldPop": {
+    "item": "ObolGoldPop",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumPop": {
+    "item": "ObolPlatinumPop",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkPop": {
+    "item": "ObolPinkPop",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeKill": {
+    "item": "ObolBronzeKill",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverKill": {
+    "item": "ObolSilverKill",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldKill": {
+    "item": "ObolGoldKill",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumKill": {
+    "item": "ObolPlatinumKill",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkKill": {
+    "item": "ObolPinkKill",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeEXP": {
+    "item": "ObolBronzeEXP",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverEXP": {
+    "item": "ObolSilverEXP",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldEXP": {
+    "item": "ObolGoldEXP",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumEXP": {
+    "item": "ObolPlatinumEXP",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkEXP": {
+    "item": "ObolPinkEXP",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeCard": {
+    "item": "ObolBronzeCard",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverCard": {
+    "item": "ObolSilverCard",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldCard": {
+    "item": "ObolGoldCard",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumCard": {
+    "item": "ObolPlatinumCard",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkCard": {
+    "item": "ObolPinkCard",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeDef": {
+    "item": "ObolBronzeDef",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverDef": {
+    "item": "ObolSilverDef",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldDef": {
+    "item": "ObolGoldDef",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumDef": {
+    "item": "ObolPlatinumDef",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkDef": {
+    "item": "ObolPinkDef",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeTrapping": {
+    "item": "ObolBronzeTrapping",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverTrapping": {
+    "item": "ObolSilverTrapping",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldTrapping": {
+    "item": "ObolGoldTrapping",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumTrapping": {
+    "item": "ObolPlatinumTrapping",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkTrapping": {
+    "item": "ObolPinkTrapping",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeCons": {
+    "item": "ObolBronzeCons",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverCons": {
+    "item": "ObolSilverCons",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldCons": {
+    "item": "ObolGoldCons",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumCons": {
+    "item": "ObolPlatinumCons",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkCons": {
+    "item": "ObolPinkCons",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolBronzeWorship": {
+    "item": "ObolBronzeWorship",
+    "tier": 0,
+    "combineChance": 0.25,
+    "lossChance": 0.1,
+    "fragmentCost": 1,
+    "coinCost": 707,
+    "fragments": 1,
+    "fragmentsWithAchievement": 1
+  },
+  "ObolSilverWorship": {
+    "item": "ObolSilverWorship",
+    "tier": 1,
+    "combineChance": 0.2,
+    "lossChance": 0.05,
+    "fragmentCost": 3,
+    "coinCost": 8375,
+    "fragments": 3,
+    "fragmentsWithAchievement": 3
+  },
+  "ObolGoldWorship": {
+    "item": "ObolGoldWorship",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 7,
+    "coinCost": 76109,
+    "fragments": 8,
+    "fragmentsWithAchievement": 9
+  },
+  "ObolPlatinumWorship": {
+    "item": "ObolPlatinumWorship",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolPinkWorship": {
+    "item": "ObolPinkWorship",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolAmarokA": {
+    "item": "ObolAmarokA",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolEfauntA": {
+    "item": "ObolEfauntA",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolChizoarA": {
+    "item": "ObolChizoarA",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolSlush": {
+    "item": "ObolSlush",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolLava": {
+    "item": "ObolLava",
+    "tier": 3,
+    "combineChance": 0.14285714285714285,
+    "lossChance": 0,
+    "fragmentCost": 16,
+    "coinCost": 598140,
+    "fragments": 20,
+    "fragmentsWithAchievement": 24
+  },
+  "ObolTroll": {
+    "item": "ObolTroll",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolFrog": {
+    "item": "ObolFrog",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolKnight": {
+    "item": "ObolKnight",
+    "tier": 2,
+    "combineChance": 0.16666666666666666,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolKruk": {
+    "item": "ObolKruk",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  },
+  "ObolEmp": {
+    "item": "ObolEmp",
+    "tier": 4,
+    "combineChance": 0.125,
+    "lossChance": 0,
+    "fragmentCost": 40,
+    "coinCost": 4700754,
+    "fragments": 50,
+    "fragmentsWithAchievement": 60
+  }
+}

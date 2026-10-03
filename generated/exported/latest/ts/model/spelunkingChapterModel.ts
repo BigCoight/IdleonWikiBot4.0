@@ -3,5 +3,6 @@ import { SpelunkingChapterBonusModel } from './spelunkingChapterBonusModel';
 export interface SpelunkingChapterModel {
     index: number,
     name: string,
-    bonuses?: SpelunkingChapterBonusModel[]
+    bonuses?: SpelunkingChapterBonusModel[],
+    thresholds?: number[]
 }

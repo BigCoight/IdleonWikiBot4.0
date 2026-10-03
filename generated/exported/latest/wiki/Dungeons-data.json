@@ -1,0 +1,369 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "ranks": [
+  {
+   "rank": 1,
+   "icon": "Dung_Rank1"
+  },
+  {
+   "rank": 2,
+   "icon": "Dung_Rank2"
+  },
+  {
+   "rank": 3,
+   "icon": "Dung_Rank3"
+  },
+  {
+   "rank": 4,
+   "icon": "Dung_Rank4"
+  },
+  {
+   "rank": 5,
+   "icon": "Dung_Rank5"
+  },
+  {
+   "rank": 6,
+   "icon": "Dung_Rank6"
+  },
+  {
+   "rank": 7,
+   "icon": "Dung_Rank7"
+  },
+  {
+   "rank": 8,
+   "icon": "Dung_Rank8"
+  },
+  {
+   "rank": 9,
+   "icon": "Dung_Rank9"
+  },
+  {
+   "rank": 10,
+   "icon": "Dung_Rank10"
+  },
+  {
+   "rank": 11,
+   "icon": "Dung_Rank11"
+  },
+  {
+   "rank": 12,
+   "icon": "Dung_Rank12"
+  },
+  {
+   "rank": 13,
+   "icon": "Dung_Rank13"
+  },
+  {
+   "rank": 14,
+   "icon": "Dung_Rank14"
+  },
+  {
+   "rank": 15,
+   "icon": "Dung_Rank15"
+  },
+  {
+   "rank": 16,
+   "icon": "Dung_Rank16"
+  },
+  {
+   "rank": 17,
+   "icon": "Dung_Rank17"
+  },
+  {
+   "rank": 18,
+   "icon": "Dung_Rank18"
+  },
+  {
+   "rank": 19,
+   "icon": "Dung_Rank19"
+  },
+  {
+   "rank": 20,
+   "icon": "Dung_Rank20"
+  },
+  {
+   "rank": 21,
+   "icon": "Dung_Rank21"
+  },
+  {
+   "rank": 22,
+   "icon": "Dung_Rank22"
+  },
+  {
+   "rank": 23,
+   "icon": "Dung_Rank23"
+  },
+  {
+   "rank": 24,
+   "icon": "Dung_Rank24"
+  },
+  {
+   "rank": 25,
+   "icon": "Dung_Rank25"
+  },
+  {
+   "rank": 26,
+   "icon": "Dung_Rank26"
+  },
+  {
+   "rank": 27,
+   "icon": "Dung_Rank27"
+  },
+  {
+   "rank": 28,
+   "icon": "Dung_Rank28"
+  },
+  {
+   "rank": 29,
+   "icon": "Dung_Rank29"
+  },
+  {
+   "rank": 30,
+   "icon": "Dung_Rank30"
+  },
+  {
+   "rank": 31,
+   "icon": "Dung_Rank31"
+  },
+  {
+   "rank": 32,
+   "icon": "Dung_Rank32"
+  },
+  {
+   "rank": 33,
+   "icon": "Dung_Rank33"
+  },
+  {
+   "rank": 34,
+   "icon": "Dung_Rank34"
+  },
+  {
+   "rank": 35,
+   "icon": "Dung_Rank35"
+  },
+  {
+   "rank": 36,
+   "icon": "Dung_Rank36"
+  },
+  {
+   "rank": 37,
+   "icon": "Dung_Rank37"
+  },
+  {
+   "rank": 38,
+   "icon": "Dung_Rank38"
+  },
+  {
+   "rank": 39,
+   "icon": "Dung_Rank39"
+  },
+  {
+   "rank": 40,
+   "icon": "Dung_Rank40"
+  },
+  {
+   "rank": 41,
+   "icon": "Dung_Rank41"
+  },
+  {
+   "rank": 42,
+   "icon": "Dung_Rank42"
+  },
+  {
+   "rank": 43,
+   "icon": "Dung_Rank43"
+  },
+  {
+   "rank": 44,
+   "icon": "Dung_Rank44"
+  },
+  {
+   "rank": 45,
+   "icon": "Dung_Rank45"
+  },
+  {
+   "rank": 46,
+   "icon": "Dung_Rank46"
+  },
+  {
+   "rank": 47,
+   "icon": "Dung_Rank47"
+  },
+  {
+   "rank": 48,
+   "icon": "Dung_Rank48"
+  },
+  {
+   "rank": 49,
+   "icon": "Dung_Rank49"
+  },
+  {
+   "rank": 50,
+   "icon": "Dung_Rank50"
+  },
+  {
+   "rank": 51,
+   "icon": "Dung_Rank51"
+  },
+  {
+   "rank": 52,
+   "icon": "Dung_Rank52"
+  },
+  {
+   "rank": 53,
+   "icon": "Dung_Rank53"
+  },
+  {
+   "rank": 54,
+   "icon": "Dung_Rank54"
+  },
+  {
+   "rank": 55,
+   "icon": "Dung_Rank55"
+  },
+  {
+   "rank": 56,
+   "icon": "Dung_Rank56"
+  },
+  {
+   "rank": 57,
+   "icon": "Dung_Rank57"
+  },
+  {
+   "rank": 58,
+   "icon": "Dung_Rank58"
+  },
+  {
+   "rank": 59,
+   "icon": "Dung_Rank59"
+  },
+  {
+   "rank": 60,
+   "icon": "Dung_Rank60"
+  },
+  {
+   "rank": 61,
+   "icon": "Dung_Rank61"
+  },
+  {
+   "rank": 62,
+   "icon": "Dung_Rank62"
+  },
+  {
+   "rank": 63,
+   "icon": "Dung_Rank63"
+  },
+  {
+   "rank": 64,
+   "icon": "Dung_Rank64"
+  },
+  {
+   "rank": 65,
+   "icon": "Dung_Rank65"
+  },
+  {
+   "rank": 66,
+   "icon": "Dung_Rank66"
+  },
+  {
+   "rank": 67,
+   "icon": "Dung_Rank67"
+  },
+  {
+   "rank": 68,
+   "icon": "Dung_Rank68"
+  },
+  {
+   "rank": 69,
+   "icon": "Dung_Rank69"
+  },
+  {
+   "rank": 70,
+   "icon": "Dung_Rank70"
+  },
+  {
+   "rank": 71,
+   "icon": "Dung_Rank71"
+  },
+  {
+   "rank": 72,
+   "icon": "Dung_Rank72"
+  },
+  {
+   "rank": 73,
+   "icon": "Dung_Rank73"
+  },
+  {
+   "rank": 74,
+   "icon": "Dung_Rank74"
+  },
+  {
+   "rank": 75,
+   "icon": "Dung_Rank75"
+  },
+  {
+   "rank": 76,
+   "icon": "Dung_Rank76"
+  },
+  {
+   "rank": 77,
+   "icon": "Dung_Rank77"
+  },
+  {
+   "rank": 78,
+   "icon": "Dung_Rank78"
+  },
+  {
+   "rank": 79,
+   "icon": "Dung_Rank79"
+  },
+  {
+   "rank": 80,
+   "icon": "Dung_Rank80"
+  },
+  {
+   "rank": 81,
+   "icon": "Dung_Rank81"
+  },
+  {
+   "rank": 82,
+   "icon": "Dung_Rank82"
+  },
+  {
+   "rank": 83,
+   "icon": "Dung_Rank83"
+  },
+  {
+   "rank": 84,
+   "icon": "Dung_Rank84"
+  },
+  {
+   "rank": 85,
+   "icon": "Dung_Rank85"
+  },
+  {
+   "rank": 86,
+   "icon": "Dung_Rank86"
+  },
+  {
+   "rank": 87,
+   "icon": "Dung_Rank87"
+  },
+  {
+   "rank": 88,
+   "icon": "Dung_Rank88"
+  },
+  {
+   "rank": 89,
+   "icon": "Dung_Rank89"
+  },
+  {
+   "rank": 90,
+   "icon": "Dung_Rank90"
+  }
+ ]
+}

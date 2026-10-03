@@ -1,0 +1,6 @@
+[
+  {"entry": 3, "figure": "door_hp", "factor": 0.01, "base": 10, "firstFloor": 1},
+  {"entry": 9, "figure": "detection", "factor": 0.1, "base": 11, "firstFloor": 0.01},
+  {"entry": 10, "figure": "coins", "factor": 0.1, "base": 11, "firstFloor": null},
+  {"entry": 11, "figure": "exp", "factor": 0.1, "base": 11, "firstFloor": null}
+]

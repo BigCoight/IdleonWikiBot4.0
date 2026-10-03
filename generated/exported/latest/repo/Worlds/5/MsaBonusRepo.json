@@ -1,0 +1,13 @@
+{
+  "0": {"index": 0, "gate": "superbit", "gateIndex": 7, "perTenWaves": 1, "wavesBefore": 0},
+  "1": {"index": 1, "gate": "superbit", "gateIndex": 13, "perTenWaves": 13, "wavesBefore": 0},
+  "2": {"index": 2, "gate": "superbit", "gateIndex": 3, "perTenWaves": 1, "wavesBefore": 0},
+  "3": {"index": 3, "gate": "superbit", "gateIndex": 20, "perTenWaves": 50, "wavesBefore": 0},
+  "4": {"index": 4, "gate": "superbit", "gateIndex": 11, "perTenWaves": 1.12, "wavesBefore": 0},
+  "5": {"index": 5, "gate": "superbit", "gateIndex": 16, "perTenWaves": 1, "wavesBefore": 0},
+  "6": {"index": 6, "gate": "emporium", "gateIndex": 12, "perTenWaves": 1.75, "wavesBefore": 0},
+  "7": {"index": 7, "gate": "emporium", "gateIndex": 13, "perTenWaves": 2, "wavesBefore": 0},
+  "8": {"index": 8, "gate": "emporium", "gateIndex": 14, "perTenWaves": 1.5, "wavesBefore": 0},
+  "9": {"index": 9, "gate": "superbit", "gateIndex": 27, "perTenWaves": 2.5, "wavesBefore": 300},
+  "10": {"index": 10, "gate": "superbit", "gateIndex": 44, "perTenWaves": 0.3, "wavesBefore": 300}
+}

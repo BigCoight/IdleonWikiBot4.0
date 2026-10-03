@@ -2,6 +2,7 @@
   {
     "group": 0,
     "index": 0,
+    "canMarbleize": true,
     "name": "Yellow Water",
     "unlockedBy": 6,
     "position": "85,169",
@@ -14,6 +15,7 @@
   {
     "group": 0,
     "index": 1,
+    "canMarbleize": true,
     "name": "Currency Booster I",
     "unlockedBy": 4,
     "position": "171,145",
@@ -26,6 +28,7 @@
   {
     "group": 0,
     "index": 2,
+    "canMarbleize": true,
     "name": "Penny Lane",
     "unlockedBy": 9,
     "position": "390,86",
@@ -38,6 +41,7 @@
   {
     "group": 0,
     "index": 3,
+    "canMarbleize": true,
     "name": "Nickel and Diming",
     "unlockedBy": 12,
     "position": "301,161",
@@ -50,6 +54,7 @@
   {
     "group": 0,
     "index": 4,
+    "canMarbleize": true,
     "name": "Dubloon Desires",
     "unlockedBy": 8,
     "position": "229,171",
@@ -62,6 +67,7 @@
   {
     "group": 0,
     "index": 5,
+    "canMarbleize": true,
     "name": "Stackin' Silver",
     "unlockedBy": 3,
     "position": "326,223",
@@ -74,6 +80,7 @@
   {
     "group": 0,
     "index": 6,
+    "canMarbleize": true,
     "name": "Stackin' Gold",
     "unlockedBy": 19,
     "position": "101,232",
@@ -86,6 +93,7 @@
   {
     "group": 0,
     "index": 7,
+    "canMarbleize": true,
     "name": "Stackin' Dollars",
     "unlockedBy": 6,
     "position": "24,183",
@@ -98,6 +106,7 @@
   {
     "group": 0,
     "index": 8,
+    "canMarbleize": false,
     "name": "Money Back Guarantee",
     "unlockedBy": 5,
     "position": "260,228",
@@ -110,6 +119,7 @@
   {
     "group": 0,
     "index": 9,
+    "canMarbleize": true,
     "name": "Fountain Filling",
     "unlockedBy": -1,
     "position": "457,110",
@@ -122,6 +132,7 @@
   {
     "group": 0,
     "index": 10,
+    "canMarbleize": false,
     "name": "Extra Space",
     "unlockedBy": 2,
     "position": "328,63",
@@ -134,6 +145,7 @@
   {
     "group": 0,
     "index": 11,
+    "canMarbleize": false,
     "name": "Taller Stacks",
     "unlockedBy": 3,
     "position": "267,104",
@@ -146,6 +158,7 @@
   {
     "group": 0,
     "index": 12,
+    "canMarbleize": true,
     "name": "Water Bender",
     "unlockedBy": 2,
     "position": "364,147",
@@ -158,6 +171,7 @@
   {
     "group": 0,
     "index": 13,
+    "canMarbleize": true,
     "name": "Monumental Boost",
     "unlockedBy": 18,
     "position": "698,225",
@@ -170,6 +184,7 @@
   {
     "group": 0,
     "index": 14,
+    "canMarbleize": true,
     "name": "Cosmological Boost",
     "unlockedBy": 9,
     "position": "520,83",
@@ -182,6 +197,7 @@
   {
     "group": 0,
     "index": 15,
+    "canMarbleize": true,
     "name": "Golden Bucket Boost",
     "unlockedBy": 16,
     "position": "644,78",
@@ -194,6 +210,7 @@
   {
     "group": 0,
     "index": 16,
+    "canMarbleize": true,
     "name": "Class EXP Boost",
     "unlockedBy": 14,
     "position": "581,64",
@@ -206,6 +223,7 @@
   {
     "group": 0,
     "index": 17,
+    "canMarbleize": true,
     "name": "Treasure Boost",
     "unlockedBy": 15,
     "position": "709,112",
@@ -218,6 +236,7 @@
   {
     "group": 0,
     "index": 18,
+    "canMarbleize": true,
     "name": "Orion Boost",
     "unlockedBy": 17,
     "position": "670,167",
@@ -230,6 +249,7 @@
   {
     "group": 0,
     "index": 19,
+    "canMarbleize": true,
     "name": "Mythril Transience",
     "unlockedBy": 4,
     "position": "159,205",
@@ -242,6 +262,7 @@
   {
     "group": 1,
     "index": 0,
+    "canMarbleize": true,
     "name": "Green Water",
     "unlockedBy": 1,
     "position": "104,239",
@@ -254,6 +275,7 @@
   {
     "group": 1,
     "index": 1,
+    "canMarbleize": true,
     "name": "Currency Booster II",
     "unlockedBy": 4,
     "position": "166,218",
@@ -266,6 +288,7 @@
   {
     "group": 1,
     "index": 2,
+    "canMarbleize": true,
     "name": "Dolla Dolla Bills",
     "unlockedBy": 10,
     "position": "404,145",
@@ -278,6 +301,7 @@
   {
     "group": 1,
     "index": 3,
+    "canMarbleize": true,
     "name": "Credit Swisse",
     "unlockedBy": 12,
     "position": "328,140",
@@ -290,6 +314,7 @@
   {
     "group": 1,
     "index": 4,
+    "canMarbleize": true,
     "name": "In Gov We Trust",
     "unlockedBy": 9,
     "position": "190,160",
@@ -302,6 +327,7 @@
   {
     "group": 1,
     "index": 5,
+    "canMarbleize": true,
     "name": "Stackin' Creds",
     "unlockedBy": 3,
     "position": "300,80",
@@ -314,6 +340,7 @@
   {
     "group": 1,
     "index": 6,
+    "canMarbleize": true,
     "name": "Stackin' T-Bills",
     "unlockedBy": 4,
     "position": "134,146",
@@ -326,6 +353,7 @@
   {
     "group": 1,
     "index": 7,
+    "canMarbleize": true,
     "name": "Stackin' Monayy",
     "unlockedBy": 0,
     "position": "41,227",
@@ -338,6 +366,7 @@
   {
     "group": 1,
     "index": 8,
+    "canMarbleize": false,
     "name": "Royal Stacks",
     "unlockedBy": 5,
     "position": "238,97",
@@ -350,6 +379,7 @@
   {
     "group": 1,
     "index": 9,
+    "canMarbleize": true,
     "name": "Regal Riches",
     "unlockedBy": 8,
     "position": "249,153",
@@ -362,6 +392,7 @@
   {
     "group": 1,
     "index": 10,
+    "canMarbleize": false,
     "name": "Marble Filling",
     "unlockedBy": -1,
     "position": "463,113",
@@ -374,6 +405,7 @@
   {
     "group": 1,
     "index": 11,
+    "canMarbleize": true,
     "name": "Greatest Desire",
     "unlockedBy": 9,
     "position": "274,210",
@@ -386,6 +418,7 @@
   {
     "group": 1,
     "index": 12,
+    "canMarbleize": true,
     "name": "Turn and Push",
     "unlockedBy": 2,
     "position": "374,85",
@@ -398,6 +431,7 @@
   {
     "group": 1,
     "index": 13,
+    "canMarbleize": true,
     "name": "Judicial Boost",
     "unlockedBy": 18,
     "position": "653,64",
@@ -410,6 +444,7 @@
   {
     "group": 1,
     "index": 14,
+    "canMarbleize": true,
     "name": "Skim Reading",
     "unlockedBy": 10,
     "position": "524,98",
@@ -422,6 +457,7 @@
   {
     "group": 1,
     "index": 15,
+    "canMarbleize": true,
     "name": "Fine Tuning",
     "unlockedBy": 16,
     "position": "642,139",
@@ -434,6 +470,7 @@
   {
     "group": 1,
     "index": 16,
+    "canMarbleize": true,
     "name": "Swingy O' Sword",
     "unlockedBy": 14,
     "position": "582,117",
@@ -446,6 +483,7 @@
   {
     "group": 1,
     "index": 17,
+    "canMarbleize": true,
     "name": "Summoneer",
     "unlockedBy": 15,
     "position": "702,149",
@@ -458,6 +496,7 @@
   {
     "group": 1,
     "index": 18,
+    "canMarbleize": true,
     "name": "Better Poppy",
     "unlockedBy": 17,
     "position": "711,92",
@@ -470,6 +509,7 @@
   {
     "group": 1,
     "index": 19,
+    "canMarbleize": true,
     "name": "Sharp Surrogate",
     "unlockedBy": 6,
     "position": "79,157",
@@ -482,6 +522,7 @@
   {
     "group": 2,
     "index": 0,
+    "canMarbleize": true,
     "name": "Red Water",
     "unlockedBy": 6,
     "position": "53,142",
@@ -494,6 +535,7 @@
   {
     "group": 2,
     "index": 1,
+    "canMarbleize": true,
     "name": "Currency Booster III",
     "unlockedBy": 5,
     "position": "154,209",
@@ -506,6 +548,7 @@
   {
     "group": 2,
     "index": 2,
+    "canMarbleize": true,
     "name": "Moolahleluja",
     "unlockedBy": 12,
     "position": "390,151",
@@ -518,6 +561,7 @@
   {
     "group": 2,
     "index": 3,
+    "canMarbleize": true,
     "name": "Shillin Grillin",
     "unlockedBy": 8,
     "position": "275,209",
@@ -530,6 +574,7 @@
   {
     "group": 2,
     "index": 4,
+    "canMarbleize": true,
     "name": "Rob Greane",
     "unlockedBy": 1,
     "position": "95,230",
@@ -542,6 +587,7 @@
   {
     "group": 2,
     "index": 5,
+    "canMarbleize": true,
     "name": "Stackin' Shillin",
     "unlockedBy": 3,
     "position": "217,225",
@@ -554,6 +600,7 @@
   {
     "group": 2,
     "index": 6,
+    "canMarbleize": true,
     "name": "Stackin' Gbacks",
     "unlockedBy": 4,
     "position": "33,199",
@@ -566,6 +613,7 @@
   {
     "group": 2,
     "index": 7,
+    "canMarbleize": true,
     "name": "Stackin' Funds",
     "unlockedBy": 19,
     "position": "121,142",
@@ -578,6 +626,7 @@
   {
     "group": 2,
     "index": 8,
+    "canMarbleize": true,
     "name": "Luck fo' REAL",
     "unlockedBy": 2,
     "position": "333,181",
@@ -590,6 +639,7 @@
   {
     "group": 2,
     "index": 9,
+    "canMarbleize": true,
     "name": "Skilluck",
     "unlockedBy": 11,
     "position": "364,64",
@@ -602,6 +652,7 @@
   {
     "group": 2,
     "index": 10,
+    "canMarbleize": true,
     "name": "Lucky Ducky",
     "unlockedBy": 11,
     "position": "247,127",
@@ -614,6 +665,7 @@
   {
     "group": 2,
     "index": 11,
+    "canMarbleize": true,
     "name": "Ducktactular",
     "unlockedBy": 8,
     "position": "309,106",
@@ -626,6 +678,7 @@
   {
     "group": 2,
     "index": 12,
+    "canMarbleize": true,
     "name": "Rubber Ducky",
     "unlockedBy": -1,
     "position": "447,117",
@@ -638,6 +691,7 @@
   {
     "group": 2,
     "index": 13,
+    "canMarbleize": true,
     "name": "Wisdom Boost",
     "unlockedBy": 18,
     "position": "640,136",
@@ -650,6 +704,7 @@
   {
     "group": 2,
     "index": 14,
+    "canMarbleize": true,
     "name": "Minaus Costs",
     "unlockedBy": 12,
     "position": "505,82",
@@ -662,6 +717,7 @@
   {
     "group": 2,
     "index": 15,
+    "canMarbleize": true,
     "name": "Enchanterest",
     "unlockedBy": 17,
     "position": "685,74",
@@ -674,6 +730,7 @@
   {
     "group": 2,
     "index": 16,
+    "canMarbleize": true,
     "name": "Pen N Paper",
     "unlockedBy": 14,
     "position": "565,94",
@@ -686,6 +743,7 @@
   {
     "group": 2,
     "index": 17,
+    "canMarbleize": true,
     "name": "Cook Maxxing",
     "unlockedBy": 16,
     "position": "623,61",
@@ -698,6 +756,7 @@
   {
     "group": 2,
     "index": 18,
+    "canMarbleize": true,
     "name": "Bubba Forever",
     "unlockedBy": 15,
     "position": "706,133",
@@ -710,6 +769,7 @@
   {
     "group": 2,
     "index": 19,
+    "canMarbleize": true,
     "name": "Rupie Monie",
     "unlockedBy": 1,
     "position": "185,149",

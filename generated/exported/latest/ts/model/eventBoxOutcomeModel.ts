@@ -1,3 +1,6 @@
+import { AccountSettingModel } from './accountSettingModel';
+import { AccountTestModel } from './accountTestModel';
+import { BoxCounterModel } from './boxCounterModel';
 import { RollRangeModel } from './rollRangeModel';
 
 export interface EventBoxOutcomeModel {
@@ -19,7 +22,10 @@ export interface EventBoxOutcomeModel {
     picks?: string[],
     states?: string[],
     grants?: string[],
+    accountTests?: AccountTestModel[],
+    accountSettings?: AccountSettingModel[],
     box: string,
     trigger: string,
-    opensWith: string
+    opensWith: string,
+    counter?: BoxCounterModel
 }

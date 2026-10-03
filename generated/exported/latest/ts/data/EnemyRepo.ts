@@ -38,7 +38,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ForgeA",
@@ -138,7 +139,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ForgeB",
@@ -210,7 +212,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bandit_Bob",
@@ -304,7 +307,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard1",
@@ -383,7 +387,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard2",
@@ -462,7 +467,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard3",
@@ -541,7 +547,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard4",
@@ -620,7 +627,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard5",
@@ -699,7 +707,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard6",
@@ -778,7 +787,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard7",
@@ -857,7 +867,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SoulCard8",
@@ -936,7 +947,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard1",
@@ -994,7 +1006,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard2",
@@ -1052,7 +1065,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard3",
@@ -1110,7 +1124,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard4",
@@ -1168,7 +1183,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard5",
@@ -1226,7 +1242,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard6",
@@ -1284,7 +1301,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard7",
@@ -1342,7 +1360,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard8",
@@ -1400,7 +1419,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard9",
@@ -1458,7 +1478,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard10",
@@ -1516,7 +1537,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "CritterCard11",
@@ -1574,7 +1596,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -1606,7 +1629,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -1638,7 +1662,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -1670,7 +1695,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "riftAll",
@@ -1733,7 +1759,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rift1",
@@ -1784,7 +1811,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rift2",
@@ -1835,7 +1863,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rift3",
@@ -1886,7 +1915,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rift4",
@@ -1937,7 +1967,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rift5",
@@ -1988,7 +2019,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     5,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogP",
@@ -2046,7 +2078,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     50,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogNest",
@@ -2090,7 +2123,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogD",
@@ -2148,7 +2182,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     45,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogY",
@@ -2206,7 +2241,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     45,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogR",
@@ -2264,7 +2300,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogW",
@@ -2322,7 +2359,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogGG",
@@ -2380,7 +2418,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "frogGR",
@@ -2438,7 +2477,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "frogGR2",
@@ -2496,7 +2536,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "frogGR3",
@@ -2554,7 +2595,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogGR4",
@@ -2612,7 +2654,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "Meteor",
@@ -2656,7 +2699,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rocky",
@@ -2714,7 +2758,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "cactus",
@@ -2772,7 +2817,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "totem",
@@ -2830,7 +2876,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     125,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "target",
@@ -2888,7 +2935,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     150,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "steakR",
@@ -2946,7 +2994,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     125,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "potatoB",
@@ -3004,7 +3053,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "snakeZ",
@@ -3062,7 +3112,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "snakeZ2",
@@ -3120,7 +3171,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "snakeZ3",
@@ -3178,7 +3230,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     50,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "iceknight",
@@ -3236,7 +3289,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "iceBossZ",
@@ -3301,7 +3355,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "iceBossZ2",
@@ -3366,7 +3421,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "iceBossZ3",
@@ -3431,7 +3487,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Crystal0",
@@ -3546,7 +3603,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Crystal1",
@@ -3661,7 +3719,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Crystal2",
@@ -3776,7 +3835,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Crystal3",
@@ -3877,7 +3937,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Crystal4",
@@ -3971,7 +4032,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Crystal5",
@@ -4072,7 +4134,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Crystal6",
@@ -4145,7 +4208,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mushG",
@@ -4258,7 +4322,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogG",
@@ -4385,7 +4450,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "beanG",
@@ -4492,7 +4558,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "slimeG",
@@ -4606,7 +4673,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     5,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "snakeG",
@@ -4733,7 +4801,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     9,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "carrotO",
@@ -4826,7 +4895,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     13,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "goblinG",
@@ -4925,7 +4995,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     15,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "plank",
@@ -5039,7 +5110,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     45,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "frogBIG",
@@ -5159,7 +5231,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "branch",
@@ -5259,7 +5332,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     40,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "acorn",
@@ -5344,7 +5418,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     75,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mushW",
@@ -5443,7 +5518,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     150,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "poopSmall",
@@ -5563,7 +5639,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     220,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ratB",
@@ -5669,7 +5746,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     250,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "poopD",
@@ -5747,7 +5825,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     50,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rockG",
@@ -5791,7 +5870,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     50,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rockB",
@@ -5835,7 +5915,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     50,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "rockS",
@@ -5879,7 +5960,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     15,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "jarSand",
@@ -5978,7 +6060,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     22,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mimicA",
@@ -6085,7 +6168,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     28,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "crabcake",
@@ -6184,7 +6268,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     38,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "coconut",
@@ -6283,7 +6368,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     52,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "sandcastle",
@@ -6382,7 +6468,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     60,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "pincermin",
@@ -6474,7 +6561,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     70,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "potato",
@@ -6560,7 +6648,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     100,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "steak",
@@ -6652,7 +6741,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     120,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "moonman",
@@ -6758,7 +6848,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     140,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "sandgiant",
@@ -6850,7 +6941,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     155,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "snailZ",
@@ -6942,7 +7034,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     155,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "sheep",
@@ -7041,7 +7134,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     170,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "flake",
@@ -7140,7 +7234,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     195,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "stache",
@@ -7240,7 +7335,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2500,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ram",
@@ -7339,7 +7435,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     220,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "bloque",
@@ -7438,7 +7535,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     260,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mamoth",
@@ -7544,7 +7642,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     300,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "snowball",
@@ -7650,7 +7749,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     340,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "penguin",
@@ -7742,7 +7842,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     380,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "thermostat",
@@ -7848,7 +7949,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     450,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "glass",
@@ -7940,7 +8042,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     550,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "snakeB",
@@ -8032,7 +8135,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     650,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "speaker",
@@ -8124,7 +8228,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     800,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "eye",
@@ -8216,7 +8321,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Iceball",
@@ -8260,7 +8366,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1250,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mushP",
@@ -8352,7 +8459,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1500,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4a2",
@@ -8458,7 +8566,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1750,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4a3",
@@ -8550,7 +8659,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2200,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "demonP",
@@ -8642,7 +8752,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2600,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4b2",
@@ -8734,7 +8845,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     3000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4b1",
@@ -8826,7 +8938,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     3500,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4b3",
@@ -8925,7 +9038,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     4300,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4b4",
@@ -9017,7 +9131,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     5000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4b5",
@@ -9109,7 +9224,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     5800,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4c1",
@@ -9201,7 +9317,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6700,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4c2",
@@ -9293,7 +9410,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     7500,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4c3",
@@ -9385,7 +9503,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     8000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w4c4",
@@ -9477,7 +9596,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     10000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5a1",
@@ -9576,7 +9696,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     12000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5a2",
@@ -9675,7 +9796,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     12000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5a3",
@@ -9767,7 +9889,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     14000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5a4",
@@ -9866,7 +9989,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     16000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5a5",
@@ -9965,7 +10089,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     18000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5b1",
@@ -10057,7 +10182,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     18000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5b2",
@@ -10149,7 +10275,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5b3",
@@ -10248,7 +10375,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5b4",
@@ -10347,7 +10475,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5b5",
@@ -10439,7 +10568,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     25000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5b6",
@@ -10538,7 +10668,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     25000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5c1",
@@ -10630,7 +10761,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     200000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w5c2",
@@ -10729,7 +10861,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     30000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6a1",
@@ -10761,6 +10894,20 @@ export const initEnemyRepo = () => {
                         "quantity": 4,
                         "kind": DropKindEnum.Recipe,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats90",
+                        "chance": 5e-07,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Straw Hat found in the Ninja Castle)"
+                    },
+                    {
+                        "item": "EquipmentHats91",
+                        "chance": 3.4000000000000003e-07,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Wig Bandana found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable29",
@@ -10821,7 +10968,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     40000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6a2",
@@ -10860,6 +11008,13 @@ export const initEnemyRepo = () => {
                         "quantity": 1,
                         "kind": DropKindEnum.Card,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats104",
+                        "chance": 4e-07,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Charcoal Hat found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable29",
@@ -10920,7 +11075,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     50000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6a3",
@@ -10952,6 +11108,13 @@ export const initEnemyRepo = () => {
                         "quantity": 6,
                         "kind": DropKindEnum.Recipe,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats92",
+                        "chance": 2.3120000000000003e-07,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Funky Hat found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable29",
@@ -11012,7 +11175,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6a4",
@@ -11044,6 +11208,20 @@ export const initEnemyRepo = () => {
                         "quantity": 7,
                         "kind": DropKindEnum.Recipe,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats93",
+                        "chance": 1.5721600000000002e-07,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Reinforced Headband found in the Ninja Castle)"
+                    },
+                    {
+                        "item": "EquipmentHats94",
+                        "chance": 1.0690688000000003e-07,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Shogun Helmet found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable29",
@@ -11104,7 +11282,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     90000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6a5",
@@ -11136,6 +11315,13 @@ export const initEnemyRepo = () => {
                         "quantity": 1,
                         "kind": DropKindEnum.Card,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats95",
+                        "chance": 7.269667840000002e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Gilded Headband found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable29",
@@ -11196,7 +11382,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     100000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6b1",
@@ -11221,6 +11408,13 @@ export const initEnemyRepo = () => {
                         "quantity": 1,
                         "kind": DropKindEnum.Card,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats96",
+                        "chance": 4.943374131200002e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Bamboo Hat found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable30",
@@ -11281,7 +11475,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     120000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6b2",
@@ -11320,6 +11515,13 @@ export const initEnemyRepo = () => {
                         "quantity": 1,
                         "kind": DropKindEnum.Card,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats97",
+                        "chance": 3.361494409216001e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Festive Beast Mask found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable30",
@@ -11380,7 +11582,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     140000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6b3",
@@ -11412,6 +11615,13 @@ export const initEnemyRepo = () => {
                         "quantity": 27,
                         "kind": DropKindEnum.Recipe,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats98",
+                        "chance": 2.2858161982668813e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Heiress Headdress found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable30",
@@ -11472,7 +11682,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     170000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6b4",
@@ -11504,6 +11715,13 @@ export const initEnemyRepo = () => {
                         "quantity": 26,
                         "kind": DropKindEnum.Recipe,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats99",
+                        "chance": 1.5543550148214793e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Spirited Mane found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable30",
@@ -11564,7 +11782,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     250000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6c1",
@@ -11596,6 +11815,13 @@ export const initEnemyRepo = () => {
                         "quantity": 25,
                         "kind": DropKindEnum.Recipe,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats100",
+                        "chance": 1.056961410078606e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Fiery Mane found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable31",
@@ -11656,7 +11882,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     300000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6c2",
@@ -11783,7 +12010,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     400000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6d1",
@@ -11808,6 +12036,13 @@ export const initEnemyRepo = () => {
                         "quantity": 1,
                         "kind": DropKindEnum.Card,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats102",
+                        "chance": 4.887389560203475e-09,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Fanned Blossomage found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable32",
@@ -11868,7 +12103,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     500000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6d2",
@@ -11900,6 +12136,13 @@ export const initEnemyRepo = () => {
                         "quantity": 24,
                         "kind": DropKindEnum.Recipe,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats103",
+                        "chance": 3.323424900938363e-09,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Dainty Brim found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable32",
@@ -11960,7 +12203,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w6d3",
@@ -11999,6 +12243,13 @@ export const initEnemyRepo = () => {
                         "quantity": 1,
                         "kind": DropKindEnum.Item,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "EquipmentHats101",
+                        "chance": 7.187337588534522e-09,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Mob Cosplay Craze, and the Guardian Mane found in the Ninja Castle)"
                     },
                     {
                         "item": "DropTable32",
@@ -12059,7 +12310,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     100000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "caveA",
@@ -12110,7 +12362,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     10000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "caveB",
@@ -12176,7 +12429,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     500000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "caveC",
@@ -12263,7 +12517,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     100000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "caveD",
@@ -12371,7 +12626,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "reindeer",
@@ -12422,7 +12678,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a1",
@@ -12514,7 +12771,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a2",
@@ -12606,7 +12864,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a3",
@@ -12699,7 +12958,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a4",
@@ -12798,7 +13058,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a5",
@@ -12891,7 +13152,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a6",
@@ -12976,7 +13238,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a7",
@@ -13076,7 +13339,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a8",
@@ -13161,7 +13425,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a10",
@@ -13247,7 +13512,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a9",
@@ -13332,7 +13598,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a11",
@@ -13431,7 +13698,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7a12",
@@ -13523,7 +13791,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b1",
@@ -13622,7 +13891,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b2",
@@ -13714,7 +13984,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b3",
@@ -13807,7 +14078,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b4",
@@ -13906,7 +14178,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b5",
@@ -13998,7 +14271,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b6",
@@ -14090,7 +14364,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b7",
@@ -14182,7 +14457,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b8",
@@ -14274,7 +14550,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b9",
@@ -14373,7 +14650,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b10",
@@ -14465,7 +14743,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b11",
@@ -14564,7 +14843,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7b12",
@@ -14663,7 +14943,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     100,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -14695,7 +14976,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "w7d1",
@@ -14760,7 +15042,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     30,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mushR",
@@ -14845,7 +15128,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "shovelR",
@@ -14911,7 +15195,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     200,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "skele",
@@ -14977,7 +15262,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     3000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "skele2",
@@ -15069,7 +15355,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "wolfA",
@@ -15143,6 +15430,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key1",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Amarok"
@@ -15228,7 +15529,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1200,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "wolfB",
@@ -15309,6 +15611,20 @@ export const initEnemyRepo = () => {
                         "quantity": 4,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key1",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Chaotic Amarok"
@@ -15394,7 +15710,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "wolfC",
@@ -15475,6 +15792,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key1",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Radiant Amarok"
@@ -15560,7 +15891,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss2A",
@@ -15641,6 +15973,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key2",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Efaunt"
@@ -15726,7 +16072,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss2B",
@@ -15800,6 +16147,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key2",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Chaotic Efaunt"
@@ -15885,7 +16246,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss2C",
@@ -15959,6 +16321,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key2",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Gilded Efaunt"
@@ -16044,11 +16420,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss3A",
                 "drops": [
+                    {
+                        "item": "Crystal3",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -16104,6 +16488,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key3",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Chizoar"
@@ -16179,11 +16577,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss3B",
                 "drops": [
+                    {
+                        "item": "Crystal3",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -16239,6 +16645,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key3",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Chaotic Chizoar"
@@ -16314,11 +16734,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss3C",
                 "drops": [
+                    {
+                        "item": "Crystal3",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -16381,6 +16809,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key3",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Blighted Chizoar"
@@ -16466,11 +16908,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss4A",
                 "drops": [
+                    {
+                        "item": "Crystal4",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -16519,6 +16969,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key4",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Massive Troll"
@@ -16604,11 +17068,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss4B",
                 "drops": [
+                    {
+                        "item": "Crystal4",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -16657,6 +17129,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key4",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Chaotic Troll"
@@ -16742,11 +17228,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss4C",
                 "drops": [
+                    {
+                        "item": "Crystal4",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -16809,6 +17303,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key4",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Blitzkrieg Troll"
@@ -16894,11 +17402,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss5A",
                 "drops": [
+                    {
+                        "item": "Crystal5",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -16961,6 +17477,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key5",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Kattlekruk"
@@ -17046,11 +17576,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss5B",
                 "drops": [
+                    {
+                        "item": "Crystal5",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -17120,6 +17658,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key5",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Chaotic Kattlekruk"
@@ -17205,11 +17757,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss5C",
                 "drops": [
+                    {
+                        "item": "Crystal5",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -17279,6 +17839,20 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+                    },
+                    {
+                        "item": "Key5",
+                        "chance": 0.04,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
                     }
                 ],
                 "displayName": "Sacrilegious Kattlekruk"
@@ -17364,11 +17938,19 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Boss6A",
                 "drops": [
+                    {
+                        "item": "Crystal6",
+                        "chance": 1,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
                     {
                         "item": "COIN",
                         "chance": 1,
@@ -17392,14 +17974,14 @@ export const initEnemyRepo = () => {
                     },
                     {
                         "item": "CardsZ22",
-                        "chance": 0.001,
+                        "chance": 0.0005,
                         "quantity": 1,
                         "kind": DropKindEnum.Card,
                         "questLink": undefined
                     },
                     {
                         "item": "CardsZ23",
-                        "chance": 0.001,
+                        "chance": 0.0001,
                         "quantity": 1,
                         "kind": DropKindEnum.Card,
                         "questLink": undefined
@@ -17438,6 +18020,13 @@ export const initEnemyRepo = () => {
                         "quantity": 2,
                         "kind": DropKindEnum.SubTable,
                         "questLink": undefined
+                    },
+                    {
+                        "item": "PremiumGem",
+                        "chance": 0.08333333333333333,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
                     }
                 ],
                 "displayName": "Emperor"
@@ -17523,84 +18112,10 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
-            },
-            "drops": {
-                "monster": "Boss6B",
-                "drops": [
-                    {
-                        "item": "COIN",
-                        "chance": 1,
-                        "quantity": 1000000,
-                        "kind": DropKindEnum.Coin,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "EmpPart",
-                        "chance": 0.04,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Item,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "CardsZ21",
-                        "chance": 0.001,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Card,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "CardsZ22",
-                        "chance": 0.001,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Card,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "CardsZ23",
-                        "chance": 0.001,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Card,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "EquipmentCape17",
-                        "chance": 2.5e-05,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Item,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "ObolEmp",
-                        "chance": 4e-05,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Item,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "DropTable30",
-                        "chance": 1,
-                        "quantity": 2,
-                        "kind": DropKindEnum.SubTable,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "DropTable31",
-                        "chance": 1,
-                        "quantity": 2,
-                        "kind": DropKindEnum.SubTable,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "DropTable32",
-                        "chance": 1,
-                        "quantity": 2,
-                        "kind": DropKindEnum.SubTable,
-                        "questLink": undefined
-                    }
                 ],
-                "displayName": "Chaotic Emperor"
+                "bossHpBar": false
             },
+            "drops": undefined,
             "mapData": undefined,
             "navigation": {
                 "internalName": "Boss6B",
@@ -17682,84 +18197,10 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
-            },
-            "drops": {
-                "monster": "Boss6C",
-                "drops": [
-                    {
-                        "item": "COIN",
-                        "chance": 1,
-                        "quantity": 1000000,
-                        "kind": DropKindEnum.Coin,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "EmpPart",
-                        "chance": 0.04,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Item,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "CardsZ21",
-                        "chance": 0.001,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Card,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "CardsZ22",
-                        "chance": 0.001,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Card,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "CardsZ23",
-                        "chance": 0.001,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Card,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "EquipmentCape17",
-                        "chance": 2.5e-05,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Item,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "ObolEmp",
-                        "chance": 4e-05,
-                        "quantity": 1,
-                        "kind": DropKindEnum.Item,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "DropTable30",
-                        "chance": 1,
-                        "quantity": 2,
-                        "kind": DropKindEnum.SubTable,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "DropTable31",
-                        "chance": 1,
-                        "quantity": 2,
-                        "kind": DropKindEnum.SubTable,
-                        "questLink": undefined
-                    },
-                    {
-                        "item": "DropTable32",
-                        "chance": 1,
-                        "quantity": 2,
-                        "kind": DropKindEnum.SubTable,
-                        "questLink": undefined
-                    }
                 ],
-                "displayName": "Sovereign Emperor"
+                "bossHpBar": false
             },
+            "drops": undefined,
             "mapData": undefined,
             "navigation": {
                 "internalName": "Boss6C",
@@ -17841,7 +18282,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "poopBig",
@@ -17949,7 +18391,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     400,
                     20
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "babayaga",
@@ -18050,7 +18493,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     100,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "slimeB",
@@ -18137,7 +18581,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     100,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -18169,7 +18614,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     500,
                     20
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "babaHour",
@@ -18277,7 +18723,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     800,
                     450
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "babaMummy",
@@ -18392,7 +18839,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20000,
                     450
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "mini3a",
@@ -18500,7 +18948,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     3000,
                     450
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "mini4a",
@@ -18608,7 +19057,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     150000,
                     450
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mini5a",
@@ -18716,7 +19166,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000000,
                     450
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mini6a",
@@ -18810,7 +19261,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "xmasEvent",
@@ -18896,7 +19348,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "xmasEvent2",
@@ -18982,7 +19435,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "xmasEvent3",
@@ -19068,7 +19522,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "xmasEvent4",
@@ -19175,7 +19630,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "loveEvent",
@@ -19261,7 +19717,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "loveEvent2",
@@ -19354,7 +19811,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "loveEvent3",
@@ -19426,7 +19884,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "EasterEvent1",
@@ -19512,7 +19971,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "EasterEvent2",
@@ -19605,7 +20065,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SummerEvent1",
@@ -19670,7 +20131,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SummerEvent2",
@@ -19770,7 +20232,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "springEvent1",
@@ -19835,7 +20298,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "springEvent2",
@@ -19942,7 +20406,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "fallEvent1",
@@ -20049,7 +20514,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "anni4Event1",
@@ -20149,7 +20615,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "cropfallEvent1",
@@ -20249,7 +20716,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "luckEvent1",
@@ -20342,7 +20810,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "luckEvent2",
@@ -20421,7 +20890,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "anni5Event1",
@@ -20528,7 +20998,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -20560,7 +21031,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     5,
                     5
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ghost",
@@ -20646,7 +21118,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "slimeR",
@@ -20725,7 +21198,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "sheepB",
@@ -20818,7 +21292,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     22,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "snakeY",
@@ -20904,7 +21379,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     22,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -20936,7 +21412,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     300000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -20968,7 +21445,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     4300,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21000,7 +21478,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     120000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21032,7 +21511,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21064,7 +21544,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21096,7 +21577,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21128,7 +21610,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21160,7 +21643,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21192,7 +21676,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21224,7 +21709,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     22,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "crabcakeB",
@@ -21296,7 +21782,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "shovelY",
@@ -21368,7 +21855,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21400,7 +21888,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21432,7 +21921,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21464,7 +21954,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21496,7 +21987,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21528,7 +22020,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21560,7 +22053,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21592,7 +22086,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21624,7 +22119,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21656,7 +22152,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21688,7 +22185,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21720,7 +22218,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21752,7 +22251,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21784,7 +22284,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21816,7 +22317,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21848,7 +22350,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21880,7 +22383,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21912,7 +22416,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21944,7 +22449,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -21976,7 +22482,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "fm_rat",
@@ -22042,7 +22549,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2500,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22074,7 +22582,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2500,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22106,7 +22615,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     2500,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22138,7 +22648,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22170,7 +22681,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22202,7 +22714,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22234,7 +22747,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22266,7 +22780,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22298,7 +22813,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     600000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22330,7 +22846,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22362,7 +22879,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22394,7 +22912,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22426,7 +22945,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     80000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -22458,7 +22978,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Copper",
@@ -22528,7 +23049,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Iron",
@@ -22599,7 +23121,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Gold",
@@ -22664,7 +23187,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Plat",
@@ -22734,7 +23258,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Dementia",
@@ -22792,7 +23317,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Void",
@@ -22863,7 +23389,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Lustre",
@@ -22921,7 +23448,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Starfire",
@@ -22991,7 +23519,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Dreadlo",
@@ -23049,7 +23578,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Godshard",
@@ -23119,7 +23649,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Prehistrium",
@@ -23177,7 +23708,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Marble",
@@ -23235,7 +23767,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Motherlode",
@@ -23293,7 +23826,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "OakTree",
@@ -23351,7 +23885,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BirchTree",
@@ -23409,7 +23944,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "JungleTree",
@@ -23467,7 +24003,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ForestTree",
@@ -23525,7 +24062,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "PalmTree",
@@ -23583,7 +24121,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ToiletTree",
@@ -23641,7 +24180,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "StumpTree",
@@ -23699,7 +24239,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SaharanFoal",
@@ -23757,7 +24298,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree7",
@@ -23815,7 +24357,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "AlienTree",
@@ -23873,7 +24416,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree8",
@@ -23931,7 +24475,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree9",
@@ -23989,7 +24534,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree10",
@@ -24047,7 +24593,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree11",
@@ -24105,7 +24652,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree12",
@@ -24163,7 +24711,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree13",
@@ -24221,7 +24770,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Tree14",
@@ -24279,7 +24829,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "MotherlodeTREE",
@@ -24337,7 +24888,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "FishSmall",
@@ -24400,7 +24952,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "FishMed",
@@ -24463,7 +25016,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "FishBig",
@@ -24514,7 +25068,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "FishEquinox",
@@ -24565,7 +25120,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "MotherlodeFISH",
@@ -24623,7 +25179,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish1",
@@ -24674,7 +25231,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish2",
@@ -24725,7 +25283,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish3",
@@ -24776,7 +25335,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish4",
@@ -24827,7 +25387,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish5",
@@ -24878,7 +25439,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish6",
@@ -24929,7 +25491,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish7",
@@ -24980,7 +25543,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish8",
@@ -25031,7 +25595,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish9",
@@ -25082,7 +25647,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish10",
@@ -25133,7 +25699,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish11",
@@ -25184,7 +25751,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish12",
@@ -25235,7 +25803,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish13",
@@ -25286,7 +25855,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Fish14",
@@ -25337,7 +25907,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest1",
@@ -25388,7 +25959,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest2",
@@ -25439,7 +26011,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest3",
@@ -25490,7 +26063,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest4",
@@ -25541,7 +26115,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest5",
@@ -25592,7 +26167,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest6",
@@ -25643,7 +26219,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest7",
@@ -25694,7 +26271,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest8",
@@ -25745,7 +26323,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest9",
@@ -25796,7 +26375,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest10",
@@ -25847,7 +26427,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest11",
@@ -25898,7 +26479,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest12",
@@ -25949,7 +26531,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest13",
@@ -26000,7 +26583,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest14",
@@ -26051,7 +26635,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BugNest15",
@@ -26102,7 +26687,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug1",
@@ -26160,7 +26746,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug2",
@@ -26244,7 +26831,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug3",
@@ -26302,7 +26890,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug4",
@@ -26360,7 +26949,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug5",
@@ -26418,7 +27008,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug6",
@@ -26476,7 +27067,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug7",
@@ -26534,7 +27126,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug8",
@@ -26592,7 +27185,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug9",
@@ -26650,7 +27244,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug10",
@@ -26708,7 +27303,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug11",
@@ -26766,7 +27362,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug12",
@@ -26824,7 +27421,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug13",
@@ -26882,7 +27480,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug15",
@@ -26940,7 +27539,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     6,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Bug14",
@@ -26998,7 +27598,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "BossPart",
@@ -27042,7 +27643,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     20,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "EfauntArm",
@@ -27093,7 +27695,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Spelunking0",
@@ -27151,7 +27754,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Spelunking1",
@@ -27209,7 +27813,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Spelunking2",
@@ -27267,7 +27872,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Spelunking3",
@@ -27325,7 +27931,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Spelunking4",
@@ -27383,7 +27990,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Spelunking5",
@@ -27441,7 +28049,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SpelunkingCard0",
@@ -27499,7 +28108,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SpelunkingCard1",
@@ -27557,7 +28167,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SpelunkingCard2",
@@ -27615,7 +28226,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SpelunkingCard3",
@@ -27673,7 +28285,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SpelunkingCard4",
@@ -27731,7 +28344,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     1000,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "SpelunkingCard5",
@@ -27789,7 +28403,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestA1",
@@ -27889,7 +28504,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestB1",
@@ -28010,7 +28626,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestC1",
@@ -28124,7 +28741,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestD1",
@@ -28168,7 +28786,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestA2",
@@ -28282,7 +28901,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestB2",
@@ -28410,7 +29030,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestC2",
@@ -28517,7 +29138,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestD2",
@@ -28561,7 +29183,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestA3",
@@ -28675,7 +29298,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestB3",
@@ -28796,7 +29420,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestC3",
@@ -28903,7 +29528,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestD3",
@@ -28947,7 +29573,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestA4",
@@ -29054,7 +29681,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestB4",
@@ -29168,7 +29796,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestC4",
@@ -29261,7 +29890,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestD4",
@@ -29305,7 +29935,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestA5",
@@ -29405,7 +30036,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestB5",
@@ -29512,7 +30144,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestC5",
@@ -29612,7 +30245,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestD5",
@@ -29656,7 +30290,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestA6",
@@ -29763,7 +30398,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestB6",
@@ -29863,7 +30499,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestC6",
@@ -29963,7 +30600,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "ChestD6",
@@ -30007,7 +30645,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30039,7 +30678,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30071,7 +30711,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30103,7 +30744,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30135,7 +30777,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30167,7 +30810,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30199,7 +30843,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30231,7 +30876,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30263,7 +30909,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     5,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "mushPtutorial",
@@ -30307,7 +30954,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     150,
                     1
-                ]
+                ],
+                "bossHpBar": true
             },
             "drops": {
                 "monster": "demonPtutorial",
@@ -30351,7 +30999,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "AlienTreetutorial",
@@ -30395,7 +31044,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "Starlight",
@@ -30439,7 +31089,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     1
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": {
                 "monster": "behemoth",
@@ -30483,7 +31134,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     0
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30515,7 +31167,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     0
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30547,7 +31200,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     0
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,
@@ -30579,7 +31233,8 @@ export const initEnemyRepo = () => {
                 "damages": [
                     0,
                     0
-                ]
+                ],
+                "bossHpBar": false
             },
             "drops": undefined,
             "mapData": undefined,

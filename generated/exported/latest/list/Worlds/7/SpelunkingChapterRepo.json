@@ -9,7 +9,10 @@
         "artifactBoosted": 1,
         "requiredPages": 100,
         "particleHue": 320,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": null,
+        "leastPages": 100,
+        "readChances": [1, 0.625, 0.546875]
       },
       {
         "name": "+{% Total Spelunking Efficiency",
@@ -17,7 +20,10 @@
         "artifactBoosted": 1,
         "requiredPages": 2000,
         "particleHue": 320,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.375,
+        "leastPages": 2000,
+        "readChances": [0, 0.375, 0.328125]
       },
       {
         "name": "+{% Faster Spelunking Speed",
@@ -25,9 +31,13 @@
         "artifactBoosted": 1,
         "requiredPages": 25000,
         "particleHue": 320,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.125,
+        "leastPages": 25000,
+        "readChances": [0, 0, 0.125]
       }
-    ]
+    ],
+    "thresholds": [100, 2000, 25000]
   },
   {
     "index": 1,
@@ -39,7 +49,10 @@
         "artifactBoosted": 1,
         "requiredPages": 100,
         "particleHue": 320,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": null,
+        "leastPages": 100,
+        "readChances": [1, 0.5, 0.3125, 0.2734375]
       },
       {
         "name": "+{% Spelunking EXP gain",
@@ -47,7 +60,10 @@
         "artifactBoosted": 1,
         "requiredPages": 2500,
         "particleHue": 80,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.5,
+        "leastPages": 2500,
+        "readChances": [0, 0.5, 0.3125, 0.2734375]
       },
       {
         "name": "}x Total Spelunking POW",
@@ -55,7 +71,10 @@
         "artifactBoosted": 1,
         "requiredPages": 10000,
         "particleHue": 80,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.375,
+        "leastPages": 10000,
+        "readChances": [0, 0, 0.375, 0.328125]
       },
       {
         "name": "}x Total Amber Found",
@@ -63,9 +82,13 @@
         "artifactBoosted": 1,
         "requiredPages": 200000,
         "particleHue": 80,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.125,
+        "leastPages": 200000,
+        "readChances": [0, 0, 0, 0.125]
       }
-    ]
+    ],
+    "thresholds": [100, 2500, 10000, 200000]
   },
   {
     "index": 2,
@@ -77,7 +100,10 @@
         "artifactBoosted": 1,
         "requiredPages": 100,
         "particleHue": 150,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": null,
+        "leastPages": 100,
+        "readChances": [1, 0.625, 0.546875]
       },
       {
         "name": "+{% Faster Stamina Regeneration",
@@ -85,7 +111,10 @@
         "artifactBoosted": 1,
         "requiredPages": 10000,
         "particleHue": 150,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.375,
+        "leastPages": 10000,
+        "readChances": [0, 0.375, 0.328125]
       },
       {
         "name": "{% extra Overstim Fill Rate",
@@ -93,9 +122,13 @@
         "artifactBoosted": 1,
         "requiredPages": 200000,
         "particleHue": 150,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.125,
+        "leastPages": 200000,
+        "readChances": [0, 0, 0.125]
       }
-    ]
+    ],
+    "thresholds": [100, 10000, 200000]
   },
   {
     "index": 3,
@@ -107,7 +140,10 @@
         "artifactBoosted": 1,
         "requiredPages": 100,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": null,
+        "leastPages": 100,
+        "readChances": [1, 0.5, 0.3125, 0.2734375]
       },
       {
         "name": "+{% Spelunking EXP gain",
@@ -115,7 +151,10 @@
         "artifactBoosted": 1,
         "requiredPages": 4000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.5,
+        "leastPages": 4000,
+        "readChances": [0, 0.5, 0.3125, 0.2734375]
       },
       {
         "name": "+{% chance to not use up Elixir",
@@ -123,7 +162,10 @@
         "artifactBoosted": 1,
         "requiredPages": 100000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.375,
+        "leastPages": 100000,
+        "readChances": [0, 0, 0.375, 0.328125]
       },
       {
         "name": "{% extra Chapter LVs from Pages",
@@ -131,9 +173,13 @@
         "artifactBoosted": 1,
         "requiredPages": 2500000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.125,
+        "leastPages": 2500000,
+        "readChances": [0, 0, 0, 0.125]
       }
-    ]
+    ],
+    "thresholds": [100, 4000, 100000, 2500000]
   },
   {
     "index": 4,
@@ -145,7 +191,10 @@
         "artifactBoosted": 1,
         "requiredPages": 100,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": null,
+        "leastPages": 100,
+        "readChances": [1, 0.625, 0.546875]
       },
       {
         "name": "}x Total Amber Found",
@@ -153,7 +202,10 @@
         "artifactBoosted": 1,
         "requiredPages": 80000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.375,
+        "leastPages": 80000,
+        "readChances": [0, 0.375, 0.328125]
       },
       {
         "name": "}x Total Spelunking POW",
@@ -161,9 +213,13 @@
         "artifactBoosted": 1,
         "requiredPages": 5000000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.125,
+        "leastPages": 5000000,
+        "readChances": [0, 0, 0.125]
       }
-    ]
+    ],
+    "thresholds": [100, 80000, 5000000]
   },
   {
     "index": 5,
@@ -175,7 +231,10 @@
         "artifactBoosted": 1,
         "requiredPages": 5000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": null,
+        "leastPages": 100,
+        "readChances": [1, 0.625, 0.546875]
       },
       {
         "name": "}x Total Amber Found",
@@ -183,7 +242,10 @@
         "artifactBoosted": 1,
         "requiredPages": 80000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.375,
+        "leastPages": 80000,
+        "readChances": [0, 0.375, 0.328125]
       },
       {
         "name": "+{% Faster Stamina Regeneration",
@@ -191,9 +253,13 @@
         "artifactBoosted": 1,
         "requiredPages": 1000000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.125,
+        "leastPages": 1000000,
+        "readChances": [0, 0, 0.125]
       }
-    ]
+    ],
+    "thresholds": [100, 80000, 1000000]
   },
   {
     "index": 6,
@@ -205,7 +271,10 @@
         "artifactBoosted": 1,
         "requiredPages": 100,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": null,
+        "leastPages": 100,
+        "readChances": [1, 0.625, 0.546875]
       },
       {
         "name": "}x Filler",
@@ -213,7 +282,10 @@
         "artifactBoosted": 1,
         "requiredPages": 80000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.375,
+        "leastPages": 80000,
+        "readChances": [0, 0.375, 0.328125]
       },
       {
         "name": "}x Filler",
@@ -221,8 +293,12 @@
         "artifactBoosted": 1,
         "requiredPages": 5000000,
         "particleHue": 0,
-        "unreadColumn7": 0
+        "unreadColumn7": 0,
+        "tryChance": 0.125,
+        "leastPages": 5000000,
+        "readChances": [0, 0, 0.125]
       }
-    ]
+    ],
+    "thresholds": [100, 80000, 5000000]
   }
 ]

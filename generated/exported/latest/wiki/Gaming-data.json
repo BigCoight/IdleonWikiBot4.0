@@ -1,0 +1,1224 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "superbits": [
+  {
+   "index": 0,
+   "page": 0,
+   "row": 0,
+   "column": 0,
+   "name": "Bits Per Achievement",
+   "text": "x1.03₣ per Achievement you've unlocked .",
+   "cost": 1000000000.0
+  },
+  {
+   "index": 1,
+   "page": 0,
+   "row": 0,
+   "column": 1,
+   "name": "Plant evo",
+   "text": "+1 Max Evolution for all plants. This is 20x rarer than normal evolutions",
+   "cost": 30000000000.0
+  },
+  {
+   "index": 2,
+   "page": 0,
+   "row": 0,
+   "column": 2,
+   "name": "obol stat booster",
+   "text": "All obols give +40% more STR/AGI/WIS/LUK than what they say they do!",
+   "cost": 2000000000000.0
+  },
+  {
+   "index": 3,
+   "page": 0,
+   "row": 0,
+   "column": 3,
+   "name": "MSA Sailing",
+   "text": "MSA now gives +1% bonus Sailing Speed per 10 total Waves",
+   "cost": 5e+16
+  },
+  {
+   "index": 4,
+   "page": 0,
+   "row": 0,
+   "column": 4,
+   "name": "Moar Bubbles",
+   "text": "+20% chance for +1 more bubble boosted by No Bubble Left Behind",
+   "cost": 1e+22
+  },
+  {
+   "index": 5,
+   "page": 0,
+   "row": 0,
+   "column": 5,
+   "name": "Plant evo",
+   "text": "+1 Max Evolution for all plants. This one is 5000x rarer than normal",
+   "cost": 3.0000000000000003e+44
+  },
+  {
+   "index": 6,
+   "page": 0,
+   "row": 1,
+   "column": 0,
+   "name": "Worship Totem HP",
+   "text": "+5 Max HP for Worship Totem during Tower Defence summon battle",
+   "cost": 200000000000.0
+  },
+  {
+   "index": 7,
+   "page": 0,
+   "row": 1,
+   "column": 1,
+   "name": "MSA Totalizer",
+   "text": "Unlock the Totalizer for the Miniature Soul Apparatus (MSA) in World 3",
+   "cost": 50000000000000.0
+  },
+  {
+   "index": 8,
+   "page": 0,
+   "row": 1,
+   "column": 2,
+   "name": "Shrine Speed",
+   "text": "All shrines level up +50% faster than normal",
+   "cost": 500000000000000.0
+  },
+  {
+   "index": 9,
+   "page": 0,
+   "row": 1,
+   "column": 3,
+   "name": "No more Praying",
+   "text": "If no Prayers equipped, get 1/5th bonus of all prayers, and no curses",
+   "cost": 3e+17
+  },
+  {
+   "index": 10,
+   "page": 0,
+   "row": 1,
+   "column": 4,
+   "name": "Double Exp",
+   "text": "+15% chance for Double Exp whenever claiming AFK gains",
+   "cost": 2e+23
+  },
+  {
+   "index": 11,
+   "page": 0,
+   "row": 1,
+   "column": 5,
+   "name": "MSA Class EXP",
+   "text": "MSA now gives +1% bonus Class EXP per 10 total Waves",
+   "cost": 4e+38
+  },
+  {
+   "index": 12,
+   "page": 0,
+   "row": 2,
+   "column": 0,
+   "name": "Library Checkouts",
+   "text": "+1% Library Checkout Speed per Gaming Lv.",
+   "cost": 4e+19
+  },
+  {
+   "index": 13,
+   "page": 0,
+   "row": 2,
+   "column": 1,
+   "name": "MSA Mealing",
+   "text": "MSA now gives +10% bonus Meal Cooking speed per 10 total Waves",
+   "cost": 2e+20
+  },
+  {
+   "index": 14,
+   "page": 0,
+   "row": 2,
+   "column": 2,
+   "name": "Spice Is Nice",
+   "text": "All spice claimed, either manually or automatically, is worth 1.5x more.",
+   "cost": 4e+25
+  },
+  {
+   "index": 15,
+   "page": 0,
+   "row": 2,
+   "column": 3,
+   "name": "Worship Totem HPr",
+   "text": "+10 Max HP for Worship Totem during Tower Defence summon battle",
+   "cost": 4e+31
+  },
+  {
+   "index": 16,
+   "page": 0,
+   "row": 2,
+   "column": 4,
+   "name": "MSA Skill EXP",
+   "text": "MSA now gives +1% bonus Skill Exp per 10 total Waves",
+   "cost": 4e+41
+  },
+  {
+   "index": 17,
+   "page": 0,
+   "row": 2,
+   "column": 5,
+   "name": "Spice Is Nicer",
+   "text": "All spice claimed, either manually or automatically, is worth 2x more.",
+   "cost": 5e+47
+  },
+  {
+   "index": 18,
+   "page": 0,
+   "row": 3,
+   "column": 0,
+   "name": "Plant evo",
+   "text": "+1 Max Evolution for all plants. This one is 250x rarer than normal",
+   "cost": 2e+27
+  },
+  {
+   "index": 19,
+   "page": 0,
+   "row": 3,
+   "column": 1,
+   "name": "Noobie Gains",
+   "text": "Your lowest Leveled character gets 1.5x Class EXP",
+   "cost": 4e+29
+  },
+  {
+   "index": 20,
+   "page": 0,
+   "row": 3,
+   "column": 2,
+   "name": "MSA Big Bits",
+   "text": "MSA now gives +50% Bits for Gaming per 10 total Waves",
+   "cost": 5e+33
+  },
+  {
+   "index": 21,
+   "page": 0,
+   "row": 3,
+   "column": 3,
+   "name": "Atom Redux",
+   "text": "All atom upgrading is now 10% cheaper",
+   "cost": 2e+36
+  },
+  {
+   "index": 22,
+   "page": 0,
+   "row": 3,
+   "column": 4,
+   "name": "Even Moar Bubbles",
+   "text": "+30% chance for +1 more bubble boosted by No Bubble Left Behind",
+   "cost": 4e+45
+  },
+  {
+   "index": 23,
+   "page": 0,
+   "row": 3,
+   "column": 5,
+   "name": "Isotope Discovery",
+   "text": "All atoms now have +10 Max LV",
+   "cost": 2e+50
+  },
+  {
+   "index": 24,
+   "page": 1,
+   "row": 0,
+   "column": 0,
+   "name": "Classy Discoveries",
+   "text": "1.01x Class EXP per Spelunk Discovery.",
+   "cost": 5e+51
+  },
+  {
+   "index": 25,
+   "page": 1,
+   "row": 0,
+   "column": 1,
+   "name": "Slabby Spelunking",
+   "text": "Adds a new bonus to The Slab: +% Total Spelunking POW",
+   "cost": 2e+53
+  },
+  {
+   "index": 26,
+   "page": 1,
+   "row": 0,
+   "column": 2,
+   "name": "Artifacto Discoveries",
+   "text": "1.02x Artifact chance per Spelunk Discovery.",
+   "cost": 6e+55
+  },
+  {
+   "index": 27,
+   "page": 1,
+   "row": 0,
+   "column": 3,
+   "name": "MSA Spelunking",
+   "text": "MSA now gives +2.5% Spelunking POW per 10 Waves over 300",
+   "cost": 5.999999999999999e+58
+  },
+  {
+   "index": 28,
+   "page": 1,
+   "row": 0,
+   "column": 4,
+   "name": "Lucky Snail",
+   "text": "+20% Palette Luck per Snail LV over 25.",
+   "cost": 6e+65
+  },
+  {
+   "index": 29,
+   "page": 1,
+   "row": 0,
+   "column": 5,
+   "name": "Snail Genesis",
+   "text": "The Immortal Snail now has +10 Max LV",
+   "cost": 5.000000000000001e+71
+  },
+  {
+   "index": 30,
+   "page": 1,
+   "row": 1,
+   "column": 0,
+   "name": "Snail Omega",
+   "text": "The Immortal Snail now has +5 Max LV",
+   "cost": 3e+52
+  },
+  {
+   "index": 31,
+   "page": 1,
+   "row": 1,
+   "column": 1,
+   "name": "Monument Infimulti",
+   "text": "Monument reward multi increases normally for +10 more days",
+   "cost": 9.000000000000001e+54
+  },
+  {
+   "index": 32,
+   "page": 1,
+   "row": 1,
+   "column": 2,
+   "name": "Jar Jar Collectible",
+   "text": "1.05x Collectible chance per Spelunk Discovery.",
+   "cost": 8e+57
+  },
+  {
+   "index": 33,
+   "page": 1,
+   "row": 1,
+   "column": 3,
+   "name": "Jewel Cogs",
+   "text": "Collect Ultimate Cogs while there are 5+ left to get a Jewel Cog (1/day)",
+   "cost": 2e+59
+  },
+  {
+   "index": 34,
+   "page": 1,
+   "row": 1,
+   "column": 4,
+   "name": "Slabby Research",
+   "text": "Adds a new bonus to The Slab: +% Research EXP gain",
+   "cost": 3e+67
+  },
+  {
+   "index": 35,
+   "page": 1,
+   "row": 1,
+   "column": 5,
+   "name": "Equinox Unending",
+   "text": "+10 Max LV for Equinox upgrades",
+   "cost": 4e+73
+  },
+  {
+   "index": 36,
+   "page": 1,
+   "row": 2,
+   "column": 0,
+   "name": "Any tool Any time",
+   "text": "Can use Spelunking tools you don't have enough stamina for",
+   "cost": 5.999999999999999e+58
+  },
+  {
+   "index": 37,
+   "page": 1,
+   "row": 2,
+   "column": 1,
+   "name": "Squirrel Triad",
+   "text": "The Squirrel now has a new 3rd upgrade to spend acorns on",
+   "cost": 6.999999999999999e+61
+  },
+  {
+   "index": 38,
+   "page": 1,
+   "row": 2,
+   "column": 2,
+   "name": "Colourful Luck",
+   "text": "+1% Palette Luck per Total Colour LVs.",
+   "cost": 6e+64
+  },
+  {
+   "index": 39,
+   "page": 1,
+   "row": 2,
+   "column": 3,
+   "name": "Prayers Begone",
+   "text": "If no Prayers equipped, get 2/5th bonus of all prayers, and no curses",
+   "cost": 2e+69
+  },
+  {
+   "index": 40,
+   "page": 1,
+   "row": 2,
+   "column": 4,
+   "name": "Snail Zenith",
+   "text": "The Immortal Snail now has +10 Max LV",
+   "cost": 5e+70
+  },
+  {
+   "index": 41,
+   "page": 1,
+   "row": 2,
+   "column": 5,
+   "name": "Slabby Something",
+   "text": "Adds a new bonus to slab when W7 Skill 3 comes out",
+   "cost": 7e+76
+  },
+  {
+   "index": 42,
+   "page": 1,
+   "row": 3,
+   "column": 0,
+   "name": "Bigger Palette",
+   "text": "+1 Palette Colour Slot, and 2x total Palette Luck!",
+   "cost": 3e+60
+  },
+  {
+   "index": 43,
+   "page": 1,
+   "row": 3,
+   "column": 1,
+   "name": "Peripheral Vision",
+   "text": "Bolaia studies ALSO adjacent caverns, not just the selected one!",
+   "cost": 6.000000000000001e+63
+  },
+  {
+   "index": 44,
+   "page": 1,
+   "row": 3,
+   "column": 2,
+   "name": "MSA Research",
+   "text": "MSA now gives +0.3% Research EXP per 10 Waves over 300",
+   "cost": 1e+68
+  },
+  {
+   "index": 45,
+   "page": 1,
+   "row": 3,
+   "column": 3,
+   "name": "Gamer Luck",
+   "text": "+3% Palette Luck per Gaming LV over 200.",
+   "cost": 2.9999999999999996e+72
+  },
+  {
+   "index": 46,
+   "page": 1,
+   "row": 3,
+   "column": 4,
+   "name": "MSA Something",
+   "text": "MSA will give a bonus for W7 skill 3 when released...",
+   "cost": 6e+74
+  },
+  {
+   "index": 47,
+   "page": 1,
+   "row": 3,
+   "column": 5,
+   "name": "Timmy Talented",
+   "text": "+1 LV for all Talents per 100 Class LV over 500.",
+   "cost": 8e+78
+  },
+  {
+   "index": 48,
+   "page": 2,
+   "row": 0,
+   "column": 0,
+   "name": "Plant evo",
+   "text": "+1 Max Evolution for all plants. This is 250Kx rarer than normal evolutions",
+   "cost": 1e+70
+  },
+  {
+   "index": 49,
+   "page": 2,
+   "row": 0,
+   "column": 1,
+   "name": "Peachier Peach",
+   "text": "The Palette bonus from 'Peachy Pink' is 2x bigger now",
+   "cost": 3e+73
+  },
+  {
+   "index": 50,
+   "page": 2,
+   "row": 0,
+   "column": 2,
+   "name": "A Kings Ransom",
+   "text": "Earn 1.50x more King Tokens to spend on King Rat's upgrades",
+   "cost": 5.0000000000000006e+76
+  },
+  {
+   "index": 51,
+   "page": 2,
+   "row": 0,
+   "column": 3,
+   "name": "Bluer Ocean",
+   "text": "The Palette bonus from 'Ocean Blue' is 2x bigger now",
+   "cost": 6e+79
+  },
+  {
+   "index": 52,
+   "page": 2,
+   "row": 0,
+   "column": 4,
+   "name": "Redder Orange",
+   "text": "The Palette bonus from 'Red Orange' is 2x bigger now",
+   "cost": 8e+83
+  },
+  {
+   "index": 53,
+   "page": 2,
+   "row": 0,
+   "column": 5,
+   "name": "Prayers Aint Meta",
+   "text": "If no Prayers equipped, get 3/5th bonus of all prayers, and no curses",
+   "cost": 4e+87
+  },
+  {
+   "index": 54,
+   "page": 2,
+   "row": 1,
+   "column": 0,
+   "name": "Further Offcolour",
+   "text": "The Palette bonus from 'Offwhite' is 2x bigger now",
+   "cost": 2e+72
+  },
+  {
+   "index": 55,
+   "page": 2,
+   "row": 1,
+   "column": 1,
+   "name": "Mo Stickers Mo Bonusers",
+   "text": "+2% Megacrop chance per Farming LV over 300",
+   "cost": 6e+77
+  },
+  {
+   "index": 56,
+   "page": 2,
+   "row": 1,
+   "column": 2,
+   "name": "Pro Log Flipper",
+   "text": "Adds a new Bits Gain multi based on best Log Minigame highscore",
+   "cost": 1e+84
+  },
+  {
+   "index": 57,
+   "page": 2,
+   "row": 1,
+   "column": 3,
+   "name": "Plant evo",
+   "text": "+1 Max Evolution for all plants. This is 10Mx rarer than normal evolutions",
+   "cost": 8e+86
+  },
+  {
+   "index": 58,
+   "page": 2,
+   "row": 1,
+   "column": 4,
+   "name": "Everybody Talks",
+   "text": "The Palette bonus from 'Neon Tree' is 2x bigger now",
+   "cost": 4.9999999999999995e+90
+  },
+  {
+   "index": 59,
+   "page": 2,
+   "row": 1,
+   "column": 5,
+   "name": "Colourier Colours",
+   "text": "All the '2x Palette bonus from specific colours' upgrades now give 2.5x",
+   "cost": 4e+93
+  },
+  {
+   "index": 60,
+   "page": 2,
+   "row": 2,
+   "column": 0,
+   "name": "Royal Flora",
+   "text": "Boosts odds of finding one of King Rat's Crowns by 1.50x",
+   "cost": 8.999999999999999e+75
+  },
+  {
+   "index": 61,
+   "page": 2,
+   "row": 2,
+   "column": 1,
+   "name": "Babbiest Blue",
+   "text": "The Palette bonus from 'Babby Blue' is 2x bigger now",
+   "cost": 1e+86
+  },
+  {
+   "index": 62,
+   "page": 2,
+   "row": 2,
+   "column": 2,
+   "name": "Bettah Stickahs",
+   "text": "All Farming Stickers give 1.20x higher bonuses now and forever",
+   "cost": 1e+92
+  },
+  {
+   "index": 63,
+   "page": 2,
+   "row": 2,
+   "column": 3,
+   "name": "Experienced Gamer",
+   "text": "1.10x Class EXP for all players",
+   "cost": 3e+96
+  },
+  {
+   "index": 64,
+   "page": 2,
+   "row": 2,
+   "column": 4,
+   "name": "Destructive Gamer",
+   "text": "1.10x Damage Multi for all players, unaffected by DMG scaling",
+   "cost": 7e+98
+  },
+  {
+   "index": 65,
+   "page": 2,
+   "row": 2,
+   "column": 5,
+   "name": "Artistic Gamer",
+   "text": "1.30x Palette Luck, straight up multiplier for your colouring needs",
+   "cost": 1e+100
+  },
+  {
+   "index": 66,
+   "page": 2,
+   "row": 3,
+   "column": 0,
+   "name": "Less Charge",
+   "text": "Opponents in Mr. Minehead's Depth Charge always have 1 less mine.",
+   "cost": 1e+80
+  },
+  {
+   "index": 67,
+   "page": 2,
+   "row": 3,
+   "column": 1,
+   "name": "Small Gratuity",
+   "text": "Your sushi generate +100% more Bucks at the Sushi Station!",
+   "cost": 2e+89
+  },
+  {
+   "index": 68,
+   "page": 2,
+   "row": 3,
+   "column": 2,
+   "name": "Cooking Master",
+   "text": "Boosts your Cooking Mastery EXP gain rate by 1.40x",
+   "cost": 4e+100
+  }
+ ],
+ "palette": [
+  {
+   "index": 0,
+   "row": 0,
+   "column": 0,
+   "shifted": false,
+   "name": "Olive Green",
+   "rgb": [
+    128,
+    150,
+    0
+   ],
+   "text": "Nothing yet...",
+   "unlock": 4.761904761904762e-07,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 1,
+   "row": 0,
+   "column": 1,
+   "shifted": false,
+   "name": "Mossy Green",
+   "rgb": [
+    147,
+    200,
+    0
+   ],
+   "text": "+{3 × level ÷ (25 + level)}% all Cell DMG in Jelly Operator",
+   "unlock": 1.5384615384615385e-06,
+   "levelUp": 0.0005,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 2,
+   "row": 0,
+   "column": 2,
+   "shifted": false,
+   "name": "Lime Green",
+   "rgb": [
+    145,
+    255,
+    65
+   ],
+   "text": "{1 + 0.25 per level}x New Collectible Chance from Jars in Cavern 11",
+   "unlock": 9.090909090909091e-06,
+   "levelUp": 0.0014285714285714286,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 3,
+   "row": 0,
+   "column": 3,
+   "shifted": false,
+   "name": "Neon Tree",
+   "rgb": [
+    46,
+    255,
+    85
+   ],
+   "text": "+{80 × level ÷ (25 + level)}% Palette Luck",
+   "unlock": 1.6666666666666667e-05,
+   "levelUp": 0.0016666666666666668,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 4,
+   "row": 0,
+   "column": 4,
+   "shifted": false,
+   "name": "Bold Teal",
+   "rgb": [
+    0,
+    227,
+    156
+   ],
+   "text": "+{3 per level}% Extra Dust for Windwalkers",
+   "unlock": 1.6666666666666667e-06,
+   "levelUp": 0.0005,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 5,
+   "row": 0,
+   "column": 5,
+   "shifted": false,
+   "name": "Bright Cyan",
+   "rgb": [
+    0,
+    248,
+    255
+   ],
+   "text": "{1 + 3 × level ÷ (25 + level)}x Artifact Find chance",
+   "unlock": 1e-06,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 6,
+   "row": 0,
+   "column": 6,
+   "shifted": false,
+   "name": "Sky Blue",
+   "rgb": [
+    29,
+    189,
+    255
+   ],
+   "text": "Nothing yet...",
+   "unlock": 4e-07,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 7,
+   "row": 1,
+   "column": 0,
+   "shifted": true,
+   "name": "DJ Musto",
+   "rgb": [
+    190,
+    190,
+    0
+   ],
+   "text": "{1 + 0.1 per level}x extra Bits gained from all Sprouts",
+   "unlock": 9.09090909090909e-07,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 8,
+   "row": 1,
+   "column": 1,
+   "shifted": true,
+   "name": "Chartreuse",
+   "rgb": [
+    213,
+    227,
+    0
+   ],
+   "text": "{1 + 0.1 per level}x Sprout Growth speed",
+   "unlock": 1e-05,
+   "levelUp": 0.0014285714285714286,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 9,
+   "row": 1,
+   "column": 2,
+   "shifted": true,
+   "name": "Zesty Green",
+   "rgb": [
+    203,
+    255,
+    72
+   ],
+   "text": "+{30 × level ÷ (25 + level)}% higher chance for a Free Log Game",
+   "unlock": 0.00028571428571428574,
+   "levelUp": 0.004,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 10,
+   "row": 1,
+   "column": 3,
+   "shifted": true,
+   "name": "Pair Green",
+   "rgb": [
+    177,
+    255,
+    131
+   ],
+   "text": "+{5 per level}% All Skill Efficiency",
+   "unlock": 0.005,
+   "levelUp": 0.02,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 11,
+   "row": 1,
+   "column": 4,
+   "shifted": true,
+   "name": "Minty Blue",
+   "rgb": [
+    153,
+    255,
+    196
+   ],
+   "text": "{1 + 0.08 per level}x Sprout Growth speed",
+   "unlock": 0.002,
+   "levelUp": 0.03333333333333333,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 12,
+   "row": 1,
+   "column": 5,
+   "shifted": true,
+   "name": "Babby Blue",
+   "rgb": [
+    127,
+    246,
+    255
+   ],
+   "text": "+{2 per level}% Critters when collecting from Trapping Drone",
+   "unlock": 0.00016666666666666666,
+   "levelUp": 0.008333333333333333,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 13,
+   "row": 1,
+   "column": 6,
+   "shifted": true,
+   "name": "Ocean Blue",
+   "rgb": [
+    102,
+    203,
+    255
+   ],
+   "text": "{1 + 2 × level ÷ (25 + level)}x Total Spelunking POW",
+   "unlock": 6.666666666666667e-06,
+   "levelUp": 0.0016666666666666668,
+   "levelUpScale": 1.27
+  },
+  {
+   "index": 14,
+   "row": 1,
+   "column": 7,
+   "shifted": true,
+   "name": "Bleu Royale",
+   "rgb": [
+    65,
+    108,
+    255
+   ],
+   "text": "Nothing yet...",
+   "unlock": 1.25e-06,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 15,
+   "row": 2,
+   "column": 0,
+   "shifted": false,
+   "name": "Golden Yellow",
+   "rgb": [
+    255,
+    202,
+    24
+   ],
+   "text": "+{40 × level ÷ (25 + level)}% Gold Ball gain from Arcade",
+   "unlock": 2.5e-06,
+   "levelUp": 0.0011111111111111111,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 16,
+   "row": 2,
+   "column": 1,
+   "shifted": false,
+   "name": "Lemon Yellow",
+   "rgb": [
+    255,
+    232,
+    56
+   ],
+   "text": "Gold Sprinkler has +{25 × level ÷ (25 + level)}% chance to not use up charge",
+   "unlock": 2.857142857142857e-05,
+   "levelUp": 0.002,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 17,
+   "row": 2,
+   "column": 2,
+   "shifted": false,
+   "name": "Pastel Yellow",
+   "rgb": [
+    252,
+    255,
+    171
+   ],
+   "text": "+{100 × level ÷ (25 + level)}% chance for Double Snail Mail",
+   "unlock": 1.0,
+   "levelUp": 0.025,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 18,
+   "row": 2,
+   "column": 3,
+   "shifted": false,
+   "name": "Offwhite",
+   "rgb": [
+    234,
+    234,
+    234
+   ],
+   "text": "{1 + 0.06 per level}x extra Bits gained from all Sprouts",
+   "unlock": 1.0,
+   "levelUp": 0.03333333333333333,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 19,
+   "row": 2,
+   "column": 4,
+   "shifted": false,
+   "name": "Light Cyan",
+   "rgb": [
+    212,
+    245,
+    255
+   ],
+   "text": "+{25 × level ÷ (25 + level)}% chance for monsters to drop double Statues",
+   "unlock": 1.0,
+   "levelUp": 0.025,
+   "levelUpScale": 1.2
+  },
+  {
+   "index": 20,
+   "row": 2,
+   "column": 5,
+   "shifted": false,
+   "name": "Periwinkle",
+   "rgb": [
+    167,
+    184,
+    255
+   ],
+   "text": "{1 + 1.5 × level ÷ (25 + level)}x Sigil EXP gain",
+   "unlock": 5e-05,
+   "levelUp": 0.005,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 21,
+   "row": 2,
+   "column": 6,
+   "shifted": false,
+   "name": "Lavendar",
+   "rgb": [
+    155,
+    132,
+    255
+   ],
+   "text": "Nothing yet...",
+   "unlock": 2e-06,
+   "levelUp": 0.0005,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 22,
+   "row": 3,
+   "column": 0,
+   "shifted": true,
+   "name": "Toasty Orange",
+   "rgb": [
+    227,
+    140,
+    0
+   ],
+   "text": "+{3 per level}% extra Bones for Deathbringers",
+   "unlock": 3.3333333333333333e-06,
+   "levelUp": 0.0011111111111111111,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 23,
+   "row": 3,
+   "column": 1,
+   "shifted": true,
+   "name": "Honey Yellow",
+   "rgb": [
+    255,
+    202,
+    77
+   ],
+   "text": "+{8 × level ÷ (25 + level)}% higher Exalted Stamp bonus",
+   "unlock": 1.25e-05,
+   "levelUp": 0.002,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 24,
+   "row": 3,
+   "column": 2,
+   "shifted": true,
+   "name": "Creamy Orange",
+   "rgb": [
+    255,
+    210,
+    146
+   ],
+   "text": "+{25 × level ÷ (25 + level)}% chance for monsters to drop double Gold Food",
+   "unlock": 6.666666666666667e-05,
+   "levelUp": 0.005714285714285714,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 25,
+   "row": 3,
+   "column": 3,
+   "shifted": true,
+   "name": "Peachy Pink",
+   "rgb": [
+    255,
+    219,
+    216
+   ],
+   "text": "{1 + 0.01 per level}x higher Construction Build Rate",
+   "unlock": 0.001176470588235294,
+   "levelUp": 0.0125,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 26,
+   "row": 3,
+   "column": 4,
+   "shifted": true,
+   "name": "Lilac Purple",
+   "rgb": [
+    236,
+    220,
+    255
+   ],
+   "text": "{1 + 0.05 per level}x Mob Damage in Breeding fights",
+   "unlock": 0.0006666666666666666,
+   "levelUp": 0.01,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 27,
+   "row": 3,
+   "column": 5,
+   "shifted": true,
+   "name": "Heather Purple",
+   "rgb": [
+    217,
+    178,
+    255
+   ],
+   "text": "+{2 per level}% Laboratory EXP gain",
+   "unlock": 0.0001,
+   "levelUp": 0.007142857142857143,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 28,
+   "row": 3,
+   "column": 6,
+   "shifted": true,
+   "name": "Violet",
+   "rgb": [
+    214,
+    122,
+    255
+   ],
+   "text": "+{6 × level ÷ (25 + level)}% higher Prisma Bubble bonus",
+   "unlock": 2.3805612887406595e-06,
+   "levelUp": 0.0005,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 29,
+   "row": 3,
+   "column": 7,
+   "shifted": true,
+   "name": "Fuchsia",
+   "rgb": [
+    210,
+    71,
+    255
+   ],
+   "text": "+{3 per level}% extra Tachyons for Arcane Cultists",
+   "unlock": 1e-06,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 30,
+   "row": 4,
+   "column": 0,
+   "shifted": false,
+   "name": "Burnt Sienna",
+   "rgb": [
+    232,
+    93,
+    0
+   ],
+   "text": "+{1 per level} Max Charm LV in Sneaking",
+   "unlock": 6.666666666666667e-07,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.3
+  },
+  {
+   "index": 31,
+   "row": 4,
+   "column": 1,
+   "shifted": false,
+   "name": "Red Orange",
+   "rgb": [
+    255,
+    118,
+    50
+   ],
+   "text": "+{15 × level ÷ (25 + level)}% chance for a Mega Nut from Squirrel worth 50x",
+   "unlock": 1.3333333333333334e-06,
+   "levelUp": 0.0005,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 32,
+   "row": 4,
+   "column": 2,
+   "shifted": false,
+   "name": "Orange Red",
+   "rgb": [
+    255,
+    156,
+    135
+   ],
+   "text": "+{10 × level ÷ (25 + level)}% Bonus Ballot multiplier",
+   "unlock": 2.5e-06,
+   "levelUp": 0.0011111111111111111,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 33,
+   "row": 4,
+   "column": 3,
+   "shifted": false,
+   "name": "Balmy Red",
+   "rgb": [
+    255,
+    117,
+    104
+   ],
+   "text": "+{100 × level ÷ (25 + level)}% chance to get an extra Ribbon each day",
+   "unlock": 8.333333333333333e-07,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 34,
+   "row": 4,
+   "column": 4,
+   "shifted": false,
+   "name": "Maroon Four",
+   "rgb": [
+    255,
+    32,
+    63
+   ],
+   "text": "{1 + 0.5 × level ÷ (25 + level)}x total Damage for all players",
+   "unlock": 3.3333333333333333e-06,
+   "levelUp": 0.0011111111111111111,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 35,
+   "row": 4,
+   "column": 5,
+   "shifted": false,
+   "name": "Hot Pink",
+   "rgb": [
+    255,
+    32,
+    173
+   ],
+   "text": "{80 × level ÷ (25 + level)}% cheaper Atom costs at the Atom Collider",
+   "unlock": 1.111111111111111e-06,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.25
+  },
+  {
+   "index": 36,
+   "row": 4,
+   "column": 6,
+   "shifted": false,
+   "name": "Magenta",
+   "rgb": [
+    203,
+    0,
+    192
+   ],
+   "text": "{1 + 0.4 × level ÷ (25 + level)}x extra King Tokens per hour",
+   "unlock": 2.857142857142857e-07,
+   "levelUp": 0.0002,
+   "levelUpScale": 1.3
+  }
+ ]
+}

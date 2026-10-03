@@ -1,0 +1,2522 @@
+[
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 0,
+    "liquids": ["Liquid1"],
+    "costs": [10]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 1,
+    "liquids": ["Liquid1"],
+    "costs": [22]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 2,
+    "liquids": ["Liquid1"],
+    "costs": [48]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 3,
+    "liquids": ["Liquid1"],
+    "costs": [106]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 4,
+    "liquids": ["Liquid1"],
+    "costs": [234]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 5,
+    "liquids": ["Liquid1"],
+    "costs": [515]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 6,
+    "liquids": ["Liquid1"],
+    "costs": [1134]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 7,
+    "liquids": ["Liquid1"],
+    "costs": [2494]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 8,
+    "liquids": ["Liquid1"],
+    "costs": [5488]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 9,
+    "liquids": ["Liquid1"],
+    "costs": [12073]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 10,
+    "liquids": ["Liquid1"],
+    "costs": [26560]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 11,
+    "liquids": ["Liquid1"],
+    "costs": [58432]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 12,
+    "liquids": ["Liquid1"],
+    "costs": [128550]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 13,
+    "liquids": ["Liquid1"],
+    "costs": [282810]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 14,
+    "liquids": ["Liquid1"],
+    "costs": [622182]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 15,
+    "liquids": ["Liquid1"],
+    "costs": [1368801]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 16,
+    "liquids": ["Liquid1"],
+    "costs": [3011361]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 17,
+    "liquids": ["Liquid1"],
+    "costs": [6624995]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 18,
+    "liquids": ["Liquid1"],
+    "costs": [14574990]
+  },
+  {
+    "item": 0,
+    "name": "MEDIOCRE OBOLS",
+    "purchase": 19,
+    "liquids": ["Liquid1"],
+    "costs": [32064977]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 0,
+    "liquids": ["Liquid1"],
+    "costs": [5]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 1,
+    "liquids": ["Liquid1"],
+    "costs": [11]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 2,
+    "liquids": ["Liquid1"],
+    "costs": [22]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 3,
+    "liquids": ["Liquid1"],
+    "costs": [46]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 4,
+    "liquids": ["Liquid1"],
+    "costs": [97]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 5,
+    "liquids": ["Liquid1"],
+    "costs": [204]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 6,
+    "liquids": ["Liquid1"],
+    "costs": [429]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 7,
+    "liquids": ["Liquid1"],
+    "costs": [901]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 8,
+    "liquids": ["Liquid1"],
+    "costs": [1891]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 9,
+    "liquids": ["Liquid1"],
+    "costs": [3971]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 10,
+    "liquids": ["Liquid1"],
+    "costs": [8340]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 11,
+    "liquids": ["Liquid1"],
+    "costs": [17514]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 12,
+    "liquids": ["Liquid1"],
+    "costs": [36779]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 13,
+    "liquids": ["Liquid1"],
+    "costs": [77236]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 14,
+    "liquids": ["Liquid1"],
+    "costs": [162196]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 15,
+    "liquids": ["Liquid1"],
+    "costs": [340612]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 16,
+    "liquids": ["Liquid1"],
+    "costs": [715284]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 17,
+    "liquids": ["Liquid1"],
+    "costs": [1502097]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 18,
+    "liquids": ["Liquid1"],
+    "costs": [3154404]
+  },
+  {
+    "item": 1,
+    "name": "WEAK UPG STONE",
+    "purchase": 19,
+    "liquids": ["Liquid1"],
+    "costs": [6624248]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 0,
+    "liquids": ["Liquid1"],
+    "costs": [1]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 1,
+    "liquids": ["Liquid1"],
+    "costs": [1]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 2,
+    "liquids": ["Liquid1"],
+    "costs": [2]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 3,
+    "liquids": ["Liquid1"],
+    "costs": [3]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 4,
+    "liquids": ["Liquid1"],
+    "costs": [4]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 5,
+    "liquids": ["Liquid1"],
+    "costs": [5]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 6,
+    "liquids": ["Liquid1"],
+    "costs": [7]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 7,
+    "liquids": ["Liquid1"],
+    "costs": [9]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 8,
+    "liquids": ["Liquid1"],
+    "costs": [12]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 9,
+    "liquids": ["Liquid1"],
+    "costs": [17]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 10,
+    "liquids": ["Liquid1"],
+    "costs": [23]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 11,
+    "liquids": ["Liquid1"],
+    "costs": [32]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 12,
+    "liquids": ["Liquid1"],
+    "costs": [44]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 13,
+    "liquids": ["Liquid1"],
+    "costs": [60]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 14,
+    "liquids": ["Liquid1"],
+    "costs": [82]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 15,
+    "liquids": ["Liquid1"],
+    "costs": [112]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 16,
+    "liquids": ["Liquid1"],
+    "costs": [154]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 17,
+    "liquids": ["Liquid1"],
+    "costs": [211]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 18,
+    "liquids": ["Liquid1"],
+    "costs": [289]
+  },
+  {
+    "item": 2,
+    "name": "DISTILLED WATER",
+    "purchase": 19,
+    "liquids": ["Liquid1"],
+    "costs": [396]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 0,
+    "liquids": ["Liquid1"],
+    "costs": [5]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 1,
+    "liquids": ["Liquid1"],
+    "costs": [38]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 2,
+    "liquids": ["Liquid1"],
+    "costs": [281]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 3,
+    "liquids": ["Liquid1"],
+    "costs": [2109]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 4,
+    "liquids": ["Liquid1"],
+    "costs": [15820]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 5,
+    "liquids": ["Liquid1"],
+    "costs": [118652]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 6,
+    "liquids": ["Liquid1"],
+    "costs": [889893]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 7,
+    "liquids": ["Liquid1"],
+    "costs": [6674194]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 8,
+    "liquids": ["Liquid1"],
+    "costs": [50056458]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 9,
+    "liquids": ["Liquid1"],
+    "costs": [375423431]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 10,
+    "liquids": ["Liquid1"],
+    "costs": [2815675735]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 11,
+    "liquids": ["Liquid1"],
+    "costs": [21117568016]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 12,
+    "liquids": ["Liquid1"],
+    "costs": [158381760120]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 13,
+    "liquids": ["Liquid1"],
+    "costs": [1187863200903]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 14,
+    "liquids": ["Liquid1"],
+    "costs": [8908974006772]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 15,
+    "liquids": ["Liquid1"],
+    "costs": [66817305050790]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 16,
+    "liquids": ["Liquid1"],
+    "costs": [501129787880927]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 17,
+    "liquids": ["Liquid1"],
+    "costs": [3758473409106955]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 18,
+    "liquids": ["Liquid1"],
+    "costs": [2.818855056830216e+16]
+  },
+  {
+    "item": 3,
+    "name": "ONE MEASLY GEM",
+    "purchase": 19,
+    "liquids": ["Liquid1"],
+    "costs": [2.114141292622662e+17]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 0,
+    "liquids": ["Liquid1"],
+    "costs": [50]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 1,
+    "liquids": ["Liquid1"],
+    "costs": [65]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 2,
+    "liquids": ["Liquid1"],
+    "costs": [85]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 3,
+    "liquids": ["Liquid1"],
+    "costs": [110]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 4,
+    "liquids": ["Liquid1"],
+    "costs": [143]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 5,
+    "liquids": ["Liquid1"],
+    "costs": [186]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 6,
+    "liquids": ["Liquid1"],
+    "costs": [241]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 7,
+    "liquids": ["Liquid1"],
+    "costs": [314]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 8,
+    "liquids": ["Liquid1"],
+    "costs": [408]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 9,
+    "liquids": ["Liquid1"],
+    "costs": [530]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 10,
+    "liquids": ["Liquid1"],
+    "costs": [689]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 11,
+    "liquids": ["Liquid1"],
+    "costs": [896]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 12,
+    "liquids": ["Liquid1"],
+    "costs": [1165]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 13,
+    "liquids": ["Liquid1"],
+    "costs": [1514]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 14,
+    "liquids": ["Liquid1"],
+    "costs": [1969]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 15,
+    "liquids": ["Liquid1"],
+    "costs": [2559]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 16,
+    "liquids": ["Liquid1"],
+    "costs": [3327]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 17,
+    "liquids": ["Liquid1"],
+    "costs": [4325]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 18,
+    "liquids": ["Liquid1"],
+    "costs": [5623]
+  },
+  {
+    "item": 4,
+    "name": "STAR BOOK",
+    "purchase": 19,
+    "liquids": ["Liquid1"],
+    "costs": [7310]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 0,
+    "liquids": ["Liquid1"],
+    "costs": [15]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 1,
+    "liquids": ["Liquid1"],
+    "costs": [42]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 2,
+    "liquids": ["Liquid1"],
+    "costs": [118]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 3,
+    "liquids": ["Liquid1"],
+    "costs": [329]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 4,
+    "liquids": ["Liquid1"],
+    "costs": [922]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 5,
+    "liquids": ["Liquid1"],
+    "costs": [2582]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 6,
+    "liquids": ["Liquid1"],
+    "costs": [7228]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 7,
+    "liquids": ["Liquid1"],
+    "costs": [20239]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 8,
+    "liquids": ["Liquid1"],
+    "costs": [56670]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 9,
+    "liquids": ["Liquid1"],
+    "costs": [158677]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 10,
+    "liquids": ["Liquid1"],
+    "costs": [444295]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 11,
+    "liquids": ["Liquid1"],
+    "costs": [1244026]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 12,
+    "liquids": ["Liquid1"],
+    "costs": [3483274]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 13,
+    "liquids": ["Liquid1"],
+    "costs": [9753167]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 14,
+    "liquids": ["Liquid1"],
+    "costs": [27308868]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 15,
+    "liquids": ["Liquid1"],
+    "costs": [76464830]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 16,
+    "liquids": ["Liquid1"],
+    "costs": [214101525]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 17,
+    "liquids": ["Liquid1"],
+    "costs": [599484270]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 18,
+    "liquids": ["Liquid1"],
+    "costs": [1678555955]
+  },
+  {
+    "item": 5,
+    "name": "EXP BALLOON",
+    "purchase": 19,
+    "liquids": ["Liquid1"],
+    "costs": [4699956675]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 0,
+    "liquids": ["Liquid1"],
+    "costs": [1]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 1,
+    "liquids": ["Liquid1"],
+    "costs": [2]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 2,
+    "liquids": ["Liquid1"],
+    "costs": [4]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 3,
+    "liquids": ["Liquid1"],
+    "costs": [8]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 4,
+    "liquids": ["Liquid1"],
+    "costs": [16]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 5,
+    "liquids": ["Liquid1"],
+    "costs": [32]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 6,
+    "liquids": ["Liquid1"],
+    "costs": [64]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 7,
+    "liquids": ["Liquid1"],
+    "costs": [128]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 8,
+    "liquids": ["Liquid1"],
+    "costs": [256]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 9,
+    "liquids": ["Liquid1"],
+    "costs": [512]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 10,
+    "liquids": ["Liquid1"],
+    "costs": [1024]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 11,
+    "liquids": ["Liquid1"],
+    "costs": [2048]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 12,
+    "liquids": ["Liquid1"],
+    "costs": [4096]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 13,
+    "liquids": ["Liquid1"],
+    "costs": [8192]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 14,
+    "liquids": ["Liquid1"],
+    "costs": [16384]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 15,
+    "liquids": ["Liquid1"],
+    "costs": [32768]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 16,
+    "liquids": ["Liquid1"],
+    "costs": [65536]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 17,
+    "liquids": ["Liquid1"],
+    "costs": [131072]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 18,
+    "liquids": ["Liquid1"],
+    "costs": [262144]
+  },
+  {
+    "item": 6,
+    "name": "SMALL DONATION",
+    "purchase": 19,
+    "liquids": ["Liquid1"],
+    "costs": [524288]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 0,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [20, 3]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 1,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [50, 8]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 2,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [125, 19]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 3,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [313, 47]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 4,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [781, 117]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 5,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [1953, 293]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 6,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [4883, 732]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 7,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [12207, 1831]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 8,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [30518, 4578]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 9,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [76294, 11444]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 10,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [190735, 28610]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 11,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [476837, 71526]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 12,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [1192093, 178814]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 13,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [2980232, 447035]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 14,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [7450581, 1117587]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 15,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [18626451, 2793968]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 16,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [46566129, 6984919]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 17,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [116415322, 17462298]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 18,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [291038305, 43655746]
+  },
+  {
+    "item": 7,
+    "name": "DECENT OBOLS",
+    "purchase": 19,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [727595761, 109139364]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 0,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [3, 1]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 1,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [4, 1]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 2,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [5, 2]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 3,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [7, 2]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 4,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [9, 3]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 5,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [11, 4]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 6,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [14, 5]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 7,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [19, 6]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 8,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [24, 8]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 9,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [32, 11]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 10,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [41, 14]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 11,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [54, 18]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 12,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [70, 23]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 13,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [91, 30]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 14,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [118, 39]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 15,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [154, 51]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 16,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [200, 67]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 17,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [260, 87]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 18,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [337, 112]
+  },
+  {
+    "item": 8,
+    "name": "TALENT POINT",
+    "purchase": 19,
+    "liquids": ["Liquid1", "Liquid2"],
+    "costs": [439, 146]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 0,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [5, 3]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 1,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [11, 7]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 2,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [24, 15]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 3,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [53, 32]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 4,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [117, 70]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 5,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [258, 155]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 6,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [567, 340]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 7,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [1247, 748]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 8,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [2744, 1646]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 9,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [6036, 3622]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 10,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [13280, 7968]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 11,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [29216, 17530]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 12,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [64275, 38565]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 13,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [141405, 84843]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 14,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [311091, 186655]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 15,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [684400, 410640]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 16,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [1505681, 903408]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 17,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [3312498, 1987499]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 18,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [7287495, 4372497]
+  },
+  {
+    "item": 9,
+    "name": "GRAND OBOLS",
+    "purchase": 19,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [16032489, 9619493]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 0,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [1, 1]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 1,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [1, 1]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 2,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [1, 1]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 3,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [2, 2]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 4,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [2, 2]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 5,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [2, 2]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 6,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [3, 3]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 7,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [3, 3]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 8,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [4, 4]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 9,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [5, 5]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 10,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [6, 6]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 11,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [7, 7]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 12,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [8, 8]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 13,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [10, 10]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 14,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [11, 11]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 15,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [14, 14]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 16,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [16, 16]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 17,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [19, 19]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 18,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [23, 23]
+  },
+  {
+    "item": 10,
+    "name": "BARGAIN TAG",
+    "purchase": 19,
+    "liquids": ["Liquid2", "Liquid3"],
+    "costs": [27, 27]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 0,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 1,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 2,
+    "liquids": ["Liquid3"],
+    "costs": [2]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 3,
+    "liquids": ["Liquid3"],
+    "costs": [3]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 4,
+    "liquids": ["Liquid3"],
+    "costs": [4]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 5,
+    "liquids": ["Liquid3"],
+    "costs": [5]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 6,
+    "liquids": ["Liquid3"],
+    "costs": [7]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 7,
+    "liquids": ["Liquid3"],
+    "costs": [9]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 8,
+    "liquids": ["Liquid3"],
+    "costs": [12]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 9,
+    "liquids": ["Liquid3"],
+    "costs": [17]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 10,
+    "liquids": ["Liquid3"],
+    "costs": [23]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 11,
+    "liquids": ["Liquid3"],
+    "costs": [32]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 12,
+    "liquids": ["Liquid3"],
+    "costs": [44]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 13,
+    "liquids": ["Liquid3"],
+    "costs": [60]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 14,
+    "liquids": ["Liquid3"],
+    "costs": [82]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 15,
+    "liquids": ["Liquid3"],
+    "costs": [112]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 16,
+    "liquids": ["Liquid3"],
+    "costs": [154]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 17,
+    "liquids": ["Liquid3"],
+    "costs": [211]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 18,
+    "liquids": ["Liquid3"],
+    "costs": [289]
+  },
+  {
+    "item": 11,
+    "name": "DENSE WATER",
+    "purchase": 19,
+    "liquids": ["Liquid3"],
+    "costs": [396]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 0,
+    "liquids": ["Liquid3"],
+    "costs": [5]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 1,
+    "liquids": ["Liquid3"],
+    "costs": [43]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 2,
+    "liquids": ["Liquid3"],
+    "costs": [361]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 3,
+    "liquids": ["Liquid3"],
+    "costs": [3071]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 4,
+    "liquids": ["Liquid3"],
+    "costs": [26100]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 5,
+    "liquids": ["Liquid3"],
+    "costs": [221853]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 6,
+    "liquids": ["Liquid3"],
+    "costs": [1885748]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 7,
+    "liquids": ["Liquid3"],
+    "costs": [16028854]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 8,
+    "liquids": ["Liquid3"],
+    "costs": [136245263]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 9,
+    "liquids": ["Liquid3"],
+    "costs": [1158084731]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 10,
+    "liquids": ["Liquid3"],
+    "costs": [9843720217]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 11,
+    "liquids": ["Liquid3"],
+    "costs": [83671621845]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 12,
+    "liquids": ["Liquid3"],
+    "costs": [711208785681]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 13,
+    "liquids": ["Liquid3"],
+    "costs": [6045274678287]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 14,
+    "liquids": ["Liquid3"],
+    "costs": [51384834765442]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 15,
+    "liquids": ["Liquid3"],
+    "costs": [436771095506259]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 16,
+    "liquids": ["Liquid3"],
+    "costs": [3712554311803198]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 17,
+    "liquids": ["Liquid3"],
+    "costs": [3.155671165032718e+16]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 18,
+    "liquids": ["Liquid3"],
+    "costs": [2.68232049027781e+17]
+  },
+  {
+    "item": 12,
+    "name": "A PAIR OF GEMS",
+    "purchase": 19,
+    "liquids": ["Liquid3"],
+    "costs": [2.2799724167361385e+18]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 0,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 1,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 2,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 3,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 4,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 5,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 6,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 7,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 8,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 9,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 10,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 11,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 12,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 13,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 14,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 15,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 16,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 17,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 18,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 13,
+    "name": "EMPTY SPACE",
+    "purchase": 19,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 0,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 1,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 2,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 3,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 4,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 5,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 6,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 7,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 8,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 9,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 10,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 11,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 12,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 13,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 14,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 15,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 16,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 17,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 18,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 14,
+    "name": "EMPTY SPACE",
+    "purchase": 19,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 0,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 1,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 2,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 3,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 4,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 5,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 6,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 7,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 8,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 9,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 10,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 11,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 12,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 13,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 14,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 15,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 16,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 17,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 18,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 15,
+    "name": "EMPTY SPACE",
+    "purchase": 19,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 0,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 1,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 2,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 3,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 4,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 5,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 6,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 7,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 8,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 9,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 10,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 11,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 12,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 13,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 14,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 15,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 16,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 17,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 18,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 16,
+    "name": "EMPTY SPACE",
+    "purchase": 19,
+    "liquids": ["Liquid3"],
+    "costs": [1]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 0,
+    "liquids": ["Liquid3"],
+    "costs": [3]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 1,
+    "liquids": ["Liquid3"],
+    "costs": [4]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 2,
+    "liquids": ["Liquid3"],
+    "costs": [5]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 3,
+    "liquids": ["Liquid3"],
+    "costs": [6]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 4,
+    "liquids": ["Liquid3"],
+    "costs": [8]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 5,
+    "liquids": ["Liquid3"],
+    "costs": [10]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 6,
+    "liquids": ["Liquid3"],
+    "costs": [13]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 7,
+    "liquids": ["Liquid3"],
+    "costs": [16]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 8,
+    "liquids": ["Liquid3"],
+    "costs": [20]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 9,
+    "liquids": ["Liquid3"],
+    "costs": [26]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 10,
+    "liquids": ["Liquid3"],
+    "costs": [33]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 11,
+    "liquids": ["Liquid3"],
+    "costs": [42]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 12,
+    "liquids": ["Liquid3"],
+    "costs": [53]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 13,
+    "liquids": ["Liquid3"],
+    "costs": [67]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 14,
+    "liquids": ["Liquid3"],
+    "costs": [85]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 15,
+    "liquids": ["Liquid3"],
+    "costs": [108]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 16,
+    "liquids": ["Liquid3"],
+    "costs": [137]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 17,
+    "liquids": ["Liquid3"],
+    "costs": [174]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 18,
+    "liquids": ["Liquid3"],
+    "costs": [222]
+  },
+  {
+    "item": 17,
+    "name": "TALENT POINT",
+    "purchase": 19,
+    "liquids": ["Liquid3"],
+    "costs": [281]
+  }
+]

@@ -1,0 +1,713 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "upgrades": [
+  {
+   "name": "Arcanist Damage",
+   "text": "+{ Base Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 1.0,
+   "requires": 0,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Accuracy",
+   "text": "+{ Base Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 1.0,
+   "requires": 1,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Defence",
+   "text": "+{ Base Defence in Arcanist Form",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 1.0,
+   "requires": 5,
+   "maxLevel": null
+  },
+  {
+   "name": "The Prisma Bubble is Real",
+   "text": "While in Arcanist Form, 1 in $ mobs drop Prisma Bubbles",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 1.0,
+   "requires": 10,
+   "maxLevel": 1
+  },
+  {
+   "name": "Arcanist Cataclysm",
+   "text": "+{% Total Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 1.0,
+   "requires": 25,
+   "maxLevel": null
+  },
+  {
+   "name": "Wand Drops",
+   "text": "Mobs can drop Arcanist Weapons up to {% Quality",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 5.0,
+   "requires": 40,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Damage II",
+   "text": "+{ Base Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 3.0,
+   "requires": 70,
+   "maxLevel": null
+  },
+  {
+   "name": "Tenteyecle Nostalgia",
+   "text": "Tenteyecle now works again, but only has a $% chance",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 2.0,
+   "requires": 75,
+   "maxLevel": 50
+  },
+  {
+   "name": "Arcanist Crits",
+   "text": "+{% Critical Hit chance in Arcanist Form",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 1.0,
+   "requires": 105,
+   "maxLevel": 70
+  },
+  {
+   "name": "Arcanist Accuracy II",
+   "text": "+{ Base Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 2.0,
+   "requires": 120,
+   "maxLevel": null
+  },
+  {
+   "name": "World Ender",
+   "text": "Defeating the World Boss now unlocks the next world",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 1.0,
+   "requires": 130,
+   "maxLevel": 1
+  },
+  {
+   "name": "Arcanist Defence II",
+   "text": "+{ Base Defence in Arcanist Form",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 2.0,
+   "requires": 160,
+   "maxLevel": null
+  },
+  {
+   "name": "Singulon Hoarding",
+   "text": "+{% Arcanist Damage per POW 10 Purple Tachyon owned",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 2.0,
+   "requires": 190,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcane Charging",
+   "text": "Arcane Crystals take $ kills to charge instead of 200",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 1.0,
+   "requires": 220,
+   "maxLevel": 100
+  },
+  {
+   "name": "Arcanist Supercharge",
+   "text": "+{% Critical Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 1.0,
+   "requires": 250,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Damage III",
+   "text": "+{ Base Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 4.0,
+   "requires": 290,
+   "maxLevel": null
+  },
+  {
+   "name": "Spheres of Gold",
+   "text": "+{% extra Gold Balls earned in the Arcade",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 2.0,
+   "requires": 330,
+   "maxLevel": null
+  },
+  {
+   "name": "Ripple in Spacetime",
+   "text": "+{% Extra Tachyons",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 2.0,
+   "requires": 375,
+   "maxLevel": null
+  },
+  {
+   "name": "Parallel Statues",
+   "text": "{% chance for Statues to drop with 2x Quantity",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 1.0,
+   "requires": 415,
+   "maxLevel": 40
+  },
+  {
+   "name": "Arcanist Accuracy III",
+   "text": "+{ Base Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 5.0,
+   "requires": 460,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcane Basics",
+   "text": "Basic attacks now do Arcane damage",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 2.0,
+   "requires": 510,
+   "maxLevel": 1
+  },
+  {
+   "name": "Fastcasting",
+   "text": "+{% faster Attack Speed while in Arcanist Form",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 1.0,
+   "requires": 560,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist of All Trades",
+   "text": "+{% Defence and Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 3.0,
+   "requires": 610,
+   "maxLevel": null
+  },
+  {
+   "name": "Ring Drops",
+   "text": "Mobs can drop Arcanist Rings up to {% Quality",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 5.0,
+   "requires": 670,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Cataclysm II",
+   "text": "+{% Total Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 3.0,
+   "requires": 735,
+   "maxLevel": null
+  },
+  {
+   "name": "Ethereal Opals",
+   "text": "+{ Opals to give to villagers",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 1.0,
+   "requires": 800,
+   "maxLevel": 25
+  },
+  {
+   "name": "Inviting a Plus One",
+   "text": "+{% chance for crystals to spawn +1 more Arcane Mob",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 1.0,
+   "requires": 890,
+   "maxLevel": 300
+  },
+  {
+   "name": "Doubulon Hoarding",
+   "text": "+{% Arcanist Accuracy per POW 10 Brown Tachyons owned",
+   "cost": {
+    "id": "Tach0",
+    "name": "Singulon"
+   },
+   "perLevel": 2.0,
+   "requires": 990,
+   "maxLevel": null
+  },
+  {
+   "name": "Jewel of Deadly Wrath",
+   "text": "Permanently unlocks a new Jewel in the Lab",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 1.0,
+   "requires": 1050,
+   "maxLevel": 1
+  },
+  {
+   "name": "Arcanist Defence III",
+   "text": "+{ Base Defence in Arcanist Form",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 3.0,
+   "requires": 1150,
+   "maxLevel": null
+  },
+  {
+   "name": "Parallel Golden Food",
+   "text": "{% chance for Golden Food to drop with 2x Quantity",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 1.0,
+   "requires": 1250,
+   "maxLevel": 40
+  },
+  {
+   "name": "Arcanist Cataclysm III",
+   "text": "+{% Total Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 4.0,
+   "requires": 1350,
+   "maxLevel": null
+  },
+  {
+   "name": "Villager Indoctrination",
+   "text": "}x Villager EXP gain in World 5",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 1.0,
+   "requires": 1500,
+   "maxLevel": null
+  },
+  {
+   "name": "My Talents, and Mine Alone",
+   "text": "+{ Talent PTS for the Arcane Cultist class only",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 1.0,
+   "requires": 1650,
+   "maxLevel": 200
+  },
+  {
+   "name": "Verdon Hoarding",
+   "text": "+{% Extra Tachyon per POW 10 Green Tachyons owned",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 1.0,
+   "requires": 1800,
+   "maxLevel": null
+  },
+  {
+   "name": "Jewel of the North Winds",
+   "text": "Permanently unlocks a new Jewel in the Lab",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 3.0,
+   "requires": 2000,
+   "maxLevel": 1
+  },
+  {
+   "name": "Arcanist Damage IV",
+   "text": "+{ Base Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 6.0,
+   "requires": 2050,
+   "maxLevel": null
+  },
+  {
+   "name": "Eternal Stream",
+   "text": "}x higher Equinox Bar Fill Rate",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 1.0,
+   "requires": 2350,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Accuracy IV",
+   "text": "+{ Base Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 8.0,
+   "requires": 2600,
+   "maxLevel": null
+  },
+  {
+   "name": "Fractal Tesseract",
+   "text": "}x higher bonuses from most Tesseract upgrades",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 1.0,
+   "requires": 2750,
+   "maxLevel": 50
+  },
+  {
+   "name": "Astrology Cultism",
+   "text": "Seraph Cosmos's multiplier is now $x instead of 1.10x",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 1.0,
+   "requires": 2850,
+   "maxLevel": 10
+  },
+  {
+   "name": "Bludon Hoarding",
+   "text": "+{% Arcanist DEF per POW 10 Red Tachyons owned",
+   "cost": {
+    "id": "Tach2",
+    "name": "Verdon"
+   },
+   "perLevel": 3.0,
+   "requires": 3000,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Cataclysm IV",
+   "text": "+{% Total Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 6.0,
+   "requires": 3350,
+   "maxLevel": null
+  },
+  {
+   "name": "Jewel of Eternal Energy",
+   "text": "Permanently unlocks a new Jewel in the Lab",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 5.0,
+   "requires": 3700,
+   "maxLevel": 1
+  },
+  {
+   "name": "Arcanist of All Trades II",
+   "text": "+{% Defence and Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 6.0,
+   "requires": 3850,
+   "maxLevel": null
+  },
+  {
+   "name": "Pinnacle of Prisma",
+   "text": "Prisma Bubbles give $x higher bonuses instead of 2.00x",
+   "cost": {
+    "id": "Tach5",
+    "name": "Aurion"
+   },
+   "perLevel": 1.0,
+   "requires": 4000,
+   "maxLevel": 20
+  },
+  {
+   "name": "Arcanist Defence IV",
+   "text": "+{ Base Defence in Arcanist Form",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 8.0,
+   "requires": 4300,
+   "maxLevel": null
+  },
+  {
+   "name": "Gambit Grandmaster",
+   "text": "}x higher total PTS in the Gambit Cavern",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 1.0,
+   "requires": 4600,
+   "maxLevel": 200
+  },
+  {
+   "name": "Vicar of the Emperor",
+   "text": "All bonuses from defeating The Emperor are }x higher",
+   "cost": {
+    "id": "Tach5",
+    "name": "Aurion"
+   },
+   "perLevel": 1.0,
+   "requires": 4900,
+   "maxLevel": 50
+  },
+  {
+   "name": "Massivon Hoarding",
+   "text": "+{% cheaper upgrades per POW 10 Silver Tachyons owned",
+   "cost": {
+    "id": "Tach3",
+    "name": "Bludon"
+   },
+   "perLevel": 1.0,
+   "requires": 5100,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Damage V",
+   "text": "+{ Base Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 10.0,
+   "requires": 5400,
+   "maxLevel": null
+  },
+  {
+   "name": "Drop Rate Crossfire",
+   "text": "{% of your Drop Rate affects Prisma Bubble drop chance",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 1.0,
+   "requires": 5700,
+   "maxLevel": 100
+  },
+  {
+   "name": "Arcanist Accuracy V",
+   "text": "+{ Base Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 12.0,
+   "requires": 5900,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist Cataclysm V",
+   "text": "+{% Total Damage in Arcanist Form",
+   "cost": {
+    "id": "Tach5",
+    "name": "Aurion"
+   },
+   "perLevel": 10.0,
+   "requires": 6200,
+   "maxLevel": null
+  },
+  {
+   "name": "Endless Reductions",
+   "text": "+{% cheaper Summoning upgrades per Endless Mode Victory",
+   "cost": {
+    "id": "Tach5",
+    "name": "Aurion"
+   },
+   "perLevel": 1.0,
+   "requires": 6500,
+   "maxLevel": null
+  },
+  {
+   "name": "Arcanist of All Trades III",
+   "text": "+{% Defence and Accuracy in Arcanist Form",
+   "cost": {
+    "id": "Tach5",
+    "name": "Aurion"
+   },
+   "perLevel": 8.0,
+   "requires": 6750,
+   "maxLevel": null
+  },
+  {
+   "name": "Aurion Hoarding",
+   "text": "+{% Extra Tachyons per POW 10 Gold Tachyons owned",
+   "cost": {
+    "id": "Tach4",
+    "name": "Massivon"
+   },
+   "perLevel": 2.0,
+   "requires": 7000,
+   "maxLevel": null
+  },
+  {
+   "name": "Universe Talent",
+   "text": "+{ Talent LVs for all characters, always!",
+   "cost": {
+    "id": "Tach5",
+    "name": "Aurion"
+   },
+   "perLevel": 1.0,
+   "requires": 7300,
+   "maxLevel": 5
+  },
+  {
+   "name": "Beyond All Limits",
+   "text": "The max Arcane Crystal bonus is +$x higher",
+   "cost": {
+    "id": "Tach5",
+    "name": "Aurion"
+   },
+   "perLevel": 1.0,
+   "requires": 7600,
+   "maxLevel": 10
+  },
+  {
+   "name": "Boundless Energy",
+   "text": "These pages are missing...",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 1.0,
+   "requires": 7800,
+   "maxLevel": 1
+  },
+  {
+   "name": "Boundless Energy",
+   "text": "These pages are missing...",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 1.0,
+   "requires": 8200,
+   "maxLevel": 1
+  },
+  {
+   "name": "Boundless Energy",
+   "text": "These pages are missing...",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 1.0,
+   "requires": 8500,
+   "maxLevel": 1
+  },
+  {
+   "name": "Boundless Energy",
+   "text": "These pages are missing...",
+   "cost": {
+    "id": "Tach1",
+    "name": "Doubulon"
+   },
+   "perLevel": 1.0,
+   "requires": 8800,
+   "maxLevel": 1
+  }
+ ],
+ "rules": {
+  "prismaBase": 1000.0,
+  "prismaGrowth": 1.27,
+  "prismaMultBase": 2.0,
+  "prismaMultCap": 4.0,
+  "chargeStart": 200.0,
+  "chargeFloor": 50.0,
+  "chargeBonusCap": 100.0,
+  "tenteyecleTalent": "Tenteyecle",
+  "cosmosBase": 1.1
+ }
+}

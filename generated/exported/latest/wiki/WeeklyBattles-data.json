@@ -1,0 +1,268 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "tasks": [
+  {
+   "text": "You notice a weakspot that could be further exposed with a swing of your pickaxe...",
+   "requirement": "Mining LV of {",
+   "level": 60.0
+  },
+  {
+   "text": "A small hole on the speaker glistens in the light, just large enough to fit a fishing hook in...",
+   "requirement": "Fishing LV of {",
+   "level": 50.0
+  },
+  {
+   "text": "It looks like the boss is literally made of wood... fortunately your hatchet is on hand.",
+   "requirement": "Choppin LV of {",
+   "level": 60.0
+  },
+  {
+   "text": "The air feels electric, as though there are spirits abound. Maybe they could be of assistance...",
+   "requirement": "Worship LV of {",
+   "level": 50.0
+  },
+  {
+   "text": "Knowing which toxins will be most effective will aid in your next move...",
+   "requirement": "Alchemy LV of {",
+   "level": 50.0
+  },
+  {
+   "text": "Perhaps a bone could be dislodged by entangling it with the end of your net...",
+   "requirement": "Catching LV of {",
+   "level": 50.0
+  },
+  {
+   "text": "Trapping critters has given you a keen sense of where best to strike...",
+   "requirement": "Trapping LV of {",
+   "level": 40.0
+  },
+  {
+   "text": "You don't quite know why, but your ability to cook various meals fills you with confidence!",
+   "requirement": "Cooking LV of {",
+   "level": 35.0
+  },
+  {
+   "text": "All that time spent in the tube has got to be useful for something, right? Maybe this situation?",
+   "requirement": "Laboratory LV of {",
+   "level": 60.0
+  },
+  {
+   "text": "You notice the divine signaling to you from their volcanos with what is likely helpful advice...",
+   "requirement": "Divinity LV of {",
+   "level": 50.0
+  },
+  {
+   "text": "A good bill of health can help turn any fight around, regardless of the opponent.",
+   "requirement": "Max HP of {",
+   "level": 50000.0
+  },
+  {
+   "text": "The wisdom that comes with large mana reserves will make your moves that more effective...",
+   "requirement": "Max MP of {",
+   "level": 50000.0
+  },
+  {
+   "text": "You take a moment to pinpoint the small areas of weakness to aim for...",
+   "requirement": "Accuracy of {",
+   "level": 200000.0
+  },
+  {
+   "text": "You've heard that great defence is the best offence, and are hoping it holds true here...",
+   "requirement": "Defence of {",
+   "level": 100000.0
+  },
+  {
+   "text": "With a spring in your step, you consider how best to use your agile frame to your advantage...",
+   "requirement": "Movement Speed of {",
+   "level": 220.0
+  },
+  {
+   "text": "There's got to be something useful in that massive inventory of yours...",
+   "requirement": "Material Carry Cap of {",
+   "level": 10000.0
+  },
+  {
+   "text": "You've learned a thing or two from all your past endeavors, making your next move all the better...",
+   "requirement": "{ Completed Quests",
+   "level": 100.0
+  },
+  {
+   "text": "Cake by cake has fallen before you, and how different could a massive boss really be from a cake?",
+   "requirement": "{ Digits of Crabcake Kills",
+   "level": 5.0
+  },
+  {
+   "text": "You lean on the vast amount of experience you've accumulated to drive your decision...",
+   "requirement": "Class LV of {",
+   "level": 175.0
+  },
+  {
+   "text": "Even something as trivial as defeating the weakest opponent can be helpful if done endlessly...",
+   "requirement": "{ Digits of Green Mushroom Kills",
+   "level": 5.0
+  },
+  {
+   "text": "Standing firm against charging mobs has given you determination in situations like this...",
+   "requirement": "{ Digits of Ram Kills",
+   "level": 5.0
+  },
+  {
+   "text": "The hours you've spent learning to fight with a height disadvantage are sure to pay off here...",
+   "requirement": "{ Digits of Stiltmole Kills",
+   "level": 5.0
+  },
+  {
+   "text": "Knowledge and skills can only get you so far, but THIS is something you can always rely on...",
+   "requirement": "{ Digits of Max Damage",
+   "level": 7.0
+  },
+  {
+   "text": "Dissecting the choccie monsters gives a deep understanding of... wait how does this help?",
+   "requirement": "{ Digits of Choccie Kills",
+   "level": 5.0
+  },
+  {
+   "text": "Construction is a lot more than just building, it's also about breaking stuff...",
+   "requirement": "Construction LV of {",
+   "level": 50.0
+  }
+ ],
+ "actions": [
+  {
+   "type": "ATTACK",
+   "text": " You steady your nerves and strike the boss directly, dealing { damage",
+   "base": 1000.0,
+   "power": 1.0
+  },
+  {
+   "type": "BUFF",
+   "text": " You drop your weapon, drawing attention and allowing the next ATTACK to deal {% more damage",
+   "base": 150.0,
+   "power": 1.0
+  },
+  {
+   "type": "BUFF",
+   "text": " You tell the others of a new technique, so every ATTACK in the future deals {% more damage",
+   "base": 60.0,
+   "power": 0.5
+  },
+  {
+   "type": "MISC",
+   "text": " Tired and slightly agitated, you take a tea drinking break, giving +{% Class EXP for all characters.",
+   "base": 30.0,
+   "power": 1.0
+  },
+  {
+   "type": "ATTACK",
+   "text": " You burn their skin, dealing { damage. This exact damage re-triggers each time an ATTACK is chosen.",
+   "base": 400.0,
+   "power": 1.0
+  },
+  {
+   "type": "BUFF",
+   "text": " You conjure a friendly spirit, which boosts all damage dealt to boss by {%",
+   "base": 40.0,
+   "power": 1.0
+  },
+  {
+   "type": "ATTACK",
+   "text": " You clamp a cursed ring to their toe, dealing { damage now and each time a BUFF is cast in the future.",
+   "base": 250.0,
+   "power": 1.0
+  },
+  {
+   "type": "ATTACK",
+   "text": " Dual wielding the next characters weapon, you deal { damage, but the next char can't choose ATTACK.",
+   "base": 1500.0,
+   "power": 1.5
+  },
+  {
+   "type": "MISC",
+   "text": " You add extra chilly cheese to everyone's hotdogs outside the fight, giving +{% DMG to all characters",
+   "base": 10.0,
+   "power": 1.0
+  },
+  {
+   "type": "ATTACK",
+   "text": " You just start randomly grabbing weapons, dealing { damage, but the next 2 chars can't choose ATTACK.",
+   "base": 2500.0,
+   "power": 1.5
+  },
+  {
+   "type": "BUFF",
+   "text": " You cast a gross but effective fog, increasing all damage by {%, but the next char can't choose BUFF.",
+   "base": 120.0,
+   "power": 1.5
+  },
+  {
+   "type": "ATTACK",
+   "text": " You trip and fall dealing { damage lmao, but the boss's HP gets set to 30% from laughing so hard.",
+   "base": 0.0,
+   "power": 1.0
+  },
+  {
+   "type": "BUFF",
+   "text": " You align the energy in the air, so that the next BUFF is 2x more powerful, except for this one. No 4x for you.",
+   "base": 1.0,
+   "power": 0.0
+  },
+  {
+   "type": "BUFF",
+   "text": " You create a portal to the 'oof owie' dimension, so that whatever damage hits the boss next is doubled.",
+   "base": 1.0,
+   "power": 0.0
+  },
+  {
+   "type": "MISC",
+   "text": " You notice a trophy on the ground, and run to pick it up instead of attacking.",
+   "base": 1.0,
+   "power": 0.0
+  },
+  {
+   "type": "ATTACK",
+   "text": " Deal { damage for each previous ATTACK cast. If 3 or more, rewind a character and reset number of casts",
+   "base": 650.0,
+   "power": 1.0
+  },
+  {
+   "type": "BUFF",
+   "text": " Boost all damage by {% for each previous BUFF cast. If 3 or more, rewind a character and reset number of casts",
+   "base": 25.0,
+   "power": 1.0
+  },
+  {
+   "type": "MISC",
+   "text": " You reminisce on all the times MISC was cast. If 2 or more, rewind back to 1st character. This only works once.",
+   "base": 1.0,
+   "power": 0.0
+  },
+  {
+   "type": "MISC",
+   "text": " You tell a really freakin' funny joke to your final character, who gets to select an extra turn!",
+   "base": 1.0,
+   "power": 0.0
+  },
+  {
+   "type": "ATTACK",
+   "text": " You sense weakness and deal a crushing blow of { damage. If boss is under half HP, damage is dealt twice.",
+   "base": 700.0,
+   "power": 1.0
+  },
+  {
+   "type": "ATTACK",
+   "text": " Punch them into yesteryear, dealing { damage. If 9+ ATTACK casted, rewind to 1st character. Only works once.",
+   "base": 500.0,
+   "power": 1.0
+  },
+  {
+   "type": "BUFF",
+   "text": " Summon a blackhole, boosting all damage by {%. If 9+ BUFF casted, rewind to 1st character. Only works once.",
+   "base": 30.0,
+   "power": 1.0
+  }
+ ]
+}

@@ -4,42 +4,48 @@
     "bonuses": [
       {"bonus": "Base Defence", "lvl1": 1, "lvl2": 2, "lvl3": 5}
     ],
-    "displayName": "Simple Key Chain"
+    "displayName": "Simple Key Chain",
+    "tier": 1
   },
   "EquipmentKeychain1": {
     "name": "EquipmentKeychain1",
     "bonuses": [
       {"bonus": "Accuracy", "lvl1": 2, "lvl2": 3, "lvl3": 5}
     ],
-    "displayName": "Leafy Chain"
+    "displayName": "Leafy Chain",
+    "tier": 1
   },
   "EquipmentKeychain2": {
     "name": "EquipmentKeychain2",
     "bonuses": [
       {"bonus": "% Movement Speed", "lvl1": 1, "lvl2": 1.5, "lvl3": 2}
     ],
-    "displayName": "Red Sneaker Chain"
+    "displayName": "Red Sneaker Chain",
+    "tier": 1
   },
   "EquipmentKeychain3": {
     "name": "EquipmentKeychain3",
     "bonuses": [
       {"bonus": "Base Damage", "lvl1": 5, "lvl2": 10, "lvl3": 20}
     ],
-    "displayName": "Wartooth Chain"
+    "displayName": "Wartooth Chain",
+    "tier": 1
   },
   "EquipmentKeychain4": {
     "name": "EquipmentKeychain4",
     "bonuses": [
       {"bonus": "% Card Drop Chance", "lvl1": 3, "lvl2": 6, "lvl3": 10}
     ],
-    "displayName": "8 Ball Chain"
+    "displayName": "8 Ball Chain",
+    "tier": 1
   },
   "EquipmentKeychain5": {
     "name": "EquipmentKeychain5",
     "bonuses": [
       {"bonus": "% Money", "lvl1": 4, "lvl2": 7, "lvl3": 10}
     ],
-    "displayName": "Piggy Chain"
+    "displayName": "Piggy Chain",
+    "tier": 1
   },
   "EquipmentKeychain6": {
     "name": "EquipmentKeychain6",
@@ -47,7 +53,8 @@
       {"bonus": "Str", "lvl1": 2, "lvl2": 4, "lvl3": 6},
       {"bonus": "Agi", "lvl1": 2, "lvl2": 4, "lvl3": 6}
     ],
-    "displayName": "Dumbphone Chain"
+    "displayName": "Dumbphone Chain",
+    "tier": 1
   },
   "EquipmentKeychain7": {
     "name": "EquipmentKeychain7",
@@ -55,77 +62,88 @@
       {"bonus": "Wis", "lvl1": 2, "lvl2": 4, "lvl3": 6},
       {"bonus": "Luk", "lvl1": 2, "lvl2": 4, "lvl3": 6}
     ],
-    "displayName": "Horn Chain"
+    "displayName": "Horn Chain",
+    "tier": 1
   },
   "EquipmentKeychain8": {
     "name": "EquipmentKeychain8",
     "bonuses": [
       {"bonus": "% Defence", "lvl1": 1, "lvl2": 2, "lvl3": 4}
     ],
-    "displayName": "Rustic Key Chain"
+    "displayName": "Rustic Key Chain",
+    "tier": 2
   },
   "EquipmentKeychain9": {
     "name": "EquipmentKeychain9",
     "bonuses": [
       {"bonus": "% Mining Xp Gain", "lvl1": 8, "lvl2": 12, "lvl3": 20}
     ],
-    "displayName": "Taco Chain"
+    "displayName": "Taco Chain",
+    "tier": 2
   },
   "EquipmentKeychain10": {
     "name": "EquipmentKeychain10",
     "bonuses": [
       {"bonus": "% Total Damage", "lvl1": 1.5, "lvl2": 2.5, "lvl3": 3}
     ],
-    "displayName": "Cactus Chain"
+    "displayName": "Cactus Chain",
+    "tier": 2
   },
   "EquipmentKeychain11": {
     "name": "EquipmentKeychain11",
     "bonuses": [
       {"bonus": "% Drop Rate", "lvl1": 3, "lvl2": 5, "lvl3": 8}
     ],
-    "displayName": "Relic Chain"
+    "displayName": "Relic Chain",
+    "tier": 2
   },
   "EquipmentKeychain12": {
     "name": "EquipmentKeychain12",
     "bonuses": [
       {"bonus": "% Basic Atk Speed", "lvl1": 3, "lvl2": 4, "lvl3": 6}
     ],
-    "displayName": "Balloon Dog Chain"
+    "displayName": "Balloon Dog Chain",
+    "tier": 2
   },
   "EquipmentKeychain13": {
     "name": "EquipmentKeychain13",
     "bonuses": [
       {"bonus": "% Crit Chance", "lvl1": 1.5, "lvl2": 2.5, "lvl3": 3}
     ],
-    "displayName": "Frozen Tart Chain"
+    "displayName": "Frozen Tart Chain",
+    "tier": 2
   },
   "EquipmentKeychain14": {
     "name": "EquipmentKeychain14",
     "bonuses": [
       {"bonus": "% Fishing Xp Gain", "lvl1": 8, "lvl2": 12, "lvl3": 20}
     ],
-    "displayName": "Whatamelon Chain"
+    "displayName": "Whatamelon Chain",
+    "tier": 2
   },
   "EquipmentKeychain15": {
     "name": "EquipmentKeychain15",
     "bonuses": [
       {"bonus": "% Xp From Monsters", "lvl1": 4, "lvl2": 6, "lvl3": 10}
     ],
-    "displayName": "9 Ball Chain"
+    "displayName": "9 Ball Chain",
+    "tier": 2
   },
   "EquipmentKeychain16": {
     "name": "EquipmentKeychain16",
     "bonuses": [
       {"bonus": "% Multikill", "lvl1": 5, "lvl2": 7, "lvl3": 12}
     ],
-    "displayName": "Pincer Hand Chain"
+    "displayName": "Pincer Hand Chain",
+    "tier": 2
   },
   "EquipmentKeychain17": {
     "name": "EquipmentKeychain17",
     "bonuses": [
       {"bonus": "% Defence", "lvl1": 3, "lvl2": 5, "lvl3": 8}
     ],
-    "displayName": "Gilded Key Chain"
+    "displayName": "Gilded Key Chain",
+    "tier": 3
   },
   "EquipmentKeychain18": {
     "name": "EquipmentKeychain18",
@@ -133,21 +151,24 @@
       {"bonus": "% Str", "lvl1": 2, "lvl2": 4, "lvl3": 6},
       {"bonus": "% Agi", "lvl1": 2, "lvl2": 4, "lvl3": 6}
     ],
-    "displayName": "Sushi Chain"
+    "displayName": "Sushi Chain",
+    "tier": 3
   },
   "EquipmentKeychain19": {
     "name": "EquipmentKeychain19",
     "bonuses": [
       {"bonus": "% All Afk Gain", "lvl1": 2, "lvl2": 3, "lvl3": 5}
     ],
-    "displayName": "Time Candy Chain"
+    "displayName": "Time Candy Chain",
+    "tier": 3
   },
   "EquipmentKeychain20": {
     "name": "EquipmentKeychain20",
     "bonuses": [
       {"bonus": "% Total Damage", "lvl1": 3, "lvl2": 4, "lvl3": 7}
     ],
-    "displayName": "Star Blobulyte Galaxy Chain"
+    "displayName": "Star Blobulyte Galaxy Chain",
+    "tier": 3
   },
   "EquipmentKeychain21": {
     "name": "EquipmentKeychain21",
@@ -155,27 +176,31 @@
       {"bonus": "% Wis", "lvl1": 2, "lvl2": 4, "lvl3": 6},
       {"bonus": "% Luk", "lvl1": 2, "lvl2": 4, "lvl3": 6}
     ],
-    "displayName": "Mmm Donut Chain"
+    "displayName": "Mmm Donut Chain",
+    "tier": 3
   },
   "EquipmentKeychain22": {
     "name": "EquipmentKeychain22",
     "bonuses": [
       {"bonus": "% Mob Respawn", "lvl1": 3, "lvl2": 4, "lvl3": 6}
     ],
-    "displayName": "Negative 7 Chain"
+    "displayName": "Negative 7 Chain",
+    "tier": 3
   },
   "EquipmentKeychain23": {
     "name": "EquipmentKeychain23",
     "bonuses": [
       {"bonus": "% All Skill Speed", "lvl1": 1, "lvl2": 1.5, "lvl3": 2}
     ],
-    "displayName": "Diamond Honker Chain"
+    "displayName": "Diamond Honker Chain",
+    "tier": 3
   },
   "EquipmentKeychain24": {
     "name": "EquipmentKeychain24",
     "bonuses": [
       {"bonus": "% All Stats", "lvl1": 1, "lvl2": 2.5, "lvl3": 4}
     ],
-    "displayName": "BobGoldPickle Chain"
+    "displayName": "BobGoldPickle Chain",
+    "tier": 3
   }
 }

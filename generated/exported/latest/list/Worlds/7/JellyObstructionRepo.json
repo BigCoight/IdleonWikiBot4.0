@@ -1,0 +1,329 @@
+[
+  {
+    "position": 0,
+    "name": "Longbone",
+    "bonus": "}x multiplier to Research EXP gain @ Also, +2 Jelly Operator slots!",
+    "bonusAmount": 50
+  },
+  {
+    "position": 1,
+    "name": "Jawbone",
+    "bonus": "All Rank EXP gain is }x higher for all of your Royal Guardian's Outposts @ Also, +2 Jelly Operator slots!",
+    "bonusAmount": 35
+  },
+  {
+    "position": 2,
+    "name": "Spine",
+    "bonus": "All forms of Clearing Mobs in order to build Outposts on your Royal Guardian is }x higher",
+    "bonusAmount": 25
+  },
+  {
+    "position": 3,
+    "name": "Antler",
+    "bonus": "All Royal Guardian Outposts in World 1 get +{ PTS",
+    "bonusAmount": 5
+  },
+  {"position": 4, "name": "Vertebrae", "bonus": "+{ Research Point", "bonusAmount": 1},
+  {"position": 5, "name": "Skull", "bonus": "+{ Yellow PTS for Cooking Mastery", "bonusAmount": 1},
+  {
+    "position": 6,
+    "name": "Mawbone",
+    "bonus": "+{ Talent PTS specifically for the Royal Guardian Masterclass",
+    "bonusAmount": 15
+  },
+  {
+    "position": 7,
+    "name": "Reintler",
+    "bonus": "All Optical Monocles generate }x more Insight for your Research Observations!",
+    "bonusAmount": 40
+  },
+  {
+    "position": 8,
+    "name": "Fatbone",
+    "bonus": "+{% Crystal Monster spawn chance @ Also, }x Minehead Currency gain",
+    "bonusAmount": 25
+  },
+  {
+    "position": 9,
+    "name": "Invertedbrae",
+    "bonus": "Boost your Damage dealt during Mr. Minehead's Depth Charge by }x",
+    "bonusAmount": 30
+  },
+  {"position": 10, "name": "Spinine", "bonus": "+{% total Golden Food bonus", "bonusAmount": 100},
+  {
+    "position": 11,
+    "name": "Demonicle",
+    "bonus": "The first 5 upgrades in the Royal Armory are {% cheaper",
+    "bonusAmount": 50
+  },
+  {
+    "position": 12,
+    "name": "Ruby Ring",
+    "bonus": "+{ maximum possible roll when rolling for new Observations",
+    "bonusAmount": 1
+  },
+  {
+    "position": 13,
+    "name": "Starry Bling",
+    "bonus": "+{ Purple PTS for Cooking Mastery",
+    "bonusAmount": 1
+  },
+  {"position": 14, "name": "Gold Bangle", "bonus": "}x Drop Rate", "bonusAmount": 5},
+  {
+    "position": 15,
+    "name": "Emerald Broach",
+    "bonus": "All Royal Guardian Outposts in World 2 get +{ PTS",
+    "bonusAmount": 4
+  },
+  {
+    "position": 16,
+    "name": "Gildrose",
+    "bonus": "}x more Stealth for all your Ninja Twins in Sneaking",
+    "bonusAmount": 200
+  },
+  {
+    "position": 17,
+    "name": "Opal Pendant",
+    "bonus": "Unlocks a new Atom, which boosts Bloodcell gain",
+    "bonusAmount": 1
+  },
+  {
+    "position": 18,
+    "name": "Crescent Bling",
+    "bonus": "All Sushi upgrades are {% cheaper",
+    "bonusAmount": 25
+  },
+  {"position": 19, "name": "Sapphire Ring", "bonus": "}x artifact find chance", "bonusAmount": 20},
+  {
+    "position": 20,
+    "name": "Stud Pendant",
+    "bonus": "}x Bluefin Fish gains from Poppy",
+    "bonusAmount": 150
+  },
+  {"position": 21, "name": "Wiltrose", "bonus": "}x Spelunking POW", "bonusAmount": 30},
+  {
+    "position": 22,
+    "name": "Morning Glory",
+    "bonus": "All Spelunk Shop upgrades are permanently {% off",
+    "bonusAmount": 10
+  },
+  {
+    "position": 23,
+    "name": "Tiger Eye",
+    "bonus": "}x multiplier to Research EXP gain",
+    "bonusAmount": 40
+  },
+  {"position": 24, "name": "Apol", "bonus": "Multiplies Bloodcell gain by }x", "bonusAmount": 30},
+  {
+    "position": 25,
+    "name": "Blubbury",
+    "bonus": "All your Kaleidoscopes multiply surrounding Magnifiers and Monocles by +{% more than before",
+    "bonusAmount": 1
+  },
+  {
+    "position": 26,
+    "name": "Pair",
+    "bonus": "The first 10 upgrades in the Royal Armory are an extra {% cheaper",
+    "bonusAmount": 30
+  },
+  {
+    "position": 27,
+    "name": "Mongo",
+    "bonus": "All Summoning upgrades are {% cheaper",
+    "bonusAmount": 200
+  },
+  {
+    "position": 28,
+    "name": "Strabbury",
+    "bonus": "All earned Emperor Bonuses are }x bigger than before!",
+    "bonusAmount": 2
+  },
+  {
+    "position": 29,
+    "name": "Cosmico",
+    "bonus": "When getting a new Tiny Cog, there's a {% chance it'll be +1 Tier higher, up to T10.",
+    "bonusAmount": 20
+  },
+  {"position": 30, "name": "Surrage", "bonus": "}x Class EXP gain", "bonusAmount": 20},
+  {
+    "position": 31,
+    "name": "Big Nut",
+    "bonus": "}x Grand Discovery Chance in Spelunking",
+    "bonusAmount": 25
+  },
+  {
+    "position": 32,
+    "name": "Splega",
+    "bonus": "All Royal Guardian Outposts in World 3 get +{ PTS",
+    "bonusAmount": 3
+  },
+  {
+    "position": 33,
+    "name": "Onyx Apple",
+    "bonus": "+{% higher Multi Meritocracy bonus",
+    "bonusAmount": 1
+  },
+  {
+    "position": 34,
+    "name": "Rassbury",
+    "bonus": "+{ more weekly Exotic Market purchases for Farming",
+    "bonusAmount": 1
+  },
+  {
+    "position": 35,
+    "name": "Diamapair",
+    "bonus": "+{ Regal Mob spawned from your Royal Guardian's 'Regal Intervention' effect!",
+    "bonusAmount": 1
+  },
+  {
+    "position": 36,
+    "name": "Bowling Pin",
+    "bonus": "All your Prisma Bubbles give a 0.01x higher bonus than before",
+    "bonusAmount": 1
+  },
+  {"position": 37, "name": "Broken Ball", "bonus": "}x Total DMG", "bonusAmount": 10},
+  {"position": 38, "name": "Sody Can", "bonus": "}x Spelunking POW", "bonusAmount": 35},
+  {
+    "position": 39,
+    "name": "Balloon",
+    "bonus": "}x Tartar Fish gains from Poppy",
+    "bonusAmount": 75
+  },
+  {
+    "position": 40,
+    "name": "Arcade Ticket",
+    "bonus": "Verminous rats in the Royal Castle have a +{% higher chance to drop Parchments of Enchantment",
+    "bonusAmount": 15
+  },
+  {
+    "position": 41,
+    "name": "Proball",
+    "bonus": "Your Royal Guardian's Support Camps provide +{% higher bonuses to connected Outposts",
+    "bonusAmount": 5
+  },
+  {
+    "position": 42,
+    "name": "Empty Can",
+    "bonus": "}x higher odds of getting new crowns for the Rat King in Gaming",
+    "bonusAmount": 25
+  },
+  {
+    "position": 43,
+    "name": "Ceramic Ball",
+    "bonus": "All Royal Guardian Outposts in World 4 get +{ PTS",
+    "bonusAmount": 3
+  },
+  {
+    "position": 44,
+    "name": "Loveloon",
+    "bonus": "+{ slot unlock to use right here in Jelly Operator",
+    "bonusAmount": 1
+  },
+  {
+    "position": 45,
+    "name": "Mangled Ball",
+    "bonus": "+{ Golden Tile for Mr. Minehead's Depth Charge game",
+    "bonusAmount": 1
+  },
+  {
+    "position": 46,
+    "name": "Golden Ticket",
+    "bonus": "}x multiplier to Research EXP gain",
+    "bonusAmount": 30
+  },
+  {
+    "position": 47,
+    "name": "Angelpin",
+    "bonus": "+{% Multi Page Drop Chance while Spelunking for all characters",
+    "bonusAmount": 6
+  },
+  {
+    "position": 48,
+    "name": "Cool Gem",
+    "bonus": "All Royal Guardian Outposts in World 5 get +{ PTS",
+    "bonusAmount": 3
+  },
+  {
+    "position": 49,
+    "name": "Pointed Prism",
+    "bonus": "+{ Max LV for all Divinity Blessings",
+    "bonusAmount": 25
+  },
+  {
+    "position": 50,
+    "name": "Fancy Facet",
+    "bonus": "All your Exalted Stamps give a 0.01x higher bonus than before",
+    "bonusAmount": 1
+  },
+  {
+    "position": 51,
+    "name": "Smooth Stone",
+    "bonus": "+{% total Golden Food bonus",
+    "bonusAmount": 200
+  },
+  {
+    "position": 52,
+    "name": "Funky Rock",
+    "bonus": "All Royal Guardian Outposts in World 6 get +{ PTS",
+    "bonusAmount": 3
+  },
+  {
+    "position": 53,
+    "name": "Quirky Quartz",
+    "bonus": "All Symbols in Sneaking have a }x higher chance of being successful",
+    "bonusAmount": 20
+  },
+  {
+    "position": 54,
+    "name": "Janky Jewel",
+    "bonus": "}x multiplier to Research EXP gain",
+    "bonusAmount": 60
+  },
+  {"position": 55, "name": "Jaguar Shard", "bonus": "+{% Burger", "bonusAmount": 5},
+  {
+    "position": 56,
+    "name": "Slick Sphere",
+    "bonus": "+0.1% Chance for Royal Guardian 'Royal Intervention' effect to trigger",
+    "bonusAmount": 1
+  },
+  {"position": 57, "name": "Barbed Ball", "bonus": "+{ Research Point", "bonusAmount": 1},
+  {
+    "position": 58,
+    "name": "Jagged Mineral",
+    "bonus": "Bubba now produces }x more Meat Slices",
+    "bonusAmount": 150
+  },
+  {
+    "position": 59,
+    "name": "Conical Crystal",
+    "bonus": "+{ Talent PTS specifically for the Royal Guardian Masterclass",
+    "bonusAmount": 20
+  },
+  {
+    "position": 60,
+    "name": "Soldier Shiv",
+    "bonus": "Ribbons that are Tier 20 or above now give a +{% higher multiplier to meal bonus!",
+    "bonusAmount": 5
+  },
+  {
+    "position": 61,
+    "name": "Knightly Rapier",
+    "bonus": "All Royal Guardian Outposts in World 7 get +{ PTS",
+    "bonusAmount": 3
+  },
+  {"position": 62, "name": "Tribunal Helmet", "bonus": "}x Class EXP gain", "bonusAmount": 25},
+  {
+    "position": 63,
+    "name": "Sharpened Axe",
+    "bonus": "+{ Max LV for all Divinity Blessings",
+    "bonusAmount": 25
+  },
+  {"position": 64, "name": "Hotforge Mace", "bonus": "Nothing yet...", "bonusAmount": 1},
+  {"position": 65, "name": "Lord Shield", "bonus": "Nothing yet...", "bonusAmount": 1},
+  {"position": 66, "name": "Molten Shiv", "bonus": "Nothing yet...", "bonusAmount": 1},
+  {"position": 67, "name": "Damascus Axe", "bonus": "Nothing yet...", "bonusAmount": 1},
+  {"position": 68, "name": "Coldsteel Mace", "bonus": "Nothing yet...", "bonusAmount": 1},
+  {"position": 69, "name": "Radiant Shield", "bonus": "Nothing yet...", "bonusAmount": 1},
+  {"position": 70, "name": "Eloquent Rapier", "bonus": "Nothing yet...", "bonusAmount": 1},
+  {"position": 71, "name": "Centurion Helmet", "bonus": "Nothing yet...", "bonusAmount": 1}
+]

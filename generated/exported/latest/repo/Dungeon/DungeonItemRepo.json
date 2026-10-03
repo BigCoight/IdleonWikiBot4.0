@@ -7,7 +7,8 @@
     "description": "Increases your max HP by +{",
     "levelText": "Next Lv: +{ Max HP",
     "baseValue": 3,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": null
   },
   "Rusty Blade": {
     "name": "Rusty Blade",
@@ -17,7 +18,8 @@
     "description": "Increases your base damage by +{",
     "levelText": "Next Lv: +{ Base DMG",
     "baseValue": 3,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": null
   },
   "Mana Crystal": {
     "name": "Mana Crystal",
@@ -27,7 +29,8 @@
     "description": "Increases your max MP by +{",
     "levelText": "Next Lv: +{ Max MP",
     "baseValue": 2,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": null
   },
   "Sandulls": {
     "name": "Sandulls",
@@ -37,7 +40,8 @@
     "description": "Increases your Move Speed by +{%",
     "levelText": "Next Lv: +{% Move speed",
     "baseValue": 2.5,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": null
   },
   "Pan Lid": {
     "name": "Pan Lid",
@@ -47,7 +51,8 @@
     "description": "Increases your Block Chance by +{%. I Guess pan lids are effective shields!",
     "levelText": "Next Lv: +{% Block chance",
     "baseValue": 3,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": null
   },
   "Rabbit Paw": {
     "name": "Rabbit Paw",
@@ -57,7 +62,8 @@
     "description": "Increases your Drop Rate by +{%",
     "levelText": "Next Lv: +{% Drop rate",
     "baseValue": 5,
-    "maxLevel": 8
+    "maxLevel": 8,
+    "unlockAchievement": null
   },
   "Tax Ledger": {
     "name": "Tax Ledger",
@@ -67,7 +73,8 @@
     "description": "Monsters drop +{% more Cash to spend at NPC shop.",
     "levelText": "Next Lv: +{% Cash dropped",
     "baseValue": 14,
-    "maxLevel": 8
+    "maxLevel": 8,
+    "unlockAchievement": null
   },
   "Big Ol Belly": {
     "name": "Big Ol Belly",
@@ -77,7 +84,8 @@
     "description": "Food heals is +{% more effective, and immediately drops 2 food items!",
     "levelText": "Next Lv: +{% Food effect",
     "baseValue": 20,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": null
   },
   "Decaf Latte": {
     "name": "Decaf Latte",
@@ -87,7 +95,8 @@
     "description": "Skilling speed is +{% faster. Things like mining, fishing, and other skill actions.",
     "levelText": "Next Lv: +{% Skill speed",
     "baseValue": 25,
-    "maxLevel": 8
+    "maxLevel": 8,
+    "unlockAchievement": null
   },
   "Sharp Eye": {
     "name": "Sharp Eye",
@@ -97,7 +106,8 @@
     "description": "Increases critical hit chance by +{%. Critical hits are epic!",
     "levelText": "Next Lv: +{% Crit chance",
     "baseValue": 3,
-    "maxLevel": 6
+    "maxLevel": 6,
+    "unlockAchievement": null
   },
   "Unbalanced Scale": {
     "name": "Unbalanced Scale",
@@ -107,7 +117,8 @@
     "description": "All items you can sell are worth +{% more. Bruh, that's so money!",
     "levelText": "Next Lv: +{% sell price",
     "baseValue": 20,
-    "maxLevel": 7
+    "maxLevel": 7,
+    "unlockAchievement": "5 'hunned Copper"
   },
   "Sugar Rush": {
     "name": "Sugar Rush",
@@ -117,7 +128,8 @@
     "description": "Increases regular attack speed by +{%. Pow pow pow!",
     "levelText": "Next Lv: +{% attack speed",
     "baseValue": 15,
-    "maxLevel": 7
+    "maxLevel": 7,
+    "unlockAchievement": "1.5 Ki'log'grams"
   },
   "Handy Icepick": {
     "name": "Handy Icepick",
@@ -127,7 +139,8 @@
     "description": "Regular attacks have a +{% chance to hit an additional line of damage.",
     "levelText": "Next Lv: +{% extra hit chance",
     "baseValue": 25,
-    "maxLevel": 8
+    "maxLevel": 8,
+    "unlockAchievement": "Copper Quipment"
   },
   "Stardew Drop": {
     "name": "Stardew Drop",
@@ -137,7 +150,8 @@
     "description": "Increase damage by +{% if MP is full. FULL, remember.",
     "levelText": "Next Lv: +{% damage boost",
     "baseValue": 50,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": "Rat-a-tat-tat"
   },
   "Grey Grumblo": {
     "name": "Grey Grumblo",
@@ -147,7 +161,8 @@
     "description": "Increases damage by +{% if all RNG items you've selected are Grey Rarity",
     "levelText": "Next Lv: +{% damage boost",
     "baseValue": 40,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": "Naked and Unafraid"
   },
   "Muscle Memory": {
     "name": "Muscle Memory",
@@ -157,7 +172,8 @@
     "description": "Each skilling action you perform increases damage by +{% up to +50%",
     "levelText": "Next Lv: +{% dmg per action",
     "baseValue": 0.5,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": "20 Bundles of Jungle"
   },
   "Boss Skull": {
     "name": "Boss Skull",
@@ -167,7 +183,8 @@
     "description": "Increases boss damage by +{%",
     "levelText": "Next Lv: +{% Boss Damage",
     "baseValue": 20,
-    "maxLevel": 8
+    "maxLevel": 8,
+    "unlockAchievement": "Shut it Poochy"
   },
   "Golden Dice": {
     "name": "Golden Dice",
@@ -177,7 +194,8 @@
     "description": "Gives you a chance to get an additional Loot Dice based on how much Cash you have at the end.",
     "levelText": "Next Lv: +{% extra dice chance based on Cash.",
     "baseValue": 10,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "2 Tons of Iron"
   },
   "Plump Dice": {
     "name": "Plump Dice",
@@ -187,7 +205,8 @@
     "description": "Gives you a chance to get an additional Loot Dice based on how much HP you have at the end.",
     "levelText": "Next Lv: +{% extra dice chance based on HP.",
     "baseValue": 10,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Croakin' Froge"
   },
   "Recycler": {
     "name": "Recycler",
@@ -197,7 +216,8 @@
     "description": "Drops a new RNG item to pick up. {% chance to drop an additional RNG item.",
     "levelText": "Next Lv: +{% chance for extra item",
     "baseValue": 5,
-    "maxLevel": 30
+    "maxLevel": 30,
+    "unlockAchievement": "Specializational!"
   },
   "Sucker Punch": {
     "name": "Sucker Punch",
@@ -207,7 +227,8 @@
     "description": "Increases Critical Damage by +{%",
     "levelText": "Next Lv: +{% Crit Dmg",
     "baseValue": 30,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": null
   },
   "Thorny Rose": {
     "name": "Thorny Rose",
@@ -217,7 +238,8 @@
     "description": "+{ Max HP, but take 6 damage. This can be lethal, watch out!",
     "levelText": "Next Lv: +{ max HP",
     "baseValue": 13,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": null
   },
   "Battery": {
     "name": "Battery",
@@ -227,7 +249,8 @@
     "description": "Attack abilities cooldown +{% faster.",
     "levelText": "Next Lv: +{% cooldown reduction.",
     "baseValue": 25,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": null
   },
   "Liars Craps": {
     "name": "Liars Craps",
@@ -237,7 +260,8 @@
     "description": "+{% drop rate, -{% Max HP.",
     "levelText": "Next Lv: +{% DR, -{% Max HP",
     "baseValue": 15,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": null
   },
   "Blood Vial": {
     "name": "Blood Vial",
@@ -247,7 +271,8 @@
     "description": "+2% Dmg every 1% HP missing, up to {%. Having more of this item only increases max cap.",
     "levelText": "Next Lv: +{% Max Cap",
     "baseValue": 30,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Colosseum Contender"
   },
   "Fashion Sense": {
     "name": "Fashion Sense",
@@ -257,7 +282,8 @@
     "description": "Equipment drops being of a higher rarity will happen +{% more often.",
     "levelText": "Next Lv: +{% rare equip chance",
     "baseValue": 25,
-    "maxLevel": 8
+    "maxLevel": 8,
+    "unlockAchievement": "Careful, it's Sharp!"
   },
   "Can of Varnish": {
     "name": "Can of Varnish",
@@ -267,7 +293,8 @@
     "description": "Rusty Blades gives +{% more base DMG. Also comes with 1 Rusty Blade, what a deal!",
     "levelText": "Next Lv: +{% higher dmg bonus from Rusty Blades",
     "baseValue": 30,
-    "maxLevel": 6
+    "maxLevel": 6,
+    "unlockAchievement": "Bigtime Bloacher"
   },
   "Spare Change": {
     "name": "Spare Change",
@@ -277,7 +304,8 @@
     "description": "Every 30 seconds, if you're standing still, you'll notice some cash on the floor!",
     "levelText": "Next Lv: +{% Cash Found",
     "baseValue": 50,
-    "maxLevel": 6
+    "maxLevel": 6,
+    "unlockAchievement": "Wode Together"
   },
   "Sneaky Cap": {
     "name": "Sneaky Cap",
@@ -287,7 +315,8 @@
     "description": "For every minute you go undamaged, +{% crit chance, up to +30%.",
     "levelText": "Next Lv: +{% crit chance per minute",
     "baseValue": 10,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Well Learned"
   },
   "Ninja Smoke": {
     "name": "Ninja Smoke",
@@ -297,7 +326,8 @@
     "description": "+{ sec of invincibility time whenever you get hit.",
     "levelText": "Next Lv: +{ seconds",
     "baseValue": 2,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": "Hammer Bub"
   },
   "Tortoise Shell": {
     "name": "Tortoise Shell",
@@ -307,7 +337,8 @@
     "description": "Each time you get hit, +0.3% block chance, up to a max of +{%",
     "levelText": "Next Lv: +{% max cap",
     "baseValue": 6,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Jellyfish Jelly"
   },
   "Vampire Fangs": {
     "name": "Vampire Fangs",
@@ -317,7 +348,8 @@
     "description": "Whenever you kill a monster, {% chance to heal +1 HP.",
     "levelText": "Next Lv: {% chance to heal on kill",
     "baseValue": 50,
-    "maxLevel": 8
+    "maxLevel": 8,
+    "unlockAchievement": "Right to Bear Iron"
   },
   "Dead Book": {
     "name": "Dead Book",
@@ -327,7 +359,8 @@
     "description": "+{% Dmg and Crit chance for each monster type you defeat, even before getting this.",
     "levelText": "Next Lv: +{% Dmg and Crit chance.",
     "baseValue": 0.6,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": null
   },
   "Armadillo": {
     "name": "Armadillo",
@@ -337,7 +370,8 @@
     "description": "+{ base damage for every 10 Max HP you have. Also gives 2 Helping Hearts, because he loves u!",
     "levelText": "Next Lv: +{ Base DMG per 10 Max HP.",
     "baseValue": 3,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": null
   },
   "Spiky Spine": {
     "name": "Spiky Spine",
@@ -347,7 +381,8 @@
     "description": "Whenever you get hit, deal {% damage to that monster. If you block, deal a critical hit.",
     "levelText": "Next Lv: +{% retaliation dmg",
     "baseValue": 120,
-    "maxLevel": 6
+    "maxLevel": 6,
+    "unlockAchievement": "Blunder Skull"
   },
   "Single Cut": {
     "name": "Single Cut",
@@ -357,7 +392,8 @@
     "description": "Take 10 dmg, and gain +{% dmg. Also, 90% chance this item will drop on the floor again.",
     "levelText": "Next Lv: +{% damage.",
     "baseValue": 6,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Vial Noob"
   },
   "RNG Voucher": {
     "name": "RNG Voucher",
@@ -367,7 +403,8 @@
     "description": "Selling any enhancer has a {% chance to drop an RNG item of 1 choice.",
     "levelText": "Next Lv: +{% chance",
     "baseValue": 10,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Souped Up Salts"
   },
   "Prepaid Debit Card": {
     "name": "Prepaid Debit Card",
@@ -377,7 +414,8 @@
     "description": "Auto purchases 4 of each equipment, free of charge. Also multiplies current cash by {x",
     "levelText": "Next Lv: {x Money Multiplier",
     "baseValue": 1.5,
-    "maxLevel": 4
+    "maxLevel": 4,
+    "unlockAchievement": "Michelin Ranked"
   },
   "Super Soda": {
     "name": "Super Soda",
@@ -387,7 +425,8 @@
     "description": "Basic attack hits regen {% mana. Also comes with 1 sugar rush, so you can pop pop pop!",
     "levelText": "Next Lv: +{% mana regen.",
     "baseValue": 5,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Milky Wayfarer"
   },
   "3 of a Kind": {
     "name": "3 of a Kind",
@@ -397,7 +436,8 @@
     "description": "For every RNG item you have 3 or more of, get +1 more of that item!",
     "levelText": "Next Lv: +{% chance for +2 more",
     "baseValue": 5,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Good Plate"
   },
   "Angelite": {
     "name": "Angelite",
@@ -407,7 +447,8 @@
     "description": "If you die, use up this item and revive instantly without losing 2 RNG items. Also +{% drop Rate.",
     "levelText": "Next Lv: +{% drop rate.",
     "baseValue": 20,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Smirky Souls"
   },
   "Genesis Sphere": {
     "name": "Genesis Sphere",
@@ -417,7 +458,8 @@
     "description": "Choosing a Grey rarity RNG item has a {% chance to drop a new grey RNG item, up to 60%",
     "levelText": "Next Lv: +{% chance for genesis.",
     "baseValue": 18.5,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Good Times Roll"
   },
   "Shattered Mirror": {
     "name": "Shattered Mirror",
@@ -427,7 +469,8 @@
     "description": "Whenever you cast an attack ability, {% chance to cast it again shorty after for no mana cost.",
     "levelText": "Next Lv: +{% recast chance",
     "baseValue": 25,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Efaunt Trumped"
   },
   "Transmogrifier Box": {
     "name": "Transmogrifier Box",
@@ -437,7 +480,8 @@
     "description": "Lose all Grey RNG items that you have just 1 of, and get a new one for each one you lost.",
     "levelText": "Next Lv: +{ more ZAP!",
     "baseValue": 1,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Vial Connoisseur"
   },
   "Coin Flip": {
     "name": "Coin Flip",
@@ -447,7 +491,8 @@
     "description": "Heads you get an Orange RNG item if you have none, tails you get 4 grey RNG items.",
     "levelText": "Next Lv: +{ flippy wippy boo.",
     "baseValue": 10,
-    "maxLevel": 5
+    "maxLevel": 5,
+    "unlockAchievement": "Mutant Massacrer"
   },
   "Horn of the Foal": {
     "name": "Horn of the Foal",
@@ -457,7 +502,8 @@
     "description": "+15% Crit Chance, +{% Crit Dmg, and -60% max HP. Oh, and Non Crits deal no damage.",
     "levelText": "Next Lv: +{% crit dmg, all else equal.",
     "baseValue": 600,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": "House Flipper"
   },
   "Stone of the Bulwark": {
     "name": "Stone of the Bulwark",
@@ -467,7 +513,8 @@
     "description": "-85% attack speed and mana regen. +30% Block chance and +{% damage.",
     "levelText": "Next Lv: +{% damage, all else equal.",
     "baseValue": 500,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": "I Sawed..."
   },
   "Triad of Manafine": {
     "name": "Triad of Manafine",
@@ -477,6 +524,7 @@
     "description": "+100% Max Mana, +120% Atk cooldown spd. +{% Mana regen every hit, but no more passive regen.",
     "levelText": "Next Lv: +{% mana regen per hit.",
     "baseValue": 2,
-    "maxLevel": 10
+    "maxLevel": 10,
+    "unlockAchievement": "Matrix Wickermen"
   }
 }

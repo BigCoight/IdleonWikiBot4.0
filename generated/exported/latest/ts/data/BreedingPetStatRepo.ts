@@ -14,7 +14,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 1,
             "world": 0,
-            "displayName": "Green Mushroom"
+            "displayName": "Green Mushroom",
+            "breedChanceDivisor": 3
         }),
         new BreedingPetStatBase(1, <BreedingPetStatModel>{
             "petId": "Pet0",
@@ -24,7 +25,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 2,
             "world": 0,
-            "displayName": "Squirrel"
+            "displayName": "Squirrel",
+            "breedChanceDivisor": 4
         }),
         new BreedingPetStatBase(2, <BreedingPetStatModel>{
             "petId": "frogG",
@@ -34,7 +36,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 3,
             "world": 0,
-            "displayName": "Frog"
+            "displayName": "Frog",
+            "breedChanceDivisor": 7
         }),
         new BreedingPetStatBase(3, <BreedingPetStatModel>{
             "petId": "beanG",
@@ -44,7 +47,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 4,
             "world": 0,
-            "displayName": "Bored Bean"
+            "displayName": "Bored Bean",
+            "breedChanceDivisor": 11
         }),
         new BreedingPetStatBase(4, <BreedingPetStatModel>{
             "petId": "mushR",
@@ -54,7 +58,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 5,
             "world": 0,
-            "displayName": "Red Mushroom"
+            "displayName": "Red Mushroom",
+            "breedChanceDivisor": 15
         }),
         new BreedingPetStatBase(5, <BreedingPetStatModel>{
             "petId": "slimeG",
@@ -64,7 +69,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 6,
             "world": 0,
-            "displayName": "Slime"
+            "displayName": "Slime",
+            "breedChanceDivisor": 20
         }),
         new BreedingPetStatBase(6, <BreedingPetStatModel>{
             "petId": "Pet1",
@@ -74,7 +80,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 8,
             "world": 0,
-            "displayName": "Mr Pig"
+            "displayName": "Mr Pig",
+            "breedChanceDivisor": 60
         }),
         new BreedingPetStatBase(7, <BreedingPetStatModel>{
             "petId": "snakeG",
@@ -84,7 +91,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 9,
             "world": 0,
-            "displayName": "Baby Boa"
+            "displayName": "Baby Boa",
+            "breedChanceDivisor": 100
         }),
         new BreedingPetStatBase(8, <BreedingPetStatModel>{
             "petId": "carrotO",
@@ -94,7 +102,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 11,
             "world": 0,
-            "displayName": "Carrotman"
+            "displayName": "Carrotman",
+            "breedChanceDivisor": 300
         }),
         new BreedingPetStatBase(9, <BreedingPetStatModel>{
             "petId": "goblinG",
@@ -104,7 +113,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 13,
             "world": 0,
-            "displayName": "Glublin"
+            "displayName": "Glublin",
+            "breedChanceDivisor": 800
         }),
         new BreedingPetStatBase(10, <BreedingPetStatModel>{
             "petId": "plank",
@@ -114,7 +124,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 16,
             "world": 0,
-            "displayName": "Wode Board"
+            "displayName": "Wode Board",
+            "breedChanceDivisor": 2550
         }),
         new BreedingPetStatBase(11, <BreedingPetStatModel>{
             "petId": "frogBIG",
@@ -124,7 +135,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 19,
             "world": 0,
-            "displayName": "Gigafrog"
+            "displayName": "Gigafrog",
+            "breedChanceDivisor": 5000
         }),
         new BreedingPetStatBase(12, <BreedingPetStatModel>{
             "petId": "Pet2",
@@ -134,7 +146,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 22,
             "world": 0,
-            "displayName": "Wild Boar"
+            "displayName": "Wild Boar",
+            "breedChanceDivisor": 12500
         }),
         new BreedingPetStatBase(13, <BreedingPetStatModel>{
             "petId": "branch",
@@ -144,7 +157,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 28,
             "world": 0,
-            "displayName": "Walking Stick"
+            "displayName": "Walking Stick",
+            "breedChanceDivisor": 100000
         }),
         new BreedingPetStatBase(14, <BreedingPetStatModel>{
             "petId": "acorn",
@@ -154,7 +168,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 33,
             "world": 0,
-            "displayName": "Nutto"
+            "displayName": "Nutto",
+            "breedChanceDivisor": 1200000
         }),
         new BreedingPetStatBase(15, <BreedingPetStatModel>{
             "petId": "poopSmall",
@@ -164,7 +179,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 38,
             "world": 0,
-            "displayName": "Poop"
+            "displayName": "Poop",
+            "breedChanceDivisor": 5000000
         }),
         new BreedingPetStatBase(16, <BreedingPetStatModel>{
             "petId": "ratB",
@@ -174,7 +190,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 44,
             "world": 0,
-            "displayName": "Rat"
+            "displayName": "Rat",
+            "breedChanceDivisor": 65000000
         }),
         new BreedingPetStatBase(17, <BreedingPetStatModel>{
             "petId": "jarSand",
@@ -184,7 +201,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 7,
             "world": 1,
-            "displayName": "Sandy Pot"
+            "displayName": "Sandy Pot",
+            "breedChanceDivisor": 35
         }),
         new BreedingPetStatBase(18, <BreedingPetStatModel>{
             "petId": "mimicA",
@@ -194,7 +212,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 10,
             "world": 1,
-            "displayName": "Mimic"
+            "displayName": "Mimic",
+            "breedChanceDivisor": 170
         }),
         new BreedingPetStatBase(19, <BreedingPetStatModel>{
             "petId": "crabcake",
@@ -204,7 +223,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 12,
             "world": 1,
-            "displayName": "Crabcake"
+            "displayName": "Crabcake",
+            "breedChanceDivisor": 500
         }),
         new BreedingPetStatBase(20, <BreedingPetStatModel>{
             "petId": "coconut",
@@ -214,7 +234,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 14,
             "world": 1,
-            "displayName": "Mafioso"
+            "displayName": "Mafioso",
+            "breedChanceDivisor": 1250
         }),
         new BreedingPetStatBase(21, <BreedingPetStatModel>{
             "petId": "Pet3",
@@ -224,7 +245,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 15,
             "world": 1,
-            "displayName": "Mallay"
+            "displayName": "Mallay",
+            "breedChanceDivisor": 1700
         }),
         new BreedingPetStatBase(22, <BreedingPetStatModel>{
             "petId": "sandcastle",
@@ -234,7 +256,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 17,
             "world": 1,
-            "displayName": "Sand Castle"
+            "displayName": "Sand Castle",
+            "breedChanceDivisor": 3000
         }),
         new BreedingPetStatBase(23, <BreedingPetStatModel>{
             "petId": "pincermin",
@@ -244,7 +267,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 18,
             "world": 1,
-            "displayName": "Pincermin"
+            "displayName": "Pincermin",
+            "breedChanceDivisor": 4000
         }),
         new BreedingPetStatBase(24, <BreedingPetStatModel>{
             "petId": "potato",
@@ -254,7 +278,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 19,
             "world": 1,
-            "displayName": "Mashed Potato"
+            "displayName": "Mashed Potato",
+            "breedChanceDivisor": 5000
         }),
         new BreedingPetStatBase(25, <BreedingPetStatModel>{
             "petId": "steak",
@@ -264,7 +289,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 20,
             "world": 1,
-            "displayName": "Tyson"
+            "displayName": "Tyson",
+            "breedChanceDivisor": 7000
         }),
         new BreedingPetStatBase(26, <BreedingPetStatModel>{
             "petId": "Pet4",
@@ -274,7 +300,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 24,
             "world": 1,
-            "displayName": "Whale"
+            "displayName": "Whale",
+            "breedChanceDivisor": 25000
         }),
         new BreedingPetStatBase(27, <BreedingPetStatModel>{
             "petId": "moonman",
@@ -284,7 +311,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 26,
             "world": 1,
-            "displayName": "Moonmoon"
+            "displayName": "Moonmoon",
+            "breedChanceDivisor": 45000
         }),
         new BreedingPetStatBase(28, <BreedingPetStatModel>{
             "petId": "sandgiant",
@@ -294,7 +322,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 30,
             "world": 1,
-            "displayName": "Sand Giant"
+            "displayName": "Sand Giant",
+            "breedChanceDivisor": 200000
         }),
         new BreedingPetStatBase(29, <BreedingPetStatModel>{
             "petId": "snailZ",
@@ -304,7 +333,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 35,
             "world": 1,
-            "displayName": "Snelbie"
+            "displayName": "Snelbie",
+            "breedChanceDivisor": 1900000
         }),
         new BreedingPetStatBase(30, <BreedingPetStatModel>{
             "petId": "shovelR",
@@ -314,7 +344,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 46,
             "world": 1,
-            "displayName": "Dig Doug"
+            "displayName": "Dig Doug",
+            "breedChanceDivisor": 125000000
         }),
         new BreedingPetStatBase(31, <BreedingPetStatModel>{
             "petId": "steakR",
@@ -324,7 +355,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 53,
             "world": 1,
-            "displayName": "Beefie"
+            "displayName": "Beefie",
+            "breedChanceDivisor": 500000000
         }),
         new BreedingPetStatBase(32, <BreedingPetStatModel>{
             "petId": "potatoB",
@@ -334,7 +366,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 60,
             "world": 1,
-            "displayName": "Crescent Spud"
+            "displayName": "Crescent Spud",
+            "breedChanceDivisor": 2000000000
         }),
         new BreedingPetStatBase(33, <BreedingPetStatModel>{
             "petId": "Pet5",
@@ -344,7 +377,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 62,
             "world": 1,
-            "displayName": "Chippy"
+            "displayName": "Chippy",
+            "breedChanceDivisor": 5000000000
         }),
         new BreedingPetStatBase(34, <BreedingPetStatModel>{
             "petId": "sheep",
@@ -354,7 +388,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 21,
             "world": 2,
-            "displayName": "Sheepie"
+            "displayName": "Sheepie",
+            "breedChanceDivisor": 9000
         }),
         new BreedingPetStatBase(35, <BreedingPetStatModel>{
             "petId": "flake",
@@ -364,7 +399,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 23,
             "world": 2,
-            "displayName": "Frost Flake"
+            "displayName": "Frost Flake",
+            "breedChanceDivisor": 17500
         }),
         new BreedingPetStatBase(36, <BreedingPetStatModel>{
             "petId": "stache",
@@ -374,7 +410,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 25,
             "world": 2,
-            "displayName": "Sir Stache"
+            "displayName": "Sir Stache",
+            "breedChanceDivisor": 35000
         }),
         new BreedingPetStatBase(37, <BreedingPetStatModel>{
             "petId": "skele",
@@ -384,7 +421,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 27,
             "world": 2,
-            "displayName": "Xylobone"
+            "displayName": "Xylobone",
+            "breedChanceDivisor": 60000
         }),
         new BreedingPetStatBase(38, <BreedingPetStatModel>{
             "petId": "Pet6",
@@ -394,7 +432,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 29,
             "world": 2,
-            "displayName": "Bunny"
+            "displayName": "Bunny",
+            "breedChanceDivisor": 150000
         }),
         new BreedingPetStatBase(39, <BreedingPetStatModel>{
             "petId": "bloque",
@@ -404,7 +443,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 31,
             "world": 2,
-            "displayName": "Bloque"
+            "displayName": "Bloque",
+            "breedChanceDivisor": 350000
         }),
         new BreedingPetStatBase(40, <BreedingPetStatModel>{
             "petId": "mamoth",
@@ -414,7 +454,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 32,
             "world": 2,
-            "displayName": "Mamooth"
+            "displayName": "Mamooth",
+            "breedChanceDivisor": 600000
         }),
         new BreedingPetStatBase(41, <BreedingPetStatModel>{
             "petId": "snowball",
@@ -424,7 +465,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 34,
             "world": 2,
-            "displayName": "Snowman"
+            "displayName": "Snowman",
+            "breedChanceDivisor": 1500000
         }),
         new BreedingPetStatBase(42, <BreedingPetStatModel>{
             "petId": "penguin",
@@ -434,7 +476,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 36,
             "world": 2,
-            "displayName": "Penguin"
+            "displayName": "Penguin",
+            "breedChanceDivisor": 2500000
         }),
         new BreedingPetStatBase(43, <BreedingPetStatModel>{
             "petId": "thermostat",
@@ -444,7 +487,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 37,
             "world": 2,
-            "displayName": "Thermister"
+            "displayName": "Thermister",
+            "breedChanceDivisor": 3500000
         }),
         new BreedingPetStatBase(44, <BreedingPetStatModel>{
             "petId": "glass",
@@ -454,7 +498,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 39,
             "world": 2,
-            "displayName": "Quenchie"
+            "displayName": "Quenchie",
+            "breedChanceDivisor": 7000000
         }),
         new BreedingPetStatBase(45, <BreedingPetStatModel>{
             "petId": "snakeB",
@@ -464,7 +509,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 40,
             "world": 2,
-            "displayName": "Cryosnake"
+            "displayName": "Cryosnake",
+            "breedChanceDivisor": 10000000
         }),
         new BreedingPetStatBase(46, <BreedingPetStatModel>{
             "petId": "Pet7",
@@ -474,7 +520,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 43,
             "world": 2,
-            "displayName": "Mechanical Mouse"
+            "displayName": "Mechanical Mouse",
+            "breedChanceDivisor": 50000000
         }),
         new BreedingPetStatBase(47, <BreedingPetStatModel>{
             "petId": "speaker",
@@ -484,7 +531,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 51,
             "world": 2,
-            "displayName": "Bop Box"
+            "displayName": "Bop Box",
+            "breedChanceDivisor": 350000000
         }),
         new BreedingPetStatBase(48, <BreedingPetStatModel>{
             "petId": "eye",
@@ -494,7 +542,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 54,
             "world": 2,
-            "displayName": "Neyeptune"
+            "displayName": "Neyeptune",
+            "breedChanceDivisor": 600000000
         }),
         new BreedingPetStatBase(49, <BreedingPetStatModel>{
             "petId": "ram",
@@ -504,7 +553,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 58,
             "world": 2,
-            "displayName": "Dedotated Ram"
+            "displayName": "Dedotated Ram",
+            "breedChanceDivisor": 1500000000
         }),
         new BreedingPetStatBase(50, <BreedingPetStatModel>{
             "petId": "skele2",
@@ -514,7 +564,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 61,
             "world": 2,
-            "displayName": "Bloodbone"
+            "displayName": "Bloodbone",
+            "breedChanceDivisor": 3000000000
         }),
         new BreedingPetStatBase(51, <BreedingPetStatModel>{
             "petId": "Pet8",
@@ -524,7 +575,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 64,
             "world": 2,
-            "displayName": "Panda"
+            "displayName": "Panda",
+            "breedChanceDivisor": 12000000000
         }),
         new BreedingPetStatBase(52, <BreedingPetStatModel>{
             "petId": "mushP",
@@ -534,7 +586,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 38,
             "world": 3,
-            "displayName": "Purp Mushroom"
+            "displayName": "Purp Mushroom",
+            "breedChanceDivisor": 5000000
         }),
         new BreedingPetStatBase(53, <BreedingPetStatModel>{
             "petId": "w4a2",
@@ -544,7 +597,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 41,
             "world": 3,
-            "displayName": "TV"
+            "displayName": "TV",
+            "breedChanceDivisor": 15000000
         }),
         new BreedingPetStatBase(54, <BreedingPetStatModel>{
             "petId": "w4a3",
@@ -554,7 +608,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 42,
             "world": 3,
-            "displayName": "Donut"
+            "displayName": "Donut",
+            "breedChanceDivisor": 25000000
         }),
         new BreedingPetStatBase(55, <BreedingPetStatModel>{
             "petId": "demonP",
@@ -564,7 +619,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 45,
             "world": 3,
-            "displayName": "Demon Genie"
+            "displayName": "Demon Genie",
+            "breedChanceDivisor": 80000000
         }),
         new BreedingPetStatBase(56, <BreedingPetStatModel>{
             "petId": "w4b1",
@@ -574,7 +630,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 47,
             "world": 3,
-            "displayName": "Flying Worm"
+            "displayName": "Flying Worm",
+            "breedChanceDivisor": 150000000
         }),
         new BreedingPetStatBase(57, <BreedingPetStatModel>{
             "petId": "Pet9",
@@ -584,7 +641,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 48,
             "world": 3,
-            "displayName": "Dog"
+            "displayName": "Dog",
+            "breedChanceDivisor": 160000000
         }),
         new BreedingPetStatBase(58, <BreedingPetStatModel>{
             "petId": "w4b2",
@@ -594,7 +652,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 49,
             "world": 3,
-            "displayName": "Soda Can"
+            "displayName": "Soda Can",
+            "breedChanceDivisor": 200000000
         }),
         new BreedingPetStatBase(59, <BreedingPetStatModel>{
             "petId": "w4b3",
@@ -604,7 +663,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 50,
             "world": 3,
-            "displayName": "Gelatinous Cuboid"
+            "displayName": "Gelatinous Cuboid",
+            "breedChanceDivisor": 250000000
         }),
         new BreedingPetStatBase(60, <BreedingPetStatModel>{
             "petId": "w4b4",
@@ -614,7 +674,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 52,
             "world": 3,
-            "displayName": "Choccie"
+            "displayName": "Choccie",
+            "breedChanceDivisor": 400000000
         }),
         new BreedingPetStatBase(61, <BreedingPetStatModel>{
             "petId": "w4b5",
@@ -624,7 +685,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 55,
             "world": 3,
-            "displayName": "Biggole Wurm"
+            "displayName": "Biggole Wurm",
+            "breedChanceDivisor": 800000000
         }),
         new BreedingPetStatBase(62, <BreedingPetStatModel>{
             "petId": "Pet10",
@@ -634,7 +696,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 56,
             "world": 3,
-            "displayName": "Cool Bird"
+            "displayName": "Cool Bird",
+            "breedChanceDivisor": 1000000000
         }),
         new BreedingPetStatBase(63, <BreedingPetStatModel>{
             "petId": "w4c1",
@@ -644,7 +707,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 57,
             "world": 3,
-            "displayName": "Clammie"
+            "displayName": "Clammie",
+            "breedChanceDivisor": 1250000000
         }),
         new BreedingPetStatBase(64, <BreedingPetStatModel>{
             "petId": "w4c2",
@@ -654,7 +718,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 59,
             "world": 3,
-            "displayName": "Octodar"
+            "displayName": "Octodar",
+            "breedChanceDivisor": 1800000000
         }),
         new BreedingPetStatBase(65, <BreedingPetStatModel>{
             "petId": "w4c3",
@@ -664,7 +729,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 63,
             "world": 3,
-            "displayName": "Flombeige"
+            "displayName": "Flombeige",
+            "breedChanceDivisor": 8000000000
         }),
         new BreedingPetStatBase(66, <BreedingPetStatModel>{
             "petId": "w4c4",
@@ -674,7 +740,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 65,
             "world": 3,
-            "displayName": "Stilted Seeker"
+            "displayName": "Stilted Seeker",
+            "breedChanceDivisor": 18000000000
         }),
         new BreedingPetStatBase(67, <BreedingPetStatModel>{
             "petId": "Pet11",
@@ -684,7 +751,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 66,
             "world": 3,
-            "displayName": "Hedgehog"
+            "displayName": "Hedgehog",
+            "breedChanceDivisor": 25000000000
         }),
         new BreedingPetStatBase(68, <BreedingPetStatModel>{
             "petId": "_",
@@ -694,7 +762,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 10,
             "world": 4,
-            "displayName": undefined
+            "displayName": undefined,
+            "breedChanceDivisor": 170
         }),
         new BreedingPetStatBase(69, <BreedingPetStatModel>{
             "petId": "_",
@@ -704,7 +773,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 10,
             "world": 5,
-            "displayName": undefined
+            "displayName": undefined,
+            "breedChanceDivisor": 170
         }),
         new BreedingPetStatBase(70, <BreedingPetStatModel>{
             "petId": "_",
@@ -714,7 +784,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 10,
             "world": 6,
-            "displayName": undefined
+            "displayName": undefined,
+            "breedChanceDivisor": 170
         }),
         new BreedingPetStatBase(71, <BreedingPetStatModel>{
             "petId": "_",
@@ -724,7 +795,8 @@ export const initBreedingPetStatRepo = () => {
             "filler3": 3,
             "unlockOrder": 10,
             "world": 7,
-            "displayName": undefined
+            "displayName": undefined,
+            "breedChanceDivisor": 170
         })    
 ]
 }

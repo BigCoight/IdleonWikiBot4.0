@@ -1,0 +1,123 @@
+[
+  {
+    "index": 0,
+    "name": "Amoeba",
+    "damage": 5,
+    "attackFrames": 217.5,
+    "passive": "+10% All DMG",
+    "special": "",
+    "shape": [0],
+    "obtainable": true
+  },
+  {
+    "index": 1,
+    "name": "Plasmid",
+    "damage": 6,
+    "attackFrames": 90,
+    "passive": "+15% All SPD",
+    "special": "",
+    "shape": [0, 1],
+    "obtainable": true
+  },
+  {
+    "index": 2,
+    "name": "Ribosome",
+    "damage": 60,
+    "attackFrames": 600,
+    "passive": "+50% All DMG",
+    "special": "",
+    "shape": [0, 18, 36],
+    "obtainable": true
+  },
+  {
+    "index": 3,
+    "name": "Organelle",
+    "damage": 30,
+    "attackFrames": 240,
+    "passive": "+25% All SPD",
+    "special": "Boosts SPD of Adjacent Cells by {x",
+    "shape": [0, 1, -1, 18, -18],
+    "obtainable": true
+  },
+  {
+    "index": 4,
+    "name": "Immunoid",
+    "damage": 100,
+    "attackFrames": 1125,
+    "passive": "None",
+    "special": "Takes Aggro during Critical Condition",
+    "shape": [0, 1, 18, 19],
+    "obtainable": true
+  },
+  {
+    "index": 5,
+    "name": "Virus",
+    "damage": 5,
+    "attackFrames": 300,
+    "passive": "None",
+    "special": "Each 狙 multiplies all DMG by +0.1x",
+    "shape": [0],
+    "obtainable": true
+  },
+  {
+    "index": 6,
+    "name": "Mitochondria",
+    "damage": 10,
+    "attackFrames": 15,
+    "passive": "1.5x All SPD",
+    "special": "",
+    "shape": [
+      0,
+      1,
+      2,
+      3,
+      18,
+      19,
+      20,
+      21,
+      36,
+      37,
+      38,
+      39,
+      54,
+      55,
+      56,
+      57
+    ],
+    "obtainable": true
+  },
+  {
+    "index": 7,
+    "name": "Gigacyst",
+    "damage": 20,
+    "attackFrames": 30,
+    "passive": "3x All DMG",
+    "special": "",
+    "shape": [
+      -36,
+      -19,
+      -18,
+      -17,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      17,
+      18,
+      19,
+      36
+    ],
+    "obtainable": true
+  },
+  {
+    "index": 8,
+    "name": "Bruhollio",
+    "damage": 5,
+    "attackFrames": 45,
+    "passive": "",
+    "special": "",
+    "shape": [0],
+    "obtainable": false
+  }
+]

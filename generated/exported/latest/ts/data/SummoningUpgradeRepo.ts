@@ -18,7 +18,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": -1,
-            "bonus": new GameText("+{%_White_Essence_generated_per_hour_for_each_win_across_all_colours._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_White_Essence_generated_per_hour_for_each_win_across_all_colours._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(1, <SummoningUpgradeModel>{
             "screenX": 374,
@@ -31,7 +32,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 0,
-            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(2, <SummoningUpgradeModel>{
             "screenX": 479,
@@ -44,7 +46,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 25,
             "idReq": 0,
-            "bonus": new GameText("Summons_a_slime_familiar_to_chill_in_your_sanctuary,_generating_10_Summoning_EXP_every_hour._@_Cost_resets_in_|")
+            "bonus": new GameText("Summons_a_slime_familiar_to_chill_in_your_sanctuary,_generating_10_Summoning_EXP_every_hour._@_Cost_resets_in_|"),
+            "discount": false
         }),
         new SummoningUpgradeBase(3, <SummoningUpgradeModel>{
             "screenX": 391,
@@ -57,7 +60,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 1,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(4, <SummoningUpgradeModel>{
             "screenX": 389,
@@ -70,7 +74,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 3,
-            "bonus": new GameText("Unlocks_the_Green_Summoning_Stone,_and_begins_generating_Green_Essence._@_Also,_+{%_Green_Essence_per_hour")
+            "bonus": new GameText("Unlocks_the_Green_Summoning_Stone,_and_begins_generating_Green_Essence._@_Also,_+{%_Green_Essence_per_hour"),
+            "discount": false
         }),
         new SummoningUpgradeBase(5, <SummoningUpgradeModel>{
             "screenX": 449,
@@ -83,7 +88,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 3,
-            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal.")
+            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal."),
+            "discount": false
         }),
         new SummoningUpgradeBase(6, <SummoningUpgradeModel>{
             "screenX": 536,
@@ -96,7 +102,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 9,
-            "bonus": new GameText("3_Slime_Familiars_merge_into_a_Vrumbi_Familiar_which_gives_4x_Summoning_Exp._4_Vrumbies_then_merge_and_give_5x_exp._This_repeats_many_times.")
+            "bonus": new GameText("3_Slime_Familiars_merge_into_a_Vrumbi_Familiar_which_gives_4x_Summoning_Exp._4_Vrumbies_then_merge_and_give_5x_exp._This_repeats_many_times."),
+            "discount": false
         }),
         new SummoningUpgradeBase(7, <SummoningUpgradeModel>{
             "screenX": 499,
@@ -109,7 +116,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 5,
-            "bonus": new GameText("All_your_units_get_a_+{%_chance_to_dodge_damage_when_colliding_with_an_enemy")
+            "bonus": new GameText("All_your_units_get_a_+{%_chance_to_dodge_damage_when_colliding_with_an_enemy"),
+            "discount": false
         }),
         new SummoningUpgradeBase(8, <SummoningUpgradeModel>{
             "screenX": 554,
@@ -122,7 +130,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 7,
-            "bonus": new GameText("There's_a_chance_cards_can_played_multiple_times,_indicated_by_the_number_in_the_top-left_corner._These_cards_also_come_with_a_smaller_cost!")
+            "bonus": new GameText("There's_a_chance_cards_can_played_multiple_times,_indicated_by_the_number_in_the_top-left_corner._These_cards_also_come_with_a_smaller_cost!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(9, <SummoningUpgradeModel>{
             "screenX": 356,
@@ -135,7 +144,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 4,
-            "bonus": new GameText("7%_chance_to_draw_a_Vrumbi_during_competition._They_have_1.5x_SPD,_2.0x_DMG,_and_+{%_Dodge_Chance")
+            "bonus": new GameText("7%_chance_to_draw_a_Vrumbi_during_competition._They_have_1.5x_SPD,_2.0x_DMG,_and_+{%_Dodge_Chance"),
+            "discount": false
         }),
         new SummoningUpgradeBase(10, <SummoningUpgradeModel>{
             "screenX": 301,
@@ -148,7 +158,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 9,
-            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(11, <SummoningUpgradeModel>{
             "screenX": 306,
@@ -161,7 +172,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 10,
-            "bonus": new GameText("+{%_Green_Essence_generated_per_hour_for_each_Green_circuit_win._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Green_Essence_generated_per_hour_for_each_Green_circuit_win._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(12, <SummoningUpgradeModel>{
             "screenX": 252,
@@ -174,7 +186,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 11,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(13, <SummoningUpgradeModel>{
             "screenX": 274,
@@ -187,7 +200,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 12,
-            "bonus": new GameText("Unlocks_the_Yellow_Summoning_Stone,_and_begins_generating_Yellow_Essence._@_Also,_+{%_Yellow_Essence_per_hour")
+            "bonus": new GameText("Unlocks_the_Yellow_Summoning_Stone,_and_begins_generating_Yellow_Essence._@_Also,_+{%_Yellow_Essence_per_hour"),
+            "discount": false
         }),
         new SummoningUpgradeBase(14, <SummoningUpgradeModel>{
             "screenX": 200,
@@ -200,7 +214,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 12,
-            "bonus": new GameText("During_competition,_when_your_mana_pool_is_full,_expand_max_mana_by_1.5x_and_boost_mana_generation_by_+15%")
+            "bonus": new GameText("During_competition,_when_your_mana_pool_is_full,_expand_max_mana_by_1.5x_and_boost_mana_generation_by_+15%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(15, <SummoningUpgradeModel>{
             "screenX": 215,
@@ -213,7 +228,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 12,
-            "bonus": new GameText("When_summoning_any_unit,_deal_{_damage_to_all_enemies_within_100_pixels_of_where_you_click..._You_don't_have_to_click_in_your_spawn!")
+            "bonus": new GameText("When_summoning_any_unit,_deal_{_damage_to_all_enemies_within_100_pixels_of_where_you_click..._You_don't_have_to_click_in_your_spawn!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(16, <SummoningUpgradeModel>{
             "screenX": 169,
@@ -226,7 +242,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 15,
-            "bonus": new GameText("Start_each_competition_with_+{_more_mana")
+            "bonus": new GameText("Start_each_competition_with_+{_more_mana"),
+            "discount": false
         }),
         new SummoningUpgradeBase(17, <SummoningUpgradeModel>{
             "screenX": 509,
@@ -239,7 +256,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 13,
-            "bonus": new GameText("4%_chance_to_draw_a_Bloomy_during_competition._They_sit_in_the_backline_and_give_+{%_Mana_Generation_while_alive.")
+            "bonus": new GameText("4%_chance_to_draw_a_Bloomy_during_competition._They_sit_in_the_backline_and_give_+{%_Mana_Generation_while_alive."),
+            "discount": false
         }),
         new SummoningUpgradeBase(18, <SummoningUpgradeModel>{
             "screenX": 566,
@@ -252,7 +270,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 17,
-            "bonus": new GameText("+{%_Yellow_Essence_generated_per_hour_for_each_Yellow_circuit_win._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Yellow_Essence_generated_per_hour_for_each_Yellow_circuit_win._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(19, <SummoningUpgradeModel>{
             "screenX": 622,
@@ -265,7 +284,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 18,
-            "bonus": new GameText("All_special_units_are_>x_more_likely_to_be_drawn_instead_of_slime.")
+            "bonus": new GameText("All_special_units_are_>x_more_likely_to_be_drawn_instead_of_slime."),
+            "discount": false
         }),
         new SummoningUpgradeBase(20, <SummoningUpgradeModel>{
             "screenX": 607,
@@ -278,7 +298,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 19,
-            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{%")
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(21, <SummoningUpgradeModel>{
             "screenX": 661,
@@ -291,7 +312,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 20,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(22, <SummoningUpgradeModel>{
             "screenX": 714,
@@ -304,7 +326,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 21,
-            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!")
+            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(23, <SummoningUpgradeModel>{
             "screenX": 747,
@@ -317,7 +340,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 22,
-            "bonus": new GameText("Unlocks_the_Blue_Summoning_Stone,_and_begins_generating_Blue_Essence._@_Also,_+{%_Blue_Essence_per_hour")
+            "bonus": new GameText("Unlocks_the_Blue_Summoning_Stone,_and_begins_generating_Blue_Essence._@_Also,_+{%_Blue_Essence_per_hour"),
+            "discount": false
         }),
         new SummoningUpgradeBase(24, <SummoningUpgradeModel>{
             "screenX": 769,
@@ -330,7 +354,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 3,
             "idReq": 22,
-            "bonus": new GameText("Unlocks_the_Re-Draw_button,_allowing_you_to_instantly_redraw_all_your_cards_for_a_cost..._but_you_get_the_first_{_for_free!")
+            "bonus": new GameText("Unlocks_the_Re-Draw_button,_allowing_you_to_instantly_redraw_all_your_cards_for_a_cost..._but_you_get_the_first_{_for_free!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(25, <SummoningUpgradeModel>{
             "screenX": 826,
@@ -343,7 +368,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 24,
-            "bonus": new GameText("Adds_+1_Card_Slot,_letting_you_hold_more_cards_at_once!")
+            "bonus": new GameText("Adds_+1_Card_Slot,_letting_you_hold_more_cards_at_once!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(26, <SummoningUpgradeModel>{
             "screenX": 367,
@@ -356,7 +382,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 20,
             "idReq": 23,
-            "bonus": new GameText("5%_chance_to_draw_a_Tonka_during_competition._They_have_0.75x_SPD,_0.75x_DMG,_and_8.0x_HP._Your_upgrades_here_boost_its_HP_by_a_further_+{%.")
+            "bonus": new GameText("5%_chance_to_draw_a_Tonka_during_competition._They_have_0.75x_SPD,_0.75x_DMG,_and_8.0x_HP._Your_upgrades_here_boost_its_HP_by_a_further_+{%."),
+            "discount": false
         }),
         new SummoningUpgradeBase(27, <SummoningUpgradeModel>{
             "screenX": 312,
@@ -369,7 +396,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 26,
-            "bonus": new GameText("+{%_Blue_Essence_generated_per_hour_for_each_Blue_circuit_win._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Blue_Essence_generated_per_hour_for_each_Blue_circuit_win._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(28, <SummoningUpgradeModel>{
             "screenX": 258,
@@ -382,7 +410,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 27,
-            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!")
+            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(29, <SummoningUpgradeModel>{
             "screenX": 207,
@@ -395,7 +424,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 28,
-            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal.")
+            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal."),
+            "discount": false
         }),
         new SummoningUpgradeBase(30, <SummoningUpgradeModel>{
             "screenX": 220,
@@ -408,7 +438,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 29,
-            "bonus": new GameText("+{%_Blue_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Blue_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(31, <SummoningUpgradeModel>{
             "screenX": 168,
@@ -421,7 +452,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 30,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(32, <SummoningUpgradeModel>{
             "screenX": 117,
@@ -434,7 +466,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 3,
             "idReq": 31,
-            "bonus": new GameText("{%_chance_to_draw_a_Jeweled_variant_of_any_card,_which_costs_2x_Mana_but_spawns_4x_Units!")
+            "bonus": new GameText("{%_chance_to_draw_a_Jeweled_variant_of_any_card,_which_costs_2x_Mana_but_spawns_4x_Units!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(33, <SummoningUpgradeModel>{
             "screenX": 62,
@@ -447,7 +480,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 32,
-            "bonus": new GameText("Unlocks_the_Purple_Summoning_Stone,_and_begins_generating_Purple_Essence._@_Also,_+{%_Purple_Essence_per_hour")
+            "bonus": new GameText("Unlocks_the_Purple_Summoning_Stone,_and_begins_generating_Purple_Essence._@_Also,_+{%_Purple_Essence_per_hour"),
+            "discount": false
         }),
         new SummoningUpgradeBase(34, <SummoningUpgradeModel>{
             "screenX": 78,
@@ -460,7 +494,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 32,
-            "bonus": new GameText("Adds_+1_Card_Slot!_Or_as_an_AI_might_say,_this_upgrade_further_substantiates_the_incremental_improvement_to_the_quantity_of_cards_you_hold_by_1")
+            "bonus": new GameText("Adds_+1_Card_Slot!_Or_as_an_AI_might_say,_this_upgrade_further_substantiates_the_incremental_improvement_to_the_quantity_of_cards_you_hold_by_1"),
+            "discount": false
         }),
         new SummoningUpgradeBase(35, <SummoningUpgradeModel>{
             "screenX": 58,
@@ -473,7 +508,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 34,
-            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(36, <SummoningUpgradeModel>{
             "screenX": 530,
@@ -486,7 +522,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 33,
-            "bonus": new GameText("3%_chance_to_draw_a_Regalis_during_competition._They_spawn_a_Slime_Unit_every_1_sec._Upgrading_this_boosts_slime_unit_spawn_rate_by_+{%")
+            "bonus": new GameText("3%_chance_to_draw_a_Regalis_during_competition._They_spawn_a_Slime_Unit_every_1_sec._Upgrading_this_boosts_slime_unit_spawn_rate_by_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(37, <SummoningUpgradeModel>{
             "screenX": 588,
@@ -499,7 +536,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 36,
-            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{"),
+            "discount": false
         }),
         new SummoningUpgradeBase(38, <SummoningUpgradeModel>{
             "screenX": 644,
@@ -512,7 +550,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 37,
-            "bonus": new GameText("+{%_Purple_Essence_generated_per_hour_for_each_Purple_circuit_win._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Purple_Essence_generated_per_hour_for_each_Purple_circuit_win._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(39, <SummoningUpgradeModel>{
             "screenX": 693,
@@ -525,7 +564,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 100,
             "idReq": 38,
-            "bonus": new GameText("When_summoning_a_Slime_Familiar,_there's_a_1_in_8_to_get_a_Vrumbi_instead_of_Slime,_and_1_in_50_to_get_a_Bloomy._Upgrading_this_boosts_this_chance_by_+{%")
+            "bonus": new GameText("When_summoning_a_Slime_Familiar,_there's_a_1_in_8_to_get_a_Vrumbi_instead_of_Slime,_and_1_in_50_to_get_a_Bloomy._Upgrading_this_boosts_this_chance_by_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(40, <SummoningUpgradeModel>{
             "screenX": 747,
@@ -538,7 +578,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 39,
-            "bonus": new GameText("+{%_Purple_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Purple_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(41, <SummoningUpgradeModel>{
             "screenX": 705,
@@ -551,7 +592,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 3,
             "idReq": 38,
-            "bonus": new GameText("If_you_play_every_card_in_your_hand,_get_+{%_Mana_Regen_per_card_played._Playing_Multi-Number_cards_counts_multiple_times_for_this!")
+            "bonus": new GameText("If_you_play_every_card_in_your_hand,_get_+{%_Mana_Regen_per_card_played._Playing_Multi-Number_cards_counts_multiple_times_for_this!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(42, <SummoningUpgradeModel>{
             "screenX": 764,
@@ -564,7 +606,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 41,
-            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal.")
+            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal."),
+            "discount": false
         }),
         new SummoningUpgradeBase(43, <SummoningUpgradeModel>{
             "screenX": 821,
@@ -577,7 +620,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 42,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{%")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(44, <SummoningUpgradeModel>{
             "screenX": 875,
@@ -590,7 +634,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 43,
-            "bonus": new GameText("Unlocks_the_Red_Summoning_Stone,_and_begins_generating_Red_Essence._@_Also,_+{%_Red_Essence_per_hour")
+            "bonus": new GameText("Unlocks_the_Red_Summoning_Stone,_and_begins_generating_Red_Essence._@_Also,_+{%_Red_Essence_per_hour"),
+            "discount": false
         }),
         new SummoningUpgradeBase(45, <SummoningUpgradeModel>{
             "screenX": 404,
@@ -603,7 +648,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 44,
-            "bonus": new GameText("5%_chance_to_draw_a_Sparkie_during_competition._They_have_3.0X_DMG_and_explode_on_death._Your_upgrades_here_boost_it's_DMG_by_a_further_+{%.")
+            "bonus": new GameText("5%_chance_to_draw_a_Sparkie_during_competition._They_have_3.0X_DMG_and_explode_on_death._Your_upgrades_here_boost_it's_DMG_by_a_further_+{%."),
+            "discount": false
         }),
         new SummoningUpgradeBase(46, <SummoningUpgradeModel>{
             "screenX": 349,
@@ -616,7 +662,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 45,
-            "bonus": new GameText("+{%_Red_Essence_generated_per_hour_for_each_Red_circuit_win._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Red_Essence_generated_per_hour_for_each_Red_circuit_win._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(47, <SummoningUpgradeModel>{
             "screenX": 293,
@@ -629,7 +676,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 46,
-            "bonus": new GameText("When_an_enemy_crosses_your_line_and_damages_you,_all_units_get_{%_DMG_for_the_rest_of_the_fight._This_stacks_every_time_an_enemy_crosses_your_line.")
+            "bonus": new GameText("When_an_enemy_crosses_your_line_and_damages_you,_all_units_get_{%_DMG_for_the_rest_of_the_fight._This_stacks_every_time_an_enemy_crosses_your_line."),
+            "discount": false
         }),
         new SummoningUpgradeBase(48, <SummoningUpgradeModel>{
             "screenX": 230,
@@ -642,7 +690,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 40,
             "idReq": 47,
-            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!")
+            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(49, <SummoningUpgradeModel>{
             "screenX": 164,
@@ -655,7 +704,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 48,
-            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence.")
+            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence."),
+            "discount": true
         }),
         new SummoningUpgradeBase(50, <SummoningUpgradeModel>{
             "screenX": 146,
@@ -668,7 +718,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 49,
-            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_a_brand_new_multiplier_of_+{%")
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_a_brand_new_multiplier_of_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(51, <SummoningUpgradeModel>{
             "screenX": 100,
@@ -681,7 +732,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 50,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_a_brand_new_multiplier_of_+{%")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_a_brand_new_multiplier_of_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(52, <SummoningUpgradeModel>{
             "screenX": 48,
@@ -694,7 +746,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 51,
-            "bonus": new GameText("+{%_Red_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Red_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(53, <SummoningUpgradeModel>{
             "screenX": 108,
@@ -707,7 +760,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 49,
-            "bonus": new GameText("Unlocks_the_Cyan_Summoning_Stone,_and_begins_generating_Cyan_Essence._@_Also,_+{%_Cyan_Essence_per_hour")
+            "bonus": new GameText("Unlocks_the_Cyan_Summoning_Stone,_and_begins_generating_Cyan_Essence._@_Also,_+{%_Cyan_Essence_per_hour"),
+            "discount": false
         }),
         new SummoningUpgradeBase(54, <SummoningUpgradeModel>{
             "screenX": 477,
@@ -720,7 +774,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 69,
-            "bonus": new GameText("+{%_Cyan_Essence_generated_per_hour_for_each_Cyan_circuit_win._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Cyan_Essence_generated_per_hour_for_each_Cyan_circuit_win._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(55, <SummoningUpgradeModel>{
             "screenX": 534,
@@ -733,7 +788,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 54,
-            "bonus": new GameText("All_your_units_get_a_+{%_chance_to_dodge_damage_when_colliding_with_an_enemy")
+            "bonus": new GameText("All_your_units_get_a_+{%_chance_to_dodge_damage_when_colliding_with_an_enemy"),
+            "discount": false
         }),
         new SummoningUpgradeBase(56, <SummoningUpgradeModel>{
             "screenX": 598,
@@ -746,7 +802,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 55,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{%")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(57, <SummoningUpgradeModel>{
             "screenX": 574,
@@ -759,7 +816,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 69,
-            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence.")
+            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence."),
+            "discount": true
         }),
         new SummoningUpgradeBase(58, <SummoningUpgradeModel>{
             "screenX": 630,
@@ -772,7 +830,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 57,
-            "bonus": new GameText("+{%_Cyan_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Cyan_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(59, <SummoningUpgradeModel>{
             "screenX": 683,
@@ -785,7 +844,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 58,
-            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{%")
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(60, <SummoningUpgradeModel>{
             "screenX": 739,
@@ -798,7 +858,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 59,
-            "bonus": new GameText("Boosts_the_DMG_of_all_summoned_units_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_+}%")
+            "bonus": new GameText("Boosts_the_DMG_of_all_summoned_units_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(61, <SummoningUpgradeModel>{
             "screenX": 795,
@@ -811,7 +872,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 60,
-            "bonus": new GameText("Boosts_the_HP_of_all_summoned_units_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_+}%")
+            "bonus": new GameText("Boosts_the_HP_of_all_summoned_units_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(62, <SummoningUpgradeModel>{
             "screenX": 736,
@@ -824,7 +886,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 70,
-            "bonus": new GameText("The_generation_of_all_essence_colours_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("The_generation_of_all_essence_colours_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(63, <SummoningUpgradeModel>{
             "screenX": 792,
@@ -837,7 +900,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 62,
-            "bonus": new GameText("The_HP_of_all_summoned_units_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("The_HP_of_all_summoned_units_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(64, <SummoningUpgradeModel>{
             "screenX": 834,
@@ -850,7 +914,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 63,
-            "bonus": new GameText("The_DMG_of_all_summoned_units_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("The_DMG_of_all_summoned_units_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(65, <SummoningUpgradeModel>{
             "screenX": 340,
@@ -863,7 +928,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 4,
-            "bonus": new GameText("+{%_White_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_White_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(66, <SummoningUpgradeModel>{
             "screenX": 148,
@@ -876,7 +942,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 16,
-            "bonus": new GameText("+{%_Green_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Green_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(67, <SummoningUpgradeModel>{
             "screenX": 678,
@@ -889,7 +956,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 19,
-            "bonus": new GameText("+{%_Yellow_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Yellow_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(68, <SummoningUpgradeModel>{
             "screenX": 874,
@@ -902,7 +970,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 20,
             "idReq": 25,
-            "bonus": new GameText("Spike_damage_is_increased_by_{%_of_your_base_unit_damage._@_Total_Bonus_Spike_DMG:_+}")
+            "bonus": new GameText("Spike_damage_is_increased_by_{%_of_your_base_unit_damage._@_Total_Bonus_Spike_DMG:_+}"),
+            "discount": false
         }),
         new SummoningUpgradeBase(69, <SummoningUpgradeModel>{
             "screenX": 514,
@@ -915,7 +984,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 53,
-            "bonus": new GameText("4%_chance_to_draw_a_Guardio!_They_sit_in_midfield,_do_0_DMG,_have_12x_HP,_and_aren't_knocked_back._Your_upgrades_here_boost_its_HP_by_a_further_+{%.")
+            "bonus": new GameText("4%_chance_to_draw_a_Guardio!_They_sit_in_midfield,_do_0_DMG,_have_12x_HP,_and_aren't_knocked_back._Your_upgrades_here_boost_its_HP_by_a_further_+{%."),
+            "discount": false
         }),
         new SummoningUpgradeBase(70, <SummoningUpgradeModel>{
             "screenX": 680,
@@ -928,7 +998,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 58,
-            "bonus": new GameText("Unlocks_the_Endless_Summoning_feature,_accessed_in_the_Top_Right_when_selecting_an_opponent!_Go_to_the_Summoner's_Table,_you_can't_miss_it!")
+            "bonus": new GameText("Unlocks_the_Endless_Summoning_feature,_accessed_in_the_Top_Right_when_selecting_an_opponent!_Go_to_the_Summoner's_Table,_you_can't_miss_it!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(71, <SummoningUpgradeModel>{
             "screenX": 408,
@@ -941,7 +1012,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 71,
-            "bonus": new GameText("2%_chance_to_draw_a_Muddah_during_competition._They_have_25x_HP,_5x_DMG,_and_spawn_2_to_3_random_units_on_death.")
+            "bonus": new GameText("2%_chance_to_draw_a_Muddah_during_competition._They_have_25x_HP,_5x_DMG,_and_spawn_2_to_3_random_units_on_death."),
+            "discount": false
         }),
         new SummoningUpgradeBase(72, <SummoningUpgradeModel>{
             "screenX": 395,
@@ -954,7 +1026,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 71,
-            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence.")
+            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence."),
+            "discount": true
         }),
         new SummoningUpgradeBase(73, <SummoningUpgradeModel>{
             "screenX": 349,
@@ -967,7 +1040,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 72,
-            "bonus": new GameText("+{%_Teal_Essence_generated_per_hour_for_each_Teal_circuit_win._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Teal_Essence_generated_per_hour_for_each_Teal_circuit_win._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(74, <SummoningUpgradeModel>{
             "screenX": 298,
@@ -980,7 +1054,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 73,
-            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_compeition_by_+{%")
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_compeition_by_+{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(75, <SummoningUpgradeModel>{
             "screenX": 247,
@@ -993,7 +1068,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 74,
-            "bonus": new GameText("Reduces_the_cost_of_all_Summoning_Upgrades_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_}%_cost_reduction")
+            "bonus": new GameText("Reduces_the_cost_of_all_Summoning_Upgrades_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_}%_cost_reduction"),
+            "discount": false
         }),
         new SummoningUpgradeBase(76, <SummoningUpgradeModel>{
             "screenX": 198,
@@ -1006,7 +1082,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 75,
-            "bonus": new GameText("If_you_have_100x_the_mana_cost_of_a_unit_when_summoned,_you'll_multiply_Unit_Damage_by_+{%_for_the_rest_of_the_match!")
+            "bonus": new GameText("If_you_have_100x_the_mana_cost_of_a_unit_when_summoned,_you'll_multiply_Unit_Damage_by_+{%_for_the_rest_of_the_match!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(77, <SummoningUpgradeModel>{
             "screenX": 177,
@@ -1019,7 +1096,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 76,
-            "bonus": new GameText("Spike_damage_is_increased_by_{%")
+            "bonus": new GameText("Spike_damage_is_increased_by_{%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(78, <SummoningUpgradeModel>{
             "screenX": 129,
@@ -1032,7 +1110,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 50,
             "idReq": 77,
-            "bonus": new GameText("Hey_now,_all_your_Summoning_Doublers_give_+{%_Extra_multiplier_to_their_attached_bonuses!")
+            "bonus": new GameText("Hey_now,_all_your_Summoning_Doublers_give_+{%_Extra_multiplier_to_their_attached_bonuses!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(79, <SummoningUpgradeModel>{
             "screenX": 109,
@@ -1045,7 +1124,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 250,
             "idReq": 78,
-            "bonus": new GameText("+{%_Total_pla..._player_damage?_Am_I_looking_at_this_right...?_Seems_like_it!_@_+{%_Total_Player_Damage_Multiplier!")
+            "bonus": new GameText("+{%_Total_pla..._player_damage?_Am_I_looking_at_this_right...?_Seems_like_it!_@_+{%_Total_Player_Damage_Multiplier!"),
+            "discount": false
         }),
         new SummoningUpgradeBase(80, <SummoningUpgradeModel>{
             "screenX": 51,
@@ -1058,7 +1138,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 79,
-            "bonus": new GameText("+{%_Teal_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
+            "bonus": new GameText("+{%_Teal_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%"),
+            "discount": false
         }),
         new SummoningUpgradeBase(81, <SummoningUpgradeModel>{
             "screenX": 48,
@@ -1071,7 +1152,8 @@ export const initSummoningUpgradeRepo = () => {
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 80,
-            "bonus": new GameText("Embiggens_your_units,_glombolicizing_their_health_by_a_homogonic_+{%_emulcified_pediatrician.")
+            "bonus": new GameText("Embiggens_your_units,_glombolicizing_their_health_by_a_homogonic_+{%_emulcified_pediatrician."),
+            "discount": false
         })    
 ]
 }

@@ -7,5 +7,6 @@ export interface ResearchPostyNoteModel {
     startY: number,
     angle: number,
     x: number,
-    y: number
+    y: number,
+    researchLevel?: number
 }

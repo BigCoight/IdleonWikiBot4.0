@@ -4,139 +4,179 @@
     "name": "Evolution Boost",
     "description": "Increases next crop chance by +{% per rank of the land plot",
     "value": 250,
-    "rankRequired": 1
+    "rankRequired": 1,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Production Boost": {
     "index": 1,
     "name": "Production Boost",
     "description": "Boosts value of crops harvested by +{% per rank of the land plot",
     "value": 5,
-    "rankRequired": 5
+    "rankRequired": 5,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Soil Exp Boost": {
     "index": 2,
     "name": "Soil Exp Boost",
     "description": "Each land gains +{% extra Rank EXP per rank of the previous land",
     "value": 25,
-    "rankRequired": 20
+    "rankRequired": 20,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Evolution Megaboost": {
     "index": 3,
     "name": "Evolution Megaboost",
     "description": "Increases next crop chance by +{% multiplicatively!",
     "value": 600,
-    "rankRequired": 30
+    "rankRequired": 30,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Seed of Stealth": {
     "index": 4,
     "name": "Seed of Stealth",
     "description": "Increases the Stealth of all Ninja Twins by +{% per Farming LV",
     "value": 2,
-    "rankRequired": 60
+    "rankRequired": 60,
+    "curveMost": null,
+    "curveHalf": null
   },
   "Farmtastic Boost": {
     "index": 5,
     "name": "Farmtastic Boost",
     "description": "Increases Farming Skill EXP gained by +{%",
     "value": 90,
-    "rankRequired": 80
+    "rankRequired": 80,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Soil Exp Megaboost": {
     "index": 6,
     "name": "Soil Exp Megaboost",
     "description": "All plots of land gain +{% more Rank EXP",
     "value": 200,
-    "rankRequired": 125
+    "rankRequired": 125,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Overgrowth Boost": {
     "index": 7,
     "name": "Overgrowth Boost",
     "description": "Increases chance for Overgrowth by +{%",
     "value": 120,
-    "rankRequired": 180
+    "rankRequired": 180,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Production Megaboost": {
     "index": 8,
     "name": "Production Megaboost",
     "description": "Increases the amount of crops harvested by +{%",
     "value": 100,
-    "rankRequired": 250
+    "rankRequired": 250,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Seed of Loot": {
     "index": 9,
     "name": "Seed of Loot",
     "description": "Increases the Drop Rate of all characters by +{%",
     "value": 10,
-    "rankRequired": 400
+    "rankRequired": 400,
+    "curveMost": null,
+    "curveHalf": null
   },
   "Evolution Superboost": {
     "index": 10,
     "name": "Evolution Superboost",
     "description": "Increases next crop chance by +{% multiplicatively!",
     "value": 3000,
-    "rankRequired": 500
+    "rankRequired": 500,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Overgrowth Megaboost": {
     "index": 11,
     "name": "Overgrowth Megaboost",
     "description": "Increases chance for Overgrowth by +{%",
     "value": 340,
-    "rankRequired": 600
+    "rankRequired": 600,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Farmtastic Megaboost": {
     "index": 12,
     "name": "Farmtastic Megaboost",
     "description": "Increases Farming Skill EXP gained by +{%",
     "value": 110,
-    "rankRequired": 700
+    "rankRequired": 700,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Soil Exp Superboost": {
     "index": 13,
     "name": "Soil Exp Superboost",
     "description": "All plots of land gain +{% more Rank EXP",
     "value": 520,
-    "rankRequired": 900
+    "rankRequired": 900,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Seed of Damage": {
     "index": 14,
     "name": "Seed of Damage",
     "description": "Gives a +{% Total Damage bonus to all characters",
     "value": 20,
-    "rankRequired": 1200
+    "rankRequired": 1200,
+    "curveMost": null,
+    "curveHalf": null
   },
   "Evolution Ultraboost": {
     "index": 15,
     "name": "Evolution Ultraboost",
     "description": "Increases next crop chance by +{% multiplicatively!",
     "value": 40000,
-    "rankRequired": 1300
+    "rankRequired": 1300,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Farmtastic Superboost": {
     "index": 16,
     "name": "Farmtastic Superboost",
     "description": "Increases Farming Skill EXP gained by +{%",
     "value": 220,
-    "rankRequired": 1500
+    "rankRequired": 1500,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Production Superboost": {
     "index": 17,
     "name": "Production Superboost",
     "description": "Increases the amount of crops harvested by +{%",
     "value": 600,
-    "rankRequired": 1750
+    "rankRequired": 1750,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Overgrowth Superboost": {
     "index": 18,
     "name": "Overgrowth Superboost",
     "description": "Increases chance for Overgrowth by +{%",
     "value": 1500,
-    "rankRequired": 2000
+    "rankRequired": 2000,
+    "curveMost": 1.7,
+    "curveHalf": 80
   },
   "Seed of Stats": {
     "index": 19,
     "name": "Seed of Stats",
     "description": "Gives a +{% All Stat bonus to your characters",
     "value": 5,
-    "rankRequired": 3500
+    "rankRequired": 3500,
+    "curveMost": null,
+    "curveHalf": null
   }
 }

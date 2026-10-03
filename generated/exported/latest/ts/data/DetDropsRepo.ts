@@ -3588,22 +3588,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
@@ -3629,22 +3613,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -3685,22 +3653,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -3860,22 +3812,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
@@ -3901,22 +3837,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -3957,22 +3877,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -5573,22 +5477,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 1000000,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 1000000,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.Direct,
                     "chance": 1,
                     "quantity": 1000000,
@@ -8650,22 +8538,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.75,
-                    "quantity": 8,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.75,
-                    "quantity": 8,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.085,
@@ -8691,22 +8563,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.75,
-                    "quantity": 8,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.75,
-                    "quantity": 8,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.75,
                     "quantity": 8,
@@ -8747,22 +8603,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.75,
-                    "quantity": 8,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.75,
-                    "quantity": 8,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.75,
                     "quantity": 8,
@@ -14086,22 +13926,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 2.999549999999629e-06,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 2.999549999999629e-06,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 2.55e-07,
@@ -14127,22 +13951,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 2.999549999999629e-06,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 2.999549999999629e-06,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 2.999549999999629e-06,
                     "quantity": 1,
@@ -14183,22 +13991,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 2.999549999999629e-06,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 2.999549999999629e-06,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 2.999549999999629e-06,
                     "quantity": 1,
@@ -16076,22 +15868,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.0008594999999999997,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.0008594999999999997,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 7.65e-05,
@@ -16117,22 +15893,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.0008594999999999997,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.0008594999999999997,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.0008594999999999997,
                     "quantity": 1,
@@ -16173,22 +15933,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.0008594999999999997,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.0008594999999999997,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.0008594999999999997,
                     "quantity": 1,
@@ -25170,10 +24914,138 @@ export const initDetDropsRepo = () => {
                     "rolls": 1
                 },
                 {
+                    "source": "wolfA",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "wolfB",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "wolfC",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
                     "source": "babaMummy",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.75,
                     "quantity": 5,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss2A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss2B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss2C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss3A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss3B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss3C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss4A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss4B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss4C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss6A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.08333333333333333,
+                    "quantity": 1,
                     "table": "",
                     "rolls": undefined
                 },
@@ -28714,22 +28586,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.3599999999999999,
-                    "quantity": 3,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.3599999999999999,
-                    "quantity": 3,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.034,
@@ -28755,22 +28611,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.3599999999999999,
-                    "quantity": 3,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.3599999999999999,
-                    "quantity": 3,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.3599999999999999,
                     "quantity": 3,
@@ -28811,22 +28651,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.3599999999999999,
-                    "quantity": 3,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.3599999999999999,
-                    "quantity": 3,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.3599999999999999,
                     "quantity": 3,
@@ -35470,22 +35294,6 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "DropTable32",
                     "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.012957749999999879,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.012957749999999879,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
                 }
             ],
             "displayName": "Golden Dumpling"
@@ -35848,22 +35656,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.009974999999999956,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.009974999999999956,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.0008500000000000001,
@@ -35889,22 +35681,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.009974999999999956,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.009974999999999956,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.009974999999999956,
                     "quantity": 1,
@@ -35945,22 +35721,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.009974999999999956,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.009974999999999956,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.009974999999999956,
                     "quantity": 1,
@@ -36052,22 +35812,6 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "DropTable30",
                     "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.01593600000000006,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.01593600000000006,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
                 }
             ],
             "displayName": "Stealth Statue"
@@ -36117,22 +35861,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.012560309999999908,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.012560309999999908,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.012560309999999908,
                     "quantity": 1,
@@ -36200,22 +35928,6 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "DropTable30",
                     "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00033997110000005826,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00033997110000005826,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
                 }
             ],
             "displayName": "Sneaky Peeky Stamp"
@@ -36254,22 +35966,6 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "DropTable31",
                     "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.013951000000000047,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.013951000000000047,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
                 }
             ],
             "displayName": "Essence Statue"
@@ -36303,22 +35999,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00023998560000004776,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00023998560000004776,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.00023998560000004776,
                     "quantity": 1,
@@ -36365,22 +36045,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00015999359999996354,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00015999359999996354,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.00015999359999996354,
                     "quantity": 1,
@@ -36552,22 +36216,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 8.995950000000308e-06,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 8.995950000000308e-06,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 7.65e-07,
@@ -36593,22 +36241,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 8.995950000000308e-06,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 8.995950000000308e-06,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 8.995950000000308e-06,
                     "quantity": 1,
@@ -36649,22 +36281,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 8.995950000000308e-06,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 8.995950000000308e-06,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 8.995950000000308e-06,
                     "quantity": 1,
@@ -36830,22 +36446,6 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00014887499999999997,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00014887499999999997,
-                    "quantity": 1,
-                    "table": "DropTable30",
-                    "rolls": 2
-                },
-                {
                     "source": "Crystal5",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.275e-05,
@@ -36871,22 +36471,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00014887499999999997,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00014887499999999997,
-                    "quantity": 1,
-                    "table": "DropTable31",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.00014887499999999997,
                     "quantity": 1,
@@ -36927,22 +36511,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00014887499999999997,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.SharedTable,
-                    "chance": 0.00014887499999999997,
-                    "quantity": 1,
-                    "table": "DropTable32",
-                    "rolls": 2
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.00014887499999999997,
                     "quantity": 1,
@@ -40394,22 +39962,6 @@ export const initDetDropsRepo = () => {
                     "quantity": 2,
                     "table": "",
                     "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 2,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 2,
-                    "table": "",
-                    "rolls": undefined
                 }
             ],
             "displayName": undefined
@@ -40443,22 +39995,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 2,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 2,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.Direct,
                     "chance": 1,
                     "quantity": 2,
@@ -40505,22 +40041,6 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 2,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 1,
-                    "quantity": 2,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.Direct,
                     "chance": 1,
                     "quantity": 2,
@@ -42214,6 +41734,60 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Amarok Slab"
         }),
+        new DetDropsBase("Key1", <DetDropsModel>{
+            "item": "Key1",
+            "sources": [
+                {
+                    "source": "wolfA",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "wolfB",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "wolfC",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestA1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestB1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestC1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.18,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Forest Villa Key"
+        }),
         new DetDropsBase("CardsZ4", <DetDropsModel>{
             "item": "CardsZ4",
             "sources": [
@@ -42941,6 +42515,30 @@ export const initDetDropsRepo = () => {
                     "source": "babaMummy",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.8,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss2A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss2B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss2C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -43898,6 +43496,36 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Bloodbone Card"
         }),
+        new DetDropsBase("Crystal3", <DetDropsModel>{
+            "item": "Crystal3",
+            "sources": [
+                {
+                    "source": "Boss3A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss3B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss3C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Galaxial Amethyst"
+        }),
         new DetDropsBase("CardsZ8", <DetDropsModel>{
             "item": "CardsZ8",
             "sources": [
@@ -44001,6 +43629,68 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Chizoar Spike"
+        }),
+        new DetDropsBase("Key3", <DetDropsModel>{
+            "item": "Key3",
+            "sources": [
+                {
+                    "source": "Boss3A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss3B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss3C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "mini3a",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.8,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestA3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestB3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestC3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.18,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Chizoar's Cavern Key"
         }),
         new DetDropsBase("CardsZ9", <DetDropsModel>{
             "item": "CardsZ9",
@@ -44108,43 +43798,35 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Slushy Obol of Much Dilapidation"
         }),
-        new DetDropsBase("Key3", <DetDropsModel>{
-            "item": "Key3",
+        new DetDropsBase("Crystal4", <DetDropsModel>{
+            "item": "Crystal4",
             "sources": [
                 {
-                    "source": "mini3a",
+                    "source": "Boss4A",
                     "route": DropRouteEnum.Direct,
-                    "chance": 0.8,
-                    "quantity": 2,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "ChestA3",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.04,
+                    "chance": 1,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
                 },
                 {
-                    "source": "ChestB3",
+                    "source": "Boss4B",
                     "route": DropRouteEnum.Direct,
-                    "chance": 0.1,
+                    "chance": 1,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
                 },
                 {
-                    "source": "ChestC3",
+                    "source": "Boss4C",
                     "route": DropRouteEnum.Direct,
-                    "chance": 0.18,
+                    "chance": 1,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
                 }
             ],
-            "displayName": "Chizoar's Cavern Key"
+            "displayName": "Magma Geode"
         }),
         new DetDropsBase("CardsZ10", <DetDropsModel>{
             "item": "CardsZ10",
@@ -44220,6 +43902,76 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Troll Scales"
         }),
+        new DetDropsBase("Key4", <DetDropsModel>{
+            "item": "Key4",
+            "sources": [
+                {
+                    "source": "Boss4A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss4B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss4C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "mini4a",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.5,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "w4c4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 6.667e-05,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestA4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.006,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestB4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.012,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "ChestC4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Troll's Enclave Key"
+        }),
         new DetDropsBase("CardsZ11", <DetDropsModel>{
             "item": "CardsZ11",
             "sources": [
@@ -44275,52 +44027,6 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Mutated Mush Card"
-        }),
-        new DetDropsBase("Key4", <DetDropsModel>{
-            "item": "Key4",
-            "sources": [
-                {
-                    "source": "mini4a",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.5,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "w4c4",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 6.667e-05,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "ChestA4",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.006,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "ChestB4",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.012,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "ChestC4",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.04,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                }
-            ],
-            "displayName": "Troll's Enclave Key"
         }),
         new DetDropsBase("PetEgg", <DetDropsModel>{
             "item": "PetEgg",
@@ -44527,6 +44233,30 @@ export const initDetDropsRepo = () => {
                     "source": "w5c2",
                     "route": DropRouteEnum.Direct,
                     "chance": 4e-05,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.04,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -45740,6 +45470,36 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Dementia Sword Stamp"
         }),
+        new DetDropsBase("Crystal5", <DetDropsModel>{
+            "item": "Crystal5",
+            "sources": [
+                {
+                    "source": "Boss5A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5B",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Boss5C",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Spirit Diamond"
+        }),
         new DetDropsBase("KrukPart", <DetDropsModel>{
             "item": "KrukPart",
             "sources": [
@@ -46062,6 +45822,34 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Sprout Spirit Card"
         }),
+        new DetDropsBase("EquipmentHats90", <DetDropsModel>{
+            "item": "EquipmentHats90",
+            "sources": [
+                {
+                    "source": "w6a1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 5e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Straw Hat"
+        }),
+        new DetDropsBase("EquipmentHats91", <DetDropsModel>{
+            "item": "EquipmentHats91",
+            "sources": [
+                {
+                    "source": "w6a1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 3.4000000000000003e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Wig Bandana"
+        }),
         new DetDropsBase("SpiA2", <DetDropsModel>{
             "item": "SpiA2",
             "sources": [
@@ -46112,6 +45900,20 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Ricecake Card"
         }),
+        new DetDropsBase("EquipmentHats104", <DetDropsModel>{
+            "item": "EquipmentHats104",
+            "sources": [
+                {
+                    "source": "w6a2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 4e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Charcoal Hat"
+        }),
         new DetDropsBase("SpiA3", <DetDropsModel>{
             "item": "SpiA3",
             "sources": [
@@ -46140,6 +45942,20 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "River Spirit Card"
         }),
+        new DetDropsBase("EquipmentHats92", <DetDropsModel>{
+            "item": "EquipmentHats92",
+            "sources": [
+                {
+                    "source": "w6a3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 2.3120000000000003e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Funky Hat"
+        }),
         new DetDropsBase("SpiA4", <DetDropsModel>{
             "item": "SpiA4",
             "sources": [
@@ -46167,6 +45983,34 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Baby Troll Card"
+        }),
+        new DetDropsBase("EquipmentHats93", <DetDropsModel>{
+            "item": "EquipmentHats93",
+            "sources": [
+                {
+                    "source": "w6a4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1.5721600000000002e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Reinforced Headband"
+        }),
+        new DetDropsBase("EquipmentHats94", <DetDropsModel>{
+            "item": "EquipmentHats94",
+            "sources": [
+                {
+                    "source": "w6a4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1.0690688000000003e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Shogun Helmet"
         }),
         new DetDropsBase("SpiA5", <DetDropsModel>{
             "item": "SpiA5",
@@ -46210,6 +46054,20 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Woodlin Spirit Card"
         }),
+        new DetDropsBase("EquipmentHats95", <DetDropsModel>{
+            "item": "EquipmentHats95",
+            "sources": [
+                {
+                    "source": "w6a5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 7.269667840000002e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Gilded Headband"
+        }),
         new DetDropsBase("SpiB1", <DetDropsModel>{
             "item": "SpiB1",
             "sources": [
@@ -46237,6 +46095,28 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Bamboo Spirit Card"
+        }),
+        new DetDropsBase("EquipmentHats96", <DetDropsModel>{
+            "item": "EquipmentHats96",
+            "sources": [
+                {
+                    "source": "w6b1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 4.943374131200002e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "luckEvent1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Bamboo Hat"
         }),
         new DetDropsBase("SpiB2", <DetDropsModel>{
             "item": "SpiB2",
@@ -46280,6 +46160,20 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Lantern Spirit Card"
         }),
+        new DetDropsBase("EquipmentHats97", <DetDropsModel>{
+            "item": "EquipmentHats97",
+            "sources": [
+                {
+                    "source": "w6b2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 3.361494409216001e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Festive Beast Mask"
+        }),
         new DetDropsBase("SpiB3", <DetDropsModel>{
             "item": "SpiB3",
             "sources": [
@@ -46307,6 +46201,20 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Mama Troll Card"
+        }),
+        new DetDropsBase("EquipmentHats98", <DetDropsModel>{
+            "item": "EquipmentHats98",
+            "sources": [
+                {
+                    "source": "w6b3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 2.2858161982668813e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Heiress Headdress"
         }),
         new DetDropsBase("SpiB4", <DetDropsModel>{
             "item": "SpiB4",
@@ -46336,6 +46244,20 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Leek Spirit Card"
         }),
+        new DetDropsBase("EquipmentHats99", <DetDropsModel>{
+            "item": "EquipmentHats99",
+            "sources": [
+                {
+                    "source": "w6b4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1.5543550148214793e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Spirited Mane"
+        }),
         new DetDropsBase("SpiC1", <DetDropsModel>{
             "item": "SpiC1",
             "sources": [
@@ -46363,6 +46285,20 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Ceramic Spirit Card"
+        }),
+        new DetDropsBase("EquipmentHats100", <DetDropsModel>{
+            "item": "EquipmentHats100",
+            "sources": [
+                {
+                    "source": "w6c1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1.056961410078606e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Fiery Mane"
         }),
         new DetDropsBase("SpiC2", <DetDropsModel>{
             "item": "SpiC2",
@@ -46462,6 +46398,20 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Royal Egg Card"
         }),
+        new DetDropsBase("EquipmentHats102", <DetDropsModel>{
+            "item": "EquipmentHats102",
+            "sources": [
+                {
+                    "source": "w6d1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 4.887389560203475e-09,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Fanned Blossomage"
+        }),
         new DetDropsBase("SpiD2", <DetDropsModel>{
             "item": "SpiD2",
             "sources": [
@@ -46489,6 +46439,20 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Minichief Spirit Card"
+        }),
+        new DetDropsBase("EquipmentHats103", <DetDropsModel>{
+            "item": "EquipmentHats103",
+            "sources": [
+                {
+                    "source": "w6d2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 3.323424900938363e-09,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Dainty Brim"
         }),
         new DetDropsBase("SpiD3", <DetDropsModel>{
             "item": "SpiD3",
@@ -46562,27 +46526,39 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Winter Candle"
         }),
+        new DetDropsBase("EquipmentHats101", <DetDropsModel>{
+            "item": "EquipmentHats101",
+            "sources": [
+                {
+                    "source": "w6d3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 7.187337588534522e-09,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Guardian Mane"
+        }),
+        new DetDropsBase("Crystal6", <DetDropsModel>{
+            "item": "Crystal6",
+            "sources": [
+                {
+                    "source": "Boss6A",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Gem to W7"
+        }),
         new DetDropsBase("EmpPart", <DetDropsModel>{
             "item": "EmpPart",
             "sources": [
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.04,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.04,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.04,
                     "quantity": 1,
@@ -46602,22 +46578,6 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
                 }
             ],
             "displayName": "Emperor Card"
@@ -46628,23 +46588,7 @@ export const initDetDropsRepo = () => {
                 {
                     "source": "Boss6A",
                     "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
+                    "chance": 0.0005,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -46658,23 +46602,7 @@ export const initDetDropsRepo = () => {
                 {
                     "source": "Boss6A",
                     "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
+                    "chance": 0.0001,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -46692,22 +46620,6 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 2.5e-05,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 2.5e-05,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
                 }
             ],
             "displayName": "Gilded Emperor Wings"
@@ -46717,22 +46629,6 @@ export const initDetDropsRepo = () => {
             "sources": [
                 {
                     "source": "Boss6A",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 4e-05,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6B",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 4e-05,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "Boss6C",
                     "route": DropRouteEnum.Direct,
                     "chance": 4e-05,
                     "quantity": 1,
@@ -47965,36 +47861,6 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Copper Bar"
-        }),
-        new DetDropsBase("Key1", <DetDropsModel>{
-            "item": "Key1",
-            "sources": [
-                {
-                    "source": "ChestA1",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.04,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "ChestB1",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.1,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                },
-                {
-                    "source": "ChestC1",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.18,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                }
-            ],
-            "displayName": "Forest Villa Key"
         }),
         new DetDropsBase("EquipmentHats17", <DetDropsModel>{
             "item": "EquipmentHats17",
@@ -50385,20 +50251,6 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Green Beanie"
-        }),
-        new DetDropsBase("EquipmentHats96", <DetDropsModel>{
-            "item": "EquipmentHats96",
-            "sources": [
-                {
-                    "source": "luckEvent1",
-                    "route": DropRouteEnum.Direct,
-                    "chance": 0.001,
-                    "quantity": 1,
-                    "table": "",
-                    "rolls": undefined
-                }
-            ],
-            "displayName": "Bamboo Hat"
         }),
         new DetDropsBase("EquipmentHats130", <DetDropsModel>{
             "item": "EquipmentHats130",

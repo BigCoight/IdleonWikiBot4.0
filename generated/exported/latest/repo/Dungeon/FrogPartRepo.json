@@ -1,0 +1,10 @@
+{
+  "DungeonA1": {"part": 1, "item": "DungeonA1", "source": "frogG", "percent": 40, "summons": "frogP"},
+  "DungeonA2": {"part": 2, "item": "DungeonA2", "source": "frogP", "percent": 31, "summons": "frogBIG"},
+  "DungeonA3": {"part": 3, "item": "DungeonA3", "source": "frogBIG", "percent": 28, "summons": "frogD"},
+  "DungeonA4": {"part": 4, "item": "DungeonA4", "source": "frogD", "percent": 22, "summons": "frogY"},
+  "DungeonA5": {"part": 5, "item": "DungeonA5", "source": "frogY", "percent": 19, "summons": "frogR"},
+  "DungeonA6": {"part": 6, "item": "DungeonA6", "source": "frogR", "percent": 16, "summons": "frogW"},
+  "DungeonA7": {"part": 7, "item": "DungeonA7", "source": "frogW", "percent": 12.5, "summons": null},
+  "DungeonA8": {"part": 8, "item": "DungeonA8", "source": "frogGG", "percent": 17, "summons": null}
+}

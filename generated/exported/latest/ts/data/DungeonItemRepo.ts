@@ -15,7 +15,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_your_max_HP_by_+{"),
             "levelText": new GameText("Next_Lv:_+{_Max_HP"),
             "baseValue": 3,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(1, <DungeonItemModel>{
             "name": new GameText("Rusty_Blade"),
@@ -25,7 +26,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_your_base_damage_by_+{"),
             "levelText": new GameText("Next_Lv:_+{_Base_DMG"),
             "baseValue": 3,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(2, <DungeonItemModel>{
             "name": new GameText("Mana_Crystal"),
@@ -35,7 +37,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_your_max_MP_by_+{"),
             "levelText": new GameText("Next_Lv:_+{_Max_MP"),
             "baseValue": 2,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(3, <DungeonItemModel>{
             "name": new GameText("Sandulls"),
@@ -45,7 +48,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_your_Move_Speed_by_+{%"),
             "levelText": new GameText("Next_Lv:_+{%_Move_speed"),
             "baseValue": 2.5,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(4, <DungeonItemModel>{
             "name": new GameText("Pan_Lid"),
@@ -55,7 +59,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_your_Block_Chance_by_+{%._I_Guess_pan_lids_are_effective_shields!"),
             "levelText": new GameText("Next_Lv:_+{%_Block_chance"),
             "baseValue": 3,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(5, <DungeonItemModel>{
             "name": new GameText("Rabbit_Paw"),
@@ -65,7 +70,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_your_Drop_Rate_by_+{%"),
             "levelText": new GameText("Next_Lv:_+{%_Drop_rate"),
             "baseValue": 5,
-            "maxLevel": 8
+            "maxLevel": 8,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(6, <DungeonItemModel>{
             "name": new GameText("Tax_Ledger"),
@@ -75,7 +81,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Monsters_drop_+{%_more_Cash_to_spend_at_NPC_shop."),
             "levelText": new GameText("Next_Lv:_+{%_Cash_dropped"),
             "baseValue": 14,
-            "maxLevel": 8
+            "maxLevel": 8,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(7, <DungeonItemModel>{
             "name": new GameText("Big_Ol_Belly"),
@@ -85,7 +92,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Food_heals_is_+{%_more_effective,_and_immediately_drops_2_food_items!"),
             "levelText": new GameText("Next_Lv:_+{%_Food_effect"),
             "baseValue": 20,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(8, <DungeonItemModel>{
             "name": new GameText("Decaf_Latte"),
@@ -95,7 +103,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Skilling_speed_is_+{%_faster._Things_like_mining,_fishing,_and_other_skill_actions."),
             "levelText": new GameText("Next_Lv:_+{%_Skill_speed"),
             "baseValue": 25,
-            "maxLevel": 8
+            "maxLevel": 8,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(9, <DungeonItemModel>{
             "name": new GameText("Sharp_Eye"),
@@ -105,7 +114,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_critical_hit_chance_by_+{%._Critical_hits_are_epic!"),
             "levelText": new GameText("Next_Lv:_+{%_Crit_chance"),
             "baseValue": 3,
-            "maxLevel": 6
+            "maxLevel": 6,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(10, <DungeonItemModel>{
             "name": new GameText("Unbalanced_Scale"),
@@ -115,7 +125,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("All_items_you_can_sell_are_worth_+{%_more._Bruh,_that's_so_money!"),
             "levelText": new GameText("Next_Lv:_+{%_sell_price"),
             "baseValue": 20,
-            "maxLevel": 7
+            "maxLevel": 7,
+            "unlockAchievement": new GameText("5 'hunned Copper")
         }),
         new DungeonItemBase(11, <DungeonItemModel>{
             "name": new GameText("Sugar_Rush"),
@@ -125,7 +136,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_regular_attack_speed_by_+{%._Pow_pow_pow!"),
             "levelText": new GameText("Next_Lv:_+{%_attack_speed"),
             "baseValue": 15,
-            "maxLevel": 7
+            "maxLevel": 7,
+            "unlockAchievement": new GameText("1.5 Ki'log'grams")
         }),
         new DungeonItemBase(12, <DungeonItemModel>{
             "name": new GameText("Handy_Icepick"),
@@ -135,7 +147,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Regular_attacks_have_a_+{%_chance_to_hit_an_additional_line_of_damage."),
             "levelText": new GameText("Next_Lv:_+{%_extra_hit_chance"),
             "baseValue": 25,
-            "maxLevel": 8
+            "maxLevel": 8,
+            "unlockAchievement": new GameText("Copper Quipment")
         }),
         new DungeonItemBase(13, <DungeonItemModel>{
             "name": new GameText("Stardew_Drop"),
@@ -145,7 +158,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increase_damage_by_+{%_if_MP_is_full._FULL,_remember."),
             "levelText": new GameText("Next_Lv:_+{%_damage_boost"),
             "baseValue": 50,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": new GameText("Rat-a-tat-tat")
         }),
         new DungeonItemBase(14, <DungeonItemModel>{
             "name": new GameText("Grey_Grumblo"),
@@ -155,7 +169,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_damage_by_+{%_if_all_RNG_items_you've_selected_are_Grey_Rarity"),
             "levelText": new GameText("Next_Lv:_+{%_damage_boost"),
             "baseValue": 40,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": new GameText("Naked and Unafraid")
         }),
         new DungeonItemBase(15, <DungeonItemModel>{
             "name": new GameText("Muscle_Memory"),
@@ -165,7 +180,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Each_skilling_action_you_perform_increases_damage_by_+{%_up_to_+50%"),
             "levelText": new GameText("Next_Lv:_+{%_dmg_per_action"),
             "baseValue": 0.5,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": new GameText("20 Bundles of Jungle")
         }),
         new DungeonItemBase(16, <DungeonItemModel>{
             "name": new GameText("Boss_Skull"),
@@ -175,7 +191,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_boss_damage_by_+{%"),
             "levelText": new GameText("Next_Lv:_+{%_Boss_Damage"),
             "baseValue": 20,
-            "maxLevel": 8
+            "maxLevel": 8,
+            "unlockAchievement": new GameText("Shut it Poochy")
         }),
         new DungeonItemBase(17, <DungeonItemModel>{
             "name": new GameText("Golden_Dice"),
@@ -185,7 +202,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Gives_you_a_chance_to_get_an_additional_Loot_Dice_based_on_how_much_Cash_you_have_at_the_end."),
             "levelText": new GameText("Next_Lv:_+{%_extra_dice_chance_based_on_Cash."),
             "baseValue": 10,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("2 Tons of Iron")
         }),
         new DungeonItemBase(18, <DungeonItemModel>{
             "name": new GameText("Plump_Dice"),
@@ -195,7 +213,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Gives_you_a_chance_to_get_an_additional_Loot_Dice_based_on_how_much_HP_you_have_at_the_end."),
             "levelText": new GameText("Next_Lv:_+{%_extra_dice_chance_based_on_HP."),
             "baseValue": 10,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Croakin' Froge")
         }),
         new DungeonItemBase(19, <DungeonItemModel>{
             "name": new GameText("Recycler"),
@@ -205,7 +224,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Drops_a_new_RNG_item_to_pick_up._{%_chance_to_drop_an_additional_RNG_item."),
             "levelText": new GameText("Next_Lv:_+{%_chance_for_extra_item"),
             "baseValue": 5,
-            "maxLevel": 30
+            "maxLevel": 30,
+            "unlockAchievement": new GameText("Specializational!")
         }),
         new DungeonItemBase(20, <DungeonItemModel>{
             "name": new GameText("Sucker_Punch"),
@@ -215,7 +235,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Increases_Critical_Damage_by_+{%"),
             "levelText": new GameText("Next_Lv:_+{%_Crit_Dmg"),
             "baseValue": 30,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(21, <DungeonItemModel>{
             "name": new GameText("Thorny_Rose"),
@@ -225,7 +246,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+{_Max_HP,_but_take_6_damage._This_can_be_lethal,_watch_out!"),
             "levelText": new GameText("Next_Lv:_+{_max_HP"),
             "baseValue": 13,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(22, <DungeonItemModel>{
             "name": new GameText("Battery"),
@@ -235,7 +257,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Attack_abilities_cooldown_+{%_faster."),
             "levelText": new GameText("Next_Lv:_+{%_cooldown_reduction."),
             "baseValue": 25,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(23, <DungeonItemModel>{
             "name": new GameText("Liars_Craps"),
@@ -245,7 +268,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+{%_drop_rate,_-{%_Max_HP."),
             "levelText": new GameText("Next_Lv:_+{%_DR,_-{%_Max_HP"),
             "baseValue": 15,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(24, <DungeonItemModel>{
             "name": new GameText("Blood_Vial"),
@@ -255,7 +279,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+2%_Dmg_every_1%_HP_missing,_up_to_{%._Having_more_of_this_item_only_increases_max_cap."),
             "levelText": new GameText("Next_Lv:_+{%_Max_Cap"),
             "baseValue": 30,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Colosseum Contender")
         }),
         new DungeonItemBase(25, <DungeonItemModel>{
             "name": new GameText("Fashion_Sense"),
@@ -265,7 +290,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Equipment_drops_being_of_a_higher_rarity_will_happen_+{%_more_often."),
             "levelText": new GameText("Next_Lv:_+{%_rare_equip_chance"),
             "baseValue": 25,
-            "maxLevel": 8
+            "maxLevel": 8,
+            "unlockAchievement": new GameText("Careful, it's Sharp!")
         }),
         new DungeonItemBase(26, <DungeonItemModel>{
             "name": new GameText("Can_of_Varnish"),
@@ -275,7 +301,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Rusty_Blades_gives_+{%_more_base_DMG._Also_comes_with_1_Rusty_Blade,_what_a_deal!"),
             "levelText": new GameText("Next_Lv:_+{%_higher_dmg_bonus_from_Rusty_Blades"),
             "baseValue": 30,
-            "maxLevel": 6
+            "maxLevel": 6,
+            "unlockAchievement": new GameText("Bigtime Bloacher")
         }),
         new DungeonItemBase(27, <DungeonItemModel>{
             "name": new GameText("Spare_Change"),
@@ -285,7 +312,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Every_30_seconds,_if_you're_standing_still,_you'll_notice_some_cash_on_the_floor!"),
             "levelText": new GameText("Next_Lv:_+{%_Cash_Found"),
             "baseValue": 50,
-            "maxLevel": 6
+            "maxLevel": 6,
+            "unlockAchievement": new GameText("Wode Together")
         }),
         new DungeonItemBase(28, <DungeonItemModel>{
             "name": new GameText("Sneaky_Cap"),
@@ -295,7 +323,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("For_every_minute_you_go_undamaged,_+{%_crit_chance,_up_to_+30%."),
             "levelText": new GameText("Next_Lv:_+{%_crit_chance_per_minute"),
             "baseValue": 10,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Well Learned")
         }),
         new DungeonItemBase(29, <DungeonItemModel>{
             "name": new GameText("Ninja_Smoke"),
@@ -305,7 +334,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+{_sec_of_invincibility_time_whenever_you_get_hit."),
             "levelText": new GameText("Next_Lv:_+{_seconds"),
             "baseValue": 2,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": new GameText("Hammer Bub")
         }),
         new DungeonItemBase(30, <DungeonItemModel>{
             "name": new GameText("Tortoise_Shell"),
@@ -315,7 +345,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Each_time_you_get_hit,_+0.3%_block_chance,_up_to_a_max_of_+{%"),
             "levelText": new GameText("Next_Lv:_+{%_max_cap"),
             "baseValue": 6,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Jellyfish Jelly")
         }),
         new DungeonItemBase(31, <DungeonItemModel>{
             "name": new GameText("Vampire_Fangs"),
@@ -325,7 +356,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Whenever_you_kill_a_monster,_{%_chance_to_heal_+1_HP."),
             "levelText": new GameText("Next_Lv:_{%_chance_to_heal_on_kill"),
             "baseValue": 50,
-            "maxLevel": 8
+            "maxLevel": 8,
+            "unlockAchievement": new GameText("Right to Bear Iron")
         }),
         new DungeonItemBase(32, <DungeonItemModel>{
             "name": new GameText("Dead_Book"),
@@ -335,7 +367,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+{%_Dmg_and_Crit_chance_for_each_monster_type_you_defeat,_even_before_getting_this."),
             "levelText": new GameText("Next_Lv:_+{%_Dmg_and_Crit_chance."),
             "baseValue": 0.6,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(33, <DungeonItemModel>{
             "name": new GameText("Armadillo"),
@@ -345,7 +378,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+{_base_damage_for_every_10_Max_HP_you_have._Also_gives_2_Helping_Hearts,_because_he_loves_u!"),
             "levelText": new GameText("Next_Lv:_+{_Base_DMG_per_10_Max_HP."),
             "baseValue": 3,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": undefined
         }),
         new DungeonItemBase(34, <DungeonItemModel>{
             "name": new GameText("Spiky_Spine"),
@@ -355,7 +389,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Whenever_you_get_hit,_deal_{%_damage_to_that_monster._If_you_block,_deal_a_critical_hit."),
             "levelText": new GameText("Next_Lv:_+{%_retaliation_dmg"),
             "baseValue": 120,
-            "maxLevel": 6
+            "maxLevel": 6,
+            "unlockAchievement": new GameText("Blunder Skull")
         }),
         new DungeonItemBase(35, <DungeonItemModel>{
             "name": new GameText("Single_Cut"),
@@ -365,7 +400,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Take_10_dmg,_and_gain_+{%_dmg._Also,_90%_chance_this_item_will_drop_on_the_floor_again."),
             "levelText": new GameText("Next_Lv:_+{%_damage."),
             "baseValue": 6,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Vial Noob")
         }),
         new DungeonItemBase(36, <DungeonItemModel>{
             "name": new GameText("RNG_Voucher"),
@@ -375,7 +411,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Selling_any_enhancer_has_a_{%_chance_to_drop_an_RNG_item_of_1_choice."),
             "levelText": new GameText("Next_Lv:_+{%_chance"),
             "baseValue": 10,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Souped Up Salts")
         }),
         new DungeonItemBase(37, <DungeonItemModel>{
             "name": new GameText("Prepaid_Debit_Card"),
@@ -385,7 +422,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Auto_purchases_4_of_each_equipment,_free_of_charge._Also_multiplies_current_cash_by_{x"),
             "levelText": new GameText("Next_Lv:_{x_Money_Multiplier"),
             "baseValue": 1.5,
-            "maxLevel": 4
+            "maxLevel": 4,
+            "unlockAchievement": new GameText("Michelin Ranked")
         }),
         new DungeonItemBase(38, <DungeonItemModel>{
             "name": new GameText("Super_Soda"),
@@ -395,7 +433,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Basic_attack_hits_regen_{%_mana._Also_comes_with_1_sugar_rush,_so_you_can_pop_pop_pop!"),
             "levelText": new GameText("Next_Lv:_+{%_mana_regen."),
             "baseValue": 5,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Milky Wayfarer")
         }),
         new DungeonItemBase(39, <DungeonItemModel>{
             "name": new GameText("3_of_a_Kind"),
@@ -405,7 +444,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("For_every_RNG_item_you_have_3_or_more_of,_get_+1_more_of_that_item!"),
             "levelText": new GameText("Next_Lv:_+{%_chance_for_+2_more"),
             "baseValue": 5,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Good Plate")
         }),
         new DungeonItemBase(40, <DungeonItemModel>{
             "name": new GameText("Angelite"),
@@ -415,7 +455,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("If_you_die,_use_up_this_item_and_revive_instantly_without_losing_2_RNG_items._Also_+{%_drop_Rate."),
             "levelText": new GameText("Next_Lv:_+{%_drop_rate."),
             "baseValue": 20,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Smirky Souls")
         }),
         new DungeonItemBase(41, <DungeonItemModel>{
             "name": new GameText("Genesis_Sphere"),
@@ -425,7 +466,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Choosing_a_Grey_rarity_RNG_item_has_a_{%_chance_to_drop_a_new_grey_RNG_item,_up_to_60%"),
             "levelText": new GameText("Next_Lv:_+{%_chance_for_genesis."),
             "baseValue": 18.5,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Good Times Roll")
         }),
         new DungeonItemBase(42, <DungeonItemModel>{
             "name": new GameText("Shattered_Mirror"),
@@ -435,7 +477,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Whenever_you_cast_an_attack_ability,_{%_chance_to_cast_it_again_shorty_after_for_no_mana_cost."),
             "levelText": new GameText("Next_Lv:_+{%_recast_chance"),
             "baseValue": 25,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Efaunt Trumped")
         }),
         new DungeonItemBase(43, <DungeonItemModel>{
             "name": new GameText("Transmogrifier_Box"),
@@ -445,7 +488,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Lose_all_Grey_RNG_items_that_you_have_just_1_of,_and_get_a_new_one_for_each_one_you_lost."),
             "levelText": new GameText("Next_Lv:_+{_more_ZAP!"),
             "baseValue": 1,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Vial Connoisseur")
         }),
         new DungeonItemBase(44, <DungeonItemModel>{
             "name": new GameText("Coin_Flip"),
@@ -455,7 +499,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("Heads_you_get_an_Orange_RNG_item_if_you_have_none,_tails_you_get_4_grey_RNG_items."),
             "levelText": new GameText("Next_Lv:_+{_flippy_wippy_boo."),
             "baseValue": 10,
-            "maxLevel": 5
+            "maxLevel": 5,
+            "unlockAchievement": new GameText("Mutant Massacrer")
         }),
         new DungeonItemBase(45, <DungeonItemModel>{
             "name": new GameText("Horn_of_the_Foal"),
@@ -465,7 +510,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+15%_Crit_Chance,_+{%_Crit_Dmg,_and_-60%_max_HP._Oh,_and_Non_Crits_deal_no_damage."),
             "levelText": new GameText("Next_Lv:_+{%_crit_dmg,_all_else_equal."),
             "baseValue": 600,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": new GameText("House Flipper")
         }),
         new DungeonItemBase(46, <DungeonItemModel>{
             "name": new GameText("Stone_of_the_Bulwark"),
@@ -475,7 +521,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("-85%_attack_speed_and_mana_regen._+30%_Block_chance_and_+{%_damage."),
             "levelText": new GameText("Next_Lv:_+{%_damage,_all_else_equal."),
             "baseValue": 500,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": new GameText("I Sawed...")
         }),
         new DungeonItemBase(47, <DungeonItemModel>{
             "name": new GameText("Triad_of_Manafine"),
@@ -485,7 +532,8 @@ export const initDungeonItemRepo = () => {
             "description": new GameText("+100%_Max_Mana,_+120%_Atk_cooldown_spd._+{%_Mana_regen_every_hit,_but_no_more_passive_regen."),
             "levelText": new GameText("Next_Lv:_+{%_mana_regen_per_hit."),
             "baseValue": 2,
-            "maxLevel": 10
+            "maxLevel": 10,
+            "unlockAchievement": new GameText("Matrix Wickermen")
         })    
 ]
 }

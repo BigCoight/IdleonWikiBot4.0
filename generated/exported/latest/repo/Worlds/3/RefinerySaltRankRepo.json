@@ -1,0 +1,170 @@
+{
+  "1": {
+    "rank": 1,
+    "costMultiplier": 1,
+    "costMultiplierWithMerit": 1,
+    "powerPerCycle": 1,
+    "powerCap": 50
+  },
+  "2": {
+    "rank": 2,
+    "costMultiplier": 2,
+    "costMultiplierWithMerit": 2,
+    "powerPerCycle": 2,
+    "powerCap": 200
+  },
+  "3": {
+    "rank": 3,
+    "costMultiplier": 5,
+    "costMultiplierWithMerit": 4,
+    "powerPerCycle": 4,
+    "powerCap": 800
+  },
+  "4": {
+    "rank": 4,
+    "costMultiplier": 8,
+    "costMultiplierWithMerit": 6,
+    "powerPerCycle": 6,
+    "powerCap": 3000
+  },
+  "5": {
+    "rank": 5,
+    "costMultiplier": 11,
+    "costMultiplierWithMerit": 8,
+    "powerPerCycle": 8,
+    "powerCap": 8000
+  },
+  "6": {
+    "rank": 6,
+    "costMultiplier": 14,
+    "costMultiplierWithMerit": 10,
+    "powerPerCycle": 10,
+    "powerCap": 14000
+  },
+  "7": {
+    "rank": 7,
+    "costMultiplier": 18,
+    "costMultiplierWithMerit": 12,
+    "powerPerCycle": 12,
+    "powerCap": 20000
+  },
+  "8": {
+    "rank": 8,
+    "costMultiplier": 22,
+    "costMultiplierWithMerit": 14,
+    "powerPerCycle": 14,
+    "powerCap": 30000
+  },
+  "9": {
+    "rank": 9,
+    "costMultiplier": 27,
+    "costMultiplierWithMerit": 17,
+    "powerPerCycle": 17,
+    "powerCap": 40000
+  },
+  "10": {
+    "rank": 10,
+    "costMultiplier": 31,
+    "costMultiplierWithMerit": 19,
+    "powerPerCycle": 19,
+    "powerCap": 50000
+  },
+  "11": {
+    "rank": 11,
+    "costMultiplier": 36,
+    "costMultiplierWithMerit": 22,
+    "powerPerCycle": 22,
+    "powerCap": 65000
+  },
+  "12": {
+    "rank": 12,
+    "costMultiplier": 41,
+    "costMultiplierWithMerit": 25,
+    "powerPerCycle": 25,
+    "powerCap": 80000
+  },
+  "13": {
+    "rank": 13,
+    "costMultiplier": 46,
+    "costMultiplierWithMerit": 28,
+    "powerPerCycle": 28,
+    "powerCap": 100000
+  },
+  "14": {
+    "rank": 14,
+    "costMultiplier": 52,
+    "costMultiplierWithMerit": 30,
+    "powerPerCycle": 30,
+    "powerCap": 200000
+  },
+  "15": {
+    "rank": 15,
+    "costMultiplier": 58,
+    "costMultiplierWithMerit": 33,
+    "powerPerCycle": 33,
+    "powerCap": 300000
+  },
+  "16": {
+    "rank": 16,
+    "costMultiplier": 64,
+    "costMultiplierWithMerit": 36,
+    "powerPerCycle": 36,
+    "powerCap": 400000
+  },
+  "17": {
+    "rank": 17,
+    "costMultiplier": 70,
+    "costMultiplierWithMerit": 39,
+    "powerPerCycle": 39,
+    "powerCap": 500000
+  },
+  "18": {
+    "rank": 18,
+    "costMultiplier": 76,
+    "costMultiplierWithMerit": 42,
+    "powerPerCycle": 42,
+    "powerCap": 600000
+  },
+  "19": {
+    "rank": 19,
+    "costMultiplier": 82,
+    "costMultiplierWithMerit": 45,
+    "powerPerCycle": 45,
+    "powerCap": 700000
+  },
+  "20": {
+    "rank": 20,
+    "costMultiplier": 89,
+    "costMultiplierWithMerit": 49,
+    "powerPerCycle": 49,
+    "powerCap": 800000
+  },
+  "21": {
+    "rank": 21,
+    "costMultiplier": 96,
+    "costMultiplierWithMerit": 52,
+    "powerPerCycle": 52,
+    "powerCap": 900000
+  },
+  "22": {
+    "rank": 22,
+    "costMultiplier": 103,
+    "costMultiplierWithMerit": 55,
+    "powerPerCycle": 55,
+    "powerCap": 1000000
+  },
+  "23": {
+    "rank": 23,
+    "costMultiplier": 110,
+    "costMultiplierWithMerit": 58,
+    "powerPerCycle": 58,
+    "powerCap": 1000000
+  },
+  "24": {
+    "rank": 24,
+    "costMultiplier": 117,
+    "costMultiplierWithMerit": 62,
+    "powerPerCycle": 62,
+    "powerCap": 1000000
+  }
+}
