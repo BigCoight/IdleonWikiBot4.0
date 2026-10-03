@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | W26 — Cards in a grid, in the Main Page's style |
-| **Brief** | [`.claude/tasks/W26-cards-in-a-grid-in-the-main-pages-style.md`](../tasks/W26-cards-in-a-grid-in-the-main-pages-style.md) |
+| **Task** | W26 — Make every card read well: a style list, a check, and one review sheet |
+| **Brief** | [`.claude/tasks/W26-make-every-card-read-well-a-style-list-a-check-and-one-review-sheet.md`](../tasks/W26-make-every-card-read-well-a-style-list-a-check-and-one-review-sheet.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **S** |
-| **Status** | **Ready.** The sandbox comparison at three widths is the first stop. |
+| **Size** | **M** |
+| **Status** | **Ready.** The review sheet with the seed rules applied on the sandbox is the first stop. |
 
-**Why this model.** Opus: a stylesheet every bot table depends on, matched to the skin's theme, judged by eye at three widths.
+**Why this model.** Opus: a review of every bot table's cards against a style list, judged by eye at three widths, turned into rules that change one module and stylesheet every bot table depends on.
 
-**Why this effort.** `high`: one stylesheet edit reaches every bot table at once; each width is checked before and after.
+**Why this effort.** `high`: one stylesheet or module edit reaches every bot table at once; the check script and the review sheet prove each change before it is published.
 
 **Where it runs.** The worker branches from `main` (W19 merged), reads the guide and W19's decisions, and uses the built-in browser pane at the `mobile` and `desktop` presets (and 850 px).
 
@@ -24,8 +24,8 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W26 — Cards in a grid, in the Main Page's style
-BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W26-cards-in-a-grid-in-the-main-pages-style.md
+TASK: W26 — Make every card read well: a style list, a check, and one review sheet
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W26-make-every-card-read-well-a-style-list-a-check-and-one-review-sheet.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
@@ -44,9 +44,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W26-grid main
+         git switch -c task-W26-cards main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W26-grid ../wt-W26 main
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W26-cards ../wt-W26 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -71,13 +71,18 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
      counts.
-   - **The sandbox comparison is a stop**: Smithing's Beginner Tier, a
-     number-card table and a board, at 375 px, 850 px and desktop, before and
-     after, shown to the maintainer before anything is published.
-   - **The skin's variables, not copied colours**: `var(--accent-1)`,
-     `var(--base-2)`, `var(--accent-2)`, so the cards follow the theme.
-   - **One stylesheet reaches every bot table**: publish with the maintainer's
-     go, then purge and scan a page from each module.
+   - **The maintainer reviews one page, not every table**: build the review
+     sheet (`User:<account>/sandbox/Card Review`, one sample card from every
+     bot table, through the live module), run a reviewer pass against the
+     style list first, and show what is left. Each comment becomes a rule
+     applied to every table of its kind.
+   - **The first stop**: the sheet with the seed rules (quantity first, recipe
+     source last, cards in a grid, the Main Page's frame) applied on the
+     sandbox, at 375 px, 850 px and desktop, before anything is published.
+   - **The skin's variables, not copied colours** (`var(--accent-1)`,
+     `var(--base-2)`, `var(--accent-2)`).
+   - **The check stays**: `.claude/scratch/card_check.py` flags what a script
+     can see, and is re-run at the end.
    - **Repositories**: this task builds none.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
@@ -90,8 +95,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 
 8. FINISH. Only if step 7 passed.
-   - **`git branch --show-current` must say `task-W26-grid`.**
-   - Write `.claude/changes/W26-grid.md` in the same commit:
+   - **`git branch --show-current` must say `task-W26-cards`.**
+   - Write `.claude/changes/W26-cards.md` in the same commit:
      `bump:` minor. `format:` true only if exported data's shape changed --
      export one capture with old code and new and compare the keys.
      `renderer:` true if rendered logic text moved. Say where the suite ran and
