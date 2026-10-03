@@ -399,6 +399,12 @@ HARVEST_RULES = Fact(
 )
 
 #: Every table rule, in the order the facts pass writes them.
+SUSHI_RULES = rules_fact(
+    "sushi_rules", "SushiStuff", ("KnowledgeBonusSpecific",),
+    "a sushi's knowledge bonus by its knowledge level and whether it is perfected",
+)
+
+
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
     GAMING_RULES,
@@ -425,5 +431,6 @@ TABLE_RULES: tuple[Fact, ...] = (
     KILLROY_RULE,
     ANVIL_RULES,
     HARVEST_RULES,
+    SUSHI_RULES,
 )
 

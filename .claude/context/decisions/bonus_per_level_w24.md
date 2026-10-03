@@ -158,3 +158,8 @@ reads one shape everywhere: W24's fills from the start, and each existing
 module (`(1 + {0.01 per level})` on Jelly and Tesseract, `{1 + 0.12 per level} x`
 on Research, `'''{1 + 0.01 per level}'''` on Farming) when it moves onto the
 helper, rendered before and after with the maintainer's go per module.
+- **The fill writes no `x`** (the maintainer, on W25's finding): the game's
+  text carries it after the mark (`}x higher Fuel Capacity`, `{x Worship
+  Charge`), so `{1 + 0.01 per level}` plus the game's `x` reads as above; a
+  fill that wrote its own read `xx`. A multiplier drawn with no game text
+  around it adds its own `x` at the call.
