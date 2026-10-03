@@ -14,6 +14,7 @@
 -- IdleonWikiBot writes the data from the game's own files; this module is
 -- presentation and is safe to edit.
 
+local T = require('Module:GameTable')
 local p = {}
 
 local WORLD_NUMBER = {
@@ -283,14 +284,13 @@ function p.spawns(frame)
     local name = given(args.boss) or mw.title.getCurrentTitle().text
     for _, one in ipairs(data().worldBosses) do
         if one.name == name or one.id == name then
-            local out = { '<table class="wikitable">',
-                '<tr><th>Spawns</th><th>Days</th><th>Days per Spawn</th></tr>' }
+            local rows = {}
             for _, row in ipairs(one.schedule) do
-                out[#out + 1] = string.format('<tr><td>%s</td><td>%s</td><td>%s</td></tr>',
-                    amount(row.spawns), amount(row.days), amount(row.days / row.spawns))
+                rows[#rows + 1] = { key = row.spawns, cells = { spawns = amount(row.spawns), days = amount(row.days),
+                    per = amount(row.days / row.spawns) } }
             end
-            out[#out + 1] = '</table>'
-            return frame:preprocess(table.concat(out, '\n'))
+            return T.draw(frame, { name = 'spawns', rows = rows, columns = { { id = 'spawns', head = 'Spawns' },
+                { id = 'days', head = 'Days' }, { id = 'per', head = 'Days per Spawn' } } })
         end
     end
     return failure('No world boss in Module:Bosses/data.json is named "' .. name .. '".')
@@ -299,15 +299,14 @@ end
 function p.showdowns(frame)
     local showdowns = data().showdowns
     if not showdowns then return failure('Module:Bosses/data.json holds no showdowns.') end
-    local out = { '<table class="wikitable mw-collapsible mw-collapsed">',
-        string.format('<caption>The first %s showdowns</caption>', #showdowns.rows),
-        '<tr><th>Showdown</th><th>Health</th><th>Reward</th></tr>' }
+    local rows = {}
     for _, row in ipairs(showdowns.rows) do
-        out[#out + 1] = string.format('<tr><td>%s</td><td>%s</td><td>%s</td></tr>',
-            amount(row.showdown), amount(row.health), row.reward or '&mdash;')
+        rows[#rows + 1] = { key = row.showdown, cells = { showdown = amount(row.showdown), health = amount(row.health),
+            reward = row.reward or '&mdash;' } }
     end
-    out[#out + 1] = '</table>'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'showdowns', class = 'wikitable mw-collapsible mw-collapsed',
+        caption = string.format('The first %s showdowns', #showdowns.rows), rows = rows, columns = {
+            { id = 'showdown', head = 'Showdown' }, { id = 'health', head = 'Health' }, { id = 'reward', head = 'Reward' } } })
 end
 
 return p
