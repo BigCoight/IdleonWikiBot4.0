@@ -84,6 +84,26 @@ Measured in [`context/state/rows-in-calls-and-notes.md`](../context/state/rows-i
 - **The check stays**: the inventory counts a call carrying row arguments as
   hand-written, and `notes_fields.py` is re-run at the end.
 
+## Legend Talents: the Research Grid's extra max level (added 2026-10-04)
+
+> would be cool on Legend Talents grid if it showed an additional extra max
+> level for the ones you can increase via research grid and perhaps the hover
+> says what the +3 means
+
+- **The data exists**: `ResearchGridFillsRepo.legend_talents` maps a Grid square
+  to the talents it raises (`subjects/research.py` already prints "Talents
+  raised: …" on the Research page). Square L6, Legendary Red Fever, raises
+  Superb Gallerium, Daily Shopping Spree, Inevitable Builder, Greatest Drop
+  Party Ever and Thanatos's Teachings by +1 per level, max level 3.
+- **The change**: `subjects/legend_talents.py` gives each raised talent the
+  square (its label, `L6`, as the Research page shows it), its name, its per
+  level and its max (the extra, `+3`); `Module:LegendTalents` shows
+  `MaxLV 3 (+3)`, the `(+3)` with a hover ("Up to +3 from Research Grid L6
+  (Legendary Red Fever, +1 per level, max level 3)"), and a line under the
+  card's text, "Max Level increased by Research Grid L6" (the maintainer's
+  mockup). Talents no square raises are unchanged.
+- Republished through `wiki-update` with the maintainer's go.
+
 ## How it runs
 
 1. **Read-only, a stop**: for each placeholder, whether the game fills it from a
