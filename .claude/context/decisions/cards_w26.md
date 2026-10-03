@@ -114,3 +114,15 @@ sample tables: no error, every table titled.
   size its module asks, capped at 80 px (vials 52 px, their size in the
   game; 80 px was asked first, then 52 px chosen as the game's size)
   (100382).
+
+**11. Smooth scrolling: solid chips, opaque labels (measured 2026-10-04).**
+In the visible browser pane at 1440 px, scrolling top to bottom under a
+frame timer: Fisticuffs' median frame 16.7-25 ms live (up to 42 frames over
+33 ms), 4.2 ms with no bot tables; the sidebars' backdrop blur, the skin's
+filters and the card pictures changed nothing; plain chips gave 12.4 ms,
+opaque labels 16.7 ms, both 4.2 ms. Translucent pills (rgba background and
+border on rounded corners) and labels at opacity 0.75, hundreds on screen,
+are the cost; the pre-W26 stylesheet (no pills on a desktop) gave 8.4 ms.
+Chips in the skin's colours (`var(--base-1)`, `var(--contrast-3)` border,
+3 px corners) with opaque labels: Fisticuffs 4.2 ms, Smithing Anvil Tab 2
+8.4 ms (16.7 live). At 375 px every variant gave 4.2 ms.
