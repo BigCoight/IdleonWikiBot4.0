@@ -600,6 +600,10 @@
   "title": "Module:RandomEvents"
  },
  {
+  "file": "Module_BigFish.lua",
+  "title": "Module:BigFish"
+ },
+ {
   "file": "Module_UpgradeVault.lua",
   "title": "Module:UpgradeVault"
  },
