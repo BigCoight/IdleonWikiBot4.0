@@ -93,9 +93,11 @@ end
 function p.shellRanks(frame)
     local rows, before = {}, 0
     for _, one in ipairs(data.shellRanks) do
+        -- The wiki holds a picture for the first ranks only; a rank past them has none.
+        local file = mw.title.makeTitle('File', 'Elegant Seashell Tier ' .. string.format('%d', one.rank) .. '.png')
+        local picture = (file and file.file and file.file.exists) and ('[[' .. file.prefixedText .. '|link=]]<br>') or ''
         rows[#rows + 1] = { key = one.rank, cells = {
-            rank = '[[File:Elegant Seashell Tier ' .. string.format('%d', one.rank) .. ".png|link=]]<br>'''Rank " ..
-                string.format('%d', one.rank - 1) .. "'''",
+            rank = picture .. "'''Rank " .. string.format('%d', one.rank - 1) .. "'''",
             need = "'''Total:''' " .. T.amount(one.evolutions) .. "<br>'''To Rank Up:''' " .. T.amount(one.evolutions - before),
         } }
         before = one.evolutions
