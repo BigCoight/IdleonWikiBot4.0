@@ -163,3 +163,32 @@ helper, rendered before and after with the maintainer's go per module.
   Charge`), so `{1 + 0.01 per level}` plus the game's `x` reads as above; a
   fill that wrote its own read `xx`. A multiplier drawn with no game text
   around it adds its own `x` at the call.
+
+## Rulings of 2026-10-03 (brief part 2: rows in calls and notes)
+
+All recommendations taken: *"Recommended for all."*
+
+**668. An article's call ends as options only.** `Caverns|collectibles`,
+`lampWishes`, `monumentRewards` and `braveryLines` keep their caption and
+header tooltips; a collectible's page, a wish's bonus and costs, a reward's
+wave and every foe's name come from data (code facts where the game computes
+them); pictures come from the subject's file mapping, misspelt file names
+kept (`Minecraft_Gem`, `Tabule_Rasastone`); the wiki's words (Kaipu's divider,
+the wishes' notes) are `TableNote`s on `Data:Caverns Notes`. The four Chart
+pages are drawn by a `chart` function in `Module:Alchemy` that calls the
+editors' `Module:BubbleGraph` once per bubble from the data; BubbleGraph is
+not changed.
+
+**669. How a bonus stacks is the wiki's remark and stays a note.** Bonus
+Ballot `type`, the monuments' `Buff Type` and the lamp wishes' `Notes`
+("Multiplicative", "Additive to star sign") are analysis the game does not
+label.
+
+**670. A note that overrides the game's text is removed once the table draws
+the game's text.** Legend Talents, Minehead, Laboratory, Grimoire, Orion,
+Poppy, Coral Reef, Salt Lick, Sneaking, Multi Meritocracy and Event Shop
+notes that restate the game's text are shown row by row before removal; a
+note keeps only what it adds (links, a remark).
+
+**671. Order: part 1's fills, then part 2's calls, then the notes fields**, all
+in W24; each "confirm" field gets a code read before it moves to data.
