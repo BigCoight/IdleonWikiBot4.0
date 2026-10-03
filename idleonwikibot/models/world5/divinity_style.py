@@ -3,14 +3,19 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import DisplayText
+from idleonwikibot.models.types import Count, DisplayText
 
 
 class DivinityStyle(Model):
-    """One DivinityStyle row."""
+    """One DivinityStyle row, with the Divinity level it opens at.
+
+    ``level_required`` is the game's ``Divinity("StyleLvReq", index)``; None
+    where the build's code could not be read.
+    """
 
     name: DisplayText = column(0)
     desc: DisplayText = column(1)
+    level_required: Count | None = None
 
     class Meta:
         width = 2

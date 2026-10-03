@@ -16,12 +16,18 @@ shapes:
 
 from __future__ import annotations
 
+import re
+
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of, text_of_bytes
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.rule_expressions import branch_rule, rules_fact
+from idleonwikibot.core.extract.rule_expressions import (
+    branch_node,
+    branch_rule,
+    rules_fact,
+)
 
 
 def function_rule(body: Node, source: bytes) -> dict[str, object]:
@@ -105,8 +111,8 @@ SAILING_RULES = rules_fact(
     "a captain or ship slot's cost, and the frame a ship's level draws",
 )
 DIVINITY_RULES = rules_fact(
-    "divinity_rules", "Divinity", ("OfferingCost", "OfferingOdds"),
-    "an offering's cost and odds by divines pleased",
+    "divinity_rules", "Divinity", ("OfferingCost", "OfferingOdds", "StyleLvReq"),
+    "an offering's cost and odds by divines pleased, and the Divinity level each style opens at",
 )
 ARCANE_RULES = rules_fact(
     "arcane_rules", "ArcaneType", ("ArcaneMapMulti",),
@@ -312,6 +318,76 @@ KILLROY_RULE = Fact(
     read=read_killroy_rules,
 )
 
+#: The anvil's purchase with monster drops: it buys only below this many points.
+ANVIL_CAP = re.compile(
+    rb'(\d+)>\w+\.asNumber\(\w+\.engine\.getGameAttribute\("AnvilPAstats"\)\[2\]\)&&\([^;]{0,300}?'
+    rb'_customBlock_RunCodeOfType\("Costs2TypeAnvilPA"\)'
+)
+
+
+def read_anvil_rules(root: Node, source: bytes) -> Record:
+    """An Anvil point's cost in monster drops, and the most points drops buy.
+
+    ``AnvilProduceStats("Costs2")`` is the next point's cost with ``AnvilPAstats[2]``
+    points bought; the production screen buys one only while
+    ``cap > AnvilPAstats[2]``, read as ``cap``.
+
+    Raises:
+        FactNotFound: If the branch is missing or the cap is not written once.
+    """
+    caps = set(ANVIL_CAP.findall(source))
+    if len(caps) != 1:
+        raise FactNotFound(f"the anvil's drop purchase cap is written {len(caps)} ways, not one")
+    body = function_body(root, source, "AnvilProduceStats")
+    return {"block": "AnvilProduceStats", "rules": {"Costs2": branch_rule(body, source, "Costs2")},
+            "cap": int(caps.pop())}
+
+
+ANVIL_RULES = Fact(
+    name="anvil_rules",
+    block=None,
+    about="an Anvil point's cost in monster drops by the points bought with them, and the most drops buy",
+    read=read_anvil_rules,
+)
+
+#: The skills whose node gives more than one item a hit, by ``SkillStats``' branch.
+ORE_VALUES = ("MiningOreValue", "ChoppinOreValue", "CatchingOreValue")
+
+
+def read_harvest_rules(root: Node, source: bytes) -> Record:
+    """The chance to harvest a node, and the items one hit gives.
+
+    ``ChanceToHarvest`` divides the skill's efficiency by the node's defence into
+    ``DummyNumbersStatManager.Chnc2HarvDN`` and returns
+    ``.25 <= DN ? Math.min(1.512*(DN - .0763)/(DN + 5), 1) : 0``; that last
+    term is stored alone (the division before it assigns with ``/=``). Each
+    ``<Skill>OreValue`` returns ``Math.floor(Math.max(Math.pow(i/(10*Defence),
+    .25 + Prowess), 1) ...)``, stored with the efficiency local ``i`` as its input.
+
+    Raises:
+        FactNotFound: If a term is not found exactly once.
+    """
+    harvest = branch_node(function_body(root, source, "RunCodeOfTypeXforThingY"), source, "ChanceToHarvest")
+    chance = sub_expression(harvest, source, "the chance to harvest", "1[.]512", kind="ternary_expression")
+    rules = {"ChanceToHarvest": {"inputs": [], "statements": [], "expression": chance}}
+    stats = function_body(root, source, "SkillStats")
+    for key in ORE_VALUES:
+        value = sub_expression(
+            branch_node(stats, source, key), source, f"{key}'s items a hit",
+            "^Math[.]floor[(]Math[.]max[(]Math[.]pow[(]",
+        )
+        local = value[len("Math.floor(Math.max(Math.pow("):].split("/", 1)[0]
+        rules[key] = {"inputs": [local], "statements": [], "expression": value}
+    return {"block": "SkillStats", "rules": rules}
+
+
+HARVEST_RULES = Fact(
+    name="harvest_rules",
+    block=None,
+    about="the chance to harvest a skilling node by efficiency over defence, and the items a hit gives",
+    read=read_harvest_rules,
+)
+
 #: Every table rule, in the order the facts pass writes them.
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
@@ -337,5 +413,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     BREEDING_RULES,
     EGG_RULES,
     KILLROY_RULE,
+    ANVIL_RULES,
+    HARVEST_RULES,
 )
 

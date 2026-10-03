@@ -306,11 +306,13 @@ sends nothing.
 | `Module:CardPack/data.json` | none: drawn from the JSON |
 | `Module:Caverns/data.json` | none: drawn from the JSON |
 | `Module:Clamworks/data.json` | none: drawn from the JSON |
+| `Module:Classes/data.json` | none: drawn from the JSON |
 | `Module:Colosseum/data.json` | none: drawn from the JSON |
 | `Module:Companion/data.json` | `Companions` |
 | `Module:Construction/data.json` | none: drawn from the JSON |
 | `Module:Cooking/data.json` | none: drawn from the JSON |
 | `Module:CoralReef/data.json` | none: drawn from the JSON |
+| `Module:Divinity/data.json` | none: drawn from the JSON |
 | `Module:Dungeon/data.json` | none: drawn from the JSON |
 | `Module:DungeonItems/data.json` | none: drawn from the JSON |
 | `Module:Dungeons/data.json` | none: drawn from the JSON |
@@ -333,6 +335,7 @@ sends nothing.
 | `Module:Killroy/data.json` | none: drawn from the JSON |
 | `Module:Laboratory/data.json` | none: drawn from the JSON |
 | `Module:LegendTalents/data.json` | none: drawn from the JSON |
+| `Module:Mechanics/data.json` | none: drawn from the JSON |
 | `Module:Minehead/data.json` | none: drawn from the JSON |
 | `Module:MultiMeritocracy/data.json` | none: drawn from the JSON |
 | `Module:NPC/data.json` | `NPCData` |
@@ -348,6 +351,8 @@ sends nothing.
 | `Module:RoyalArmory/data.json` | `RoyalArmory` |
 | `Module:SailingShips/data.json` | none: drawn from the JSON |
 | `Module:SaltLick/data.json` | none: drawn from the JSON |
+| `Module:SetBonuses/data.json` | none: drawn from the JSON |
+| `Module:Skilling/data.json` | none: drawn from the JSON |
 | `Module:SkillMastery/data.json` | none: drawn from the JSON |
 | `Module:Sneaking/data.json` | none: drawn from the JSON |
 | `Module:Spelunking/data.json` | `SpelunkingAmber`, `SpelunkingChapters`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingRocks`, `SpelunkingShop`, `SpelunkingTunnels` |

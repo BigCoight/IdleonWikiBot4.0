@@ -102,3 +102,14 @@ def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], V
     assert tiny["kinds"] == 3
     assert [one["chance"] for one in tiny["tiers"]] == [0.5**t for t in range(1, 10)] + [0.5**9]
     assert [one["tier"] for one in tiny["tiers"]] == list(range(1, 11))
+
+
+def test_a_new_jewel_cog_climbs_at_35_percent_and_rolls_its_boost(extracted: Callable[[str], Version]) -> None:
+    jewels = _page(construction.construction_data, extracted("1.22"))["jewelCogs"]
+    assert [one["name"] for one in jewels] == [
+        "Topaz Cog", "Ruby Cog", "Amethyst Cog", "Garnet Cog", "Emerald Cog", "Bluegem Cog"]
+    # Stops at each tier with .35 ** tier * .65; Bluegem keeps every fifth climb.
+    assert [round(one["chance"], 10) for one in jewels] == [round(0.35**t * 0.65, 10) for t in range(5)] + [round(0.35**5, 10)]
+    assert [round(one["chanceOrBetter"], 10) for one in jewels] == [round(0.35**t, 10) for t in range(6)]
+    # randomInt(30, 40) + 23 per tier; Topaz is never climbed to and rolls none.
+    assert [one["boost"] for one in jewels] == [None, [53, 63], [76, 86], [99, 109], [122, 132], [145, 155]]

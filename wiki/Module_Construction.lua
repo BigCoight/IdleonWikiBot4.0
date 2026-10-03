@@ -8,6 +8,8 @@
 --              new account starts with open
 -- p.tinyFlags  the tiny columns' requirements, left column then right
 -- p.tinyCogs   the chance a new Tiny Cog is each tier, with no bonus to the roll
+-- p.jewelCogs  each Jewel Cog tier: the chance a new one stops at it and reaches
+--              it or better, and the boost it rolls
 
 local data = mw.loadJsonData('Module:Construction/data.json')
 local T = require('Module:GameTable')
@@ -59,6 +61,25 @@ function p.tinyCogs(frame)
     end
     return T.draw(frame, { style = 'text-align:center;', caption = 'Tiny Cog Tiers', rows = rows,
         columns = { { id = 'tier', head = 'Tier' }, { id = 'chance', head = 'Chance' } } })
+end
+
+-- A boost range, low to high percent, or a dash for a tier that rolls none.
+local function boost(range)
+    if not range then return '—' end
+    return T.amount(range[1]) .. '–' .. T.amount(range[2]) .. '%'
+end
+
+function p.jewelCogs(frame)
+    local rows = {}
+    for _, one in ipairs(data.jewelCogs) do
+        rows[#rows + 1] = { key = one.name, cells = {
+            type = '[[File:' .. one.name .. '.png|link=]] ' .. one.name,
+            chance = T.chance(one.chance), better = T.chance(one.chanceOrBetter), boost = boost(one.boost),
+        } }
+    end
+    return T.draw(frame, { caption = 'Jewel Cogs', rows = rows, columns = {
+        { id = 'type', head = 'Type' }, { id = 'chance', head = 'Chance' },
+        { id = 'better', head = 'Chance or Better' }, { id = 'boost', head = 'Boost Bonus' } } })
 end
 
 return p

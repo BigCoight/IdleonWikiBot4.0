@@ -1,4 +1,4 @@
-"""``Module:Construction/data.json``: the Construction board's flag requirements and Tiny Cog tiers.
+"""``Module:Construction/data.json``: the board's flag requirements, and the Tiny and Jewel Cog tiers.
 
 `ConstructionFlagSlotRepo` holds every slot of the main board and the tiny
 columns, each with its row, column and the flag requirement the board shows
@@ -8,6 +8,10 @@ columns, each with its row, column and the flag requirement the board shows
 `TinyCogRollRepo` holds how a new Tiny Cog is rolled; ``tinyCogs`` gives each
 tier's chance with no bonus to the roll (T1 first), and how many kinds a cog
 can be, each as likely.
+
+`JewelCogTierRepo` holds each Jewel Cog tier: ``jewelCogs`` gives its name, the
+chance a new cog stops at it and reaches it or better, and the boost it rolls
+(none on the first tier).
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.repos.world3.construction_flag_slot_repo import (
     ConstructionFlagSlotRepo,
 )
+from idleonwikibot.repos.world3.jewel_cog_tier_repo import JewelCogTierRepo
 from idleonwikibot.repos.world3.tiny_cog_roll_repo import ONLY, TinyCogRollRepo
 
 
@@ -42,13 +47,24 @@ def _tiny_cogs(source: Source) -> dict[str, Any]:
     }
 
 
+def _jewel_cogs(source: Source) -> list[dict[str, Any]]:
+    tiers = source.repo(JewelCogTierRepo).as_list
+    assert tiers, "the jewel_cog_roll code fact is missing: run extract --facts-only"
+    return [
+        {"name": one.name, "chance": one.chance, "chanceOrBetter": one.chance_or_better,
+         "boost": [one.boost_low, one.boost_high] if one.boost_low is not None else None}
+        for one in tiers
+    ]
+
+
 def construction_data(source: Source, version: str) -> DataPage:
-    """The main board's and the tiny columns' flag requirements, and the Tiny Cog tiers."""
+    """The main board's and the tiny columns' flag requirements, and the Tiny and Jewel Cog tiers."""
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "flags": _board(source, "main"),
         "tinyFlags": _board(source, "tiny"),
         "tinyCogs": _tiny_cogs(source),
+        "jewelCogs": _jewel_cogs(source),
     }
     return DataPage(
         title="Module:Construction/data.json",

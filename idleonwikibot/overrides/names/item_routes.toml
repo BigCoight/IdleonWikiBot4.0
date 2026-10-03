@@ -379,6 +379,13 @@ sample = 21
 reason = "chip cost"
 
 [[route]]
+repository = "AnvilPointCostRepo"
+verdict = "Use"
+fields = "item"
+sample = 26
+reason = "the drop Anvil points are bought with"
+
+[[route]]
 repository = "SaltLickRepo"
 verdict = "Use"
 fields = "item"

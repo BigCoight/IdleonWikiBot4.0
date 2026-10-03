@@ -276,6 +276,14 @@
   "title": "Data:Portal Requirements Notes"
  },
  {
+  "file": "Data_Skilling_Notes.wiki",
+  "title": "Data:Skilling Notes"
+ },
+ {
+  "file": "Data_Classes_Notes.wiki",
+  "title": "Data:Classes Notes"
+ },
+ {
   "file": "Data_Tome_notes.wiki",
   "title": "Data:Tome notes"
  },
@@ -614,6 +622,26 @@
  {
   "file": "Module_PortalRequirements.lua",
   "title": "Module:PortalRequirements"
+ },
+ {
+  "file": "Module_Skilling.lua",
+  "title": "Module:Skilling"
+ },
+ {
+  "file": "Module_Classes.lua",
+  "title": "Module:Classes"
+ },
+ {
+  "file": "Module_SetBonuses.lua",
+  "title": "Module:SetBonuses"
+ },
+ {
+  "file": "Module_Mechanics.lua",
+  "title": "Module:Mechanics"
+ },
+ {
+  "file": "Module_Divinity.lua",
+  "title": "Module:Divinity"
  },
  {
   "file": "Module_UpgradeVault.lua",

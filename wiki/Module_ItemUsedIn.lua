@@ -18,6 +18,7 @@ local KIND = {
     Chip = 'Chip Repository Purchase',
     SaltLick = 'Salt Lick',
     Prayer = '[[Worship#Prayers|Prayers]]',
+    AnvilPoint = 'Smithing Points (per character)',
 }
 
 -- Kinds whose `Reference` is an item's internal name, joined to `ItemData`
@@ -237,6 +238,10 @@ function p.render(frame)
             end
         elseif row.Kind == 'SaltLick' then
             label, icon = '[[Salt Lick]]', 'Salt Lick'
+        elseif row.Kind == 'AnvilPoint' then
+            -- A step of Anvil points: the drops it costs, the points it buys on hover.
+            shown = 'Smithing'
+            label, icon = '[[Smithing#Anvil Points|Smithing]]', 'Smithing'
         elseif row.Kind == 'PostOffice' and reference ~= '' then
             -- A company links its section of the Post Office page, with the
             -- delivery box its orders fill.
@@ -266,6 +271,9 @@ function p.render(frame)
         -- Cargo hands text back HTML-escaped (`Doesn&#039;t`).
         local upgrade = row.Kind == 'SaltLick' and SALT_LICK[mw.text.decode(reference)]
         local tip
+        if row.Kind == 'AnvilPoint' then
+            tip = 'Anvil points ' .. reference
+        end
         if upgrade then
             amount = string.format('%.0f', upgrade.totalCost)
             tip = T.text(upgrade.text, { ['{'] = T.perLevel(upgrade.perLevel) })

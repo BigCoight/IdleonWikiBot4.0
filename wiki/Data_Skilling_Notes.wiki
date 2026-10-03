@@ -1,0 +1,59 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Skilling tables need that the game does not state. [[Module:Skilling]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>mining</code>, <code>choppin</code>, <code>catching</code>: one per skill; row = the node's id in the game (<code>Copper</code>, <code>OakTree</code>, <code>Bug1</code>); <code>wikiName</code> is its name on the wiki (its page and picture); columns <code>name</code>, <code>image</code>, <code>product</code>, <code>first</code>, <code>every</code>, <code>two</code>, <code>three</code>, <code>four</code>, <code>exp</code>, <code>area</code>
+* <code>fish</code>: row = the pool and the depth from 1 (<code>Small Fish 1</code>); columns <code>fish</code>, <code>pool</code>, <code>depth</code>, <code>efficiency</code>, <code>exp</code>, <code>attack</code>
+* <code>anvilPoints</code>: row = the points (<code>1-5</code>); columns <code>points</code>, <code>drop</code>, <code>quantity</code>
+* <code>forgeTimes</code>: row = the ore's name; columns <code>ore</code>, <code>time</code>, <code>bar</code>
+* <code>oils</code>: row = the oil's name; columns <code>oil</code>, <code>boost</code>, <code>consumed</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|mining|Copper|wikiName=Copper Vein}}
+{{TableNote|mining|Iron|wikiName=Iron Vein}}
+{{TableNote|mining|Gold|wikiName=Gold Vein}}
+{{TableNote|mining|Plat|wikiName=Platinum Vein}}
+{{TableNote|mining|Dementia|wikiName=Dementia Vein}}
+{{TableNote|mining|Void|wikiName=Void Vein}}
+{{TableNote|mining|Lustre|wikiName=Lustre Vein}}
+{{TableNote|mining|Starfire|wikiName=Starfire Vein}}
+{{TableNote|mining|Dreadlo|wikiName=Dreadlo Vein}}
+{{TableNote|mining|Godshard|wikiName=Godshard Vein}}
+{{TableNote|mining|Prehistrium|wikiName=Prehistrium Vein}}
+{{TableNote|mining|Marble|wikiName=Marble Vein|area={{Area|Equinox Valley}}}}
+{{TableNote|choppin|Tree11|wikiName=Equinox Willow Tree|area={{Area|Equinox Valley}}}}
+{{TableNote|choppin|Tree12|wikiName=Bamboo Tree}}
+{{TableNote|choppin|Tree13|wikiName=Effervescent Eucalyptus Tree}}
+{{TableNote|choppin|Tree14|wikiName=Ancient Seaweed Tree}}
+{{TableNote|catching|Bug1|wikiName=Fly Nest}}
+{{TableNote|catching|Bug2|wikiName=Butterfly Bar}}
+{{TableNote|catching|Bug3|wikiName=Sentient Bowl}}
+{{TableNote|catching|Bug4|wikiName=Grocery Bag}}
+{{TableNote|catching|Bug5|wikiName=Snowden}}
+{{TableNote|catching|Bug6|wikiName=Icicle Nest}}
+{{TableNote|catching|Bug7|wikiName=Bee Hive}}
+{{TableNote|catching|Bug8|wikiName=Fairy Hovel}}
+{{TableNote|catching|Bug9|wikiName=Scarab Nest}}
+{{TableNote|catching|Bug10|wikiName=Mote Hovel}}
+{{TableNote|catching|Bug11|area={{Area|Equinox Valley}}}}
+{{TableNote|catching|Bug12|wikiName=Ladybug Nest}}
+{{TableNote|catching|Bug13|wikiName=Firefly Nest}}
+{{TableNote|catching|Bug15|wikiName=Litterbug Nest}}
+|}

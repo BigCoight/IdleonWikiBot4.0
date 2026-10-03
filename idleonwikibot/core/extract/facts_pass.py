@@ -60,6 +60,7 @@ from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.core.extract.jelly_rules import JELLY_RULES
 from idleonwikibot.core.extract.jelly_screen import JELLY_SCREEN
+from idleonwikibot.core.extract.jewel_cog_roll import JEWEL_COG_ROLL
 from idleonwikibot.core.extract.jewel_rules import JEWEL_RULES
 from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
 from idleonwikibot.core.extract.killroy_shop_rules import KILLROY_SHOP
@@ -185,6 +186,7 @@ FACTS: tuple[Fact, ...] = (
     FLAG_BOARD,
     WORSHIP_ENEMIES,
     TINY_COG_ROLL,
+    JEWEL_COG_ROLL,
     RIFT_SCREEN,
     JEWEL_RULES,
     LAB_BOARD,
