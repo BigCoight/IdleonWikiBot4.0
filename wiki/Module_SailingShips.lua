@@ -12,7 +12,11 @@
 -- p.islands    every island, its treasures and the artifacts it can turn up
 -- p.artifacts  every artifact under its island, with each form's bonus
 -- p.captains   each captain bonus, its least roll and its most per tier
+-- p.slots      each captain and ship slot's cost
+-- p.frames     the ship level each frame is drawn from
+-- p.chests     each chest tier's base chance
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:SailingShips/data.json')
 local Numbers = require('Module:NumberFormater')
 local p = {}
@@ -35,35 +39,28 @@ function p.table(frame)
     if not table_ then
         return '<span class="error">SailingShips needs upgrade=loot or upgrade=speed</span>'
     end
-    local out = { '{| class="wikitable alterrows mw-collapsible mw-collapsed"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-
-    local ships, icons = {}, {}
+    local ships, icons, columns = {}, {}, { { id = 'upgrade' } }
     for slot, paid_in in ipairs(table_.costTypes) do
         ships[#ships + 1] = tostring(slot)
         icons[#icons + 1] = treasure(paid_in)
+        columns[#columns + 1] = { id = 'ship' .. slot }
     end
-    out[#out + 1] = '! Ship !!' .. table.concat(ships, '!!') ..
-        '!!rowspan=2|Resulting<br/>Value'
-    out[#out + 1] = '|-'
-    out[#out + 1] = '!Upg#'
-    out[#out + 1] = '!' .. table.concat(icons, '!!')
-
+    columns[#columns + 1] = { id = 'value' }
+    -- Two heading rows: each ship over the treasure it is paid in.
+    local rows = {
+        { raw = '! Ship !!' .. table.concat(ships, '!!') .. '!!rowspan=2|Resulting<br/>Value' },
+        { raw = '!Upg#\n!' .. table.concat(icons, '!!') },
+    }
     for _, row in ipairs(table_.rows) do
-        local cells = {}
-        if row.costs then
-            for _, cost in ipairs(row.costs) do cells[#cells + 1] = amount(cost) end
-        else
-            for _ = 1, #ships do cells[#cells + 1] = '&mdash;' end
+        local cells = { upgrade = tostring(row.upgrade), value = amount(row.value) }
+        for slot = 1, #ships do
+            cells['ship' .. slot] = row.costs and amount(row.costs[slot]) or '&mdash;'
         end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. tostring(row.upgrade)
-        out[#out + 1] = '|' .. table.concat(cells, '||')
-        out[#out + 1] = '|' .. amount(row.value)
+        rows[#rows + 1] = { key = row.upgrade, cells = cells }
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    -- Costs read down by upgrade: it stays a table.
+    return T.draw(frame, { name = kind, form = 'table', head = false, class = 'wikitable alterrows mw-collapsible mw-collapsed',
+        caption = frame.args.caption, columns = columns, rows = rows })
 end
 
 -- The wiki's own facts on the islands, artifacts and captains tables live on
@@ -127,7 +124,10 @@ end
 
 -- The game's text as drawn: `{` is the artifact's amount, a value the game
 -- fills from a save (`}` or `$`) is X, and `@` is a line break.
+-- The game's text, its running total ("Total Bonus: +}% coins") left out: the
+-- wiki has no save to fill it from.
 local function game_text(text, amount)
+    text = text:gsub('%s*Total[ _]Bonus:[^@]*', '')
     text = text:gsub('{', amount and tostring(amount) or 'X'):gsub('[}$]', 'X')
     text = text:gsub('%s*@%s*', '<br>'):gsub('<br>(<br>)+', '<br>')
     text = text:gsub('^<br>', ''):gsub('<br>$', '')
@@ -137,26 +137,26 @@ end
 -- Every island: its treasures, route distance, cloud unlock, captain EXP and
 -- the artifacts it can turn up.
 function p.islands(frame)
-    local out = { '{| class="wikitable mw-collapsible"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!#!!Name!!Normal<br/>Treasure!!Rare<br/>Treasure!!Route Distance<br/>Value' ..
-        '!!Cloud Unlock<br/>Value!!Captain EXP<br/>Gained!!Possible Relics'
-    local keys = {}
+    local rows, keys = {}, {}
     for _, island in ipairs(data.islands) do
         keys[island.name] = true
         local note = note_for('islands', island.name)
         local name = (note and note.display and note.display ~= '') and note.display or island.name
         local relics = {}
         for _, artifact in ipairs(island.artifacts) do relics[#relics + 1] = artifact_icon(artifact) end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. (island.index + 1) .. '||' .. name ..
-            '||' .. icon('Sailing Treasure ' .. island.treasures[1]) ..
-            '||' .. icon('Sailing Treasure ' .. island.treasures[2]) ..
-            '||' .. amount(island.distance) .. '||' .. amount(island.cloudUnlock) ..
-            '||' .. amount(island.captainExp) .. '||' .. table.concat(relics, ', ')
+        rows[#rows + 1] = { key = island.name, cells = {
+            index = tostring(island.index + 1), name = name,
+            normal = icon('Sailing Treasure ' .. island.treasures[1]), rare = icon('Sailing Treasure ' .. island.treasures[2]),
+            distance = amount(island.distance), cloud = amount(island.cloudUnlock), exp = amount(island.captainExp),
+            relics = table.concat(relics, ', '),
+        } }
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = 'islands', title = 'name', class = 'wikitable mw-collapsible',
+        caption = frame.args.caption, rows = rows, columns = {
+            { id = 'index', head = '#' }, { id = 'name', head = 'Name' },
+            { id = 'normal', head = 'Normal<br/>Treasure' }, { id = 'rare', head = 'Rare<br/>Treasure' },
+            { id = 'distance', head = 'Route Distance<br/>Value' }, { id = 'cloud', head = 'Cloud Unlock<br/>Value' },
+            { id = 'exp', head = 'Captain EXP<br/>Gained' }, { id = 'relics', head = 'Possible Relics' } } }) }
     problems_after(out, 'islands', keys)
     return frame:preprocess(table.concat(out, '\n'))
 end
@@ -165,16 +165,14 @@ end
 function p.artifacts(frame)
     local by_name = {}
     for _, artifact in ipairs(data.artifacts) do by_name[artifact.name] = artifact end
-    local out = { '{| class="wikitable"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '! style="width:25%;" | Name & Main Effect'
-    out[#out + 1] = '! style="width:15%;" | ' .. table.concat(FORM_HEADS, '!!')
-    local keys = {}
+    local columns = { { id = 'name', head = 'Name' }, { id = 'main', head = 'Main Effect' } }
+    for at, head in ipairs(FORM_HEADS) do columns[#columns + 1] = { id = 'form' .. at, head = head } end
+    local rows, keys = {}, {}
     for _, island in ipairs(data.islands) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '!colspan="6" style="text-align:center"|[[File:Sailing Treasure ' ..
-            island.treasures[1] .. '.png|30px|link=]] ' .. island.name .. ' (#' .. (island.index + 1) .. ')'
+        -- Each island's artifacts under a heading of its own.
+        rows[#rows + 1] = { raw = '!colspan="' .. tostring(#FORM_HEADS + 2) .. '" style="text-align:center"|' ..
+            '[[File:Sailing Treasure ' .. island.treasures[1] .. '.png|30px|link=]] ' .. island.name ..
+            ' (#' .. (island.index + 1) .. ')' }
         for _, name in ipairs(island.artifacts) do
             local artifact = by_name[name]
             keys[name] = true
@@ -182,16 +180,15 @@ function p.artifacts(frame)
             local main = (note and note.display and note.display ~= '') and note.display
                 or game_text(artifact.bonus, artifact.bonusQty)
             if note and note.note and note.note ~= '' then main = main .. ' ' .. note.note end
-            out[#out + 1] = '|-'
-            out[#out + 1] = '|' .. artifact_icon(name)
-            for _, form in ipairs(artifact.forms) do
-                out[#out + 1] = '|rowspan="2"|' .. (form ~= '' and game_text(form) or '&mdash;')
+            local cells = { name = artifact_icon(name), main = main }
+            for at, form in ipairs(artifact.forms) do
+                cells['form' .. at] = form ~= '' and game_text(form) or '&mdash;'
             end
-            out[#out + 1] = '|-'
-            out[#out + 1] = '| ' .. main
+            rows[#rows + 1] = { key = name, cells = cells }
         end
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = 'artifacts', title = 'name', caption = frame.args.caption,
+        columns = columns, rows = rows }) }
     problems_after(out, 'artifacts', keys)
     return frame:preprocess(table.concat(out, '\n'))
 end
@@ -202,35 +199,72 @@ function p.captains(frame)
     -- Counted with ipairs: `#` on mw.loadJsonData's read-only proxy is 0.
     local tiers = 0
     for _ in ipairs(data.captains[1].most) do tiers = tiers + 1 end
-    local out = { '{| class="wikitable"' }
-    local caption = frame.args.caption
-    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    local heads = {}
-    for tier = 0, tiers - 1 do heads[#heads + 1] = tostring(tier) end
-    out[#out + 1] = '! rowspan=2| Icon !! rowspan=2| Effect !! rowspan=2| Min'
-    out[#out + 1] = '! colspan=' .. tiers .. '| Max Effect*'
-    out[#out + 1] = '|-'
-    out[#out + 1] = '!' .. table.concat(heads, '!!')
+    local heads, columns = {}, { { id = 'icon' }, { id = 'effect' }, { id = 'least' } }
+    for tier = 0, tiers - 1 do
+        heads[#heads + 1] = tostring(tier)
+        columns[#columns + 1] = { id = 'most' .. tier }
+    end
+    -- Two heading rows: the maximum effect at each tier under one heading.
+    local rows = {
+        { raw = '! rowspan=2| Icon !! rowspan=2| Effect !! rowspan=2| Min\n! colspan=' .. tiers .. '| Max Effect*' },
+        { raw = '!' .. table.concat(heads, '!!') },
+    }
     local keys = { after = true }
     for _, captain in ipairs(data.captains) do
         keys[tostring(captain.index)] = true
         local note = note_for('captains', captain.index)
         local effect = (note and note.display and note.display ~= '') and note.display
             or (captain.bonus:gsub('^%+?{', ''))
-        local most = {}
-        for _, value in ipairs(captain.most) do most[#most + 1] = amount(value) end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. icon('Captain Effect ' .. captain.index) .. '||' .. effect ..
-            '||' .. amount(captain.least) .. '||' .. table.concat(most, '||')
+        local cells = { icon = icon('Captain Effect ' .. captain.index), effect = effect, least = amount(captain.least) }
+        for at, value in ipairs(captain.most) do cells['most' .. (at - 1)] = amount(value) end
+        rows[#rows + 1] = { key = captain.index, cells = cells }
     end
     local after = note_for('captains', 'after')
     if after and after.display and after.display ~= '' then
-        out[#out + 1] = '|-'
-        out[#out + 1] = "|colspan='100%'|" .. after.display
+        rows[#rows + 1] = { raw = "|colspan='100%'|" .. after.display }
     end
-    out[#out + 1] = '|}'
+    -- Effects compared across tiers: it stays a table.
+    local out = { T.draw(frame, { name = 'captains', form = 'table', head = false, caption = frame.args.caption,
+        columns = columns, rows = rows }) }
     problems_after(out, 'captains', keys)
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+local T = require('Module:GameTable')
+
+function p.slots(frame)
+    local columns, captain, ship = { { id = 'what', head = 'Slot:' } }, { what = 'Captain Slots' }, { what = 'Ship Slots' }
+    for _, one in ipairs(data.slots) do
+        local id = 's' .. string.format('%d', one.slot)
+        columns[#columns + 1] = { id = id, head = string.format('%d', one.slot) }
+        captain[id], ship[id] = T.amount(one.captain), T.amount(one.ship)
+    end
+    return T.draw(frame, { name = 'slots', form = 'table', columns = columns,
+        rows = { { key = 'captain', cells = captain }, { key = 'ship', cells = ship } } })
+end
+
+function p.frames(frame)
+    local columns, images = { { id = 'what', head = 'Level' } }, { what = 'Image' }
+    for _, one in ipairs(data.frames) do
+        local id = 'f' .. string.format('%d', one.frame)
+        columns[#columns + 1] = { id = id, head = string.format('%d', math.max(1, one.from)) ..
+            (one.gridSquare and ' (with its grid square)' or '') }
+        images[id] = '{{Icons|Sailing Ship Tier ' .. string.format('%d', one.frame + 1) .. '}}'
+    end
+    return T.draw(frame, { name = 'frames', form = 'table', columns = columns, rows = { { key = 'image', cells = images } } })
+end
+
+function p.chests(frame)
+    local rows = {}
+    for _, one in ipairs(data.chests) do
+        local tier = string.format('%d', one.tier)
+        rows[#rows + 1] = { key = one.tier, cells = {
+            chest = '[[File:Sail Chest ' .. tier .. '.png|link=]]', name = '[[File:Sail Chest ' .. tier .. ' - Name.png|link=]]',
+            chance = T.chance(one.chance),
+        } }
+    end
+    return T.draw(frame, { name = 'chests', form = 'table', rows = rows, columns = {
+        { id = 'chest', head = '' }, { id = 'name', head = 'Name' }, { id = 'chance', head = 'Base Chance' } } })
 end
 
 return p
