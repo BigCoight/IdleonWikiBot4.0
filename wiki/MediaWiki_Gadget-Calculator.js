@@ -21,7 +21,8 @@
  *
  * Additions:
  *  - the game's formula kinds as formula functions: add, decay, decaymulti, adddecay,
- *    intervaladd, bigbase, reduce, each (level, x1, x2), as MediaWiki:Common.js's lavaFunc;
+ *    intervaladd, bigbase, reduce, each (level, x1, x2), as MediaWiki:Common.js's lavaFunc,
+ *    and cheaper (level, x1): the game's "X% cheaper", 100 x (1 - 1 / (1 + x1 x level / 100));
  *  - data-calculator-format: "game" writes a number as {{Numdisplay}} does, "full" with
  *    thousands separators; the title holds the notation and the full figure;
  *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
@@ -49,7 +50,9 @@
 		},
 		intervaladd: function ( l, x1, x2 ) { return x1 + Math.floor( l / x2 ); },
 		bigbase: function ( l, x1, x2 ) { return x1 + x2 * l; },
-		reduce: function ( l, x1, x2 ) { return x1 - x2 * l; }
+		reduce: function ( l, x1, x2 ) { return x1 - x2 * l; },
+		// "X% cheaper": 100 x (1 - 1 / (1 + x1 x level / 100)).
+		cheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); }
 	};
 	allFuncs = allFuncs.concat( Object.keys( gameFuncs ) );
 
@@ -879,6 +882,9 @@
 				break;
 			case 'decay':
 				value = 'decay(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+				break;
+			case 'cheaper':
+				value = 'cheaper(' + level + ', ' + per + ')';
 				break;
 			case 'decayMulti':
 				return 'decaymulti(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';

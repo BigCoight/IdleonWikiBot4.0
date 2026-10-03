@@ -14,7 +14,8 @@ The additions (decisions 1, 4, 6 in `context/decisions/calculators_w25.md`):
 
 - The game's formula kinds as formula functions, as `MediaWiki:Common.js`'s
   `lavaFunc` writes them: `add`, `decay`, `decaymulti`, `adddecay`,
-  `intervaladd`, `bigbase`, `reduce`, each `(level, x1, x2)`.
+  `intervaladd`, `bigbase`, `reduce`, each `(level, x1, x2)`, and `cheaper`
+  (`100 * (1 - 1 / (1 + x1 * level / 100))`, the game's "X% cheaper").
 - `data-calculator-format`: `game` writes a number as `{{Numdisplay}}` does
   (Module:NumberFormater's ladder), `full` with thousands separators. The
   title holds the fill's notation and, where the ladder rounded, the full
@@ -46,7 +47,8 @@ HEADER = """/*
  *
  * Additions:
  *  - the game's formula kinds as formula functions: add, decay, decaymulti, adddecay,
- *    intervaladd, bigbase, reduce, each (level, x1, x2), as MediaWiki:Common.js's lavaFunc;
+ *    intervaladd, bigbase, reduce, each (level, x1, x2), as MediaWiki:Common.js's lavaFunc,
+ *    and cheaper (level, x1): the game's "X% cheaper", 100 x (1 - 1 / (1 + x1 x level / 100));
  *  - data-calculator-format: "game" writes a number as {{Numdisplay}} does, "full" with
  *    thousands separators; the title holds the notation and the full figure;
  *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
@@ -68,7 +70,9 @@ FUNCS = """\t// idleon.wiki: the game's formula kinds, (level, x1, x2), as Media
 \t\t},
 \t\tintervaladd: function ( l, x1, x2 ) { return x1 + Math.floor( l / x2 ); },
 \t\tbigbase: function ( l, x1, x2 ) { return x1 + x2 * l; },
-\t\treduce: function ( l, x1, x2 ) { return x1 - x2 * l; }
+\t\treduce: function ( l, x1, x2 ) { return x1 - x2 * l; },
+\t\t// "X% cheaper": 100 x (1 - 1 / (1 + x1 x level / 100)).
+\t\tcheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); }
 \t};
 \tallFuncs = allFuncs.concat( Object.keys( gameFuncs ) );
 """
@@ -228,6 +232,9 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t\t\t\tbreak;
 \t\t\tcase 'decay':
 \t\t\t\tvalue = 'decay(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+\t\t\t\tbreak;
+\t\t\tcase 'cheaper':
+\t\t\t\tvalue = 'cheaper(' + level + ', ' + per + ')';
 \t\t\t\tbreak;
 \t\t\tcase 'decayMulti':
 \t\t\t\treturn 'decaymulti(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
