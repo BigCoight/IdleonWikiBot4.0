@@ -55,3 +55,34 @@ upgrade's running-total line out of its description (`totalBonus` gains
 The live data predates it. W16 published only its own `pageReads` key on top of
 the live data (revision after 99470), so that change is still unpublished:
 the task that made it publishes it with its module.
+
+## Portal Requirements: parked, needs a reader of the scenes' portal actors
+
+`MapRepo` holds each map's monster, crowd limit (`max_on_screen`, the wiki's
+mobAmount), portal requirements and transitions. The game checks a portal's
+requirement by its place in the map's list (`KillsLeft2Advance[map][portal]`,
+`MapDetails[map][0][portal]`); which portal is which is the portal actor's own
+number in the scene, and `MapPlacedActor` carries no actor attributes. A reader
+of the scenes' portal actors (their number and destination) is what draws the
+table. Seen on the way: Froggy Fields' one requirement is 25 where the wiki has
+15.
+
+## The wiki's own, though the catalogue gives a repository
+
+- **Twitch Prizes**: rewards bought with a streamer's channel currency, outside
+  the game; no list of them is in the game.
+- **Game Mechanics Stats**: the wiki's prose on what each stat feeds, laid out as
+  a table; nothing in the game lists it so.
+- **Minigames' Bonuses** (parked): the game adds each slot's level raw where the
+  bonus applies (+1 a level; the Vault one as `1 / (1 + level / 100)`), across a
+  dozen formulas and no one rule; the short names (DMG, COIN, ...) are not in
+  the code. Its Gameplay tables are the wiki's account of the darts game.
+
+## Random Events' drops still store through Sources/datarow
+
+`ItemSourceData` (the new item-source route) holds no random-event drops, so
+`Module:RandomEvents` emits each drop's `{{Sources/datarow}}`, as the article
+did, or the items' pages would lose the source. When the item sources carry
+`RandomEventRewardRepo`, the module drops those calls. The event's extra
+rewards ("Additional Rewards") are rolled in code with no repository and stay
+hand-written.

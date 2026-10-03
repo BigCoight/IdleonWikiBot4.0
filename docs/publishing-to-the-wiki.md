@@ -340,6 +340,7 @@ sends nothing.
 | `Module:Poppy/data.json` | none: drawn from the JSON |
 | `Module:PostOffice/data.json` | none: drawn from the JSON |
 | `Module:Quest/data.json` | `QuestData` |
+| `Module:RandomEvents/data.json` | none: drawn from the JSON |
 | `Module:Research/data.json` | none: drawn from the JSON |
 | `Module:RoyalArmory/data.json` | `RoyalArmory` |
 | `Module:SailingShips/data.json` | none: drawn from the JSON |

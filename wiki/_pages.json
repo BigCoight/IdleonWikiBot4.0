@@ -268,6 +268,10 @@
   "title": "Data:The Rift Notes"
  },
  {
+  "file": "Data_Random_Events_Notes.wiki",
+  "title": "Data:Random Events Notes"
+ },
+ {
   "file": "Data_Tome_notes.wiki",
   "title": "Data:Tome notes"
  },
@@ -590,6 +594,10 @@
  {
   "file": "Module_TheRift.lua",
   "title": "Module:TheRift"
+ },
+ {
+  "file": "Module_RandomEvents.lua",
+  "title": "Module:RandomEvents"
  },
  {
   "file": "Module_UpgradeVault.lua",
