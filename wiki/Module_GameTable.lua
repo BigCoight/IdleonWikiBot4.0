@@ -459,7 +459,8 @@ end
 ---                       an article's `|style=` overrides it, and without either
 ---                       the content chooses (see formOf)
 ---   title               the id of the column that names a row, where the first
----                       plain column is not it (a long name read as text)
+---                       plain column is not it (a long name read as text);
+---                       false where no column names a row
 ---   columns             a list of { id = 'effect', head = 'Effect', align = 'center' }; a
 ---                       column with no head sits under the one before it (a
 ---                       head written `colspan="2" | Upgrade`)
@@ -477,7 +478,7 @@ end
 --- column whose id is `note`; `row` is written on the row's own |- line.
 function p.draw(frame, spec)
     local role, title, filled = roles(spec)
-    if spec.title then title = spec.title end
+    if spec.title == false then title = nil elseif spec.title then title = spec.title end
     local form = formOf(frame, spec, role)
     local drawn
     if form == 'upgrade' then
