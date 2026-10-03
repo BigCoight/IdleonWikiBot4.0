@@ -27,7 +27,8 @@ draft = (ROOT / "wiki" / f"Module_{module}.lua").read_text(encoding="utf-8").rep
 
 
 def lua(text):
-    level = 0
+    # Level 1 at least: Lua 5.1 refuses [[ inside a [[...]] string.
+    level = 1
     while f"]{'=' * level}]" in text:
         level += 1
     return f"[{'=' * level}[{text}]{'=' * level}]"
@@ -187,7 +188,9 @@ for page, call in calls:
             # (a dash): neither is looked for there.
             carded = 'class="gt-up' in after
             missing = [c for c, n in collections.Counter(cells(before, heads=not carded)).items()
-                       if after_cells[c] < n and whole.count(c) < n and not (carded and c in ('—', '-'))]
+                       if after_cells[c] < n and whole.count(c) < n and not (carded and c in ('—', '-'))
+                       # maths markup's characters spaced differently by the layout
+                       and whole.replace(' ', '').count(c.replace(' ', '')) < n]
             sb, sa = scan(before), scan(after)
             worse = {k: (sb[k], sa[k]) for k in sb if sa[k] > sb[k]}
             if missing or worse:
