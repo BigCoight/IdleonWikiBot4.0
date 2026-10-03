@@ -60,6 +60,13 @@ modules W16 and W20 add):
 - **Partly migrated**: Alchemy (7 table builds), Sneaking (8), Spelunking (5),
   Breeding (4), Cooking (3), Summoning and WindWalker (2 each): the tables they
   still build by hand.
+- **On W16's branch, reaching `main` when W16 merges** (W16's report names
+  them): Module:Arcade (2 tables), Module:Colosseum (wave table and chest
+  box), Module:CoralReef (1), Module:Obols (slots, combining),
+  Module:PostOffice (1), Module:WeeklyBattles (1), Module:Spelunking (5,
+  mostly older). W16's new modules (Skilling, Classes, SetBonuses, Mechanics,
+  Divinity, Construction's jewel cogs) already use `T.draw`. Migrate these
+  after W16 merges.
 - Each module migrated is rendered before and after on every page that uses
   it, at 375px and desktop, row for row; published with the maintainer's go.
 
