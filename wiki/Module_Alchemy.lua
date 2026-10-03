@@ -246,7 +246,7 @@ function p.vialLevels(frame)
             totalMaterial = T.amount(one.totalMaterial), totalLiquid = T.amount(one.totalLiquid),
         } }
     end
-    return T.draw(frame, { name = 'vialLevels', notes = reader(), caption = frame.args.caption,
+    return T.draw(frame, { name = 'vialLevels', notes = reader(), caption = frame.args.caption, form = 'upgrade',
         columns = { { id = 'level', head = 'Vial Level' }, { id = 'color', head = 'Vial Color', align = 'center' },
             { id = 'material', head = 'Required Material', align = 'right' },
             { id = 'liquid', head = 'Required Liquid', align = 'right' },
@@ -459,7 +459,7 @@ function p.quickLook(frame)
         end
     end
     -- The site's bubble-table look, in the cauldron's colour: it stays a table.
-    return '==Quick Look==\n' .. T.draw(frame, { form = 'table',
+    return '==Quick Look==\n' .. T.draw(frame, { form = 'table', caption = frame.args.caption or 'Quick Look',
         class = 'wikitable bubble-table ' .. colour:lower() .. '-cauldron', rows = rows,
         columns = { { id = 'icon', head = 'Icon' }, { id = 'name', head = 'Name' },
             { id = 'materials', head = 'Materials' }, { id = 'effect', head = 'Description' } } })
