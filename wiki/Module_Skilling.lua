@@ -5,7 +5,7 @@
 -- This module is safe to edit -- it is presentation. What the game does not
 -- state (a node's wiki name, an area no map holds) is on Data:Skilling Notes.
 --
--- p.nodes        one skill's nodes (skill=Mining, Choppin or Catching; the
+-- p.nodes        one skill's nodes (skill=Mining, Choppin, Catching or Spelunking; the
 --                page's own by default): the efficiency each yield needs, with
 --                no other bonus, the EXP and the area. Each node's item also
 --                stores its source for the item's page ({{Sources/datarow}}).
@@ -34,7 +34,7 @@ function p.nodes(frame)
     local skill = frame.args.skill or mw.title.getCurrentTitle().text
     local nodes = data.nodes[skill]
     if not nodes then
-        return '<span class="error">Module:Skilling: skill=' .. mw.text.nowiki(skill) .. ' is not Mining, Choppin or Catching</span>'
+        return '<span class="error">Module:Skilling: skill=' .. mw.text.nowiki(skill) .. ' is not Mining, Choppin, Catching or Spelunking</span>'
     end
     -- Each skill's notes are their own table, so a page reads only its own.
     local name = mw.ustring.lower(skill)

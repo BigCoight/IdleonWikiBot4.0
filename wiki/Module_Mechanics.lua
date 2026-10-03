@@ -9,6 +9,7 @@
 -- p.giants   the chance a giant monster spawns, by giants already spawned
 --            (from= and to=, 0 to the last by default)
 -- p.library  the Talent Book Library's VIP talents and the membership each needs
+-- p.slots    the family level each character slot opens at (from=, to=)
 
 local data = mw.loadJsonData('Module:Mechanics/data.json')
 local T = require('Module:GameTable')
@@ -52,6 +53,23 @@ function p.library(frame)
     end
     return T.draw(frame, { name = 'library', rows = rows, columns = {
         { id = 'talent', head = 'Talent' }, { id = 'membership', head = 'VIP Membership % Required', align = 'center' } } })
+end
+
+-- Character slots from= to= (from 1): the family level each opens at, and the
+-- average character level that is, rounded up. A slot the game does not open is N/A.
+function p.slots(frame)
+    local first, last = tonumber(frame.args.from) or 1, tonumber(frame.args.to) or 6
+    local columns = { { id = 'what', head = 'Character' } }
+    local total, average = { what = '<b>Total Family Level</b>' }, { what = '<b>Average Character Level</b>' }
+    for slot = first, last do
+        local id = 's' .. string.format('%d', slot)
+        local level = data.slots[slot]
+        columns[#columns + 1] = { id = id, head = string.format('%d', slot) }
+        total[id] = level and T.amount(level) or 'N/A'
+        average[id] = (level and slot > 1) and T.amount(math.ceil(level / (slot - 1))) or 'N/A'
+    end
+    return T.draw(frame, { name = 'slots', form = 'table', style = 'text-align: center;', columns = columns,
+        rows = { { key = 'total', cells = total }, { key = 'average', cells = average } } })
 end
 
 return p

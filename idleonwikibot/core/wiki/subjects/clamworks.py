@@ -4,8 +4,8 @@
 game's text, marks and all. `ClamworksClassExpRepo` holds the class EXP rule:
 each promotion past ``above`` adds ``per`` per cent (``classExp``); the last
 bonus's ``}`` is that multiplier, and promotions go on past the game's nine
-rows. `ClamworksUpgradeRepo` holds the upgrades: the name the screen draws
-and the game's text, marks and all.
+rows. `ClamworksUpgradeRepo` holds the upgrades: the name the screen draws,
+the game's text, marks and all, and the amount a level adds (``perLevel``).
 """
 
 from __future__ import annotations
@@ -37,7 +37,8 @@ def clamworks_data(source: Source, version: str) -> DataPage:
         ],
         "classExp": {"per": rule.per, "above": rule.above} if rule is not None else None,
         "upgrades": [
-            {"index": one.index, "name": said(one.name) if one.name else None, "text": said(one.description)}
+            {"index": one.index, "name": said(one.name) if one.name else None, "text": said(one.description),
+             "perLevel": one.bonus_per_level}
             for _key, one in source.repo(ClamworksUpgradeRepo).items()
         ],
     }

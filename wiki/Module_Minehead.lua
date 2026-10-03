@@ -15,6 +15,15 @@ local T = require('Module:GameTable')
 
 local p = {}
 
+-- The screen's $ where it is the upgrade's own level: El' Cheapo Upgrado's
+-- discount is 100 x (1 - 1 / (1 + level x amount / 100)). The others are the
+-- screen's own tables or the player's figures, on Data:Minehead Notes.
+local DOLLAR = {
+    [26] = function(one)
+        return "'''{100 × (1 − 1 ÷ (1 + " .. string.format('%.10g', one.perLevel) .. " × level ÷ 100))}'''"
+    end,
+}
+
 function p.upgrades(frame)
     local notes = T.notes('Data:Minehead Notes')
     local rows = {}
@@ -25,7 +34,7 @@ function p.upgrades(frame)
             max = T.amount(one.maxLevel),
             -- { is the bonus, } the bonus as a multiplier.
             effect = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
-                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
+                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')', ['$'] = DOLLAR[at - 1] and DOLLAR[at - 1](one) }),
             research = one.research and T.amount(one.research) or '',
         } }
     end

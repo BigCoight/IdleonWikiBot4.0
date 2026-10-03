@@ -25,6 +25,13 @@ local function range(value, maxLevel)
     return string.format('%.10g', value) .. ' - ' .. string.format('%.10g', top)
 end
 
+-- A prayer's value as its curve, in the per-level braces: its level-1 value, and
+-- a tenth of it for each level past the first.
+local function perLevel(value)
+    if not value then return 'X' end
+    return "'''{" .. string.format('%.10g', value) .. ' + ' .. string.format('%.10g', value / 10) .. " per level past 1}'''"
+end
+
 function p.prayers(frame)
     local rows = {}
     for _, one in ipairs(data.prayers) do
@@ -32,9 +39,9 @@ function p.prayers(frame)
         rows[#rows + 1] = { key = one.name, cells = {
             wave = '{{Icons|' .. one.soul .. '}} ' .. string.format('%.0f', one.wave),
             prayer = '[[File:' .. one.name .. '.png|30px|link=' .. anchor .. ']] [[' .. anchor .. '|' .. one.name .. ']]',
-            bonus = T.text(one.bonus),
+            bonus = T.text(one.bonus, { ['{'] = perLevel(one.bonusValue) }),
             bonusRange = one.bonus:find('{', 1, true) and range(one.bonusValue, one.maxLevel) or '&mdash;',
-            curse = T.text(one.curse),
+            curse = T.text(one.curse, { ['{'] = perLevel(one.curseValue) }),
             -- A bonus or curse with no value to fill has no range.
             curseRange = one.curse:find('{', 1, true) and range(one.curseValue, one.maxLevel) or '&mdash;',
         } }

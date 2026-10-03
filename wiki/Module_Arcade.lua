@@ -285,4 +285,36 @@ function p.odds(frame)
         rows = rows, columns = { { id = 'reward', head = 'Item' }, { id = 'chance', head = 'Chance per ball launched' } } })
 end
 
+-- The bonuses' costs to max, without and with the Gold Ball Stamp's most
+-- reduction: bonuses sharing a cost are one row, the most shared one Standard
+-- Cost, every other naming its bonuses.
+function p.costs(frame)
+    local T = require('Module:GameTable')
+    local groups, order = {}, {}
+    for at, one in ipairs(data.bonuses) do
+        local reduced = data.reducedCosts[at]
+        local key = string.format('%d|%d', one.costToMax, reduced or 0)
+        if not groups[key] then
+            groups[key] = { full = one.costToMax, reduced = reduced, names = {} }
+            order[#order + 1] = key
+        end
+        table.insert(groups[key].names, one.bonus)
+    end
+    local most
+    for _, key in ipairs(order) do
+        if not most or #groups[key].names > #groups[most].names then most = key end
+    end
+    local lang = mw.getContentLanguage()
+    local rows = {}
+    for _, key in ipairs(order) do
+        local one = groups[key]
+        rows[#rows + 1] = { key = key, cells = {
+            name = key == most and 'Standard Cost' or table.concat(one.names, ', '),
+            full = lang:formatNum(one.full), reduced = one.reduced and lang:formatNum(one.reduced) or '&mdash;',
+        } }
+    end
+    return T.draw(frame, { name = 'costs', form = 'table', style = 'max-width:40%;', rows = rows, columns = {
+        { id = 'name', head = 'Bonus Name' }, { id = 'full', head = 'Full Cost' }, { id = 'reduced', head = 'w/ Max Reduction' } } })
+end
+
 return p

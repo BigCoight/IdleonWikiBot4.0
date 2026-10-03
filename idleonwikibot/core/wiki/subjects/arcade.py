@@ -26,6 +26,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     whole,
 )
+from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
@@ -181,6 +182,8 @@ def arcade_data(source: Source, version: str) -> DataPage:
         "bonuses": bonuses,
         "buckets": arcade_buckets(source),
         "odds": arcade_odds(source),
+        # Each bonus's cost to max with the Gold Ball Stamp's most reduction, in the bonuses' order.
+        "reducedCosts": [one.cost_to_max_reduced for one in source.repo(ArcadeBonusCostRepo).as_list],
     }
     return DataPage(
         title="Module:Arcade/data.json",

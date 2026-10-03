@@ -156,6 +156,8 @@ local function marketText(one)
     return T.text(one.text, {
         ['{'] = "'''" .. T.perLevel(one.perLevel) .. "'''",
         ['}'] = "'''{1 + " .. figure(one.perLevel / 100) .. " per level}'''",
+        -- The game writes ~ as itself here ("crop value ~ EXP").
+        ['~'] = '~',
     })
 end
 

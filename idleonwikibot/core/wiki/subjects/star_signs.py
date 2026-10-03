@@ -6,16 +6,24 @@
   icon sits on its chart's picture.
 - **Charts**: the three tabs of the star chart, the rows each holds, the row
   drawn with the larger cosmos icon, the picture and the icons.
+- **Constellations** (`StarChartConstellationRepo`): each constellation in the
+  game's order, its map by name, its requirement as the game writes it, the
+  players it needs and the star chart points it gives.
 """
 
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from idleonwikibot.core.wiki import star_charts
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.misc.star_chart_constellation_repo import (
+    StarChartConstellationRepo,
+)
 from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 
 #: The name the game gives its placeholder signs, with a number after it.
@@ -27,6 +35,15 @@ def said(text: object) -> str:
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
 
+
+
+def _constellations(source: Source) -> list[dict[str, Any]]:
+    maps = {int(one.id): str(one.name).replace("_", " ") for one in source.repo(MapRepo).as_list}
+    return [
+        {"name": str(one.name), "map": maps.get(int(one.map_index), ""), "requirement": str(one.requirement).replace("_", " "),
+         "players": one.players_required, "points": one.star_chart_points}
+        for one in source.repo(StarChartConstellationRepo).as_list
+    ]
 
 def star_signs_data(source: Source, version: str) -> DataPage:
     """The star signs."""
@@ -61,6 +78,7 @@ def star_signs_data(source: Source, version: str) -> DataPage:
             }
             for chart in star_charts.CHARTS
         ],
+        "constellations": _constellations(source),
     }
     return DataPage(
         title="Module:StarSigns/data.json",

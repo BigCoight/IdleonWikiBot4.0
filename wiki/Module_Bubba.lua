@@ -93,7 +93,19 @@ function p.bonuses(frame)
         columns = { { id = 'image', head = 'Image' }, { id = 'bonus', head = 'Bonus per Level' } }, rows = rows })
 end
 
--- A $ is the player's own figure, drawn as X.
+-- The screen's $ for a Megaflesh: CHROMATIC MEAT's is 2 + (Megaflesh owned - 12) / 5,
+-- written as its curve; GLAZED HAM's is the player's running total, on a line
+-- of its own ("Current Bonus:"), which is left out.
+local MEGAFLESH_FILL = { [11] = "'''{2 + 0.2 per Megaflesh owned past 12}'''" }
+
+local function withoutCurrent(text)
+    local kept = {}
+    for line in mw.text.gsplit(text, '@', true) do
+        if not mw.text.trim(line):lower():find('^current bonus') then kept[#kept + 1] = line end
+    end
+    return table.concat(kept, '@')
+end
+
 function p.megaflesh(frame)
     local rows = {}
     for _, one in ipairs(data.megaflesh) do
@@ -101,7 +113,7 @@ function p.megaflesh(frame)
         rows[#rows + 1] = { key = name, cells = {
             image = '[[File:Bubba Megaflesh ' .. (one.index + 1) .. '.png]]',
             name = name,
-            description = T.text(one.text),
+            description = T.text(withoutCurrent(one.text), { ['$'] = MEGAFLESH_FILL[one.index] }),
         } }
     end
     return T.draw(frame, { name = 'megaflesh', notes = reader(), caption = frame.args.caption,

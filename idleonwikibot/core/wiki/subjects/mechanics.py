@@ -6,6 +6,8 @@
   the giants already spawned.
 - **The Talent Book Library** (`TalentLibraryVipRepo`): each VIP talent and the
   membership it needs.
+- **Character slots** (`CharacterSlotRepo`): the family level each character
+  slot opens at, from the first; None for a slot the game does not open.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
 from idleonwikibot.repos.misc.drop_count_repo import DropCountRepo
 from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
@@ -39,6 +42,7 @@ def mechanics_data(source: Source, version: str) -> DataPage:
              "membership": one.membership_required}
             for one in source.repo(TalentLibraryVipRepo).as_list
         ],
+        "slots": [one.family_level_required for one in source.repo(CharacterSlotRepo).as_list],
     }
     return DataPage(
         title="Module:Mechanics/data.json",

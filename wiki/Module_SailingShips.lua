@@ -130,7 +130,10 @@ end
 
 -- The game's text as drawn: `{` is the artifact's amount, a value the game
 -- fills from a save (`}` or `$`) is X, and `@` is a line break.
+-- The game's text, its running total ("Total Bonus: +}% coins") left out: the
+-- wiki has no save to fill it from.
 local function game_text(text, amount)
+    text = text:gsub('%s*Total[ _]Bonus:[^@]*', '')
     text = text:gsub('{', amount and tostring(amount) or 'X'):gsub('[}$]', 'X')
     text = text:gsub('%s*@%s*', '<br>'):gsub('<br>(<br>)+', '<br>')
     text = text:gsub('^<br>', ''):gsub('<br>$', '')

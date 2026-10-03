@@ -352,6 +352,8 @@ ANVIL_RULES = Fact(
 
 #: The skills whose node gives more than one item a hit, by ``SkillStats``' branch.
 ORE_VALUES = ("MiningOreValue", "ChoppinOreValue", "CatchingOreValue")
+#: Spelunking's, a branch of `Spelunk` rather than of `SkillStats`.
+SPELUNKING_ORE_VALUE = "SpelunkingOreValue"
 
 
 def read_harvest_rules(root: Node, source: bytes) -> Record:
@@ -363,6 +365,8 @@ def read_harvest_rules(root: Node, source: bytes) -> Record:
     term is stored alone (the division before it assigns with ``/=``). Each
     ``<Skill>OreValue`` returns ``Math.floor(Math.max(Math.pow(i/(10*Defence),
     .25 + Prowess), 1) ...)``, stored with the efficiency local ``i`` as its input.
+    ``Spelunk("SpelunkingOreValue")`` is the same term, its efficiency local the
+    input in the same way.
 
     Raises:
         FactNotFound: If a term is not found exactly once.
@@ -378,6 +382,12 @@ def read_harvest_rules(root: Node, source: bytes) -> Record:
         )
         local = value[len("Math.floor(Math.max(Math.pow("):].split("/", 1)[0]
         rules[key] = {"inputs": [local], "statements": [], "expression": value}
+    spelunk = sub_expression(
+        branch_node(function_body(root, source, "Spelunk"), source, SPELUNKING_ORE_VALUE), source,
+        "SpelunkingOreValue's items a hit", "^Math[.]floor[(]Math[.]max[(]Math[.]pow[(]",
+    )
+    local = spelunk[len("Math.floor(Math.max(Math.pow("):].split("/", 1)[0]
+    rules[SPELUNKING_ORE_VALUE] = {"inputs": [local], "statements": [], "expression": spelunk}
     return {"block": "SkillStats", "rules": rules}
 
 

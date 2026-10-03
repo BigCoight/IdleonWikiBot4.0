@@ -15,6 +15,7 @@ the game spells it), and each column to show your own text in. See
 # Save. Every table that draws that row shows it.
 
 The tables and their columns:
+* <code>constellations</code>: row = the constellation as the game names it (<code>A1</code>); column <code>notes</code> (where it is), and <code>name</code>, <code>area</code>, <code>requirement</code>, <code>points</code>
 * <code>signs</code>: row = the sign's name; arguments are the row's own, by position: <code>1</code> (the # on its chart), <code>2</code> (name), <code>3</code> (bonus), <code>4</code> (cost), <code>5</code> (notes)
 
 A line that matches no row, or a call missing its closing
@@ -103,4 +104,53 @@ A line that matches no row, or a call missing its closing
 {{TableNote|signs|Killian Maximus|1=B6}}
 {{TableNote|signs|Seraph Cosmos|1=SC}}
 {{TableNote|signs|Glimmer of Beyond|1=C1}}
+{{TableNote|constellations|A1|notes=Top Right, in the tree. This one is sometimes covered by buffs/the quest helper.}}
+{{TableNote|constellations|A2|notes=Bottom right of the map, on the branch.}}
+{{TableNote|constellations|A3|notes=On the wood at the portal to slimes.}}
+{{TableNote|constellations|A4|notes=Bottom right, platform the left side.}}
+{{TableNote|constellations|A5|notes=Bottom platform on left side.}}
+{{TableNote|constellations|A6|notes=Top platform with portal, on left side.}}
+{{TableNote|constellations|A7|notes=Bottom right platform.}}
+{{TableNote|constellations|A8|notes=Bottom platform, far right corner.}}
+{{TableNote|constellations|A9|notes=Amarok platform, far right side.}}
+{{TableNote|constellations|A10|notes=On the upper right side of the lower portal.}}
+{{TableNote|constellations|B1|notes=Bottom left corner of the map, on the wall.}}
+{{TableNote|constellations|B2|notes=To the right of the shop, under the deck on the wood.}}
+{{TableNote|constellations|B3|notes=Bottom right platform, on the left side.}}
+{{TableNote|constellations|B4|notes=Bottom right corner of the map.}}
+{{TableNote|constellations|B5|notes=Middle left platform to the right of the rope.}}
+{{TableNote|constellations|B6|notes=Under the leftmost cactus. (The [[Journeyman{{!}}Secret]] class line is considered a Beginner)}}
+{{TableNote|constellations|B7|notes=On the cactus next to [[Loominadi]].}}
+{{TableNote|constellations|B8|notes=Under fishing portal.}}
+{{TableNote|constellations|C1|notes=Under World 4 Portal.}}
+{{TableNote|constellations|C2|notes=Bottom right corner.}}
+{{TableNote|constellations|C3|notes=Platform between Pingy and Dung Beat posters.}}
+{{TableNote|constellations|C4|notes=Bottom Left Corner. Blends well.}}
+{{TableNote|constellations|C5|notes=Right side of bottom platform near right portal.}}
+{{TableNote|constellations|C6|notes=Bottom right corner.}}
+{{TableNote|constellations|C7|notes=Top right corner.}}
+{{TableNote|constellations|C8|notes=Far right edge. Blends well.}}
+{{TableNote|constellations|D1|notes=Top left corner. Climb to the roof of the kitchen area.}}
+{{TableNote|constellations|D2|notes=Below the portal to the next map.}}
+{{TableNote|constellations|D3|notes=Below [[Oinkin]].}}
+{{TableNote|constellations|D4|notes=Left side of the lowest platform.}}
+{{TableNote|constellations|D5|notes=Right side of the top platform.}}
+{{TableNote|constellations|D6|notes=Below the portal to the next map.}}
+{{TableNote|constellations|D7|notes=Right side of the bottom left platform.}}
+{{TableNote|constellations|E1|notes=Right side of artifact platform}}
+{{TableNote|constellations|E2|notes=On a lava flow above the bottom platform.}}
+{{TableNote|constellations|E3|notes=Left side of the middle top platform.}}
+{{TableNote|constellations|E4|notes=Under the tree}}
+{{TableNote|constellations|E5|notes=Left side of the upper platform}}
+{{TableNote|constellations|E6|notes=Bottom left platform}}
+{{TableNote|constellations|E7|notes=Middle of the bottom platform}}
+{{TableNote|constellations|F1|notes=Top Left of Town}}
+{{TableNote|constellations|F2|notes=Right side of the middle platform}}
+{{TableNote|constellations|F3|notes=Below the ladder}}
+{{TableNote|constellations|F4|notes=Below the Portal}}
+{{TableNote|constellations|F5|notes=In the waterfall}}
+{{TableNote|constellations|F6|notes=bottom right from the portal}}
+{{TableNote|constellations|F7|notes=Middle of the middle platform}}
+{{TableNote|constellations|F8|notes=Top left platform}}
+{{TableNote|constellations|F9|notes=Middle of the Bottom Left platform}}
 |}

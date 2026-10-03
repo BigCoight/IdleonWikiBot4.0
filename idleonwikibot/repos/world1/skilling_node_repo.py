@@ -1,7 +1,8 @@
-"""The Mining, Choppin and Catching nodes, with the efficiency each yield needs, run from the game's rules."""
+"""The Mining, Choppin, Catching and Spelunking nodes, with the efficiency each yield needs, run from the game's rules."""
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 
 from idleonwikibot.models.world1.skilling_node import SkillingNode
@@ -15,7 +16,8 @@ RULES = "harvest_rules"
 CHANCE = "ChanceToHarvest"
 
 #: Each skill's ``afkType``, and the ``SkillStats`` branch giving its items a hit.
-SKILLS = {"MINING": "MiningOreValue", "CHOPPIN": "ChoppinOreValue", "CATCHING": "CatchingOreValue"}
+SKILLS = {"MINING": "MiningOreValue", "CHOPPIN": "ChoppinOreValue", "CATCHING": "CatchingOreValue",
+          "SPELUNKING": "SpelunkingOreValue"}
 
 #: The yields of more than one item a hit the table gives.
 MORE_ITEMS = (2, 3, 4)
@@ -25,6 +27,9 @@ MOST = 10**15
 
 #: The bonuses a yield takes beyond efficiency, at nothing: a skill's prowess and
 #: Choppin's buff (`GetBuffBonuses(460, 2)`).
+#: How a rule reads the node's defence: ``<monsters>.h[<node>].h.Defence``, by
+#: the locals the minifier chose.
+DEFENCE = re.compile(r"(\w+)\.h\[(\w+)\]\.h\.Defence")
 NO_BONUS = {"ArbitraryCode(...)": lambda *_arguments: 0, "GetBuffBonuses(...)": lambda *_arguments: 0}
 
 
@@ -33,7 +38,9 @@ def _chance(rule: GameRule, defence: float) -> Callable[[int], float]:
 
 
 def _items(rule: GameRule, node: str, defence: float) -> Callable[[int], float]:
-    bound = {**NO_BONUS, "s": {"h": {node: {"h": {"Defence": defence}}}}, "r": node}
+    found = DEFENCE.search(rule.expression)
+    monsters, key = (found.group(1), found.group(2)) if found else ("s", "r")
+    bound = {**NO_BONUS, monsters: {"h": {node: {"h": {"Defence": defence}}}}, key: node}
     return lambda efficiency: rule.run(efficiency, bindings=bound)
 
 
@@ -48,7 +55,7 @@ def _reaches(measure: Callable[[int], float], least: float, strictly: bool = Fal
 
 
 class SkillingNodeRepo(Repository[SkillingNode]):
-    """One row per node of the three skills, keyed by its monster id, in the game's order."""
+    """One row per node of the four skills, keyed by its monster id, in the game's order."""
 
     sections = (FACTS,)
     category = "Worlds/1"

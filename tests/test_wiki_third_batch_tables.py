@@ -1,0 +1,47 @@
+"""Star Signs' constellations, Research's lenses, the character slots, Clamworks' per-level amounts and Spelunking's nodes, on build 1.22."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import (
+    clamworks,
+    mechanics,
+    research,
+    skilling,
+    star_signs,
+)
+from idleonwikibot.repos.version import Version
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    return result
+
+
+def test_constellations(extracted: Callable[[str], Version]) -> None:
+    stars = _page(star_signs.star_signs_data, extracted("1.22"))["constellations"]
+    assert len(stars) == 64
+    assert (stars[0]["name"], stars[0]["map"], stars[0]["points"]) == ("A1", "Blunder Hills", 3)
+
+
+def test_lenses_and_slots(extracted: Callable[[str], Version]) -> None:
+    assert [one["name"] for one in _page(research.research_data, extracted("1.22"))["lenses"]] == [
+        "Magnifying Glass", "Optical Monocle", "Kaleidoscope"]
+    slots = _page(mechanics.mechanics_data, extracted("1.22"))["slots"]
+    assert slots[:11] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
+
+
+def test_clamworks_upgrades_carry_their_amount_per_level(extracted: Callable[[str], Version]) -> None:
+    upgrades = _page(clamworks.clamworks_data, extracted("1.22"))["upgrades"]
+    assert all("perLevel" in one for one in upgrades)
+
+
+def test_cave_nodes_follow_the_same_harvest_rule(extracted: Callable[[str], Version]) -> None:
+    caves = _page(skilling.skilling_data, extracted("1.22"))["nodes"]["Spelunking"]
+    assert len(caves) == 6
+    # The Fearful Tunnel's defence is 100: every hit at ten times it, two pages a hit at 160 times.
+    assert (caves[0]["name"], caves[0]["everyHit"], caves[0]["twoItems"]) == ("Fearful Tunnel", 1000, 16000)

@@ -1,6 +1,7 @@
 """``Module:Skilling/data.json``: World 1 and 2's skilling tables.
 
-- **Nodes** (`SkillingNodeRepo`), per skill page (Mining, Choppin, Catching):
+- **Nodes** (`SkillingNodeRepo`), per skill page (Mining, Choppin, Catching,
+  Spelunking):
   each node's game name, the item it yields (the item with the node's own id),
   the least efficiency for a first chance, for every hit and for two, three and
   four items a hit, from the game's ``ChanceToHarvest`` and ``OreValue`` rules
@@ -28,7 +29,7 @@ from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 
 #: Each node skill's ``afkType``, by the page its table is on.
-PAGES = {"MINING": "Mining", "CHOPPIN": "Choppin", "CATCHING": "Catching"}
+PAGES = {"MINING": "Mining", "CHOPPIN": "Choppin", "CATCHING": "Catching", "SPELUNKING": "Spelunking"}
 
 
 def _nodes(source: Source) -> dict[str, list[dict[str, Any]]]:

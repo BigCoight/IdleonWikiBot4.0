@@ -7,7 +7,7 @@ from idleonwikibot.models.types import Count, Numeric
 
 
 class SkillingNode(Model):
-    """One node a Mining, Choppin or Catching character works, by its monster id.
+    """One node a Mining, Choppin, Catching or Spelunking character works, by its monster id.
 
     The game's ``ChanceToHarvest`` turns the skill's efficiency over the node's
     defence into the chance a hit yields, and ``<Skill>OreValue`` into how many
@@ -18,7 +18,7 @@ class SkillingNode(Model):
 
     #: The node's monster id, which is also the id of the item it yields.
     id: str
-    #: The game's ``afkType``: MINING, CHOPPIN or CATCHING.
+    #: The game's ``afkType``: MINING, CHOPPIN, CATCHING or SPELUNKING.
     skill: str
     name: str
     defence: Numeric

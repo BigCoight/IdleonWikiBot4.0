@@ -47,11 +47,39 @@ function p.promotions(frame)
         columns = { { id = 'level', head = 'Level' }, { id = 'effect', head = 'Effect' } }, rows = rows })
 end
 
+local function plainNumber(value)
+    return string.format('%.10g', value)
+end
+
+-- An upgrade's marks as its curve, in the per-level braces, filled as the
+-- Clamworks screen fills them. An upgrade's bonus is its amount per level times
+-- its level (the game's ClamBonuses; MULTI-SCALPING's also times your
+-- Multikill over 1,000). } is that bonus as a multiplier, 1 + bonus / 100;
+-- $ is, by upgrade: PEARL VALUE 1 + the bonus; CLAM COMRADES 2 + the level, at
+-- most 25; LUCKY DAY and FRUGALITY 100 x (1 - 1 / (1 + bonus / 100)); PURE
+-- PEARLS 50 + the bonus.
+local function clamFill(one)
+    local n = plainNumber(one.perLevel or 0)
+    local per = n .. ' × level'
+    if one.index == 3 then per = per .. ' × Multikill ÷ 1,000' end
+    local dollar = ({
+        [0] = '1 + ' .. n .. ' per level',
+        [1] = '2 + 1 per level, at most 25',
+        [2] = '100 × (1 − 1 ÷ (1 + ' .. per .. ' ÷ 100))',
+        [4] = '100 × (1 − 1 ÷ (1 + ' .. per .. ' ÷ 100))',
+        [5] = '50 + ' .. n .. ' per level',
+    })[one.index]
+    return {
+        ['}'] = "'''{1 + " .. per .. " ÷ 100}'''",
+        ['$'] = dollar and ("'''{" .. dollar .. "}'''") or nil,
+    }
+end
+
 function p.upgrades(frame)
     local rows = {}
     for _, one in ipairs(data.upgrades) do
         local name = T.name(one.name or '')
-        rows[#rows + 1] = { key = name, cells = { name = name, effect = T.text(one.text) } }
+        rows[#rows + 1] = { key = name, cells = { name = name, effect = T.text(one.text, clamFill(one)) } }
     end
     return T.draw(frame, { name = 'upgrades', notes = T.notes('Data:Clamworks Notes'), caption = frame.args.caption,
         columns = { { id = 'name', head = 'Upgrade' }, { id = 'effect', head = 'Effect' } }, rows = rows })
