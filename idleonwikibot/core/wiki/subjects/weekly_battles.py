@@ -33,9 +33,9 @@ from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickR
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 from idleonwikibot.repos.weeklyboss.weekly_trophies_repo import WeeklyTrophiesRepo
 
-
 #: The text the game gives a shop entry it has none for.
 FILLER = "filler"
+
 
 def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
