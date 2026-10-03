@@ -431,6 +431,14 @@ MINEHEAD_SCREEN_RULES = rules_fact(
 )
 
 
+FOUNTAIN_RULES = rules_fact(
+    "fountain_rules", "Holes2",
+    ("Fount_CurrencyKEEP", "FountainBar_ActiveSpdMulti", "Fount_RoyalMulti", "Fount_LuckyCoinValuePER",
+     "SpacesOwned", "MaxStackSize", "Fount_MarblePerFill"),
+    "what a Fountain upgrade's bonus gives, as its screen reads it",
+)
+
+
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
     GAMING_RULES,
@@ -462,5 +470,6 @@ TABLE_RULES: tuple[Fact, ...] = (
     COMPASS_BONUS_RULE,
     JELLY_OPERATION_RULES,
     MINEHEAD_SCREEN_RULES,
+    FOUNTAIN_RULES,
 )
 

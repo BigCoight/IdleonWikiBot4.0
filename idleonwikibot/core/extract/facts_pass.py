@@ -57,6 +57,7 @@ from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.farming_rules import FARMING_RULES
 from idleonwikibot.core.extract.flag_board import FLAG_BOARD
 from idleonwikibot.core.extract.forge_card_drop import FORGE_CARD_DROP
+from idleonwikibot.core.extract.fountain_fills import FOUNTAIN_FILLS
 from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.core.extract.gaming_layout import GAMING_LAYOUT
@@ -182,6 +183,7 @@ FACTS: tuple[Fact, ...] = (
     JELLY_UPGRADE_FILLS,
     MINEHEAD_UPGRADE_FILLS,
     LEGEND_TALENT_FILLS,
+    FOUNTAIN_FILLS,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,

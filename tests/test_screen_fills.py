@@ -172,3 +172,15 @@ def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
     multiplier = 'y.replace(""+k._customBlock_NotateNumber(m._customBlock_Minehead("BluecrownMulti",0,0),"MultiplierInfo"),"#","")+"x"'
     assert number_and_unit(multiplier) == ('m._customBlock_Minehead("BluecrownMulti",0,0)', "x")
     assert level_list('"0 10 20".split(" ")[0|m._customBlock_Minehead("UpgradeQTY",17,0)]+"%"') == (["0", "10", "20"], "%", 17)
+
+
+def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import FountainUpgradeFillRepo
+
+    fills = {(one.water, one.index): one.curve for one in Source.for_version(extracted("1.22")).repo(FountainUpgradeFillRepo).as_list}
+    # Currency kept at capacity: 10 + 50 x bonus / (100 + bonus), a decay over a base.
+    assert fills[(0, 8)] is not None and fills[(0, 8)].kind == "decay" and fills[(0, 8)].base == 10
+    # 1 + min(4, 4 x bonus) + bonus / 100 jumps when the first level is bought.
+    assert fills[(0, 12)] == LevelCurve(kind="add", base=5, per=0.1)
+    # min(16, 1 + bonus) is capped past the levels it is run at: no curve.
+    assert fills[(0, 10)] is None

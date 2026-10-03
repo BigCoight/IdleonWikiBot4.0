@@ -16,6 +16,7 @@
 --               the resource each layer takes, in two column pairs.
 
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 local data = mw.loadJsonData('Module:Caverns/data.json')
 local Numbers = require('Module:NumberFormater')
 local p = {}
@@ -322,7 +323,10 @@ end
 -- `value`, where given, stands for `{` (and `1 + value/100` for `}`); every
 -- other mark is a number the game fills from a save, and is shown as X.
 -- `drop` removes the marks instead, where the article writes the bonus bare.
-local function said(text, value, drop)
+-- `fill`, where given, is what each mark is written as (a mark it does not
+-- name is still X). A phrase that only reports the player's total ("Total
+-- bonus: $x") is left out wherever it sits.
+local function said(text, value, drop, fill)
     local raw = tostring(text or '')
     for glyph, meant in pairs(GLYPHS) do raw = raw:gsub(glyph, meant) end
     local kept = {}
@@ -332,9 +336,20 @@ local function said(text, value, drop)
         end
     end
     local out = table.concat(kept, '<br>')
+    out = out:gsub('%s*Total [Bb]onus:%s*[{}%$#%^~][x%%]?', '')
+    -- Sentences that report the player's own counts: "You have mined # so far!",
+    -- "I see you currently have $ different strings ... worth } more!", and the
+    -- per-class tally "Beginner:!, Warrior:#, Archer:$, Mage:%".
+    out = out:gsub('%s*You have [^.!<]-[%$#%^~][^.!<]-[.!]', '')
+    out = out:gsub('%s*I see you currently have [^!<]-!', '')
+    out = out:gsub('%s*Beginner:[^<]-Mage:%%', '')
     out = out:gsub('{~}', 'MinDmg-MaxDmg')
     out = out:gsub('|', ' ')
-    if drop then
+    if fill then
+        -- One pass, so a filled mark's own braces are never read as marks.
+        out = out:gsub('[{}%$%^~#]', function(mark) return fill[mark] or 'X' end)
+        return (out:gsub('%s+', ' '):gsub('^ ', ''))
+    elseif drop then
         out = out:gsub('{', ''):gsub('}%%', '%%'):gsub('}x', 'x'):gsub('}', 'x')
     elseif value ~= nil then
         out = out:gsub('{', written(value)):gsub('}', written(1 + value / 100))
@@ -343,20 +358,16 @@ local function said(text, value, drop)
     return (out:gsub('%s+', ' '):gsub('^ ', ''))
 end
 
--- A per-level bonus as the Caverns pages write it: `{` is `(v per lvl)`, and
--- `}` (a multiplier) is `(1 + v/100 per lvl)`.
-local function perLevel(text, value, compounds)
-    local out = said(text, nil, true)
-    if value == nil then return out end
-    local each = compounds and ('(x' .. written(compounds) .. ' per lvl)')
-        or ('(' .. written(value) .. ' per lvl)')
-    local raw = tostring(text or '')
-    if raw:find('{', 1, true) then
-        out = said(raw:gsub('{', '\1'), nil, true):gsub('\1', each)
-    elseif raw:find('}', 1, true) then
-        out = said(raw:gsub('}', '\1'), nil, true):gsub('\1', '(1 + ' .. written(value / 100) .. ' per lvl)')
-    end
-    return out
+-- A per-level bonus, written through Module:PerLevel: `{` is the bonus, `}` one
+-- plus it in hundredths (the game's x follows), a bonus that compounds
+-- (`compounds` times a level) is that number to the level's power, and `$`
+-- is `dollar`, a curve of the level, where the data gives one.
+local function perLevel(text, value, compounds, dollar)
+    if value == nil then return said(text, nil, true) end
+    local curve = compounds and { kind = 'power', per = compounds } or { kind = 'add', per = value }
+    local fill = { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') }
+    if dollar then fill['$'] = PerLevel.text(dollar) end
+    return said(text, nil, false, fill)
 end
 
 -- The wiki's own columns: extra=<Column>@<place>,... and <Column>:<k>= per row.
@@ -483,7 +494,7 @@ function p.majiks(frame)
             noteAt = 2,
         }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Max Level' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption or 'Hole Majik', { 'Name', 'Bonus', 'Max Level' }, rows)
 end
 
 function p.fountain(frame)
@@ -495,7 +506,7 @@ function p.fountain(frame)
         rows[#rows + 1] = {
             picture('HoleFountainUpg' .. number .. '_' .. one.index),
             one.name, resource(one.currency), figure(one.baseCost), figure(one.costScaling),
-            perLevel(one.description, one.perLevel),
+            perLevel(one.description, one.perLevel, nil, one.dollarCurve),
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption,
@@ -513,7 +524,7 @@ function p.cove(frame)
             local cost = written(one.costBase) .. '<sup>LV</sup> + LV'
             if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
             rows[#rows + 1] = {
-                one.name, perLevel(one.description, one.perLevel),
+                one.name, perLevel(one.description, one.perLevel, nil, one.dollarCurve),
                 currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]', cost,
             }
         end
@@ -531,7 +542,7 @@ function p.measurements(frame)
             STATS[one.statIndex] or titled(one.stat), resource(one.currency),
         }
     end
-    return drawn(frame, classOf(frame), frame.args.caption,
+    return drawn(frame, classOf(frame), frame.args.caption or 'Measurements',
         { 'Level', 'Image', 'Bonus', 'Multi Stat', 'Cost' }, rows)
 end
 

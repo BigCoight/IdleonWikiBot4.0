@@ -97,11 +97,12 @@ def fit_level_curve(value_at: Callable[[int], float], most: int | None = None) -
 
     ``value_at`` runs the game's expression at a level; whatever it raises is
     the caller's to handle (a term the caller did not bind). ``most`` limits
-    the run to an upgrade's own levels.
+    the run to an upgrade's own levels. A value that jumps when the first level
+    is bought is fitted from level 1.
     """
     values = {level: float(value_at(level)) for level in levels_for(most)}
     found = _fit(values)
-    if found is None and most is not None and len(values) > 3:
+    if found is None and len(values) > 3:
         # A jump at the first level bought: the curve of the bought levels.
         found = _fit({level: value for level, value in values.items() if level > 0}, from_one=True)
     return found
@@ -135,7 +136,7 @@ def _fit(values: dict[int, float], from_one: bool = False) -> LevelCurve | None:
     decay = _decay(values)
     if decay is not None and _fits(decay, values):
         return decay
-    if values[1] > 0 and 1 < top and base == 1:
+    if values[1] > 0 and top > 1 and base == 1:
         power = LevelCurve(kind="power", per=_snap(values[1], figures=6))
         if _fits(power, values):
             return power

@@ -1,0 +1,71 @@
+"""What each Fountain upgrade's ``$`` is, run from the screen's own expressions."""
+
+from __future__ import annotations
+
+from functools import partial
+from typing import Any
+
+from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.models.common.level_curve import fit_level_curve
+from idleonwikibot.models.world5.hole.fountain_upgrade_fill import FountainUpgradeFill
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.code_rules import game_rules
+from idleonwikibot.repos.screen_fill import FORMATTING, number_part
+from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
+
+FILLS, RULES = "fountain_fills", "fountain_rules"
+
+
+class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
+    """One row per Fountain upgrade the screen fills ``$`` for, keyed ``water:index``.
+
+    The screen's numbers read ``Holes2("Fountain_BonTOT", water, index)``, an
+    upgrade's total bonus; run here as the upgrade's own share, its bonus per
+    level times its level, every other upgrade at none. What other systems add
+    (``Holes(...)``: the Bolaia studies, the majiks, the bucket upgrades) is
+    held at none, as every table leaves out what a save supplies. Each fill is
+    fitted (:func:`models.common.level_curve.fit_level_curve`); one that reads
+    anything else, or lies on no curve, holds none.
+    """
+
+    sections = (FACTS,)
+    category = "Worlds/5/Hole"
+
+    upgrades: FountainUpgradeRepo
+
+    def build(self) -> None:
+        fills = code_fact(self, FILLS)
+        rules = game_rules(self, RULES)
+        if fills is None or rules is None:
+            return
+        per = {(int(one.group), int(one.index)): float(one.bonus_per_level) for one in self.upgrades.as_list}
+        for key, expression in fills["dollar"].items():
+            water, index = (int(one) for one in key.split(":"))
+            try:
+                found = fit_level_curve(partial(_run, number_part(expression), rules, per, (water, index)))
+            except (RuleRefused, ArithmeticError):
+                found = None
+            self.add(key, FountainUpgradeFill(water=water, index=index, curve=found))
+
+
+def _run(expression: str, rules: Any, per: dict[tuple[int, int], float], target: tuple[int, int], level: int) -> float:
+    """``expression`` with upgrade ``target`` at ``level`` and every other at 0.
+
+    Raises:
+        RuleRefused: The expression reads the fountain's state, or returns no number.
+    """
+    bindings: dict[str, Any] = {**FORMATTING, "Holes(...)": lambda *_: 0}
+
+    def holes2(name: Any, t: Any = 0, i: Any = 0, *_: Any) -> Any:
+        if name == "Fountain_BonTOT":
+            return per.get(target, 0) * level if (int(t), int(i)) == target else 0
+        if name not in rules:
+            raise RuleRefused(f"Holes2({name!r}) reads the fountain's state")
+        return rules[name].run(t, i, bindings=bindings)
+
+    bindings["Holes2(...)"] = holes2
+    value = run_rule(expression, bindings=bindings)
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise RuleRefused(f"the fill is {value!r}, not a number")
+    return float(value)
