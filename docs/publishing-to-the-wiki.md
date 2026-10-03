@@ -340,6 +340,7 @@ sends nothing.
 | `Module:Obols/data.json` | none: drawn from the JSON |
 | `Module:Orion/data.json` | none: drawn from the JSON |
 | `Module:Poppy/data.json` | none: drawn from the JSON |
+| `Module:PortalRequirements/data.json` | none: drawn from the JSON |
 | `Module:PostOffice/data.json` | none: drawn from the JSON |
 | `Module:Quest/data.json` | `QuestData` |
 | `Module:RandomEvents/data.json` | none: drawn from the JSON |

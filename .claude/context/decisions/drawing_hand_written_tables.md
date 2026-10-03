@@ -259,3 +259,14 @@ answers:
   the 150 px ring, each from the game's numbers.
 - **The background repeats the game's two parallax layers** (`LabBGa0`, then
   `LabBGa1` over it) across the board's width, one picture.
+
+## Portal Requirements
+
+`MapExitRepo` (code fact `scene_portals`) gives every exit's destination and
+its portal's kills. The maintainer's answers:
+
+- **The way back is dropped**: an exit to a map whose own portal into this one
+  is gated is the way the player came, and is left out; open side exits stay,
+  shown as 0.
+- **Every target an area holds is listed**, read from the game rather than one
+  AFK target per map.

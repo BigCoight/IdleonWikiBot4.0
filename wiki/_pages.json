@@ -272,6 +272,10 @@
   "title": "Data:Random Events Notes"
  },
  {
+  "file": "Data_Portal_Requirements_Notes.wiki",
+  "title": "Data:Portal Requirements Notes"
+ },
+ {
   "file": "Data_Tome_notes.wiki",
   "title": "Data:Tome notes"
  },
@@ -606,6 +610,10 @@
  {
   "file": "Module_Obols.lua",
   "title": "Module:Obols"
+ },
+ {
+  "file": "Module_PortalRequirements.lua",
+  "title": "Module:PortalRequirements"
  },
  {
   "file": "Module_UpgradeVault.lua",

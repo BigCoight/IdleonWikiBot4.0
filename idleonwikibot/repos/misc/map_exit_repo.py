@@ -36,8 +36,11 @@ def _portal(exit_at: int, place: list[Any], portals: list[list[Any]], exits: int
 class MapExitRepo(Repository[MapExit]):
     """One row per exit of every map whose scene lists its exits, keyed ``map:exit``.
 
-    A requirement no exit's portal carries (its portal is made where the scene
-    works out at run time) is reported, not guessed onto an exit.
+    **A map's one requirement no portal carries goes to its one exit with no
+    portal**: the scene lists the exit and the map lists the requirement, and
+    the portal between them is made somewhere the scene's code does not show
+    (Jungle Perimeter's way into The Base of the Bark). Where more than one of
+    either is left, the requirements are reported, not guessed onto an exit.
     """
 
     sections = (FACTS,)
@@ -59,6 +62,7 @@ class MapExitRepo(Repository[MapExit]):
             exits, portals = scene["exits"], scene["portals"]
             requirements = list(one.portal_requirements)
             placed: set[int] = set()
+            rows: list[dict[str, Any]] = []
             for at, transition in enumerate(one.transitions):
                 place = exits[at] if at < len(exits) else []
                 portal = _portal(at, place, portals, len(exits))
@@ -70,10 +74,21 @@ class MapExitRepo(Repository[MapExit]):
                         placed.add(portal_id)
                     else:
                         self.version.problem(f"{one.name}: exit {at}'s portal {portal_id} has no requirement listed")
-                self.add(f"{int(one.id)}:{at}", MapExit(
-                    map=int(one.id), exit=at, to_map=map_of.get(str(transition.scene)), to_scene=str(transition.scene),
-                    x=place[0] if place else None, y=place[1] if len(place) > 1 else None,
-                    portal_id=None if portal_id == NO_REQUIREMENT else portal_id, requirement=need))
+                rows.append({
+                    "map": int(one.id), "exit": at, "to_map": map_of.get(str(transition.scene)),
+                    "to_scene": str(transition.scene), "x": place[0] if place else None,
+                    "y": place[1] if len(place) > 1 else None,
+                    "portal_id": None if portal_id == NO_REQUIREMENT else portal_id, "requirement": need,
+                    "portalless": portal is None,
+                })
+            left = [at for at, need in enumerate(requirements) if need and at not in placed]
+            bare = [row for row in rows if row["portalless"]]
+            if len(left) == 1 and len(bare) == 1:
+                bare[0]["portal_id"], bare[0]["requirement"] = left[0], requirements[left[0]]
+                placed.add(left[0])
+            for row in rows:
+                row.pop("portalless")
+                self.add(f"{row['map']}:{row['exit']}", MapExit(**row))
             for portal_id, need in enumerate(requirements):
                 if need and portal_id not in placed:
                     self.version.problem(f"{one.name}: requirement {portal_id} ({need:g} kills) is on no exit's portal")
