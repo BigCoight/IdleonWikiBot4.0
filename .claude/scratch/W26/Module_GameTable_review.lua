@@ -7,9 +7,10 @@
 -- gt_module and gt_fn name the subject module and its function; every other
 -- argument is the subject's own, passed both as the function's arguments and
 -- as its caller's (a subject reading frame:getParent().args finds them too).
--- Each table the function draws is cut to its first card, with any group
--- heading before it; a board (p.cards) is drawn whole. Notes on the rows cut
--- away are not reported as stray.
+-- The first table the function draws is cut to its first card, with any
+-- group heading before it, and any further tables are left out; a board
+-- (p.cards) is drawn whole. Section headings the function writes (a period
+-- per table) are dropped. Notes on the rows cut away are not reported as stray.
 --
 -- DRAFT draws through Module:GameTable/sandbox, and a subject listed in
 -- DRAFT_SUBJECTS through its /sandbox copy: changes shown on the sheet before
@@ -18,15 +19,17 @@
 local p = {}
 
 local DRAFT = true
-local DRAFT_SUBJECTS = { Anvil = true, Dungeon = true, Events = true }
+local DRAFT_SUBJECTS = { Anvil = true, Colosseum = true, Dungeon = true, Events = true, Laboratory = true, Skilling = true }
 
 local CONTROL = { gt_module = true, gt_fn = true }
 
+-- The first card, with the group headings before it; at most two rows where
+-- a table writes its rows raw (a row opening with its own heading cell).
 local function firstCard(rows)
     local out = {}
     for _, row in ipairs(rows or {}) do
         out[#out + 1] = row
-        if not row.raw then break end
+        if not row.raw or #out == 2 then break end
     end
     return out
 end
@@ -38,8 +41,10 @@ function p.card(frame)
         return '<strong class="error">Module:GameTable/review: gt_module and gt_fn are needed</strong>'
     end
     local T = require(DRAFT and 'Module:GameTable/sandbox' or 'Module:GameTable')
-    local draw = T.draw
+    local draw, drawn = T.draw, false
     T.draw = function(f, spec)
+        if drawn then return '' end
+        drawn = true
         spec.rows = firstCard(spec.rows)
         if spec.notes then
             local reader = spec.notes
@@ -63,7 +68,14 @@ function p.card(frame)
         return '<strong class="error">Module:GameTable/review: ' .. mw.text.nowiki(name .. '.' .. fn .. ': ' ..
             tostring(out)) .. '</strong>'
     end
-    return out
+    -- A heading line the subject writes: dropped, so the sheet's own headings
+    -- stay the only ones.
+    local kept = {}
+    for line in mw.text.gsplit(tostring(out), '\n', true) do
+        if not line:match('^=+.-=+%s*$') then kept[#kept + 1] = line end
+    end
+    out = table.concat(kept, '\n')
+    return mw.text.trim(out)
 end
 
 return p

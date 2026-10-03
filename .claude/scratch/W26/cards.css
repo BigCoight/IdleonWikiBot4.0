@@ -17,7 +17,7 @@
 	border: 1px solid var(--accent-1);
 	border-radius: 3px;
 	background-color: var(--base-2);
-	box-shadow: var(--box-shadow);
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 	text-align: center;
 	overflow-wrap: break-word;
 	word-break: normal;
@@ -45,7 +45,7 @@
 	border: 1px solid var(--accent-1);
 	border-radius: 3px;
 	background-color: var(--base-2);
-	box-shadow: var(--box-shadow);
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 	overflow-wrap: break-word;
 	break-inside: avoid;
 }
@@ -198,7 +198,7 @@
 	border: 1px solid var(--accent-1);
 	border-radius: 3px;
 	background-color: var(--base-2);
-	box-shadow: var(--box-shadow);
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 }
 
 .gt-item:hover {
@@ -305,6 +305,16 @@
 	line-height: 1.4;
 }
 
+/* A long value (a list of costs) wraps inside its chip, never past the card. */
+.gt-chip {
+	flex-wrap: wrap;
+	max-width: 100%;
+}
+
+.gt-chip .gt-value {
+	flex-wrap: wrap;
+}
+
 /* A label holding a picture ([[File:Smithing.png]]LV) stays on one line. */
 .gt-chip .gt-label {
 	display: inline-flex;
@@ -330,6 +340,15 @@
 }
 
 @media screen and (max-width: 850px) {
+	/* A table's caption wraps and stays in view while the table scrolls, so
+	   its [Collapse] is on the screen. */
+	.gt-scroll > table.gt-table > caption {
+		position: sticky;
+		left: 0;
+		max-width: calc(100vw - 32px);
+		white-space: normal;
+	}
+
 	/* Form numbers, narrow: each row a card, each cell a label and value
 	   line; the heading row is hidden. */
 	.gt-ncards,
@@ -369,7 +388,7 @@
 		border: 1px solid var(--accent-1);
 		border-radius: 3px;
 		background-color: var(--base-2);
-		box-shadow: var(--box-shadow);
+		box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 	}
 
 	.gt-ncards td,

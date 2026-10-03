@@ -43,7 +43,8 @@ def rev(title):
 
 def scan(page_html: str) -> list[str]:
     found = re.findall(r'class="[^"]*(?:\berror\b|scribunto-error)[^"]*"[^>]*>(.{0,160})', page_html)
-    visible = re.sub(r"<style\b.*?</style>", "", page_html, flags=re.S)
+    # The sheet prints each sample's arguments in a <code> caption; those are not a render.
+    visible = re.sub(r"<style\b.*?</style>|<code>.*?</code>", "", page_html, flags=re.S)
     found += [f"leak: {m}" for m in re.findall(r".{0,40}(?:\{\{|\|\*\}\}|&lt;BAD NUMBER|1 in INF).{0,40}", re.sub(r"<[^>]+>", "", visible))]
     return found
 
@@ -51,6 +52,9 @@ def scan(page_html: str) -> list[str]:
 for title, local, _, base in PAGES:
     new = (HERE / local).read_text(encoding="utf-8")
     now = rev(title)
+    if now is not None and (w.read(title) or "").rstrip() == new.rstrip():
+        print(f"SAME {title}: already written")
+        continue
     if base is None:
         if now is not None:
             raise SystemExit(f"{title} exists; nothing written")
@@ -74,6 +78,8 @@ if me.split("@")[0] != "BigCoight":
     raise SystemExit(f"logged in as {me}, not the sandbox's account; nothing written")
 for title, local, model, base in PAGES:
     now = rev(title)
+    if now is not None and (w.read(title) or "").rstrip() == (HERE / local).read_text(encoding="utf-8").rstrip():
+        continue
     if (base is None and now is not None) or (base is not None and now["revid"] != base):
         raise SystemExit(f"{title} moved; stopped before it")
     w.edit(title, (HERE / local).read_text(encoding="utf-8"), SUMMARY, content_model=model)

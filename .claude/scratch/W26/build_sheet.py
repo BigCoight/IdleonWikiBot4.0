@@ -45,6 +45,9 @@ RECIPES = {"Anvil|tab", "Dungeon|summonItems", "Events|box", "Events|prizes"}
 # Tables drawn inside a tabber: the console returns the tabber's strip marker,
 # so their form is the one a live render shows.
 TABBED = {"Arcade|buckets": "numbers", "Bosses|drops": "numbers", "Breeding|mobs": "numbers", "Farming|crops": "numbers"}
+# Tables drawn through a template's own invoke, which loads the live stylesheet
+# and would override the draft on the whole sheet.
+LIVE_ONLY = {"Bosses|drops"}
 KINDS = [
     ("recipe", "Recipe cards", "Cards listing what an item costs: quantity before the item, the source last."),
     ("upgrade", "Upgrade cards", "Tables with a text column: a grid of cards at every width."),
@@ -133,6 +136,9 @@ def main() -> None:
         if got.get("type") != "normal" or "Module:GameTable/review:" in drawn or kind is None:
             skipped[pair] = (got.get("message") or re.sub(r"<[^>]+>", "", drawn))[:160]
             print("skip", pair, skipped[pair][:80], flush=True)
+            continue
+        if pair in LIVE_ONLY:
+            skipped[pair] = "loads the live stylesheet through its own invoke; joins after publishing"
             continue
         grouped["recipe" if pair in RECIPES else kind].append((pair, page, args))
         print(kind, pair, flush=True)

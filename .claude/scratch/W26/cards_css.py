@@ -12,11 +12,13 @@ HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
 
 # The Main Page's frame (MediaWiki:Timeless.css, .mainpage-container), through
-# the skin's variables so a card follows the light and dark themes.
+# the skin's variables so a card follows the light and dark themes. The shadow
+# is the skin's --box-shadow written out: TemplateStyles refuses var() in
+# box-shadow, and the skin's value is the same in both themes.
 FRAME = """	border: 1px solid var(--accent-1);
 	border-radius: 3px;
 	background-color: var(--base-2);
-	box-shadow: var(--box-shadow);"""
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);"""
 
 CHANGES = [
     # Board cards and key lines take the frame; a card's own style (its colour)
@@ -225,6 +227,16 @@ CHANGES = [
 	line-height: 1.4;
 }
 
+/* A long value (a list of costs) wraps inside its chip, never past the card. */
+.gt-chip {
+	flex-wrap: wrap;
+	max-width: 100%;
+}
+
+.gt-chip .gt-value {
+	flex-wrap: wrap;
+}
+
 /* A label holding a picture ([[File:Smithing.png]]LV) stays on one line. */
 .gt-chip .gt-label {
 	display: inline-flex;
@@ -279,6 +291,15 @@ CHANGES = [
 
 	/* Form numbers""",
         """@media screen and (max-width: 850px) {
+	/* A table's caption wraps and stays in view while the table scrolls, so
+	   its [Collapse] is on the screen. */
+	.gt-scroll > table.gt-table > caption {
+		position: sticky;
+		left: 0;
+		max-width: calc(100vw - 32px);
+		white-space: normal;
+	}
+
 	/* Form numbers""",
     ),
     (

@@ -45,6 +45,38 @@ CHANGES = {
             "cells = { item = T.amount(part.count) .. 'x {{ItemDisplay|' .. part.item .. '}}' } }",
         ),
     ],
+    "Colosseum": [
+        (
+            "    return shown .. ' x ' .. T.amount(count)",
+            "    return T.amount(count) .. 'x ' .. shown",
+        ),
+        (
+            "enemy1 = '[[File:' .. one.name .. '_Colosseum.png]] x ' .. T.amount(total) } }",
+            "enemy1 = T.amount(total) .. 'x [[File:' .. one.name .. '_Colosseum.png]]' } }",
+        ),
+    ],
+    "Laboratory": [
+        (
+            """    return '{{ItemDisplay|' .. one.item .. '}} x' .. T.amount(one.itemAmount) ..
+        '<br>' .. meal(one.meal) .. ' x' .. T.amount(one.mealAmount) ..
+        '<br>' .. spice(one.spice, one.spiceTerritory) .. ' x' .. T.amount(one.spiceAmount)""",
+            """    return T.amount(one.itemAmount) .. 'x {{ItemDisplay|' .. one.item .. '}}' ..
+        '<br>' .. T.amount(one.mealAmount) .. 'x ' .. meal(one.meal) ..
+        '<br>' .. T.amount(one.spiceAmount) .. 'x ' .. spice(one.spice, one.spiceTerritory)""",
+        ),
+        # The picture is drawn by {{Icons}}, which measures as text: the card's
+        # name is the jewel's name, not its picture.
+        (
+            """        columns = { { id = 'picture', head = 'Image' }, { id = 'name', head = "style='width: 20%;' |Name" },""",
+            """        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 20%;' |Name" },""",
+        ),
+    ],
+    "Skilling": [
+        (
+            "ore = '{{ItemDisplay|' .. one.ore .. '}} x' .. T.amount(one.ores),",
+            "ore = T.amount(one.ores) .. 'x {{ItemDisplay|' .. one.ore .. '}}',",
+        ),
+    ],
 }
 
 

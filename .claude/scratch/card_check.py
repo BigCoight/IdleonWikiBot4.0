@@ -10,6 +10,8 @@ pages named with --page) with action=parse, and reports, per card:
   empty        an empty line or field: an empty paragraph, two line breaks in a
                row, a chip with no value or only a dash
   wide         a table of three columns or fewer drawn at full width
+  nameless     an upgrade card whose name is a picture alone, while a field
+               holds the row's name (set the picture column's role = 'image')
 
 Cards are W19's forms (Template:GameTable/styles.css): upgrade cards
 (.gt-item), number cards (rows of .gt-ncards), board cards (.gt-card) and a
@@ -36,8 +38,13 @@ from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 REQUIRE = re.compile(r"require\(\s*['\"]Module:GameTable['\"]\s*\)")
 QUANTITY = re.compile(
-    r"</a>(?:\s|&nbsp;|&#160;)*(?:<span[^>]*>)?\s*\d[\d.,]*(?:\s?(?:K|M|B|T|Q|QQ))?\s*(?:</span>)?\s*x?\s*"
-    r"(?:<br\s*/?>|</p>|</div>|</td>|$)"
+    # an item's link, then its quantity: "Crimson String 1", "Strung Jewels x5",
+    # "Egg x 2 K", "Dead DNA: 4.64 K", "Cosmic Balls 15x"
+    # A field's label then its value (a chip, a number card's line) is not one.
+    r"</a>(?:</span>)*:?(?:\s|&nbsp;|&#160;)*[x×]?(?:\s|&nbsp;|&#160;)*"
+    r"(?:<span(?![^>]*gt-(?:cell-)?value)[^>]*>)?\s*\d[\d.,]*"
+    r"(?:\s?(?:K|M|B|T|Q|QQ))?\s*(?:</span>)?\s*x?\s*"
+    r"(?:<br\s*/?>|</p>|</div>|</td>|</span>|,|<span typeof|<a\b|$)"
 )
 PLACEHOLDER = re.compile(r"\{\{|\}\}|\[\[|\]\]|\|\*\}\}|<BAD NUMBER>|&lt;BAD NUMBER&gt;|1 in INF")
 ERROR = re.compile(r'class="[^"]*(?:\berror\b|scribunto-error)')
@@ -73,7 +80,10 @@ def name_of(card: str) -> str:
 def check_card(card: str) -> list[tuple[str, str]]:
     found = []
     body = re.sub(r"<style\b.*?</style>", "", card, flags=re.S)
-    hit = QUANTITY.search(body)
+    # Only a link with a name counts: a picture alone (a coin) then its amount
+    # is how the game writes a price.
+    hit = next((one for one in QUANTITY.finditer(body)
+                if text(body[body.rfind("<a ", 0, one.start()):one.start()])), None)
     if hit:
         line = re.split(r"<br\s*/?>|<p>|<td\b[^>]*>", body[:hit.start()])[-1] + hit.group(0)
         found.append(("quantity", text(line)[-60:]))
@@ -83,6 +93,9 @@ def check_card(card: str) -> list[tuple[str, str]]:
         found.append(("placeholder", visible[max(0, hit.start() - 30):hit.end() + 30] if hit else "error"))
     if EMPTY.search(body):
         found.append(("empty", "empty line"))
+    head = re.search(r'class="gt-name">(.*?)</span>\s*</div>', body, re.S)
+    if head and not text(head.group(1)) and re.search(r'class="gt-label">[^<]*Name', body):
+        found.append(("nameless", "the name is a chip; the card's name is a picture"))
     for value in CHIP.findall(body):
         # A chip may hold a picture alone (a currency's icon); that is a value.
         if text(value) in ("", "—", "-") and "<img" not in value:
@@ -156,7 +169,7 @@ def main() -> int:
         for caption in wide_tables(page):
             found["wide"].append((title, "table", caption))
     print("cards:", dict(counted))
-    for kind in ("quantity", "placeholder", "empty", "wide"):
+    for kind in ("quantity", "placeholder", "empty", "wide", "nameless"):
         hits = found.get(kind, [])
         print(f"\n{kind}: {len(hits)}")
         by_page = collections.Counter(page for page, _, _ in hits)
