@@ -72,6 +72,18 @@ local function group(out, header, rows)
         table.concat(kept) .. '</group>'
 end
 
+--- Rows side by side, every one drawn; a blank value shows as `-`. A fishing
+-- toolkit's depths and bonuses, laid out as the box it replaces laid them.
+local function side_by_side(name, pairs_list)
+    local out = { '<group name="' .. name .. '" layout="horizontal">' }
+    for _, one in ipairs(pairs_list) do
+        out[#out + 1] = '<data><label>' .. one[1] .. '</label><default>' ..
+            (blank(one[2]) and '-' or one[2]) .. '</default></data>'
+    end
+    out[#out + 1] = '</group>'
+    return table.concat(out)
+end
+
 --- The rows of one group, built into a list this can hand to `group`.
 local function rows_of(pairs_list)
     local out = {}
@@ -288,15 +300,18 @@ function p.render(frame)
             { 'Material', material },
         }))
     elseif toolkit then
-        group(out, 'Fishing', rows_of({
-            { '[[File:Fishing Depth G.png|link=]]', toolkit.Depth1 },
-            { '[[File:Fishing Depth Y.png|link=]]', toolkit.Depth2 },
-            { '[[File:Fishing Depth R.png|link=]]', toolkit.Depth3 },
-            { '[[File:Fishing Depth P.png|link=]]', toolkit.Depth4 },
-            { 'Fish Exp', toolkit.FishingExp },
-            { 'Fish Speed', toolkit.FishingSpeed },
-            { 'Fish POW', toolkit.FishingPower },
-        }))
+        out[#out + 1] = '<header>Fishing Stats</header>' ..
+            side_by_side('FishDepth', {
+                { '[[File:Fishing Depth G.png|class=FishDepth|link=]]', toolkit.Depth1 },
+                { '[[File:Fishing Depth Y.png|class=FishDepth|link=]]', toolkit.Depth2 },
+                { '[[File:Fishing Depth R.png|class=FishDepth|link=]]', toolkit.Depth3 },
+                { '[[File:Fishing Depth P.png|class=FishDepth|link=]]', toolkit.Depth4 },
+            }) ..
+            side_by_side('FishBonus', {
+                { 'Fish Exp', toolkit.FishingExp },
+                { 'Fish Speed', toolkit.FishingSpeed },
+                { 'Fish POW', toolkit.FishingPower },
+            })
     else
         group(out, 'Requirements', rows_of({
             { 'Class', one.ItemClass },
@@ -372,11 +387,14 @@ function p.render(frame)
     -- replaces ordered them.
     local last = {}
     for _, one in ipairs(extra) do last[#last + 1] = one end
+    -- A card cannot be sold: its infobox has no Sell Price row.
+    local first = { 'Sell Price', card and '' or price }
+    local second = { 'Type', blank(kind) and '' or kind_link(frame, kind) }
+    -- A fishing toolkit's Type leads its Sell Price, as the toolkit box had it.
+    if toolkit then first, second = second, first end
     for _, one in ipairs({
-        -- A card cannot be sold: its infobox has no Sell Price row.
-        { 'Sell Price', card and '' or price },
-        { 'Type', blank(kind) and ''
-            or kind_link(frame, kind) },
+        first,
+        second,
         -- `Rarity` is the word already -- Bronze, Granite, Molten -- not a
         -- number standing for one.
         { 'Rarity', one.Rarity },
@@ -384,7 +402,7 @@ function p.render(frame)
         { 'Family', one.Family },
         { 'Source', Sources.summary(internal, name) },
     }) do last[#last + 1] = one end
-    group(out, card and 'Other Details' or 'Other', rows_of(last))
+    group(out, (card or toolkit) and 'Other Details' or 'Other', rows_of(last))
     for _, one_part in ipairs(depicted) do out[#out + 1] = one_part end
 
     -- WikiSEO sets the page's image and summary; PageImages uses that image as
