@@ -27,7 +27,10 @@ local function dollar(one)
     if one.dollarCurve then return PerLevel.text(one.dollarCurve) .. (one.dollarUnit or '') end
     if one.dollarWords then
         local words, unit = one.dollarWords, one.dollarUnit or ''
-        return words[2] .. unit .. ' → ' .. words[#words] .. unit
+        -- Counted as walked: # on a mw.loadJsonData table is 0.
+        local last
+        for _, word in ipairs(words) do last = word end
+        return words[2] .. unit .. ' → ' .. last .. unit
     end
     return nil
 end

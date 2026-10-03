@@ -18,8 +18,10 @@ local p = {}
 -- spans, from the smallest stack to the largest ("by 17.2% → 34.2%").
 local function effect(one)
     local unit = one.percent and '%' or ''
-    local bonuses = one.bonuses
-    local range = T.amount(bonuses[1]) .. unit .. ' → ' .. T.amount(bonuses[#bonuses])
+    -- Counted as walked: # on a mw.loadJsonData table is 0.
+    local first, last
+    for _, bonus in ipairs(one.bonuses) do first, last = first or bonus, bonus end
+    local range = T.amount(first) .. unit .. ' → ' .. T.amount(last)
     return (tostring(one.effect):gsub('%[', function() return range end, 1))
 end
 
