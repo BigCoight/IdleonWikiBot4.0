@@ -86,3 +86,15 @@ def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert [one["opensAt"] for one in bonuses[:3]] == [6, 11, 16]
     assert bonuses[2]["name"] == "Skill Mastery" and bonuses[2]["description"] is None
     assert bonuses[0]["description"].startswith("The trapper drone in World 3")
+
+
+def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Version]) -> None:
+    page = _page(laboratory.laboratory_data, extracted("1.22"))
+    assert page["nodeForJewels"] == "Spelunker Obol"
+    jewels = {one["name"]: one for one in page["jewels"]}
+    # Each jewel is multiplied by the Spelunker Obol's 1.5 when connected; Pure Opal Navette is not.
+    assert (jewels["Amethyst Rhinestone"]["value"], jewels["Amethyst Rhinestone"]["withNode"]) == (1.5, 2.25)
+    assert jewels["Pure Opal Navette"]["withNode"] == jewels["Pure Opal Navette"]["value"]
+    # Spice 14 is foraged by the Blue Jeans Group: the territory list's fifteenth row is the pet arena's.
+    assert jewels["Emerald Pyramite"]["cost"]["spiceTerritory"] == "The Blue Jeans Group"
+    assert len(page["chips"]) == 22
