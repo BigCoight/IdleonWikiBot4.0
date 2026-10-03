@@ -322,10 +322,12 @@ sends nothing.
 | `Module:EventShop/data.json` | none: drawn from the JSON |
 | `Module:Farming/data.json` | none: drawn from the JSON |
 | `Module:Forging/data.json` | none: drawn from the JSON |
+| `Module:Gallery/data.json` | none: drawn from the JSON |
 | `Module:Gaming/data.json` | none: drawn from the JSON |
 | `Module:Gemshop/data.json` | `GemShop` |
 | `Module:Grimoire/data.json` | none: drawn from the JSON |
 | `Module:Guilds/data.json` | none: drawn from the JSON |
+| `Module:Islands/data.json` | none: drawn from the JSON |
 | `Module:Item/data.json` | `ItemData` |
 | `Module:ItemExtras/data.json` | `CardData`, `FishingToolkits`, `GoldenFoods`, `ItemSets`, `StampData`, `StatueData`, `TrapBoxTiers` |
 | `Module:ItemRecipe/data.json` | `ItemRecipeSteps`, `ItemRecipes` |

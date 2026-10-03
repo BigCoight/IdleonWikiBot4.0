@@ -9,6 +9,7 @@
 -- p.upgrades     every dream upgrade: picture and name, description, unlocks
 -- p.dreams       the dream clouds, numbered: challenge, reward
 -- p.nightmares   the challenges after the dreams: challenge, reward
+-- p.bar          what the bar takes to fill, by the upgrade levels bought
 --
 -- The game keeps dreams and nightmares in one list, and draws the challenges
 -- from its position 36 (NIGHTMARES here, counting from 1) in its nightmare font.
@@ -65,6 +66,16 @@ function p.nightmares(frame)
     end
     return T.draw(frame, { name = 'nightmares', notes = reader(),
         columns = { { id = 'nightmare', head = 'Nightmare' }, { id = 'reward', head = 'Upgrade/Unlock' } }, rows = rows })
+end
+
+function p.bar(frame)
+    local rows = {}
+    for _, one in ipairs(data.bar) do
+        rows[#rows + 1] = { key = tostring(one.upgrades), cells = {
+            upgrade = string.format('%d', one.upgrades), fill = T.amount(one.fill) } }
+    end
+    return T.draw(frame, { name = 'bar', notes = reader(), caption = frame.args.caption, rows = rows,
+        columns = { { id = 'upgrade', head = 'Upgrade Number' }, { id = 'fill', head = 'Requirement' } } })
 end
 
 return p

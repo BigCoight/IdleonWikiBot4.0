@@ -56,3 +56,8 @@ def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> N
     # The game's first row is 49 and 97 at 50% and 100%, not the wiki's 50 and 100.
     assert page["offerings"][0]["costs"] == [1, 5, 10, 25, 49, 97]
     assert [one["name"] for one in page["styles"]][:2] == ["Kinesis", "Chakra"]
+
+
+def test_divinity_styles_open_at_the_games_levels(extracted: Callable[[str], Version]) -> None:
+    styles = _page(divinity.divinity_data, extracted("1.22"))["styles"]
+    assert [one["level"] for one in styles] == [0, 5, 10, 15, 25, 40, 60, 80]

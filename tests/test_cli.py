@@ -42,6 +42,7 @@ COMMANDS = (
     "wiki-sailing-map",
     "wiki-world-maps",
     "wiki-star-maps",
+    "wiki-lab-board",
     "wiki-sandbox",
     "logic",
     "sections",
@@ -102,6 +103,7 @@ READS_THE_EXPORT = (
     "wiki-sailing-map",
     "wiki-world-maps",
     "wiki-star-maps",
+    "wiki-lab-board",
 )
 
 

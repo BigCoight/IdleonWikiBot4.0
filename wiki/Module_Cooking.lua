@@ -8,6 +8,7 @@
 -- p.meals   every meal: name, bonus per level, flavour text
 -- p.recipes every meal a table can unlock: three best spice combinations
 -- p.ribbons every ribbon rank: multiplier, alone and with each bonus
+-- p.kitchens every kitchen in unlock order: its coin cost and each upgrade's spice
 
 local data = mw.loadJsonData('Module:Cooking/data.json')
 local T = require('Module:GameTable')
@@ -117,6 +118,30 @@ function p.ribbons(frame)
     end
     out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- A spice by the territory that forages it: the data names the territory's
+-- fight, and the territory's name is the wiki's, on Data:Breeding Notes.
+local breedingNotes
+local function spice(index)
+    breedingNotes = breedingNotes or T.notes('Data:Breeding Notes')
+    local found = data.spices[index + 1]
+    local named = found and (breedingNotes.get('territories', found.fight) or {}).territory
+    return named and ('{{Spice|' .. named .. '}}') or ('Spice ' .. string.format('%d', index + 1))
+end
+
+function p.kitchens(frame)
+    local rows = {}
+    for _, one in ipairs(data.kitchens) do
+        rows[#rows + 1] = { key = one.kitchen, cells = {
+            order = string.format('%d', one.kitchen + 1),
+            cost = one.coinCost and ('{{Coindisplay|' .. string.format('%d', one.coinCost) .. '}}') or 'Initially Unlocked',
+            speed = spice(one.speed), fire = spice(one.fire), luck = spice(one.luck),
+        } }
+    end
+    return T.draw(frame, { name = 'kitchens', form = 'table', rows = rows, columns = {
+        { id = 'order', head = 'Unlock Order' }, { id = 'cost', head = 'Unlock Cost' }, { id = 'speed', head = 'Speed Upgrade' },
+        { id = 'fire', head = 'Fire Upgrade' }, { id = 'luck', head = 'Luck Upgrade' } } })
 end
 
 return p

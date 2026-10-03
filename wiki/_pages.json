@@ -276,6 +276,10 @@
   "title": "Data:Portal Requirements Notes"
  },
  {
+  "file": "Data_Gallery_Notes.wiki",
+  "title": "Data:Gallery Notes"
+ },
+ {
   "file": "Data_Skilling_Notes.wiki",
   "title": "Data:Skilling Notes"
  },
@@ -622,6 +626,14 @@
  {
   "file": "Module_PortalRequirements.lua",
   "title": "Module:PortalRequirements"
+ },
+ {
+  "file": "Module_Gallery.lua",
+  "title": "Module:Gallery"
+ },
+ {
+  "file": "Module_Islands.lua",
+  "title": "Module:Islands"
  },
  {
   "file": "Module_Skilling.lua",

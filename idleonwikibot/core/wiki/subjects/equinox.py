@@ -6,6 +6,8 @@
   game's order, with its reward. The game keeps dreams and nightmares in one
   list and draws the challenges from position 36 on in its nightmare font; the
   module splits them there.
+- **The bar** (`EquinoxBarRepo`): what the Equinox bar takes to fill, by the
+  upgrade levels bought, from the game's ``BarFillReq``.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.equinox.equinox_bar_repo import EquinoxBarRepo
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 
@@ -26,7 +29,7 @@ def said(text: object) -> str:
 
 
 def equinox_data(source: Source, version: str) -> DataPage:
-    """The Equinox's dream upgrades and challenges."""
+    """The Equinox's dream upgrades, challenges and bar."""
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": [
@@ -41,6 +44,10 @@ def equinox_data(source: Source, version: str) -> DataPage:
         "challenges": [
             {"text": said(one.challenge), "reward": said(one.reward)}
             for one in source.repo(EquinoxChallengeRepo).as_list
+        ],
+        "bar": [
+            {"upgrades": one.upgrade_levels, "fill": one.fill_required}
+            for one in source.repo(EquinoxBarRepo).as_list
         ],
     }
     return DataPage(
