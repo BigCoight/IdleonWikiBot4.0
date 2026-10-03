@@ -400,8 +400,10 @@ HARVEST_RULES = Fact(
 
 #: Every table rule, in the order the facts pass writes them.
 SUSHI_RULES = rules_fact(
-    "sushi_rules", "SushiStuff", ("KnowledgeBonusSpecific",),
-    "a sushi's knowledge bonus by its knowledge level and whether it is perfected",
+    "sushi_rules", "SushiStuff",
+    ("KnowledgeBonusSpecific", "UpgradeQTY", "MaxCookTier", "SlotEffect", "SaffronHRS",
+     "KnowledgeXP_base", "FireplaceEffect"),
+    "a sushi's knowledge bonus by its knowledge level, and what an upgrade's level gives",
 )
 
 

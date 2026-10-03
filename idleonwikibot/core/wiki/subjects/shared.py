@@ -249,6 +249,7 @@ CURVES: dict[str, tuple[str, ...]] = {
     "decayMulti": ("x1", "x2"),
     "double": ("per", "every"),
     "ceil": ("every",),
+    "cheaper": ("per",),
 }
 
 #: The game's ``addDECAY`` is ``per`` a level up to this level, and slows after it.
@@ -333,6 +334,8 @@ def _expression(one: dict[str, Any], scale: float = 1) -> str:
         return f"{n(one['x1'] * scale)} × {counter} ÷ ({n(one['x2'])} + {counter})"
     if kind == "double":
         return f"{n(one['per'] * scale)} × {counter} × 2^⌊{counter} ÷ {n(one['every'])}⌋"
+    if kind == "cheaper":
+        return f"100 × (1 − 1 ÷ (1 + {n(one['per'] * scale)} × {counter} ÷ 100))"
     if kind == "ceil":
         offset = one.get("offset", 0)
         inner = f"({counter} + {n(offset)})" if offset else counter
@@ -349,7 +352,8 @@ def curve_text(one: dict[str, Any], form: str = "value") -> str:
 
     - ``value``: ``{20 per level}``, ``{25 + 2.5 per level}``,
       ``{40 × level ÷ (70 + level)}``, ``{N × level × 2^⌊level ÷ 50⌋}``,
-      ``{⌈level ÷ 4⌉}``. A ``decayMulti`` curve is a multiplier already:
+      ``{⌈level ÷ 4⌉}``, ``{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}`` (a cost
+      cut by a bonus that grows without end, ``cheaper``). A ``decayMulti`` curve is a multiplier already:
       ``{1 + 2.4 × level ÷ (70 + level)}``.
     - ``multi``: ``{1 + 0.1633 per level}``, the value in hundredths over 1.
     - ``up``: ``{⌈5 × level ÷ (1000 + level)⌉}``, the value rounded up.

@@ -9,6 +9,7 @@
 --   { kind = 'decayMulti', x1 = 2.4, x2 = 70 }       {1 + 2.4 × level ÷ (70 + level)}
 --   { kind = 'double', per = 3, every = 50 }         {3 × level × 2^⌊level ÷ 50⌋}
 --   { kind = 'ceil', every = 4 }                     {⌈level ÷ 4⌉}
+--   { kind = 'cheaper', per = 1 }                    {100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
 -- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
 -- `counter` names what the value grows with where it is not the level
 -- (`tier`, `rarity`), and `offset` is added to it first (`ceil` only).
@@ -55,6 +56,8 @@ local function expression(curve, scale)
         return figure(curve.x1 * scale) .. ' × ' .. counter .. ' ÷ (' .. figure(curve.x2) .. ' + ' .. counter .. ')'
     elseif kind == 'double' then
         return figure(curve.per * scale) .. ' × ' .. counter .. ' × 2^⌊' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌋'
+    elseif kind == 'cheaper' then
+        return '100 × (1 − 1 ÷ (1 + ' .. figure(curve.per * scale) .. ' × ' .. counter .. ' ÷ 100))'
     elseif kind == 'ceil' then
         local inner = counter
         if (curve.offset or 0) ~= 0 then inner = '(' .. counter .. ' + ' .. figure(curve.offset) .. ')' end

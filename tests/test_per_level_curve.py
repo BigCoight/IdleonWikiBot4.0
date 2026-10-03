@@ -32,6 +32,7 @@ CASES = [
     (curve("add", per=0.0125), "value", "{0.0125 per level}"),
     (curve("add", per=1500), "multi", "{1 + 15 per level}"),
     (curve("decay", x1=40, x2=70), "multi", "{1 + 0.4 × level ÷ (70 + level)}"),
+    (curve("cheaper", per=1), "value", "{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}"),
 ]
 
 
