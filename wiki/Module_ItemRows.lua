@@ -96,7 +96,7 @@ function p.rows(frame)
         or 'SlabOrder IS NOT NULL'
     local found = mw.ext.cargo.query('ItemData', FIELDS, {
         where = table.concat(where, ' AND '),
-        orderBy = args.order == 'name' and 'Name' or 'SlabOrder IS NULL, SlabOrder, Name', limit = 5000 })
+        orderBy = args.order == 'name' and 'Name' or 'SlabOrder, Name', limit = 5000 })
     local exclude = {}
     for _, one in ipairs(list(args.exclude)) do exclude[one] = true end
     local items, internals = {}, {}
