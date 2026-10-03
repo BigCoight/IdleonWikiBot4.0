@@ -125,3 +125,28 @@ Published 2026-10-03: `Module:PerLevel` 100302 (built on W24's 100298;
 (`p.exotic` calls `p.plain`: its fills sit in its own calculator fields). W24
 merges the module text into its copy; a new curve key goes into the module's
 `FIELDS` and the gadget's `curveFormula` together.
+
+**14. Two gadgets side by side, for now (the maintainer, 2026-10-03).** The
+wiki-owned script is a gadget of its own, `GameCalculator`
+(`MediaWiki:Gadget-GameCalculator.js`, its own definition line, on by default,
+loaded on pages in `Category:Pages using gadget GameCalculator`). Its build
+renames every class and id of mediawiki.org's script (`calculator-field` to
+`gtc-field`, `calculator-container` to `gtc-container`, `calcdisambig-` to
+`gtcdisambig-`), so each script sees only its own fields and both run on one
+page. The `Calculator` gadget and `Template:Calculator` stay exactly as they
+are. This supersedes decision 1's replacement and decision 11's unticking;
+the overhaul of every calculator onto the new gadget comes later.
+
+**15. `Template:GameCalculator` writes the new gadget's fields**, as
+`Template:Calculator` writes the old one's, with the same parameters. A note
+that reads a row's level box uses it (decision 5 stands on it): the
+Tesseract notes move their fields to `{{GameCalculator}}` and drop their own
+level inputs.
+
+**16. Level boxes keep to their limits (the maintainer, 2026-10-03).** Min 0
+(an unbought upgrade), max the row's max level in the game's data where it has
+one (Fractal Tesseract 50; the corals 15, 10, 12, 10; 22 of the 59 Tesseract
+upgrades), none where it has none; whole levels. A typed level outside them is
+clamped and the row computes there. The hover is the wiki's own
+(Extension:SimpleTooltip, as `{{Numdisplay}}`): the formula and, where the
+ladder rounded, the full figure.
