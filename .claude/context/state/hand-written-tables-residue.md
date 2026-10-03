@@ -26,26 +26,14 @@ Items a drawn table leaves open. Each names what reopens it and who acts.
 | Cards whose first-star requirement is 1.5 give 2.5 copies on a border pull | Open question |
 | Neyeptune's credits are 0 in the game's row | Open question |
 | mypy: 80 errors in 7 files this change does not touch | Baseline |
-| Bubba Bonus 1, 2, 4, 5, 6 and 7 have no picture on the wiki (`Module:Bubba`'s bonuses table, drawn before this task) | W6 |
+| Bubba Bonus 1-7 have no picture on the wiki, and none was ever uploaded; the game's icon for them is not identified | W6 |
+| Demented Emperor Opal and Bramble of the Emperor (anvil tab 7, recipes 23 and 24): nothing in 1.22's code unlocks them; both fall under the Emperor embargo | Open |
+| Each Spelunking node shares its game name with a `SpelunkingCard<n>` entry whose drop list is the loot (bones, dust, Tempest gear, Tach0) and the node itself at 1 in 1; the node pages show only the node's card, by `id=` | Open question |
+| `File:Grandfrogger Walking.gif` was deleted by a script on 2023-02-02 with no reason; the bot's cut is not uploaded over it | Maintainer |
+| Pictures with no game asset by their name: Dream Upgrade 13-14, Sailing Ship Tier 7, Shiny Genetics, Fractalfly, Evertree, Litterbug Card, Wavey Wayne.gif, Ancient Seaweed Card, Blue Gigafrog Card, Dungeon Frog Card, four "(Dungeon)" items, four Sailing artifacts (Enigma Fragment, Fang of the Gods, Me First Dollar, Nomenclature); Forlorn, Rotting and Vengeful Grandfrogger Walking.gif; Skeleton Rune icon (its sheet cuts only a death) | Open |
+| Golden Giftmas Box has no page | Open |
+| `Data:SourcesGenerated` pages: left alone at the maintainer's word | Maintainer |
 | Brain Coral's bonus shows "+X LVs": the screen fills it with the whole Grind Time total, so the coral's own 10 per level is not readable on its own | Open |
-
-## Laboratory Mainframe board (in progress, 2026-10-03)
-
-Traced in 1.22's bundle:
-
-- Pictures: `LabBG.png` (background), `LabBGa0/1.png`, `Prism.png` (the start),
-  `LabBonus<i>.png` per node (`LabBonusB0.png` its frame), `ConsoleJwl<i>.png`
-  per jewel, `LabLine.png` (connection lines), `LabSc.png`/`LabScB.png`.
-- Placement: a node's image x is `LabMainBonus[i][1] - 38 + 6 - scroll`, a
-  jewel's `JewelDesc[i][0] - 34 - scroll` (`_GenINFO[88]` is the scroll).
-- Connection range, `Labb("Dist", "Gem"|"Bonus", i)`: jewels 9 and 19 are 80,
-  21-23 are 100, nodes 8 and 13 are 80; every other is
-  `floor(80 * (1 + (MainframeBonus(109) + MainframeBonus(13)) / 100) + ...)`,
-  80 with no bonus. The repositories' `reach` column (90) is not this.
-- Hovering jewel 5 (Sapphire Rhombol) draws a 150 px circle (stroke 3,
-  colour 0x0099CC): its line-width radius.
-- Decision: circles as the game draws them; name on hover linking to the row;
-  the game's own pictures uploaded fresh.
 
 ## Not mine: Module:Spelunking/data.json's upgrades differ from a fresh build
 
@@ -55,17 +43,6 @@ upgrade's running-total line out of its description (`totalBonus` gains
 The live data predates it. W16 published only its own `pageReads` key on top of
 the live data (revision after 99470), so that change is still unpublished:
 the task that made it publishes it with its module.
-
-## Portal Requirements: parked, needs a reader of the scenes' portal actors
-
-`MapRepo` holds each map's monster, crowd limit (`max_on_screen`, the wiki's
-mobAmount), portal requirements and transitions. The game checks a portal's
-requirement by its place in the map's list (`KillsLeft2Advance[map][portal]`,
-`MapDetails[map][0][portal]`); which portal is which is the portal actor's own
-number in the scene, and `MapPlacedActor` carries no actor attributes. A reader
-of the scenes' portal actors (their number and destination) is what draws the
-table. Seen on the way: Froggy Fields' one requirement is 25 where the wiki has
-15.
 
 ## The wiki's own, though the catalogue gives a repository
 
