@@ -20,6 +20,7 @@ local p = {}
 -- The text a cell shows, without links, files, tags or templates.
 local function plain(cell)
     local s = tostring(cell or '')
+    s = s:gsub('&mdash;', '—')
     s = s:gsub('%[%[File:[^%]]*%]%]', ''):gsub('%[%[[^|%]]*|([^%]]*)%]%]', '%1'):gsub('%[%[([^%]]*)%]%]', '%1')
     s = s:gsub('<[^>]*>', ''):gsub('{{[^}]*}}', 'X'):gsub('&[%w#]+;', ' ')
     return mw.text.trim(s)

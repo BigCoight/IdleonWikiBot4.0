@@ -133,8 +133,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin-top: auto;
-	padding-top: 6px;
+	margin-top: 6px;
 	font-size: 0.85em;
 }
 
@@ -170,8 +169,7 @@
 }
 
 .gtl-fields {
-	margin-top: auto;
-	padding-top: 6px;
+	margin-top: 6px;
 }
 
 .gtl-pair {
