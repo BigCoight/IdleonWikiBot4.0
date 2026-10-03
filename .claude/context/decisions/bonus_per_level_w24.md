@@ -137,3 +137,24 @@ The Justice monument's two dialogue lines are code literals and are drawn from a
 code fact. Basic Cogs get one attempt at a `basic_cog_roll` fact (which tier
 reaches which body); if the rating thresholds cannot be read, the table is named
 with that reason.
+
+## Rulings of 2026-10-03 (the shared per-level helper, with W25)
+
+**666. One helper writes every per-level fill, owned by W24.**
+- Data carries the curve, never its text: Python `shared.curve()` publishes
+  `{"kind", "per" | "x1", "x2", "base", "multi", "counter"}` (absent keys left
+  out). Kinds: `add`, `decay`, `decayMulti`, `addDecay`, `double`, `ceil`.
+  `per_level()` stays for its callers and is written through it.
+- Lua: the new `Module:PerLevel`, `text(curve)`, writes the notation. W25 adds
+  the `data-` span and the Calculator gadget inside it; `Module:GameTable`'s
+  `perLevel` calls it after W26 merges, so W25's hold on GameTable stands.
+- **Reason:** W25's level boxes need each fill's curve as data, and one
+  function is the one place a later change is made.
+- **Rejected:** the helper inside `Module:GameTable` after W26 merges (W24's
+  fills would be hand-built meanwhile).
+
+**667. A multiplier is written `{1 + 0.01 per level}x`.** The game's `}` mark
+reads one shape everywhere: W24's fills from the start, and each existing
+module (`(1 + {0.01 per level})` on Jelly and Tesseract, `{1 + 0.12 per level} x`
+on Research, `'''{1 + 0.01 per level}'''` on Farming) when it moves onto the
+helper, rendered before and after with the maintainer's go per module.
