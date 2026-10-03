@@ -1,0 +1,20 @@
+<includeonly><div class="GenericChild gtc-container">
+<h3>{{{name}}}</h3> {{#vardefine:bonus1|{{#replace:{{{bonus}}}|(num1)|{{GameCalculator|type=plain|formula={{{var1}}} + ({{{var1}}} * (lvl - 1)) / 10|default={{{var1}}}}}}}}} {{#vardefine:curse2|{{#replace:{{{curse}}}|(num2)|{{GameCalculator|type=plain|formula={{{var2}}} + ({{{var2}}} * (lvl - 1)) / 10|default={{{var2}}}}}}}}} {{#vardefine:soul|{{#switch:{{{zone}}}|1=Forest Soul|2=Dune Soul|3=Rooted Soul|4=Frigid Soul|5=Squishy Soul}}}} {{#vardefine:zone|{{#switch:{{{zone}}}|1=Goblin Gorefest|2=Wakawaka War|3=Acorn Assault|4=Frosty Firefight|5=Clash Of Cans}}}} {{Usedin/datarow|icon={{{name}}}|item={{#var:soul}}|source=Worship#{{{name}}}{{!}}{{{name}}}|amount=Lots|type=[[Worship#Prayers{{!}}Prayers]]}}
+[[File:{{{name}}}.png]] {{GameCalculator|id=lvl|placeholder=Level|size=6|min=1|max={{{max|200}}}}}<span>  Max: {{{max|200}}}.</span>
+<p><span style="color:green;">Bonus:</span> {{#var:bonus1}}<br />
+<span style="color:red;">Curse:</span> {{#var:curse2}}<br />
+<span style="color:darkslategrey">'''Soul''':</span> {{GameCalculator|type=plain|format=full|formula=prayercost(lvl, {{{mult}}}, {{{id}}}, {{#ifeq:{{{name}}}|The Royal Sampler|1|0}})|default=0}} [[File:{{#var:soul}}.png|36px]] [[{{#var:soul}}]]
+</p>
+<p>Unlock: Wave {{{wave}}} at {{#var:zone}}</p>{{#if:{{{notes|}}}|<p>{{{notes}}}</p>}}</div></includeonly>
+<noinclude><pre>
+{{Prayer
+|name=
+|bonus=
+|curse=
+|var1=
+|var2=
+|zone=
+|wave=
+|max=
+}}
+</pre></noinclude>
