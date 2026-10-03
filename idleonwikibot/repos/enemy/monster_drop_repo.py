@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.values import number
 from idleonwikibot.models.enemy.boss_rules import KillSplice
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enemy.enemy_rules import NinjaHatRule
 from idleonwikibot.models.enemy.enemy_table import EnemyTable
+from idleonwikibot.models.numbers import positional
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.drop_table_repo import drop_from_row
@@ -114,11 +114,11 @@ class MonsterDropRepo(Repository[EnemyTable]):
             return
         name = str(merit.description_1).split(".")[0] if merit is not None else (
             f"merit {splice.merit.world}:{splice.merit.index}")
-        per = number(splice.merit.per)
+        per = positional(splice.merit.per)
         condition = f"(Merit: {name}, 1/{per} per level"
         if splice.below is not None:
             # The counter rises by 4 for each boss fight entered at a door.
-            condition += f"; the first {number(float(splice.below.limit) / 4)} boss fights"
+            condition += f"; the first {positional(float(splice.below.limit) / 4)} boss fights"
         table.drops.append(Drop.of(item=splice.item, chance=1 / float(splice.merit.per),
                                    quantity=splice.quantity, quest_link=condition + ")"))
 
