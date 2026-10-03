@@ -1,0 +1,199 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "prayers": [
+  {
+   "name": "Big Brain Time",
+   "soul": "Forest Soul",
+   "wave": 10,
+   "bonus": "+{% Class EXP",
+   "bonusValue": 30.0,
+   "curse": "+{% Max HP for all monsters",
+   "curseValue": 250.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Skilled Dimwit",
+   "soul": "Forest Soul",
+   "wave": 25,
+   "bonus": "+{% Skill Efficiency",
+   "bonusValue": 30.0,
+   "curse": "-{% Skill EXP Gain",
+   "curseValue": 20.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Unending Energy",
+   "soul": "Forest Soul",
+   "wave": 51,
+   "bonus": "+{% Class and Skill EXP",
+   "bonusValue": 25.0,
+   "curse": "Max AFK time is now 10 hours. Use with caution",
+   "curseValue": 10.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Shiny Snitch",
+   "soul": "Forest Soul",
+   "wave": 81,
+   "bonus": "Shiny Critters drop in bundles of { instead of 1.",
+   "bonusValue": 20.0,
+   "curse": "Your Shiny chance is now x{ lower.",
+   "curseValue": 15.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Zerg Rushogen",
+   "soul": "Forest Soul",
+   "wave": 121,
+   "bonus": "+{% AFK Gain Rate",
+   "bonusValue": 5.0,
+   "curse": "-{% Carry Capacity",
+   "curseValue": 12.0,
+   "maxLevel": 20
+  },
+  {
+   "name": "Tachion of the Titans",
+   "soul": "Dune Soul",
+   "wave": 11,
+   "bonus": "Giant Monsters can now spawn on Monster Kill",
+   "bonusValue": 10.0,
+   "curse": "Giant Monsters can now spawn...",
+   "curseValue": 10.0,
+   "maxLevel": 2
+  },
+  {
+   "name": "Balance of Precision",
+   "soul": "Dune Soul",
+   "wave": 31,
+   "bonus": "+{% Total Accuracy",
+   "bonusValue": 30.0,
+   "curse": "-{% Total Damage",
+   "curseValue": 5.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Midas Minded",
+   "soul": "Dune Soul",
+   "wave": 71,
+   "bonus": "+{% Drop Rate",
+   "bonusValue": 20.0,
+   "curse": "+{% Max HP for all monsters",
+   "curseValue": 250.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Jawbreaker",
+   "soul": "Dune Soul",
+   "wave": 101,
+   "bonus": "+{% Coins from Monsters",
+   "bonusValue": 40.0,
+   "curse": "+{% Max HP for all monsters",
+   "curseValue": 200.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "The Royal Sampler",
+   "soul": "Rooted Soul",
+   "wave": 21,
+   "bonus": "+{% 3d Printer Sample Size",
+   "bonusValue": 15.0,
+   "curse": "-{% All Exp Gain. Remove all samples to Unequip.",
+   "curseValue": 30.0,
+   "maxLevel": 20
+  },
+  {
+   "name": "Antifun Spirit",
+   "soul": "Rooted Soul",
+   "wave": 41,
+   "bonus": "+{% Minigame Reward Multi",
+   "bonusValue": 700.0,
+   "curse": "Minigames cost { plays per attempt.",
+   "curseValue": 9.0,
+   "maxLevel": 10
+  },
+  {
+   "name": "Circular Criticals",
+   "soul": "Rooted Soul",
+   "wave": 71,
+   "bonus": "+{% Critical Hit Chance",
+   "bonusValue": 10.0,
+   "curse": "-{% Critical Damage",
+   "curseValue": 15.0,
+   "maxLevel": 20
+  },
+  {
+   "name": "Ruck Sack",
+   "soul": "Rooted Soul",
+   "wave": 111,
+   "bonus": "+{% Carry Capacity",
+   "bonusValue": 30.0,
+   "curse": "-{% AFK Gain Rate",
+   "curseValue": 15.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Fibers of Absence",
+   "soul": "Frigid Soul",
+   "wave": 21,
+   "bonus": "+{% Kills for Deathnote and opening portals",
+   "bonusValue": 30.0,
+   "curse": "-{% Total Damage",
+   "curseValue": 15.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Vacuous Tissue",
+   "soul": "Frigid Soul",
+   "wave": 51,
+   "bonus": "+100% Dungeon Credits and Flurbos",
+   "bonusValue": 10.0,
+   "curse": "Use 2x Dungeon Passes per run.",
+   "curseValue": 10.0,
+   "maxLevel": 1
+  },
+  {
+   "name": "Beefy For Real",
+   "soul": "Frigid Soul",
+   "wave": 121,
+   "bonus": "+{% Total Damage",
+   "bonusValue": 20.0,
+   "curse": "-{% Total Defence and Accuracy",
+   "curseValue": 10.0,
+   "maxLevel": 40
+  },
+  {
+   "name": "Balance of Pain",
+   "soul": "Squishy Soul",
+   "wave": 21,
+   "bonus": "+{% Multikill per Damage Tier",
+   "bonusValue": 8.0,
+   "curse": "-{% Total Defence and Accuracy",
+   "curseValue": 15.0,
+   "maxLevel": 30
+  },
+  {
+   "name": "Balance of Proficiency",
+   "soul": "Squishy Soul",
+   "wave": 51,
+   "bonus": "+{% Skill EXP Gain",
+   "bonusValue": 30.0,
+   "curse": "-{% Skill Efficiency",
+   "curseValue": 20.0,
+   "maxLevel": 50
+  },
+  {
+   "name": "Glitterbug",
+   "soul": "Squishy Soul",
+   "wave": 131,
+   "bonus": "+{% chance for Giant Mobs to summon 2 Crystal Mobs",
+   "bonusValue": 30.0,
+   "curse": "Giant Mobs are {% less likely to spawn.",
+   "curseValue": 20.0,
+   "maxLevel": 30
+  }
+ ]
+}

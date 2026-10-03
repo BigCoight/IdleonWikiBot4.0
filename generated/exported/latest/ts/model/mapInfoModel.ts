@@ -3,5 +3,6 @@ export interface MapInfoModel {
     portalRequirements: number[],
     maxOnScreen: number,
     worldMapLabelX?: number,
-    worldMapLabelY?: number
+    worldMapLabelY?: number,
+    worldMapUnlockOnly?: boolean
 }

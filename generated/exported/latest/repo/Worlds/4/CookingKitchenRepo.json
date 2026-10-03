@@ -1,0 +1,12 @@
+{
+  "0": {"kitchen": 0, "coinCost": null, "speedSpice": 0, "fireSpice": 1, "luckSpice": 2},
+  "1": {"kitchen": 1, "coinCost": 8200000, "speedSpice": 2, "fireSpice": 3, "luckSpice": 4},
+  "2": {"kitchen": 2, "coinCost": 75000000, "speedSpice": 4, "fireSpice": 5, "luckSpice": 6},
+  "3": {"kitchen": 3, "coinCost": 400000000, "speedSpice": 6, "fireSpice": 7, "luckSpice": 8},
+  "4": {"kitchen": 4, "coinCost": 8000000000, "speedSpice": 8, "fireSpice": 9, "luckSpice": 10},
+  "5": {"kitchen": 5, "coinCost": 50000000000, "speedSpice": 10, "fireSpice": 11, "luckSpice": 12},
+  "6": {"kitchen": 6, "coinCost": 2130000000000, "speedSpice": 12, "fireSpice": 13, "luckSpice": 14},
+  "7": {"kitchen": 7, "coinCost": 60000000000000, "speedSpice": 14, "fireSpice": 15, "luckSpice": 16},
+  "8": {"kitchen": 8, "coinCost": 2000000000000000, "speedSpice": 16, "fireSpice": 17, "luckSpice": 18},
+  "9": {"kitchen": 9, "coinCost": 1e+17, "speedSpice": 18, "fireSpice": 19, "luckSpice": 20}
+}

@@ -19,7 +19,24 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": [
+                [
+                    1,
+                    25
+                ],
+                [
+                    1,
+                    50
+                ],
+                [
+                    1,
+                    100
+                ]
+            ],
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(1, <VaultUpgradeModel>{
             "name": new GameText("Natural_Talent"),
@@ -33,7 +50,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(2, <VaultUpgradeModel>{
             "name": new GameText("Monster_Tax"),
@@ -47,7 +68,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Total_Coin_Bonus_from@all@sources;~x")
+            "description2": new GameText("Total_Coin_Bonus_from@all@sources;~x"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(3, <VaultUpgradeModel>{
             "name": new GameText("Wicked_Smart"),
@@ -61,7 +86,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Leveling_up_gives_you_Talent_Pts!")
+            "description2": new GameText("Leveling_up_gives_you_Talent_Pts!"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(4, <VaultUpgradeModel>{
             "name": new GameText("Bullseye"),
@@ -75,7 +104,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(5, <VaultUpgradeModel>{
             "name": new GameText("Steel_Guard"),
@@ -89,7 +122,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(6, <VaultUpgradeModel>{
             "name": new GameText("Evolving_Talent"),
@@ -103,7 +140,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(7, <VaultUpgradeModel>{
             "name": new GameText("Massive_Whirl"),
@@ -117,7 +158,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(8, <VaultUpgradeModel>{
             "name": new GameText("Rapid_Arrows"),
@@ -131,7 +176,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(9, <VaultUpgradeModel>{
             "name": new GameText("Dual_Fireballs"),
@@ -145,7 +194,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(10, <VaultUpgradeModel>{
             "name": new GameText("Weapon_Craft"),
@@ -159,7 +212,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Go_craft_a_new_weapon_at_the_Anvil_in_Codex")
+            "description2": new GameText("Go_craft_a_new_weapon_at_the_Anvil_in_Codex"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(11, <VaultUpgradeModel>{
             "name": new GameText("Carry_Capacity"),
@@ -173,7 +230,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Craft_Bags_at_the_anvil_to_boost_this_way_more!")
+            "description2": new GameText("Craft_Bags_at_the_anvil_to_boost_this_way_more!"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(12, <VaultUpgradeModel>{
             "name": new GameText("Baby_on_Board"),
@@ -187,7 +248,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(13, <VaultUpgradeModel>{
             "name": new GameText("Major_Discount"),
@@ -201,7 +266,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(14, <VaultUpgradeModel>{
             "name": new GameText("Bored_to_Death"),
@@ -215,7 +284,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("$%_Coins")
+            "description2": new GameText("$%_Coins"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(15, <VaultUpgradeModel>{
             "name": new GameText("Knockout!"),
@@ -229,7 +302,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Current_Target:&____Total:+$%_DMG")
+            "description2": new GameText("Current_Target:&____Total:+$%_DMG"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(16, <VaultUpgradeModel>{
             "name": new GameText("Stamp_Bonanza"),
@@ -243,7 +320,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Target,_and_Shield_Stamps")
+            "description2": new GameText("Target,_and_Shield_Stamps"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(17, <VaultUpgradeModel>{
             "name": new GameText("Mining_Payday$"),
@@ -257,7 +338,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Go_do_the_mining_on_your_2nd_player!")
+            "description2": new GameText("Go_do_the_mining_on_your_2nd_player!"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(18, <VaultUpgradeModel>{
             "name": new GameText("Drops_for_Days"),
@@ -271,7 +356,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("IdleOn_community_as_DR")
+            "description2": new GameText("IdleOn_community_as_DR"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(19, <VaultUpgradeModel>{
             "name": new GameText("Happy_Doggy"),
@@ -285,7 +374,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Happiness")
+            "description2": new GameText("Happiness"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(20, <VaultUpgradeModel>{
             "name": new GameText("Slice_N_Dice"),
@@ -299,7 +392,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("$_Dmg")
+            "description2": new GameText("$_Dmg"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(21, <VaultUpgradeModel>{
             "name": new GameText("Go_Go_Secret_Owl"),
@@ -313,7 +410,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(22, <VaultUpgradeModel>{
             "name": new GameText("Boss_Decimation"),
@@ -327,7 +428,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(23, <VaultUpgradeModel>{
             "name": new GameText("Sleepy_Time"),
@@ -341,7 +446,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(24, <VaultUpgradeModel>{
             "name": new GameText("Production_Revolution"),
@@ -355,7 +464,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(25, <VaultUpgradeModel>{
             "name": new GameText("Statue_Bonanza"),
@@ -369,7 +482,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Mining,_and_Lumberbob_Statues")
+            "description2": new GameText("Mining,_and_Lumberbob_Statues"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(26, <VaultUpgradeModel>{
             "name": new GameText("Beeg_Forge"),
@@ -383,7 +500,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(27, <VaultUpgradeModel>{
             "name": new GameText("Stick_Snapping"),
@@ -397,7 +518,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("$%_DMG")
+            "description2": new GameText("$%_DMG"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(28, <VaultUpgradeModel>{
             "name": new GameText("Liquid_Knowledge"),
@@ -411,7 +536,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(29, <VaultUpgradeModel>{
             "name": new GameText("Bug_Knowledge"),
@@ -425,7 +554,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(30, <VaultUpgradeModel>{
             "name": new GameText("Fish_Knowledge"),
@@ -439,7 +572,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(31, <VaultUpgradeModel>{
             "name": new GameText("Dirty_Money"),
@@ -453,7 +590,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("$%_Coins")
+            "description2": new GameText("$%_Coins"),
+            "mastery": 32,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(32, <VaultUpgradeModel>{
             "name": new GameText("Vault_Mastery"),
@@ -467,7 +608,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("above_with_the_Blue_Highlight!!!")
+            "description2": new GameText("above_with_the_Blue_Highlight!!!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(33, <VaultUpgradeModel>{
             "name": new GameText("Storage Slots"),
@@ -481,7 +626,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Great_for_moving_items_between_players!")
+            "description2": new GameText("Great_for_moving_items_between_players!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(34, <VaultUpgradeModel>{
             "name": new GameText("Recipe_for_Profit"),
@@ -495,7 +644,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Total_bonus:+$%_Coins")
+            "description2": new GameText("Total_bonus:+$%_Coins"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(35, <VaultUpgradeModel>{
             "name": new GameText("Schoolin'_the_Fish$"),
@@ -509,7 +662,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Total_Bonus:+$%_Class_EXP")
+            "description2": new GameText("Total_Bonus:+$%_Class_EXP"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(36, <VaultUpgradeModel>{
             "name": new GameText("Straight_to_Storage"),
@@ -523,7 +680,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("storage._Other_items_will_still_drop_on_the_ground.")
+            "description2": new GameText("storage._Other_items_will_still_drop_on_the_ground."),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(37, <VaultUpgradeModel>{
             "name": new GameText("Bubble_Money"),
@@ -537,7 +698,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("an_Alchemy_Bubble._Total_Bonus:+$%_Coins")
+            "description2": new GameText("an_Alchemy_Bubble._Total_Bonus:+$%_Coins"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(38, <VaultUpgradeModel>{
             "name": new GameText("Drip_Drip_Drip"),
@@ -551,7 +716,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("This_is_one_of_the_costs_to_upgrade_bubbles!")
+            "description2": new GameText("This_is_one_of_the_costs_to_upgrade_bubbles!"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(39, <VaultUpgradeModel>{
             "name": new GameText("Active_Learning"),
@@ -565,7 +734,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("while_the_game_is_open.")
+            "description2": new GameText("while_the_game_is_open."),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(40, <VaultUpgradeModel>{
             "name": new GameText("Stunning_Talent"),
@@ -579,7 +752,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Specius_in_World_2_Map_3_to_get_your_subclass!!!")
+            "description2": new GameText("Specius_in_World_2_Map_3_to_get_your_subclass!!!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(41, <VaultUpgradeModel>{
             "name": new GameText("Bug_Power_En_Masse$"),
@@ -593,7 +770,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Total_Bonus:+$%_DMG")
+            "description2": new GameText("Total_Bonus:+$%_DMG"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(42, <VaultUpgradeModel>{
             "name": new GameText("Vial_Overtune"),
@@ -607,7 +788,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(43, <VaultUpgradeModel>{
             "name": new GameText("Active_Murdering"),
@@ -621,7 +806,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("the_game_is_open.")
+            "description2": new GameText("the_game_is_open."),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(44, <VaultUpgradeModel>{
             "name": new GameText("Card_Retirement"),
@@ -635,7 +824,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("PASSIVE,_so_you_never_need_to_equip_them_again!")
+            "description2": new GameText("PASSIVE,_so_you_never_need_to_equip_them_again!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(45, <VaultUpgradeModel>{
             "name": new GameText("Go_Go_Secret_Kangaroo_Mouse"),
@@ -649,7 +842,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(46, <VaultUpgradeModel>{
             "name": new GameText("All_Armoured_Up"),
@@ -663,7 +860,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("You'll_need_this_to_not_die_from_monsters!")
+            "description2": new GameText("You'll_need_this_to_not_die_from_monsters!"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(47, <VaultUpgradeModel>{
             "name": new GameText("Daily_Mailbox"),
@@ -677,7 +878,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("up_IdleOn_and_play_it!")
+            "description2": new GameText("up_IdleOn_and_play_it!"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(48, <VaultUpgradeModel>{
             "name": new GameText("Buildie_Sheepie"),
@@ -691,7 +896,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("$%_Build_SPD")
+            "description2": new GameText("$%_Build_SPD"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(49, <VaultUpgradeModel>{
             "name": new GameText("Quest_KAPOW!"),
@@ -705,7 +914,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("You'll_see_this_star_talent_on_Page_1.")
+            "description2": new GameText("You'll_see_this_star_talent_on_Page_1."),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(50, <VaultUpgradeModel>{
             "name": new GameText("Critters_'n_Souls"),
@@ -719,7 +932,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(51, <VaultUpgradeModel>{
             "name": new GameText("Slight_Do-Over"),
@@ -733,7 +950,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("every_day._This_will_refund_the_points!")
+            "description2": new GameText("every_day._This_will_refund_the_points!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(52, <VaultUpgradeModel>{
             "name": new GameText("Duplicate_Entries"),
@@ -747,7 +968,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("DOUBLE_the_amount!")
+            "description2": new GameText("DOUBLE_the_amount!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(53, <VaultUpgradeModel>{
             "name": new GameText("Special_Talent"),
@@ -761,7 +986,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(54, <VaultUpgradeModel>{
             "name": new GameText("Kitchen_Dream-mare"),
@@ -775,7 +1004,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Go_on_lad,_turn_that_kitchen_around!")
+            "description2": new GameText("Go_on_lad,_turn_that_kitchen_around!"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(55, <VaultUpgradeModel>{
             "name": new GameText("Lab_Knowledge"),
@@ -789,7 +1022,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(56, <VaultUpgradeModel>{
             "name": new GameText("Foraging_Forever"),
@@ -803,7 +1040,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("spices_so_much_faster!")
+            "description2": new GameText("spices_so_much_faster!"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(57, <VaultUpgradeModel>{
             "name": new GameText("Teh_TOM"),
@@ -817,7 +1058,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Top_1%_Score_of_all_IdleOn_players?")
+            "description2": new GameText("Top_1%_Score_of_all_IdleOn_players?"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(58, <VaultUpgradeModel>{
             "name": new GameText("Pet_Punchies"),
@@ -831,7 +1076,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("battles_easier_and_collect_new_spices!")
+            "description2": new GameText("battles_easier_and_collect_new_spices!"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(59, <VaultUpgradeModel>{
             "name": new GameText("Breeding_Knowledge"),
@@ -845,7 +1094,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Also,_rare_eggs_now_have_a_HUGE_exp_multi!")
+            "description2": new GameText("Also,_rare_eggs_now_have_a_HUGE_exp_multi!"),
+            "mastery": 61,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(60, <VaultUpgradeModel>{
             "name": new GameText("Cooking_Knowledge"),
@@ -859,7 +1112,43 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("actually_goes_up_faster_the_more_you_level_it!")
+            "description2": new GameText("actually_goes_up_faster_the_more_you_level_it!"),
+            "mastery": 61,
+            "extraLevels": [
+                [
+                    1,
+                    25
+                ],
+                [
+                    1,
+                    50
+                ],
+                [
+                    2,
+                    100
+                ],
+                [
+                    3,
+                    200
+                ],
+                [
+                    5,
+                    300
+                ],
+                [
+                    7,
+                    400
+                ],
+                [
+                    10,
+                    450
+                ]
+            ],
+            "everyLevels": [
+                25,
+                5
+            ],
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(61, <VaultUpgradeModel>{
             "name": new GameText("Vault_Mastery_II"),
@@ -873,7 +1162,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("above_with_the_Green_Highlight!!!")
+            "description2": new GameText("above_with_the_Green_Highlight!!!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1
         }),
         new VaultUpgradeBase(62, <VaultUpgradeModel>{
             "name": new GameText("Speedy_Sailing"),
@@ -887,7 +1180,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Faster_trips_mean_more_CHESTS!")
+            "description2": new GameText("Faster_trips_mean_more_CHESTS!"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1.1
         }),
         new VaultUpgradeBase(63, <VaultUpgradeModel>{
             "name": new GameText("Artifact_Find_Chance"),
@@ -901,7 +1198,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("is_the_entire_point_of_Sailing!")
+            "description2": new GameText("is_the_entire_point_of_Sailing!"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1.2100000000000002
         }),
         new VaultUpgradeBase(64, <VaultUpgradeModel>{
             "name": new GameText("Skulltrick"),
@@ -915,7 +1216,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("opening_Portals_to_the_next_map!")
+            "description2": new GameText("opening_Portals_to_the_next_map!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1.3310000000000004
         }),
         new VaultUpgradeBase(65, <VaultUpgradeModel>{
             "name": new GameText("Go_Go_Bubba_the_Seal"),
@@ -929,7 +1234,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1.4641000000000004
         }),
         new VaultUpgradeBase(66, <VaultUpgradeModel>{
             "name": new GameText("Ocean_Knowledge"),
@@ -943,7 +1252,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1.6105100000000006
         }),
         new VaultUpgradeBase(67, <VaultUpgradeModel>{
             "name": new GameText("Sailing_Loot"),
@@ -957,7 +1270,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("This_loot_is_spent_upgrading_Sailing_Boats.")
+            "description2": new GameText("This_loot_is_spent_upgrading_Sailing_Boats."),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1.7715610000000008
         }),
         new VaultUpgradeBase(68, <VaultUpgradeModel>{
             "name": new GameText("Mega_Bits"),
@@ -971,7 +1288,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("use_for_all_upgrades_within_Gaming.")
+            "description2": new GameText("use_for_all_upgrades_within_Gaming."),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 1.9487171000000012
         }),
         new VaultUpgradeBase(69, <VaultUpgradeModel>{
             "name": new GameText("Gamer_Knowledge"),
@@ -985,7 +1306,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 2.1435888100000016
         }),
         new VaultUpgradeBase(70, <VaultUpgradeModel>{
             "name": new GameText("Collection_Cashout"),
@@ -999,7 +1324,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("You've_found._Total_Bonus:+$%_Coins")
+            "description2": new GameText("You've_found._Total_Bonus:+$%_Coins"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 2.357947691000002
         }),
         new VaultUpgradeBase(71, <VaultUpgradeModel>{
             "name": new GameText("Divinity_Points"),
@@ -1013,7 +1342,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("unlock_new_Divine_gods_to_link_to!")
+            "description2": new GameText("unlock_new_Divine_gods_to_link_to!"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 2.5937424601000023
         }),
         new VaultUpgradeBase(72, <VaultUpgradeModel>{
             "name": new GameText("Divine_Knowledge"),
@@ -1027,7 +1360,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 2.8531167061100025
         }),
         new VaultUpgradeBase(73, <VaultUpgradeModel>{
             "name": new GameText("Smarter_Villagers"),
@@ -1041,7 +1378,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("all_Villagers!")
+            "description2": new GameText("all_Villagers!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 3.138428376721003
         }),
         new VaultUpgradeBase(74, <VaultUpgradeModel>{
             "name": new GameText("Super_Slab"),
@@ -1055,7 +1396,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("these_at_the_top_of_your_Slab_in_W5_town.")
+            "description2": new GameText("these_at_the_top_of_your_Slab_in_W5_town."),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 3.452271214393104
         }),
         new VaultUpgradeBase(75, <VaultUpgradeModel>{
             "name": new GameText("Better_Captains"),
@@ -1069,7 +1414,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("each_trip_they_make!")
+            "description2": new GameText("each_trip_they_make!"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 3.7974983358324144
         }),
         new VaultUpgradeBase(76, <VaultUpgradeModel>{
             "name": new GameText("Big_Blessings"),
@@ -1083,7 +1432,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Max_LV!")
+            "description2": new GameText("Max_LV!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 4.177248169415656
         }),
         new VaultUpgradeBase(77, <VaultUpgradeModel>{
             "name": new GameText("Farming_Knowledge"),
@@ -1097,7 +1450,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 4.594972986357222
         }),
         new VaultUpgradeBase(78, <VaultUpgradeModel>{
             "name": new GameText("Croppius_Evolvius"),
@@ -1111,7 +1468,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 5.054470284992945
         }),
         new VaultUpgradeBase(79, <VaultUpgradeModel>{
             "name": new GameText("Properly_Funded_Research"),
@@ -1125,7 +1486,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 5.55991731349224
         }),
         new VaultUpgradeBase(80, <VaultUpgradeModel>{
             "name": new GameText("Raw_Damage"),
@@ -1139,7 +1504,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("This_is_indeed_additive,_don't_get_too_excited.")
+            "description2": new GameText("This_is_indeed_additive,_don't_get_too_excited."),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 6.115909044841464
         }),
         new VaultUpgradeBase(81, <VaultUpgradeModel>{
             "name": new GameText("Finders_Keepers"),
@@ -1153,7 +1522,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Use_these_to_upgrade_your_Ninja_Twins!")
+            "description2": new GameText("Use_these_to_upgrade_your_Ninja_Twins!"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 6.727499949325611
         }),
         new VaultUpgradeBase(82, <VaultUpgradeModel>{
             "name": new GameText("Sneaking_Knowledge"),
@@ -1167,7 +1540,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 7.400249944258173
         }),
         new VaultUpgradeBase(83, <VaultUpgradeModel>{
             "name": new GameText("White_Essentials"),
@@ -1181,7 +1558,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("to_spend_on_Summoning_upgrades!")
+            "description2": new GameText("to_spend_on_Summoning_upgrades!"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 8.14027493868399
         }),
         new VaultUpgradeBase(84, <VaultUpgradeModel>{
             "name": new GameText("Summoning_Knowledge"),
@@ -1195,7 +1576,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 8.95430243255239
         }),
         new VaultUpgradeBase(85, <VaultUpgradeModel>{
             "name": new GameText("Bigger_Better_Beans"),
@@ -1209,7 +1594,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Night_Market!")
+            "description2": new GameText("Night_Market!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 9.84973267580763
         }),
         new VaultUpgradeBase(86, <VaultUpgradeModel>{
             "name": new GameText("24_Karat_Foods"),
@@ -1223,7 +1612,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("extra_powerful_thanks_to_the_Beanstalk!")
+            "description2": new GameText("extra_powerful_thanks_to_the_Beanstalk!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 10.834705943388395
         }),
         new VaultUpgradeBase(87, <VaultUpgradeModel>{
             "name": new GameText("Rest_of_the_Essentials"),
@@ -1237,7 +1630,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("_")
+            "description2": new GameText("_"),
+            "mastery": 89,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 11.918176537727234
         }),
         new VaultUpgradeBase(88, <VaultUpgradeModel>{
             "name": new GameText("Topheavy_Charms"),
@@ -1251,7 +1648,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("Sneaking_Charms_you_find!")
+            "description2": new GameText("Sneaking_Charms_you_find!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 13.10999419149996
         }),
         new VaultUpgradeBase(89, <VaultUpgradeModel>{
             "name": new GameText("Vault_Mastery_III"),
@@ -1265,7 +1666,11 @@ export const initVaultUpgradeRepo = () => {
             "filler1": 0,
             "filler2": 0,
             "filler3": 0,
-            "description2": new GameText("above_with_the_Red_Highlight!!!")
+            "description2": new GameText("above_with_the_Red_Highlight!!!"),
+            "mastery": undefined,
+            "extraLevels": undefined,
+            "everyLevels": undefined,
+            "costMultiplier": 14.420993610649957
         })    
 ]
 }

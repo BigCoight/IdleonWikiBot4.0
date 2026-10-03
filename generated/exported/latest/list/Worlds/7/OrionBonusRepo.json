@@ -1,8 +1,8 @@
 [
-  {"index": 0, "bonus": "+{% Class XP"},
-  {"index": 1, "bonus": "+{ Base DMG"},
-  {"index": 2, "bonus": "+{% Total DMG"},
-  {"index": 3, "bonus": "+{% Skill XP"},
-  {"index": 4, "bonus": "+{% Drop Rate"},
-  {"index": 5, "bonus": "+{ All Stat"}
+  {"index": 0, "bonus": "+{% Class XP", "amount": 5},
+  {"index": 1, "bonus": "+{ Base DMG", "amount": 10},
+  {"index": 2, "bonus": "+{% Total DMG", "amount": 2},
+  {"index": 3, "bonus": "+{% Skill XP", "amount": 4},
+  {"index": 4, "bonus": "+{% Drop Rate", "amount": 1},
+  {"index": 5, "bonus": "+{ All Stat", "amount": 2}
 ]

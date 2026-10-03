@@ -107,10 +107,9 @@
 # three verdicts are open to them.
 #
 # ONLY THE GAME'S OWN TEXT. This file is about columns the game ships. Text this
-# project assembles is not a source of marks and gets no entry: an item's
-# `misc2` holds a wiki link written by an override and a published quest reward
-# holds an ItemDisplay template call. Counted as marks those come to over
-# fifteen hundred, more than the game's own `}`.
+# project assembles is not a source of marks and gets no entry: a published
+# quest reward holds an ItemDisplay template call. Counted as marks those come
+# to over fifteen hundred, more than the game's own `}`.
 #
 # DEFAULT. A mark with no entry prints `?`. A section nobody has written entries
 # for keeps exactly the behaviour it has, and adding the first entry for a

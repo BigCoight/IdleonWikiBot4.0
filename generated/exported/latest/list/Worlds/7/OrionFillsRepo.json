@@ -1,0 +1,17 @@
+[
+  {
+    "perLevel": [
+      1,
+      0,
+      5,
+      10,
+      0,
+      5,
+      1,
+      20,
+      0
+    ],
+    "discountPerLevel": 10,
+    "restartBase": 3
+  }
+]

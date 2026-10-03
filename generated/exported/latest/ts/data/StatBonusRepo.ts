@@ -352,6 +352,15 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "CompanionRepo",
+                    "key": "slimeB",
+                    "name": "Glunko The Massive",
+                    "path": "desc",
+                    "text": "3x Total Damage, 5x Class EXP gain, 1.5x Drop Rate",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "CompanionRepo",
                     "key": "slimeR",
                     "name": "Valenslime",
                     "path": "desc",
@@ -621,6 +630,15 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "JellyObstructionRepo",
+                    "key": "37",
+                    "name": "Broken Ball",
+                    "path": "bonus",
+                    "text": "}x Total DMG",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "LabBonusRepo",
                     "key": "Animal Farm",
                     "name": "Animal Farm",
@@ -824,6 +842,15 @@ export const initStatBonusRepo = () => {
                     "name": "9:2",
                     "path": "bonus",
                     "text": "+5% TOTAL DAMAGE",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "RoyalStatueRepo",
+                    "key": "0",
+                    "name": "0",
+                    "path": "description",
+                    "text": "}千 TOTAL DAMAGE",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -1647,6 +1674,15 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "SummoningWinBonusRepo",
+                    "key": "0",
+                    "name": "0",
+                    "path": "description",
+                    "text": "<x Total DMG",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "SushiRepo",
                     "key": "Soylent Nigiri",
                     "name": "Soylent Nigiri",
@@ -2068,7 +2104,7 @@ export const initStatBonusRepo = () => {
                     "key": "EquipmentHats30",
                     "name": "Cowbo Galloneer",
                     "path": "misc1",
-                    "text": "25Base Damage",
+                    "text": "25 Base Damage",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -2104,7 +2140,7 @@ export const initStatBonusRepo = () => {
                     "key": "ObolBronzeDamage",
                     "name": "Bronze Obol of Puny Damage",
                     "path": "misc1",
-                    "text": "5Base Damage",
+                    "text": "5 Base Damage",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -2113,7 +2149,7 @@ export const initStatBonusRepo = () => {
                     "key": "ObolGoldDamage",
                     "name": "Golden Obol of Big Boy Damage",
                     "path": "misc1",
-                    "text": "20Base Damage",
+                    "text": "20 Base Damage",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -2122,7 +2158,7 @@ export const initStatBonusRepo = () => {
                     "key": "ObolPinkDamage",
                     "name": "Dementia Obol of Infinite Damage",
                     "path": "misc1",
-                    "text": "100Base Damage",
+                    "text": "100 Base Damage",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -2131,7 +2167,7 @@ export const initStatBonusRepo = () => {
                     "key": "ObolPlatinumDamage",
                     "name": "Platinum Obol of Lethal Damage",
                     "path": "misc1",
-                    "text": "50Base Damage",
+                    "text": "50 Base Damage",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -2140,7 +2176,7 @@ export const initStatBonusRepo = () => {
                     "key": "ObolSilverDamage",
                     "name": "Silver Obol of Little Damage",
                     "path": "misc1",
-                    "text": "10Base Damage",
+                    "text": "10 Base Damage",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -2203,7 +2239,7 @@ export const initStatBonusRepo = () => {
                     "key": "WorshipSkull8",
                     "name": "Slush Skull",
                     "path": "misc1",
-                    "text": "250Base Damage",
+                    "text": "250 Base Damage",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -3438,7 +3474,7 @@ export const initStatBonusRepo = () => {
                     "key": "EquipmentPendant19",
                     "name": "Cedar Pendant",
                     "path": "misc1",
-                    "text": "13Accuracy",
+                    "text": "13 Accuracy",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -3447,7 +3483,7 @@ export const initStatBonusRepo = () => {
                     "key": "EquipmentRings12",
                     "name": "Frisbee Ring",
                     "path": "misc1",
-                    "text": "35Accuracy",
+                    "text": "35 Accuracy",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -6342,6 +6378,15 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "MinigameUpgradeRepo",
+                    "key": "Darts:3",
+                    "name": "Darts:3",
+                    "path": "text",
+                    "text": "+{% Movement Speed, so you can run faster!",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "SpecificItemRepo",
                     "key": "CardsA5",
                     "name": "Baby Boa Card",
@@ -7543,6 +7588,15 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "CompanionRepo",
+                    "key": "slimeB",
+                    "name": "Glunko The Massive",
+                    "path": "desc",
+                    "text": "3x Total Damage, 5x Class EXP gain, 1.5x Drop Rate",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "CompanionRepo",
                     "key": "snakeG",
                     "name": "Baby Boa",
                     "path": "desc",
@@ -7767,11 +7821,47 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "JellyObstructionRepo",
+                    "key": "30",
+                    "name": "Surrage",
+                    "path": "bonus",
+                    "text": "}x Class EXP gain",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "JellyObstructionRepo",
+                    "key": "62",
+                    "name": "Tribunal Helmet",
+                    "path": "bonus",
+                    "text": "}x Class EXP gain",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "MeritocracyBonusRepo",
                     "key": "27",
                     "name": "27",
                     "path": "description",
                     "text": "Multiplies Class EXP gain by }x",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MinigameUpgradeRepo",
+                    "key": "Hoops:2",
+                    "name": "Hoops:2",
+                    "path": "text",
+                    "text": "+{% Class EXP when killing monsters",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MonumentRepo",
+                    "key": "1",
+                    "name": "Justice",
+                    "path": "rewards[].description",
+                    "text": "+{% Class EXP Gain",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -7844,6 +7934,15 @@ export const initStatBonusRepo = () => {
                     "name": "Legendary Green Fever",
                     "path": "bonus",
                     "text": "Raises the Max LV of certain Green Legend Talents by + . Also, }x Class EXP gain!",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "RoyalStatueRepo",
+                    "key": "3",
+                    "name": "3",
+                    "path": "description",
+                    "text": "}千 CLASS EXP",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -8276,6 +8375,15 @@ export const initStatBonusRepo = () => {
                     "name": "Exp",
                     "path": "effect",
                     "text": "%@Class Exp",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "SummoningWinBonusRepo",
+                    "key": "23",
+                    "name": "23",
+                    "path": "description",
+                    "text": "+{% Class EXP",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -9334,6 +9442,15 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "SummoningWinBonusRepo",
+                    "key": "12",
+                    "name": "12",
+                    "path": "description",
+                    "text": "+{% Skill EXP",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "TalentDetailRepo",
                     "key": "40",
                     "name": "Maestro Transfusion",
@@ -9961,6 +10078,15 @@ export const initStatBonusRepo = () => {
                     "name": "Skills Stamp",
                     "path": "descriptions[]",
                     "text": "+{ All Skill Efficiency",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "SummoningWinBonusRepo",
+                    "key": "14",
+                    "name": "14",
+                    "path": "description",
+                    "text": "<x Skill Effncy.",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -10971,6 +11097,33 @@ export const initStatBonusRepo = () => {
                     "name": "Clownhead",
                     "path": "bonus",
                     "text": "+{% extra AFK gains for research",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MonumentRepo",
+                    "key": "0",
+                    "name": "Bravery",
+                    "path": "rewards[].description",
+                    "text": "+{% All Monument AFK Gain",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MonumentRepo",
+                    "key": "1",
+                    "name": "Justice",
+                    "path": "rewards[].description",
+                    "text": "+{% All Monument AFK Gain",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MonumentRepo",
+                    "key": "2",
+                    "name": "Wisdom",
+                    "path": "rewards[].description",
+                    "text": "+{% All Monument AFK Gain",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -12055,6 +12208,15 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "SummoningWinBonusRepo",
+                    "key": "11",
+                    "name": "11",
+                    "path": "description",
+                    "text": "+{% AFK Gains",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "SushiRepo",
                     "key": "Tako Sashimi",
                     "name": "Tako Sashimi",
@@ -12767,6 +12929,24 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "JellyObstructionRepo",
+                    "key": "59",
+                    "name": "Conical Crystal",
+                    "path": "bonus",
+                    "text": "+{ Talent PTS specifically for the Royal Guardian Masterclass",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "JellyObstructionRepo",
+                    "key": "6",
+                    "name": "Mawbone",
+                    "path": "bonus",
+                    "text": "+{ Talent PTS specifically for the Royal Guardian Masterclass",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "LegendTalentRepo",
                     "key": "Super Duper Talents",
                     "name": "Super Duper Talents",
@@ -12781,6 +12961,15 @@ export const initStatBonusRepo = () => {
                     "name": "Super Talent Points",
                     "path": "description",
                     "text": "You get +1 Super Talent Point at Class LV 500, LV 600, LV 700 and so on. Spend these on Talents to give them +$ LV!",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MinigameUpgradeRepo",
+                    "key": "Darts:1",
+                    "name": "Darts:1",
+                    "path": "text",
+                    "text": "+{ Talent PTS for the first page!",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -13679,6 +13868,15 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "CompanionRepo",
+                    "key": "slimeB",
+                    "name": "Glunko The Massive",
+                    "path": "desc",
+                    "text": "3x Total Damage, 5x Class EXP gain, 1.5x Drop Rate",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "CompanionRepo",
                     "key": "slugG",
                     "name": "Lucky Slug",
                     "path": "desc",
@@ -13984,6 +14182,15 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "JellyObstructionRepo",
+                    "key": "14",
+                    "name": "Gold Bangle",
+                    "path": "bonus",
+                    "text": "}x Drop Rate",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "LabChipRepo",
                     "key": "Grounded Processor",
                     "name": "Grounded Processor",
@@ -14007,6 +14214,15 @@ export const initStatBonusRepo = () => {
                     "name": "Bronzehead",
                     "path": "bonus",
                     "text": "}x Total Damage and }x Drop Rate! @ (NOTE:All Bonuses earned from beating Opponents affect the rest of the game)",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MonumentRepo",
+                    "key": "2",
+                    "name": "Wisdom",
+                    "path": "rewards[].description",
+                    "text": "+{% Player Drop Rate",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -14061,6 +14277,15 @@ export const initStatBonusRepo = () => {
                     "name": "Divine Design",
                     "path": "bonus",
                     "text": "<. Also, +{% Drop Rate.",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "RoyalStatueRepo",
+                    "key": "1",
+                    "name": "1",
+                    "path": "description",
+                    "text": "}千 DROP RATE",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -15172,6 +15397,15 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "SummoningWinBonusRepo",
+                    "key": "9",
+                    "name": "9",
+                    "path": "description",
+                    "text": "+{% Drop Rate",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "SushiRepo",
                     "key": "Unagi Nigiri",
                     "name": "Unagi Nigiri",
@@ -16018,6 +16252,15 @@ export const initStatBonusRepo = () => {
                     "name": "Fungi Finger Pocketer",
                     "path": "description",
                     "text": "+2% extra cash from monsters for every 1 million Green Mushroom kills your account has, which can be viewed at Death Note. @ - @ Total Bonus: {%",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MinigameUpgradeRepo",
+                    "key": "Hoops:1",
+                    "name": "Hoops:1",
+                    "path": "text",
+                    "text": "+{% Coins dropped by monsters",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -17881,11 +18124,29 @@ export const initStatBonusRepo = () => {
                     "confidence": 0.7
                 },
                 {
+                    "repository": "JellyObstructionRepo",
+                    "key": "19",
+                    "name": "Sapphire Ring",
+                    "path": "bonus",
+                    "text": "}x artifact find chance",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
                     "repository": "LabBonusRepo",
                     "key": "Artifact Attraction",
                     "name": "Artifact Attraction",
                     "path": "description",
                     "text": "Artifact find chance is 1.5x higher! If you've found all artifacts at max rarity, then this bonus changes to 1,000x artifact find chance!",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "MonumentRepo",
+                    "key": "1",
+                    "name": "Justice",
+                    "path": "rewards[].description",
+                    "text": "}x Artifact Find Chance",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },
@@ -17958,6 +18219,15 @@ export const initStatBonusRepo = () => {
                     "name": "Artifosho",
                     "path": "bonuses[]",
                     "text": "+15% Artifact Find",
+                    "route": BonusRouteEnum.Phrase,
+                    "confidence": 0.7
+                },
+                {
+                    "repository": "SummoningWinBonusRepo",
+                    "key": "3",
+                    "name": "3",
+                    "path": "description",
+                    "text": "<x Artifact Find",
                     "route": BonusRouteEnum.Phrase,
                     "confidence": 0.7
                 },

@@ -1,0 +1,192 @@
+{
+  "0": {"position": 0, "upgradeIndex": 0, "upgrade": "Quick Ref Access", "price": 300},
+  "1": {"position": 1, "upgradeIndex": 12, "upgrade": "MSA Expander I", "price": 2018.52},
+  "2": {"position": 2, "upgradeIndex": 5, "upgrade": "Level Exemption", "price": 8306.3232},
+  "3": {
+    "position": 3,
+    "upgradeIndex": 8,
+    "upgrade": "The Artifact Matrix",
+    "price": 29237.495616000004
+  },
+  "4": {"position": 4, "upgradeIndex": 22, "upgrade": "Crop Depot Scientist", "price": 95334.39949824},
+  "5": {
+    "position": 5,
+    "upgradeIndex": 27,
+    "upgrade": "Reinforced Science Pencil",
+    "price": 297254.59335936
+  },
+  "6": {"position": 6, "upgradeIndex": 18, "upgrade": "Essence Confetti", "price": 900434.4679089931},
+  "7": {
+    "position": 7,
+    "upgradeIndex": 1,
+    "upgrade": "Gold Food Beanstalk",
+    "price": 2673737.2017572057
+  },
+  "8": {
+    "position": 8,
+    "upgradeIndex": 17,
+    "upgrade": "Jade Coin Magnetism",
+    "price": 7825821.628152618
+  },
+  "9": {"position": 9, "upgradeIndex": 24, "upgrade": "Science Pen", "price": 22659559.187610283},
+  "10": {
+    "position": 10,
+    "upgradeIndex": 19,
+    "upgrade": "Shrine Collective Bargaining Agreement",
+    "price": 65064778.74163517
+  },
+  "11": {"position": 11, "upgradeIndex": 25, "upgrade": "Science Marker", "price": 185590774.88264015},
+  "12": {"position": 12, "upgradeIndex": 13, "upgrade": "MSA Expander II", "price": 526518764.08774996},
+  "13": {
+    "position": 13,
+    "upgradeIndex": 16,
+    "upgrade": "No Meal Left Behind",
+    "price": 1486978710.470063
+  },
+  "14": {
+    "position": 14,
+    "upgradeIndex": 26,
+    "upgrade": "Science Featherpen",
+    "price": 4183254385.157553
+  },
+  "15": {
+    "position": 15,
+    "upgradeIndex": 7,
+    "upgrade": "Revenge of the Pickle",
+    "price": 11728855708.922926
+  },
+  "16": {"position": 16, "upgradeIndex": 9, "upgrade": "The Slab Matrix", "price": 32786134794.351467},
+  "17": {
+    "position": 17,
+    "upgradeIndex": 23,
+    "upgrade": "Science Environmentally Sourced Pencil",
+    "price": 91399047387.54865
+  },
+  "18": {"position": 18, "upgradeIndex": 14, "upgrade": "MSA Expander III", "price": 254159335694.03723},
+  "19": {
+    "position": 19,
+    "upgradeIndex": 20,
+    "upgrade": "Papa Blob's Quality Guarantee",
+    "price": 705113781442.2388
+  },
+  "20": {"position": 20, "upgradeIndex": 28, "upgrade": "Science Crayon", "price": 1951919511674.787},
+  "21": {
+    "position": 21,
+    "upgradeIndex": 2,
+    "upgrade": "Supersized Gold Beanstacking",
+    "price": 5392174451133.548
+  },
+  "22": {"position": 22, "upgradeIndex": 3, "upgrade": "Charmed, I'm Sure", "price": 14866435423496.701},
+  "23": {"position": 23, "upgradeIndex": 15, "upgrade": "Deal Sweetening", "price": 40909682961694.125},
+  "24": {
+    "position": 24,
+    "upgradeIndex": 10,
+    "upgrade": "The Spirit Matrix",
+    "price": 112370588116246.05
+  },
+  "25": {"position": 25, "upgradeIndex": 11, "upgrade": "The Crop Matrix", "price": 308115816772118.4},
+  "26": {"position": 26, "upgradeIndex": 6, "upgrade": "Gaming to the MAX", "price": 843402905041792},
+  "27": {
+    "position": 27,
+    "upgradeIndex": 21,
+    "upgrade": "Chef Geustloaf's Cutting Edge Philosophy",
+    "price": 2304830349241355
+  },
+  "28": {
+    "position": 28,
+    "upgradeIndex": 35,
+    "upgrade": "Sovereign Artifacts",
+    "price": 6288500694327210
+  },
+  "29": {"position": 29, "upgradeIndex": 30, "upgrade": "New Critter", "price": 5.259182476889438e+16},
+  "30": {
+    "position": 30,
+    "upgradeIndex": 34,
+    "upgrade": "Brighter Lighthouse Bulb",
+    "price": 4.391706838630675e+17
+  },
+  "31": {
+    "position": 31,
+    "upgradeIndex": 37,
+    "upgrade": "Laboratory Bling",
+    "price": 3.661938184047181e+18
+  },
+  "32": {
+    "position": 32,
+    "upgradeIndex": 29,
+    "upgrade": "Science Paintbrush",
+    "price": 3.0490824168117137e+19
+  },
+  "33": {
+    "position": 33,
+    "upgradeIndex": 31,
+    "upgrade": "Ionized Sigils",
+    "price": 2.5352754092714095e+20
+  },
+  "34": {
+    "position": 34,
+    "upgradeIndex": 32,
+    "upgrade": "The Endercaptain",
+    "price": 2.1052116356572583e+21
+  },
+  "35": {
+    "position": 35,
+    "upgradeIndex": 4,
+    "upgrade": "Mob Cosplay Craze",
+    "price": 1.7458114628156054e+22
+  },
+  "36": {"position": 36, "upgradeIndex": 36, "upgrade": "New Bribes", "price": 1.4459249279686715e+23},
+  "37": {
+    "position": 37,
+    "upgradeIndex": 33,
+    "upgrade": "True Godly Blessings",
+    "price": 1.1960694503439421e+24
+  },
+  "38": {
+    "position": 38,
+    "upgradeIndex": 38,
+    "upgrade": "Science Highlighter",
+    "price": 9.881987361367759e+24
+  },
+  "39": {
+    "position": 39,
+    "upgradeIndex": 39,
+    "upgrade": "Emperor Season Pass",
+    "price": 1.304800134738075e+28
+  },
+  "40": {
+    "position": 40,
+    "upgradeIndex": 40,
+    "upgrade": "Science Fancy Pen",
+    "price": 1.7208763928144255e+31
+  },
+  "41": {"position": 41, "upgradeIndex": 41, "upgrade": "Palette Slot", "price": 2.267123124073602e+34},
+  "42": {
+    "position": 42,
+    "upgradeIndex": 42,
+    "upgrade": "Another Gallery Podium",
+    "price": 2.983552217387991e+37
+  },
+  "43": {
+    "position": 43,
+    "upgradeIndex": 43,
+    "upgrade": "Coral Conservationism",
+    "price": 3.9222769329821743e+40
+  },
+  "44": {"position": 44, "upgradeIndex": 44, "upgrade": "Science Chalk", "price": 5.151118232007698e+43},
+  "45": {
+    "position": 45,
+    "upgradeIndex": 45,
+    "upgrade": "Depth Charge Disposal",
+    "price": 6.758271491109582e+46
+  },
+  "46": {
+    "position": 46,
+    "upgradeIndex": 46,
+    "upgrade": "Optimal Optometry",
+    "price": 8.85834161280563e+49
+  },
+  "47": {"position": 47, "upgradeIndex": 47, "upgrade": null, "price": null},
+  "48": {"position": 48, "upgradeIndex": 48, "upgrade": null, "price": null},
+  "49": {"position": 49, "upgradeIndex": 49, "upgrade": null, "price": null}
+}

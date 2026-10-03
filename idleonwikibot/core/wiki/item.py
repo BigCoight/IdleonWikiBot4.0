@@ -80,6 +80,17 @@ def head(item: BaseItem) -> str:
     return HEADS.get(str(item.type_gen), "InfoItem")
 
 
+#: Where a rolled keychain's second bonus is explained. The repository marks
+#: the bonus as rolled (`second_bonus_rolled`); the link is the wiki's, so it
+#: is added here and never stored in the repository layer.
+ROLLED_MISC_2 = "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
+
+
+def misc_2_shown(misc_2: object, rolled: object) -> object:
+    """An item's second bonus as the wiki shows it: the link where it is rolled."""
+    return ROLLED_MISC_2 if rolled and not misc_2 else misc_2
+
+
 def _stat_rows(item: StatItem) -> list[Parameter]:
     return [
         ("class", item.item_class),
@@ -90,7 +101,7 @@ def _stat_rows(item: StatItem) -> list[Parameter]:
         ("wis", item.wisdom),
         ("luck", item.luck),
         ("misc", item.misc_1),
-        ("misc2", item.misc_2),
+        ("misc2", misc_2_shown(item.misc_2, getattr(item, "second_bonus_rolled", False))),
         ("upgrade", item.upgrade_slots_left),
         ("defence", item.defence),
     ]

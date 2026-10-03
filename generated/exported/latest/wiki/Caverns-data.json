@@ -5684,6 +5684,1865 @@
    "maxLevel": 40
   }
  ],
+ "justiceCases": [
+  {
+   "case": 0,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "Can I has { coins pwease?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 1,
+   "npcIndex": 1,
+   "npc": "Reainmated Hand",
+   "text": "I got fined { coins by YOUR LAWS for using the 5 finger discount! Can you waive this fine? I really don't want to pay it!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "c",
+     "amount": 2,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 2,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "Your honor, I seek an investment of { coins in order to grow my Student Loans company and acquire new victims. I promise your money will double by next time you see me.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 3,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "Good afternoon, I represent a third party who would like to buy your popularity, yes ALL of it, for 2 coins per pop. Would you be interested in this?",
+   "approve": [],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 4,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "Hewwo OwO can u tell everyone they are stinky heads? Also ummmmmmmm... are you skibbidy?",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 5,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "It's a heart attack. You're currently in the hospital, you'll make a full recovery if you pay { coins for the best cardiologist.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -5,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 6,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "You're in a coma. Yea, car crash on your way to the next court case. You'll recover, but only if you pay { coins to cover the doctor fees.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -4,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 7,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "Snake attack during a weekend hike. You really are quite the extravert! But, the venom will cause quite a lot of stress if you don't buy the cure... last I checked, it currently goes for { coins.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -4,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 8,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "Shark attack during a weekend hike in the ocean. You REALLY are quite the extravert. But, without proper care that wound is going to get a lot worse! It's gonna be { coins for full medicare.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 9,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "Well that Stream could have gone better... you're a Millennial judge, of course you stream in your free time. Look, unless you give me { coins to wipe your memory, you're going to feel REALLY bad for a long time. Like, really bad.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -4,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 10,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "Uhhh... hey...? Why am I here? You seem fine. But, since I AM here, I'm a bit short on rent. Soooo give me { coins, or I'll be taking 1 mental health of yours!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 11,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "Blocked artery. Your spouse rushed you to the hospital at quite the pace, you should say thanks if you ever see them again! The bill is looking to be about { coins, are you ready to pay up?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -4,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 12,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "Someone you rejected is putting their plot into action... yea, like, right now. Don't be too surprised, you're really not that popular. You won't come out unscathed unless you pay { coins to hire a better Bailiff.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -6,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 13,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "No no, I'm not here for you. It's... well, it's Little Timmy. After that 3rd rejection, he ran home crying and won't come out of his room. It's gonna cost you { coins to make him feel better, or you can just live with the guilt.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -8,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 14,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "Uh oh, looks like your bills finally got the better of you! I guess managing money ain't so easy after all. Look, if you give me } popularity, I'll save you the embarassment of an empty coffer.",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "c",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "popcheck"
+  },
+  {
+   "case": 15,
+   "npcIndex": 4,
+   "npc": "The Harbinger",
+   "text": "You're broke...? AGAIN??? I even gave you a coin myself last time! Nope, you're not weaseling your way out of this one you sneaky beaky. Approve, reject, dismiss, I don't care, I'm taking some of your mental with me.",
+   "approve": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 16,
+   "npcIndex": 1,
+   "npc": "Reainmated Hand",
+   "text": "Good going judge, your STUPID laws just got me arrested! You HAVE to pay my bail of { coins, you OWE me for enforcing such dumb rules!!!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 17,
+   "npcIndex": 1,
+   "npc": "Reainmated Hand",
+   "text": "Here judge, I brought the { coins I owe for my previous misdemeanors. Just shake my hand first, I promise I wont do anything to damage your mental health! Hehehe...",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 5,
+     "scaled": true
+    },
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 18,
+   "npcIndex": 3,
+   "npc": "Mister Bribe",
+   "text": "Hey pal, how we doin'? You lookin' for some extra cash? I got { coins on me, take em! Don't ask questions, 'specially 'bout where I got 'em from.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 19,
+   "npcIndex": 3,
+   "npc": "Mister Bribe",
+   "text": "Hey friendo. Is me again, what's good? I got a huge score, and wanted to share some of it! Here, have { coins, but your mental health will take a hit when you hear the news tonight...",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 7,
+     "scaled": true
+    },
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 20,
+   "npcIndex": 3,
+   "npc": "Mister Bribe",
+   "text": "Aight, check it. I ain't done no dirty tricks this time, I got a shiny clean coin right 'ere, just for you! Seriously, take it!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 21,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Retirement is important, trust me I'd know! I'll give you 1 retirement chest, but it'll cost you { coins.",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    },
+    {
+     "currency": "c",
+     "amount": -2,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 22,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Retirement is the key to happiness, trust me I'd know! I'll give you 1 retirement chest, but it'll cost you } popularity.",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    },
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "popcheck"
+  },
+  {
+   "case": 23,
+   "npcIndex": 6,
+   "npc": "Scripticus",
+   "text": "Oh boy, I'm in the Justice Monument minigame again! Wanna trade some of your coins for my popularity? Also it's ok if you don't have enough coins, I have plenty of popularity to go around!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -2,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 24,
+   "npcIndex": 6,
+   "npc": "Scripticus",
+   "text": "Hey it's me, everyone's favorite wiggly piece of paper! I really want to help the next guy, can you PROMISE me you'll Approve the next case? I'll give you { coins. Please?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 3,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 25,
+   "npcIndex": 8,
+   "npc": "The Gratefulbinger",
+   "text": "I've been watching you closely, and I wanted to thank you for everything you've done for the community with a gift of { coins, and 1 Retirement Chest!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 5,
+     "scaled": false
+    },
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "m",
+     "amount": -999,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 26,
+   "npcIndex": 7,
+   "npc": "Esquire Bored Bean",
+   "text": "Mmmm yeeees, charmed your honor. Perchance could I get a loan of all your money? I will give it all back next you see me, and you would make me one very happy bean oh hohoho yeeees!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 12,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 27,
+   "npcIndex": 7,
+   "npc": "Esquire Bored Bean",
+   "text": "Huzzah, it is I! Would you like to buy a mental health, perchance? I doooo have the greatest mind ever to grace this court! All it will cost you is... HALF of all your coins!",
+   "approve": [
+    {
+     "currency": "m",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 28,
+   "npcIndex": 7,
+   "npc": "Esquire Bored Bean",
+   "text": "Hark, I have returned bearing the gift of a Retirement Chest, albeit only if you can solve my riddle. Tell me magistrate... as I am royalty, what action to me speaks loudest, yet not at all?",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 29,
+   "npcIndex": 7,
+   "npc": "Esquire Bored Bean",
+   "text": "I have a deeeelightful proposition for you! Every time you Approve a case, I will give 4 coins. However, two rejections and I will make you infinitely unpopular. Any Case Dismissal will void this deal.",
+   "approve": [],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 30,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "Can u subskwibe to my yootoob channel pwease?? Is free!!!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -2,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 31,
+   "npcIndex": 3,
+   "npc": "Mister Bribe",
+   "text": "Eyo was up my guy, I got a bit of a deal for ya. { coins, but you can't Approve that Little Timmy fella next you see him. Whatchu think?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 3,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 32,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "I stole my fwends toy, and he said I am under arrest. Can I be free pwease? I will give u { coins... did I do bribe right? Daddy teached it to me today!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 33,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Retirement is everything, trust me I'd know! I'll give you 1 retirement chest, but I want 1 mental health... unless you're down to your last one, then you can have the chest free.",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 34,
+   "npcIndex": 6,
+   "npc": "Scripticus",
+   "text": "Can I get a { coin loan to buy my next kitchen in World 4? I play the game too you know! I'll give you back the coins plus interest next time you see me, AND you'll have my gratitude!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -2,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 35,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "Greetings, I come to you today seeking a } popularity investment since my last company spilled some, well, accidentally spilled... look, I am willing to offer a LOT of coins!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "c",
+     "amount": 3,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "popcheck"
+  },
+  {
+   "case": 36,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "Greetings, I come to you today seeking a { coin investment in my time management company. I guarantee you a 250% return, but it will take 15 court cases to mature.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -5,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 37,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Retirement is the top priority, trust me! I'll give you 1 retirement chest to get you going, but I'll be taking { coins and } popularity whether you have them or not!",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    },
+    {
+     "currency": "c",
+     "amount": -2,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 38,
+   "npcIndex": 3,
+   "npc": "Mister Bribe",
+   "text": "Ok dog hear me out, I had this dope idea while I was drying out yesterday... a reverse bribe! You give me { coins, and I'll boost your popularity",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 39,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Retirement is the number one source of all things good, trust me! I'll give you 1 retirement chest completely free just to show you how right I am!",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 40,
+   "npcIndex": 9,
+   "npc": "Cool Bird",
+   "text": "Sup. Heads you win a bunch of coins, Tails you lose some coins. You wanna flip for it?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 3,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 41,
+   "npcIndex": 9,
+   "npc": "Cool Bird",
+   "text": "Sup. Heads you dope as heck, Tails you fail the vibe check. You wanna flip for it?",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 42,
+   "npcIndex": 9,
+   "npc": "Cool Bird",
+   "text": "Sup. Heads you win 2 Retirement Chests, Tails you lose 1 Retirement Chest. You wanna flip for it?",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 43,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "Greetings, I have a fantastic opportunity for you! For just { coins, I will invest in a crypto coin and will share the profits! 1 coin returned every day for 15 days!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -6,
+     "scaled": false
+    },
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 44,
+   "npcIndex": 12,
+   "npc": "Grumblo",
+   "text": "Me like coin. Me collect coin! You give me { coin, I give you random gift!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 45,
+   "npcIndex": 12,
+   "npc": "Grumblo",
+   "text": "Me like coin. Me collect coin! You give me { coin, I give you random gift!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 3,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 46,
+   "npcIndex": 12,
+   "npc": "Grumblo",
+   "text": "Me like coin. Me collect coin! You give me { coin, I give you random gift!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "m",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 47,
+   "npcIndex": 12,
+   "npc": "Grumblo",
+   "text": "Me like coin. Me collect coin! You give me { coin, I give you random gift!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 48,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "Can u make today a holiday so school is no?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 49,
+   "npcIndex": 10,
+   "npc": "Chippy",
+   "text": "Eat me eat me eat me!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 50,
+   "npcIndex": 11,
+   "npc": "Ghost",
+   "text": "Can you make it legal for me to scare people? I'll pay you handsomely, but I'll keep scaring 1 person every day, FOooOooOREVER...",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 51,
+   "npcIndex": 1,
+   "npc": "Reainmated Hand",
+   "text": "You look richer than the guy I just stole from. Give me one of your retirement chests, and I'll tell all the other Reanimated Limbs back home what a legend you are!",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": -1,
+     "scaled": false
+    },
+    {
+     "currency": "h",
+     "amount": 4,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "chestcheck"
+  },
+  {
+   "case": 52,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Retirement is worth considering, trust me I'd know! I'll give you 1 retirement chest, but it'll cost you { coins.",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 1,
+     "scaled": false
+    },
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 53,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "Good afternoon, I am seeking invesetment in my new Retirement Hedgefund! For just 1 Retirement Chest, you will receive royalties of 2 coins per day for 10 days!",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "chestcheck"
+  },
+  {
+   "case": 54,
+   "npcIndex": 9,
+   "npc": "Cool Bird",
+   "text": "Sup. Heads you the man and get 2 mental health, Tails you crazy and lose 1 mental health. You wanna flip for it?",
+   "approve": [
+    {
+     "currency": "m",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 55,
+   "npcIndex": 13,
+   "npc": "Fizarre Drink",
+   "text": "I'm not a free drink, { coin please! My effects? Well, this time around I grant the consumer some sort of Chest Magnetizer effect, lasts for 3 days I reckon...",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 56,
+   "npcIndex": 13,
+   "npc": "Fizarre Drink",
+   "text": "I'm not a free drink, { coin please! My effects? Well, this time 'round I grant the consumer a LOT of pop!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 57,
+   "npcIndex": 13,
+   "npc": "Fizarre Drink",
+   "text": "I'm not a free drink, { coin please! My effects? Well, this time 'round I grant the consumer 2 dismissals, but I am known in the state of Blunder Hills to cause mental fatigue!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "d",
+     "amount": 2,
+     "scaled": false
+    },
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 58,
+   "npcIndex": 13,
+   "npc": "Fizarre Drink",
+   "text": "I'm not a free drink, { coin please! My effects? Well, this time 'round I grant the consumer a strange ability to never ever become unpopular! Like, ever!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 59,
+   "npcIndex": 11,
+   "npc": "Ghost",
+   "text": "I'm done scaring people... I thought it was funny for a while, but now I just feel bad. Can you reinstate the ban, make it illegal again? I'll pay you!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 4,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 60,
+   "npcIndex": 13,
+   "npc": "Fizarre Drink",
+   "text": "I'm not a free drink, { coin please! My effects? Well, this time I'm just a normal drink, but there's a 1 in 4 chance I'm the limited edition glass all the internet nerds want to buy!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 61,
+   "npcIndex": 7,
+   "npc": "Esquire Bored Bean",
+   "text": "Ohohoho I have heard the stories about you judge! Oh yes indeed! Gulp gulp gulp, say no more! Shall we keep this a secret between us? Oh how I do LOVE secrets!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -4,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 62,
+   "npcIndex": 1,
+   "npc": "Reainmated Hand",
+   "text": "You are SO dumb, forcing me here whenever I break your dumb rules. Can you just make me above the law? I'll share part what I steal every time you see me, I'll even share the blame!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 63,
+   "npcIndex": 3,
+   "npc": "Mister Bribe",
+   "text": "Hey buddy, how's the grind going? Look, I got { coins on me, and you can have them all!!! Only thing is, for 3 days you won't be able to Approve anything...",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 7,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 64,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Hey buddy, life sure is a gamble sometimes! I'll give you 2 retirement chests, but if you have less coins the next time I see you than you do now, you're losing a mental health!",
+   "approve": [
+    {
+     "currency": "r",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 65,
+   "npcIndex": 14,
+   "npc": "Rupie Slug",
+   "text": "Hai!!! You're really popular, can I have some of your popularness? I give coins in return of how popular you make me!",
+   "approve": [],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 66,
+   "npcIndex": 14,
+   "npc": "Rupie Slug",
+   "text": "Heyy!!! You're really rich, can I have some of your riches? I tell all the other slugs about how much you give me!",
+   "approve": [],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 67,
+   "npcIndex": 14,
+   "npc": "Rupie Slug",
+   "text": "Hewwo!!! I think I dropped { coins around here on accident... have you seen them?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "c",
+     "amount": 3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": -5,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 68,
+   "npcIndex": 14,
+   "npc": "Rupie Slug",
+   "text": "Hii!!! You're really tough looking, can you give me a dismissal? I give you good health!",
+   "approve": [
+    {
+     "currency": "d",
+     "amount": -1,
+     "scaled": false
+    },
+    {
+     "currency": "m",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "dismisscheck"
+  },
+  {
+   "case": 69,
+   "npcIndex": 14,
+   "npc": "Rupie Slug",
+   "text": "Henlo!!! You're really awesome!! I wanna be just like you!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -5,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 70,
+   "npcIndex": 12,
+   "npc": "Grumblo",
+   "text": "Me like coin. Me collect coin! You give me { coin, I give you random DOUBLE gift!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    },
+    {
+     "currency": "r",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 71,
+   "npcIndex": 12,
+   "npc": "Grumblo",
+   "text": "Me like coin. Me collect coin! You give me { coin, I give you random gift!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "d",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 72,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "You aren't looking too well my friend... perhaps you would like some life insurance? I'll loan you some mental health, but the next time I see you, I'm taking it all back... PLUS interest... ",
+   "approve": [
+    {
+     "currency": "m",
+     "amount": 4,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 73,
+   "npcIndex": 5,
+   "npc": "Retirement Chester",
+   "text": "Have you hit the lottery? Are you looking to juice up your retirement fund to the MAX? Well look no further, for just { coins, I'll give you 2 retirement chests!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -10,
+     "scaled": true
+    },
+    {
+     "currency": "r",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 74,
+   "npcIndex": 15,
+   "npc": "Concerned Poppy",
+   "text": "Uhm, hello. I was wondering if you could set an example for the kids of how popularity isn't everything? I promise the next time I see you, you'll ironically be more popular than ever by being such a good role model!",
+   "approve": [],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 75,
+   "npcIndex": 15,
+   "npc": "Concerned Poppy",
+   "text": "Um, hey there. I was thinking maybe you had { coins I could borrow? I'll get Scripticus to pay you back next time you see him, and I'll even add a little extra as a way to say thanks!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -4,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 5,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -3,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 76,
+   "npcIndex": 15,
+   "npc": "Concerned Poppy",
+   "text": "Ummm, greetings your honor. Would you have any interest in buying my dismissal for { coins? I just can't bring myself to say no to anyone...",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -6,
+     "scaled": true
+    },
+    {
+     "currency": "d",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -2,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 77,
+   "npcIndex": 15,
+   "npc": "Concerned Poppy",
+   "text": "Uh, hello there. Could you consider maybe telling lava to lower the cost of Megafish? I just think it would be nice for the players to get more of them is all...",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -2,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 78,
+   "npcIndex": 15,
+   "npc": "Concerned Poppy",
+   "text": "Uhm, hi. Could you spare me a mental health? I'll give you all { coins I have to my name, I really need it...",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 10,
+     "scaled": true
+    },
+    {
+     "currency": "m",
+     "amount": -1,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -2,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 79,
+   "npcIndex": 15,
+   "npc": "Concerned Poppy",
+   "text": "Hey there judge. I just wanted to tell you what a fantastic job you've done, and how much we appreciate the effort you put into your decisions. It's not much, but I collected { coins from everyone who wanted to express their thanks.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 2,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -40,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 80,
+   "npcIndex": 16,
+   "npc": "Billionaire Chester",
+   "text": "Well well well aren't you lucky! It is I, BILLIONAIRE Chester! Unlike my cousin, I care not for retirement, and I need nothing from you! In fact, would you be interested in a FREE gift? It's a juicy one!",
+   "approve": [],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 81,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "'Musical Theme Plays' OOH OHH TEH ICE CWEAM TRUCK! Can I has { coins to buy a red ice cream pwease?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 82,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "'Musical Theme Plays' OOH OHH TEH ICE CWEAM TRUCK AGAIN!!! Can I has { coins to buy a blue ice cream supreme pwease?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -1,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 83,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "'Musical Theme Plays' OOH OHH TEH ICE CWEAM TRUCK AGAIN AGAIN!!!! Can I has { coins to buy a yellow ice cream mega deluxe pwease?",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -2,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 84,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "'Musical Theme Plays' Nonono I cant eat more I'm full.. Thank u so so sooooo much for those ice cweams, they were yummy for real! Can I give u a hug pwease ur da best!",
+   "approve": [
+    {
+     "currency": "m",
+     "amount": 4,
+     "scaled": false
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -999,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 85,
+   "npcIndex": 2,
+   "npc": "Head Honcho of Big Biz LLC",
+   "text": "Greetings, are you interested in making some big money? I have a client, some guy in a grim reaper costume, who is ready to give you { coins! All you have to do is sign this contract saying you'll NEVER dismiss him.",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": 20,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "approveCheck": "no"
+  },
+  {
+   "case": 86,
+   "npcIndex": 14,
+   "npc": "Rupie Slug",
+   "text": "Omg hi hi! You have been so nice to me, you're an inspiration! I will let you touch my rupie, it has magic power to SWAP your Coins and Popularity!!! You'll also get a mental health, because magic!",
+   "approve": [
+    {
+     "currency": "m",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "reject": [],
+   "approveCheck": "no"
+  },
+  {
+   "case": 87,
+   "npcIndex": 12,
+   "npc": "Grumblo",
+   "text": "Me like coin. Me collect coin! You give me { coin, I give you random DOUBLE gift!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -3,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 4,
+     "scaled": true
+    }
+   ],
+   "reject": [],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 88,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "Can I has fwee stuff pls? Liiike I want fwee stuff!!! I think you should giff me { coins! You BETTER not say no!!!",
+   "approve": [
+    {
+     "currency": "c",
+     "amount": -2,
+     "scaled": true
+    },
+    {
+     "currency": "h",
+     "amount": 1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -5,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "coincheck"
+  },
+  {
+   "case": 89,
+   "npcIndex": 0,
+   "npc": "Little Timmy",
+   "text": "your a big poopy head! fr fr you stink!! daddy told me all about how MEAN you are when I visited him in jail last week!!!",
+   "approve": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "reject": [
+    {
+     "currency": "h",
+     "amount": -1,
+     "scaled": true
+    }
+   ],
+   "approveCheck": "no"
+  }
+ ],
  "harp": {
   "strings": [
    {
@@ -6452,6 +8311,28 @@
    "grows": false,
    "text": "World 8 bonus... what will it be...?",
    "note": ""
+  }
+ ],
+ "bellActions": [
+  {
+   "action": 0,
+   "name": "Ring",
+   "text": "Ring the bell to get +1 LV of a random bonus"
+  },
+  {
+   "action": 1,
+   "name": "Ping",
+   "text": "Ping the bell to find an Opal instantly"
+  },
+  {
+   "action": 2,
+   "name": "Clean",
+   "text": "Clean the bell for a % chance to unlock a new improvement method"
+  },
+  {
+   "action": 3,
+   "name": "Renew",
+   "text": "Renew the bell to reset all bonuses but keep improvement methods and opals"
   }
  ],
  "bellMethods": [

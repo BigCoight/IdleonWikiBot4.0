@@ -1,0 +1,21 @@
+[
+  {"slot": 2, "captainCost": 69, "shipCost": 117},
+  {"slot": 3, "captainCost": 262, "shipCost": 460},
+  {"slot": 4, "captainCost": 734, "shipCost": 1332},
+  {"slot": 5, "captainCost": 1783, "shipCost": 3345},
+  {"slot": 6, "captainCost": 3980, "shipCost": 7701},
+  {"slot": 7, "captainCost": 8382, "shipCost": 16713},
+  {"slot": 8, "captainCost": 16925, "shipCost": 34725},
+  {"slot": 9, "captainCost": 33083, "shipCost": 69782},
+  {"slot": 10, "captainCost": 63030, "shipCost": 136559},
+  {"slot": 11, "captainCost": 117603, "shipCost": 261531},
+  {"slot": 12, "captainCost": 215656, "shipCost": 491968},
+  {"slot": 13, "captainCost": 389721, "shipCost": 911546},
+  {"slot": 14, "captainCost": 695530, "shipCost": 1667241},
+  {"slot": 15, "captainCost": 1227944, "shipCost": 3015463},
+  {"slot": 16, "captainCost": 2147511, "shipCost": 5400824},
+  {"slot": 17, "captainCost": 3724545, "shipCost": 9590051},
+  {"slot": 18, "captainCost": 6412057, "shipCost": 16898833},
+  {"slot": 19, "captainCost": 10966007, "shipCost": 29574708},
+  {"slot": 20, "captainCost": 18643001, "shipCost": 51441304}
+]

@@ -1,0 +1,10 @@
+{
+  "0": {"index": 0, "description": "}千 TOTAL DAMAGE", "baseBonus": 200, "bonusPerLevel": 15},
+  "1": {"index": 1, "description": "}千 DROP RATE", "baseBonus": 50, "bonusPerLevel": 5},
+  "2": {"index": 2, "description": "}千 EXTRA KILLS", "baseBonus": 30, "bonusPerLevel": 3},
+  "3": {"index": 3, "description": "}千 CLASS EXP", "baseBonus": 300, "bonusPerLevel": 20},
+  "4": {"index": 4, "description": "4", "baseBonus": 10, "bonusPerLevel": 3},
+  "5": {"index": 5, "description": "5", "baseBonus": 10, "bonusPerLevel": 3},
+  "6": {"index": 6, "description": "6", "baseBonus": 10, "bonusPerLevel": 3},
+  "7": {"index": 7, "description": "7", "baseBonus": 10, "bonusPerLevel": 3}
+}

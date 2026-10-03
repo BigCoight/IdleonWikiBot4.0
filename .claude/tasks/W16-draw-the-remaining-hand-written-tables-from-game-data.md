@@ -48,6 +48,11 @@ Office orders, card packs, flags, forge, Worship, and the boss lines
   (W1, W2, W6, W11, W13, W14, W15) for place names written as plain text.
   `T.area` in `Module:GameTable` is the helper W6 used for Research and Coral
   Reef.
+- **Godshard Vein and Gold Vein's drop tables** (the maintainer, 2026-10-03):
+  hand-typed `{{DropTable}}` rows with no chance render "1 in INF" (Godshard
+  Vein's "Coin 0" row; Gold Vein's Mining Overalls row). Draw them from data,
+  or carry the wiki's rows with their real chance; no row may show
+  `1 in INF`.
 - **`Events/Shop` moved to W20** (2026-10-02), which fills it from both archives
   with the years each item was active.
 - **Tables written as HTML tags**, which the first inventory did not read: the

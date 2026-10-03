@@ -87,6 +87,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      each drawn from real data on its own sandbox page, screenshotted at
      375px and desktop, shown side by side with its cost. The maintainer
      picks by looking.
+   - **Every bot table moves onto `Module:GameTable`** (the maintainer,
+     2026-10-03): the 16 modules that bypass it and the hand-built tables in
+     the partly migrated ones, each rendered before and after on every page
+     that uses it, row for row.
    - **The new look is opt-in first**: off by default; a Beta gadget for
      logged-in editors and a "Try the new look" switch for every reader
      (remembered in the browser, and `?newlook=1`). The `MediaWiki:` gadget

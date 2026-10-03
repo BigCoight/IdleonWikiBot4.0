@@ -7,7 +7,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Produce +{ Meat Slices per second. @ Click the upgrade again to upgrade it! @ Or, Hold Down on an upgrade to upgrade fast!"
+    "description": "Produce +{ Meat Slices per second. @ Click the upgrade again to upgrade it! @ Or, Hold Down on an upgrade to upgrade fast!",
+    "discount": false
   },
   "Happi Boi": {
     "name": "Happi Boi",
@@ -17,7 +18,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Unlocks the Happiness Meter, multiplying Meat Slice production! @ You can pat Bubba $ times per hour, giving +{ Happiness each time. @ Your next pats come in ~"
+    "description": "Unlocks the Happiness Meter, multiplying Meat Slice production! @ You can pat Bubba $ times per hour, giving +{ Happiness each time. @ Your next pats come in ~",
+    "discount": false
   },
   "Good Meat": {
     "name": "Good Meat",
@@ -27,7 +29,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Boosts Meat Slice production by +{%"
+    "description": "Boosts Meat Slice production by +{%",
+    "discount": false
   },
   "Bubba Boon": {
     "name": "Bubba Boon",
@@ -37,7 +40,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Gain a permanent bonus for the rest of IdleOn! @ This upgrade never resets, so those bonuses at the bottom are permanent!"
+    "description": "Gain a permanent bonus for the rest of IdleOn! @ This upgrade never resets, so those bonuses at the bottom are permanent!",
+    "discount": false
   },
   "Bargain": {
     "name": "Bargain",
@@ -47,7 +51,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "All upgrades are $% cheaper"
+    "description": "All upgrades are $% cheaper",
+    "discount": true
   },
   "Buyer Grin": {
     "name": "Buyer Grin",
@@ -57,7 +62,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Bubba gains +$ Happiness for every upgrade you purchase!"
+    "description": "Bubba gains +$ Happiness for every upgrade you purchase!",
+    "discount": false
   },
   "Charisma": {
     "name": "Charisma",
@@ -67,7 +73,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Unlocks the Charisma Chart, boosting stats as you level up attributes! @ Click the (?) Icon to get started! @ This upgrade boosts attribute Lv Up speed by +{%"
+    "description": "Unlocks the Charisma Chart, boosting stats as you level up attributes! @ Click the (?) Icon to get started! @ This upgrade boosts attribute Lv Up speed by +{%",
+    "discount": false
   },
   "2nd Slice": {
     "name": "2nd Slice",
@@ -77,7 +84,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Produce an extra +{ Meat Slices per second"
+    "description": "Produce an extra +{ Meat Slices per second",
+    "discount": false
   },
   "Megaflesh": {
     "name": "Megaflesh",
@@ -87,7 +95,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Reset it all. Get a permanent Megaflesh."
+    "description": "Reset it all. Get a permanent Megaflesh.",
+    "discount": false
   },
   "Fun Gifts": {
     "name": "Fun Gifts",
@@ -97,7 +106,8 @@
     "maxLevel": 6,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Start each run with a new gift. You can choose from { different options!"
+    "description": "Start each run with a new gift. You can choose from { different options!",
+    "discount": false
   },
   "Open Gift": {
     "name": "Open Gift",
@@ -107,7 +117,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Trigger the effect of your gifts! Remember, each one has a unique effect!"
+    "description": "Trigger the effect of your gifts! Remember, each one has a unique effect!",
+    "discount": false
   },
   "Great Meat": {
     "name": "Great Meat",
@@ -117,7 +128,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Boosts Meat Slice production by +{%"
+    "description": "Boosts Meat Slice production by +{%",
+    "discount": false
   },
   "Dice Roll": {
     "name": "Dice Roll",
@@ -127,7 +139,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice. @ Price resets in ~"
+    "description": "Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice. @ Price resets in ~",
+    "discount": false
   },
   "Super Chart": {
     "name": "Super Chart",
@@ -137,7 +150,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "All Attributes from Bubba's Charisma Chart give a }x higher bonus!"
+    "description": "All Attributes from Bubba's Charisma Chart give a }x higher bonus!",
+    "discount": false
   },
   "More Dice": {
     "name": "More Dice",
@@ -147,7 +161,8 @@
     "maxLevel": 6,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Increase the number of Dice you roll by +{"
+    "description": "Increase the number of Dice you roll by +{",
+    "discount": false
   },
   "Smoker": {
     "name": "Smoker",
@@ -157,7 +172,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Unlock the Smoker, making Smoked Meats that multiply Meat Slice production! @ Each upgrade makes a Smoked Meat based on how long you wait! @ Your smoker has been smoking for ~"
+    "description": "Unlock the Smoker, making Smoked Meats that multiply Meat Slice production! @ Each upgrade makes a Smoked Meat based on how long you wait! @ Your smoker has been smoking for ~",
+    "discount": false
   },
   "More Sides": {
     "name": "More Sides",
@@ -167,7 +183,8 @@
     "maxLevel": 9,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Increase the number of sides of each Dice by +{, so your highest possible dice roll is now $!"
+    "description": "Increase the number of sides of each Dice by +{, so your highest possible dice roll is now $!",
+    "discount": false
   },
   "Uber Gifts": {
     "name": "Uber Gifts",
@@ -177,7 +194,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "The passive bonus of your gifts is }x higher!"
+    "description": "The passive bonus of your gifts is }x higher!",
+    "discount": false
   },
   "Cost Saver": {
     "name": "Cost Saver",
@@ -187,7 +205,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "All upgrades are $% cheaper"
+    "description": "All upgrades are $% cheaper",
+    "discount": true
   },
   "Best Meat": {
     "name": "Best Meat",
@@ -197,7 +216,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Boosts Meat Slice production by +{%"
+    "description": "Boosts Meat Slice production by +{%",
+    "discount": false
   },
   "Real Love": {
     "name": "Real Love",
@@ -207,7 +227,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "All happiness gained for Bubba from all sources is now }x higher!"
+    "description": "All happiness gained for Bubba from all sources is now }x higher!",
+    "discount": false
   },
   "Spare Coins": {
     "name": "Spare Coins",
@@ -217,7 +238,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "{% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer..."
+    "description": "{% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer...",
+    "discount": false
   },
   "Loaded Dice": {
     "name": "Loaded Dice",
@@ -227,7 +249,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Your dice are all {% luckier. This will make low rolls rarer, and big rolls more common!"
+    "description": "Your dice are all {% luckier. This will make low rolls rarer, and big rolls more common!",
+    "discount": false
   },
   "3rd Slice": {
     "name": "3rd Slice",
@@ -237,7 +260,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "Produce and extra +{ Meat Slices per second"
+    "description": "Produce and extra +{ Meat Slices per second",
+    "discount": false
   },
   "Crossover": {
     "name": "Crossover",
@@ -247,7 +271,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "+{% Meat Slice production per POW 10 fish you own over at Poppy's Fish Pond!"
+    "description": "+{% Meat Slice production per POW 10 fish you own over at Poppy's Fish Pond!",
+    "discount": false
   },
   "2X Smoke": {
     "name": "2X Smoke",
@@ -257,7 +282,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "You now get double Smoked Meat when curing! Not every time, but {% of the time!"
+    "description": "You now get double Smoked Meat when curing! Not every time, but {% of the time!",
+    "discount": false
   },
   "Perma Sale": {
     "name": "Perma Sale",
@@ -267,7 +293,8 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "All upgrades are $% cheaper"
+    "description": "All upgrades are $% cheaper",
+    "discount": true
   },
   "Big Ol Coin": {
     "name": "Big Ol Coin",
@@ -277,6 +304,7 @@
     "maxLevel": 999,
     "unreadColumn5": 0,
     "unreadColumn6": 0,
-    "description": "{% chance to find two coins instead of one when finding Spare Coins!"
+    "description": "{% chance to find two coins instead of one when finding Spare Coins!",
+    "discount": false
   }
 }

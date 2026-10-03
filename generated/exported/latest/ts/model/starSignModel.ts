@@ -6,6 +6,7 @@ export interface StarSignModel {
     bonuses?: GameText[],
     x?: number,
     y?: number,
+    interfaceRow?: number,
     previousRequired?: number,
     cost?: number
 }

@@ -18,7 +18,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("B|C|E|F|H|BCEFH"),
             "reward": "TaskSa1",
             "bonusPerLevel": 0,
-            "shop": 0
+            "shop": 0,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(1, <TaskShopEntryModel>{
             "description1": new GameText("All_Blunder_Hills_Monsters_respawn_+{%"),
@@ -31,7 +32,24 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSa2",
             "bonusPerLevel": 2,
-            "shop": 0
+            "shop": 0,
+            "monsters": [
+                "mushG",
+                "frogG",
+                "beanG",
+                "poopSmall",
+                "ratB",
+                "slimeG",
+                "snakeG",
+                "carrotO",
+                "branch",
+                "acorn",
+                "goblinG",
+                "plank",
+                "frogBIG",
+                "mushR",
+                "mushW"
+            ]
         }),
         new TaskShopEntryBase(2, <TaskShopEntryModel>{
             "description1": new GameText("+{%_EXP_Gain_for_the_lowest_leveled"),
@@ -44,7 +62,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSb5",
             "bonusPerLevel": 4,
-            "shop": 0
+            "shop": 0,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(3, <TaskShopEntryModel>{
             "description1": new GameText("Sets_the_Max_Lv._to_{_For_the_'Goblet"),
@@ -57,7 +76,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSbb1",
             "bonusPerLevel": 5,
-            "shop": 0
+            "shop": 0,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(4, <TaskShopEntryModel>{
             "description1": new GameText("Bosses_can_now_drop_Boss_Keys._4%"),
@@ -70,7 +90,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSb4",
             "bonusPerLevel": 7,
-            "shop": 0
+            "shop": 0,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(5, <TaskShopEntryModel>{
             "description1": new GameText("Unlocks_recipe_to_craft_Amarok_}."),
@@ -83,7 +104,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Shoes|Pants|Torso|Helmet|Pendant|SoldOut"),
             "reward": "SmithingRecipes1",
             "bonusPerLevel": 0,
-            "shop": 0
+            "shop": 0,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(6, <TaskShopEntryModel>{
             "description1": new GameText("+{%_higher_chance_for_Minibosses_in"),
@@ -96,7 +118,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TalentBook1",
             "bonusPerLevel": 30,
-            "shop": 0
+            "shop": 0,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(7, <TaskShopEntryModel>{
             "description1": new GameText("IDK_YET"),
@@ -109,7 +132,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 0,
-            "shop": 0
+            "shop": 0,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(8, <TaskShopEntryModel>{
             "description1": new GameText("Monsters_now_drop_Obols._+5%_drop"),
@@ -122,7 +146,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("A|B|C|E|F|H"),
             "reward": "TaskSb3",
             "bonusPerLevel": 5,
-            "shop": 1
+            "shop": 1,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(9, <TaskShopEntryModel>{
             "description1": new GameText("All_Yum-Yum_Desert_Mobs_respawn_+{%"),
@@ -135,7 +160,21 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSb2",
             "bonusPerLevel": 2,
-            "shop": 1
+            "shop": 1,
+            "monsters": [
+                "jarSand",
+                "mimicA",
+                "crabcake",
+                "shovelR",
+                "coconut",
+                "sandcastle",
+                "pincermin",
+                "potato",
+                "steak",
+                "moonman",
+                "sandgiant",
+                "snailZ"
+            ]
         }),
         new TaskShopEntryBase(10, <TaskShopEntryModel>{
             "description1": new GameText("+2%_AFK_Gains_for_your_first_{"),
@@ -148,7 +187,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSa3",
             "bonusPerLevel": 1,
-            "shop": 1
+            "shop": 1,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(11, <TaskShopEntryModel>{
             "description1": new GameText("Boosts_Max_Lv._to_{_for_'Convert_Better"),
@@ -161,7 +201,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSb1",
             "bonusPerLevel": 5,
-            "shop": 1
+            "shop": 1,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(12, <TaskShopEntryModel>{
             "description1": new GameText("World_bosses_can_now_drop_gems._+7%"),
@@ -174,7 +215,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSa4",
             "bonusPerLevel": 7,
-            "shop": 1
+            "shop": 1,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(13, <TaskShopEntryModel>{
             "description1": new GameText("Unlocks_recipe_to_craft_Efaunt_}."),
@@ -187,7 +229,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Shoes|Pants|Torso|Helmet|Ring|SoldOut"),
             "reward": "SmithingRecipes2",
             "bonusPerLevel": 0,
-            "shop": 1
+            "shop": 1,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(14, <TaskShopEntryModel>{
             "description1": new GameText("+{%_higher_chance_for_Minibosses_in"),
@@ -200,7 +243,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TalentBook1",
             "bonusPerLevel": 30,
-            "shop": 1
+            "shop": 1,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(15, <TaskShopEntryModel>{
             "description1": new GameText("+{%_arcade_ball_gain_rate,_so_you"),
@@ -213,7 +257,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSbb2",
             "bonusPerLevel": 5,
-            "shop": 1
+            "shop": 1,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(16, <TaskShopEntryModel>{
             "description1": new GameText("1st,_3rd_purchase_give_+1_Build_Slot,"),
@@ -226,7 +271,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("A|B|C|E|F|H"),
             "reward": "TaskSc1",
             "bonusPerLevel": 5,
-            "shop": 2
+            "shop": 2,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(17, <TaskShopEntryModel>{
             "description1": new GameText("All_Frostbite_Tundra_Mobs_respawn_+{%"),
@@ -239,7 +285,23 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSc2",
             "bonusPerLevel": 2,
-            "shop": 2
+            "shop": 2,
+            "monsters": [
+                "sheep",
+                "flake",
+                "stache",
+                "ram",
+                "bloque",
+                "mamoth",
+                "snowball",
+                "penguin",
+                "thermostat",
+                "glass",
+                "snakeB",
+                "speaker",
+                "eye",
+                "skele2"
+            ]
         }),
         new TaskShopEntryBase(18, <TaskShopEntryModel>{
             "description1": new GameText("+{_Max_possible_Lv_of_Talent_books"),
@@ -252,7 +314,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSc3",
             "bonusPerLevel": 2,
-            "shop": 2
+            "shop": 2,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(19, <TaskShopEntryModel>{
             "description1": new GameText("Boosts_Max_Lv._to_{_for_'Telekinetic"),
@@ -265,7 +328,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSc5",
             "bonusPerLevel": 5,
-            "shop": 2
+            "shop": 2,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(20, <TaskShopEntryModel>{
             "description1": new GameText("+0.5%_Printer_Sample_Size_per_purchase."),
@@ -278,7 +342,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSc4",
             "bonusPerLevel": 0.5,
-            "shop": 2
+            "shop": 2,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(21, <TaskShopEntryModel>{
             "description1": new GameText("Unlocks_recipe_to_craft_Chizoar_}."),
@@ -291,7 +356,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Shoes|Pants|Torso|Helmet|Pendant|SoldOut"),
             "reward": "SmithingRecipes3",
             "bonusPerLevel": 0,
-            "shop": 2
+            "shop": 2,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(22, <TaskShopEntryModel>{
             "description1": new GameText("Refinery_Salt_Costs_don't_scale_beyond"),
@@ -304,7 +370,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSc6",
             "bonusPerLevel": 1,
-            "shop": 2
+            "shop": 2,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(23, <TaskShopEntryModel>{
             "description1": new GameText("+{%_higher_chance_for_Minibosses_in"),
@@ -317,7 +384,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 0,
-            "shop": 2
+            "shop": 2,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(24, <TaskShopEntryModel>{
             "description1": new GameText("The_first_+{_kills_each_day_are"),
@@ -330,7 +398,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("A|B|C|E|F|H"),
             "reward": "TaskSbd2",
             "bonusPerLevel": 1,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(25, <TaskShopEntryModel>{
             "description1": new GameText("All_Hyperion_Nebula_Mobs_respawn_+{%"),
@@ -343,7 +412,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSbd1",
             "bonusPerLevel": 2,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(26, <TaskShopEntryModel>{
             "description1": new GameText("+{_egg_capacity_in_the_Nest._Those_Mobs"),
@@ -356,7 +426,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSbd4",
             "bonusPerLevel": 1,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(27, <TaskShopEntryModel>{
             "description1": new GameText("Boosts_Max_Lv._to_{_for_'Spice_Spillage'"),
@@ -369,7 +440,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSbd5",
             "bonusPerLevel": 20,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(28, <TaskShopEntryModel>{
             "description1": new GameText("+{_connection_range_in_the_Lab,_so"),
@@ -382,7 +454,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSbd3",
             "bonusPerLevel": 1,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(29, <TaskShopEntryModel>{
             "description1": new GameText("Unlocks_recipe_to_craft_Troll_}."),
@@ -395,7 +468,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Shoes|Pants|Torso|Helmet|SoldOut"),
             "reward": "SmithingRecipes4",
             "bonusPerLevel": 0,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(30, <TaskShopEntryModel>{
             "description1": new GameText("+{_Bubbles_upgraded_by_'No_Bubble_Left"),
@@ -408,7 +482,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSbd6",
             "bonusPerLevel": 1,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(31, <TaskShopEntryModel>{
             "description1": new GameText("IDK_YET"),
@@ -421,7 +496,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 0,
-            "shop": 3
+            "shop": 3,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(32, <TaskShopEntryModel>{
             "description1": new GameText("+{_Talent_Pts_for_Tab_4,_so_you_can"),
@@ -434,7 +510,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TalentPoint4",
             "bonusPerLevel": 3,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(33, <TaskShopEntryModel>{
             "description1": new GameText("All_Smolderin_Plateau_Mobs_respawn_+{%"),
@@ -447,7 +524,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSe1",
             "bonusPerLevel": 2,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(34, <TaskShopEntryModel>{
             "description1": new GameText("+{_Loot_Pile_Capacity._More_sailing"),
@@ -460,7 +538,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSe2",
             "bonusPerLevel": 1,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(35, <TaskShopEntryModel>{
             "description1": new GameText("Boosts_Max_Lv._to_{_for_'Stat_Overload'"),
@@ -473,7 +552,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSe4",
             "bonusPerLevel": 30,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(36, <TaskShopEntryModel>{
             "description1": new GameText("+{%_EXP_for_Sailing,_Divinity,_and"),
@@ -486,7 +566,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSe3",
             "bonusPerLevel": 5,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(37, <TaskShopEntryModel>{
             "description1": new GameText("Unlocks_recipe_to_craft_Kattle_}."),
@@ -499,7 +580,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Shoes|Pants|Torso|Helmet|Spear|Bow|Wand|Gloves|Scarf|SoldOut"),
             "reward": "SmithingRecipes5",
             "bonusPerLevel": 0,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(38, <TaskShopEntryModel>{
             "description1": new GameText("+{%_reduction_in_Atom_Upgrade_Costs,"),
@@ -512,7 +594,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSe5",
             "bonusPerLevel": 5,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(39, <TaskShopEntryModel>{
             "description1": new GameText("IDK_YET"),
@@ -525,7 +608,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 0,
-            "shop": 4
+            "shop": 4,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(40, <TaskShopEntryModel>{
             "description1": new GameText("+{_Talent_Pts_for_the_5th_tab,_which"),
@@ -538,7 +622,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TalentPoint5",
             "bonusPerLevel": 5,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(41, <TaskShopEntryModel>{
             "description1": new GameText("All_Spirited_Valley_Mobs_respawn_+{%"),
@@ -551,7 +636,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSz1",
             "bonusPerLevel": 1,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(42, <TaskShopEntryModel>{
             "description1": new GameText("+{%_Farming_EXP_and_OG_chance,_and_the"),
@@ -564,7 +650,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSz2",
             "bonusPerLevel": 2,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(43, <TaskShopEntryModel>{
             "description1": new GameText("+{%_Jade_Gain,_permanently."),
@@ -577,7 +664,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSz3",
             "bonusPerLevel": 3,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(44, <TaskShopEntryModel>{
             "description1": new GameText("+{%_Larger_bonuses_to_all_your"),
@@ -590,7 +678,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "TaskSz4",
             "bonusPerLevel": 1,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(45, <TaskShopEntryModel>{
             "description1": new GameText("Unlocks_recipe_to_craft_Emperor_}."),
@@ -603,7 +692,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Shoes|Pants|Torso|Helmet|SoldOut"),
             "reward": "SmithingRecipes6",
             "bonusPerLevel": 0,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(46, <TaskShopEntryModel>{
             "description1": new GameText("IDK_YET"),
@@ -616,7 +706,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 5,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(47, <TaskShopEntryModel>{
             "description1": new GameText("IDK_YET"),
@@ -629,7 +720,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 0,
-            "shop": 5
+            "shop": 5,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(48, <TaskShopEntryModel>{
             "description1": new GameText("+{%_Spelunking_POW,_but_like,_it's_a"),
@@ -642,7 +734,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Tasksy1",
             "bonusPerLevel": 15,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(49, <TaskShopEntryModel>{
             "description1": new GameText("All_Shimmerfin_Deep_Mobs_respawn_+{%"),
@@ -655,7 +748,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Tasksy2",
             "bonusPerLevel": 1,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(50, <TaskShopEntryModel>{
             "description1": new GameText("+{_max_Stamina_for_all_characters"),
@@ -668,7 +762,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Tasksy3",
             "bonusPerLevel": 20,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(51, <TaskShopEntryModel>{
             "description1": new GameText("+{_Research_PTS."),
@@ -681,7 +776,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Tasksy4",
             "bonusPerLevel": 1,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(52, <TaskShopEntryModel>{
             "description1": new GameText("+{%_Minehead_Currency_Gain!"),
@@ -694,7 +790,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Tasksy5",
             "bonusPerLevel": 10,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(53, <TaskShopEntryModel>{
             "description1": new GameText("Unlocks_recipe_to_craft_Nautilus_}."),
@@ -707,7 +804,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Shoes|Pants|Torso|Helmet|SoldOut"),
             "reward": "SmithingRecipes7",
             "bonusPerLevel": 0,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(54, <TaskShopEntryModel>{
             "description1": new GameText("IDK_YET"),
@@ -720,7 +818,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 5,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         }),
         new TaskShopEntryBase(55, <TaskShopEntryModel>{
             "description1": new GameText("IDK_YET"),
@@ -733,7 +832,8 @@ export const initTaskShopUpgradeRepo = () => {
             "levelText": new GameText("Blank420q"),
             "reward": "Blank",
             "bonusPerLevel": 0,
-            "shop": 6
+            "shop": 6,
+            "monsters": undefined
         })    
 ]
 }

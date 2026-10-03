@@ -6,5 +6,6 @@ export interface LegendTalentModel {
     bonusValue?: number,
     unreadColumn3: GameText,
     bonus: GameText,
-    description: GameText
+    description: GameText,
+    position?: number
 }

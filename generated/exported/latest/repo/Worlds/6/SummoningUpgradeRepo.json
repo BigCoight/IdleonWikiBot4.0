@@ -10,7 +10,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": -1,
-    "bonus": "+{% White Essence generated per hour for each win across all colours. @ Total bonus: +}%"
+    "bonus": "+{% White Essence generated per hour for each win across all colours. @ Total bonus: +}%",
+    "discount": false
   },
   "Unit Health": {
     "screenX": 374,
@@ -23,7 +24,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 0,
-    "bonus": "Increases the HP of all summoned units in competition by +{"
+    "bonus": "Increases the HP of all summoned units in competition by +{",
+    "discount": false
   },
   "Familiar": {
     "screenX": 479,
@@ -36,7 +38,8 @@
     "summonLevelReq": 0,
     "maxLevel": 25,
     "idReq": 0,
-    "bonus": "Summons a slime familiar to chill in your sanctuary, generating 10 Summoning EXP every hour. @ Cost resets in"
+    "bonus": "Summons a slime familiar to chill in your sanctuary, generating 10 Summoning EXP every hour. @ Cost resets in",
+    "discount": false
   },
   "Unit Damage": {
     "screenX": 391,
@@ -49,7 +52,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 1,
-    "bonus": "Increases the DMG of all summoned units in competition by +{"
+    "bonus": "Increases the DMG of all summoned units in competition by +{",
+    "discount": false
   },
   "Green Summoning": {
     "screenX": 389,
@@ -62,7 +66,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 3,
-    "bonus": "Unlocks the Green Summoning Stone, and begins generating Green Essence. @ Also, +{% Green Essence per hour"
+    "bonus": "Unlocks the Green Summoning Stone, and begins generating Green Essence. @ Also, +{% Green Essence per hour",
+    "discount": false
   },
   "Mana Generation": {
     "screenX": 449,
@@ -75,7 +80,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 3,
-    "bonus": "During competition, mana generation is +{% higher than normal."
+    "bonus": "During competition, mana generation is +{% higher than normal.",
+    "discount": false
   },
   "Familiar Merging": {
     "screenX": 536,
@@ -88,7 +94,8 @@
     "summonLevelReq": 0,
     "maxLevel": 1,
     "idReq": 9,
-    "bonus": "3 Slime Familiars merge into a Vrumbi Familiar which gives 4x Summoning Exp. 4 Vrumbies then merge and give 5x exp. This repeats many times."
+    "bonus": "3 Slime Familiars merge into a Vrumbi Familiar which gives 4x Summoning Exp. 4 Vrumbies then merge and give 5x exp. This repeats many times.",
+    "discount": false
   },
   "Dodge Roll": {
     "screenX": 499,
@@ -101,7 +108,8 @@
     "summonLevelReq": 0,
     "maxLevel": 30,
     "idReq": 5,
-    "bonus": "All your units get a +{% chance to dodge damage when colliding with an enemy"
+    "bonus": "All your units get a +{% chance to dodge damage when colliding with an enemy",
+    "discount": false
   },
   "Multi-Number Cards": {
     "screenX": 554,
@@ -114,7 +122,8 @@
     "summonLevelReq": 0,
     "maxLevel": 1,
     "idReq": 7,
-    "bonus": "There's a chance cards can played multiple times, indicated by the number in the top-left corner. These cards also come with a smaller cost!"
+    "bonus": "There's a chance cards can played multiple times, indicated by the number in the top-left corner. These cards also come with a smaller cost!",
+    "discount": false
   },
   "Vrumbi": {
     "screenX": 356,
@@ -127,7 +136,8 @@
     "summonLevelReq": 0,
     "maxLevel": 10,
     "idReq": 4,
-    "bonus": "7% chance to draw a Vrumbi during competition. They have 1.5x SPD, 2.0x DMG, and +{% Dodge Chance"
+    "bonus": "7% chance to draw a Vrumbi during competition. They have 1.5x SPD, 2.0x DMG, and +{% Dodge Chance",
+    "discount": false
   },
   "Unit Wellness": {
     "screenX": 301,
@@ -140,7 +150,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 9,
-    "bonus": "Increases the HP of all summoned units in competition by +{"
+    "bonus": "Increases the HP of all summoned units in competition by +{",
+    "discount": false
   },
   "Green Essence Victor": {
     "screenX": 306,
@@ -153,7 +164,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 10,
-    "bonus": "+{% Green Essence generated per hour for each Green circuit win. @ Total bonus: +}%"
+    "bonus": "+{% Green Essence generated per hour for each Green circuit win. @ Total bonus: +}%",
+    "discount": false
   },
   "Powerful Units": {
     "screenX": 252,
@@ -166,7 +178,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 11,
-    "bonus": "Increases the DMG of all summoned units in competition by +{"
+    "bonus": "Increases the DMG of all summoned units in competition by +{",
+    "discount": false
   },
   "Yellow Summoning": {
     "screenX": 274,
@@ -179,7 +192,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 12,
-    "bonus": "Unlocks the Yellow Summoning Stone, and begins generating Yellow Essence. @ Also, +{% Yellow Essence per hour"
+    "bonus": "Unlocks the Yellow Summoning Stone, and begins generating Yellow Essence. @ Also, +{% Yellow Essence per hour",
+    "discount": false
   },
   "Mana Overflow": {
     "screenX": 200,
@@ -192,7 +206,8 @@
     "summonLevelReq": 0,
     "maxLevel": 1,
     "idReq": 12,
-    "bonus": "During competition, when your mana pool is full, expand max mana by 1.5x and boost mana generation by +15%"
+    "bonus": "During competition, when your mana pool is full, expand max mana by 1.5x and boost mana generation by +15%",
+    "discount": false
   },
   "Spiked Placement": {
     "screenX": 215,
@@ -205,7 +220,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 12,
-    "bonus": "When summoning any unit, deal { damage to all enemies within 100 pixels of where you click... You don't have to click in your spawn!"
+    "bonus": "When summoning any unit, deal { damage to all enemies within 100 pixels of where you click... You don't have to click in your spawn!",
+    "discount": false
   },
   "Starting Mana frfr": {
     "screenX": 169,
@@ -218,7 +234,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 15,
-    "bonus": "Start each competition with +{ more mana"
+    "bonus": "Start each competition with +{ more mana",
+    "discount": false
   },
   "Bloomy": {
     "screenX": 509,
@@ -231,7 +248,8 @@
     "summonLevelReq": 0,
     "maxLevel": 10,
     "idReq": 13,
-    "bonus": "4% chance to draw a Bloomy during competition. They sit in the backline and give +{% Mana Generation while alive."
+    "bonus": "4% chance to draw a Bloomy during competition. They sit in the backline and give +{% Mana Generation while alive.",
+    "discount": false
   },
   "Yellow Essence Winnin'": {
     "screenX": 566,
@@ -244,7 +262,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 17,
-    "bonus": "+{% Yellow Essence generated per hour for each Yellow circuit win. @ Total bonus: +}%"
+    "bonus": "+{% Yellow Essence generated per hour for each Yellow circuit win. @ Total bonus: +}%",
+    "discount": false
   },
   "Luck of the Draw": {
     "screenX": 622,
@@ -257,7 +276,8 @@
     "summonLevelReq": 0,
     "maxLevel": 10,
     "idReq": 18,
-    "bonus": "All special units are >x more likely to be drawn instead of slime."
+    "bonus": "All special units are >x more likely to be drawn instead of slime.",
+    "discount": false
   },
   "Unit Constitution": {
     "screenX": 607,
@@ -270,7 +290,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 19,
-    "bonus": "Increases the HP of all summoned units in competition by +{%"
+    "bonus": "Increases the HP of all summoned units in competition by +{%",
+    "discount": false
   },
   "Stronger Units": {
     "screenX": 661,
@@ -283,7 +304,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 20,
-    "bonus": "Increases the DMG of all summoned units in competition by +{"
+    "bonus": "Increases the DMG of all summoned units in competition by +{",
+    "discount": false
   },
   "Slime Cellsplit": {
     "screenX": 714,
@@ -296,7 +318,8 @@
     "summonLevelReq": 0,
     "maxLevel": 30,
     "idReq": 21,
-    "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!"
+    "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!",
+    "discount": false
   },
   "Blue Summoning": {
     "screenX": 747,
@@ -309,7 +332,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 22,
-    "bonus": "Unlocks the Blue Summoning Stone, and begins generating Blue Essence. @ Also, +{% Blue Essence per hour"
+    "bonus": "Unlocks the Blue Summoning Stone, and begins generating Blue Essence. @ Also, +{% Blue Essence per hour",
+    "discount": false
   },
   "Re-Draw": {
     "screenX": 769,
@@ -322,7 +346,8 @@
     "summonLevelReq": 0,
     "maxLevel": 3,
     "idReq": 22,
-    "bonus": "Unlocks the Re-Draw button, allowing you to instantly redraw all your cards for a cost... but you get the first { for free!"
+    "bonus": "Unlocks the Re-Draw button, allowing you to instantly redraw all your cards for a cost... but you get the first { for free!",
+    "discount": false
   },
   "Another Slot": {
     "screenX": 826,
@@ -335,7 +360,8 @@
     "summonLevelReq": 0,
     "maxLevel": 1,
     "idReq": 24,
-    "bonus": "Adds +1 Card Slot, letting you hold more cards at once!"
+    "bonus": "Adds +1 Card Slot, letting you hold more cards at once!",
+    "discount": false
   },
   "Tonka": {
     "screenX": 367,
@@ -348,7 +374,8 @@
     "summonLevelReq": 0,
     "maxLevel": 20,
     "idReq": 23,
-    "bonus": "5% chance to draw a Tonka during competition. They have 0.75x SPD, 0.75x DMG, and 8.0x HP. Your upgrades here boost its HP by a further +{%."
+    "bonus": "5% chance to draw a Tonka during competition. They have 0.75x SPD, 0.75x DMG, and 8.0x HP. Your upgrades here boost its HP by a further +{%.",
+    "discount": false
   },
   "Blue Essence Ballin'": {
     "screenX": 312,
@@ -361,7 +388,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 26,
-    "bonus": "+{% Blue Essence generated per hour for each Blue circuit win. @ Total bonus: +}%"
+    "bonus": "+{% Blue Essence generated per hour for each Blue circuit win. @ Total bonus: +}%",
+    "discount": false
   },
   "Slime Mitosis": {
     "screenX": 258,
@@ -374,7 +402,8 @@
     "summonLevelReq": 0,
     "maxLevel": 30,
     "idReq": 27,
-    "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!"
+    "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!",
+    "discount": false
   },
   "Manaranarr": {
     "screenX": 207,
@@ -387,7 +416,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 28,
-    "bonus": "During competition, mana generation is +{% higher than normal."
+    "bonus": "During competition, mana generation is +{% higher than normal.",
+    "discount": false
   },
   "Blue Knowledge": {
     "screenX": 220,
@@ -400,7 +430,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 29,
-    "bonus": "+{% Blue Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% Blue Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Beefier Units": {
     "screenX": 168,
@@ -413,7 +444,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 30,
-    "bonus": "Increases the DMG of all summoned units in competition by +{"
+    "bonus": "Increases the DMG of all summoned units in competition by +{",
+    "discount": false
   },
   "Jeweled Cards": {
     "screenX": 117,
@@ -426,7 +458,8 @@
     "summonLevelReq": 0,
     "maxLevel": 3,
     "idReq": 31,
-    "bonus": "{% chance to draw a Jeweled variant of any card, which costs 2x Mana but spawns 4x Units!"
+    "bonus": "{% chance to draw a Jeweled variant of any card, which costs 2x Mana but spawns 4x Units!",
+    "discount": false
   },
   "Purple Summoning": {
     "screenX": 62,
@@ -439,7 +472,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 32,
-    "bonus": "Unlocks the Purple Summoning Stone, and begins generating Purple Essence. @ Also, +{% Purple Essence per hour"
+    "bonus": "Unlocks the Purple Summoning Stone, and begins generating Purple Essence. @ Also, +{% Purple Essence per hour",
+    "discount": false
   },
   "Unit Ache Pea": {
     "screenX": 58,
@@ -452,7 +486,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 34,
-    "bonus": "Increases the HP of all summoned units in competition by +{"
+    "bonus": "Increases the HP of all summoned units in competition by +{",
+    "discount": false
   },
   "Regalis": {
     "screenX": 530,
@@ -465,7 +500,8 @@
     "summonLevelReq": 0,
     "maxLevel": 30,
     "idReq": 33,
-    "bonus": "3% chance to draw a Regalis during competition. They spawn a Slime Unit every 1 sec. Upgrading this boosts slime unit spawn rate by +{%"
+    "bonus": "3% chance to draw a Regalis during competition. They spawn a Slime Unit every 1 sec. Upgrading this boosts slime unit spawn rate by +{%",
+    "discount": false
   },
   "Unit Hitpoints": {
     "screenX": 588,
@@ -478,7 +514,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 36,
-    "bonus": "Increases the HP of all summoned units in competition by +{"
+    "bonus": "Increases the HP of all summoned units in competition by +{",
+    "discount": false
   },
   "Purp Essence Pumpin'": {
     "screenX": 644,
@@ -491,7 +528,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 37,
-    "bonus": "+{% Purple Essence generated per hour for each Purple circuit win. @ Total bonus: +}%"
+    "bonus": "+{% Purple Essence generated per hour for each Purple circuit win. @ Total bonus: +}%",
+    "discount": false
   },
   "Familiar Skipping": {
     "screenX": 693,
@@ -504,7 +542,8 @@
     "summonLevelReq": 0,
     "maxLevel": 100,
     "idReq": 38,
-    "bonus": "When summoning a Slime Familiar, there's a 1 in 8 to get a Vrumbi instead of Slime, and 1 in 50 to get a Bloomy. Upgrading this boosts this chance by +{%"
+    "bonus": "When summoning a Slime Familiar, there's a 1 in 8 to get a Vrumbi instead of Slime, and 1 in 50 to get a Bloomy. Upgrading this boosts this chance by +{%",
+    "discount": false
   },
   "Purple Knowledge": {
     "screenX": 747,
@@ -517,7 +556,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 39,
-    "bonus": "+{% Purple Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% Purple Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Final Card": {
     "screenX": 705,
@@ -530,7 +570,8 @@
     "summonLevelReq": 0,
     "maxLevel": 3,
     "idReq": 38,
-    "bonus": "If you play every card in your hand, get +{% Mana Regen per card played. Playing Multi-Number cards counts multiple times for this!"
+    "bonus": "If you play every card in your hand, get +{% Mana Regen per card played. Playing Multi-Number cards counts multiple times for this!",
+    "discount": false
   },
   "Mana Dividends": {
     "screenX": 764,
@@ -543,7 +584,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 41,
-    "bonus": "During competition, mana generation is +{% higher than normal."
+    "bonus": "During competition, mana generation is +{% higher than normal.",
+    "discount": false
   },
   "Brutal Units": {
     "screenX": 821,
@@ -556,7 +598,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 42,
-    "bonus": "Increases the DMG of all summoned units in competition by +{%"
+    "bonus": "Increases the DMG of all summoned units in competition by +{%",
+    "discount": false
   },
   "Red Summoning": {
     "screenX": 875,
@@ -569,7 +612,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 43,
-    "bonus": "Unlocks the Red Summoning Stone, and begins generating Red Essence. @ Also, +{% Red Essence per hour"
+    "bonus": "Unlocks the Red Summoning Stone, and begins generating Red Essence. @ Also, +{% Red Essence per hour",
+    "discount": false
   },
   "Sparkie": {
     "screenX": 404,
@@ -582,7 +626,8 @@
     "summonLevelReq": 0,
     "maxLevel": 30,
     "idReq": 44,
-    "bonus": "5% chance to draw a Sparkie during competition. They have 3.0X DMG and explode on death. Your upgrades here boost it's DMG by a further +{%."
+    "bonus": "5% chance to draw a Sparkie during competition. They have 3.0X DMG and explode on death. Your upgrades here boost it's DMG by a further +{%.",
+    "discount": false
   },
   "Red Essence Ragin'": {
     "screenX": 349,
@@ -595,7 +640,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 45,
-    "bonus": "+{% Red Essence generated per hour for each Red circuit win. @ Total bonus: +}%"
+    "bonus": "+{% Red Essence generated per hour for each Red circuit win. @ Total bonus: +}%",
+    "discount": false
   },
   "Seeing Red": {
     "screenX": 293,
@@ -608,7 +654,8 @@
     "summonLevelReq": 0,
     "maxLevel": 10,
     "idReq": 46,
-    "bonus": "When an enemy crosses your line and damages you, all units get {% DMG for the rest of the fight. This stacks every time an enemy crosses your line."
+    "bonus": "When an enemy crosses your line and damages you, all units get {% DMG for the rest of the fight. This stacks every time an enemy crosses your line.",
+    "discount": false
   },
   "Slime Duplication": {
     "screenX": 230,
@@ -621,7 +668,8 @@
     "summonLevelReq": 0,
     "maxLevel": 40,
     "idReq": 47,
-    "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!"
+    "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!",
+    "discount": false
   },
   "Cost Crashing": {
     "screenX": 164,
@@ -634,7 +682,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 48,
-    "bonus": "All Summoning upgrades cost }% less Essence."
+    "bonus": "All Summoning upgrades cost }% less Essence.",
+    "discount": true
   },
   "Unit Blood": {
     "screenX": 146,
@@ -647,7 +696,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 49,
-    "bonus": "Increases the HP of all summoned units in competition by a brand new multiplier of +{%"
+    "bonus": "Increases the HP of all summoned units in competition by a brand new multiplier of +{%",
+    "discount": false
   },
   "Merciless Units": {
     "screenX": 100,
@@ -660,7 +710,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 50,
-    "bonus": "Increases the DMG of all summoned units in competition by a brand new multiplier of +{%"
+    "bonus": "Increases the DMG of all summoned units in competition by a brand new multiplier of +{%",
+    "discount": false
   },
   "Red Knowledge": {
     "screenX": 48,
@@ -673,7 +724,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 51,
-    "bonus": "+{% Red Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% Red Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Cyan Summoning": {
     "screenX": 108,
@@ -686,7 +738,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 49,
-    "bonus": "Unlocks the Cyan Summoning Stone, and begins generating Cyan Essence. @ Also, +{% Cyan Essence per hour"
+    "bonus": "Unlocks the Cyan Summoning Stone, and begins generating Cyan Essence. @ Also, +{% Cyan Essence per hour",
+    "discount": false
   },
   "Cyan Essence King": {
     "screenX": 477,
@@ -699,7 +752,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 69,
-    "bonus": "+{% Cyan Essence generated per hour for each Cyan circuit win. @ Total bonus: +}%"
+    "bonus": "+{% Cyan Essence generated per hour for each Cyan circuit win. @ Total bonus: +}%",
+    "discount": false
   },
   "I Frames": {
     "screenX": 534,
@@ -712,7 +766,8 @@
     "summonLevelReq": 0,
     "maxLevel": 30,
     "idReq": 54,
-    "bonus": "All your units get a +{% chance to dodge damage when colliding with an enemy"
+    "bonus": "All your units get a +{% chance to dodge damage when colliding with an enemy",
+    "discount": false
   },
   "Units of Destruction": {
     "screenX": 598,
@@ -725,7 +780,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 55,
-    "bonus": "Increases the DMG of all summoned units in competition by +{%"
+    "bonus": "Increases the DMG of all summoned units in competition by +{%",
+    "discount": false
   },
   "Cost Deflation": {
     "screenX": 574,
@@ -738,7 +794,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 69,
-    "bonus": "All Summoning upgrades cost }% less Essence."
+    "bonus": "All Summoning upgrades cost }% less Essence.",
+    "discount": true
   },
   "Cyan Knowledge": {
     "screenX": 630,
@@ -751,7 +808,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 57,
-    "bonus": "+{% Cyan Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% Cyan Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Undying Units": {
     "screenX": 683,
@@ -764,7 +822,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 58,
-    "bonus": "Increases the HP of all summoned units in competition by +{%"
+    "bonus": "Increases the HP of all summoned units in competition by +{%",
+    "discount": false
   },
   "DMG Laundering": {
     "screenX": 739,
@@ -777,7 +836,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 59,
-    "bonus": "Boosts the DMG of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%"
+    "bonus": "Boosts the DMG of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%",
+    "discount": false
   },
   "HP Laundering": {
     "screenX": 795,
@@ -790,7 +850,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 60,
-    "bonus": "Boosts the HP of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%"
+    "bonus": "Boosts the HP of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%",
+    "discount": false
   },
   "Infinite Essence": {
     "screenX": 736,
@@ -803,7 +864,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 70,
-    "bonus": "The generation of all essence colours is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%"
+    "bonus": "The generation of all essence colours is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Infinite Health": {
     "screenX": 792,
@@ -816,7 +878,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 62,
-    "bonus": "The HP of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%"
+    "bonus": "The HP of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Infinite Damage": {
     "screenX": 834,
@@ -829,7 +892,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 63,
-    "bonus": "The DMG of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%"
+    "bonus": "The DMG of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%",
+    "discount": false
   },
   "White Knowledge": {
     "screenX": 340,
@@ -842,7 +906,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 4,
-    "bonus": "+{% White Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% White Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Green Knowledge": {
     "screenX": 148,
@@ -855,7 +920,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 16,
-    "bonus": "+{% Green Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% Green Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Yellow Knowledge": {
     "screenX": 678,
@@ -868,7 +934,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 19,
-    "bonus": "+{% Yellow Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% Yellow Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Sharpened Spikes": {
     "screenX": 874,
@@ -881,7 +948,8 @@
     "summonLevelReq": 0,
     "maxLevel": 20,
     "idReq": 25,
-    "bonus": "Spike damage is increased by {% of your base unit damage. @ Total Bonus Spike DMG: +}"
+    "bonus": "Spike damage is increased by {% of your base unit damage. @ Total Bonus Spike DMG: +}",
+    "discount": false
   },
   "Guardio": {
     "screenX": 514,
@@ -894,7 +962,8 @@
     "summonLevelReq": 0,
     "maxLevel": 30,
     "idReq": 53,
-    "bonus": "4% chance to draw a Guardio! They sit in midfield, do 0 DMG, have 12x HP, and aren't knocked back. Your upgrades here boost its HP by a further +{%."
+    "bonus": "4% chance to draw a Guardio! They sit in midfield, do 0 DMG, have 12x HP, and aren't knocked back. Your upgrades here boost its HP by a further +{%.",
+    "discount": false
   },
   "Endless Summoning": {
     "screenX": 680,
@@ -907,7 +976,8 @@
     "summonLevelReq": 0,
     "maxLevel": 1,
     "idReq": 58,
-    "bonus": "Unlocks the Endless Summoning feature, accessed in the Top Right when selecting an opponent! Go to the Summoner's Table, you can't miss it!"
+    "bonus": "Unlocks the Endless Summoning feature, accessed in the Top Right when selecting an opponent! Go to the Summoner's Table, you can't miss it!",
+    "discount": false
   },
   "Muddah": {
     "screenX": 408,
@@ -920,7 +990,8 @@
     "summonLevelReq": 0,
     "maxLevel": 1,
     "idReq": 71,
-    "bonus": "2% chance to draw a Muddah during competition. They have 25x HP, 5x DMG, and spawn 2 to 3 random units on death."
+    "bonus": "2% chance to draw a Muddah during competition. They have 25x HP, 5x DMG, and spawn 2 to 3 random units on death.",
+    "discount": false
   },
   "Sell Sell Sell": {
     "screenX": 395,
@@ -933,7 +1004,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 71,
-    "bonus": "All Summoning upgrades cost }% less Essence."
+    "bonus": "All Summoning upgrades cost }% less Essence.",
+    "discount": true
   },
   "Teal Tirade": {
     "screenX": 349,
@@ -946,7 +1018,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 72,
-    "bonus": "+{% Teal Essence generated per hour for each Teal circuit win. @ Total bonus: +}%"
+    "bonus": "+{% Teal Essence generated per hour for each Teal circuit win. @ Total bonus: +}%",
+    "discount": false
   },
   "Unit Obliteration": {
     "screenX": 298,
@@ -959,7 +1032,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 73,
-    "bonus": "Increases the DMG of all summoned units in compeition by +{%"
+    "bonus": "Increases the DMG of all summoned units in compeition by +{%",
+    "discount": false
   },
   "Cost Laundering": {
     "screenX": 247,
@@ -972,7 +1046,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 74,
-    "bonus": "Reduces the cost of all Summoning Upgrades by +{% for every 100 total summoning upgrades purchased. @ Total bonus: }% cost reduction"
+    "bonus": "Reduces the cost of all Summoning Upgrades by +{% for every 100 total summoning upgrades purchased. @ Total bonus: }% cost reduction",
+    "discount": false
   },
   "Hundredaire": {
     "screenX": 198,
@@ -985,7 +1060,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 75,
-    "bonus": "If you have 100x the mana cost of a unit when summoned, you'll multiply Unit Damage by +{% for the rest of the match!"
+    "bonus": "If you have 100x the mana cost of a unit when summoned, you'll multiply Unit Damage by +{% for the rest of the match!",
+    "discount": false
   },
   "Serrated Spikes": {
     "screenX": 177,
@@ -998,7 +1074,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 76,
-    "bonus": "Spike damage is increased by {%"
+    "bonus": "Spike damage is increased by {%",
+    "discount": false
   },
   "Allstar": {
     "screenX": 129,
@@ -1011,7 +1088,8 @@
     "summonLevelReq": 0,
     "maxLevel": 50,
     "idReq": 77,
-    "bonus": "Hey now, all your Summoning Doublers give +{% Extra multiplier to their attached bonuses!"
+    "bonus": "Hey now, all your Summoning Doublers give +{% Extra multiplier to their attached bonuses!",
+    "discount": false
   },
   "Whims of the Tide": {
     "screenX": 109,
@@ -1024,7 +1102,8 @@
     "summonLevelReq": 0,
     "maxLevel": 250,
     "idReq": 78,
-    "bonus": "+{% Total pla... player damage? Am I looking at this right...? Seems like it! @ +{% Total Player Damage Multiplier!"
+    "bonus": "+{% Total pla... player damage? Am I looking at this right...? Seems like it! @ +{% Total Player Damage Multiplier!",
+    "discount": false
   },
   "Teal Knowledge": {
     "screenX": 51,
@@ -1037,7 +1116,8 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 79,
-    "bonus": "+{% Teal Essence generation per Summoning LV you have. @ Total bonus: +}%"
+    "bonus": "+{% Teal Essence generation per Summoning LV you have. @ Total bonus: +}%",
+    "discount": false
   },
   "Glombolic Units": {
     "screenX": 48,
@@ -1050,6 +1130,7 @@
     "summonLevelReq": 0,
     "maxLevel": 9999,
     "idReq": 80,
-    "bonus": "Embiggens your units, glombolicizing their health by a homogonic +{% emulcified pediatrician."
+    "bonus": "Embiggens your units, glombolicizing their health by a homogonic +{% emulcified pediatrician.",
+    "discount": false
   }
 }

@@ -1,0 +1,295 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "bonuses": [
+  {
+   "text": "+{% Fish Efficiency",
+   "amount": 3.0
+  },
+  {
+   "text": "+{ Defence",
+   "amount": 3.0
+  },
+  {
+   "text": "+{% Fishing XP",
+   "amount": 5.0
+  },
+  {
+   "text": "+{% Accuracy",
+   "amount": 2.0
+  },
+  {
+   "text": "+{% Total DMG",
+   "amount": 2.0
+  },
+  {
+   "text": "+{% AFK Gains",
+   "amount": 0.5
+  },
+  {
+   "text": "+{% Cash",
+   "amount": 3.0
+  }
+ ],
+ "megas": [
+  {
+   "name": "Squid Megafish",
+   "text": "Unlocks the first 3 upgrades in the Tar Pit, visit through top left corner",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Sequin Megafish",
+   "text": "Boosts all of Poppy's Bonuses by 1.5x their base amount",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Nautilus Megafish",
+   "text": "Adds two more Reset Spirals to upgrade, and gives +5 Pts when Fisheroo Resetting",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Koi Megafish",
+   "text": "Boosts all of Poppy's Bonuses by 2x their base amount.",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Angler Megafish",
+   "text": "Unlocks another 3 upgrades in the Tar Pit, and boosts Tartar Fish gain by 3x",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Leech Megafish",
+   "text": "The Fishing Buddy upgrade now gives +50% Bluefin caught and +50% Shiny Speed per Lv past Lv.5!",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Aquaray Megafish",
+   "text": "Boosts all of Poppy's Bonuses by 2.5x their base amount",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Jettison Megafish",
+   "text": "Unlocks the final 2 upgrades in the Tar Pit, and boosts Tartar Fish gain by another 3x",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Shoal Megafish",
+   "text": "Boosts all of Poppy's Bonuses by 3x their base amount",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Eel Megafish",
+   "text": "Shiny fishing is 1% faster per upgrade LV of the Tasty Fishbait upgrade",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Marlin Megafish",
+   "text": "All upgrades, including Tar Pit upgrades, are 5% cheaper per LV of King Worm upgrade",
+   "repeatFirst": null,
+   "repeatStep": null
+  },
+  {
+   "name": "Eclectic Megafish",
+   "text": "Poppy's bonuses are now {x higher than they were at first",
+   "repeatFirst": 3.5,
+   "repeatStep": 0.25
+  }
+ ],
+ "upgrades": [
+  {
+   "key": "9",
+   "name": "tasty Fishbait",
+   "text": "Catch { Fish every 30 seconds",
+   "perLevel": 10.0,
+   "cost": 4.0,
+   "costExponent": 1.06,
+   "unlock": 100.0
+  },
+  {
+   "key": "10",
+   "name": "Quick Reeling",
+   "text": "Bluefin fishing speed is ]x Faster",
+   "perLevel": 5.0,
+   "cost": 150.0,
+   "costExponent": 1.2,
+   "unlock": 500.0
+  },
+  {
+   "key": "11",
+   "name": "Shiny Lure",
+   "text": "Catch Shiny Fish at a rate of {%/hr",
+   "perLevel": 50.0,
+   "cost": 500.0,
+   "costExponent": 3.5,
+   "unlock": 2500.0
+  },
+  {
+   "key": "12",
+   "name": "Bonuses from Poppy",
+   "text": "Gain a permanent bonus in the real game!",
+   "perLevel": 10.0,
+   "cost": 10000.0,
+   "costExponent": 3.0,
+   "unlock": 30000.0
+  },
+  {
+   "key": "13",
+   "name": "fishy discount",
+   "text": "All fish upgrades are ~% cheaper",
+   "perLevel": 10.0,
+   "cost": 30000.0,
+   "costExponent": 1.13,
+   "unlock": 250000.0
+  },
+  {
+   "key": "14",
+   "name": "Juicy Worm",
+   "text": "Catch +{ more Bluefin Fish each time",
+   "perLevel": 50.0,
+   "cost": 150000.0,
+   "costExponent": 1.07,
+   "unlock": 3000000.0
+  },
+  {
+   "key": "15",
+   "name": "Fisheroo Reset",
+   "text": "Reset all upgrades and fish for bonuses!",
+   "perLevel": 1.0,
+   "cost": 40000000.0,
+   "costExponent": 20.0,
+   "unlock": 25000000.0
+  },
+  {
+   "key": "16",
+   "name": "Fishing Buddy",
+   "text": "Recruit a new Bluefin fisherman!",
+   "perLevel": 1.0,
+   "cost": 1200000000.0,
+   "costExponent": 7.5,
+   "unlock": 600000000.0
+  },
+  {
+   "key": "17",
+   "name": "Lightning Quickness",
+   "text": "Shiny fishing speed is ]x faster",
+   "perLevel": 5.0,
+   "cost": 600000000.0,
+   "costExponent": 1.12,
+   "unlock": 4000000000.0
+  },
+  {
+   "key": "18",
+   "name": "Fisheroo Investing",
+   "text": "Next Fisheroo Reset gives +{ more pts!",
+   "perLevel": 1.0,
+   "cost": 7500000000.0,
+   "costExponent": 1.7,
+   "unlock": 14000000000.0
+  },
+  {
+   "key": "19",
+   "name": "Multihook Fishing",
+   "text": "Catch +{ more Bluefin Fish each time",
+   "perLevel": 200.0,
+   "cost": 20000000000.0,
+   "costExponent": 1.12,
+   "unlock": 80000000000.0
+  },
+  {
+   "key": "20",
+   "name": "Greatest Catch",
+   "text": "Reset it all. Gain a permanent Megafish",
+   "perLevel": 5.0,
+   "cost": 1500000000000.0,
+   "costExponent": 15.0,
+   "unlock": 400000000000.0
+  }
+ ],
+ "tarUpgrades": [
+  {
+   "key": "21",
+   "name": "Super Yummy bait",
+   "text": "Catch +{ more Bluefin Fish each time",
+   "perLevel": 100.0,
+   "cost": 1.0,
+   "costExponent": 1.15,
+   "unlock": 0.0
+  },
+  {
+   "key": "22",
+   "name": "Bonus Catching",
+   "text": "+?% chance for extra shiny catches",
+   "perLevel": 700.0,
+   "cost": 1.0,
+   "costExponent": 1.1,
+   "unlock": 0.0
+  },
+  {
+   "key": "23",
+   "name": "Bluefin Frenzy",
+   "text": "Boosts the amount of Bluefin Fish caught by +{%",
+   "perLevel": 8.0,
+   "cost": 1.0,
+   "costExponent": 1.2,
+   "unlock": 0.0
+  },
+  {
+   "key": "24",
+   "name": "Fishy Reductions",
+   "text": "All bluefin fish upgrades are ~% cheaper",
+   "perLevel": 15.0,
+   "cost": 4.0,
+   "costExponent": 1.15,
+   "unlock": 0.0
+  },
+  {
+   "key": "25",
+   "name": "Super Tarbait",
+   "text": "Catch Tartar Fish ]x faster",
+   "perLevel": 5.0,
+   "cost": 2.0,
+   "costExponent": 1.15,
+   "unlock": 0.0
+  },
+  {
+   "key": "26",
+   "name": "Tarrific Resets",
+   "text": "Next Fisheroo Reset gives +{ more pts to spend!",
+   "perLevel": 1.0,
+   "cost": 3.0,
+   "costExponent": 2.0,
+   "unlock": 0.0
+  },
+  {
+   "key": "27",
+   "name": "Mongo Multipliers",
+   "text": "Multipliers in Shiny Fishing show up ?% more often!",
+   "perLevel": 30.0,
+   "cost": 2.0,
+   "costExponent": 1.1,
+   "unlock": 0.0
+  },
+  {
+   "key": "28",
+   "name": "King Worm",
+   "text": "Catch +{ more Bluefin Fish every 100 seconds",
+   "perLevel": 1000.0,
+   "cost": 5.0,
+   "costExponent": 1.2,
+   "unlock": 0.0
+  }
+ ]
+}

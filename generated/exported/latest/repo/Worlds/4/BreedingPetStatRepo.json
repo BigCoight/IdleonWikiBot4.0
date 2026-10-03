@@ -7,7 +7,8 @@
     "filler3": 3,
     "unlockOrder": 1,
     "world": 0,
-    "displayName": "Green Mushroom"
+    "displayName": "Green Mushroom",
+    "breedChanceDivisor": 3
   },
   "Pet0": {
     "petId": "Pet0",
@@ -17,7 +18,8 @@
     "filler3": 3,
     "unlockOrder": 2,
     "world": 0,
-    "displayName": "Squirrel"
+    "displayName": "Squirrel",
+    "breedChanceDivisor": 4
   },
   "frogG": {
     "petId": "frogG",
@@ -27,7 +29,8 @@
     "filler3": 3,
     "unlockOrder": 3,
     "world": 0,
-    "displayName": "Frog"
+    "displayName": "Frog",
+    "breedChanceDivisor": 7
   },
   "beanG": {
     "petId": "beanG",
@@ -37,7 +40,8 @@
     "filler3": 3,
     "unlockOrder": 4,
     "world": 0,
-    "displayName": "Bored Bean"
+    "displayName": "Bored Bean",
+    "breedChanceDivisor": 11
   },
   "mushR": {
     "petId": "mushR",
@@ -47,7 +51,8 @@
     "filler3": 3,
     "unlockOrder": 5,
     "world": 0,
-    "displayName": "Red Mushroom"
+    "displayName": "Red Mushroom",
+    "breedChanceDivisor": 15
   },
   "slimeG": {
     "petId": "slimeG",
@@ -57,7 +62,8 @@
     "filler3": 3,
     "unlockOrder": 6,
     "world": 0,
-    "displayName": "Slime"
+    "displayName": "Slime",
+    "breedChanceDivisor": 20
   },
   "Pet1": {
     "petId": "Pet1",
@@ -67,7 +73,8 @@
     "filler3": 3,
     "unlockOrder": 8,
     "world": 0,
-    "displayName": "Mr Pig"
+    "displayName": "Mr Pig",
+    "breedChanceDivisor": 60
   },
   "snakeG": {
     "petId": "snakeG",
@@ -77,7 +84,8 @@
     "filler3": 3,
     "unlockOrder": 9,
     "world": 0,
-    "displayName": "Baby Boa"
+    "displayName": "Baby Boa",
+    "breedChanceDivisor": 100
   },
   "carrotO": {
     "petId": "carrotO",
@@ -87,7 +95,8 @@
     "filler3": 3,
     "unlockOrder": 11,
     "world": 0,
-    "displayName": "Carrotman"
+    "displayName": "Carrotman",
+    "breedChanceDivisor": 300
   },
   "goblinG": {
     "petId": "goblinG",
@@ -97,7 +106,8 @@
     "filler3": 3,
     "unlockOrder": 13,
     "world": 0,
-    "displayName": "Glublin"
+    "displayName": "Glublin",
+    "breedChanceDivisor": 800
   },
   "plank": {
     "petId": "plank",
@@ -107,7 +117,8 @@
     "filler3": 3,
     "unlockOrder": 16,
     "world": 0,
-    "displayName": "Wode Board"
+    "displayName": "Wode Board",
+    "breedChanceDivisor": 2550
   },
   "frogBIG": {
     "petId": "frogBIG",
@@ -117,7 +128,8 @@
     "filler3": 3,
     "unlockOrder": 19,
     "world": 0,
-    "displayName": "Gigafrog"
+    "displayName": "Gigafrog",
+    "breedChanceDivisor": 5000
   },
   "Pet2": {
     "petId": "Pet2",
@@ -127,7 +139,8 @@
     "filler3": 3,
     "unlockOrder": 22,
     "world": 0,
-    "displayName": "Wild Boar"
+    "displayName": "Wild Boar",
+    "breedChanceDivisor": 12500
   },
   "branch": {
     "petId": "branch",
@@ -137,7 +150,8 @@
     "filler3": 3,
     "unlockOrder": 28,
     "world": 0,
-    "displayName": "Walking Stick"
+    "displayName": "Walking Stick",
+    "breedChanceDivisor": 100000
   },
   "acorn": {
     "petId": "acorn",
@@ -147,7 +161,8 @@
     "filler3": 3,
     "unlockOrder": 33,
     "world": 0,
-    "displayName": "Nutto"
+    "displayName": "Nutto",
+    "breedChanceDivisor": 1200000
   },
   "poopSmall": {
     "petId": "poopSmall",
@@ -157,7 +172,8 @@
     "filler3": 3,
     "unlockOrder": 38,
     "world": 0,
-    "displayName": "Poop"
+    "displayName": "Poop",
+    "breedChanceDivisor": 5000000
   },
   "ratB": {
     "petId": "ratB",
@@ -167,7 +183,8 @@
     "filler3": 3,
     "unlockOrder": 44,
     "world": 0,
-    "displayName": "Rat"
+    "displayName": "Rat",
+    "breedChanceDivisor": 65000000
   },
   "jarSand": {
     "petId": "jarSand",
@@ -177,7 +194,8 @@
     "filler3": 3,
     "unlockOrder": 7,
     "world": 1,
-    "displayName": "Sandy Pot"
+    "displayName": "Sandy Pot",
+    "breedChanceDivisor": 35
   },
   "mimicA": {
     "petId": "mimicA",
@@ -187,7 +205,8 @@
     "filler3": 3,
     "unlockOrder": 10,
     "world": 1,
-    "displayName": "Mimic"
+    "displayName": "Mimic",
+    "breedChanceDivisor": 170
   },
   "crabcake": {
     "petId": "crabcake",
@@ -197,7 +216,8 @@
     "filler3": 3,
     "unlockOrder": 12,
     "world": 1,
-    "displayName": "Crabcake"
+    "displayName": "Crabcake",
+    "breedChanceDivisor": 500
   },
   "coconut": {
     "petId": "coconut",
@@ -207,7 +227,8 @@
     "filler3": 3,
     "unlockOrder": 14,
     "world": 1,
-    "displayName": "Mafioso"
+    "displayName": "Mafioso",
+    "breedChanceDivisor": 1250
   },
   "Pet3": {
     "petId": "Pet3",
@@ -217,7 +238,8 @@
     "filler3": 3,
     "unlockOrder": 15,
     "world": 1,
-    "displayName": "Mallay"
+    "displayName": "Mallay",
+    "breedChanceDivisor": 1700
   },
   "sandcastle": {
     "petId": "sandcastle",
@@ -227,7 +249,8 @@
     "filler3": 3,
     "unlockOrder": 17,
     "world": 1,
-    "displayName": "Sand Castle"
+    "displayName": "Sand Castle",
+    "breedChanceDivisor": 3000
   },
   "pincermin": {
     "petId": "pincermin",
@@ -237,7 +260,8 @@
     "filler3": 3,
     "unlockOrder": 18,
     "world": 1,
-    "displayName": "Pincermin"
+    "displayName": "Pincermin",
+    "breedChanceDivisor": 4000
   },
   "potato": {
     "petId": "potato",
@@ -247,7 +271,8 @@
     "filler3": 3,
     "unlockOrder": 19,
     "world": 1,
-    "displayName": "Mashed Potato"
+    "displayName": "Mashed Potato",
+    "breedChanceDivisor": 5000
   },
   "steak": {
     "petId": "steak",
@@ -257,7 +282,8 @@
     "filler3": 3,
     "unlockOrder": 20,
     "world": 1,
-    "displayName": "Tyson"
+    "displayName": "Tyson",
+    "breedChanceDivisor": 7000
   },
   "Pet4": {
     "petId": "Pet4",
@@ -267,7 +293,8 @@
     "filler3": 3,
     "unlockOrder": 24,
     "world": 1,
-    "displayName": "Whale"
+    "displayName": "Whale",
+    "breedChanceDivisor": 25000
   },
   "moonman": {
     "petId": "moonman",
@@ -277,7 +304,8 @@
     "filler3": 3,
     "unlockOrder": 26,
     "world": 1,
-    "displayName": "Moonmoon"
+    "displayName": "Moonmoon",
+    "breedChanceDivisor": 45000
   },
   "sandgiant": {
     "petId": "sandgiant",
@@ -287,7 +315,8 @@
     "filler3": 3,
     "unlockOrder": 30,
     "world": 1,
-    "displayName": "Sand Giant"
+    "displayName": "Sand Giant",
+    "breedChanceDivisor": 200000
   },
   "snailZ": {
     "petId": "snailZ",
@@ -297,7 +326,8 @@
     "filler3": 3,
     "unlockOrder": 35,
     "world": 1,
-    "displayName": "Snelbie"
+    "displayName": "Snelbie",
+    "breedChanceDivisor": 1900000
   },
   "shovelR": {
     "petId": "shovelR",
@@ -307,7 +337,8 @@
     "filler3": 3,
     "unlockOrder": 46,
     "world": 1,
-    "displayName": "Dig Doug"
+    "displayName": "Dig Doug",
+    "breedChanceDivisor": 125000000
   },
   "steakR": {
     "petId": "steakR",
@@ -317,7 +348,8 @@
     "filler3": 3,
     "unlockOrder": 53,
     "world": 1,
-    "displayName": "Beefie"
+    "displayName": "Beefie",
+    "breedChanceDivisor": 500000000
   },
   "potatoB": {
     "petId": "potatoB",
@@ -327,7 +359,8 @@
     "filler3": 3,
     "unlockOrder": 60,
     "world": 1,
-    "displayName": "Crescent Spud"
+    "displayName": "Crescent Spud",
+    "breedChanceDivisor": 2000000000
   },
   "Pet5": {
     "petId": "Pet5",
@@ -337,7 +370,8 @@
     "filler3": 3,
     "unlockOrder": 62,
     "world": 1,
-    "displayName": "Chippy"
+    "displayName": "Chippy",
+    "breedChanceDivisor": 5000000000
   },
   "sheep": {
     "petId": "sheep",
@@ -347,7 +381,8 @@
     "filler3": 3,
     "unlockOrder": 21,
     "world": 2,
-    "displayName": "Sheepie"
+    "displayName": "Sheepie",
+    "breedChanceDivisor": 9000
   },
   "flake": {
     "petId": "flake",
@@ -357,7 +392,8 @@
     "filler3": 3,
     "unlockOrder": 23,
     "world": 2,
-    "displayName": "Frost Flake"
+    "displayName": "Frost Flake",
+    "breedChanceDivisor": 17500
   },
   "stache": {
     "petId": "stache",
@@ -367,7 +403,8 @@
     "filler3": 3,
     "unlockOrder": 25,
     "world": 2,
-    "displayName": "Sir Stache"
+    "displayName": "Sir Stache",
+    "breedChanceDivisor": 35000
   },
   "skele": {
     "petId": "skele",
@@ -377,7 +414,8 @@
     "filler3": 3,
     "unlockOrder": 27,
     "world": 2,
-    "displayName": "Xylobone"
+    "displayName": "Xylobone",
+    "breedChanceDivisor": 60000
   },
   "Pet6": {
     "petId": "Pet6",
@@ -387,7 +425,8 @@
     "filler3": 3,
     "unlockOrder": 29,
     "world": 2,
-    "displayName": "Bunny"
+    "displayName": "Bunny",
+    "breedChanceDivisor": 150000
   },
   "bloque": {
     "petId": "bloque",
@@ -397,7 +436,8 @@
     "filler3": 3,
     "unlockOrder": 31,
     "world": 2,
-    "displayName": "Bloque"
+    "displayName": "Bloque",
+    "breedChanceDivisor": 350000
   },
   "mamoth": {
     "petId": "mamoth",
@@ -407,7 +447,8 @@
     "filler3": 3,
     "unlockOrder": 32,
     "world": 2,
-    "displayName": "Mamooth"
+    "displayName": "Mamooth",
+    "breedChanceDivisor": 600000
   },
   "snowball": {
     "petId": "snowball",
@@ -417,7 +458,8 @@
     "filler3": 3,
     "unlockOrder": 34,
     "world": 2,
-    "displayName": "Snowman"
+    "displayName": "Snowman",
+    "breedChanceDivisor": 1500000
   },
   "penguin": {
     "petId": "penguin",
@@ -427,7 +469,8 @@
     "filler3": 3,
     "unlockOrder": 36,
     "world": 2,
-    "displayName": "Penguin"
+    "displayName": "Penguin",
+    "breedChanceDivisor": 2500000
   },
   "thermostat": {
     "petId": "thermostat",
@@ -437,7 +480,8 @@
     "filler3": 3,
     "unlockOrder": 37,
     "world": 2,
-    "displayName": "Thermister"
+    "displayName": "Thermister",
+    "breedChanceDivisor": 3500000
   },
   "glass": {
     "petId": "glass",
@@ -447,7 +491,8 @@
     "filler3": 3,
     "unlockOrder": 39,
     "world": 2,
-    "displayName": "Quenchie"
+    "displayName": "Quenchie",
+    "breedChanceDivisor": 7000000
   },
   "snakeB": {
     "petId": "snakeB",
@@ -457,7 +502,8 @@
     "filler3": 3,
     "unlockOrder": 40,
     "world": 2,
-    "displayName": "Cryosnake"
+    "displayName": "Cryosnake",
+    "breedChanceDivisor": 10000000
   },
   "Pet7": {
     "petId": "Pet7",
@@ -467,7 +513,8 @@
     "filler3": 3,
     "unlockOrder": 43,
     "world": 2,
-    "displayName": "Mechanical Mouse"
+    "displayName": "Mechanical Mouse",
+    "breedChanceDivisor": 50000000
   },
   "speaker": {
     "petId": "speaker",
@@ -477,7 +524,8 @@
     "filler3": 3,
     "unlockOrder": 51,
     "world": 2,
-    "displayName": "Bop Box"
+    "displayName": "Bop Box",
+    "breedChanceDivisor": 350000000
   },
   "eye": {
     "petId": "eye",
@@ -487,7 +535,8 @@
     "filler3": 3,
     "unlockOrder": 54,
     "world": 2,
-    "displayName": "Neyeptune"
+    "displayName": "Neyeptune",
+    "breedChanceDivisor": 600000000
   },
   "ram": {
     "petId": "ram",
@@ -497,7 +546,8 @@
     "filler3": 3,
     "unlockOrder": 58,
     "world": 2,
-    "displayName": "Dedotated Ram"
+    "displayName": "Dedotated Ram",
+    "breedChanceDivisor": 1500000000
   },
   "skele2": {
     "petId": "skele2",
@@ -507,7 +557,8 @@
     "filler3": 3,
     "unlockOrder": 61,
     "world": 2,
-    "displayName": "Bloodbone"
+    "displayName": "Bloodbone",
+    "breedChanceDivisor": 3000000000
   },
   "Pet8": {
     "petId": "Pet8",
@@ -517,7 +568,8 @@
     "filler3": 3,
     "unlockOrder": 64,
     "world": 2,
-    "displayName": "Panda"
+    "displayName": "Panda",
+    "breedChanceDivisor": 12000000000
   },
   "mushP": {
     "petId": "mushP",
@@ -527,7 +579,8 @@
     "filler3": 3,
     "unlockOrder": 38,
     "world": 3,
-    "displayName": "Purp Mushroom"
+    "displayName": "Purp Mushroom",
+    "breedChanceDivisor": 5000000
   },
   "w4a2": {
     "petId": "w4a2",
@@ -537,7 +590,8 @@
     "filler3": 3,
     "unlockOrder": 41,
     "world": 3,
-    "displayName": "TV"
+    "displayName": "TV",
+    "breedChanceDivisor": 15000000
   },
   "w4a3": {
     "petId": "w4a3",
@@ -547,7 +601,8 @@
     "filler3": 3,
     "unlockOrder": 42,
     "world": 3,
-    "displayName": "Donut"
+    "displayName": "Donut",
+    "breedChanceDivisor": 25000000
   },
   "demonP": {
     "petId": "demonP",
@@ -557,7 +612,8 @@
     "filler3": 3,
     "unlockOrder": 45,
     "world": 3,
-    "displayName": "Demon Genie"
+    "displayName": "Demon Genie",
+    "breedChanceDivisor": 80000000
   },
   "w4b1": {
     "petId": "w4b1",
@@ -567,7 +623,8 @@
     "filler3": 3,
     "unlockOrder": 47,
     "world": 3,
-    "displayName": "Flying Worm"
+    "displayName": "Flying Worm",
+    "breedChanceDivisor": 150000000
   },
   "Pet9": {
     "petId": "Pet9",
@@ -577,7 +634,8 @@
     "filler3": 3,
     "unlockOrder": 48,
     "world": 3,
-    "displayName": "Dog"
+    "displayName": "Dog",
+    "breedChanceDivisor": 160000000
   },
   "w4b2": {
     "petId": "w4b2",
@@ -587,7 +645,8 @@
     "filler3": 3,
     "unlockOrder": 49,
     "world": 3,
-    "displayName": "Soda Can"
+    "displayName": "Soda Can",
+    "breedChanceDivisor": 200000000
   },
   "w4b3": {
     "petId": "w4b3",
@@ -597,7 +656,8 @@
     "filler3": 3,
     "unlockOrder": 50,
     "world": 3,
-    "displayName": "Gelatinous Cuboid"
+    "displayName": "Gelatinous Cuboid",
+    "breedChanceDivisor": 250000000
   },
   "w4b4": {
     "petId": "w4b4",
@@ -607,7 +667,8 @@
     "filler3": 3,
     "unlockOrder": 52,
     "world": 3,
-    "displayName": "Choccie"
+    "displayName": "Choccie",
+    "breedChanceDivisor": 400000000
   },
   "w4b5": {
     "petId": "w4b5",
@@ -617,7 +678,8 @@
     "filler3": 3,
     "unlockOrder": 55,
     "world": 3,
-    "displayName": "Biggole Wurm"
+    "displayName": "Biggole Wurm",
+    "breedChanceDivisor": 800000000
   },
   "Pet10": {
     "petId": "Pet10",
@@ -627,7 +689,8 @@
     "filler3": 3,
     "unlockOrder": 56,
     "world": 3,
-    "displayName": "Cool Bird"
+    "displayName": "Cool Bird",
+    "breedChanceDivisor": 1000000000
   },
   "w4c1": {
     "petId": "w4c1",
@@ -637,7 +700,8 @@
     "filler3": 3,
     "unlockOrder": 57,
     "world": 3,
-    "displayName": "Clammie"
+    "displayName": "Clammie",
+    "breedChanceDivisor": 1250000000
   },
   "w4c2": {
     "petId": "w4c2",
@@ -647,7 +711,8 @@
     "filler3": 3,
     "unlockOrder": 59,
     "world": 3,
-    "displayName": "Octodar"
+    "displayName": "Octodar",
+    "breedChanceDivisor": 1800000000
   },
   "w4c3": {
     "petId": "w4c3",
@@ -657,7 +722,8 @@
     "filler3": 3,
     "unlockOrder": 63,
     "world": 3,
-    "displayName": "Flombeige"
+    "displayName": "Flombeige",
+    "breedChanceDivisor": 8000000000
   },
   "w4c4": {
     "petId": "w4c4",
@@ -667,7 +733,8 @@
     "filler3": 3,
     "unlockOrder": 65,
     "world": 3,
-    "displayName": "Stilted Seeker"
+    "displayName": "Stilted Seeker",
+    "breedChanceDivisor": 18000000000
   },
   "Pet11": {
     "petId": "Pet11",
@@ -677,6 +744,7 @@
     "filler3": 3,
     "unlockOrder": 66,
     "world": 3,
-    "displayName": "Hedgehog"
+    "displayName": "Hedgehog",
+    "breedChanceDivisor": 25000000000
   }
 }

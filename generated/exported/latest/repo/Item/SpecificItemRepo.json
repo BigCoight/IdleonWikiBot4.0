@@ -2273,7 +2273,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 3,
-    "misc1": "25Base Damage",
+    "misc1": "25 Base Damage",
     "misc2": "",
     "upgradeSlotsLeft": 2,
     "skill": "",
@@ -6574,7 +6574,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 40,
-    "misc1": "300Cooking Efficncy",
+    "misc1": "300 Cooking Efficncy",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -6597,7 +6597,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 45,
-    "misc1": "800Cooking Efficncy",
+    "misc1": "800 Cooking Efficncy",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -6620,7 +6620,7 @@
     "wisdom": 0,
     "luck": 20,
     "defence": 0,
-    "misc1": "300Lab Efficiency",
+    "misc1": "300 Lab Efficiency",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -6643,7 +6643,7 @@
     "wisdom": 0,
     "luck": 30,
     "defence": 0,
-    "misc1": "700Lab Efficiency",
+    "misc1": "700 Lab Efficiency",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -7195,7 +7195,7 @@
     "wisdom": 10,
     "luck": 0,
     "defence": 5,
-    "misc1": "30Purple Depth",
+    "misc1": "30 Purple Depth",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -7310,7 +7310,7 @@
     "wisdom": 1,
     "luck": 3,
     "defence": 0,
-    "misc1": "13Accuracy",
+    "misc1": "13 Accuracy",
     "misc2": "",
     "upgradeSlotsLeft": 1,
     "skill": "",
@@ -7334,7 +7334,7 @@
     "luck": 0,
     "defence": 0,
     "misc1": "15% Fishing Xp Gain",
-    "misc2": "15Purple Depth",
+    "misc2": "15 Purple Depth",
     "upgradeSlotsLeft": 2,
     "skill": "",
     "skillPower": 0
@@ -7495,7 +7495,7 @@
     "luck": 0,
     "defence": 0,
     "misc1": "5% Fish Afk Gain",
-    "misc2": "40Purple Depth",
+    "misc2": "40 Purple Depth",
     "upgradeSlotsLeft": 2,
     "skill": "",
     "skillPower": 0
@@ -7977,7 +7977,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "20Yellow Depth",
+    "misc1": "20 Yellow Depth",
     "misc2": "",
     "upgradeSlotsLeft": 2,
     "skill": "Fishing",
@@ -8000,7 +8000,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "30Red Depth",
+    "misc1": "30 Red Depth",
     "misc2": "",
     "upgradeSlotsLeft": 2,
     "skill": "Fishing",
@@ -8023,7 +8023,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "40Purple Depth",
+    "misc1": "40 Purple Depth",
     "misc2": "",
     "upgradeSlotsLeft": 2,
     "skill": "Fishing",
@@ -8046,7 +8046,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "35Accuracy",
+    "misc1": "35 Accuracy",
     "misc2": "",
     "upgradeSlotsLeft": 4,
     "skill": "",
@@ -8299,7 +8299,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 10,
-    "misc1": "350Lab Efficiency",
+    "misc1": "350 Lab Efficiency",
     "misc2": "15% Lab Efficiency",
     "upgradeSlotsLeft": 2,
     "skill": "",
@@ -8322,7 +8322,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 10,
-    "misc1": "400Cooking Efficncy",
+    "misc1": "400 Cooking Efficncy",
     "misc2": "15% Cooking Efficncy",
     "upgradeSlotsLeft": 2,
     "skill": "",
@@ -18355,7 +18355,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "5Base Damage",
+    "misc1": "5 Base Damage",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Damage",
@@ -18380,7 +18380,7 @@
     "wisdom": 1,
     "luck": 0,
     "defence": 0,
-    "misc1": "10Base Damage",
+    "misc1": "10 Base Damage",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Damage",
@@ -18405,7 +18405,7 @@
     "wisdom": 1,
     "luck": 0,
     "defence": 0,
-    "misc1": "20Base Damage",
+    "misc1": "20 Base Damage",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Damage",
@@ -18430,7 +18430,7 @@
     "wisdom": 3,
     "luck": 3,
     "defence": 0,
-    "misc1": "50Base Damage",
+    "misc1": "50 Base Damage",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Damage",
@@ -18455,7 +18455,7 @@
     "wisdom": 5,
     "luck": 5,
     "defence": 0,
-    "misc1": "100Base Damage",
+    "misc1": "100 Base Damage",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Damage",
@@ -21977,7 +21977,7 @@
     "wisdom": 1200,
     "luck": 1200,
     "defence": 3,
-    "misc1": "163Frames",
+    "misc1": "163 Frames",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -22185,8 +22185,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[1, 2, 5] Base Defence",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain1": {
     "internalName": "EquipmentKeychain1",
@@ -22206,8 +22207,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[2, 3, 5] Accuracy",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain2": {
     "internalName": "EquipmentKeychain2",
@@ -22227,8 +22229,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[1, 1.5, 2] % Movement Speed",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain3": {
     "internalName": "EquipmentKeychain3",
@@ -22248,8 +22251,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[5, 10, 20] Base Damage",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain4": {
     "internalName": "EquipmentKeychain4",
@@ -22269,8 +22273,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[3, 6, 10] % Card Drop Chance",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain5": {
     "internalName": "EquipmentKeychain5",
@@ -22290,8 +22295,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[4, 7, 10] % Money",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain6": {
     "internalName": "EquipmentKeychain6",
@@ -22311,8 +22317,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[2, 4, 6] Str OR +[2, 4, 6] Agi",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain7": {
     "internalName": "EquipmentKeychain7",
@@ -22332,8 +22339,9 @@
     "luck": 0,
     "defence": 1,
     "misc1": "+[2, 4, 6] Wis OR +[2, 4, 6] Luk",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain8": {
     "internalName": "EquipmentKeychain8",
@@ -22353,8 +22361,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[1, 2, 4] % Defence",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain9": {
     "internalName": "EquipmentKeychain9",
@@ -22374,8 +22383,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[8, 12, 20] % Mining Xp Gain",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain10": {
     "internalName": "EquipmentKeychain10",
@@ -22395,8 +22405,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[1.5, 2.5, 3] % Total Damage",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain11": {
     "internalName": "EquipmentKeychain11",
@@ -22416,8 +22427,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[3, 5, 8] % Drop Rate",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain12": {
     "internalName": "EquipmentKeychain12",
@@ -22437,8 +22449,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[3, 4, 6] % Basic Atk Speed",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain13": {
     "internalName": "EquipmentKeychain13",
@@ -22458,8 +22471,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[1.5, 2.5, 3] % Crit Chance",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain14": {
     "internalName": "EquipmentKeychain14",
@@ -22479,8 +22493,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[8, 12, 20] % Fishing Xp Gain",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain15": {
     "internalName": "EquipmentKeychain15",
@@ -22500,8 +22515,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[4, 6, 10] % Xp From Monsters",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain16": {
     "internalName": "EquipmentKeychain16",
@@ -22521,8 +22537,9 @@
     "luck": 0,
     "defence": 3,
     "misc1": "+[5, 7, 12] % Multikill",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain17": {
     "internalName": "EquipmentKeychain17",
@@ -22542,8 +22559,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[3, 5, 8] % Defence",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain18": {
     "internalName": "EquipmentKeychain18",
@@ -22563,8 +22581,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[2, 4, 6] % Str OR +[2, 4, 6] % Agi",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain19": {
     "internalName": "EquipmentKeychain19",
@@ -22584,8 +22603,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[2, 3, 5] % All Afk Gain",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain20": {
     "internalName": "EquipmentKeychain20",
@@ -22605,8 +22625,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[3, 4, 7] % Total Damage",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain21": {
     "internalName": "EquipmentKeychain21",
@@ -22626,8 +22647,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[2, 4, 6] % Wis OR +[2, 4, 6] % Luk",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain22": {
     "internalName": "EquipmentKeychain22",
@@ -22647,8 +22669,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[3, 4, 6] % Mob Respawn",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain23": {
     "internalName": "EquipmentKeychain23",
@@ -22668,8 +22691,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[1, 1.5, 2] % All Skill Speed",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain24": {
     "internalName": "EquipmentKeychain24",
@@ -22689,8 +22713,9 @@
     "luck": 0,
     "defence": 10,
     "misc1": "+[1, 2.5, 4] % All Stats",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": true
   },
   "EquipmentKeychain25": {
     "internalName": "EquipmentKeychain25",
@@ -22710,8 +22735,9 @@
     "luck": 0,
     "defence": 5,
     "misc1": "",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": false
   },
   "EquipmentKeychain26": {
     "internalName": "EquipmentKeychain26",
@@ -22731,8 +22757,9 @@
     "luck": 0,
     "defence": 5,
     "misc1": "",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": false
   },
   "EquipmentKeychain27": {
     "internalName": "EquipmentKeychain27",
@@ -22752,8 +22779,9 @@
     "luck": 0,
     "defence": 5,
     "misc1": "",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": false
   },
   "EquipmentKeychain28": {
     "internalName": "EquipmentKeychain28",
@@ -22773,8 +22801,9 @@
     "luck": 0,
     "defence": 5,
     "misc1": "",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": false
   },
   "EquipmentKeychain29": {
     "internalName": "EquipmentKeychain29",
@@ -22793,9 +22822,10 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 5,
-    "misc1": "",
-    "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-    "upgradeSlotsLeft": 0
+    "misc1": "30% Money",
+    "misc2": "5% Damage Multi",
+    "upgradeSlotsLeft": 0,
+    "secondBonusRolled": false
   },
   "EquipmentTools1": {
     "internalName": "EquipmentTools1",
@@ -24708,7 +24738,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 25,
-    "misc1": "250Base Damage",
+    "misc1": "250 Base Damage",
     "misc2": "2% All Stats",
     "upgradeSlotsLeft": 0,
     "skill": "Worship",

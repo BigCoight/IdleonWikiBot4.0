@@ -117,4 +117,42 @@ function p.named(name, tables, fields, join)
     return settle(query(bare), kind)
 end
 
+-- A card's row in the bot's CardData, by the card's shown name, for the
+-- infoboxes of the pages that drop it (InfoDungeonEnemy, SkillNode).
+local function card_row(name)
+    name = mw.text.trim(name or '')
+    if name == '' then return nil end
+    local rows = mw.ext.cargo.query('CardData,ItemData',
+        'CardData.Effect=Effect,CardData.Bonus=Bonus,CardData.Category=Category,'
+            .. 'CardData.DropChance=DropChance',
+        { join = 'CardData.Item=ItemData.InternalName',
+          where = 'ItemData.NameKey="' .. nameKey(name) .. '"', limit = '1' })
+    return rows[1]
+end
+
+--- One field of a card (`DropChance`, `Category`, `Effect`), or '' where the
+--- card or the field is missing. The effect drops the game's `{`, as the item
+--- infobox shows it.
+function p.card(frame)
+    local row = card_row(frame.args[1])
+    local field = mw.text.trim(frame.args[2] or '')
+    if not row or not row[field] or row[field] == '' then return '' end
+    if field == 'Effect' then return (row.Effect:gsub('{', '')) end
+    return row[field]
+end
+
+--- The card's bonus at its base and at each star (2 to 5 times the base).
+function p.cardStars(frame)
+    local row = card_row(frame.args[1])
+    local base = row and tonumber(row.Bonus)
+    if not base then return '' end
+    local head, cells = { 'Base' }, { tostring(base) }
+    for star = 1, 4 do
+        head[#head + 1] = '[[File:Star' .. star .. '.png|class=CardStar|link=]]'
+        cells[#cells + 1] = tostring(base * (star + 1))
+    end
+    return '\n{| class="pi-horizontal-group"\n! ' .. table.concat(head, ' !! ')
+        .. '\n|-\n| ' .. table.concat(cells, ' || ') .. '\n|}'
+end
+
 return p

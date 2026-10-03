@@ -7,19 +7,21 @@ from typing import Self
 from idleonwikibot.models.item.definition import ItemDefinition
 from idleonwikibot.models.item.specific.stat_item import StatItem
 
-#: What a keychain's second bonus is. It is not a value at all: the second roll
-#: comes off a table the wiki documents, and the game's own ``UQ2`` columns are
-#: unused on keychains, so what is published is a link to the wiki's own page.
-MISC_2_TABLE = "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
-
 
 class KeychainItem(StatItem):
-    """A keychain, whose two bonus slots come from elsewhere.
+    """A keychain, whose bonuses are rolled or fixed.
 
-    The first is rolled from `DungeonKeychainBonusRepo`, which lists three tiers per
-    keychain; the second is a table on the wiki rather than anything in the
-    game's data. Both replace the ``UQ`` slots a normal equipment item uses.
+    A keychain with an entry in `DungeonKeychainBonusRepo` rolls its first bonus
+    from the tiers listed there, and the game's ``keychainn`` draws a second
+    bonus from the same tier's rows (a copy of the first 22.5% of the time).
+    That second bonus is not a value the game stores, so ``misc_2`` is empty and
+    :attr:`second_bonus_rolled` records that it is rolled.
+
+    A keychain without an entry keeps the bonuses its ``UQ`` fields carry.
     """
+
+    #: Whether a second bonus is rolled from the same rows as the first.
+    second_bonus_rolled: bool = False
 
     @classmethod
     def from_definition(
@@ -31,7 +33,10 @@ class KeychainItem(StatItem):
             definition: The item's entry.
             bonus: The rolled first bonus, rendered by the repository from
                 `DungeonKeychainBonusRepo`. Empty where the keychain has no entry
-                there.
+                there, and its ``UQ`` bonuses are kept.
         """
-        return cls(**{**cls.stats(definition), "misc_1": bonus,
-                      "misc_2": MISC_2_TABLE})
+        stats = cls.stats(definition)
+        if not bonus:
+            return cls(**stats)
+        return cls(**{**stats, "misc_1": bonus, "misc_2": "",
+                      "second_bonus_rolled": True})

@@ -25,7 +25,8 @@ export const initTaskRepo = () => {
                 25000000,
                 50000000
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(1, <TaskModel>{
             "name": new GameText("Just_One_More_Before_Bed"),
@@ -45,7 +46,8 @@ export const initTaskRepo = () => {
                 15000,
                 25000
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(2, <TaskModel>{
             "name": new GameText("Super_Explosive_Gameplay"),
@@ -65,7 +67,8 @@ export const initTaskRepo = () => {
                 140000,
                 250000
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(3, <TaskModel>{
             "name": new GameText("Nakedknuckle_Boxing"),
@@ -85,7 +88,8 @@ export const initTaskRepo = () => {
                 5,
                 5
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(4, <TaskModel>{
             "name": new GameText("Pack_Mule_Crafter"),
@@ -105,7 +109,8 @@ export const initTaskRepo = () => {
                 90,
                 110
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(5, <TaskModel>{
             "name": new GameText("Stamp_Coolection"),
@@ -125,7 +130,8 @@ export const initTaskRepo = () => {
                 3000,
                 5000
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(6, <TaskModel>{
             "name": new GameText("Such_Rock_Very_Dog_Wow"),
@@ -145,16 +151,16 @@ export const initTaskRepo = () => {
                 1,
                 1
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(7, <TaskModel>{
             "name": new GameText("Achievement_Hunter"),
             "description": new GameText("Complete_{_Blunder_Hills_achievements,_accessed_with_that_button_in_the_top_left!"),
             "levelText": new GameText(""),
-            "pointsBase": 5,
+            "pointsBase": 2,
             "secondLine": new GameText("2|0|Filler_lol"),
             "thresholds": [
-                5,
                 10,
                 15,
                 20,
@@ -165,7 +171,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(8, <TaskModel>{
             "name": new GameText("It's_a_me,_Regularigi!"),
@@ -185,7 +192,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(9, <TaskModel>{
             "name": new GameText("Sayin'_yo_to_your_bro"),
@@ -205,7 +213,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(10, <TaskModel>{
             "name": new GameText("Cant_stop_my_Chop_A"),
@@ -225,7 +234,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(11, <TaskModel>{
             "name": new GameText("Cant_stop_my_Chop_B"),
@@ -245,7 +255,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(12, <TaskModel>{
             "name": new GameText("Cant_stop_my_Chop_C"),
@@ -265,7 +276,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(13, <TaskModel>{
             "name": new GameText("Cant_stop_my_Chop_D"),
@@ -285,7 +297,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(14, <TaskModel>{
             "name": new GameText("Cant_stop_my_Chop_E"),
@@ -305,7 +318,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(15, <TaskModel>{
             "name": new GameText("Cant_stop_my_Chop_F"),
@@ -325,7 +339,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(16, <TaskModel>{
             "name": new GameText("..._so_I_started_swingin_A"),
@@ -345,7 +360,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(17, <TaskModel>{
             "name": new GameText("..._so_I_started_swingin_B"),
@@ -365,7 +381,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(18, <TaskModel>{
             "name": new GameText("..._so_I_started_swingin_C"),
@@ -385,7 +402,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(19, <TaskModel>{
             "name": new GameText("..._so_I_started_swingin_D"),
@@ -405,7 +423,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(20, <TaskModel>{
             "name": new GameText("Escapin'_the_'laws"),
@@ -425,7 +444,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(21, <TaskModel>{
             "name": new GameText("Spiketrap_Strikeout"),
@@ -445,7 +465,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(22, <TaskModel>{
             "name": new GameText("Lol_get_rekt_rocco_doggo"),
@@ -465,7 +486,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(23, <TaskModel>{
             "name": new GameText("Oh_no,_not_mikey!"),
@@ -485,7 +507,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(24, <TaskModel>{
             "name": new GameText("Baboon_Yoda"),
@@ -505,7 +528,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(25, <TaskModel>{
             "name": new GameText("Pranking_the_prankster"),
@@ -525,7 +549,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(26, <TaskModel>{
             "name": new GameText("No_Purchase_Necessary"),
@@ -545,7 +570,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(27, <TaskModel>{
             "name": new GameText("Here_Friend!"),
@@ -565,7 +591,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(28, <TaskModel>{
             "name": new GameText("Best_Friend_Forever!"),
@@ -585,7 +612,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(29, <TaskModel>{
             "name": new GameText("Look_son,_a_legend!"),
@@ -605,7 +633,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(30, <TaskModel>{
             "name": new GameText("Statue_Simp"),
@@ -625,7 +654,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(31, <TaskModel>{
             "name": new GameText("Forge_Foreman_Grillin"),
@@ -645,7 +675,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(32, <TaskModel>{
             "name": new GameText("The_sun_burns_my_eyes!"),
@@ -665,7 +696,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(33, <TaskModel>{
             "name": new GameText("The_grass_ticles_my_feet!"),
@@ -685,7 +717,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(34, <TaskModel>{
             "name": new GameText("The_thorns_cut_my_ankle!"),
@@ -705,7 +738,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(35, <TaskModel>{
             "name": new GameText("The_wind_chills_my_body!"),
@@ -725,7 +759,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 0
+            "group": 0,
+            "targets": undefined
         }),
         new TaskBase(36, <TaskModel>{
             "name": new GameText("Road_to_Max_Damage"),
@@ -745,7 +780,8 @@ export const initTaskRepo = () => {
                 750000,
                 999999
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(37, <TaskModel>{
             "name": new GameText("Investing_in..._bubbles?"),
@@ -765,7 +801,8 @@ export const initTaskRepo = () => {
                 10000,
                 16000
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(38, <TaskModel>{
             "name": new GameText("Avast,_Bankruptcy_Ho!"),
@@ -785,7 +822,8 @@ export const initTaskRepo = () => {
                 25000,
                 100000
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(39, <TaskModel>{
             "name": new GameText("Maximum_Efficiency"),
@@ -805,7 +843,8 @@ export const initTaskRepo = () => {
                 6,
                 6
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(40, <TaskModel>{
             "name": new GameText("No_Time_to_Brews!"),
@@ -825,7 +864,8 @@ export const initTaskRepo = () => {
                 50000,
                 150000
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(41, <TaskModel>{
             "name": new GameText("The_Unstoppable_USPS"),
@@ -845,7 +885,8 @@ export const initTaskRepo = () => {
                 750,
                 1111
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(42, <TaskModel>{
             "name": new GameText("Twilight_Tombstone"),
@@ -865,7 +906,8 @@ export const initTaskRepo = () => {
                 1,
                 1
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(43, <TaskModel>{
             "name": new GameText("Achievement_Cowboy"),
@@ -885,7 +927,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(44, <TaskModel>{
             "name": new GameText("Fishin_for_Fishies_A"),
@@ -905,7 +948,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(45, <TaskModel>{
             "name": new GameText("Fishin_for_Fishies_B"),
@@ -925,7 +969,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(46, <TaskModel>{
             "name": new GameText("Fishin_for_Fishies_C"),
@@ -945,7 +990,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(47, <TaskModel>{
             "name": new GameText("Fishin_for_Fishies_D"),
@@ -965,7 +1011,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(48, <TaskModel>{
             "name": new GameText("Doing_the_Dev's_Job_A"),
@@ -985,7 +1032,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(49, <TaskModel>{
             "name": new GameText("Doing_the_Dev's_Job_B"),
@@ -1005,7 +1053,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(50, <TaskModel>{
             "name": new GameText("Doing_the_Dev's_Job_C"),
@@ -1025,7 +1074,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(51, <TaskModel>{
             "name": new GameText("Doing_the_Dev's_Job_D"),
@@ -1045,7 +1095,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(52, <TaskModel>{
             "name": new GameText("Obol,_More_like_Garbo!"),
@@ -1065,7 +1116,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(53, <TaskModel>{
             "name": new GameText("Well_Yes,_but_Actually_No"),
@@ -1085,7 +1137,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(54, <TaskModel>{
             "name": new GameText("Lol_Gottem!"),
@@ -1105,7 +1158,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(55, <TaskModel>{
             "name": new GameText("Into_the_Mix_You_Go!"),
@@ -1125,7 +1179,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(56, <TaskModel>{
             "name": new GameText("Lift_with_your_Back!"),
@@ -1145,7 +1200,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(57, <TaskModel>{
             "name": new GameText("Take_a_Breather"),
@@ -1165,7 +1221,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(58, <TaskModel>{
             "name": new GameText("Pie_is_Better!"),
@@ -1185,7 +1242,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(59, <TaskModel>{
             "name": new GameText("I_am_the_High_Tide"),
@@ -1205,7 +1263,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(60, <TaskModel>{
             "name": new GameText("Boppin'_Spuds"),
@@ -1225,7 +1284,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 1
+            "group": 1,
+            "targets": undefined
         }),
         new TaskBase(61, <TaskModel>{
             "name": new GameText("Why_so_Salty?"),
@@ -1245,7 +1305,8 @@ export const initTaskRepo = () => {
                 750000,
                 2000000
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(62, <TaskModel>{
             "name": new GameText("Poof,_Cogone!"),
@@ -1265,7 +1326,8 @@ export const initTaskRepo = () => {
                 4500,
                 8000
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(63, <TaskModel>{
             "name": new GameText("My_Shrines,_m'lord."),
@@ -1285,7 +1347,8 @@ export const initTaskRepo = () => {
                 120,
                 150
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(64, <TaskModel>{
             "name": new GameText("Printer_go_Brrrr"),
@@ -1305,7 +1368,8 @@ export const initTaskRepo = () => {
                 40000000,
                 100000000
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(65, <TaskModel>{
             "name": new GameText("The_True_TD_Wizard"),
@@ -1325,7 +1389,8 @@ export const initTaskRepo = () => {
                 370,
                 500
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(66, <TaskModel>{
             "name": new GameText("Come_'ere_Critters!"),
@@ -1345,7 +1410,8 @@ export const initTaskRepo = () => {
                 15000,
                 30000
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(67, <TaskModel>{
             "name": new GameText("Chill_Out_Big_Boy!"),
@@ -1365,7 +1431,8 @@ export const initTaskRepo = () => {
                 1,
                 4
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(68, <TaskModel>{
             "name": new GameText("Achievement_Inuit"),
@@ -1385,7 +1452,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(69, <TaskModel>{
             "name": new GameText("Critter_Collector_A"),
@@ -1405,7 +1473,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(70, <TaskModel>{
             "name": new GameText("Critter_Collector_B"),
@@ -1425,7 +1494,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(71, <TaskModel>{
             "name": new GameText("Critter_Collector_C"),
@@ -1445,7 +1515,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(72, <TaskModel>{
             "name": new GameText("Critter_Collector_D"),
@@ -1465,7 +1536,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(73, <TaskModel>{
             "name": new GameText("Worship_my_Skill_A"),
@@ -1485,7 +1557,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(74, <TaskModel>{
             "name": new GameText("Worship_my_Skill_B"),
@@ -1505,7 +1578,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(75, <TaskModel>{
             "name": new GameText("Worship_my_Skill_C"),
@@ -1525,7 +1599,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(76, <TaskModel>{
             "name": new GameText("Worship_my_Skill_D"),
@@ -1545,7 +1620,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(77, <TaskModel>{
             "name": new GameText("Cogs,_Crocs,_Clocks!"),
@@ -1565,7 +1641,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(78, <TaskModel>{
             "name": new GameText("Star_Spangled_Bookworm"),
@@ -1585,7 +1662,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(79, <TaskModel>{
             "name": new GameText("Begone,_Skeleton!"),
@@ -1605,7 +1683,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(80, <TaskModel>{
             "name": new GameText("Wizard_Boom_Boom_Pow"),
@@ -1625,7 +1704,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(81, <TaskModel>{
             "name": new GameText("LMNOP_Up_in_Here"),
@@ -1645,7 +1725,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(82, <TaskModel>{
             "name": new GameText("Dying_To_Refine"),
@@ -1665,7 +1746,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(83, <TaskModel>{
             "name": new GameText("But_they're_so_Cute!"),
@@ -1685,7 +1767,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(84, <TaskModel>{
             "name": new GameText("You're_So_Hot!"),
@@ -1705,7 +1788,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(85, <TaskModel>{
             "name": new GameText("You_broke_my_Glasses!"),
@@ -1725,7 +1809,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 2
+            "group": 2,
+            "targets": undefined
         }),
         new TaskBase(86, <TaskModel>{
             "name": new GameText("Firing_Up_Le_Grill"),
@@ -1745,7 +1830,8 @@ export const initTaskRepo = () => {
                 200000000,
                 1750000000
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(87, <TaskModel>{
             "name": new GameText("Dishin'_Out_Some_Meals"),
@@ -1765,7 +1851,20 @@ export const initTaskRepo = () => {
                 27,
                 30
             ],
-            "group": 3
+            "group": 3,
+            "targets": [
+                "0",
+                "2",
+                "7",
+                "13",
+                "22",
+                "31",
+                "38",
+                "48",
+                "54",
+                "62",
+                "62"
+            ]
         }),
         new TaskBase(88, <TaskModel>{
             "name": new GameText("Cracking_Eggs"),
@@ -1785,7 +1884,20 @@ export const initTaskRepo = () => {
                 600,
                 1500
             ],
-            "group": 3
+            "group": 3,
+            "targets": [
+                "Pet0",
+                "Pet1",
+                "Pet3",
+                "Pet2",
+                "Pet7",
+                "w4b4",
+                "Pet10",
+                "Pet5",
+                "Pet8",
+                "Pet11",
+                "PetNA"
+            ]
         }),
         new TaskBase(89, <TaskModel>{
             "name": new GameText("Mob_Bullet_Bursting"),
@@ -1805,7 +1917,8 @@ export const initTaskRepo = () => {
                 75000000,
                 300000000
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(90, <TaskModel>{
             "name": new GameText("Light_'em_Up_Up_Up"),
@@ -1825,7 +1938,8 @@ export const initTaskRepo = () => {
                 37,
                 42
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(91, <TaskModel>{
             "name": new GameText("Consolidating_Chips"),
@@ -1845,7 +1959,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(92, <TaskModel>{
             "name": new GameText("Begone_Troll!"),
@@ -1865,7 +1980,8 @@ export const initTaskRepo = () => {
                 10,
                 1
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(93, <TaskModel>{
             "name": new GameText("Achievement_Astronaut"),
@@ -1885,7 +2001,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(94, <TaskModel>{
             "name": new GameText("Cracked_Crystals"),
@@ -1905,7 +2022,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(95, <TaskModel>{
             "name": new GameText("Miniboss_Masher"),
@@ -1925,7 +2043,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 3
+            "group": 3,
+            "targets": undefined
         }),
         new TaskBase(96, <TaskModel>{
             "name": new GameText("Sailin'_Round_Town"),
@@ -1945,7 +2064,8 @@ export const initTaskRepo = () => {
                 400000000,
                 2000000000
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(97, <TaskModel>{
             "name": new GameText("Decked_out_Decks"),
@@ -1965,7 +2085,8 @@ export const initTaskRepo = () => {
                 3600,
                 5000
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(98, <TaskModel>{
             "name": new GameText("Divinilicious_Licks"),
@@ -1985,7 +2106,8 @@ export const initTaskRepo = () => {
                 750,
                 900
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(99, <TaskModel>{
             "name": new GameText("Truly_Riveting_Gaming"),
@@ -2005,7 +2127,8 @@ export const initTaskRepo = () => {
                 75000,
                 200000
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(100, <TaskModel>{
             "name": new GameText("Now_I_Aint_Sayin_You_A..."),
@@ -2025,7 +2148,8 @@ export const initTaskRepo = () => {
                 200000,
                 999999
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(101, <TaskModel>{
             "name": new GameText("Slab_of_Legend"),
@@ -2045,7 +2169,8 @@ export const initTaskRepo = () => {
                 1300,
                 1405
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(102, <TaskModel>{
             "name": new GameText("Cracking_The_Kruk!"),
@@ -2065,7 +2190,8 @@ export const initTaskRepo = () => {
                 1,
                 10
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(103, <TaskModel>{
             "name": new GameText("Achievement_Promethean"),
@@ -2085,7 +2211,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(104, <TaskModel>{
             "name": new GameText("Nope"),
@@ -2105,7 +2232,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(105, <TaskModel>{
             "name": new GameText("Nuh_uh"),
@@ -2125,7 +2253,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 4
+            "group": 4,
+            "targets": undefined
         }),
         new TaskBase(106, <TaskModel>{
             "name": new GameText("Crop_Numbah"),
@@ -2145,7 +2274,8 @@ export const initTaskRepo = () => {
                 1000,
                 1400
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(107, <TaskModel>{
             "name": new GameText("OG,_Oh_Geez"),
@@ -2165,7 +2295,8 @@ export const initTaskRepo = () => {
                 100000,
                 250000
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(108, <TaskModel>{
             "name": new GameText("Peak_Sneak"),
@@ -2185,7 +2316,8 @@ export const initTaskRepo = () => {
                 180,
                 210
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(109, <TaskModel>{
             "name": new GameText("Gold's_Charm"),
@@ -2205,7 +2337,8 @@ export const initTaskRepo = () => {
                 400,
                 500
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(110, <TaskModel>{
             "name": new GameText("Essential_Digits"),
@@ -2225,7 +2358,8 @@ export const initTaskRepo = () => {
                 100,
                 125
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(111, <TaskModel>{
             "name": new GameText("I'll_Take_It"),
@@ -2245,7 +2379,8 @@ export const initTaskRepo = () => {
                 7500,
                 15000
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(112, <TaskModel>{
             "name": new GameText("Pillaging_The_Emperor!"),
@@ -2265,7 +2400,8 @@ export const initTaskRepo = () => {
                 1,
                 1
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(113, <TaskModel>{
             "name": new GameText("Achievement_Theist"),
@@ -2285,7 +2421,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(114, <TaskModel>{
             "name": new GameText("Nope"),
@@ -2305,7 +2442,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(115, <TaskModel>{
             "name": new GameText("Nuh_uh"),
@@ -2325,7 +2463,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 5
+            "group": 5,
+            "targets": undefined
         }),
         new TaskBase(116, <TaskModel>{
             "name": new GameText("Marathon_Delver"),
@@ -2345,7 +2484,8 @@ export const initTaskRepo = () => {
                 250000,
                 500000
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(117, <TaskModel>{
             "name": new GameText("Record_Depths"),
@@ -2365,7 +2505,8 @@ export const initTaskRepo = () => {
                 100000,
                 10000
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(118, <TaskModel>{
             "name": new GameText("Minehead_1HKO"),
@@ -2385,7 +2526,8 @@ export const initTaskRepo = () => {
                 1000000000,
                 2000000000
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(119, <TaskModel>{
             "name": new GameText("Smarti_Sushi"),
@@ -2405,7 +2547,8 @@ export const initTaskRepo = () => {
                 2000,
                 2500
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(120, <TaskModel>{
             "name": new GameText("Undisclosed_Task"),
@@ -2425,7 +2568,8 @@ export const initTaskRepo = () => {
                 100,
                 125
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(121, <TaskModel>{
             "name": new GameText("Undisclosed_Task"),
@@ -2445,7 +2589,8 @@ export const initTaskRepo = () => {
                 7500,
                 15000
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(122, <TaskModel>{
             "name": new GameText("Sinking_the_Nautilus!"),
@@ -2465,7 +2610,8 @@ export const initTaskRepo = () => {
                 1,
                 1
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(123, <TaskModel>{
             "name": new GameText("Achievement_Diver"),
@@ -2485,7 +2631,8 @@ export const initTaskRepo = () => {
                 60,
                 70
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(124, <TaskModel>{
             "name": new GameText("Nope"),
@@ -2505,7 +2652,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         }),
         new TaskBase(125, <TaskModel>{
             "name": new GameText("Nuh_uh"),
@@ -2525,7 +2673,8 @@ export const initTaskRepo = () => {
                 undefined,
                 undefined
             ],
-            "group": 6
+            "group": 6,
+            "targets": undefined
         })    
 ]
 }

@@ -1,0 +1,282 @@
+{
+  "0": {
+    "index": 0,
+    "winBonus": 20,
+    "amount": 1,
+    "modifier": "Extra Time",
+    "modifierDescription": "I've doubled our health points so we can play longer."
+  },
+  "1": {
+    "index": 1,
+    "winBonus": 21,
+    "amount": 3,
+    "modifier": "Fair Play",
+    "modifierDescription": "No lane stacking! When you hurt me, all your units in that lane take damage."
+  },
+  "2": {
+    "index": 2,
+    "winBonus": 22,
+    "amount": 1,
+    "modifier": "Fast Forward",
+    "modifierDescription": "All of our units, yours and mine, move at 170% speed."
+  },
+  "3": {
+    "index": 3,
+    "winBonus": 23,
+    "amount": 12,
+    "modifier": "Invincibility",
+    "modifierDescription": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+  },
+  "4": {
+    "index": 4,
+    "winBonus": 24,
+    "amount": 1,
+    "modifier": "Extra Time",
+    "modifierDescription": "I've doubled our health points so we can play longer."
+  },
+  "5": {
+    "index": 5,
+    "winBonus": 26,
+    "amount": 7,
+    "modifier": "Slow Motion",
+    "modifierDescription": "All units, both yours and my own, move at 60% speed."
+  },
+  "6": {
+    "index": 6,
+    "winBonus": 22,
+    "amount": 2,
+    "modifier": "Fair Play",
+    "modifierDescription": "No lane stacking! When you hurt me, all your units in that lane take damage."
+  },
+  "7": {
+    "index": 7,
+    "winBonus": 21,
+    "amount": 4,
+    "modifier": "Invincibility",
+    "modifierDescription": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+  },
+  "8": {
+    "index": 8,
+    "winBonus": 23,
+    "amount": 15,
+    "modifier": "Offsides Rule",
+    "modifierDescription": "When you hurt me, all your minions beyond the midfield perish."
+  },
+  "9": {
+    "index": 9,
+    "winBonus": 28,
+    "amount": 3,
+    "modifier": "Triple Overtime",
+    "modifierDescription": "Ten times the health points. I wanna see your deck's lategame viability."
+  },
+  "10": {
+    "index": 10,
+    "winBonus": 24,
+    "amount": 1,
+    "modifier": "Zerg Surprise",
+    "modifierDescription": "You best be ready, I'm playing all my minions on turn 1!"
+  },
+  "11": {
+    "index": 11,
+    "winBonus": 25,
+    "amount": 4,
+    "modifier": "Uno Draw 7",
+    "modifierDescription": "You're playing with a 7 card hand. It's more fun this way, trust me you'll love it!"
+  },
+  "12": {
+    "index": 12,
+    "winBonus": 23,
+    "amount": 18,
+    "modifier": "Glass Cannon",
+    "modifierDescription": "You have but a single health point, as do I."
+  },
+  "13": {
+    "index": 13,
+    "winBonus": 22,
+    "amount": 2,
+    "modifier": "Truce",
+    "modifierDescription": "No mods, no effects, no tricks. I want a proper match this time."
+  },
+  "14": {
+    "index": 14,
+    "winBonus": 21,
+    "amount": 4,
+    "modifier": "Offsides Rule",
+    "modifierDescription": "When you hurt me, all your minions beyond the midfield perish."
+  },
+  "15": {
+    "index": 15,
+    "winBonus": 31,
+    "amount": 3,
+    "modifier": "Fast Forward",
+    "modifierDescription": "All of our units, yours and mine, move at 170% speed."
+  },
+  "16": {
+    "index": 16,
+    "winBonus": 29,
+    "amount": 2,
+    "modifier": "Invincibility",
+    "modifierDescription": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+  },
+  "17": {
+    "index": 17,
+    "winBonus": 30,
+    "amount": 2,
+    "modifier": "Fair Play",
+    "modifierDescription": "No lane stacking! When you hurt me, all your units in that lane take damage."
+  },
+  "18": {
+    "index": 18,
+    "winBonus": 24,
+    "amount": 2,
+    "modifier": "Glass Cannon",
+    "modifierDescription": "You have but a single health point, as do I."
+  },
+  "19": {
+    "index": 19,
+    "winBonus": 23,
+    "amount": 20,
+    "modifier": "Triple Overtime",
+    "modifierDescription": "Ten times the health points. I wanna see your deck's lategame viability."
+  },
+  "20": {
+    "index": 20,
+    "winBonus": 25,
+    "amount": 5,
+    "modifier": "Zerg Surprise",
+    "modifierDescription": "You best be ready, I'm playing all my minions on turn 1!"
+  },
+  "21": {
+    "index": 21,
+    "winBonus": 28,
+    "amount": 4,
+    "modifier": "Extra Time",
+    "modifierDescription": "I've doubled our health points so we can play longer."
+  },
+  "22": {
+    "index": 22,
+    "winBonus": 23,
+    "amount": 24,
+    "modifier": "Uno Draw 7",
+    "modifierDescription": "You're playing with a 7 card hand. It's more fun this way, trust me you'll love it!"
+  },
+  "23": {
+    "index": 23,
+    "winBonus": 21,
+    "amount": 4,
+    "modifier": "Invincibility",
+    "modifierDescription": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+  },
+  "24": {
+    "index": 24,
+    "winBonus": 20,
+    "amount": 1,
+    "modifier": "Fast Forward",
+    "modifierDescription": "All of our units, yours and mine, move at 170% speed."
+  },
+  "25": {
+    "index": 25,
+    "winBonus": 22,
+    "amount": 2,
+    "modifier": "Offsides Rule",
+    "modifierDescription": "When you hurt me, all your minions beyond the midfield perish."
+  },
+  "26": {
+    "index": 26,
+    "winBonus": 30,
+    "amount": 3,
+    "modifier": "Glass Cannon",
+    "modifierDescription": "You have but a single health point, as do I."
+  },
+  "27": {
+    "index": 27,
+    "winBonus": 27,
+    "amount": 5,
+    "modifier": "Slow Motion",
+    "modifierDescription": "All units, both yours and my own, move at 60% speed."
+  },
+  "28": {
+    "index": 28,
+    "winBonus": 26,
+    "amount": 9,
+    "modifier": "Invincibility",
+    "modifierDescription": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+  },
+  "29": {
+    "index": 29,
+    "winBonus": 23,
+    "amount": 26,
+    "modifier": "Zerg Surprise",
+    "modifierDescription": "You best be ready, I'm playing all my minions on turn 1!"
+  },
+  "30": {
+    "index": 30,
+    "winBonus": 25,
+    "amount": 5,
+    "modifier": "Fair Play",
+    "modifierDescription": "No lane stacking! When you hurt me, all your units in that lane take damage."
+  },
+  "31": {
+    "index": 31,
+    "winBonus": 21,
+    "amount": 5,
+    "modifier": "Triple Overtime",
+    "modifierDescription": "Ten times the health points. I wanna see your deck's lategame viability."
+  },
+  "32": {
+    "index": 32,
+    "winBonus": 29,
+    "amount": 3,
+    "modifier": "Truce",
+    "modifierDescription": "No mods, no effects, no tricks. I want a proper match this time."
+  },
+  "33": {
+    "index": 33,
+    "winBonus": 24,
+    "amount": 1,
+    "modifier": "Extra Time",
+    "modifierDescription": "I've doubled our health points so we can play longer."
+  },
+  "34": {
+    "index": 34,
+    "winBonus": 28,
+    "amount": 5,
+    "modifier": "Invincibility",
+    "modifierDescription": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+  },
+  "35": {
+    "index": 35,
+    "winBonus": 27,
+    "amount": 8,
+    "modifier": "Glass Cannon",
+    "modifierDescription": "You have but a single health point, as do I."
+  },
+  "36": {
+    "index": 36,
+    "winBonus": 22,
+    "amount": 2,
+    "modifier": "Fast Forward",
+    "modifierDescription": "All of our units, yours and mine, move at 170% speed."
+  },
+  "37": {
+    "index": 37,
+    "winBonus": 25,
+    "amount": 6,
+    "modifier": "Fair Play",
+    "modifierDescription": "No lane stacking! When you hurt me, all your units in that lane take damage."
+  },
+  "38": {
+    "index": 38,
+    "winBonus": 23,
+    "amount": 30,
+    "modifier": "Uno Draw 7",
+    "modifierDescription": "You're playing with a 7 card hand. It's more fun this way, trust me you'll love it!"
+  },
+  "39": {
+    "index": 39,
+    "winBonus": 31,
+    "amount": 3,
+    "modifier": "Triple Overtime",
+    "modifierDescription": "Ten times the health points. I wanna see your deck's lategame viability."
+  }
+}

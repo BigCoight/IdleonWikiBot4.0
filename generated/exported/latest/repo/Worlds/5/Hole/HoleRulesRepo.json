@@ -1,0 +1,37 @@
+{
+  "hole": {
+    "villagerDescriptions": [
+      "Explorer @   @ Each LV of this villager unlocks a new cavern! @   @ Invest opals to increase their XP/hr using that blue button!",
+      "Engineer @   @ Each LV unlocks 3 new schematics to create! @ Every 5 LVs unlocks an additional schematic!  @",
+      "Conjuror @   @ Each LV gives +1 Majik Point to put into permanent bonuses!",
+      "Measurer @   @ Each LV gives a new bonus to upgrade! The multi goes up as you increase its IdleOn stat, shown in parenthesis!  @",
+      "Librarian @   @ Send them to study specific caverns to discover powerful bonuses! Each LV boosts his study rate by +5%",
+      "Elder",
+      "???",
+      "???"
+    ],
+    "cavernTitles": [
+      "THE MOTHERLODE",
+      "THE UNDYING HIVE",
+      "THE EVERTREE",
+      "THE BOTTOMLESS TRENCH",
+      "MONUMENT OF BRAVERY",
+      "MONUMENT OF JUSTICE",
+      "MONUMENT OF WISDOM",
+      "MONUMENT OF COMPASSION",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "motherlodeEfficiencies": [
+      "Mining Efficency needed:",
+      "Catching Efficency needed:",
+      "Choppin' Efficency needed:",
+      "Fishing Efficency needed:"
+    ],
+    "motherlodeDrops": ["Motherlode", "Bug14", "MotherlodeTREE", "MotherlodeFISH"],
+    "motherlodeLayers": ["LAYER", "HIVE", "TRUNK", "DEPTH"]
+  }
+}

@@ -1,3 +1,5 @@
+import { AccountSettingModel } from './accountSettingModel';
+import { AccountTestModel } from './accountTestModel';
 import { RollRangeModel } from './rollRangeModel';
 
 export interface ItemUseOutcomeModel {
@@ -19,10 +21,13 @@ export interface ItemUseOutcomeModel {
     picks?: string[],
     states?: string[],
     grants?: string[],
+    accountTests?: AccountTestModel[],
+    accountSettings?: AccountSettingModel[],
     used: string,
     accountSlot?: number,
     times?: number,
     timesLow?: number,
     timesHigh?: number,
-    timesComputed?: string
+    timesComputed?: string,
+    itemPool?: string[]
 }

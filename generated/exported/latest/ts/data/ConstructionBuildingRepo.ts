@@ -26,7 +26,9 @@ export const initConstructionBuildingRepo = () => {
                 1,
                 30
             ],
-            "misc": 10
+            "misc": 10,
+            "buildRequirementBase": 3,
+            "unbuiltDescription": new GameText("Build_this_space_to_unlock_the_3D_Printer.")
         }),
         new ConstructionBuildingBase(1, <ConstructionBuildingModel>{
             "name": new GameText("Talent_Book_Library"),
@@ -45,7 +47,9 @@ export const initConstructionBuildingRepo = () => {
                 5,
                 30
             ],
-            "misc": 201
+            "misc": 201,
+            "buildRequirementBase": 200,
+            "unbuiltDescription": new GameText("Build_this_space_to_unlock_the_Library._Wow!_What_a_game_changer!")
         }),
         new ConstructionBuildingBase(2, <ConstructionBuildingModel>{
             "name": new GameText("Death_Note"),
@@ -64,7 +68,9 @@ export const initConstructionBuildingRepo = () => {
                 2,
                 50
             ],
-            "misc": 51
+            "misc": 51,
+            "buildRequirementBase": 2250,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_very_own_Death_Note_thingy._Anime_doesn't_actually_exist_around_here,_so_wipe_that_smirk_off_your_face!")
         }),
         new ConstructionBuildingBase(3, <ConstructionBuildingModel>{
             "name": new GameText("Salt_Lick"),
@@ -83,7 +89,9 @@ export const initConstructionBuildingRepo = () => {
                 1,
                 30
             ],
-            "misc": 10
+            "misc": 10,
+            "buildRequirementBase": 12000,
+            "unbuiltDescription": new GameText("Build_this_space_to_unlock_a_way_to_unlock_other_bonuses_using_Salt!_Its_almost_like_you're_Summoning_more_bonuses_with_Salt,_so_you_can_speedrun_the_game_faster!")
         }),
         new ConstructionBuildingBase(4, <ConstructionBuildingModel>{
             "name": new GameText("Chest_Space"),
@@ -102,7 +110,9 @@ export const initConstructionBuildingRepo = () => {
                 2,
                 30
             ],
-            "misc": 25
+            "misc": 25,
+            "buildRequirementBase": 25000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_more_Storage_Chest_slots!_I_KNOW_RIGHT?_It's_about_time!!")
         }),
         new ConstructionBuildingBase(5, <ConstructionBuildingModel>{
             "name": new GameText("Cost_Cruncher"),
@@ -121,7 +131,9 @@ export const initConstructionBuildingRepo = () => {
                 1,
                 30
             ],
-            "misc": 60
+            "misc": 60,
+            "buildRequirementBase": 60000,
+            "unbuiltDescription": new GameText("Build_this_space_to_make_upgrading_other_Buildings_way_easier._Ok,_maybe_just_easier,_not_'way_easier'.")
         }),
         new ConstructionBuildingBase(6, <ConstructionBuildingModel>{
             "name": new GameText("Trapper_Drone"),
@@ -140,7 +152,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 1
             ],
-            "misc": 50
+            "misc": 50,
+            "buildRequirementBase": 100000,
+            "unbuiltDescription": new GameText("Build_this_space_to_remotely_place,_collect_and_remove_Critter_Traps_to_and_from_any_location!_This_done_changin'_the_Trap_Game_fo'_real_yo!")
         }),
         new ConstructionBuildingBase(7, <ConstructionBuildingModel>{
             "name": new GameText("Automation_Arm"),
@@ -159,7 +173,9 @@ export const initConstructionBuildingRepo = () => {
                 1,
                 1
             ],
-            "misc": 5
+            "misc": 5,
+            "buildRequirementBase": 150000,
+            "unbuiltDescription": new GameText("Build_this_space_to_harness_the_power_of_Automation!_Good_thing_you're_a_gamer,_thats_a_job_that_robots_will_never_replace.")
         }),
         new ConstructionBuildingBase(8, <ConstructionBuildingModel>{
             "name": new GameText("Atom_Collider"),
@@ -178,7 +194,9 @@ export const initConstructionBuildingRepo = () => {
                 0.1,
                 0.1
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 50000000,
+            "unbuiltDescription": new GameText("Build_this_space_because_it's_the_last_one..._I_mean_what_else_are_you_gonna_do?")
         }),
         new ConstructionBuildingBase(9, <ConstructionBuildingModel>{
             "name": new GameText("Pulse_Mage"),
@@ -197,7 +215,9 @@ export const initConstructionBuildingRepo = () => {
                 15,
                 1.4
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 5,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_first_Wizard_Defender._This_one_will_zap_nearby_monsters_as_they_run_by!")
         }),
         new ConstructionBuildingBase(10, <ConstructionBuildingModel>{
             "name": new GameText("Fireball_Lobber"),
@@ -216,7 +236,9 @@ export const initConstructionBuildingRepo = () => {
                 20,
                 1.5
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 100,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_second_Wizard_Defender._This_one_will_throw_exploding_fireballs_toward_monsters,_which_explode!_Did_I_mention_the_fireballs_EXPLODE!")
         }),
         new ConstructionBuildingBase(11, <ConstructionBuildingModel>{
             "name": new GameText("Boulder_Roller"),
@@ -235,7 +257,9 @@ export const initConstructionBuildingRepo = () => {
                 25,
                 1.6
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 700,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_third_Wizard_Defender._This_one_will_roll_a_boulder_at_the_monsters,_squashing_them_into_inedible_pancakes!")
         }),
         new ConstructionBuildingBase(12, <ConstructionBuildingModel>{
             "name": new GameText("Frozone_Malone"),
@@ -254,7 +278,9 @@ export const initConstructionBuildingRepo = () => {
                 1.5,
                 1.6
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 5000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_fourth_Wizard_Defender._This_one_will_freeze_monsters..._pretty_cool,_right?")
         }),
         new ConstructionBuildingBase(13, <ConstructionBuildingModel>{
             "name": new GameText("Stormcaller"),
@@ -273,7 +299,9 @@ export const initConstructionBuildingRepo = () => {
                 30,
                 1.7
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 40000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_fifth_Wizard_Defender._This_one_will_smite_the_monsters_for_their_sins!_I_mean,_sure,_you're_the_one_murdering_them,_but_they're_monsters!")
         }),
         new ConstructionBuildingBase(14, <ConstructionBuildingModel>{
             "name": new GameText("Party_Starter"),
@@ -292,7 +320,9 @@ export const initConstructionBuildingRepo = () => {
                 4,
                 1.7
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 125000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_sixth_Wizard_Defender._This_one_will_rock_and_roll_all_night,_and_party_every_day!_I_don't_know_how_he_got_his_wizarding_license,_but_he_did_and_now_that's_your_problem!")
         }),
         new ConstructionBuildingBase(15, <ConstructionBuildingModel>{
             "name": new GameText("Kraken_Cosplayer"),
@@ -311,7 +341,9 @@ export const initConstructionBuildingRepo = () => {
                 3,
                 1.6
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 400000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_seventh_Wizard_Defender._This_one_will_summon_giant_eyeballs,_which_boop_into_enemies!_Eye_think_you're_gonna_love_this_one!")
         }),
         new ConstructionBuildingBase(16, <ConstructionBuildingModel>{
             "name": new GameText("Poisonic_Elder"),
@@ -330,7 +362,9 @@ export const initConstructionBuildingRepo = () => {
                 15,
                 1.6
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 1000000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_eigth_Wizard_Defender._This_one_is_real_smelly._That's_his_thing,_he_stinks.")
         }),
         new ConstructionBuildingBase(17, <ConstructionBuildingModel>{
             "name": new GameText("Voidinator"),
@@ -349,7 +383,9 @@ export const initConstructionBuildingRepo = () => {
                 0.7,
                 0.8
             ],
-            "misc": 130
+            "misc": 130,
+            "buildRequirementBase": 3500000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_last_Wizard_Defender._This_one_is_crazy_good..._kinda_makes_all_the_other_tower_wizards_pointless.")
         }),
         new ConstructionBuildingBase(18, <ConstructionBuildingModel>{
             "name": new GameText("Woodular_Shrine"),
@@ -368,7 +404,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 10,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_first_Shrine._You_can_place_it_anywhere_in_the_game,_and_it_will_boost_all_characters_in_that_map!_This_one_boosts_damage!")
         }),
         new ConstructionBuildingBase(19, <ConstructionBuildingModel>{
             "name": new GameText("Isaccian_Shrine"),
@@ -387,7 +425,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 250,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_second_Shrine._This_one_is_full_of_life,_as_well_as_pulmonary_veins_and_arteries.")
         }),
         new ConstructionBuildingBase(20, <ConstructionBuildingModel>{
             "name": new GameText("Crystal_Shrine"),
@@ -406,7 +446,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 1000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_third_Shrine!_This_one_is_a_bit_of_a_brain_bender,_it's_kinda_like_a_shrine_for_shrines.")
         }),
         new ConstructionBuildingBase(21, <ConstructionBuildingModel>{
             "name": new GameText("Pantheon_Shrine"),
@@ -425,7 +467,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 7500,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_fourth_Shrine._This_one's_for_all_you_institutional_bankers_out_there!_I'm_sure_I_speak_for_everyone_born_after_2008_when_I_say,_you're_the_best!")
         }),
         new ConstructionBuildingBase(22, <ConstructionBuildingModel>{
             "name": new GameText("Clover_Shrine"),
@@ -444,7 +488,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 40000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_fifth_Shrine._This_one_is_green.")
         }),
         new ConstructionBuildingBase(23, <ConstructionBuildingModel>{
             "name": new GameText("Summereading_Shrine"),
@@ -463,7 +509,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 200000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_sixth_Shrine._This_one_is_a_pile_of_books,_which_will_somehow_give_you_a_boost_even_though_we_both_know_you_don't_read.")
         }),
         new ConstructionBuildingBase(24, <ConstructionBuildingModel>{
             "name": new GameText("Crescent_Shrine"),
@@ -482,7 +530,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 2000000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_seventh_Shrine._This_one_is_practically_worthless,_and_will_be_forgotten_about_within_a_week_of_being_unlocked.")
         }),
         new ConstructionBuildingBase(25, <ConstructionBuildingModel>{
             "name": new GameText("Undead_Shrine"),
@@ -501,7 +551,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 7000000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_eigth_Shrine!_Dang,_we're_close_to_the_end,_I'm_gonna_miss_vaguely_describing_upcoming_shrines_to_you!_Anyway,_this_one's_spooky_and_scary.")
         }),
         new ConstructionBuildingBase(26, <ConstructionBuildingModel>{
             "name": new GameText("Primordial_Shrine"),
@@ -520,7 +572,9 @@ export const initConstructionBuildingRepo = () => {
                 10,
                 30
             ],
-            "misc": 200
+            "misc": 200,
+            "buildRequirementBase": 60000000,
+            "unbuiltDescription": new GameText("Build_this_space_to_get_your_last_Shrine._Yep,_definitely_the_last_one._No_need_to_look_for_a_10th_shrine_anywhere..._yet...")
         })    
 ]
 }

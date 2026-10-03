@@ -1,0 +1,3891 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
+  "tabSlots": 485,
+  "tabs": 33
+ },
+ "tabs": [
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 1,
+   "talentId": 0,
+   "talentName": "Health Booster"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 2,
+   "talentId": 1,
+   "talentName": "Mana Booster"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 3,
+   "talentId": 8,
+   "talentName": "Star Player"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 4,
+   "talentId": 9,
+   "talentName": "Bucklered Up"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 5,
+   "talentId": 5,
+   "talentName": "Sharpened Axe"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 6,
+   "talentId": 10,
+   "talentName": "Fist of Rage"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 7,
+   "talentId": 11,
+   "talentName": "Quickness Boots"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 8,
+   "talentId": 12,
+   "talentName": "Book of the Wise"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 9,
+   "talentId": 13,
+   "talentName": "Lucky Clover"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 10,
+   "talentId": 6,
+   "talentName": "Gilded Sword"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 11,
+   "talentId": 75,
+   "talentName": "Happy Dude"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 12,
+   "talentId": 76,
+   "talentName": "Knucklebuster"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 13,
+   "talentId": 77,
+   "talentName": "Feather Flight"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 14,
+   "talentId": 78,
+   "talentName": "Extra Bags"
+  },
+  {
+   "tab": "BEGINNER",
+   "tabName": "Beginner",
+   "special": false,
+   "position": 15,
+   "talentId": 79,
+   "talentName": "Sleepin' On The Job"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 1,
+   "talentId": 15,
+   "talentName": "Indiana Attack"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 2,
+   "talentId": 16,
+   "talentName": "Breakin' The Bank"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 3,
+   "talentId": 17,
+   "talentName": "Supernova Player"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 4,
+   "talentId": 18,
+   "talentName": "Two Punch Man"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 5,
+   "talentId": 19,
+   "talentName": "Gimme Gimme"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 6,
+   "talentId": 20,
+   "talentName": "Lucky Hit"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 7,
+   "talentId": 21,
+   "talentName": "F'luk'ey Fabrics"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 8,
+   "talentId": 22,
+   "talentName": "Chaching!"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 9,
+   "talentId": 23,
+   "talentName": "Lucky Horseshoe"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 10,
+   "talentId": 24,
+   "talentName": "Curse Of Mr Looty Booty"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 11,
+   "talentId": 25,
+   "talentName": "Its Your Birthday!"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 12,
+   "talentId": 26,
+   "talentName": "Cmon Out Crystals"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 13,
+   "talentId": 27,
+   "talentName": "Reroll Pls"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 14,
+   "talentId": 28,
+   "talentName": "Cards Galore"
+  },
+  {
+   "tab": "JOURNEYMAN",
+   "tabName": "Journeyman",
+   "special": false,
+   "position": 15,
+   "talentId": 29,
+   "talentName": "Rares Everywhere!"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 1,
+   "talentId": 30,
+   "talentName": "Coin Toss"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 2,
+   "talentId": 31,
+   "talentName": "Skillage Damage"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 3,
+   "talentId": 32,
+   "talentName": "Printer Go Brrr"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 4,
+   "talentId": 33,
+   "talentName": "Triple Jab"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 5,
+   "talentId": 34,
+   "talentName": "One Step Ahead"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 6,
+   "talentId": 35,
+   "talentName": "Lucky Charms"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 7,
+   "talentId": 36,
+   "talentName": "Clever Clover Obols"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 8,
+   "talentId": 37,
+   "talentName": "Skilliest Statue"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 9,
+   "talentId": 38,
+   "talentName": "Bliss N Chips"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 10,
+   "talentId": 39,
+   "talentName": "Colloquial Containers"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 11,
+   "talentId": 40,
+   "talentName": "Maestro Transfusion"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 12,
+   "talentId": 41,
+   "talentName": "Crystal Countdown"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 13,
+   "talentId": 42,
+   "talentName": "Left Hand of Learning"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 14,
+   "talentId": 43,
+   "talentName": "Right Hand of Action"
+  },
+  {
+   "tab": "MAESTRO",
+   "tabName": "Maestro",
+   "special": false,
+   "position": 15,
+   "talentId": 44,
+   "talentName": "Jman Was Better"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 1,
+   "talentId": 45,
+   "talentName": "Void Trial Rerun"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 2,
+   "talentId": 46,
+   "talentName": "Void Radius"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 3,
+   "talentId": 47,
+   "talentName": "Bossing Vain"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 4,
+   "talentId": 48,
+   "talentName": "Quad Jab"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 5,
+   "talentId": 49,
+   "talentName": "Enhancement Eclipse"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 6,
+   "talentId": 50,
+   "talentName": "Power Orb"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 7,
+   "talentId": 51,
+   "talentName": "Eternal Str"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 8,
+   "talentId": 52,
+   "talentName": "Eternal Agi"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 9,
+   "talentId": 53,
+   "talentName": "Eternal Wis"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 10,
+   "talentId": 54,
+   "talentName": "Eternal Luk"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 11,
+   "talentId": 55,
+   "talentName": "Exp Cultivation"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 12,
+   "talentId": 56,
+   "talentName": "Voodoo Statufication"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 13,
+   "talentId": 57,
+   "talentName": "Species Epoch"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 14,
+   "talentId": 58,
+   "talentName": "Master Of The System"
+  },
+  {
+   "tab": "VOIDWALKER",
+   "tabName": "Voidwalker",
+   "special": false,
+   "position": 15,
+   "talentId": 59,
+   "talentName": "Blood Marrow"
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 1,
+   "talentId": 60,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 2,
+   "talentId": 61,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 3,
+   "talentId": 62,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 4,
+   "talentId": 63,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 5,
+   "talentId": 64,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 6,
+   "talentId": 65,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 7,
+   "talentId": 66,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 8,
+   "talentId": 67,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 9,
+   "talentId": 68,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 10,
+   "talentId": 69,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 11,
+   "talentId": 70,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 12,
+   "talentId": 71,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 13,
+   "talentId": 72,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 14,
+   "talentId": 73,
+   "talentName": ""
+  },
+  {
+   "tab": "INFINILYTE",
+   "tabName": "Infinilyte",
+   "special": false,
+   "position": 15,
+   "talentId": 74,
+   "talentName": ""
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 1,
+   "talentId": 0,
+   "talentName": "Health Booster"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 2,
+   "talentId": 1,
+   "talentName": "Mana Booster"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 3,
+   "talentId": 8,
+   "talentName": "Star Player"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 4,
+   "talentId": 9,
+   "talentName": "Bucklered Up"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 5,
+   "talentId": 5,
+   "talentName": "Sharpened Axe"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 6,
+   "talentId": 10,
+   "talentName": "Fist of Rage"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 7,
+   "talentId": 11,
+   "talentName": "Quickness Boots"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 8,
+   "talentId": 12,
+   "talentName": "Book of the Wise"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 9,
+   "talentId": 13,
+   "talentName": "Lucky Clover"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 10,
+   "talentId": 6,
+   "talentName": "Gilded Sword"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 11,
+   "talentId": 85,
+   "talentName": "Brute Efficiency"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 12,
+   "talentId": 86,
+   "talentName": "Meat Shank"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 13,
+   "talentId": 87,
+   "talentName": "Critikill"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 14,
+   "talentId": 88,
+   "talentName": "Idle Brawling"
+  },
+  {
+   "tab": "RAGE BASICS",
+   "tabName": "Rage Basics",
+   "special": false,
+   "position": 15,
+   "talentId": 89,
+   "talentName": "Idle Skilling"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 1,
+   "talentId": 90,
+   "talentName": "Power Strike"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 2,
+   "talentId": 91,
+   "talentName": "Whirl"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 3,
+   "talentId": 92,
+   "talentName": "Health Overdrive"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 4,
+   "talentId": 93,
+   "talentName": "Double Strike"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 5,
+   "talentId": 94,
+   "talentName": "Firmly Grasp It"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 6,
+   "talentId": 95,
+   "talentName": "Strength In Numbers"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 7,
+   "talentId": 96,
+   "talentName": "'str'ess Tested Garb"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 8,
+   "talentId": 97,
+   "talentName": "Carry A Big Stick"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 9,
+   "talentId": 98,
+   "talentName": "Absolute Unit"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 10,
+   "talentId": 99,
+   "talentName": "Haungry For Gold"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 11,
+   "talentId": 100,
+   "talentName": "Big Pick"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 12,
+   "talentId": 101,
+   "talentName": "Copper Collector"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 13,
+   "talentId": 102,
+   "talentName": "Motherlode Miner"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 14,
+   "talentId": 103,
+   "talentName": "Tool Proficiency"
+  },
+  {
+   "tab": "WARRIOR",
+   "tabName": "Warrior",
+   "special": false,
+   "position": 15,
+   "talentId": 104,
+   "talentName": "Tempestuous Emotions"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 1,
+   "talentId": 105,
+   "talentName": "Bear Swipe"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 2,
+   "talentId": 106,
+   "talentName": "Axe Hurl"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 3,
+   "talentId": 107,
+   "talentName": "Mocking Shout"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 4,
+   "talentId": 108,
+   "talentName": "No Pain No Gain"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 5,
+   "talentId": 109,
+   "talentName": "Monster Decimator"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 6,
+   "talentId": 110,
+   "talentName": "Apocalypse Zow"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 7,
+   "talentId": 111,
+   "talentName": "Fistful Of Obol"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 8,
+   "talentId": 112,
+   "talentName": "Strongest Statues"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 9,
+   "talentId": 81,
+   "talentName": "STR Summore"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 10,
+   "talentId": 114,
+   "talentName": "Beefy Bottles"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 11,
+   "talentId": 115,
+   "talentName": "Worming Undercover"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 12,
+   "talentId": 116,
+   "talentName": "Bobbin' Bobbers"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 13,
+   "talentId": 117,
+   "talentName": "All Fish Diet"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 14,
+   "talentId": 118,
+   "talentName": "Catching Some Zzz's"
+  },
+  {
+   "tab": "BARBARIAN",
+   "tabName": "Barbarian",
+   "special": false,
+   "position": 15,
+   "talentId": 119,
+   "talentName": "Back To Basics"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 1,
+   "talentId": 120,
+   "talentName": "Shockwave Slash"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 2,
+   "talentId": 121,
+   "talentName": "Daggerang"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 3,
+   "talentId": 122,
+   "talentName": "Bricky Skin"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 4,
+   "talentId": 123,
+   "talentName": "Mastery Up"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 5,
+   "talentId": 124,
+   "talentName": "Balanced Spirit"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 6,
+   "talentId": 125,
+   "talentName": "Precision Power"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 7,
+   "talentId": 111,
+   "talentName": "Fistful Of Obol"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 8,
+   "talentId": 127,
+   "talentName": "Shieldiest Statues"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 9,
+   "talentId": 81,
+   "talentName": "STR Summore"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 10,
+   "talentId": 129,
+   "talentName": "Blocky Bottles"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 11,
+   "talentId": 130,
+   "talentName": "Refinery Throttle"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 12,
+   "talentId": 131,
+   "talentName": "Redox Rates"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 13,
+   "talentId": 132,
+   "talentName": "Sharper Saws"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 14,
+   "talentId": 133,
+   "talentName": "Super Samples"
+  },
+  {
+   "tab": "SQUIRE",
+   "tabName": "Squire",
+   "special": false,
+   "position": 15,
+   "talentId": 119,
+   "talentName": "Back To Basics"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 1,
+   "talentId": 135,
+   "talentName": "Fired Up"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 2,
+   "talentId": 136,
+   "talentName": "Combustion"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 3,
+   "talentId": 137,
+   "talentName": "Serrated Swipe"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 4,
+   "talentId": 138,
+   "talentName": "Ember Bear"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 5,
+   "talentId": 139,
+   "talentName": "Ferocity Strike"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 6,
+   "talentId": 140,
+   "talentName": "Tough Steaks"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 7,
+   "talentId": 141,
+   "talentName": "Charred Skulls"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 8,
+   "talentId": 142,
+   "talentName": "Skill Strengthen"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 9,
+   "talentId": 143,
+   "talentName": "Overblown Testosterone"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 10,
+   "talentId": 144,
+   "talentName": "The Family Guy"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 11,
+   "talentId": 145,
+   "talentName": "Taste Test"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 12,
+   "talentId": 146,
+   "talentName": "Apocalypse Chow"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 13,
+   "talentId": 147,
+   "talentName": "Waiting To Cool"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 14,
+   "talentId": 148,
+   "talentName": "Overflowing Ladle"
+  },
+  {
+   "tab": "BLOOD BERSERKER",
+   "tabName": "Blood Berserker",
+   "special": false,
+   "position": 15,
+   "talentId": 149,
+   "talentName": "Symbols Of Beyond ~r"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 1,
+   "talentId": 165,
+   "talentName": "Knightly Disciple"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 2,
+   "talentId": 166,
+   "talentName": "Mega Mongorang"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 3,
+   "talentId": 167,
+   "talentName": "Divine Intervention"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 4,
+   "talentId": 168,
+   "talentName": "Orb Of Remembrance"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 5,
+   "talentId": 169,
+   "talentName": "Imbued Shockwaves"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 6,
+   "talentId": 170,
+   "talentName": "Gamer Strength"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 7,
+   "talentId": 141,
+   "talentName": "Charred Skulls"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 8,
+   "talentId": 142,
+   "talentName": "Skill Strengthen"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 9,
+   "talentId": 143,
+   "talentName": "Overblown Testosterone"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 10,
+   "talentId": 144,
+   "talentName": "The Family Guy"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 11,
+   "talentId": 175,
+   "talentName": "Undying Passion"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 12,
+   "talentId": 176,
+   "talentName": "1000 Hours Played"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 13,
+   "talentId": 177,
+   "talentName": "Bitty Litty"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 14,
+   "talentId": 178,
+   "talentName": "King Of The Remembered"
+  },
+  {
+   "tab": "DIVINE KNIGHT",
+   "tabName": "Divine Knight",
+   "special": false,
+   "position": 15,
+   "talentId": 149,
+   "talentName": "Symbols Of Beyond ~r"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 1,
+   "talentId": 195,
+   "talentName": "Wraith Form"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 2,
+   "talentId": 196,
+   "talentName": "Grimoire"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 3,
+   "talentId": 197,
+   "talentName": "Sentinel Axes"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 4,
+   "talentId": 198,
+   "talentName": "Graveyard Shift"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 5,
+   "talentId": 199,
+   "talentName": "Detonation"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 6,
+   "talentId": 200,
+   "talentName": "Marauder Style"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 7,
+   "talentId": 201,
+   "talentName": "Bulwark Style"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 8,
+   "talentId": 202,
+   "talentName": "Famine O' Fish"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 9,
+   "talentId": 203,
+   "talentName": "Built Different"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 10,
+   "talentId": 204,
+   "talentName": "Ribbon Winning"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 11,
+   "talentId": 205,
+   "talentName": "Mass Irrigation"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 12,
+   "talentId": 206,
+   "talentName": "Agricultural 'preciation"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 13,
+   "talentId": 207,
+   "talentName": "Dank Ranks"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 14,
+   "talentId": 208,
+   "talentName": "Wraith Overlord"
+  },
+  {
+   "tab": "DEATH BRINGER",
+   "tabName": "Death Bringer",
+   "special": false,
+   "position": 15,
+   "talentId": 209,
+   "talentName": "Apocalypse Wow"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 1,
+   "talentId": 225,
+   "talentName": "Castle Convene"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 2,
+   "talentId": 226,
+   "talentName": "Royal Armory"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 3,
+   "talentId": 227,
+   "talentName": "Guardian Disciple"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 4,
+   "talentId": 229,
+   "talentName": "Regal Intervention"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 5,
+   "talentId": 228,
+   "talentName": "Orb Of Verisimilitude"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 6,
+   "talentId": 230,
+   "talentName": "Industrial Politics"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 7,
+   "talentId": 231,
+   "talentName": "Warbound Politics"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 8,
+   "talentId": 232,
+   "talentName": "Aesthetic Politics"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 9,
+   "talentId": 203,
+   "talentName": "Built Different"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 10,
+   "talentId": 234,
+   "talentName": "Lil' Orblets"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 11,
+   "talentId": 235,
+   "talentName": "Amber Hoard"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 12,
+   "talentId": 236,
+   "talentName": "Spelunking Specialty"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 13,
+   "talentId": 237,
+   "talentName": "Pit O' Pages"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 14,
+   "talentId": 238,
+   "talentName": "Grand Vein"
+  },
+  {
+   "tab": "ROYAL GUARDIAN",
+   "tabName": "Royal Guardian",
+   "special": false,
+   "position": 15,
+   "talentId": 239,
+   "talentName": "Graded Rate"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 1,
+   "talentId": 0,
+   "talentName": "Health Booster"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 2,
+   "talentId": 1,
+   "talentName": "Mana Booster"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 3,
+   "talentId": 8,
+   "talentName": "Star Player"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 4,
+   "talentId": 9,
+   "talentName": "Bucklered Up"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 5,
+   "talentId": 5,
+   "talentName": "Sharpened Axe"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 6,
+   "talentId": 10,
+   "talentName": "Fist of Rage"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 7,
+   "talentId": 11,
+   "talentName": "Quickness Boots"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 8,
+   "talentId": 12,
+   "talentName": "Book of the Wise"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 9,
+   "talentId": 13,
+   "talentName": "Lucky Clover"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 10,
+   "talentId": 6,
+   "talentName": "Gilded Sword"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 11,
+   "talentId": 263,
+   "talentName": "Elusive Efficiency"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 12,
+   "talentId": 266,
+   "talentName": "Featherweight"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 13,
+   "talentId": 267,
+   "talentName": "I See You"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 14,
+   "talentId": 268,
+   "talentName": "Idle Shooting"
+  },
+  {
+   "tab": "CALM BASICS",
+   "tabName": "Calm Basics",
+   "special": false,
+   "position": 15,
+   "talentId": 269,
+   "talentName": "Broken Time"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 1,
+   "talentId": 270,
+   "talentName": "Piercing Arrow"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 2,
+   "talentId": 271,
+   "talentName": "Kung Fu Kick"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 3,
+   "talentId": 272,
+   "talentName": "Hema Overdrive"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 4,
+   "talentId": 273,
+   "talentName": "Strafe"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 5,
+   "talentId": 274,
+   "talentName": "Have Another!"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 6,
+   "talentId": 284,
+   "talentName": "Veins Of The Infernal"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 7,
+   "talentId": 276,
+   "talentName": "Garb Of Un'agi'ng Quality"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 8,
+   "talentId": 277,
+   "talentName": "High Polymer Limbs"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 9,
+   "talentId": 278,
+   "talentName": "Sanic Speed"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 10,
+   "talentId": 279,
+   "talentName": "Robbinghood"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 11,
+   "talentId": 280,
+   "talentName": "Smeltin' Erryday"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 12,
+   "talentId": 281,
+   "talentName": "Acme Anvil"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 13,
+   "talentId": 282,
+   "talentName": "Yea I Already Know"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 14,
+   "talentId": 283,
+   "talentName": "Godly Creation"
+  },
+  {
+   "tab": "ARCHER",
+   "tabName": "Archer",
+   "special": false,
+   "position": 15,
+   "talentId": 265,
+   "talentName": "Focused Soul"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 1,
+   "talentId": 285,
+   "talentName": "Homing Arrows"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 2,
+   "talentId": 286,
+   "talentName": "Magic Shortbow"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 3,
+   "talentId": 287,
+   "talentName": "Flax Instastring"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 4,
+   "talentId": 288,
+   "talentName": "Extendo Rangeo"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 5,
+   "talentId": 289,
+   "talentName": "Woah, That Was Fast!"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 6,
+   "talentId": 290,
+   "talentName": "Speedna"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 7,
+   "talentId": 291,
+   "talentName": "Shoeful Of Obol"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 8,
+   "talentId": 292,
+   "talentName": "Shwifty Statues"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 9,
+   "talentId": 293,
+   "talentName": "Agi Again"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 10,
+   "talentId": 294,
+   "talentName": "Velocity Vessels"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 11,
+   "talentId": 295,
+   "talentName": "Teleki'net'ic Logs"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 12,
+   "talentId": 296,
+   "talentName": "Briar Patch Runner"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 13,
+   "talentId": 297,
+   "talentName": "Bug Enthusiast"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 14,
+   "talentId": 298,
+   "talentName": "Sunset On The Hives"
+  },
+  {
+   "tab": "BOWMAN",
+   "tabName": "Bowman",
+   "special": false,
+   "position": 15,
+   "talentId": 299,
+   "talentName": "Previous Points"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 1,
+   "talentId": 300,
+   "talentName": "360 Noscope"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 2,
+   "talentId": 301,
+   "talentName": "Bear Trap"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 3,
+   "talentId": 302,
+   "talentName": "Uwu Rawrrr"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 4,
+   "talentId": 303,
+   "talentName": "Stop Right There"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 5,
+   "talentId": 304,
+   "talentName": "Have Another... Again!"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 6,
+   "talentId": 305,
+   "talentName": "Looty Mc Shooty"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 7,
+   "talentId": 291,
+   "talentName": "Shoeful Of Obol"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 8,
+   "talentId": 307,
+   "talentName": "Straightshot Statues"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 9,
+   "talentId": 293,
+   "talentName": "Agi Again"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 10,
+   "talentId": 309,
+   "talentName": "Visibility Vessels"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 11,
+   "talentId": 310,
+   "talentName": "Eagle Eye"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 12,
+   "talentId": 311,
+   "talentName": "Invasive Species"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 13,
+   "talentId": 312,
+   "talentName": "Shroom Bait"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 14,
+   "talentId": 313,
+   "talentName": "Reflective Eyesight"
+  },
+  {
+   "tab": "HUNTER",
+   "tabName": "Hunter",
+   "special": false,
+   "position": 15,
+   "talentId": 299,
+   "talentName": "Previous Points"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 1,
+   "talentId": 360,
+   "talentName": "Cannonball"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 2,
+   "talentId": 316,
+   "talentName": "Suppressing Fire"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 3,
+   "talentId": 317,
+   "talentName": "Firebomb"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 4,
+   "talentId": 318,
+   "talentName": "Pirate Flag"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 5,
+   "talentId": 319,
+   "talentName": "Plunder Ye Deceased"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 6,
+   "talentId": 320,
+   "talentName": "Crew Rowing Strength"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 7,
+   "talentId": 366,
+   "talentName": "Stacked Skulls"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 8,
+   "talentId": 367,
+   "talentName": "Skill Ambidexterity"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 9,
+   "talentId": 368,
+   "talentName": "Adaptation Revelation"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 10,
+   "talentId": 144,
+   "talentName": "The Family Guy"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 11,
+   "talentId": 325,
+   "talentName": "Unending Loot Search"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 12,
+   "talentId": 326,
+   "talentName": "Expertly Sailed"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 13,
+   "talentId": 327,
+   "talentName": "Captain Peptalk"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 14,
+   "talentId": 328,
+   "talentName": "Archlord Of The Pirates"
+  },
+  {
+   "tab": "SIEGE BREAKER",
+   "tabName": "Siege Breaker",
+   "special": false,
+   "position": 15,
+   "talentId": 374,
+   "talentName": "Symbols Of Beyond ~g"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 1,
+   "talentId": 315,
+   "talentName": "Ballista"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 2,
+   "talentId": 361,
+   "talentName": "Boar Rush"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 3,
+   "talentId": 362,
+   "talentName": "Whale Wallop"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 4,
+   "talentId": 363,
+   "talentName": "Nacho Party"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 5,
+   "talentId": 364,
+   "talentName": "Have Yet Anotha One"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 6,
+   "talentId": 365,
+   "talentName": "Animalistic Ferocity"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 7,
+   "talentId": 366,
+   "talentName": "Stacked Skulls"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 8,
+   "talentId": 367,
+   "talentName": "Skill Ambidexterity"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 9,
+   "talentId": 368,
+   "talentName": "Adaptation Revelation"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 10,
+   "talentId": 144,
+   "talentName": "The Family Guy"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 11,
+   "talentId": 370,
+   "talentName": "Arena Spirit"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 12,
+   "talentId": 371,
+   "talentName": "I Dream Of Peace And Egg"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 13,
+   "talentId": 372,
+   "talentName": "Shining Beacon Of Egg"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 14,
+   "talentId": 373,
+   "talentName": "Curviture Of The Paw"
+  },
+  {
+   "tab": "BEAST MASTER",
+   "tabName": "Beast Master",
+   "special": false,
+   "position": 15,
+   "talentId": 374,
+   "talentName": "Symbols Of Beyond ~g"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 1,
+   "talentId": 420,
+   "talentName": "Tempest Form"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 2,
+   "talentId": 421,
+   "talentName": "Compass"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 3,
+   "talentId": 422,
+   "talentName": "Spirit Ballista"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 4,
+   "talentId": 423,
+   "talentName": "Eternal Hunt"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 5,
+   "talentId": 424,
+   "talentName": "Some Commandments"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 6,
+   "talentId": 425,
+   "talentName": "Windborne"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 7,
+   "talentId": 426,
+   "talentName": "Elemental Mayhem"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 8,
+   "talentId": 427,
+   "talentName": "Pumpin' Power"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 9,
+   "talentId": 428,
+   "talentName": "Unreal Agility"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 10,
+   "talentId": 429,
+   "talentName": "Shiny Medallions"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 11,
+   "talentId": 430,
+   "talentName": "Price Recession"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 12,
+   "talentId": 431,
+   "talentName": "Sneaky Skilling"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 13,
+   "talentId": 432,
+   "talentName": "Generational Gemstones"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 14,
+   "talentId": 433,
+   "talentName": "Dustwalker"
+  },
+  {
+   "tab": "WIND WALKER",
+   "tabName": "Wind Walker",
+   "special": false,
+   "position": 15,
+   "talentId": 434,
+   "talentName": "Slayer Abominator"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 1,
+   "talentId": 0,
+   "talentName": "Health Booster"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 2,
+   "talentId": 1,
+   "talentName": "Mana Booster"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 3,
+   "talentId": 8,
+   "talentName": "Star Player"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 4,
+   "talentId": 9,
+   "talentName": "Bucklered Up"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 5,
+   "talentId": 5,
+   "talentName": "Sharpened Axe"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 6,
+   "talentId": 10,
+   "talentName": "Fist of Rage"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 7,
+   "talentId": 11,
+   "talentName": "Quickness Boots"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 8,
+   "talentId": 12,
+   "talentName": "Book of the Wise"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 9,
+   "talentId": 13,
+   "talentName": "Lucky Clover"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 10,
+   "talentId": 6,
+   "talentName": "Gilded Sword"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 11,
+   "talentId": 445,
+   "talentName": "Smart Efficiency"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 12,
+   "talentId": 446,
+   "talentName": "Overclocked Energy"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 13,
+   "talentId": 447,
+   "talentName": "Farsight"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 14,
+   "talentId": 448,
+   "talentName": "Idle Casting"
+  },
+  {
+   "tab": "SAVVY BASICS",
+   "tabName": "Savvy Basics",
+   "special": false,
+   "position": 15,
+   "talentId": 449,
+   "talentName": "Active Afk'Er"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 1,
+   "talentId": 450,
+   "talentName": "Energy Bolt"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 2,
+   "talentId": 451,
+   "talentName": "Mini Fireball"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 3,
+   "talentId": 452,
+   "talentName": "Mana Overdrive"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 4,
+   "talentId": 453,
+   "talentName": "Teleport"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 5,
+   "talentId": 454,
+   "talentName": "You're Next"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 6,
+   "talentId": 455,
+   "talentName": "Knowledge Is Power"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 7,
+   "talentId": 456,
+   "talentName": "Unt'wis'ted Robes"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 8,
+   "talentId": 457,
+   "talentName": "Power Overwhelming"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 9,
+   "talentId": 458,
+   "talentName": "Free Meal"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 10,
+   "talentId": 459,
+   "talentName": "Individual Insight"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 11,
+   "talentId": 460,
+   "talentName": "Log On Logs"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 12,
+   "talentId": 461,
+   "talentName": "Leaf Thief"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 13,
+   "talentId": 462,
+   "talentName": "Deforesting All Doubt"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 14,
+   "talentId": 464,
+   "talentName": "Inner Peace"
+  },
+  {
+   "tab": "MAGE",
+   "tabName": "Mage",
+   "special": false,
+   "position": 15,
+   "talentId": 463,
+   "talentName": "Choppin It Up Ez"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 1,
+   "talentId": 465,
+   "talentName": "Ice Shards"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 2,
+   "talentId": 466,
+   "talentName": "Floor Is Lava"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 3,
+   "talentId": 467,
+   "talentName": "Tornado"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 4,
+   "talentId": 468,
+   "talentName": "Speedy Book"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 5,
+   "talentId": 469,
+   "talentName": "Mana Is Life"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 6,
+   "talentId": 470,
+   "talentName": "Paperwork, Great..."
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 7,
+   "talentId": 486,
+   "talentName": "Occult Obols"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 8,
+   "talentId": 472,
+   "talentName": "Staring Statues"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 9,
+   "talentId": 488,
+   "talentName": "Wis Wumbo"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 10,
+   "talentId": 474,
+   "talentName": "Fuscia Flasks"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 11,
+   "talentId": 475,
+   "talentName": "Charge Syphon"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 12,
+   "talentId": 476,
+   "talentName": "Sooouls"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 13,
+   "talentId": 477,
+   "talentName": "Bless Up"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 14,
+   "talentId": 478,
+   "talentName": "Nearby Outlet"
+  },
+  {
+   "tab": "WIZARD",
+   "tabName": "Wizard",
+   "special": false,
+   "position": 15,
+   "talentId": 494,
+   "talentName": "Earlier Education"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 1,
+   "talentId": 480,
+   "talentName": "Crazy Concoctions"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 2,
+   "talentId": 481,
+   "talentName": "Auspicious Aura"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 3,
+   "talentId": 482,
+   "talentName": "Sizzling Skull"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 4,
+   "talentId": 483,
+   "talentName": "Tenteyecle"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 5,
+   "talentId": 484,
+   "talentName": "Instant Invincibility"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 6,
+   "talentId": 485,
+   "talentName": "Virile Vials"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 7,
+   "talentId": 486,
+   "talentName": "Occult Obols"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 8,
+   "talentId": 487,
+   "talentName": "Stupendous Statues"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 9,
+   "talentId": 488,
+   "talentName": "Wis Wumbo"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 10,
+   "talentId": 489,
+   "talentName": "Fantasia Flasks"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 11,
+   "talentId": 490,
+   "talentName": "Cranium Cooking"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 12,
+   "talentId": 491,
+   "talentName": "Busy Brewin'"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 13,
+   "talentId": 492,
+   "talentName": "Bubble Breakthrough"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 14,
+   "talentId": 493,
+   "talentName": "Sharing Some Smarts"
+  },
+  {
+   "tab": "SHAMAN",
+   "tabName": "Shaman",
+   "special": false,
+   "position": 15,
+   "talentId": 494,
+   "talentName": "Earlier Education"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 1,
+   "talentId": 495,
+   "talentName": "Meteor Shower"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 2,
+   "talentId": 496,
+   "talentName": "Lightning Barrage"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 3,
+   "talentId": 497,
+   "talentName": "Radiant Chainbolt"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 4,
+   "talentId": 498,
+   "talentName": "Dimensional Wormhole"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 5,
+   "talentId": 499,
+   "talentName": "Chaotic Force"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 6,
+   "talentId": 500,
+   "talentName": "Believer Strength"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 7,
+   "talentId": 531,
+   "talentName": "Memorial Skulls"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 8,
+   "talentId": 532,
+   "talentName": "Skill Wiz"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 9,
+   "talentId": 533,
+   "talentName": "Utmost Intellect"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 10,
+   "talentId": 144,
+   "talentName": "The Family Guy"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 11,
+   "talentId": 505,
+   "talentName": "Polytheism"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 12,
+   "talentId": 506,
+   "talentName": "Shared Beliefs"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 13,
+   "talentId": 507,
+   "talentName": "Gods Chosen Children"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 14,
+   "talentId": 508,
+   "talentName": "Wormhole Emperor"
+  },
+  {
+   "tab": "ELEMENTAL SORCERER",
+   "tabName": "Elemental Sorcerer",
+   "special": false,
+   "position": 15,
+   "talentId": 539,
+   "talentName": "Symbols Of Beyond ~p"
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 1,
+   "talentId": 510,
+   "talentName": "C"
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 2,
+   "talentId": 511,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 3,
+   "talentId": 512,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 4,
+   "talentId": 513,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 5,
+   "talentId": 514,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 6,
+   "talentId": 515,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 7,
+   "talentId": 516,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 8,
+   "talentId": 517,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 9,
+   "talentId": 518,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 10,
+   "talentId": 519,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 11,
+   "talentId": 520,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 12,
+   "talentId": 521,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 13,
+   "talentId": 522,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 14,
+   "talentId": 523,
+   "talentName": ""
+  },
+  {
+   "tab": "SPIRITUAL MONK",
+   "tabName": "Spiritual Monk",
+   "special": false,
+   "position": 15,
+   "talentId": 524,
+   "talentName": ""
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 1,
+   "talentId": 525,
+   "talentName": "Chemical Warfare"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 2,
+   "talentId": 526,
+   "talentName": "Flatulent Spirit"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 3,
+   "talentId": 527,
+   "talentName": "Tampered Injection"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 4,
+   "talentId": 528,
+   "talentName": "Plague Stricken"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 5,
+   "talentId": 529,
+   "talentName": "Raise Dead"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 6,
+   "talentId": 530,
+   "talentName": "Wired In Power"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 7,
+   "talentId": 531,
+   "talentName": "Memorial Skulls"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 8,
+   "talentId": 532,
+   "talentName": "Skill Wiz"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 9,
+   "talentId": 533,
+   "talentName": "Utmost Intellect"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 10,
+   "talentId": 144,
+   "talentName": "The Family Guy"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 11,
+   "talentId": 535,
+   "talentName": "Purple Tube"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 12,
+   "talentId": 536,
+   "talentName": "Green Tube"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 13,
+   "talentId": 537,
+   "talentName": "Essence Transferral"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 14,
+   "talentId": 538,
+   "talentName": "Upload Squared"
+  },
+  {
+   "tab": "BUBONIC CONJUROR",
+   "tabName": "Bubonic Conjuror",
+   "special": false,
+   "position": 15,
+   "talentId": 539,
+   "talentName": "Symbols Of Beyond ~p"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 1,
+   "talentId": 585,
+   "talentName": "Arcanist Form"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 2,
+   "talentId": 586,
+   "talentName": "Tesseract"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 3,
+   "talentId": 587,
+   "talentName": "Arcane Skulls"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 4,
+   "talentId": 588,
+   "talentName": "Arcane Crystals"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 5,
+   "talentId": 589,
+   "talentName": "Overwhelming Energy"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 6,
+   "talentId": 590,
+   "talentName": "Ghastly Power"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 7,
+   "talentId": 591,
+   "talentName": "Ghoulish Power"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 8,
+   "talentId": 592,
+   "talentName": "Labotomizer"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 9,
+   "talentId": 593,
+   "talentName": "Individuality"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 10,
+   "talentId": 594,
+   "talentName": "Primo Prisma"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 11,
+   "talentId": 595,
+   "talentName": "Essential Essence"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 12,
+   "talentId": 596,
+   "talentName": "Passion Of The Summon"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 13,
+   "talentId": 597,
+   "talentName": "Absolute Stardom"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 14,
+   "talentId": 598,
+   "talentName": "Tachyon Truth"
+  },
+  {
+   "tab": "ARCANE CULTIST",
+   "tabName": "Arcane Cultist",
+   "special": false,
+   "position": 15,
+   "talentId": 599,
+   "talentName": "Backup Energy"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 1,
+   "talentId": 657,
+   "talentName": "Cash Money"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 2,
+   "talentId": 658,
+   "talentName": "Quest KAPOW!"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 3,
+   "talentId": 617,
+   "talentName": "Studious Quester"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 4,
+   "talentId": 618,
+   "talentName": "Quest Chungus"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 5,
+   "talentId": 619,
+   "talentName": "Crystals 4 Dayys"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 6,
+   "talentId": 620,
+   "talentName": "Will Of The Eldest"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 7,
+   "talentId": 621,
+   "talentName": "Tick Tock"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 8,
+   "talentId": 622,
+   "talentName": "Stonks!"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 9,
+   "talentId": 623,
+   "talentName": "Roll Da Dice"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 10,
+   "talentId": 624,
+   "talentName": "Attacks On Simmer"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 11,
+   "talentId": 616,
+   "talentName": "Beginner Best Class"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 12,
+   "talentId": 626,
+   "talentName": "Exp Converter"
+  },
+  {
+   "tab": "Special Talent 1",
+   "tabName": "Special Talent 1",
+   "special": true,
+   "position": 13,
+   "talentId": 627,
+   "talentName": "Goblet Of Hemoglobin"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 1,
+   "talentId": 632,
+   "talentName": "Just Exp"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 2,
+   "talentId": 631,
+   "talentName": "Frothy Malk"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 3,
+   "talentId": 630,
+   "talentName": "Convert Better, Darnit!"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 4,
+   "talentId": 629,
+   "talentName": "Pulsation"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 5,
+   "talentId": 628,
+   "talentName": "Cardiovascular!"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 6,
+   "talentId": 633,
+   "talentName": "Milkyway Candies"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 7,
+   "talentId": 634,
+   "talentName": "Telekinetic Storage"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 8,
+   "talentId": 635,
+   "talentName": "Printer Sampling"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 9,
+   "talentId": 636,
+   "talentName": "Supersource"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 10,
+   "talentId": 637,
+   "talentName": "Action Frenzy"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 11,
+   "talentId": 638,
+   "talentName": "Dungeonic Damage"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 12,
+   "talentId": 639,
+   "talentName": "Shrine Architect"
+  },
+  {
+   "tab": "Special Talent 2",
+   "tabName": "Special Talent 2",
+   "special": true,
+   "position": 13,
+   "talentId": 640,
+   "talentName": "Mega Crit"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 1,
+   "talentId": 641,
+   "talentName": "Tiptoe Quickness"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 2,
+   "talentId": 642,
+   "talentName": "Ubercharged Health"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 3,
+   "talentId": 643,
+   "talentName": "Coins For Charon"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 4,
+   "talentId": 644,
+   "talentName": "American Tipper"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 5,
+   "talentId": 645,
+   "talentName": "Overaccurate Crit"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 6,
+   "talentId": 646,
+   "talentName": "Ancient Multitool"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 7,
+   "talentId": 647,
+   "talentName": "Statue Metallurgy"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 8,
+   "talentId": 625,
+   "talentName": "Toilet Paper Postage"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 9,
+   "talentId": 649,
+   "talentName": "Filthy Damage"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 10,
+   "talentId": 650,
+   "talentName": "Rando Event Looty"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 11,
+   "talentId": 651,
+   "talentName": "Spice Spillage"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 12,
+   "talentId": 652,
+   "talentName": "Stat Overload"
+  },
+  {
+   "tab": "Special Talent 3",
+   "tabName": "Special Talent 3",
+   "special": true,
+   "position": 13,
+   "talentId": 653,
+   "talentName": "Dummy Thicc Stats"
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 1,
+   "talentId": 654,
+   "talentName": "Monolithialism"
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 2,
+   "talentId": 655,
+   "talentName": "Boss Battle Spillover"
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 3,
+   "talentId": 656,
+   "talentName": "Dreamer Damage"
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 4,
+   "talentId": 615,
+   "talentName": "Bored To Death"
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 5,
+   "talentId": 648,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 6,
+   "talentId": 659,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 7,
+   "talentId": 660,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 8,
+   "talentId": 661,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 9,
+   "talentId": 662,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 10,
+   "talentId": 663,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 11,
+   "talentId": 664,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 12,
+   "talentId": 665,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 4",
+   "tabName": "Special Talent 4",
+   "special": true,
+   "position": 13,
+   "talentId": 666,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 1,
+   "talentId": 667,
+   "talentName": "Special53"
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 2,
+   "talentId": 668,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 3,
+   "talentId": 669,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 4,
+   "talentId": 670,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 5,
+   "talentId": 671,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 6,
+   "talentId": 672,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 7,
+   "talentId": 673,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 8,
+   "talentId": 674,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 9,
+   "talentId": 675,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 10,
+   "talentId": 676,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 11,
+   "talentId": 677,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 12,
+   "talentId": 678,
+   "talentName": ""
+  },
+  {
+   "tab": "Special Talent 5",
+   "tabName": "Special Talent 5",
+   "special": true,
+   "position": 13,
+   "talentId": 679,
+   "talentName": ""
+  }
+ ]
+}

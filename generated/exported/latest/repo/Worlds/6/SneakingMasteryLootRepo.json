@@ -1,0 +1,119 @@
+{
+  "NjGem0": {
+    "rank": 1,
+    "floor": 1,
+    "item": "NjGem0",
+    "itemName": "Aquamarine",
+    "chance": 0.08,
+    "classType": null,
+    "className": null
+  },
+  "NjGem1": {
+    "rank": 1,
+    "floor": 3,
+    "item": "NjGem1",
+    "itemName": "Malachite",
+    "chance": 0.07,
+    "classType": null,
+    "className": null
+  },
+  "NjGem2": {
+    "rank": 1,
+    "floor": 5,
+    "item": "NjGem2",
+    "itemName": "Garnet",
+    "chance": 0.06,
+    "classType": null,
+    "className": null
+  },
+  "NjGem3": {
+    "rank": 1,
+    "floor": 8,
+    "item": "NjGem3",
+    "itemName": "Starite",
+    "chance": 0.05,
+    "classType": null,
+    "className": null
+  },
+  "NjGem6": {
+    "rank": 1,
+    "floor": 4,
+    "item": "NjGem6",
+    "itemName": "Emerald",
+    "chance": 0.08,
+    "classType": 29,
+    "className": "WIND WALKER"
+  },
+  "NjGem7": {
+    "rank": 1,
+    "floor": 9,
+    "item": "NjGem7",
+    "itemName": "Firefrost",
+    "chance": 0.08,
+    "classType": 29,
+    "className": "WIND WALKER"
+  },
+  "NjTr20": {
+    "rank": 2,
+    "floor": 2,
+    "item": "NjTr20",
+    "itemName": "Gold Beads",
+    "chance": 0.15,
+    "classType": null,
+    "className": null
+  },
+  "NjGem4": {
+    "rank": 2,
+    "floor": 2,
+    "item": "NjGem4",
+    "itemName": "Topaz",
+    "chance": 0.05,
+    "classType": null,
+    "className": null
+  },
+  "NjTr24": {
+    "rank": 2,
+    "floor": 3,
+    "item": "NjTr24",
+    "itemName": "Gold Q Mark",
+    "chance": 0.14,
+    "classType": null,
+    "className": null
+  },
+  "NjTr21": {
+    "rank": 2,
+    "floor": 4,
+    "item": "NjTr21",
+    "itemName": "Gold Star",
+    "chance": 0.14,
+    "classType": null,
+    "className": null
+  },
+  "NjTr22": {
+    "rank": 2,
+    "floor": 6,
+    "item": "NjTr22",
+    "itemName": "Gold Sai",
+    "chance": 0.13,
+    "classType": null,
+    "className": null
+  },
+  "NjGem5": {
+    "rank": 2,
+    "floor": 6,
+    "item": "NjGem5",
+    "itemName": "Moissanite",
+    "chance": 0.05,
+    "classType": null,
+    "className": null
+  },
+  "NjTr23": {
+    "rank": 2,
+    "floor": 9,
+    "item": "NjTr23",
+    "itemName": "Gold Envelope",
+    "chance": 0.12,
+    "classType": null,
+    "className": null
+  }
+}

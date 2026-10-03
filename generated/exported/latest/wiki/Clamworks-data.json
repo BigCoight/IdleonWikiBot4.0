@@ -1,0 +1,49 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "promotions": [
+  {
+   "level": 1,
+   "text": "+1 Grade for 2 Gallery Slots"
+  },
+  {
+   "level": 2,
+   "text": "+1 Legend Talent PTS"
+  },
+  {
+   "level": 3,
+   "text": "+10 LV/day for Kattlekruk bubbles"
+  },
+  {
+   "level": 4,
+   "text": "+5% Meritocracy Multi bonus"
+  },
+  {
+   "level": 5,
+   "text": "+1 Legend Talent PTS"
+  },
+  {
+   "level": 6,
+   "text": "+20% extra Daily Coral"
+  },
+  {
+   "level": 7,
+   "text": "+15 LV/day from Brain Coral"
+  },
+  {
+   "level": 8,
+   "text": "+3% Gallery Bonus Multi"
+  },
+  {
+   "level": 9,
+   "text": "}x Class EXP multi"
+  }
+ ],
+ "classExp": {
+  "per": 5.0,
+  "above": 8.0
+ }
+}

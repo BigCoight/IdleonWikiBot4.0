@@ -1,3 +1,6 @@
+import { SlotComparisonEnum } from '../enum/slotComparisonEnum';
+import { AccountSettingModel } from '../model/accountSettingModel';
+import { AccountTestModel } from '../model/accountTestModel';
 import { CardPackOutcomeModel } from '../model/cardPackOutcomeModel';
 import { RollRangeModel } from '../model/rollRangeModel';
 
@@ -44,6 +47,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -84,6 +89,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -124,6 +131,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -166,6 +175,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -208,6 +219,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -250,6 +263,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -289,6 +304,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -328,6 +345,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -367,6 +386,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -406,6 +427,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -445,6 +468,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -484,6 +509,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -523,6 +550,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -562,6 +591,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -601,6 +632,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -644,6 +677,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -687,6 +722,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -730,6 +767,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -773,6 +812,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -816,6 +857,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -859,6 +902,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -902,6 +947,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -945,6 +992,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -988,6 +1037,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1031,6 +1082,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1074,6 +1127,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1117,6 +1172,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfB\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1159,6 +1216,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1201,6 +1260,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1243,6 +1304,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1285,6 +1348,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1327,6 +1392,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1369,6 +1436,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1411,6 +1480,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1453,6 +1524,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1495,6 +1568,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfA\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1536,6 +1611,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1577,6 +1654,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1618,6 +1697,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1659,6 +1740,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1700,6 +1783,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1741,6 +1826,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1782,6 +1869,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1823,6 +1912,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1864,6 +1955,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"wolfC\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
         }),
@@ -1903,6 +1996,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -1942,6 +2037,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -1981,6 +2078,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2020,6 +2119,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2061,6 +2162,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2102,6 +2205,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2143,6 +2248,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2184,6 +2291,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2227,6 +2336,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2270,6 +2381,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2313,6 +2426,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2356,6 +2471,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2397,6 +2514,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2438,6 +2557,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2479,6 +2600,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2520,6 +2643,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2564,6 +2689,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2608,6 +2735,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2652,6 +2781,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2696,6 +2827,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2735,6 +2868,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2774,6 +2909,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2813,6 +2950,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2852,6 +2991,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2891,6 +3032,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2930,6 +3073,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -2969,6 +3114,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3008,6 +3155,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3051,6 +3200,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3094,6 +3245,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3137,6 +3290,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3180,6 +3335,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3223,6 +3380,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3266,6 +3425,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3309,6 +3470,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3352,6 +3515,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3395,6 +3560,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3438,6 +3605,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3481,6 +3650,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3524,6 +3695,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3567,6 +3740,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3610,6 +3785,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3653,6 +3830,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3696,6 +3875,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3739,6 +3920,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3782,6 +3965,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3825,6 +4010,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3868,6 +4055,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3911,6 +4100,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3954,6 +4145,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -3997,6 +4190,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4040,6 +4235,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4084,6 +4281,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4128,6 +4327,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4172,6 +4373,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4216,6 +4419,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4260,6 +4465,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4304,6 +4511,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4348,6 +4557,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4392,6 +4603,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4436,6 +4649,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4480,6 +4695,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4524,6 +4741,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4568,6 +4787,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4612,6 +4833,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4656,6 +4879,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4700,6 +4925,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4744,6 +4971,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4786,6 +5015,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4828,6 +5059,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4870,6 +5103,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4912,6 +5147,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4954,6 +5191,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -4996,6 +5235,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5038,6 +5279,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5080,6 +5323,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5122,6 +5367,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5164,6 +5411,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5206,6 +5455,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5248,6 +5499,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5290,6 +5543,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5332,6 +5587,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5374,6 +5631,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5416,6 +5675,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5458,6 +5719,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5500,6 +5763,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5542,6 +5807,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5584,6 +5851,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5627,6 +5896,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5670,6 +5941,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5713,6 +5986,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5756,6 +6031,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5799,6 +6076,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5842,6 +6121,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5885,6 +6166,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5928,6 +6211,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -5971,6 +6256,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6014,6 +6301,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6057,6 +6346,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6100,6 +6391,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6143,6 +6436,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6186,6 +6481,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6229,6 +6526,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6272,6 +6571,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6313,6 +6614,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6354,6 +6657,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6395,6 +6700,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6436,6 +6743,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6477,6 +6786,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6518,6 +6829,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6559,6 +6872,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6600,6 +6915,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6641,6 +6958,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6682,6 +7001,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6723,6 +7044,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6764,6 +7087,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6805,6 +7130,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6846,6 +7173,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6887,6 +7216,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6928,6 +7259,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -6969,6 +7302,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7010,6 +7345,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7051,6 +7388,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7092,6 +7431,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7134,6 +7475,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7176,6 +7519,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7218,6 +7563,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7260,6 +7607,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7302,6 +7651,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7344,6 +7695,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7386,6 +7739,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7428,6 +7783,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7470,6 +7827,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7512,6 +7871,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7554,6 +7915,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7596,6 +7959,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7638,6 +8003,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7680,6 +8047,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7722,6 +8091,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7764,6 +8135,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss2C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
         }),
@@ -7805,6 +8178,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -7846,6 +8221,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -7887,6 +8264,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -7928,6 +8307,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -7969,6 +8350,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8010,6 +8393,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8051,6 +8436,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8092,6 +8479,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8133,6 +8522,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8175,6 +8566,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8217,6 +8610,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8259,6 +8654,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8301,6 +8698,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8343,6 +8742,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8385,6 +8786,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8426,6 +8829,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8467,6 +8872,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8508,6 +8915,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8552,6 +8961,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8596,6 +9007,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8640,6 +9053,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8684,6 +9099,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8728,6 +9145,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8772,6 +9191,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8816,6 +9237,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8860,6 +9283,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8904,6 +9329,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8948,6 +9375,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -8992,6 +9421,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9036,6 +9467,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9080,6 +9513,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9124,6 +9559,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9168,6 +9605,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9212,6 +9651,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9256,6 +9697,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9300,6 +9743,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9344,6 +9789,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9388,6 +9835,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9432,6 +9881,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9476,6 +9927,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9520,6 +9973,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9564,6 +10019,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9608,6 +10065,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9652,6 +10111,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9696,6 +10157,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9740,6 +10203,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9784,6 +10249,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9828,6 +10295,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9872,6 +10341,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9916,6 +10387,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -9960,6 +10433,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10004,6 +10479,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10048,6 +10525,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10092,6 +10571,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10136,6 +10617,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10180,6 +10663,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10224,6 +10709,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10268,6 +10755,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10312,6 +10801,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10356,6 +10847,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10400,6 +10893,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10444,6 +10939,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10488,6 +10985,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10532,6 +11031,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10576,6 +11077,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10620,6 +11123,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10664,6 +11169,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10708,6 +11215,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10752,6 +11261,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10795,6 +11306,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10838,6 +11351,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10881,6 +11396,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10924,6 +11441,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -10967,6 +11486,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11010,6 +11531,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11053,6 +11576,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11096,6 +11621,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11139,6 +11666,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11182,6 +11711,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11225,6 +11756,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11268,6 +11801,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11311,6 +11846,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11354,6 +11891,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11397,6 +11936,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11440,6 +11981,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11483,6 +12026,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11526,6 +12071,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11569,6 +12116,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11612,6 +12161,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11655,6 +12206,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11698,6 +12251,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11741,6 +12296,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11784,6 +12341,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11827,6 +12386,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11870,6 +12431,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11913,6 +12476,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11956,6 +12521,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -11999,6 +12566,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12042,6 +12611,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12085,6 +12656,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12128,6 +12701,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12171,6 +12746,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12214,6 +12791,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12257,6 +12836,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12300,6 +12881,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12343,6 +12926,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12386,6 +12971,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12429,6 +13016,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12472,6 +13061,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12515,6 +13106,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12558,6 +13151,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12601,6 +13196,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12644,6 +13241,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12687,6 +13286,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12730,6 +13331,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12773,6 +13376,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12816,6 +13421,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12858,6 +13465,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12900,6 +13509,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12942,6 +13553,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -12984,6 +13597,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13026,6 +13641,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13068,6 +13685,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13110,6 +13729,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13152,6 +13773,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13194,6 +13817,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13236,6 +13861,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13278,6 +13905,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13320,6 +13949,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13362,6 +13993,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13404,6 +14037,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13446,6 +14081,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13488,6 +14125,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13530,6 +14169,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13572,6 +14213,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13614,6 +14257,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13656,6 +14301,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13698,6 +14345,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13740,6 +14389,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13782,6 +14433,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13824,6 +14477,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13866,6 +14521,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13908,6 +14565,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13950,6 +14609,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -13992,6 +14653,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14034,6 +14697,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14076,6 +14741,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14118,6 +14785,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14160,6 +14829,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14202,6 +14873,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14244,6 +14917,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14286,6 +14961,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14328,6 +15005,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14370,6 +15049,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14412,6 +15093,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14454,6 +15137,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14496,6 +15181,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14538,6 +15225,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14580,6 +15269,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14622,6 +15313,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14664,6 +15357,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14706,6 +15401,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14748,6 +15445,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14790,6 +15489,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14832,6 +15533,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14871,6 +15574,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14910,6 +15615,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14949,6 +15656,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -14992,6 +15701,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15035,6 +15746,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15078,6 +15791,8 @@ export const initCardPackRepo = () => {
                 "2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\")"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15121,6 +15836,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15164,6 +15881,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15207,6 +15926,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15250,6 +15971,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15293,6 +16016,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15336,6 +16061,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15379,6 +16106,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15422,6 +16151,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15465,6 +16196,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15508,6 +16241,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15551,6 +16286,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15594,6 +16331,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15637,6 +16376,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15680,6 +16421,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15723,6 +16466,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15766,6 +16511,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15809,6 +16556,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15852,6 +16601,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15895,6 +16646,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15938,6 +16691,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -15981,6 +16736,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16024,6 +16781,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16067,6 +16826,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16110,6 +16871,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16153,6 +16916,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16196,6 +16961,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16239,6 +17006,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16282,6 +17051,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16325,6 +17096,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16368,6 +17141,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16411,6 +17186,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16454,6 +17231,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16497,6 +17276,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16540,6 +17321,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16583,6 +17366,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16626,6 +17411,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16669,6 +17456,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16712,6 +17501,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16755,6 +17546,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16798,6 +17591,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16841,6 +17636,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16884,6 +17681,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16927,6 +17726,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -16970,6 +17771,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17013,6 +17816,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17056,6 +17861,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17099,6 +17906,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17142,6 +17951,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3B\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17184,6 +17995,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17226,6 +18039,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17268,6 +18083,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17310,6 +18127,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17352,6 +18171,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17394,6 +18215,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17436,6 +18259,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17478,6 +18303,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17520,6 +18347,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17562,6 +18391,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17604,6 +18435,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17646,6 +18479,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17688,6 +18523,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17730,6 +18567,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17772,6 +18611,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17814,6 +18655,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17856,6 +18699,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17898,6 +18743,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17940,6 +18787,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -17982,6 +18831,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18024,6 +18875,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18066,6 +18919,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18108,6 +18963,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18150,6 +19007,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18192,6 +19051,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18234,6 +19095,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18276,6 +19139,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18318,6 +19183,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18360,6 +19227,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18402,6 +19271,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18444,6 +19315,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18486,6 +19359,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18528,6 +19403,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18570,6 +19447,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18612,6 +19491,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18654,6 +19535,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18696,6 +19579,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18738,6 +19623,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18780,6 +19667,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18822,6 +19711,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18864,6 +19755,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18906,6 +19799,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18948,6 +19843,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -18990,6 +19887,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19032,6 +19931,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19074,6 +19975,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19116,6 +20019,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19158,6 +20063,8 @@ export const initCardPackRepo = () => {
                 "!(2<x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3A\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19199,6 +20106,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19240,6 +20149,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19281,6 +20192,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19322,6 +20235,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19363,6 +20278,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19404,6 +20321,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19445,6 +20364,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19486,6 +20407,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19527,6 +20450,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19568,6 +20493,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19609,6 +20536,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19650,6 +20579,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19691,6 +20622,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19732,6 +20665,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19773,6 +20708,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19814,6 +20751,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19855,6 +20794,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19896,6 +20837,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19937,6 +20880,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -19978,6 +20923,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20019,6 +20966,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20060,6 +21009,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20101,6 +21052,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20142,6 +21095,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20183,6 +21138,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20224,6 +21181,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20265,6 +21224,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20306,6 +21267,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20347,6 +21310,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20388,6 +21353,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20429,6 +21396,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20470,6 +21439,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20511,6 +21482,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20552,6 +21525,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20593,6 +21568,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20634,6 +21611,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20675,6 +21654,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20716,6 +21697,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20757,6 +21740,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20798,6 +21783,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20839,6 +21826,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20880,6 +21869,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20921,6 +21912,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -20962,6 +21955,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -21003,6 +21998,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -21044,6 +22041,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -21085,6 +22084,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -21126,6 +22127,8 @@ export const initCardPackRepo = () => {
                 "!(4>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss3C\"))"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
         }),
@@ -21168,6 +22171,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21210,6 +22215,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21252,6 +22259,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21294,6 +22303,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21336,6 +22347,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21378,6 +22391,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21420,6 +22435,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21462,6 +22479,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21504,6 +22523,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21546,6 +22567,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21588,6 +22611,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21630,6 +22655,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21672,6 +22699,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21714,6 +22743,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21756,6 +22787,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21798,6 +22831,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21840,6 +22875,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21882,6 +22919,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21924,6 +22963,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -21966,6 +23007,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22008,6 +23051,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22050,6 +23095,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22092,6 +23139,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22134,6 +23183,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22179,6 +23230,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22224,6 +23283,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22269,6 +23336,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22314,6 +23389,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22359,6 +23442,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22404,6 +23495,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22449,6 +23548,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22494,6 +23601,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22539,6 +23654,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22584,6 +23707,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22629,6 +23760,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22674,6 +23813,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22719,6 +23866,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22764,6 +23919,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22809,6 +23972,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22854,6 +24025,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22899,6 +24078,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22944,6 +24131,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -22989,6 +24184,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23034,6 +24237,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGR4\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23078,6 +24289,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23122,6 +24341,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23166,6 +24393,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23210,6 +24445,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23254,6 +24497,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23298,6 +24549,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23342,6 +24601,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23386,6 +24653,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23430,6 +24705,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23474,6 +24757,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23518,6 +24809,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23562,6 +24861,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23606,6 +24913,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23650,6 +24965,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23694,6 +25017,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23738,6 +25069,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23781,6 +25120,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23824,6 +25165,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23867,6 +25210,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23910,6 +25255,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23953,6 +25300,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -23996,6 +25345,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24039,6 +25390,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24082,6 +25435,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24125,6 +25480,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24168,6 +25525,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24211,6 +25570,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24254,6 +25615,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24297,6 +25660,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24340,6 +25705,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24383,6 +25750,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24426,6 +25795,8 @@ export const initCardPackRepo = () => {
                 "2==s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24467,6 +25838,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24508,6 +25881,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24549,6 +25924,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24590,6 +25967,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24631,6 +26010,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24672,6 +26053,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24713,6 +26096,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24754,6 +26139,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24795,6 +26182,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24836,6 +26225,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24877,6 +26268,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24918,6 +26311,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -24959,6 +26354,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25000,6 +26397,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25041,6 +26440,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25082,6 +26483,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25123,6 +26526,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25164,6 +26569,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25205,6 +26612,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25246,6 +26655,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25287,6 +26698,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25328,6 +26741,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25369,6 +26784,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25410,6 +26827,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25454,6 +26873,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25498,6 +26925,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25542,6 +26977,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25586,6 +27029,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25630,6 +27081,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25674,6 +27133,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25718,6 +27185,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25762,6 +27237,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25806,6 +27289,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25850,6 +27341,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25894,6 +27393,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25938,6 +27445,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -25982,6 +27497,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26026,6 +27549,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26070,6 +27601,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26114,6 +27653,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26158,6 +27705,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26202,6 +27757,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26246,6 +27809,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26290,6 +27861,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26334,6 +27913,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26378,6 +27965,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26422,6 +28017,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26466,6 +28069,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26510,6 +28121,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26554,6 +28173,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26598,6 +28225,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26642,6 +28277,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26686,6 +28329,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26730,6 +28381,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26774,6 +28433,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26818,6 +28485,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26861,6 +28536,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26904,6 +28587,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26947,6 +28638,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -26990,6 +28689,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27033,6 +28740,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27076,6 +28791,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27119,6 +28842,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27162,6 +28893,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27205,6 +28944,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27248,6 +28995,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27291,6 +29046,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27334,6 +29097,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27377,6 +29148,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27420,6 +29199,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27463,6 +29250,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27506,6 +29301,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27549,6 +29352,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27592,6 +29403,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27635,6 +29454,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27678,6 +29505,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27721,6 +29556,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27764,6 +29607,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27807,6 +29658,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27850,6 +29709,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27893,6 +29760,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27936,6 +29811,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -27979,6 +29862,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28022,6 +29913,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28064,6 +29963,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28106,6 +30007,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28148,6 +30051,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28190,6 +30095,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28232,6 +30139,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28274,6 +30183,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28316,6 +30227,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28358,6 +30271,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28400,6 +30315,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28442,6 +30359,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28484,6 +30403,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28526,6 +30447,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28568,6 +30491,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28610,6 +30535,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28652,6 +30579,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28694,6 +30623,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28736,6 +30667,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28778,6 +30711,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28820,6 +30755,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28862,6 +30799,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28904,6 +30843,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28946,6 +30887,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -28988,6 +30931,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29030,6 +30975,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29072,6 +31019,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29114,6 +31063,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29156,6 +31107,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29198,6 +31151,8 @@ export const initCardPackRepo = () => {
                 "!(2==s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29237,6 +31192,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29276,6 +31233,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29315,6 +31274,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29354,6 +31315,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29393,6 +31356,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29432,6 +31397,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29471,6 +31438,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29510,6 +31479,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29549,6 +31520,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29588,6 +31561,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29627,6 +31602,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29666,6 +31643,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29705,6 +31684,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29744,6 +31725,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29783,6 +31766,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29822,6 +31807,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29861,6 +31848,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29900,6 +31889,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29939,6 +31930,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -29978,6 +31971,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30017,6 +32012,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30056,6 +32053,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30095,6 +32094,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30134,6 +32135,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30177,6 +32180,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30220,6 +32231,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30263,6 +32282,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30306,6 +32333,14 @@ export const initCardPackRepo = () => {
                 "3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\")"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30349,6 +32384,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30392,6 +32435,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30435,6 +32486,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30478,6 +32537,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30521,6 +32588,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30564,6 +32639,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30607,6 +32690,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30650,6 +32741,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30693,6 +32792,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30736,6 +32843,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30779,6 +32894,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30822,6 +32945,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30865,6 +32996,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30908,6 +33047,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30951,6 +33098,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -30994,6 +33149,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31037,6 +33200,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31080,6 +33251,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31123,6 +33302,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31166,6 +33353,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31209,6 +33404,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31252,6 +33455,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31295,6 +33506,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31338,6 +33557,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31381,6 +33608,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31424,6 +33659,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31467,6 +33710,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31510,6 +33761,14 @@ export const initCardPackRepo = () => {
                 "!(3>x._customBlock_RunCodeOfTypeXforThingY(\"CardLv\",\"frogGG\"))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31552,6 +33811,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31594,6 +33861,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31636,6 +33911,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31678,6 +33961,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31720,6 +34011,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31762,6 +34061,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31804,6 +34111,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31846,6 +34161,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31888,6 +34211,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31930,6 +34261,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -31972,6 +34311,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32014,6 +34361,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32056,6 +34411,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32098,6 +34461,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32140,6 +34511,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32182,6 +34561,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32224,6 +34611,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32266,6 +34661,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32308,6 +34711,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32350,6 +34761,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32392,6 +34811,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32434,6 +34861,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32476,6 +34911,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32518,6 +34961,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32560,6 +35011,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32602,6 +35061,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32644,6 +35111,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32686,6 +35161,14 @@ export const initCardPackRepo = () => {
                 "!(1e4<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[71]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 71,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 10000
+                }
+            ],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32726,6 +35209,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32766,6 +35251,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32806,6 +35293,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32846,6 +35335,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32886,6 +35377,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32926,6 +35419,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -32966,6 +35461,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33006,6 +35503,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33046,6 +35545,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33086,6 +35587,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33126,6 +35629,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33166,6 +35671,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33206,6 +35713,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33246,6 +35755,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33286,6 +35797,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33326,6 +35839,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33366,6 +35881,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33406,6 +35923,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33446,6 +35965,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33486,6 +36007,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33526,6 +36049,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33566,6 +36091,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33606,6 +36133,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33646,6 +36175,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33686,6 +36217,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33726,6 +36259,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33766,6 +36301,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33806,6 +36343,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
         }),
@@ -33847,6 +36386,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -33888,6 +36429,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -33929,6 +36472,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -33970,6 +36515,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34011,6 +36558,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34052,6 +36601,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34093,6 +36644,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34134,6 +36687,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34175,6 +36730,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34217,6 +36774,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34259,6 +36818,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34301,6 +36862,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34344,6 +36907,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34387,6 +36952,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34430,6 +36997,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34473,6 +37042,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34516,6 +37087,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34559,6 +37132,8 @@ export const initCardPackRepo = () => {
                 "3!=s"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34600,6 +37175,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34641,6 +37218,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34682,6 +37261,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34723,6 +37304,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34764,6 +37347,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34805,6 +37390,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34846,6 +37433,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34887,6 +37476,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34928,6 +37519,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -34969,6 +37562,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35010,6 +37605,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35051,6 +37648,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35092,6 +37691,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35133,6 +37734,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35174,6 +37777,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35215,6 +37820,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35256,6 +37863,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35297,6 +37906,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35338,6 +37949,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35379,6 +37992,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35420,6 +38035,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35461,6 +38078,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35502,6 +38121,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35543,6 +38164,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35584,6 +38207,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35625,6 +38250,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35666,6 +38293,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35707,6 +38336,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35748,6 +38379,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35789,6 +38422,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35830,6 +38465,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35871,6 +38508,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35912,6 +38551,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35953,6 +38594,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -35994,6 +38637,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36035,6 +38680,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36076,6 +38723,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36117,6 +38766,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36158,6 +38809,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36199,6 +38852,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36240,6 +38895,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36281,6 +38938,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36322,6 +38981,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36363,6 +39024,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36404,6 +39067,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36445,6 +39110,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36486,6 +39153,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36527,6 +39196,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36568,6 +39239,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36609,6 +39282,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36650,6 +39325,8 @@ export const initCardPackRepo = () => {
                 "!(3!=s)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36689,6 +39366,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36728,6 +39407,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36767,6 +39448,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36806,6 +39489,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36845,6 +39530,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36884,6 +39571,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36923,6 +39612,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -36962,6 +39653,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37001,6 +39694,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37040,6 +39735,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37079,6 +39776,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37118,6 +39817,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37157,6 +39858,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37196,6 +39899,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37235,6 +39940,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37274,6 +39981,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37313,6 +40022,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37352,6 +40063,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37391,6 +40104,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37430,6 +40145,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37469,6 +40186,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37508,6 +40227,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37547,6 +40268,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37586,6 +40309,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37625,6 +40350,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37664,6 +40391,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37703,6 +40432,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37742,6 +40473,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37781,6 +40514,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37820,6 +40555,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37859,6 +40596,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37898,6 +40637,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37937,6 +40678,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -37976,6 +40719,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38015,6 +40760,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38054,6 +40801,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38093,6 +40842,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38132,6 +40883,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38171,6 +40924,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38210,6 +40965,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38249,6 +41006,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38288,6 +41047,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38327,6 +41088,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38366,6 +41129,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38405,6 +41170,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38444,6 +41211,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38483,6 +41252,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38522,6 +41293,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38561,6 +41334,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38600,6 +41375,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         }),
@@ -38639,6 +41416,8 @@ export const initCardPackRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
         })    

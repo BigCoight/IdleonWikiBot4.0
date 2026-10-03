@@ -432,7 +432,8 @@
     "particleHue": "130",
     "baseValue": 40,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 10000
+    "scale": 10000,
+    "bonus": "{}% Stealth @ for all Ninjas"
   },
   "NjGem1": {
     "internalName": "NjGem1",
@@ -441,7 +442,8 @@
     "particleHue": "70",
     "baseValue": 15,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 5000
+    "scale": 5000,
+    "bonus": "{}% Jade @ Gain"
   },
   "NjGem2": {
     "internalName": "NjGem2",
@@ -450,7 +452,8 @@
     "particleHue": "285",
     "baseValue": 12,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 2500
+    "scale": 2500,
+    "bonus": "{}% Damage @ to Doors"
   },
   "NjGem3": {
     "internalName": "NjGem3",
@@ -459,7 +462,8 @@
     "particleHue": "0",
     "baseValue": 5,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 200
+    "scale": 200,
+    "bonus": "+}% Gold @ Charm Bonus"
   },
   "NjGem4": {
     "internalName": "NjGem4",
@@ -468,7 +472,8 @@
     "particleHue": "-35",
     "baseValue": 10,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 1000
+    "scale": 1000,
+    "bonus": "{}% Sneak @ EXP Gain"
   },
   "NjGem5": {
     "internalName": "NjGem5",
@@ -477,7 +482,8 @@
     "particleHue": "230",
     "baseValue": 3,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 300
+    "scale": 300,
+    "bonus": "{}% Bonuses @ from Gemstones"
   },
   "NjGem6": {
     "internalName": "NjGem6",
@@ -486,7 +492,8 @@
     "particleHue": "70",
     "baseValue": 1,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 2500
+    "scale": 2500,
+    "bonus": "$% Cheaper @ Upgrades"
   },
   "NjGem7": {
     "internalName": "NjGem7",
@@ -495,7 +502,8 @@
     "particleHue": "290",
     "baseValue": 1,
     "description": "Hold down to add this Gemstone to your collection. View collection and bonuses in Ninja Knowledge.",
-    "scale": 30
+    "scale": 30,
+    "bonus": "{} Higher @ Charm LVs"
   },
   "NjSym0": {
     "internalName": "NjSym0",

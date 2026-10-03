@@ -1,0 +1,262 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "upgrades": [
+  {
+   "index": 0,
+   "name": "1st Slice",
+   "text": "Produce +{ Meat Slices per second. @ Click the upgrade again to upgrade it! @ Or, Hold Down on an upgrade to upgrade fast!",
+   "bonus": 1
+  },
+  {
+   "index": 1,
+   "name": "Happi Boi",
+   "text": "Unlocks the Happiness Meter, multiplying Meat Slice production! @ You can pat Bubba $ times per hour, giving +{ Happiness each time. @ Your next pats come in ~",
+   "bonus": 1
+  },
+  {
+   "index": 2,
+   "name": "Good Meat",
+   "text": "Boosts Meat Slice production by +{%",
+   "bonus": 2
+  },
+  {
+   "index": 3,
+   "name": "Bubba Boon",
+   "text": "Gain a permanent bonus for the rest of IdleOn! @ This upgrade never resets, so those bonuses at the bottom are permanent!",
+   "bonus": 1
+  },
+  {
+   "index": 4,
+   "name": "Bargain",
+   "text": "All upgrades are $% cheaper",
+   "bonus": 1
+  },
+  {
+   "index": 5,
+   "name": "Buyer Grin",
+   "text": "Bubba gains +$ Happiness for every upgrade you purchase!",
+   "bonus": 1
+  },
+  {
+   "index": 6,
+   "name": "Charisma",
+   "text": "Unlocks the Charisma Chart, boosting stats as you level up attributes! @ Click the (?) Icon to get started! @ This upgrade boosts attribute Lv Up speed by +{%",
+   "bonus": 5
+  },
+  {
+   "index": 7,
+   "name": "2nd Slice",
+   "text": "Produce an extra +{ Meat Slices per second",
+   "bonus": 6
+  },
+  {
+   "index": 8,
+   "name": "Megaflesh",
+   "text": "Reset it all. Get a permanent Megaflesh.",
+   "bonus": 1
+  },
+  {
+   "index": 9,
+   "name": "Fun Gifts",
+   "text": "Start each run with a new gift. You can choose from { different options!",
+   "bonus": 1
+  },
+  {
+   "index": 10,
+   "name": "Open Gift",
+   "text": "Trigger the effect of your gifts! Remember, each one has a unique effect!",
+   "bonus": 1
+  },
+  {
+   "index": 11,
+   "name": "Great Meat",
+   "text": "Boosts Meat Slice production by +{%",
+   "bonus": 8
+  },
+  {
+   "index": 12,
+   "name": "Dice Roll",
+   "text": "Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice. @ Price resets in ~",
+   "bonus": 1
+  },
+  {
+   "index": 13,
+   "name": "Super Chart",
+   "text": "All Attributes from Bubba's Charisma Chart give a }x higher bonus!",
+   "bonus": 1
+  },
+  {
+   "index": 14,
+   "name": "More Dice",
+   "text": "Increase the number of Dice you roll by +{",
+   "bonus": 1
+  },
+  {
+   "index": 15,
+   "name": "Smoker",
+   "text": "Unlock the Smoker, making Smoked Meats that multiply Meat Slice production! @ Each upgrade makes a Smoked Meat based on how long you wait! @ Your smoker has been smoking for ~",
+   "bonus": 1
+  },
+  {
+   "index": 16,
+   "name": "More Sides",
+   "text": "Increase the number of sides of each Dice by +{, so your highest possible dice roll is now $!",
+   "bonus": 1
+  },
+  {
+   "index": 17,
+   "name": "Uber Gifts",
+   "text": "The passive bonus of your gifts is }x higher!",
+   "bonus": 1
+  },
+  {
+   "index": 18,
+   "name": "Cost Saver",
+   "text": "All upgrades are $% cheaper",
+   "bonus": 2
+  },
+  {
+   "index": 19,
+   "name": "Best Meat",
+   "text": "Boosts Meat Slice production by +{%",
+   "bonus": 25
+  },
+  {
+   "index": 20,
+   "name": "Real Love",
+   "text": "All happiness gained for Bubba from all sources is now }x higher!",
+   "bonus": 1
+  },
+  {
+   "index": 21,
+   "name": "Spare Coins",
+   "text": "{% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer...",
+   "bonus": 1
+  },
+  {
+   "index": 22,
+   "name": "Loaded Dice",
+   "text": "Your dice are all {% luckier. This will make low rolls rarer, and big rolls more common!",
+   "bonus": 1
+  },
+  {
+   "index": 23,
+   "name": "3rd Slice",
+   "text": "Produce and extra +{ Meat Slices per second",
+   "bonus": 50
+  },
+  {
+   "index": 24,
+   "name": "Crossover",
+   "text": "+{% Meat Slice production per POW 10 fish you own over at Poppy's Fish Pond!",
+   "bonus": 5
+  },
+  {
+   "index": 25,
+   "name": "2X Smoke",
+   "text": "You now get double Smoked Meat when curing! Not every time, but {% of the time!",
+   "bonus": 2
+  },
+  {
+   "index": 26,
+   "name": "Perma Sale",
+   "text": "All upgrades are $% cheaper",
+   "bonus": 4
+  },
+  {
+   "index": 27,
+   "name": "Big Ol Coin",
+   "text": "{% chance to find two coins instead of one when finding Spare Coins!",
+   "bonus": 2
+  }
+ ],
+ "gifts": [
+  {
+   "index": 0,
+   "name": "Beeg Slice",
+   "text": "}x extra Meat Slice production @ 貴貯 @ Generates 20 minutes of Meat Slices when triggered.",
+   "bonus": 100.0
+  },
+  {
+   "index": 1,
+   "name": "Beach Ball",
+   "text": "+{% extra happiness for Bubba from all sources @ 貴貯 @ Gives +200 happiness instantly when triggered",
+   "bonus": 50.0
+  },
+  {
+   "index": 2,
+   "name": "Numbahs",
+   "text": "}x faster Charisma attribute level up rate @ 貴貯 @ Instantly gives your selected attribute +1 LV when triggered",
+   "bonus": 150.0
+  },
+  {
+   "index": 3,
+   "name": "Red Die",
+   "text": "+{% Dice Luck, making low rolls more rare and high rolls less rare @ 貴貯 @ Rolls the dice when triggered",
+   "bonus": 50.0
+  },
+  {
+   "index": 4,
+   "name": "Slabcakes",
+   "text": "{% chance for 10x smoked meat @ 貴貯 @ Smokes you up a new smoked meat when triggered",
+   "bonus": 15.0
+  },
+  {
+   "index": 5,
+   "name": "Surprise Box",
+   "text": "+{% chance for +1 LV when upgrading which doesn't affect cost @ 貴貯 @ Gives a random upgrade +2 LV when triggered",
+   "bonus": 10.0
+  }
+ ],
+ "bonuses": [
+  {
+   "index": 1,
+   "text": "+{% Build Rate",
+   "perLevel": 10.0
+  },
+  {
+   "index": 2,
+   "text": "+{% Critter Gain",
+   "perLevel": 5.0
+  },
+  {
+   "index": 3,
+   "text": "+{% Soul Gain",
+   "perLevel": 5.0
+  },
+  {
+   "index": 4,
+   "text": "+{% Total DMG",
+   "perLevel": 15.0
+  },
+  {
+   "index": 5,
+   "text": "+{% All Kills",
+   "perLevel": 1.0
+  },
+  {
+   "index": 6,
+   "text": "{% XP Multi",
+   "perLevel": 4.0
+  },
+  {
+   "index": 7,
+   "text": "-{% Atom Cost",
+   "perLevel": 3.0
+  }
+ ],
+ "fills": {
+  "patsCap": 3.0,
+  "happinessMost": 2.0,
+  "happinessHalf": 200.0,
+  "discounts": [
+   4,
+   18,
+   26
+  ]
+ }
+}

@@ -29,7 +29,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(1, <MonsterModel>{
             "internalName": "ForgeB",
@@ -53,7 +54,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(2, <MonsterModel>{
             "internalName": "Bandit_Bob",
@@ -77,7 +79,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(3, <MonsterModel>{
             "internalName": "SoulCard1",
@@ -101,7 +104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(4, <MonsterModel>{
             "internalName": "SoulCard2",
@@ -125,7 +129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(5, <MonsterModel>{
             "internalName": "SoulCard3",
@@ -149,7 +154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(6, <MonsterModel>{
             "internalName": "SoulCard4",
@@ -173,7 +179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(7, <MonsterModel>{
             "internalName": "SoulCard5",
@@ -197,7 +204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(8, <MonsterModel>{
             "internalName": "SoulCard6",
@@ -221,7 +229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(9, <MonsterModel>{
             "internalName": "SoulCard7",
@@ -245,7 +254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(10, <MonsterModel>{
             "internalName": "SoulCard8",
@@ -269,7 +279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(11, <MonsterModel>{
             "internalName": "CritterCard1",
@@ -293,7 +304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(12, <MonsterModel>{
             "internalName": "CritterCard2",
@@ -317,7 +329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(13, <MonsterModel>{
             "internalName": "CritterCard3",
@@ -341,7 +354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(14, <MonsterModel>{
             "internalName": "CritterCard4",
@@ -365,7 +379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(15, <MonsterModel>{
             "internalName": "CritterCard5",
@@ -389,7 +404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(16, <MonsterModel>{
             "internalName": "CritterCard6",
@@ -413,7 +429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(17, <MonsterModel>{
             "internalName": "CritterCard7",
@@ -437,7 +454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(18, <MonsterModel>{
             "internalName": "CritterCard8",
@@ -461,7 +479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(19, <MonsterModel>{
             "internalName": "CritterCard9",
@@ -485,7 +504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(20, <MonsterModel>{
             "internalName": "CritterCard10",
@@ -509,7 +529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(21, <MonsterModel>{
             "internalName": "CritterCard11",
@@ -533,7 +554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(22, <MonsterModel>{
             "internalName": "Cooking",
@@ -557,7 +579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(23, <MonsterModel>{
             "internalName": "Laboratory",
@@ -581,7 +604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(24, <MonsterModel>{
             "internalName": "Divinity",
@@ -605,7 +629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(25, <MonsterModel>{
             "internalName": "riftAll",
@@ -629,7 +654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(26, <MonsterModel>{
             "internalName": "rift1",
@@ -653,7 +679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(27, <MonsterModel>{
             "internalName": "rift2",
@@ -677,7 +704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(28, <MonsterModel>{
             "internalName": "rift3",
@@ -701,7 +729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(29, <MonsterModel>{
             "internalName": "rift4",
@@ -725,7 +754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(30, <MonsterModel>{
             "internalName": "rift5",
@@ -749,7 +779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(31, <MonsterModel>{
             "internalName": "frogP",
@@ -773,7 +804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 5,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(32, <MonsterModel>{
             "internalName": "frogNest",
@@ -797,7 +829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 50,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(33, <MonsterModel>{
             "internalName": "frogD",
@@ -821,7 +854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(34, <MonsterModel>{
             "internalName": "frogY",
@@ -845,7 +879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 45,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(35, <MonsterModel>{
             "internalName": "frogR",
@@ -869,7 +904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 45,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(36, <MonsterModel>{
             "internalName": "frogW",
@@ -893,7 +929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(37, <MonsterModel>{
             "internalName": "frogGG",
@@ -917,7 +954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(38, <MonsterModel>{
             "internalName": "frogGR",
@@ -941,7 +979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(39, <MonsterModel>{
             "internalName": "frogGR2",
@@ -965,7 +1004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(40, <MonsterModel>{
             "internalName": "frogGR3",
@@ -989,7 +1029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(41, <MonsterModel>{
             "internalName": "frogGR4",
@@ -1013,7 +1054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(42, <MonsterModel>{
             "internalName": "Meteor",
@@ -1037,7 +1079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(43, <MonsterModel>{
             "internalName": "rocky",
@@ -1061,7 +1104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(44, <MonsterModel>{
             "internalName": "cactus",
@@ -1085,7 +1129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(45, <MonsterModel>{
             "internalName": "totem",
@@ -1109,7 +1154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(46, <MonsterModel>{
             "internalName": "target",
@@ -1133,7 +1179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 125,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(47, <MonsterModel>{
             "internalName": "steakR",
@@ -1157,7 +1204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 150,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(48, <MonsterModel>{
             "internalName": "potatoB",
@@ -1181,7 +1229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 125,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(49, <MonsterModel>{
             "internalName": "snakeZ",
@@ -1205,7 +1254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(50, <MonsterModel>{
             "internalName": "snakeZ2",
@@ -1229,7 +1279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(51, <MonsterModel>{
             "internalName": "snakeZ3",
@@ -1253,7 +1304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(52, <MonsterModel>{
             "internalName": "iceknight",
@@ -1277,7 +1329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 50,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(53, <MonsterModel>{
             "internalName": "iceBossZ",
@@ -1301,7 +1354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(54, <MonsterModel>{
             "internalName": "iceBossZ2",
@@ -1325,7 +1379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(55, <MonsterModel>{
             "internalName": "iceBossZ3",
@@ -1349,7 +1404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(56, <MonsterModel>{
             "internalName": "Crystal0",
@@ -1373,7 +1429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(57, <MonsterModel>{
             "internalName": "Crystal1",
@@ -1397,7 +1454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(58, <MonsterModel>{
             "internalName": "Crystal2",
@@ -1421,7 +1479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(59, <MonsterModel>{
             "internalName": "Crystal3",
@@ -1445,7 +1504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(60, <MonsterModel>{
             "internalName": "Crystal4",
@@ -1469,7 +1529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(61, <MonsterModel>{
             "internalName": "Crystal5",
@@ -1493,7 +1554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(62, <MonsterModel>{
             "internalName": "Crystal6",
@@ -1517,7 +1579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(63, <MonsterModel>{
             "internalName": "mushG",
@@ -1541,7 +1604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(64, <MonsterModel>{
             "internalName": "frogG",
@@ -1565,7 +1629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(65, <MonsterModel>{
             "internalName": "beanG",
@@ -1589,7 +1654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(66, <MonsterModel>{
             "internalName": "slimeG",
@@ -1613,7 +1679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(67, <MonsterModel>{
             "internalName": "snakeG",
@@ -1637,7 +1704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 5,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(68, <MonsterModel>{
             "internalName": "carrotO",
@@ -1661,7 +1729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 9,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(69, <MonsterModel>{
             "internalName": "goblinG",
@@ -1685,7 +1754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 13,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(70, <MonsterModel>{
             "internalName": "plank",
@@ -1709,7 +1779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 15,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(71, <MonsterModel>{
             "internalName": "frogBIG",
@@ -1733,7 +1804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 45,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(72, <MonsterModel>{
             "internalName": "branch",
@@ -1757,7 +1829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(73, <MonsterModel>{
             "internalName": "acorn",
@@ -1781,7 +1854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 40,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(74, <MonsterModel>{
             "internalName": "mushW",
@@ -1805,7 +1879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 75,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(75, <MonsterModel>{
             "internalName": "poopSmall",
@@ -1829,7 +1904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 150,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(76, <MonsterModel>{
             "internalName": "ratB",
@@ -1853,7 +1929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 220,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(77, <MonsterModel>{
             "internalName": "poopD",
@@ -1877,7 +1954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 250,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(78, <MonsterModel>{
             "internalName": "rockG",
@@ -1901,7 +1979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 50,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(79, <MonsterModel>{
             "internalName": "rockB",
@@ -1925,7 +2004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 50,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(80, <MonsterModel>{
             "internalName": "rockS",
@@ -1949,7 +2029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 50,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(81, <MonsterModel>{
             "internalName": "jarSand",
@@ -1973,7 +2054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 15,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(82, <MonsterModel>{
             "internalName": "mimicA",
@@ -1997,7 +2079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 22,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(83, <MonsterModel>{
             "internalName": "crabcake",
@@ -2021,7 +2104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 28,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(84, <MonsterModel>{
             "internalName": "coconut",
@@ -2045,7 +2129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 38,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(85, <MonsterModel>{
             "internalName": "sandcastle",
@@ -2069,7 +2154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 52,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(86, <MonsterModel>{
             "internalName": "pincermin",
@@ -2093,7 +2179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 60,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(87, <MonsterModel>{
             "internalName": "potato",
@@ -2117,7 +2204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 70,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(88, <MonsterModel>{
             "internalName": "steak",
@@ -2141,7 +2229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 100,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(89, <MonsterModel>{
             "internalName": "moonman",
@@ -2165,7 +2254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 120,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(90, <MonsterModel>{
             "internalName": "sandgiant",
@@ -2189,7 +2279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 140,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(91, <MonsterModel>{
             "internalName": "snailZ",
@@ -2213,7 +2304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 155,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(92, <MonsterModel>{
             "internalName": "sheep",
@@ -2237,7 +2329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 155,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(93, <MonsterModel>{
             "internalName": "flake",
@@ -2261,7 +2354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 170,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(94, <MonsterModel>{
             "internalName": "stache",
@@ -2285,7 +2379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 195,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(95, <MonsterModel>{
             "internalName": "ram",
@@ -2309,7 +2404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2500,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(96, <MonsterModel>{
             "internalName": "bloque",
@@ -2333,7 +2429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 220,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(97, <MonsterModel>{
             "internalName": "mamoth",
@@ -2357,7 +2454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 260,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(98, <MonsterModel>{
             "internalName": "snowball",
@@ -2381,7 +2479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 300,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(99, <MonsterModel>{
             "internalName": "penguin",
@@ -2405,7 +2504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 340,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(100, <MonsterModel>{
             "internalName": "thermostat",
@@ -2429,7 +2529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 380,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(101, <MonsterModel>{
             "internalName": "glass",
@@ -2453,7 +2554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 450,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(102, <MonsterModel>{
             "internalName": "snakeB",
@@ -2477,7 +2579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 550,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(103, <MonsterModel>{
             "internalName": "speaker",
@@ -2501,7 +2604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 650,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(104, <MonsterModel>{
             "internalName": "eye",
@@ -2525,7 +2629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 800,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(105, <MonsterModel>{
             "internalName": "Iceball",
@@ -2549,7 +2654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(106, <MonsterModel>{
             "internalName": "mushP",
@@ -2573,7 +2679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1250,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(107, <MonsterModel>{
             "internalName": "w4a2",
@@ -2597,7 +2704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1500,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(108, <MonsterModel>{
             "internalName": "w4a3",
@@ -2621,7 +2729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1750,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(109, <MonsterModel>{
             "internalName": "demonP",
@@ -2645,7 +2754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2200,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(110, <MonsterModel>{
             "internalName": "w4b2",
@@ -2669,7 +2779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2600,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(111, <MonsterModel>{
             "internalName": "w4b1",
@@ -2693,7 +2804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 3000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(112, <MonsterModel>{
             "internalName": "w4b3",
@@ -2717,7 +2829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 3500,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(113, <MonsterModel>{
             "internalName": "w4b4",
@@ -2741,7 +2854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 4300,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(114, <MonsterModel>{
             "internalName": "w4b5",
@@ -2765,7 +2879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 5000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(115, <MonsterModel>{
             "internalName": "w4c1",
@@ -2789,7 +2904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 5800,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(116, <MonsterModel>{
             "internalName": "w4c2",
@@ -2813,7 +2929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6700,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(117, <MonsterModel>{
             "internalName": "w4c3",
@@ -2837,7 +2954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 7500,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(118, <MonsterModel>{
             "internalName": "w4c4",
@@ -2861,7 +2979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 8000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(119, <MonsterModel>{
             "internalName": "w5a1",
@@ -2885,7 +3004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 10000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(120, <MonsterModel>{
             "internalName": "w5a2",
@@ -2909,7 +3029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 12000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(121, <MonsterModel>{
             "internalName": "w5a3",
@@ -2933,7 +3054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 12000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(122, <MonsterModel>{
             "internalName": "w5a4",
@@ -2957,7 +3079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 14000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(123, <MonsterModel>{
             "internalName": "w5a5",
@@ -2981,7 +3104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 16000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(124, <MonsterModel>{
             "internalName": "w5b1",
@@ -3005,7 +3129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 18000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(125, <MonsterModel>{
             "internalName": "w5b2",
@@ -3029,7 +3154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 18000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(126, <MonsterModel>{
             "internalName": "w5b3",
@@ -3053,7 +3179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(127, <MonsterModel>{
             "internalName": "w5b4",
@@ -3077,7 +3204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(128, <MonsterModel>{
             "internalName": "w5b5",
@@ -3101,7 +3229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(129, <MonsterModel>{
             "internalName": "w5b6",
@@ -3125,7 +3254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 25000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(130, <MonsterModel>{
             "internalName": "w5c1",
@@ -3149,7 +3279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 25000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(131, <MonsterModel>{
             "internalName": "w5c2",
@@ -3173,7 +3304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 200000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(132, <MonsterModel>{
             "internalName": "w6a1",
@@ -3197,7 +3329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 30000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(133, <MonsterModel>{
             "internalName": "w6a2",
@@ -3221,7 +3354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 40000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(134, <MonsterModel>{
             "internalName": "w6a3",
@@ -3245,7 +3379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 50000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(135, <MonsterModel>{
             "internalName": "w6a4",
@@ -3269,7 +3404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(136, <MonsterModel>{
             "internalName": "w6a5",
@@ -3293,7 +3429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 90000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(137, <MonsterModel>{
             "internalName": "w6b1",
@@ -3317,7 +3454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 100000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(138, <MonsterModel>{
             "internalName": "w6b2",
@@ -3341,7 +3479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 120000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(139, <MonsterModel>{
             "internalName": "w6b3",
@@ -3365,7 +3504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 140000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(140, <MonsterModel>{
             "internalName": "w6b4",
@@ -3389,7 +3529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 170000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(141, <MonsterModel>{
             "internalName": "w6c1",
@@ -3413,7 +3554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 250000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(142, <MonsterModel>{
             "internalName": "w6c2",
@@ -3437,7 +3579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 300000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(143, <MonsterModel>{
             "internalName": "w6d1",
@@ -3461,7 +3604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 400000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(144, <MonsterModel>{
             "internalName": "w6d2",
@@ -3485,7 +3629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 500000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(145, <MonsterModel>{
             "internalName": "w6d3",
@@ -3509,7 +3654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(146, <MonsterModel>{
             "internalName": "caveA",
@@ -3533,7 +3679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 100000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(147, <MonsterModel>{
             "internalName": "caveB",
@@ -3557,7 +3704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 10000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(148, <MonsterModel>{
             "internalName": "caveC",
@@ -3581,7 +3729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 500000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(149, <MonsterModel>{
             "internalName": "caveD",
@@ -3605,7 +3754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 100000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(150, <MonsterModel>{
             "internalName": "reindeer",
@@ -3629,7 +3779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(151, <MonsterModel>{
             "internalName": "w7a1",
@@ -3653,7 +3804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(152, <MonsterModel>{
             "internalName": "w7a2",
@@ -3677,7 +3829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(153, <MonsterModel>{
             "internalName": "w7a3",
@@ -3701,7 +3854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(154, <MonsterModel>{
             "internalName": "w7a4",
@@ -3725,7 +3879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(155, <MonsterModel>{
             "internalName": "w7a5",
@@ -3749,7 +3904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(156, <MonsterModel>{
             "internalName": "w7a6",
@@ -3773,7 +3929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(157, <MonsterModel>{
             "internalName": "w7a7",
@@ -3797,7 +3954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(158, <MonsterModel>{
             "internalName": "w7a8",
@@ -3821,7 +3979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(159, <MonsterModel>{
             "internalName": "w7a10",
@@ -3845,7 +4004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(160, <MonsterModel>{
             "internalName": "w7a9",
@@ -3869,7 +4029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(161, <MonsterModel>{
             "internalName": "w7a11",
@@ -3893,7 +4054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(162, <MonsterModel>{
             "internalName": "w7a12",
@@ -3917,7 +4079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(163, <MonsterModel>{
             "internalName": "w7b1",
@@ -3941,7 +4104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(164, <MonsterModel>{
             "internalName": "w7b2",
@@ -3965,7 +4129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(165, <MonsterModel>{
             "internalName": "w7b3",
@@ -3989,7 +4154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(166, <MonsterModel>{
             "internalName": "w7b4",
@@ -4013,7 +4179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(167, <MonsterModel>{
             "internalName": "w7b5",
@@ -4037,7 +4204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(168, <MonsterModel>{
             "internalName": "w7b6",
@@ -4061,7 +4229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(169, <MonsterModel>{
             "internalName": "w7b7",
@@ -4085,7 +4254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(170, <MonsterModel>{
             "internalName": "w7b8",
@@ -4109,7 +4279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(171, <MonsterModel>{
             "internalName": "w7b9",
@@ -4133,7 +4304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(172, <MonsterModel>{
             "internalName": "w7b10",
@@ -4157,7 +4329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(173, <MonsterModel>{
             "internalName": "w7b11",
@@ -4181,7 +4354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(174, <MonsterModel>{
             "internalName": "w7b12",
@@ -4205,7 +4379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(175, <MonsterModel>{
             "internalName": "w7e1",
@@ -4229,7 +4404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 100,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(176, <MonsterModel>{
             "internalName": "w7d1",
@@ -4253,7 +4429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(177, <MonsterModel>{
             "internalName": "mushR",
@@ -4277,7 +4454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 30,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(178, <MonsterModel>{
             "internalName": "shovelR",
@@ -4301,7 +4479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(179, <MonsterModel>{
             "internalName": "skele",
@@ -4325,7 +4504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 200,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(180, <MonsterModel>{
             "internalName": "skele2",
@@ -4349,7 +4529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 3000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(181, <MonsterModel>{
             "internalName": "wolfA",
@@ -4373,7 +4554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(182, <MonsterModel>{
             "internalName": "wolfB",
@@ -4397,7 +4579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1200,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(183, <MonsterModel>{
             "internalName": "wolfC",
@@ -4421,7 +4604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(184, <MonsterModel>{
             "internalName": "Boss2A",
@@ -4445,7 +4629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(185, <MonsterModel>{
             "internalName": "Boss2B",
@@ -4469,7 +4654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(186, <MonsterModel>{
             "internalName": "Boss2C",
@@ -4493,7 +4679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(187, <MonsterModel>{
             "internalName": "Boss3A",
@@ -4517,7 +4704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(188, <MonsterModel>{
             "internalName": "Boss3B",
@@ -4541,7 +4729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(189, <MonsterModel>{
             "internalName": "Boss3C",
@@ -4565,7 +4754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(190, <MonsterModel>{
             "internalName": "Boss4A",
@@ -4589,7 +4779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(191, <MonsterModel>{
             "internalName": "Boss4B",
@@ -4613,7 +4804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(192, <MonsterModel>{
             "internalName": "Boss4C",
@@ -4637,7 +4829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(193, <MonsterModel>{
             "internalName": "Boss5A",
@@ -4661,7 +4854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(194, <MonsterModel>{
             "internalName": "Boss5B",
@@ -4685,7 +4879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(195, <MonsterModel>{
             "internalName": "Boss5C",
@@ -4709,7 +4904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(196, <MonsterModel>{
             "internalName": "Boss6A",
@@ -4733,7 +4929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(197, <MonsterModel>{
             "internalName": "Boss6B",
@@ -4757,7 +4954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(198, <MonsterModel>{
             "internalName": "Boss6C",
@@ -4781,7 +4979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(199, <MonsterModel>{
             "internalName": "poopBig",
@@ -4805,7 +5004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(200, <MonsterModel>{
             "internalName": "babayaga",
@@ -4829,7 +5029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 400,
                 20
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(201, <MonsterModel>{
             "internalName": "slimeB",
@@ -4853,7 +5054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 100,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(202, <MonsterModel>{
             "internalName": "slimeBz",
@@ -4877,7 +5079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 100,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(203, <MonsterModel>{
             "internalName": "babaHour",
@@ -4901,7 +5104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 500,
                 20
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(204, <MonsterModel>{
             "internalName": "babaMummy",
@@ -4925,7 +5129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 800,
                 450
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(205, <MonsterModel>{
             "internalName": "mini3a",
@@ -4949,7 +5154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20000,
                 450
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(206, <MonsterModel>{
             "internalName": "mini4a",
@@ -4973,7 +5179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 3000,
                 450
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(207, <MonsterModel>{
             "internalName": "mini5a",
@@ -4997,7 +5204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 150000,
                 450
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(208, <MonsterModel>{
             "internalName": "mini6a",
@@ -5021,7 +5229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000000,
                 450
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(209, <MonsterModel>{
             "internalName": "xmasEvent",
@@ -5045,7 +5254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(210, <MonsterModel>{
             "internalName": "xmasEvent2",
@@ -5069,7 +5279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(211, <MonsterModel>{
             "internalName": "xmasEvent3",
@@ -5093,7 +5304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(212, <MonsterModel>{
             "internalName": "xmasEvent4",
@@ -5117,7 +5329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(213, <MonsterModel>{
             "internalName": "loveEvent",
@@ -5141,7 +5354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(214, <MonsterModel>{
             "internalName": "loveEvent2",
@@ -5165,7 +5379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(215, <MonsterModel>{
             "internalName": "loveEvent3",
@@ -5189,7 +5404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(216, <MonsterModel>{
             "internalName": "EasterEvent1",
@@ -5213,7 +5429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(217, <MonsterModel>{
             "internalName": "EasterEvent2",
@@ -5237,7 +5454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(218, <MonsterModel>{
             "internalName": "SummerEvent1",
@@ -5261,7 +5479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(219, <MonsterModel>{
             "internalName": "SummerEvent2",
@@ -5285,7 +5504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(220, <MonsterModel>{
             "internalName": "springEvent1",
@@ -5309,7 +5529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(221, <MonsterModel>{
             "internalName": "springEvent2",
@@ -5333,7 +5554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(222, <MonsterModel>{
             "internalName": "fallEvent1",
@@ -5357,7 +5579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(223, <MonsterModel>{
             "internalName": "anni4Event1",
@@ -5381,7 +5604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(224, <MonsterModel>{
             "internalName": "cropfallEvent1",
@@ -5405,7 +5629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(225, <MonsterModel>{
             "internalName": "luckEvent1",
@@ -5429,7 +5654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(226, <MonsterModel>{
             "internalName": "luckEvent2",
@@ -5453,7 +5679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(227, <MonsterModel>{
             "internalName": "anni5Event1",
@@ -5477,7 +5704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(228, <MonsterModel>{
             "internalName": "Blank0ramaFiller",
@@ -5501,7 +5729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(229, <MonsterModel>{
             "internalName": "ghost",
@@ -5525,7 +5754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 5,
                 5
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(230, <MonsterModel>{
             "internalName": "slimeR",
@@ -5549,7 +5779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(231, <MonsterModel>{
             "internalName": "sheepB",
@@ -5573,7 +5804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(232, <MonsterModel>{
             "internalName": "snakeY",
@@ -5597,7 +5829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 22,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(233, <MonsterModel>{
             "internalName": "snakeR",
@@ -5621,7 +5854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 22,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(234, <MonsterModel>{
             "internalName": "w6c2b",
@@ -5645,7 +5879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 300000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(235, <MonsterModel>{
             "internalName": "w4b4b",
@@ -5669,7 +5904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 4300,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(236, <MonsterModel>{
             "internalName": "w6b2b",
@@ -5693,7 +5929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 120000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(237, <MonsterModel>{
             "internalName": "w5b5b",
@@ -5717,7 +5954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(238, <MonsterModel>{
             "internalName": "w7b1b",
@@ -5741,7 +5979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(239, <MonsterModel>{
             "internalName": "w7b6b",
@@ -5765,7 +6004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(240, <MonsterModel>{
             "internalName": "w7b3b",
@@ -5789,7 +6029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(241, <MonsterModel>{
             "internalName": "slugG",
@@ -5813,7 +6054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(242, <MonsterModel>{
             "internalName": "PotG",
@@ -5837,7 +6079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(243, <MonsterModel>{
             "internalName": "crabcakeB",
@@ -5861,7 +6104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 22,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(244, <MonsterModel>{
             "internalName": "shovelY",
@@ -5885,7 +6129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(245, <MonsterModel>{
             "internalName": "pghost",
@@ -5909,7 +6154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(246, <MonsterModel>{
             "internalName": "Pet0",
@@ -5933,7 +6179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(247, <MonsterModel>{
             "internalName": "Pet1",
@@ -5957,7 +6204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(248, <MonsterModel>{
             "internalName": "Pet2",
@@ -5981,7 +6229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(249, <MonsterModel>{
             "internalName": "Pet3",
@@ -6005,7 +6254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(250, <MonsterModel>{
             "internalName": "Pet4",
@@ -6029,7 +6279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(251, <MonsterModel>{
             "internalName": "Pet5",
@@ -6053,7 +6304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(252, <MonsterModel>{
             "internalName": "Pet6",
@@ -6077,7 +6329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(253, <MonsterModel>{
             "internalName": "Pet7",
@@ -6101,7 +6354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(254, <MonsterModel>{
             "internalName": "Pet8",
@@ -6125,7 +6379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(255, <MonsterModel>{
             "internalName": "Pet9",
@@ -6149,7 +6404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(256, <MonsterModel>{
             "internalName": "Pet10",
@@ -6173,7 +6429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(257, <MonsterModel>{
             "internalName": "Pet11",
@@ -6197,7 +6454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(258, <MonsterModel>{
             "internalName": "Pet12",
@@ -6221,7 +6479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(259, <MonsterModel>{
             "internalName": "bubba",
@@ -6245,7 +6504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(260, <MonsterModel>{
             "internalName": "bubbab",
@@ -6269,7 +6529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(261, <MonsterModel>{
             "internalName": "poppy",
@@ -6293,7 +6554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(262, <MonsterModel>{
             "internalName": "fm_frog",
@@ -6317,7 +6579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(263, <MonsterModel>{
             "internalName": "fm_goose",
@@ -6341,7 +6604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(264, <MonsterModel>{
             "internalName": "fm_rat",
@@ -6365,7 +6629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(265, <MonsterModel>{
             "internalName": "T1a",
@@ -6389,7 +6654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2500,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(266, <MonsterModel>{
             "internalName": "T1b",
@@ -6413,7 +6679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2500,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(267, <MonsterModel>{
             "internalName": "T1c",
@@ -6437,7 +6704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 2500,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(268, <MonsterModel>{
             "internalName": "T2a",
@@ -6461,7 +6729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(269, <MonsterModel>{
             "internalName": "T2b",
@@ -6485,7 +6754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(270, <MonsterModel>{
             "internalName": "T2c",
@@ -6509,7 +6779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(271, <MonsterModel>{
             "internalName": "T3a",
@@ -6533,7 +6804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(272, <MonsterModel>{
             "internalName": "T3b",
@@ -6557,7 +6829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(273, <MonsterModel>{
             "internalName": "T3c",
@@ -6581,7 +6854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 600000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(274, <MonsterModel>{
             "internalName": "r0a",
@@ -6605,7 +6879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(275, <MonsterModel>{
             "internalName": "r0b",
@@ -6629,7 +6904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(276, <MonsterModel>{
             "internalName": "r0c",
@@ -6653,7 +6929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(277, <MonsterModel>{
             "internalName": "r0d",
@@ -6677,7 +6954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 80000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(278, <MonsterModel>{
             "internalName": "Copper",
@@ -6701,7 +6979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(279, <MonsterModel>{
             "internalName": "Iron",
@@ -6725,7 +7004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(280, <MonsterModel>{
             "internalName": "Gold",
@@ -6749,7 +7029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(281, <MonsterModel>{
             "internalName": "Plat",
@@ -6773,7 +7054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(282, <MonsterModel>{
             "internalName": "Dementia",
@@ -6797,7 +7079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(283, <MonsterModel>{
             "internalName": "Void",
@@ -6821,7 +7104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(284, <MonsterModel>{
             "internalName": "Lustre",
@@ -6845,7 +7129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(285, <MonsterModel>{
             "internalName": "Starfire",
@@ -6869,7 +7154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(286, <MonsterModel>{
             "internalName": "Dreadlo",
@@ -6893,7 +7179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(287, <MonsterModel>{
             "internalName": "Godshard",
@@ -6917,7 +7204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(288, <MonsterModel>{
             "internalName": "Prehistrium",
@@ -6941,7 +7229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(289, <MonsterModel>{
             "internalName": "Marble",
@@ -6965,7 +7254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(290, <MonsterModel>{
             "internalName": "Motherlode",
@@ -6989,7 +7279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(291, <MonsterModel>{
             "internalName": "OakTree",
@@ -7013,7 +7304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(292, <MonsterModel>{
             "internalName": "BirchTree",
@@ -7037,7 +7329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(293, <MonsterModel>{
             "internalName": "JungleTree",
@@ -7061,7 +7354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(294, <MonsterModel>{
             "internalName": "ForestTree",
@@ -7085,7 +7379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(295, <MonsterModel>{
             "internalName": "PalmTree",
@@ -7109,7 +7404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(296, <MonsterModel>{
             "internalName": "ToiletTree",
@@ -7133,7 +7429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(297, <MonsterModel>{
             "internalName": "StumpTree",
@@ -7157,7 +7454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(298, <MonsterModel>{
             "internalName": "SaharanFoal",
@@ -7181,7 +7479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(299, <MonsterModel>{
             "internalName": "Tree7",
@@ -7205,7 +7504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(300, <MonsterModel>{
             "internalName": "AlienTree",
@@ -7229,7 +7529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(301, <MonsterModel>{
             "internalName": "Tree8",
@@ -7253,7 +7554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(302, <MonsterModel>{
             "internalName": "Tree9",
@@ -7277,7 +7579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(303, <MonsterModel>{
             "internalName": "Tree10",
@@ -7301,7 +7604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(304, <MonsterModel>{
             "internalName": "Tree11",
@@ -7325,7 +7629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(305, <MonsterModel>{
             "internalName": "Tree12",
@@ -7349,7 +7654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(306, <MonsterModel>{
             "internalName": "Tree13",
@@ -7373,7 +7679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(307, <MonsterModel>{
             "internalName": "Tree14",
@@ -7397,7 +7704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(308, <MonsterModel>{
             "internalName": "MotherlodeTREE",
@@ -7421,7 +7729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(309, <MonsterModel>{
             "internalName": "FishSmall",
@@ -7445,7 +7754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(310, <MonsterModel>{
             "internalName": "FishMed",
@@ -7469,7 +7779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(311, <MonsterModel>{
             "internalName": "FishBig",
@@ -7493,7 +7804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(312, <MonsterModel>{
             "internalName": "FishEquinox",
@@ -7517,7 +7829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(313, <MonsterModel>{
             "internalName": "MotherlodeFISH",
@@ -7541,7 +7854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(314, <MonsterModel>{
             "internalName": "Fish1",
@@ -7565,7 +7879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(315, <MonsterModel>{
             "internalName": "Fish2",
@@ -7589,7 +7904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(316, <MonsterModel>{
             "internalName": "Fish3",
@@ -7613,7 +7929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(317, <MonsterModel>{
             "internalName": "Fish4",
@@ -7637,7 +7954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(318, <MonsterModel>{
             "internalName": "Fish5",
@@ -7661,7 +7979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(319, <MonsterModel>{
             "internalName": "Fish6",
@@ -7685,7 +8004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(320, <MonsterModel>{
             "internalName": "Fish7",
@@ -7709,7 +8029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(321, <MonsterModel>{
             "internalName": "Fish8",
@@ -7733,7 +8054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(322, <MonsterModel>{
             "internalName": "Fish9",
@@ -7757,7 +8079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(323, <MonsterModel>{
             "internalName": "Fish10",
@@ -7781,7 +8104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(324, <MonsterModel>{
             "internalName": "Fish11",
@@ -7805,7 +8129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(325, <MonsterModel>{
             "internalName": "Fish12",
@@ -7829,7 +8154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(326, <MonsterModel>{
             "internalName": "Fish13",
@@ -7853,7 +8179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(327, <MonsterModel>{
             "internalName": "Fish14",
@@ -7877,7 +8204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(328, <MonsterModel>{
             "internalName": "BugNest1",
@@ -7901,7 +8229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(329, <MonsterModel>{
             "internalName": "BugNest2",
@@ -7925,7 +8254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(330, <MonsterModel>{
             "internalName": "BugNest3",
@@ -7949,7 +8279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(331, <MonsterModel>{
             "internalName": "BugNest4",
@@ -7973,7 +8304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(332, <MonsterModel>{
             "internalName": "BugNest5",
@@ -7997,7 +8329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(333, <MonsterModel>{
             "internalName": "BugNest6",
@@ -8021,7 +8354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(334, <MonsterModel>{
             "internalName": "BugNest7",
@@ -8045,7 +8379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(335, <MonsterModel>{
             "internalName": "BugNest8",
@@ -8069,7 +8404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(336, <MonsterModel>{
             "internalName": "BugNest9",
@@ -8093,7 +8429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(337, <MonsterModel>{
             "internalName": "BugNest10",
@@ -8117,7 +8454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(338, <MonsterModel>{
             "internalName": "BugNest11",
@@ -8141,7 +8479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(339, <MonsterModel>{
             "internalName": "BugNest12",
@@ -8165,7 +8504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(340, <MonsterModel>{
             "internalName": "BugNest13",
@@ -8189,7 +8529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(341, <MonsterModel>{
             "internalName": "BugNest14",
@@ -8213,7 +8554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(342, <MonsterModel>{
             "internalName": "BugNest15",
@@ -8237,7 +8579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(343, <MonsterModel>{
             "internalName": "Bug1",
@@ -8261,7 +8604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(344, <MonsterModel>{
             "internalName": "Bug2",
@@ -8285,7 +8629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(345, <MonsterModel>{
             "internalName": "Bug3",
@@ -8309,7 +8654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(346, <MonsterModel>{
             "internalName": "Bug4",
@@ -8333,7 +8679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(347, <MonsterModel>{
             "internalName": "Bug5",
@@ -8357,7 +8704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(348, <MonsterModel>{
             "internalName": "Bug6",
@@ -8381,7 +8729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(349, <MonsterModel>{
             "internalName": "Bug7",
@@ -8405,7 +8754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(350, <MonsterModel>{
             "internalName": "Bug8",
@@ -8429,7 +8779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(351, <MonsterModel>{
             "internalName": "Bug9",
@@ -8453,7 +8804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(352, <MonsterModel>{
             "internalName": "Bug10",
@@ -8477,7 +8829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(353, <MonsterModel>{
             "internalName": "Bug11",
@@ -8501,7 +8854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(354, <MonsterModel>{
             "internalName": "Bug12",
@@ -8525,7 +8879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(355, <MonsterModel>{
             "internalName": "Bug13",
@@ -8549,7 +8904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(356, <MonsterModel>{
             "internalName": "Bug15",
@@ -8573,7 +8929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(357, <MonsterModel>{
             "internalName": "Bug14",
@@ -8597,7 +8954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 6,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(358, <MonsterModel>{
             "internalName": "BossPart",
@@ -8621,7 +8979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(359, <MonsterModel>{
             "internalName": "EfauntArm",
@@ -8645,7 +9004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 20,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(360, <MonsterModel>{
             "internalName": "Spelunking0",
@@ -8669,7 +9029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(361, <MonsterModel>{
             "internalName": "Spelunking1",
@@ -8693,7 +9054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(362, <MonsterModel>{
             "internalName": "Spelunking2",
@@ -8717,7 +9079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(363, <MonsterModel>{
             "internalName": "Spelunking3",
@@ -8741,7 +9104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(364, <MonsterModel>{
             "internalName": "Spelunking4",
@@ -8765,7 +9129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(365, <MonsterModel>{
             "internalName": "Spelunking5",
@@ -8789,7 +9154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(366, <MonsterModel>{
             "internalName": "SpelunkingCard0",
@@ -8813,7 +9179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(367, <MonsterModel>{
             "internalName": "SpelunkingCard1",
@@ -8837,7 +9204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(368, <MonsterModel>{
             "internalName": "SpelunkingCard2",
@@ -8861,7 +9229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(369, <MonsterModel>{
             "internalName": "SpelunkingCard3",
@@ -8885,7 +9254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(370, <MonsterModel>{
             "internalName": "SpelunkingCard4",
@@ -8909,7 +9279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(371, <MonsterModel>{
             "internalName": "SpelunkingCard5",
@@ -8933,7 +9304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 1000,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(372, <MonsterModel>{
             "internalName": "ChestA1",
@@ -8957,7 +9329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(373, <MonsterModel>{
             "internalName": "ChestB1",
@@ -8981,7 +9354,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(374, <MonsterModel>{
             "internalName": "ChestC1",
@@ -9005,7 +9379,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(375, <MonsterModel>{
             "internalName": "ChestD1",
@@ -9029,7 +9404,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(376, <MonsterModel>{
             "internalName": "ChestA2",
@@ -9053,7 +9429,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(377, <MonsterModel>{
             "internalName": "ChestB2",
@@ -9077,7 +9454,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(378, <MonsterModel>{
             "internalName": "ChestC2",
@@ -9101,7 +9479,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(379, <MonsterModel>{
             "internalName": "ChestD2",
@@ -9125,7 +9504,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(380, <MonsterModel>{
             "internalName": "ChestA3",
@@ -9149,7 +9529,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(381, <MonsterModel>{
             "internalName": "ChestB3",
@@ -9173,7 +9554,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(382, <MonsterModel>{
             "internalName": "ChestC3",
@@ -9197,7 +9579,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(383, <MonsterModel>{
             "internalName": "ChestD3",
@@ -9221,7 +9604,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(384, <MonsterModel>{
             "internalName": "ChestA4",
@@ -9245,7 +9629,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(385, <MonsterModel>{
             "internalName": "ChestB4",
@@ -9269,7 +9654,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(386, <MonsterModel>{
             "internalName": "ChestC4",
@@ -9293,7 +9679,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(387, <MonsterModel>{
             "internalName": "ChestD4",
@@ -9317,7 +9704,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(388, <MonsterModel>{
             "internalName": "ChestA5",
@@ -9341,7 +9729,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(389, <MonsterModel>{
             "internalName": "ChestB5",
@@ -9365,7 +9754,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(390, <MonsterModel>{
             "internalName": "ChestC5",
@@ -9389,7 +9779,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(391, <MonsterModel>{
             "internalName": "ChestD5",
@@ -9413,7 +9804,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(392, <MonsterModel>{
             "internalName": "ChestA6",
@@ -9437,7 +9829,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(393, <MonsterModel>{
             "internalName": "ChestB6",
@@ -9461,7 +9854,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(394, <MonsterModel>{
             "internalName": "ChestC6",
@@ -9485,7 +9879,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(395, <MonsterModel>{
             "internalName": "ChestD6",
@@ -9509,7 +9904,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(396, <MonsterModel>{
             "internalName": "ChestA7",
@@ -9533,7 +9929,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(397, <MonsterModel>{
             "internalName": "ChestB7",
@@ -9557,7 +9954,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(398, <MonsterModel>{
             "internalName": "ChestC7",
@@ -9581,7 +9979,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(399, <MonsterModel>{
             "internalName": "ChestD7",
@@ -9605,7 +10004,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(400, <MonsterModel>{
             "internalName": "ChestA8",
@@ -9629,7 +10029,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(401, <MonsterModel>{
             "internalName": "ChestB8",
@@ -9653,7 +10054,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(402, <MonsterModel>{
             "internalName": "ChestC8",
@@ -9677,7 +10079,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(403, <MonsterModel>{
             "internalName": "ChestD8",
@@ -9701,7 +10104,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(404, <MonsterModel>{
             "internalName": "mushPtutorial",
@@ -9725,7 +10129,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 5,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(405, <MonsterModel>{
             "internalName": "demonPtutorial",
@@ -9749,7 +10154,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 150,
                 1
-            ]
+            ],
+            "bossHpBar": true
         }),
         new MonsterBase(406, <MonsterModel>{
             "internalName": "AlienTreetutorial",
@@ -9773,7 +10179,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(407, <MonsterModel>{
             "internalName": "Starlight",
@@ -9797,7 +10204,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(408, <MonsterModel>{
             "internalName": "behemoth",
@@ -9821,7 +10229,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 1
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(409, <MonsterModel>{
             "internalName": "Nothing",
@@ -9845,7 +10254,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 0
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(410, <MonsterModel>{
             "internalName": "Bravery_Monument",
@@ -9869,7 +10279,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 0
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(411, <MonsterModel>{
             "internalName": "Justice_Monument",
@@ -9893,7 +10304,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 0
-            ]
+            ],
+            "bossHpBar": false
         }),
         new MonsterBase(412, <MonsterModel>{
             "internalName": "Wisdom_Monument",
@@ -9917,7 +10329,8 @@ export const initMonsterRepo = () => {
             "damages": [
                 0,
                 0
-            ]
+            ],
+            "bossHpBar": false
         })    
 ]
 }

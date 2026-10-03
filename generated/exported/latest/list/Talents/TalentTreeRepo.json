@@ -15,7 +15,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 1,
@@ -29,7 +31,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 8,
@@ -43,7 +47,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 9,
@@ -57,7 +63,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 5,
@@ -71,7 +79,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 10,
@@ -85,7 +95,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 11,
@@ -99,7 +111,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 12,
@@ -113,7 +127,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 13,
@@ -127,7 +143,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 6,
@@ -141,7 +159,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 75,
@@ -155,7 +175,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 76,
@@ -169,7 +191,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 77,
@@ -183,7 +207,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 78,
@@ -197,7 +223,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 79,
@@ -211,7 +239,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": "Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains."
+        "enhancement": "Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains.",
+        "libraryBook": false,
+        "usableInDungeons": null
       }
     ]
   },
@@ -243,7 +273,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 16,
@@ -269,7 +301,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 17,
@@ -283,7 +317,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 18,
@@ -297,7 +333,9 @@
           "second": {"func": "intervalAdd", "x1": 25, "x2": 3}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 19,
@@ -323,7 +361,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 20,
@@ -337,7 +377,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 21,
@@ -351,7 +393,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 22,
@@ -365,7 +409,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 23,
@@ -379,7 +425,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 24,
@@ -393,7 +441,9 @@
           "second": {"func": "decay", "x1": 120, "x2": 100}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 25,
@@ -419,7 +469,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 26,
@@ -433,7 +485,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 27,
@@ -447,7 +501,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 28,
@@ -461,7 +517,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 29,
@@ -475,7 +533,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -507,7 +567,9 @@
           "afkType": "projectile",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 31,
@@ -521,7 +583,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 32,
@@ -547,7 +611,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 33,
@@ -561,7 +627,9 @@
           "second": {"func": "add", "x1": 0.5, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 34,
@@ -575,7 +643,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 35,
@@ -589,7 +659,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": "Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%"
+        "enhancement": "Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 36,
@@ -603,7 +675,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 37,
@@ -617,7 +691,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 38,
@@ -631,7 +707,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 39,
@@ -645,7 +723,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 40,
@@ -671,7 +751,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 41,
@@ -685,7 +767,9 @@
           "second": {"func": "add", "x1": 10, "x2": 1}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 42,
@@ -699,7 +783,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": "Left Hand of Learning also applies for you, and gives double its bonus to you specifically."
+        "enhancement": "Left Hand of Learning also applies for you, and gives double its bonus to you specifically.",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 43,
@@ -713,7 +799,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": "Right Hand of Action also applies for you, and gives double its bonus to you specifically."
+        "enhancement": "Right Hand of Action also applies for you, and gives double its bonus to you specifically.",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 44,
@@ -727,7 +815,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -759,7 +849,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 46,
@@ -785,7 +877,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 47,
@@ -799,7 +893,9 @@
           "second": {"func": "decay", "x1": 80, "x2": 200}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 48,
@@ -813,7 +909,9 @@
           "second": {"func": "add", "x1": 0.5, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 49,
@@ -827,7 +925,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ">"
+        "enhancement": ">",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 50,
@@ -841,7 +941,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 51,
@@ -855,7 +957,9 @@
           "second": {"func": "add", "x1": 2, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 52,
@@ -869,7 +973,9 @@
           "second": {"func": "add", "x1": 2, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 53,
@@ -883,7 +989,9 @@
           "second": {"func": "add", "x1": 2, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 54,
@@ -897,7 +1005,9 @@
           "second": {"func": "add", "x1": 2, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 55,
@@ -911,7 +1021,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 56,
@@ -925,7 +1037,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 57,
@@ -939,7 +1053,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 58,
@@ -953,7 +1069,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 59,
@@ -967,7 +1085,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -980,105 +1100,135 @@
         "name": "",
         "detail": {"id": 60, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 61,
         "name": "",
         "detail": {"id": 61, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 62,
         "name": "",
         "detail": {"id": 62, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 63,
         "name": "",
         "detail": {"id": 63, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 64,
         "name": "",
         "detail": {"id": 64, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 65,
         "name": "",
         "detail": {"id": 65, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 66,
         "name": "",
         "detail": {"id": 66, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 67,
         "name": "",
         "detail": {"id": 67, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 68,
         "name": "",
         "detail": {"id": 68, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 69,
         "name": "",
         "detail": {"id": 69, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 70,
         "name": "",
         "detail": {"id": 70, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 71,
         "name": "",
         "detail": {"id": 71, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 72,
         "name": "",
         "detail": {"id": 72, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 73,
         "name": "",
         "detail": {"id": 73, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 74,
         "name": "",
         "detail": {"id": 74, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -1098,7 +1248,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 1,
@@ -1112,7 +1264,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 8,
@@ -1126,7 +1280,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 9,
@@ -1140,7 +1296,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 5,
@@ -1154,7 +1312,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 10,
@@ -1168,7 +1328,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 11,
@@ -1182,7 +1344,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 12,
@@ -1196,7 +1360,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 13,
@@ -1210,7 +1376,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 6,
@@ -1224,7 +1392,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 85,
@@ -1238,7 +1408,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 86,
@@ -1252,7 +1424,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 87,
@@ -1266,7 +1440,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 88,
@@ -1280,7 +1456,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 89,
@@ -1294,7 +1472,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -1326,7 +1506,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 91,
@@ -1352,7 +1534,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 92,
@@ -1366,7 +1550,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 93,
@@ -1380,7 +1566,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 94,
@@ -1406,7 +1594,9 @@
           "afkType": "buff",
           "afkActivity": -1
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 95,
@@ -1420,7 +1610,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 96,
@@ -1434,7 +1626,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 97,
@@ -1448,7 +1642,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 98,
@@ -1462,7 +1658,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 99,
@@ -1476,7 +1674,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 100,
@@ -1502,7 +1702,9 @@
           "afkType": "buff",
           "afkActivity": 1
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 101,
@@ -1516,7 +1718,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 102,
@@ -1530,7 +1734,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 103,
@@ -1544,7 +1750,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 104,
@@ -1558,7 +1766,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -1590,7 +1800,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 106,
@@ -1616,7 +1828,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 107,
@@ -1642,7 +1856,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 108,
@@ -1668,7 +1884,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 109,
@@ -1682,7 +1900,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 110,
@@ -1696,7 +1916,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 111,
@@ -1710,7 +1932,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 112,
@@ -1724,7 +1948,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 81,
@@ -1738,7 +1964,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 114,
@@ -1752,7 +1980,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 115,
@@ -1778,7 +2008,9 @@
           "afkType": "buff",
           "afkActivity": 4
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 116,
@@ -1792,7 +2024,9 @@
           "second": {"func": "intervalAdd", "x1": 5, "x2": 3}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 117,
@@ -1806,7 +2040,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 118,
@@ -1820,7 +2056,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 119,
@@ -1834,7 +2072,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -1866,7 +2106,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 121,
@@ -1892,7 +2134,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 122,
@@ -1918,7 +2162,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 123,
@@ -1932,7 +2178,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 124,
@@ -1958,7 +2206,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 125,
@@ -1972,7 +2222,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 111,
@@ -1986,7 +2238,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 127,
@@ -2000,7 +2254,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 81,
@@ -2014,7 +2270,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 129,
@@ -2028,7 +2286,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 130,
@@ -2054,7 +2314,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 131,
@@ -2068,7 +2330,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 132,
@@ -2082,7 +2346,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 133,
@@ -2096,7 +2362,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 119,
@@ -2110,7 +2378,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -2142,7 +2412,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 136,
@@ -2168,7 +2440,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 137,
@@ -2194,7 +2468,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 138,
@@ -2208,7 +2484,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 139,
@@ -2222,7 +2500,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 140,
@@ -2236,7 +2516,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 141,
@@ -2250,7 +2532,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 142,
@@ -2264,7 +2548,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 143,
@@ -2278,7 +2564,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 144,
@@ -2292,7 +2580,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 145,
@@ -2318,7 +2608,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 146,
@@ -2332,7 +2624,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": "Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {"
+        "enhancement": "Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 147,
@@ -2346,7 +2640,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 148,
@@ -2360,7 +2656,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 149,
@@ -2374,7 +2672,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -2387,105 +2687,135 @@
         "name": "",
         "detail": {"id": 150, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 151,
         "name": "",
         "detail": {"id": 151, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 152,
         "name": "",
         "detail": {"id": 152, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 153,
         "name": "",
         "detail": {"id": 153, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 154,
         "name": "",
         "detail": {"id": 154, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 155,
         "name": "",
         "detail": {"id": 155, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 156,
         "name": "",
         "detail": {"id": 156, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 157,
         "name": "",
         "detail": {"id": 157, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 158,
         "name": "",
         "detail": {"id": 158, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 159,
         "name": "",
         "detail": {"id": 159, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 160,
         "name": "",
         "detail": {"id": 160, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 161,
         "name": "",
         "detail": {"id": 161, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 162,
         "name": "",
         "detail": {"id": 162, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 163,
         "name": "",
         "detail": {"id": 163, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 164,
         "name": "",
         "detail": {"id": 164, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -2517,7 +2847,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": "Knightly Disciple lasts 20 sec longer than normal."
+        "enhancement": "Knightly Disciple lasts 20 sec longer than normal.",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 166,
@@ -2531,7 +2863,9 @@
           "second": {"func": "intervalAdd", "x1": 2, "x2": 25}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 167,
@@ -2557,7 +2891,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 168,
@@ -2583,7 +2919,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 169,
@@ -2597,7 +2935,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 170,
@@ -2611,7 +2951,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 141,
@@ -2625,7 +2967,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 142,
@@ -2639,7 +2983,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 143,
@@ -2653,7 +2999,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 144,
@@ -2667,7 +3015,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 175,
@@ -2681,7 +3031,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 176,
@@ -2695,7 +3047,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 177,
@@ -2709,7 +3063,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 178,
@@ -2723,7 +3079,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 149,
@@ -2737,7 +3095,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -2750,105 +3110,135 @@
         "name": "",
         "detail": {"id": 180, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 181,
         "name": "",
         "detail": {"id": 181, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 182,
         "name": "",
         "detail": {"id": 182, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 183,
         "name": "",
         "detail": {"id": 183, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 184,
         "name": "",
         "detail": {"id": 184, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 185,
         "name": "",
         "detail": {"id": 185, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 186,
         "name": "",
         "detail": {"id": 186, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 187,
         "name": "",
         "detail": {"id": 187, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 188,
         "name": "",
         "detail": {"id": 188, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 189,
         "name": "",
         "detail": {"id": 189, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 190,
         "name": "",
         "detail": {"id": 190, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 191,
         "name": "",
         "detail": {"id": 191, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 192,
         "name": "",
         "detail": {"id": 192, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 193,
         "name": "",
         "detail": {"id": 193, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 194,
         "name": "",
         "detail": {"id": 194, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -2880,7 +3270,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 196,
@@ -2906,7 +3298,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 197,
@@ -2920,7 +3314,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 50}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 198,
@@ -2946,7 +3342,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 199,
@@ -2960,7 +3358,9 @@
           "second": {"func": "decay", "x1": 200, "x2": 200}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 200,
@@ -2974,7 +3374,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 201,
@@ -2988,7 +3390,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 202,
@@ -3002,7 +3406,9 @@
           "second": {"func": "decay", "x1": 14, "x2": 170}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 203,
@@ -3016,7 +3422,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 204,
@@ -3030,7 +3438,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 205,
@@ -3044,7 +3454,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 206,
@@ -3058,7 +3470,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 207,
@@ -3072,7 +3486,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 208,
@@ -3086,7 +3502,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 209,
@@ -3100,7 +3518,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -3113,105 +3533,135 @@
         "name": "",
         "detail": {"id": 210, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 211,
         "name": "",
         "detail": {"id": 211, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 212,
         "name": "",
         "detail": {"id": 212, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 213,
         "name": "",
         "detail": {"id": 213, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 214,
         "name": "",
         "detail": {"id": 214, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 215,
         "name": "",
         "detail": {"id": 215, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 216,
         "name": "",
         "detail": {"id": 216, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 217,
         "name": "",
         "detail": {"id": 217, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 218,
         "name": "",
         "detail": {"id": 218, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 219,
         "name": "",
         "detail": {"id": 219, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 220,
         "name": "",
         "detail": {"id": 220, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 221,
         "name": "",
         "detail": {"id": 221, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 222,
         "name": "",
         "detail": {"id": 222, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 223,
         "name": "",
         "detail": {"id": 223, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 224,
         "name": "",
         "detail": {"id": 224, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -3243,7 +3693,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 226,
@@ -3269,7 +3721,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 227,
@@ -3295,7 +3749,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 229,
@@ -3309,7 +3765,9 @@
           "second": {"func": "intervalAdd", "x1": 5, "x2": 20}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 228,
@@ -3323,7 +3781,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 230,
@@ -3337,7 +3797,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 231,
@@ -3351,7 +3813,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 232,
@@ -3365,7 +3829,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 203,
@@ -3379,7 +3845,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 234,
@@ -3405,7 +3873,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 235,
@@ -3419,7 +3889,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 236,
@@ -3433,7 +3905,9 @@
           "second": {"func": "decayMulti", "x1": 15, "x2": 250}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 237,
@@ -3447,7 +3921,9 @@
           "second": {"func": "bigBase", "x1": 30, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 238,
@@ -3461,7 +3937,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 239,
@@ -3475,7 +3953,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -3488,105 +3968,135 @@
         "name": "",
         "detail": {"id": 240, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 241,
         "name": "",
         "detail": {"id": 241, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 242,
         "name": "",
         "detail": {"id": 242, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 243,
         "name": "",
         "detail": {"id": 243, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 244,
         "name": "",
         "detail": {"id": 244, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 245,
         "name": "",
         "detail": {"id": 245, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 246,
         "name": "",
         "detail": {"id": 246, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 247,
         "name": "",
         "detail": {"id": 247, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 248,
         "name": "",
         "detail": {"id": 248, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 249,
         "name": "",
         "detail": {"id": 249, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 250,
         "name": "",
         "detail": {"id": 250, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 251,
         "name": "",
         "detail": {"id": 251, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 252,
         "name": "",
         "detail": {"id": 252, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 253,
         "name": "",
         "detail": {"id": 253, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 254,
         "name": "",
         "detail": {"id": 254, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -3606,7 +4116,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 1,
@@ -3620,7 +4132,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 8,
@@ -3634,7 +4148,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 9,
@@ -3648,7 +4164,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 5,
@@ -3662,7 +4180,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 10,
@@ -3676,7 +4196,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 11,
@@ -3690,7 +4212,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 12,
@@ -3704,7 +4228,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 13,
@@ -3718,7 +4244,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 6,
@@ -3732,7 +4260,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 263,
@@ -3746,7 +4276,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 266,
@@ -3760,7 +4292,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 267,
@@ -3774,7 +4308,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 268,
@@ -3788,7 +4324,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 269,
@@ -3802,7 +4340,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -3834,7 +4374,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 271,
@@ -3860,7 +4402,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 272,
@@ -3874,7 +4418,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 273,
@@ -3900,7 +4446,9 @@
           "afkType": "buff",
           "afkActivity": -1
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 274,
@@ -3914,7 +4462,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 284,
@@ -3928,7 +4478,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 276,
@@ -3942,7 +4494,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 277,
@@ -3956,7 +4510,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 278,
@@ -3970,7 +4526,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 279,
@@ -3984,7 +4542,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 280,
@@ -3998,7 +4558,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 60}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 281,
@@ -4012,7 +4574,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 282,
@@ -4026,7 +4590,9 @@
           "second": {"func": "intervalAdd", "x1": 5, "x2": 10}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 283,
@@ -4040,7 +4606,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 265,
@@ -4054,7 +4622,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -4086,7 +4656,9 @@
           "afkType": "circle",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 286,
@@ -4112,7 +4684,9 @@
           "afkType": "target",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 287,
@@ -4126,7 +4700,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 288,
@@ -4152,7 +4728,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 289,
@@ -4166,7 +4744,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 290,
@@ -4180,7 +4760,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 291,
@@ -4194,7 +4776,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 292,
@@ -4208,7 +4792,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 293,
@@ -4222,7 +4808,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 294,
@@ -4236,7 +4824,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 295,
@@ -4250,7 +4840,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 296,
@@ -4264,7 +4856,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 297,
@@ -4278,7 +4872,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 298,
@@ -4292,7 +4888,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 299,
@@ -4306,7 +4904,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -4338,7 +4938,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 301,
@@ -4364,7 +4966,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 302,
@@ -4390,7 +4994,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 303,
@@ -4416,7 +5022,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 304,
@@ -4430,7 +5038,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 305,
@@ -4444,7 +5054,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 291,
@@ -4458,7 +5070,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 307,
@@ -4472,7 +5086,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 293,
@@ -4486,7 +5102,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 309,
@@ -4500,7 +5118,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 310,
@@ -4526,7 +5146,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 311,
@@ -4540,7 +5162,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 312,
@@ -4554,7 +5178,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 313,
@@ -4568,7 +5194,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 299,
@@ -4582,7 +5210,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -4614,7 +5244,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 316,
@@ -4640,7 +5272,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 317,
@@ -4666,7 +5300,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 318,
@@ -4692,7 +5328,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": "Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins."
+        "enhancement": "Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins.",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 319,
@@ -4706,7 +5344,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 320,
@@ -4720,7 +5360,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 366,
@@ -4734,7 +5376,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 367,
@@ -4748,7 +5392,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 368,
@@ -4762,7 +5408,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 144,
@@ -4776,7 +5424,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 325,
@@ -4790,7 +5440,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 326,
@@ -4804,7 +5456,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 327,
@@ -4818,7 +5472,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 328,
@@ -4832,7 +5488,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 374,
@@ -4846,7 +5504,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -4859,105 +5519,135 @@
         "name": "",
         "detail": {"id": 330, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 331,
         "name": "",
         "detail": {"id": 331, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 332,
         "name": "",
         "detail": {"id": 332, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 333,
         "name": "",
         "detail": {"id": 333, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 334,
         "name": "",
         "detail": {"id": 334, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 335,
         "name": "",
         "detail": {"id": 335, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 336,
         "name": "",
         "detail": {"id": 336, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 337,
         "name": "",
         "detail": {"id": 337, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 338,
         "name": "",
         "detail": {"id": 338, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 339,
         "name": "",
         "detail": {"id": 339, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 340,
         "name": "",
         "detail": {"id": 340, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 341,
         "name": "",
         "detail": {"id": 341, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 342,
         "name": "",
         "detail": {"id": 342, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 343,
         "name": "",
         "detail": {"id": 343, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 344,
         "name": "",
         "detail": {"id": 344, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -4970,105 +5660,135 @@
         "name": "",
         "detail": {"id": 345, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 346,
         "name": "",
         "detail": {"id": 346, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 347,
         "name": "",
         "detail": {"id": 347, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 348,
         "name": "",
         "detail": {"id": 348, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 349,
         "name": "",
         "detail": {"id": 349, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 350,
         "name": "",
         "detail": {"id": 350, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 351,
         "name": "",
         "detail": {"id": 351, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 352,
         "name": "",
         "detail": {"id": 352, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 353,
         "name": "",
         "detail": {"id": 353, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 354,
         "name": "",
         "detail": {"id": 354, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 355,
         "name": "",
         "detail": {"id": 355, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 356,
         "name": "",
         "detail": {"id": 356, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 357,
         "name": "",
         "detail": {"id": 357, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 358,
         "name": "",
         "detail": {"id": 358, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 359,
         "name": "",
         "detail": {"id": 359, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -5100,7 +5820,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 361,
@@ -5126,7 +5848,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 362,
@@ -5152,7 +5876,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": "+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec."
+        "enhancement": "+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec.",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 363,
@@ -5178,7 +5904,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 364,
@@ -5192,7 +5920,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 365,
@@ -5206,7 +5936,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 366,
@@ -5220,7 +5952,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 367,
@@ -5234,7 +5968,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 368,
@@ -5248,7 +5984,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 144,
@@ -5262,7 +6000,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 370,
@@ -5288,7 +6028,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 371,
@@ -5302,7 +6044,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 372,
@@ -5316,7 +6060,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 373,
@@ -5330,7 +6076,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 374,
@@ -5344,7 +6092,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -5357,105 +6107,135 @@
         "name": "",
         "detail": {"id": 375, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 376,
         "name": "",
         "detail": {"id": 376, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 377,
         "name": "",
         "detail": {"id": 377, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 378,
         "name": "",
         "detail": {"id": 378, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 379,
         "name": "",
         "detail": {"id": 379, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 380,
         "name": "",
         "detail": {"id": 380, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 381,
         "name": "",
         "detail": {"id": 381, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 382,
         "name": "",
         "detail": {"id": 382, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 383,
         "name": "",
         "detail": {"id": 383, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 384,
         "name": "",
         "detail": {"id": 384, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 385,
         "name": "",
         "detail": {"id": 385, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 386,
         "name": "",
         "detail": {"id": 386, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 387,
         "name": "",
         "detail": {"id": 387, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 388,
         "name": "",
         "detail": {"id": 388, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 389,
         "name": "",
         "detail": {"id": 389, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -5468,105 +6248,135 @@
         "name": "",
         "detail": {"id": 390, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 391,
         "name": "",
         "detail": {"id": 391, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 392,
         "name": "",
         "detail": {"id": 392, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 393,
         "name": "",
         "detail": {"id": 393, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 394,
         "name": "",
         "detail": {"id": 394, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 395,
         "name": "",
         "detail": {"id": 395, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 396,
         "name": "",
         "detail": {"id": 396, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 397,
         "name": "",
         "detail": {"id": 397, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 398,
         "name": "",
         "detail": {"id": 398, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 399,
         "name": "",
         "detail": {"id": 399, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 400,
         "name": "",
         "detail": {"id": 400, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 401,
         "name": "",
         "detail": {"id": 401, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 402,
         "name": "",
         "detail": {"id": 402, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 403,
         "name": "",
         "detail": {"id": 403, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 404,
         "name": "",
         "detail": {"id": 404, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -5579,105 +6389,135 @@
         "name": "",
         "detail": {"id": 405, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 406,
         "name": "",
         "detail": {"id": 406, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 407,
         "name": "",
         "detail": {"id": 407, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 408,
         "name": "",
         "detail": {"id": 408, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 409,
         "name": "",
         "detail": {"id": 409, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 410,
         "name": "",
         "detail": {"id": 410, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 411,
         "name": "",
         "detail": {"id": 411, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 412,
         "name": "",
         "detail": {"id": 412, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 413,
         "name": "",
         "detail": {"id": 413, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 414,
         "name": "",
         "detail": {"id": 414, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 415,
         "name": "",
         "detail": {"id": 415, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 416,
         "name": "",
         "detail": {"id": 416, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 417,
         "name": "",
         "detail": {"id": 417, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 418,
         "name": "",
         "detail": {"id": 418, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 419,
         "name": "",
         "detail": {"id": 419, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -5709,7 +6549,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 421,
@@ -5735,7 +6577,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 422,
@@ -5749,7 +6593,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 423,
@@ -5775,7 +6621,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 424,
@@ -5789,7 +6637,9 @@
           "second": {"func": "decay", "x1": 250, "x2": 500}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 425,
@@ -5803,7 +6653,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 426,
@@ -5817,7 +6669,9 @@
           "second": {"func": "decay", "x1": 10, "x2": 250}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 427,
@@ -5831,7 +6685,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 428,
@@ -5845,7 +6701,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 429,
@@ -5871,7 +6729,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 430,
@@ -5885,7 +6745,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 431,
@@ -5899,7 +6761,9 @@
           "second": {"func": "decayMulti", "x1": 10, "x2": 400}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 432,
@@ -5913,7 +6777,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 433,
@@ -5927,7 +6793,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 434,
@@ -5941,7 +6809,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -5961,7 +6831,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 1,
@@ -5975,7 +6847,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 8,
@@ -5989,7 +6863,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 9,
@@ -6003,7 +6879,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 5,
@@ -6017,7 +6895,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 10,
@@ -6031,7 +6911,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 11,
@@ -6045,7 +6927,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 12,
@@ -6059,7 +6943,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 13,
@@ -6073,7 +6959,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 6,
@@ -6087,7 +6975,9 @@
           "second": {"func": "_", "x1": null, "x2": null}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 445,
@@ -6101,7 +6991,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 446,
@@ -6115,7 +7007,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 447,
@@ -6129,7 +7023,9 @@
           "second": {"func": "decay", "x1": 33, "x2": 45}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": false,
+        "usableInDungeons": null
       },
       {
         "id": 448,
@@ -6143,7 +7039,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 449,
@@ -6157,7 +7055,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -6189,7 +7089,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 451,
@@ -6215,7 +7117,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 452,
@@ -6229,7 +7133,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 453,
@@ -6255,7 +7161,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 454,
@@ -6269,7 +7177,9 @@
           "second": {"func": "bigBase", "x1": 35, "x2": 1}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 455,
@@ -6283,7 +7193,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 456,
@@ -6297,7 +7209,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 457,
@@ -6311,7 +7225,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 458,
@@ -6325,7 +7241,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 459,
@@ -6339,7 +7257,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 460,
@@ -6365,7 +7285,9 @@
           "afkType": "buff",
           "afkActivity": 3
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 461,
@@ -6379,7 +7301,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 462,
@@ -6393,7 +7317,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 464,
@@ -6407,7 +7333,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 463,
@@ -6421,7 +7349,9 @@
           "second": {"func": "decay", "x1": 5.7, "x2": 50}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -6453,7 +7383,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 466,
@@ -6479,7 +7411,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 467,
@@ -6505,7 +7439,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 468,
@@ -6531,7 +7467,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 469,
@@ -6557,7 +7495,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 470,
@@ -6571,7 +7511,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 486,
@@ -6585,7 +7527,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 472,
@@ -6599,7 +7543,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 488,
@@ -6613,7 +7559,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 474,
@@ -6627,7 +7575,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 475,
@@ -6653,7 +7603,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 476,
@@ -6667,7 +7619,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 477,
@@ -6681,7 +7635,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 478,
@@ -6695,7 +7651,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 494,
@@ -6709,7 +7667,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -6741,7 +7701,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 481,
@@ -6767,7 +7729,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 482,
@@ -6793,7 +7757,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 483,
@@ -6807,7 +7773,9 @@
           "second": {"func": "intervalAdd", "x1": 2, "x2": 200}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 484,
@@ -6821,7 +7789,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 485,
@@ -6835,7 +7805,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 486,
@@ -6849,7 +7821,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 487,
@@ -6863,7 +7837,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 488,
@@ -6877,7 +7853,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 489,
@@ -6891,7 +7869,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 490,
@@ -6917,7 +7897,9 @@
           "afkType": "buff",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 491,
@@ -6931,7 +7913,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 492,
@@ -6945,7 +7929,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0.02}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 493,
@@ -6959,7 +7945,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 494,
@@ -6973,7 +7961,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -7005,7 +7995,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 496,
@@ -7031,7 +8023,9 @@
           "afkType": "line",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 497,
@@ -7057,7 +8051,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": "Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce."
+        "enhancement": "Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce.",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 498,
@@ -7083,7 +8079,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 499,
@@ -7097,7 +8095,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 500,
@@ -7111,7 +8111,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 531,
@@ -7125,7 +8127,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 532,
@@ -7139,7 +8143,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 533,
@@ -7153,7 +8159,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 144,
@@ -7167,7 +8175,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 505,
@@ -7181,7 +8191,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 506,
@@ -7195,7 +8207,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 507,
@@ -7209,7 +8223,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 508,
@@ -7223,7 +8239,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 539,
@@ -7237,7 +8255,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -7250,105 +8270,135 @@
         "name": "C",
         "detail": {"id": 510, "name": "C", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 511,
         "name": "",
         "detail": {"id": 511, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 512,
         "name": "",
         "detail": {"id": 512, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 513,
         "name": "",
         "detail": {"id": 513, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 514,
         "name": "",
         "detail": {"id": 514, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 515,
         "name": "",
         "detail": {"id": 515, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 516,
         "name": "",
         "detail": {"id": 516, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 517,
         "name": "",
         "detail": {"id": 517, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 518,
         "name": "",
         "detail": {"id": 518, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 519,
         "name": "",
         "detail": {"id": 519, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 520,
         "name": "",
         "detail": {"id": 520, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 521,
         "name": "",
         "detail": {"id": 521, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 522,
         "name": "",
         "detail": {"id": 522, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 523,
         "name": "",
         "detail": {"id": 523, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 524,
         "name": "",
         "detail": {"id": 524, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -7380,7 +8430,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 526,
@@ -7406,7 +8458,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 527,
@@ -7432,7 +8486,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": true
       },
       {
         "id": 528,
@@ -7446,7 +8502,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 529,
@@ -7472,7 +8530,9 @@
           "afkType": "auto",
           "afkActivity": 0
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 530,
@@ -7486,7 +8546,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 531,
@@ -7500,7 +8562,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 532,
@@ -7514,7 +8578,9 @@
           "second": {"func": "intervalAdd", "x1": 1, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 533,
@@ -7528,7 +8594,9 @@
           "second": {"func": "add", "x1": 1, "x2": 0}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 144,
@@ -7542,7 +8610,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 535,
@@ -7556,7 +8626,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 536,
@@ -7570,7 +8642,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": "Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left."
+        "enhancement": "Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left.",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 537,
@@ -7584,7 +8658,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 538,
@@ -7598,7 +8674,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 539,
@@ -7612,7 +8690,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -7625,105 +8705,135 @@
         "name": "A",
         "detail": {"id": 540, "name": "A", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 541,
         "name": "",
         "detail": {"id": 541, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 542,
         "name": "",
         "detail": {"id": 542, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 543,
         "name": "",
         "detail": {"id": 543, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 544,
         "name": "",
         "detail": {"id": 544, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 545,
         "name": "",
         "detail": {"id": 545, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 546,
         "name": "",
         "detail": {"id": 546, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 547,
         "name": "",
         "detail": {"id": 547, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 548,
         "name": "",
         "detail": {"id": 548, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 549,
         "name": "",
         "detail": {"id": 549, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 550,
         "name": "",
         "detail": {"id": 550, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 551,
         "name": "",
         "detail": {"id": 551, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 552,
         "name": "",
         "detail": {"id": 552, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 553,
         "name": "",
         "detail": {"id": 553, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 554,
         "name": "",
         "detail": {"id": 554, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -7736,105 +8846,135 @@
         "name": "",
         "detail": {"id": 555, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 556,
         "name": "",
         "detail": {"id": 556, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 557,
         "name": "",
         "detail": {"id": 557, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 558,
         "name": "",
         "detail": {"id": 558, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 559,
         "name": "",
         "detail": {"id": 559, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 560,
         "name": "",
         "detail": {"id": 560, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 561,
         "name": "",
         "detail": {"id": 561, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 562,
         "name": "",
         "detail": {"id": 562, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 563,
         "name": "",
         "detail": {"id": 563, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 564,
         "name": "",
         "detail": {"id": 564, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 565,
         "name": "",
         "detail": {"id": 565, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 566,
         "name": "",
         "detail": {"id": 566, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 567,
         "name": "",
         "detail": {"id": 567, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 568,
         "name": "",
         "detail": {"id": 568, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 569,
         "name": "",
         "detail": {"id": 569, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -7847,105 +8987,135 @@
         "name": "",
         "detail": {"id": 570, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 571,
         "name": "",
         "detail": {"id": 571, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 572,
         "name": "",
         "detail": {"id": 572, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 573,
         "name": "",
         "detail": {"id": 573, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 574,
         "name": "",
         "detail": {"id": 574, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 575,
         "name": "",
         "detail": {"id": 575, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 576,
         "name": "",
         "detail": {"id": 576, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 577,
         "name": "",
         "detail": {"id": 577, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 578,
         "name": "",
         "detail": {"id": 578, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 579,
         "name": "",
         "detail": {"id": 579, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 580,
         "name": "",
         "detail": {"id": 580, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 581,
         "name": "",
         "detail": {"id": 581, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 582,
         "name": "",
         "detail": {"id": 582, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 583,
         "name": "",
         "detail": {"id": 583, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 584,
         "name": "",
         "detail": {"id": 584, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -7977,7 +9147,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 586,
@@ -8003,7 +9175,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 587,
@@ -8017,7 +9191,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 588,
@@ -8043,7 +9219,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 589,
@@ -8057,7 +9235,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 590,
@@ -8071,7 +9251,9 @@
           "second": {"func": "decay", "x1": 3, "x2": 300}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 591,
@@ -8085,7 +9267,9 @@
           "second": {"func": "decay", "x1": 10, "x2": 250}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 592,
@@ -8099,7 +9283,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 593,
@@ -8113,7 +9299,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 594,
@@ -8127,7 +9315,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 595,
@@ -8141,7 +9331,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 596,
@@ -8155,7 +9347,9 @@
           "second": {"func": "decay", "x1": 100, "x2": 150}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 597,
@@ -8169,7 +9363,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 598,
@@ -8183,7 +9379,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 599,
@@ -8197,7 +9395,9 @@
           "second": {"func": "intervalAdd", "x1": 0, "x2": 50}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -8210,105 +9410,135 @@
         "name": "",
         "detail": {"id": 600, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 601,
         "name": "",
         "detail": {"id": 601, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 602,
         "name": "",
         "detail": {"id": 602, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 603,
         "name": "",
         "detail": {"id": 603, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 604,
         "name": "",
         "detail": {"id": 604, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 605,
         "name": "",
         "detail": {"id": 605, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 606,
         "name": "",
         "detail": {"id": 606, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 607,
         "name": "",
         "detail": {"id": 607, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 608,
         "name": "",
         "detail": {"id": 608, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 609,
         "name": "",
         "detail": {"id": 609, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 610,
         "name": "",
         "detail": {"id": 610, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 611,
         "name": "",
         "detail": {"id": 611, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 612,
         "name": "",
         "detail": {"id": 612, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 613,
         "name": "",
         "detail": {"id": 613, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 614,
         "name": "",
         "detail": {"id": 614, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -8328,7 +9558,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 658,
@@ -8342,7 +9574,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 617,
@@ -8356,7 +9590,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 618,
@@ -8370,7 +9606,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 619,
@@ -8384,7 +9622,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 620,
@@ -8398,7 +9638,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 621,
@@ -8412,7 +9654,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 622,
@@ -8426,7 +9670,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 623,
@@ -8452,7 +9698,9 @@
           "afkType": "buff",
           "afkActivity": -1
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 624,
@@ -8466,7 +9714,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 616,
@@ -8480,7 +9730,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 626,
@@ -8506,7 +9758,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 627,
@@ -8520,7 +9774,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -8540,7 +9796,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 631,
@@ -8554,7 +9812,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 630,
@@ -8568,7 +9828,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 629,
@@ -8582,7 +9844,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 628,
@@ -8596,7 +9860,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 633,
@@ -8610,7 +9876,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 634,
@@ -8636,7 +9904,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 635,
@@ -8662,7 +9932,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 636,
@@ -8676,7 +9948,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 637,
@@ -8690,7 +9964,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 638,
@@ -8704,7 +9980,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 639,
@@ -8730,7 +10008,9 @@
           "afkType": "buff",
           "afkActivity": -2
         },
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": false
       },
       {
         "id": 640,
@@ -8744,7 +10024,9 @@
           "second": {"func": "bigBase", "x1": 200, "x2": 2}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -8764,7 +10046,9 @@
           "second": {"func": "decay", "x1": 30, "x2": 100}
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 642,
@@ -8778,7 +10062,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 643,
@@ -8792,7 +10078,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 644,
@@ -8806,7 +10094,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 645,
@@ -8820,7 +10110,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 646,
@@ -8834,7 +10126,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 647,
@@ -8848,7 +10142,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 625,
@@ -8862,7 +10158,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 649,
@@ -8876,7 +10174,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 650,
@@ -8890,7 +10190,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 651,
@@ -8904,7 +10206,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 652,
@@ -8918,7 +10222,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 653,
@@ -8932,7 +10238,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -8952,7 +10260,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 655,
@@ -8966,7 +10276,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 656,
@@ -8980,7 +10292,9 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 615,
@@ -8994,70 +10308,90 @@
           "second": null
         },
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 648,
         "name": "",
         "detail": {"id": 648, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 659,
         "name": "",
         "detail": {"id": 659, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 660,
         "name": "",
         "detail": {"id": 660, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 661,
         "name": "",
         "detail": {"id": 661, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 662,
         "name": "",
         "detail": {"id": 662, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 663,
         "name": "",
         "detail": {"id": 663, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 664,
         "name": "",
         "detail": {"id": 664, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 665,
         "name": "",
         "detail": {"id": 665, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 666,
         "name": "",
         "detail": {"id": 666, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   },
@@ -9070,91 +10404,117 @@
         "name": "Special53",
         "detail": {"id": 667, "name": "Special53", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 668,
         "name": "",
         "detail": {"id": 668, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 669,
         "name": "",
         "detail": {"id": 669, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 670,
         "name": "",
         "detail": {"id": 670, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 671,
         "name": "",
         "detail": {"id": 671, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 672,
         "name": "",
         "detail": {"id": 672, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 673,
         "name": "",
         "detail": {"id": 673, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 674,
         "name": "",
         "detail": {"id": 674, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 675,
         "name": "",
         "detail": {"id": 675, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 676,
         "name": "",
         "detail": {"id": 676, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 677,
         "name": "",
         "detail": {"id": 677, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 678,
         "name": "",
         "detail": {"id": 678, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       },
       {
         "id": 679,
         "name": "",
         "detail": {"id": 679, "name": "", "description": "", "bonus": "", "first": null, "second": null},
         "active": null,
-        "enhancement": ""
+        "enhancement": "",
+        "libraryBook": true,
+        "usableInDungeons": null
       }
     ]
   }

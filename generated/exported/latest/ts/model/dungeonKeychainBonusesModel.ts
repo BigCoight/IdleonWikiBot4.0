@@ -3,5 +3,6 @@ import { DungeonKeychainBonusModel } from './dungeonKeychainBonusModel';
 export interface DungeonKeychainBonusesModel {
     name: string,
     bonuses?: DungeonKeychainBonusModel[],
-    displayName?: string
+    displayName?: string,
+    tier?: number
 }

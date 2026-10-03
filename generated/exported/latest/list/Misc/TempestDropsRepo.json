@@ -1,0 +1,52 @@
+[
+  {
+    "dustTypes": {
+      "listed": {
+        "0": [-1, 2700, 72000, 145000],
+        "1": [310, 770, 1500, 29000],
+        "2": [-1, 865, 98500, 400000],
+        "3": [-1, 12500, 50000, 89000]
+      },
+      "ranges": [
+        {"start": 5000, "per": 35, "modulo": 4, "most": 3},
+        {"start": 1000, "per": 35, "modulo": 3, "most": 2},
+        {"start": 350, "per": 35, "modulo": 2, "most": 1}
+      ],
+      "otherwise": 0
+    },
+    "dustQuantities": [
+      {"type_from": 3, "after": 4999, "divide": 3, "power": 0.9},
+      {"type_from": 2, "after": 999, "divide": 3, "power": 0.9},
+      {"type_from": 1, "after": 349, "divide": 2, "power": 0.9},
+      {"type_from": 0, "after": 0, "divide": 2, "power": 0.9}
+    ],
+    "weapons": {
+      "below": 5,
+      "per": 3,
+      "modulo": 16,
+      "listed": {
+        "4": [670, 2500, 130000],
+        "3": [1850, 7000, 19000, 160000]
+      }
+    },
+    "rings": {
+      "below": 9,
+      "per": 2,
+      "modulo": 42,
+      "listed": {
+        "3": [460, 1260, 2300, 8500, 80000]
+      }
+    },
+    "weaknessPer": 17,
+    "weaknessModulo": 4,
+    "weaponChance": 0.000625,
+    "ringChance": 0.0005,
+    "stoneChance": 0.0025,
+    "novadustChance": 0.0001,
+    "medallionBase": 5000,
+    "medallionPer": 50,
+    "medallionPower": 3,
+    "accuracyLowDivide": 2,
+    "accuracyHighTimes": 1.5
+  }
+]

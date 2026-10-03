@@ -10,7 +10,8 @@
     "levelText": "B C E F H BCEFH",
     "reward": "TaskSa1",
     "bonusPerLevel": 0,
-    "shop": 0
+    "shop": 0,
+    "monsters": null
   },
   {
     "description1": "All Blunder Hills Monsters respawn +{%",
@@ -23,7 +24,24 @@
     "levelText": "Blank420q",
     "reward": "TaskSa2",
     "bonusPerLevel": 2,
-    "shop": 0
+    "shop": 0,
+    "monsters": [
+      "mushG",
+      "frogG",
+      "beanG",
+      "poopSmall",
+      "ratB",
+      "slimeG",
+      "snakeG",
+      "carrotO",
+      "branch",
+      "acorn",
+      "goblinG",
+      "plank",
+      "frogBIG",
+      "mushR",
+      "mushW"
+    ]
   },
   {
     "description1": "+{% EXP Gain for the lowest leveled",
@@ -36,7 +54,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSb5",
     "bonusPerLevel": 4,
-    "shop": 0
+    "shop": 0,
+    "monsters": null
   },
   {
     "description1": "Sets the Max Lv. to { For the 'Goblet",
@@ -49,7 +68,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSbb1",
     "bonusPerLevel": 5,
-    "shop": 0
+    "shop": 0,
+    "monsters": null
   },
   {
     "description1": "Bosses can now drop Boss Keys. 4%",
@@ -62,7 +82,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSb4",
     "bonusPerLevel": 7,
-    "shop": 0
+    "shop": 0,
+    "monsters": null
   },
   {
     "description1": "Unlocks recipe to craft Amarok }.",
@@ -75,7 +96,8 @@
     "levelText": "Shoes Pants Torso Helmet Pendant SoldOut",
     "reward": "SmithingRecipes1",
     "bonusPerLevel": 0,
-    "shop": 0
+    "shop": 0,
+    "monsters": null
   },
   {
     "description1": "+{% higher chance for Minibosses in",
@@ -88,7 +110,8 @@
     "levelText": "Blank420q",
     "reward": "TalentBook1",
     "bonusPerLevel": 30,
-    "shop": 0
+    "shop": 0,
+    "monsters": null
   },
   {
     "description1": "IDK YET",
@@ -101,7 +124,8 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 0,
-    "shop": 0
+    "shop": 0,
+    "monsters": null
   },
   {
     "description1": "Monsters now drop Obols. +5% drop",
@@ -114,7 +138,8 @@
     "levelText": "A B C E F H",
     "reward": "TaskSb3",
     "bonusPerLevel": 5,
-    "shop": 1
+    "shop": 1,
+    "monsters": null
   },
   {
     "description1": "All Yum-Yum Desert Mobs respawn +{%",
@@ -127,7 +152,21 @@
     "levelText": "Blank420q",
     "reward": "TaskSb2",
     "bonusPerLevel": 2,
-    "shop": 1
+    "shop": 1,
+    "monsters": [
+      "jarSand",
+      "mimicA",
+      "crabcake",
+      "shovelR",
+      "coconut",
+      "sandcastle",
+      "pincermin",
+      "potato",
+      "steak",
+      "moonman",
+      "sandgiant",
+      "snailZ"
+    ]
   },
   {
     "description1": "+2% AFK Gains for your first {",
@@ -140,7 +179,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSa3",
     "bonusPerLevel": 1,
-    "shop": 1
+    "shop": 1,
+    "monsters": null
   },
   {
     "description1": "Boosts Max Lv. to { for 'Convert Better",
@@ -153,7 +193,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSb1",
     "bonusPerLevel": 5,
-    "shop": 1
+    "shop": 1,
+    "monsters": null
   },
   {
     "description1": "World bosses can now drop gems. +7%",
@@ -166,7 +207,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSa4",
     "bonusPerLevel": 7,
-    "shop": 1
+    "shop": 1,
+    "monsters": null
   },
   {
     "description1": "Unlocks recipe to craft Efaunt }.",
@@ -179,7 +221,8 @@
     "levelText": "Shoes Pants Torso Helmet Ring SoldOut",
     "reward": "SmithingRecipes2",
     "bonusPerLevel": 0,
-    "shop": 1
+    "shop": 1,
+    "monsters": null
   },
   {
     "description1": "+{% higher chance for Minibosses in",
@@ -192,7 +235,8 @@
     "levelText": "Blank420q",
     "reward": "TalentBook1",
     "bonusPerLevel": 30,
-    "shop": 1
+    "shop": 1,
+    "monsters": null
   },
   {
     "description1": "+{% arcade ball gain rate, so you",
@@ -205,7 +249,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSbb2",
     "bonusPerLevel": 5,
-    "shop": 1
+    "shop": 1,
+    "monsters": null
   },
   {
     "description1": "1st, 3rd purchase give +1 Build Slot,",
@@ -218,7 +263,8 @@
     "levelText": "A B C E F H",
     "reward": "TaskSc1",
     "bonusPerLevel": 5,
-    "shop": 2
+    "shop": 2,
+    "monsters": null
   },
   {
     "description1": "All Frostbite Tundra Mobs respawn +{%",
@@ -231,7 +277,23 @@
     "levelText": "Blank420q",
     "reward": "TaskSc2",
     "bonusPerLevel": 2,
-    "shop": 2
+    "shop": 2,
+    "monsters": [
+      "sheep",
+      "flake",
+      "stache",
+      "ram",
+      "bloque",
+      "mamoth",
+      "snowball",
+      "penguin",
+      "thermostat",
+      "glass",
+      "snakeB",
+      "speaker",
+      "eye",
+      "skele2"
+    ]
   },
   {
     "description1": "+{ Max possible Lv of Talent books",
@@ -244,7 +306,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSc3",
     "bonusPerLevel": 2,
-    "shop": 2
+    "shop": 2,
+    "monsters": null
   },
   {
     "description1": "Boosts Max Lv. to { for 'Telekinetic",
@@ -257,7 +320,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSc5",
     "bonusPerLevel": 5,
-    "shop": 2
+    "shop": 2,
+    "monsters": null
   },
   {
     "description1": "+0.5% Printer Sample Size per purchase.",
@@ -270,7 +334,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSc4",
     "bonusPerLevel": 0.5,
-    "shop": 2
+    "shop": 2,
+    "monsters": null
   },
   {
     "description1": "Unlocks recipe to craft Chizoar }.",
@@ -283,7 +348,8 @@
     "levelText": "Shoes Pants Torso Helmet Pendant SoldOut",
     "reward": "SmithingRecipes3",
     "bonusPerLevel": 0,
-    "shop": 2
+    "shop": 2,
+    "monsters": null
   },
   {
     "description1": "Refinery Salt Costs don't scale beyond",
@@ -296,7 +362,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSc6",
     "bonusPerLevel": 1,
-    "shop": 2
+    "shop": 2,
+    "monsters": null
   },
   {
     "description1": "+{% higher chance for Minibosses in",
@@ -309,7 +376,8 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 0,
-    "shop": 2
+    "shop": 2,
+    "monsters": null
   },
   {
     "description1": "The first +{ kills each day are",
@@ -322,7 +390,8 @@
     "levelText": "A B C E F H",
     "reward": "TaskSbd2",
     "bonusPerLevel": 1,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "All Hyperion Nebula Mobs respawn +{%",
@@ -335,7 +404,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSbd1",
     "bonusPerLevel": 2,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "+{ egg capacity in the Nest. Those Mobs",
@@ -348,7 +418,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSbd4",
     "bonusPerLevel": 1,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "Boosts Max Lv. to { for 'Spice Spillage'",
@@ -361,7 +432,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSbd5",
     "bonusPerLevel": 20,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "+{ connection range in the Lab, so",
@@ -374,7 +446,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSbd3",
     "bonusPerLevel": 1,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "Unlocks recipe to craft Troll }.",
@@ -387,7 +460,8 @@
     "levelText": "Shoes Pants Torso Helmet SoldOut",
     "reward": "SmithingRecipes4",
     "bonusPerLevel": 0,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "+{ Bubbles upgraded by 'No Bubble Left",
@@ -400,7 +474,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSbd6",
     "bonusPerLevel": 1,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "IDK YET",
@@ -413,7 +488,8 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 0,
-    "shop": 3
+    "shop": 3,
+    "monsters": null
   },
   {
     "description1": "+{ Talent Pts for Tab 4, so you can",
@@ -426,7 +502,8 @@
     "levelText": "Blank420q",
     "reward": "TalentPoint4",
     "bonusPerLevel": 3,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "All Smolderin Plateau Mobs respawn +{%",
@@ -439,7 +516,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSe1",
     "bonusPerLevel": 2,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "+{ Loot Pile Capacity. More sailing",
@@ -452,7 +530,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSe2",
     "bonusPerLevel": 1,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "Boosts Max Lv. to { for 'Stat Overload'",
@@ -465,7 +544,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSe4",
     "bonusPerLevel": 30,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "+{% EXP for Sailing, Divinity, and",
@@ -478,7 +558,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSe3",
     "bonusPerLevel": 5,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "Unlocks recipe to craft Kattle }.",
@@ -491,7 +572,8 @@
     "levelText": "Shoes Pants Torso Helmet Spear Bow Wand Gloves Scarf SoldOut",
     "reward": "SmithingRecipes5",
     "bonusPerLevel": 0,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "+{% reduction in Atom Upgrade Costs,",
@@ -504,7 +586,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSe5",
     "bonusPerLevel": 5,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "IDK YET",
@@ -517,7 +600,8 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 0,
-    "shop": 4
+    "shop": 4,
+    "monsters": null
   },
   {
     "description1": "+{ Talent Pts for the 5th tab, which",
@@ -530,7 +614,8 @@
     "levelText": "Blank420q",
     "reward": "TalentPoint5",
     "bonusPerLevel": 5,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "All Spirited Valley Mobs respawn +{%",
@@ -543,7 +628,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSz1",
     "bonusPerLevel": 1,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "+{% Farming EXP and OG chance, and the",
@@ -556,7 +642,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSz2",
     "bonusPerLevel": 2,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "+{% Jade Gain, permanently.",
@@ -569,7 +656,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSz3",
     "bonusPerLevel": 3,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "+{% Larger bonuses to all your",
@@ -582,7 +670,8 @@
     "levelText": "Blank420q",
     "reward": "TaskSz4",
     "bonusPerLevel": 1,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "Unlocks recipe to craft Emperor }.",
@@ -595,7 +684,8 @@
     "levelText": "Shoes Pants Torso Helmet SoldOut",
     "reward": "SmithingRecipes6",
     "bonusPerLevel": 0,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "IDK YET",
@@ -608,7 +698,8 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 5,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "IDK YET",
@@ -621,7 +712,8 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 0,
-    "shop": 5
+    "shop": 5,
+    "monsters": null
   },
   {
     "description1": "+{% Spelunking POW, but like, it's a",
@@ -634,7 +726,8 @@
     "levelText": "Blank420q",
     "reward": "Tasksy1",
     "bonusPerLevel": 15,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   },
   {
     "description1": "All Shimmerfin Deep Mobs respawn +{%",
@@ -647,7 +740,8 @@
     "levelText": "Blank420q",
     "reward": "Tasksy2",
     "bonusPerLevel": 1,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   },
   {
     "description1": "+{ max Stamina for all characters",
@@ -660,7 +754,8 @@
     "levelText": "Blank420q",
     "reward": "Tasksy3",
     "bonusPerLevel": 20,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   },
   {
     "description1": "+{ Research PTS.",
@@ -673,7 +768,8 @@
     "levelText": "Blank420q",
     "reward": "Tasksy4",
     "bonusPerLevel": 1,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   },
   {
     "description1": "+{% Minehead Currency Gain!",
@@ -686,7 +782,8 @@
     "levelText": "Blank420q",
     "reward": "Tasksy5",
     "bonusPerLevel": 10,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   },
   {
     "description1": "Unlocks recipe to craft Nautilus }.",
@@ -699,7 +796,8 @@
     "levelText": "Shoes Pants Torso Helmet SoldOut",
     "reward": "SmithingRecipes7",
     "bonusPerLevel": 0,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   },
   {
     "description1": "IDK YET",
@@ -712,7 +810,8 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 5,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   },
   {
     "description1": "IDK YET",
@@ -725,6 +824,7 @@
     "levelText": "Blank420q",
     "reward": "Blank",
     "bonusPerLevel": 0,
-    "shop": 6
+    "shop": 6,
+    "monsters": null
   }
 ]

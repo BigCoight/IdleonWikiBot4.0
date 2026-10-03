@@ -264,7 +264,7 @@ export const initSailingIslandRepo = () => {
             "dockY": 435
         }),
         new SailingIslandBase(16, <SailingIslandModel>{
-            "name": "Island 16",
+            "name": "The Maw",
             "distance": 200000000000,
             "relic1": 0,
             "relic2": -1,

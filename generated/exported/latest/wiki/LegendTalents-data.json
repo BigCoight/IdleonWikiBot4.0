@@ -1,0 +1,329 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "talents": [
+  {
+   "index": 39,
+   "position": 0,
+   "name": "Super Talent Points",
+   "maxLevel": 1,
+   "perLevel": 1.0,
+   "text": "You get +1 Super Talent Point at Class LV 500, LV 600, LV 700 and so on. Spend these on Talents to give them +$ LV!"
+  },
+  {
+   "index": 7,
+   "position": 1,
+   "name": "Super Duper Talents",
+   "maxLevel": 5,
+   "perLevel": 10.0,
+   "text": "Super Talent PTS give +{ more LVs to talents than they normally do"
+  },
+  {
+   "index": 38,
+   "position": 2,
+   "name": "Shrine World Order Bill",
+   "maxLevel": 1,
+   "perLevel": 1.0,
+   "text": "Introduces a bill to congress that will make Shrines gain EXP from AFK gains no matter what world you're in!"
+  },
+  {
+   "index": 14,
+   "position": 3,
+   "name": "Recycled Particle Upgrades",
+   "maxLevel": 1,
+   "perLevel": 100.0,
+   "text": "{% of Unspent 'Alternate Particle Upgrades' each day are spent equally across the 1st bubbles of each colour, for free!"
+  },
+  {
+   "index": 35,
+   "position": 4,
+   "name": "Obsolete No More",
+   "maxLevel": 1,
+   "perLevel": 1.0,
+   "text": "The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget"
+  },
+  {
+   "index": 2,
+   "position": 5,
+   "name": "Double Aint Enough",
+   "maxLevel": 3,
+   "perLevel": 100.0,
+   "text": "''2x Statue and Gold Food drops'' now drop in bundles of $x instead!"
+  },
+  {
+   "index": 13,
+   "position": 6,
+   "name": "Blue Ribbon Certification",
+   "maxLevel": 4,
+   "perLevel": 1.0,
+   "text": "Get +{ more Ribbons every day for your Ribbon Shelf in Cooking"
+  },
+  {
+   "index": 3,
+   "position": 7,
+   "name": "Extended Database",
+   "maxLevel": 3,
+   "perLevel": 10.0,
+   "text": "+{ Max LV for 5th column of Farming Land Rank Database"
+  },
+  {
+   "index": 18,
+   "position": 8,
+   "name": "Cog Lover",
+   "maxLevel": 2,
+   "perLevel": 2.0,
+   "text": "You can claim +{ more Jeweled Cogs every day, if you have them unlocked..."
+  },
+  {
+   "index": 5,
+   "position": 9,
+   "name": "Kruk be Bubblin'",
+   "maxLevel": 5,
+   "perLevel": 10.0,
+   "text": "Kattlekruk gives +{ more Bubble LVs per day for each of his bubbles"
+  },
+  {
+   "index": 4,
+   "position": 10,
+   "name": "Familiar Firesale",
+   "maxLevel": 2,
+   "perLevel": 40.0,
+   "text": "Whenever you buy a Summoning Familiar, there's a {% chance for the cost to not go up at all... almost like it's free!)"
+  },
+  {
+   "index": 9,
+   "position": 11,
+   "name": "Superb Gallerium",
+   "maxLevel": 2,
+   "perLevel": 2.0,
+   "text": "The first { normal showcase slots in your Gallery are 1 grade higher (i.e. they become Featured, and give 150% bonuses)"
+  },
+  {
+   "index": 23,
+   "position": 12,
+   "name": "Daily Shopping Spree",
+   "maxLevel": 3,
+   "perLevel": 8.0,
+   "text": "The first { upgrades you buy each day for Masterclasses are 80% cheaper"
+  },
+  {
+   "index": 33,
+   "position": 13,
+   "name": "Inevitable Builder",
+   "maxLevel": 2,
+   "perLevel": 75.0,
+   "text": "Gives 1 additional Trimmed Construction Slot, and makes them }x faster for a total bonus speed of $x!"
+  },
+  {
+   "index": 37,
+   "position": 14,
+   "name": "6 O'Clock Crystals",
+   "maxLevel": 1,
+   "perLevel": 300.0,
+   "text": "}x more Guaranteed Crystal Mobs every day. You currently get $ daily guaranteed."
+  },
+  {
+   "index": 1,
+   "position": 15,
+   "name": "Greatest Drop Party Ever",
+   "maxLevel": 4,
+   "perLevel": 500.0,
+   "text": "+{% Drop Rate for all players! @ This bonus is additive, not a multiplier."
+  },
+  {
+   "index": 16,
+   "position": 16,
+   "name": "Thanatos's Teachings",
+   "maxLevel": 2,
+   "perLevel": 200.0,
+   "text": "+{% extra kills, for opening portals and Deathnote. @ This bonus is additive, not a multiplier."
+  },
+  {
+   "index": 25,
+   "position": 17,
+   "name": "Midusian Appetite",
+   "maxLevel": 3,
+   "perLevel": 500.0,
+   "text": "+{% total Golden Food bonus. @ This bonus is additive, not a multiplier."
+  },
+  {
+   "index": 36,
+   "position": 18,
+   "name": "Wowa Woowa",
+   "maxLevel": 5,
+   "perLevel": 3.0,
+   "text": "The bonus from Prisma Bubbles and Exalted Stamps is +{% higher"
+  },
+  {
+   "index": 0,
+   "position": 19,
+   "name": "Coral Restoration",
+   "maxLevel": 2,
+   "perLevel": 30.0,
+   "text": "+{% more Daily Coral gained each and every day!"
+  },
+  {
+   "index": 20,
+   "position": 20,
+   "name": "Skillium Fancyson",
+   "maxLevel": 4,
+   "perLevel": 75.0,
+   "text": "}x higher EXP gain for all skills, except Research and W7 Skill 3!"
+  },
+  {
+   "index": 31,
+   "position": 21,
+   "name": "Big Sig Fig",
+   "maxLevel": 3,
+   "perLevel": 150.0,
+   "text": "All your Sigils in Alchemy level up }x faster than normal"
+  },
+  {
+   "index": 19,
+   "position": 22,
+   "name": "More Soot More Salt",
+   "maxLevel": 2,
+   "perLevel": 75.0,
+   "text": "Refinery cycles are }x faster"
+  },
+  {
+   "index": 17,
+   "position": 23,
+   "name": "Yet Another Printer Multi",
+   "maxLevel": 2,
+   "perLevel": 5.0,
+   "text": "+{% printer output every day for 20 days, resets when taking a new sample!"
+  },
+  {
+   "index": 15,
+   "position": 24,
+   "name": "Reduced Jail Sentence",
+   "maxLevel": 2,
+   "perLevel": 150.0,
+   "text": "}x higher EXP gain for both Laboratory and Divinity"
+  },
+  {
+   "index": 32,
+   "position": 25,
+   "name": "Purebred Eggs",
+   "maxLevel": 1,
+   "perLevel": 900.0,
+   "text": "The chance for eggs in Breeding to rank up, which remember gives higher Mob Power, is }x higher than normal!"
+  },
+  {
+   "index": 11,
+   "position": 26,
+   "name": "Davey Jones Returns",
+   "maxLevel": 4,
+   "perLevel": 15.0,
+   "text": "}x bonus to all the same stats that 'Davey Jones Training' gives, check it in W5 Gemshop. Also, -{% Minimum Travel Time"
+  },
+  {
+   "index": 12,
+   "position": 27,
+   "name": "Opa Opal Style",
+   "maxLevel": 3,
+   "perLevel": 100.0,
+   "text": "Villagers at the Hole in World 5 gain }x more EXP"
+  },
+  {
+   "index": 27,
+   "position": 28,
+   "name": "Best Story Ever Told",
+   "maxLevel": 3,
+   "perLevel": 50.0,
+   "text": "}x higher Reward Multi for all Monument Stories in the W5 caverns. Also, reward multi's build up for an extra +{ hours!"
+  },
+  {
+   "index": 8,
+   "position": 29,
+   "name": "Buy One Get One Free",
+   "maxLevel": 2,
+   "perLevel": 100.0,
+   "text": "Get }x more LVs when buying Exotic Market upgrades"
+  },
+  {
+   "index": 6,
+   "position": 30,
+   "name": "The Charms got Rizz",
+   "maxLevel": 2,
+   "perLevel": 25.0,
+   "text": "All of your Gold Charms in Sneaking give }x higher bonuses"
+  },
+  {
+   "index": 34,
+   "position": 31,
+   "name": "Blessed Be Thy Luck",
+   "maxLevel": 2,
+   "perLevel": 100.0,
+   "text": "}x better luck when using Blessings in your Sneaking inventory"
+  },
+  {
+   "index": 30,
+   "position": 32,
+   "name": "Lightning Fast Naps",
+   "maxLevel": 2,
+   "perLevel": 25.0,
+   "text": "}x faster Stamina regeneration for Spelunking"
+  },
+  {
+   "index": 26,
+   "position": 33,
+   "name": "Furry Friends Forever",
+   "maxLevel": 2,
+   "perLevel": 200.0,
+   "text": "The 'rest-of-the-game' bonuses from your friends Orion and Poppy are all }x bigger"
+  },
+  {
+   "index": 21,
+   "position": 34,
+   "name": "Flopping a Full House",
+   "maxLevel": 5,
+   "perLevel": 15.0,
+   "text": "Actively equipped cards give }x higher bonuses, and this stacks with Lab chips!"
+  },
+  {
+   "index": 10,
+   "position": 35,
+   "name": "Picasso Gaming",
+   "maxLevel": 5,
+   "perLevel": 25.0,
+   "text": "All the bonuses from your Gaming Palette colours are }x higher"
+  },
+  {
+   "index": 28,
+   "position": 36,
+   "name": "+1 Slab",
+   "maxLevel": 2,
+   "perLevel": 15.0,
+   "text": "The Slab in World 5 gives }x bigger bonuses"
+  },
+  {
+   "index": 29,
+   "position": 37,
+   "name": "Whats in your Jar?",
+   "maxLevel": 2,
+   "perLevel": 20.0,
+   "text": "}x higher bonuses from all of your Jar Collectibles in Cavern 11"
+  },
+  {
+   "index": 22,
+   "position": 38,
+   "name": "Democracy FTW",
+   "maxLevel": 1,
+   "perLevel": 25.0,
+   "text": "The Bonus Ballot gives a +{% higher bonus for the winning bonus of the week"
+  },
+  {
+   "index": 24,
+   "position": 39,
+   "name": "May the Best Man Win",
+   "maxLevel": 1,
+   "perLevel": 20.0,
+   "text": "The Multi Meritocracy gives a +{% higher multiplier for the winning bonus of the week"
+  }
+ ]
+}

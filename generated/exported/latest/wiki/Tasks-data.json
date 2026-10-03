@@ -1,0 +1,7392 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
+  "worlds": 7,
+  "unlocks": 128
+ },
+ "worlds": [
+  {
+   "world": 0,
+   "tasks": [
+    {
+     "position": 0,
+     "name": "Faceless Deathmachine",
+     "text": "Defeat a total of { monsters. Thats { }, all thanks to you!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 2000.0,
+       "word": "broken homes",
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10000.0,
+       "word": "more widows",
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 20000.0,
+       "word": "sad children",
+       "points": 7,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 100000.0,
+       "word": "grieving families",
+       "points": 8,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 500000.0,
+       "word": "life insurance claims",
+       "points": 9,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 2000000.0,
+       "word": "extra gravestones",
+       "points": 10,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 6000000.0,
+       "word": "bitter memories",
+       "points": 11,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 12000000.0,
+       "word": "steps to extinction",
+       "points": 12,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 25000000.0,
+       "word": "lives cut short",
+       "points": 13,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 50000000.0,
+       "word": "loot rolls",
+       "points": 14,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "name": "Just One More Before Bed",
+     "text": "Level up { times. This is shared between all characters, as is every other task!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 30.0,
+       "word": null,
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 70.0,
+       "word": null,
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 150.0,
+       "word": null,
+       "points": 7,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 300.0,
+       "word": null,
+       "points": 8,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 600.0,
+       "word": null,
+       "points": 9,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1200.0,
+       "word": null,
+       "points": 10,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 11,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 8000.0,
+       "word": null,
+       "points": 12,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 15000.0,
+       "word": null,
+       "points": 13,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 14,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Super Explosive Gameplay",
+     "text": "Claim { hours of AFK gains.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": null,
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 70.0,
+       "word": null,
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 300.0,
+       "word": null,
+       "points": 7,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 8,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 9,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 8000.0,
+       "word": null,
+       "points": 10,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 20000.0,
+       "word": null,
+       "points": 11,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 60000.0,
+       "word": null,
+       "points": 12,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 140000.0,
+       "word": null,
+       "points": 13,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 250000.0,
+       "word": null,
+       "points": 14,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Nakedknuckle Boxing",
+     "text": "Defeat { }s with no weapon equipped. Must be done actively, ya knob!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 50.0,
+       "word": "Bored Bean",
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 50.0,
+       "word": "Slime",
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 100.0,
+       "word": "Carrotman",
+       "points": 7,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 150.0,
+       "word": "Gigafrog",
+       "points": 8,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 200.0,
+       "word": "Poop",
+       "points": 9,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 250.0,
+       "word": "Rat",
+       "points": 10,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 300.0,
+       "word": "Nutto",
+       "points": 11,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 5.0,
+       "word": "Amarok",
+       "points": 12,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 5.0,
+       "word": "Baba Yaga",
+       "points": 13,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 5.0,
+       "word": "Dr Defecaus",
+       "points": 14,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Pack Mule Crafter",
+     "text": "Craft { different Items. No using Storage Chest, leaving town, or dropping items!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 3.0,
+       "word": null,
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 8.0,
+       "word": null,
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 14.0,
+       "word": null,
+       "points": 7,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 24.0,
+       "word": null,
+       "points": 8,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 34.0,
+       "word": null,
+       "points": 9,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 45.0,
+       "word": null,
+       "points": 10,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 55.0,
+       "word": null,
+       "points": 11,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 70.0,
+       "word": null,
+       "points": 12,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 90.0,
+       "word": null,
+       "points": 13,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 110.0,
+       "word": null,
+       "points": 14,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Stamp Coolection",
+     "text": "Upgrade your stamps a total of { times. Dont let them piggies steal 'em back!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 15.0,
+       "word": null,
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 40.0,
+       "word": null,
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 150.0,
+       "word": null,
+       "points": 7,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 300.0,
+       "word": null,
+       "points": 8,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 500.0,
+       "word": null,
+       "points": 9,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 800.0,
+       "word": null,
+       "points": 10,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1250.0,
+       "word": null,
+       "points": 11,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1800.0,
+       "word": null,
+       "points": 12,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 3000.0,
+       "word": null,
+       "points": 13,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 14,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Such Rock Very Dog Wow",
+     "text": "}",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 1.0,
+       "word": "Defeat Amarock without pooping your pants IRL out of fear!",
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 5.0,
+       "word": "Defeat Amarock 5 times. That first one didn't count I wasn't looking!",
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 1.0,
+       "word": "Defeat Amarock with Boxing Gloves equipped from the start of the fight.",
+       "points": 7,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 1.0,
+       "word": "Defeat Amarok without taking ANY damage. Not a single hit, not even one!",
+       "points": 8,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 4.0,
+       "word": "Defeat Amarok on your 1st, 2nd, 3rd, and 4th player, in that order!",
+       "points": 9,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1.0,
+       "word": "Defeat Amarok on Chaotic mode.",
+       "points": 10,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1.0,
+       "word": "Defeat Amarok on Chaotic mode, without equipping a weapon or helmet!",
+       "points": 11,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 6.0,
+       "word": "Kill Amarok on Chaotic mode on 6 players. This must be done in order!",
+       "points": 12,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1.0,
+       "word": "Defeat Amarok on Nightmare. Heh, imagine having a nightmare about pixel art",
+       "points": 13,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1.0,
+       "word": "Defeat Amarok on Nightmare with no Talent Points Spent. Star Talents are fine.",
+       "points": 14,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Achievement Hunter",
+     "text": "Complete { Blunder Hills achievements, accessed with that button in the top left!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": "",
+       "points": 2,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 15.0,
+       "word": null,
+       "points": 3,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 20.0,
+       "word": null,
+       "points": 4,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 25.0,
+       "word": null,
+       "points": 5,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 30.0,
+       "word": null,
+       "points": 6,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 40.0,
+       "word": null,
+       "points": 7,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 50.0,
+       "word": null,
+       "points": 8,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 60.0,
+       "word": null,
+       "points": 9,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 70.0,
+       "word": null,
+       "points": 10,
+       "merits": 2
+      }
+     ]
+    }
+   ],
+   "dailies": [
+    {
+     "position": 8,
+     "name": "It's a me, Regularigi!",
+     "text": "Defeat { Poops. Try to resist your urge to jump on them though...",
+     "threshold": 69.0,
+     "points": 4
+    },
+    {
+     "position": 9,
+     "name": "Sayin' yo to your bro",
+     "text": "Say hi to Funguy. Like... literally say hi.",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 10,
+     "name": "Cant stop my Chop A",
+     "text": "Chop { oak logs. Minigames will probably make this easier!",
+     "threshold": 250.0,
+     "points": 2
+    },
+    {
+     "position": 11,
+     "name": "Cant stop my Chop B",
+     "text": "Chop { bleach logs. Minigames will probably make this easier!",
+     "threshold": 200.0,
+     "points": 2
+    },
+    {
+     "position": 12,
+     "name": "Cant stop my Chop C",
+     "text": "Chop { jungle logs. Minigames will probably make this easier!",
+     "threshold": 150.0,
+     "points": 3
+    },
+    {
+     "position": 13,
+     "name": "Cant stop my Chop D",
+     "text": "Chop { forest fibre logs. Minigames will probably make this easier!",
+     "threshold": 100.0,
+     "points": 3
+    },
+    {
+     "position": 14,
+     "name": "Cant stop my Chop E",
+     "text": "Chop { toilet logs. You can find this tree somewhere smelly!",
+     "threshold": 75.0,
+     "points": 4
+    },
+    {
+     "position": 15,
+     "name": "Cant stop my Chop F",
+     "text": "Chop { veiny logs. You can find this tree somewhere tree-y!",
+     "threshold": 50.0,
+     "points": 5
+    },
+    {
+     "position": 16,
+     "name": "... so I started swingin A",
+     "text": "Mine { copper ores.",
+     "threshold": 200.0,
+     "points": 2
+    },
+    {
+     "position": 17,
+     "name": "... so I started swingin B",
+     "text": "Mine { iron ores.",
+     "threshold": 125.0,
+     "points": 2
+    },
+    {
+     "position": 18,
+     "name": "... so I started swingin C",
+     "text": "Mine { gold ores.",
+     "threshold": 80.0,
+     "points": 3
+    },
+    {
+     "position": 19,
+     "name": "... so I started swingin D",
+     "text": "Mine { platinum ores.",
+     "threshold": 50.0,
+     "points": 4
+    },
+    {
+     "position": 20,
+     "name": "Escapin' the 'laws",
+     "text": "Save the Picnic Stowaway from having lunch with his Inlaws",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 21,
+     "name": "Spiketrap Strikeout",
+     "text": "Get a score of at least 3 in the Spiketrap Surprise minigame.",
+     "threshold": 3.0,
+     "points": 2
+    },
+    {
+     "position": 22,
+     "name": "Lol get rekt rocco doggo",
+     "text": "Say 'sit noob' over the destroyed rubble of a very big bad doggy",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 23,
+     "name": "Oh no, not mikey!",
+     "text": "Sell one of your boss keys to the tiki vendor in the Forest Villa town.",
+     "threshold": 1.0,
+     "points": 3
+    },
+    {
+     "position": 24,
+     "name": "Baboon Yoda",
+     "text": "Gaze upon Bolby Yoga... or is it Baba Yo Gabba Gabba? Just go see the House Boss",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 25,
+     "name": "Pranking the prankster",
+     "text": "Drop a green leaf on Stiltzcho.",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 26,
+     "name": "No Purchase Necessary",
+     "text": "Wear a Gem Shop hat. Or say in chat 'Gimme a free pass Lava or Ill rate 1 star'.",
+     "threshold": 1.0,
+     "points": 5
+    },
+    {
+     "position": 27,
+     "name": "Here Friend!",
+     "text": "Send a bonus to a friend! Easily done through the Friends Tab in the Codex!",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 28,
+     "name": "Best Friend Forever!",
+     "text": "Add someone to your friends list! Make sure to enable '2x tap' in the Options!",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 29,
+     "name": "Look son, a legend!",
+     "text": "Double tap on a player who is over Lv. 50! Make sure to enable '2x tap' in the Options!",
+     "threshold": 1.0,
+     "points": 3
+    },
+    {
+     "position": 30,
+     "name": "Statue Simp",
+     "text": "Deposit a statue because I told you to, you simp! lol... whats a simp btw?",
+     "threshold": 1.0,
+     "points": 2
+    },
+    {
+     "position": 31,
+     "name": "Forge Foreman Grillin",
+     "text": "Grill some raw iron into a sizzlin stack of 25 Iron Bars! Juicy!",
+     "threshold": 1.0,
+     "points": 3
+    },
+    {
+     "position": 32,
+     "name": "The sun burns my eyes!",
+     "text": "Craft 5 Farmer Brims.",
+     "threshold": 5.0,
+     "points": 3
+    },
+    {
+     "position": 33,
+     "name": "The grass ticles my feet!",
+     "text": "Craft 1 Flip Flops.",
+     "threshold": 1.0,
+     "points": 3
+    },
+    {
+     "position": 34,
+     "name": "The thorns cut my ankle!",
+     "text": "Craft 3 Torn Jeans. Hopefully it isnt their right ankle being scraped...",
+     "threshold": 3.0,
+     "points": 3
+    },
+    {
+     "position": 35,
+     "name": "The wind chills my body!",
+     "text": "Craft 4 Orange Tee's, better make them Extra Large too.",
+     "threshold": 4.0,
+     "points": 3
+    }
+   ],
+   "shop": [
+    {
+     "position": 0,
+     "text": "Inventory Bag } is applied to everyone, but only if your 1st character has it.",
+     "fills": [
+      "B",
+      "C",
+      "E",
+      "F",
+      "H"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 1.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSa1",
+     "rewardName": null
+    },
+    {
+     "position": 1,
+     "text": "All Blunder Hills Monsters respawn +{% faster. This boosts AFK kills per hour!",
+     "fills": [],
+     "bonusPerPurchase": 2.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSa2",
+     "rewardName": null
+    },
+    {
+     "position": 2,
+     "text": "+{% EXP Gain for the lowest leveled character in your family.",
+     "fills": [],
+     "bonusPerPurchase": 4.0,
+     "cost": 1.0,
+     "maxPurchases": 12.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSb5",
+     "rewardName": null
+    },
+    {
+     "position": 3,
+     "text": "Sets the Max Lv. to { For the 'Goblet of Hemoglobin' Talent. Helps survivability!",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 2.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbb1",
+     "rewardName": null
+    },
+    {
+     "position": 4,
+     "text": "Bosses can now drop Boss Keys. 4% higher key drop chance per purchase!",
+     "fills": [],
+     "bonusPerPurchase": 7.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSb4",
+     "rewardName": null
+    },
+    {
+     "position": 5,
+     "text": "Unlocks recipe to craft Amarok }.",
+     "fills": [
+      "Shoes",
+      "Pants",
+      "Torso",
+      "Helmet",
+      "Pendant"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": "Such Rock Very Dog Wow",
+     "requiredTier": 2.0,
+     "reward": "SmithingRecipes1",
+     "rewardName": "Beginner Recipe"
+    },
+    {
+     "position": 6,
+     "text": "+{% higher chance for Minibosses in world 1 to drop new Star Talents.",
+     "fills": [],
+     "bonusPerPurchase": 30.0,
+     "cost": 3.0,
+     "maxPurchases": 6.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TalentBook1",
+     "rewardName": "Special Talent Book"
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "tasks": [
+    {
+     "position": 0,
+     "name": "Road to Max Damage",
+     "text": "Deal { damage in a single attack. Crit damage counts!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 600.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 2000.0,
+       "word": null,
+       "points": 12,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 6000.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 50000.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 20,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 200000.0,
+       "word": null,
+       "points": 22,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 400000.0,
+       "word": null,
+       "points": 24,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 750000.0,
+       "word": null,
+       "points": 26,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 999999.0,
+       "word": null,
+       "points": 28,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "name": "Investing in... bubbles?",
+     "text": "Reach a total level of { across all your Alchemy Bubbles. No, vials don't count.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 15.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 60.0,
+       "word": null,
+       "points": 12,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 130.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 300.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 650.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1200.0,
+       "word": null,
+       "points": 20,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 2700.0,
+       "word": null,
+       "points": 22,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 24,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 10000.0,
+       "word": null,
+       "points": 26,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 16000.0,
+       "word": null,
+       "points": 28,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Avast, Bankruptcy Ho!",
+     "text": "Buy a total of { Golden Dubloons. Ye can do this across multiple days, arrgh!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 20.0,
+       "word": null,
+       "points": 12,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 75.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 200.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 700.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 2200.0,
+       "word": null,
+       "points": 20,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 6000.0,
+       "word": null,
+       "points": 22,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 10000.0,
+       "word": null,
+       "points": 24,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 26,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 28,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Maximum Efficiency",
+     "text": "Have at least } Skill efficiency in { different skills across your account.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 2.0,
+       "word": "500",
+       "points": 11,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 2.0,
+       "word": "1500",
+       "points": 13,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 3.0,
+       "word": "3000",
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 3.0,
+       "word": "5000",
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 4.0,
+       "word": "10000",
+       "points": 19,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 4.0,
+       "word": "25000",
+       "points": 21,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 5.0,
+       "word": "50000",
+       "points": 23,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 5.0,
+       "word": "250000",
+       "points": 25,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 6.0,
+       "word": "1000000",
+       "points": 27,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 6.0,
+       "word": "5000000",
+       "points": 29,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "name": "No Time to Brews!",
+     "text": "Have the speed of your 4 Bubble Cauldrons add up to at least {/hr.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 30.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 100.0,
+       "word": null,
+       "points": 12,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 225.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 400.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 800.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1500.0,
+       "word": null,
+       "points": 20,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 6000.0,
+       "word": null,
+       "points": 22,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 12000.0,
+       "word": null,
+       "points": 24,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 50000.0,
+       "word": null,
+       "points": 26,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 150000.0,
+       "word": null,
+       "points": 28,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "name": "The Unstoppable USPS",
+     "text": "Complete a total of { Post Office Orders across all companies.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 25.0,
+       "word": null,
+       "points": 12,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 50.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 75.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 110.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 180.0,
+       "word": null,
+       "points": 20,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 275.0,
+       "word": null,
+       "points": 22,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 500.0,
+       "word": null,
+       "points": 24,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 750.0,
+       "word": null,
+       "points": 26,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1111.0,
+       "word": null,
+       "points": 28,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Twilight Tombstone",
+     "text": "}",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 1.0,
+       "word": "Defeat Efaunt without playing his ribs like a xylophone, tempting as it may be",
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 7.0,
+       "word": "Defeat Efaunt 5 times... no, 7 times.",
+       "points": 12,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 1.0,
+       "word": "Defeat Efaunt without a Helmet and Shirt.",
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 1.0,
+       "word": "Defeat Efaunt in under 2 minutes",
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 6.0,
+       "word": "Defeat Efaunt on 6 players, in order starting with the 1st.",
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1.0,
+       "word": "Defeat all arms of Chaotic Efaunt",
+       "points": 20,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1.0,
+       "word": "Defeat Chaotic Efaunt without taking any damage",
+       "points": 22,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Efaunt",
+       "points": 24,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Efaunt in less than 120 seconds",
+       "points": 26,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Efaunt with no helmet or weapon.",
+       "points": 28,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Achievement Cowboy",
+     "text": "Complete { Yum-Yum Desert achieves, accessed with that button in the top left!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 12,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 25.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 30.0,
+       "word": null,
+       "points": 20,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 40.0,
+       "word": null,
+       "points": 22,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50.0,
+       "word": null,
+       "points": 24,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 60.0,
+       "word": null,
+       "points": 26,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 70.0,
+       "word": null,
+       "points": 28,
+       "merits": 2
+      }
+     ]
+    }
+   ],
+   "dailies": [
+    {
+     "position": 8,
+     "name": "Fishin for Fishies A",
+     "text": "Reel in { Goldfish. No, theyre not smiling back, why do u ask?",
+     "threshold": 150.0,
+     "points": 4
+    },
+    {
+     "position": 9,
+     "name": "Fishin for Fishies B",
+     "text": "Reel in { Hermit Cans. Mhmmmm, oily!",
+     "threshold": 80.0,
+     "points": 4
+    },
+    {
+     "position": 10,
+     "name": "Fishin for Fishies C",
+     "text": "Reel in { Jellyfish. Don't use their tentacles as shoelaces!",
+     "threshold": 50.0,
+     "points": 5
+    },
+    {
+     "position": 11,
+     "name": "Fishin for Fishies D",
+     "text": "Reel in { Bloaches. Go on then, no use reading any longer!",
+     "threshold": 20.0,
+     "points": 5
+    },
+    {
+     "position": 12,
+     "name": "Doing the Dev's Job A",
+     "text": "Catch { bugs, specifically Flies.",
+     "threshold": 200.0,
+     "points": 4
+    },
+    {
+     "position": 13,
+     "name": "Doing the Dev's Job B",
+     "text": "Catch { bugs, specifically Butterflies.",
+     "threshold": 150.0,
+     "points": 4
+    },
+    {
+     "position": 14,
+     "name": "Doing the Dev's Job C",
+     "text": "Catch { bugs, specifically Cereal.",
+     "threshold": 100.0,
+     "points": 5
+    },
+    {
+     "position": 15,
+     "name": "Doing the Dev's Job D",
+     "text": "Catch { bugs, specifically Fruitflies.",
+     "threshold": 50.0,
+     "points": 5
+    },
+    {
+     "position": 16,
+     "name": "Obol, More like Garbo!",
+     "text": "Turn { Obols into fragments.",
+     "threshold": 2.0,
+     "points": 5
+    },
+    {
+     "position": 17,
+     "name": "Well Yes, but Actually No",
+     "text": "Say 'Those would be cool crusade bosses' at the Sands of Time",
+     "threshold": 1.0,
+     "points": 5
+    },
+    {
+     "position": 18,
+     "name": "Lol Gottem!",
+     "text": "Get hit by the desert boss's most deadly attack",
+     "threshold": 1.0,
+     "points": 5
+    },
+    {
+     "position": 19,
+     "name": "Into the Mix You Go!",
+     "text": "Drop Bobjoepickle into the Cauldron. Good luck!",
+     "threshold": 1.0,
+     "points": 4
+    },
+    {
+     "position": 20,
+     "name": "Lift with your Back!",
+     "text": "Pick up { Items. Also, don't lift with your back IRL, only in game!",
+     "threshold": 300.0,
+     "points": 5
+    },
+    {
+     "position": 21,
+     "name": "Take a Breather",
+     "text": "No Daily Task today, have a rest day!",
+     "threshold": 1.0,
+     "points": 5
+    },
+    {
+     "position": 22,
+     "name": "Pie is Better!",
+     "text": "Defeat { Crabcakes actively.",
+     "threshold": 69.0,
+     "points": 5
+    },
+    {
+     "position": 23,
+     "name": "I am the High Tide",
+     "text": "Defeat { Sandcastles actively.",
+     "threshold": 69.0,
+     "points": 6
+    },
+    {
+     "position": 24,
+     "name": "Boppin' Spuds",
+     "text": "Defeat { Mashed Potatos actively.",
+     "threshold": 69.0,
+     "points": 6
+    }
+   ],
+   "shop": [
+    {
+     "position": 0,
+     "text": "Monsters now drop Obols. +5% drop rate per purchase!",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 1.0,
+     "maxPurchases": 7.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSb3",
+     "rewardName": null
+    },
+    {
+     "position": 1,
+     "text": "All Yum-Yum Desert Mobs respawn +{% faster. This boosts AFK kills per hour!",
+     "fills": [],
+     "bonusPerPurchase": 2.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSb2",
+     "rewardName": null
+    },
+    {
+     "position": 2,
+     "text": "+2% AFK Gains for your first { characters in your family.",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSa3",
+     "rewardName": null
+    },
+    {
+     "position": 3,
+     "text": "Boosts Max Lv. to { for 'Convert Better Darnit' Talent.",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSb1",
+     "rewardName": null
+    },
+    {
+     "position": 4,
+     "text": "World bosses can now drop gems. +7% gem drop rate per purchase!",
+     "fills": [],
+     "bonusPerPurchase": 7.0,
+     "cost": 1.0,
+     "maxPurchases": 8.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSa4",
+     "rewardName": null
+    },
+    {
+     "position": 5,
+     "text": "Unlocks recipe to craft Efaunt }.",
+     "fills": [
+      "Shoes",
+      "Pants",
+      "Torso",
+      "Helmet",
+      "Ring"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": "Twilight Tombstone",
+     "requiredTier": 2.0,
+     "reward": "SmithingRecipes2",
+     "rewardName": "Novice Recipe"
+    },
+    {
+     "position": 6,
+     "text": "+{% higher chance for Minibosses in world 2 to drop new Star Talents.",
+     "fills": [],
+     "bonusPerPurchase": 30.0,
+     "cost": 3.0,
+     "maxPurchases": 8.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TalentBook1",
+     "rewardName": "Special Talent Book"
+    },
+    {
+     "position": 7,
+     "text": "+{% arcade ball gain rate, so you can get them balls launchin!",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbb2",
+     "rewardName": null
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "tasks": [
+    {
+     "position": 0,
+     "name": "Why so Salty?",
+     "text": "Refine a total of { Salts of any type.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 25.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 150.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 600.0,
+       "word": null,
+       "points": 21,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 7000.0,
+       "word": null,
+       "points": 27,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 33,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 200000.0,
+       "word": null,
+       "points": 36,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 750000.0,
+       "word": null,
+       "points": 39,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 2000000.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "name": "Poof, Cogone!",
+     "text": "Trash a total of { Cogs. Er, I mean crocs... no, I did mean cogs.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 40.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 120.0,
+       "word": null,
+       "points": 21,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 250.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 500.0,
+       "word": null,
+       "points": 27,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1650.0,
+       "word": null,
+       "points": 33,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 36,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 4500.0,
+       "word": null,
+       "points": 39,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 8000.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "name": "My Shrines, m'lord.",
+     "text": "In a single map, have the total lv of all shrines be at least {",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 4.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 12.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 24.0,
+       "word": null,
+       "points": 21,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 35.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 48.0,
+       "word": null,
+       "points": 27,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 70.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 86.0,
+       "word": null,
+       "points": 33,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 100.0,
+       "word": null,
+       "points": 36,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 120.0,
+       "word": null,
+       "points": 39,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 150.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Printer go Brrrr",
+     "text": "Print a total of { resources. If only you could sample gems...",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 21,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 300000.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 1000000.0,
+       "word": null,
+       "points": 27,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 2000000.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 5000000.0,
+       "word": null,
+       "points": 33,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 15000000.0,
+       "word": null,
+       "points": 36,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 40000000.0,
+       "word": null,
+       "points": 39,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 100000000.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "name": "The True TD Wizard",
+     "text": "Have your 'Best Waves' in Worship add up to at least {",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 25.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 40.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 70.0,
+       "word": null,
+       "points": 21,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 100.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 130.0,
+       "word": null,
+       "points": 27,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 170.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 220.0,
+       "word": null,
+       "points": 33,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 280.0,
+       "word": null,
+       "points": 36,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 370.0,
+       "word": null,
+       "points": 39,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 500.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Come 'ere Critters!",
+     "text": "Collect a total of { Traps. +2% shiny chance each time you complete this! ",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 50.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 200.0,
+       "word": null,
+       "points": 21,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 500.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 1200.0,
+       "word": null,
+       "points": 27,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 2000.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 4000.0,
+       "word": null,
+       "points": 33,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 8000.0,
+       "word": null,
+       "points": 36,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 15000.0,
+       "word": null,
+       "points": 39,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 30000.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Chill Out Big Boy!",
+     "text": "}",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 1.0,
+       "word": "Defeat Chizoar without making a pun about how 'cool' they are.",
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 5.0,
+       "word": "Defeat Chizoar 5 times. Like, for real this time, just 5.",
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 1.0,
+       "word": "Defeat Chizoar without a helmet, shirt, or pants.",
+       "points": 23,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 1.0,
+       "word": "Defeat Chizoar before he spawns ice orbs a 2nd time.",
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 8.0,
+       "word": "Defeat Chizoar on 8 players, in order starting with the 1st.",
+       "points": 29,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1.0,
+       "word": "Defeat Chaotic Chizoar",
+       "points": 32,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1.0,
+       "word": "Defeat Chaotic Chizoar without taking any damage",
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Chizoar",
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Chizoar before he spawns ice orbs a 3rd time.",
+       "points": 41,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 4.0,
+       "word": "Defeat Nightmare Chizoar on 4 players, in order starting from the 1st.",
+       "points": 44,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Achievement Inuit",
+     "text": "Complete { Frostbite Tundra achieves, accessed with that button in the top left!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 21,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 25.0,
+       "word": null,
+       "points": 27,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 30.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 40.0,
+       "word": null,
+       "points": 33,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50.0,
+       "word": null,
+       "points": 36,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 60.0,
+       "word": null,
+       "points": 39,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 70.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      }
+     ]
+    }
+   ],
+   "dailies": [
+    {
+     "position": 8,
+     "name": "Critter Collector A",
+     "text": "Collect { Froge from a trap. Just don't let it hop away!",
+     "threshold": 1.0,
+     "points": 4
+    },
+    {
+     "position": 9,
+     "name": "Critter Collector B",
+     "text": "Collect { scorpie trap. Just don't let it sting you in 'that' area!",
+     "threshold": 1.0,
+     "points": 5
+    },
+    {
+     "position": 10,
+     "name": "Critter Collector C",
+     "text": "Collect { Mousey from a trap. Just don't let it gross you out!",
+     "threshold": 1.0,
+     "points": 6
+    },
+    {
+     "position": 11,
+     "name": "Critter Collector D",
+     "text": "Collect { Pingy from a trap. Just don't let it ping you in discord!",
+     "threshold": 1.0,
+     "points": 7
+    },
+    {
+     "position": 12,
+     "name": "Worship my Skill A",
+     "text": "Defeat { Glublins in Tower Defence. Good, they're ugly anyway!",
+     "threshold": 150.0,
+     "points": 5
+    },
+    {
+     "position": 13,
+     "name": "Worship my Skill B",
+     "text": "Defeat { Moonmoons in Tower Defence.",
+     "threshold": 100.0,
+     "points": 6
+    },
+    {
+     "position": 14,
+     "name": "Worship my Skill C",
+     "text": "Defeat { Nuttos in Tower Defence.",
+     "threshold": 80.0,
+     "points": 7
+    },
+    {
+     "position": 15,
+     "name": "Worship my Skill D",
+     "text": "Defeat { Snowmen in Tower Defence.",
+     "threshold": 60.0,
+     "points": 8
+    },
+    {
+     "position": 16,
+     "name": "Cogs, Crocs, Clocks!",
+     "text": "Make { Cogs. You can make them in Quick-ref by the way!!",
+     "threshold": 4.0,
+     "points": 5
+    },
+    {
+     "position": 17,
+     "name": "Star Spangled Bookworm",
+     "text": "Checkout 'Star Player' Talent for any class, { times.",
+     "threshold": 1.0,
+     "points": 5
+    },
+    {
+     "position": 18,
+     "name": "Begone, Skeleton!",
+     "text": "Defeat { Xylobones in the Colosseum, summoned from the Skull Rock.",
+     "threshold": 10.0,
+     "points": 5
+    },
+    {
+     "position": 19,
+     "name": "Wizard Boom Boom Pow",
+     "text": "Defeat { of any monster in Tower Defence.",
+     "threshold": 300.0,
+     "points": 5
+    },
+    {
+     "position": 20,
+     "name": "LMNOP Up in Here",
+     "text": "Say 'LMNOP Gang' next to anyone whose name starts with L,M,N,O or P",
+     "threshold": 1.0,
+     "points": 5
+    },
+    {
+     "position": 21,
+     "name": "Dying To Refine",
+     "text": "Refine any salt. Yep, super painless, right?",
+     "threshold": 1.0,
+     "points": 7
+    },
+    {
+     "position": 22,
+     "name": "But they're so Cute!",
+     "text": "Defeat { Sheepies actively",
+     "threshold": 69.0,
+     "points": 5
+    },
+    {
+     "position": 23,
+     "name": "You're So Hot!",
+     "text": "Melt { Bloques actively. You know, like defeat them.",
+     "threshold": 69.0,
+     "points": 6
+    },
+    {
+     "position": 24,
+     "name": "You broke my Glasses!",
+     "text": "Defeat { Quenchies actively.",
+     "threshold": 69.0,
+     "points": 6
+    }
+   ],
+   "shop": [
+    {
+     "position": 0,
+     "text": "1st, 3rd purchase give +1 Build Slot, 2nd, 4th purchase give +1 Food Slot.",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 3.0,
+     "maxPurchases": 4.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSc1",
+     "rewardName": null
+    },
+    {
+     "position": 1,
+     "text": "All Frostbite Tundra Mobs respawn +{% faster. This boosts AFK kills per hour!",
+     "fills": [],
+     "bonusPerPurchase": 2.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSc2",
+     "rewardName": null
+    },
+    {
+     "position": 2,
+     "text": "+{ Max possible Lv of Talent books from the Talent Book Library.",
+     "fills": [],
+     "bonusPerPurchase": 2.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSc3",
+     "rewardName": null
+    },
+    {
+     "position": 3,
+     "text": "Boosts Max Lv. to { for 'Telekinetic Storage' Talent. Easy item depositing!",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSc5",
+     "rewardName": null
+    },
+    {
+     "position": 4,
+     "text": "+0.5% Printer Sample Size per purchase. Make the Federal Reserve jealous!",
+     "fills": [],
+     "bonusPerPurchase": 0.5,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSc4",
+     "rewardName": null
+    },
+    {
+     "position": 5,
+     "text": "Unlocks recipe to craft Chizoar }.",
+     "fills": [
+      "Shoes",
+      "Pants",
+      "Torso",
+      "Helmet",
+      "Pendant"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": "Chill Out Big Boy!",
+     "requiredTier": 2.0,
+     "reward": "SmithingRecipes3",
+     "rewardName": "Apprentice Recipe"
+    },
+    {
+     "position": 6,
+     "text": "Refinery Salt Costs don't scale beyond power output. +1 Salt Type Per Purchase.",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSc6",
+     "rewardName": null
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "tasks": [
+    {
+     "position": 0,
+     "name": "Firing Up Le Grill",
+     "text": "Have { Fire when finishing a recipe in a kitchen.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 200.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 6000.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 40000.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 200000.0,
+       "word": null,
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1000000.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 6000000.0,
+       "word": null,
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50000000.0,
+       "word": null,
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 200000000.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1750000000.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "name": "Dishin' Out Some Meals",
+     "text": "Upgrade Meal } to Lv. { within the Dinner Menu!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 2.0,
+       "word": "Turkey a la Thank",
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 5.0,
+       "word": "Salad",
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 7.0,
+       "word": "Garlic Bread",
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 10.0,
+       "word": "Cabbage",
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 14.0,
+       "word": "Sawdust",
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 17.0,
+       "word": "Bunt Cake",
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 20.0,
+       "word": "Mutton",
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 23.0,
+       "word": "Massive Fig",
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 27.0,
+       "word": "Giant Tomato",
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 30.0,
+       "word": "BillJackPepper",
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Cracking Eggs",
+     "text": "Breed a } Mob { times.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": "Squirrel",
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": "Piggo",
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 30.0,
+       "word": "Mallay",
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 50.0,
+       "word": "Wild Boar",
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 100.0,
+       "word": "Mecho Mouse",
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 150.0,
+       "word": "Choccie",
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 200.0,
+       "word": "Cool Bird",
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 400.0,
+       "word": "Chippy",
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 600.0,
+       "word": "Panda",
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1500.0,
+       "word": "Hedgehog",
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Mob Bullet Bursting",
+     "text": "Deal { dmg in a Mob Battle within a 5sec timeframe.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 200.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 1250.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 4000.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 15000.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 80000.0,
+       "word": null,
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 400000.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 2500000.0,
+       "word": null,
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 10000000.0,
+       "word": null,
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 75000000.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 300000000.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Light 'em Up Up Up",
+     "text": "Light up { lab features at the same time. Bonuses and jewels both count!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 4.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 8.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 12.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 16.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 21.0,
+       "word": null,
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 26.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 32.0,
+       "word": null,
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 35.0,
+       "word": null,
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 37.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 42.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Consolidating Chips",
+     "text": "Equip { chips across all players in the Lab. Gonna need some lab levels for this",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 4.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 9.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 26.0,
+       "word": null,
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 32.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 40.0,
+       "word": null,
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50.0,
+       "word": null,
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 60.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 70.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Begone Troll!",
+     "text": "}",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 1.0,
+       "word": "Defeat the Massive Troll. He's the one who trolled you a while back...",
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 20.0,
+       "word": "Succeed at 20 of the Troll's mindgames, aka when he lets you hit him",
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 1.0,
+       "word": "Defeat the Massive Troll without failing a single Mindgame. He heals when you fail one.",
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 5.0,
+       "word": "Defeat the Troll on 5 players, in order, starting with the 1st",
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 1.0,
+       "word": "Kill the Chaotic Massive Troll, or CMT for short, or Chaotical Massiveie Trolle for long",
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 6.0,
+       "word": "Kill Chaotic Massive Troll on 6 players, starting with the 1st.",
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1.0,
+       "word": "Kill Chaotic Massive Troll within the first 10 mindgames",
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1.0,
+       "word": "Defeat the Nightmare Massive Troll, or Nightmare Massive T for short",
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 10.0,
+       "word": "Defeat Nightmare Troll on 10 players, in order from the 1st",
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Troll within 5 mindgames, equipping the red boxing gloves",
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Achievement Astronaut",
+     "text": "Complete { Hyperion Nebula achieves, accessed with that button in the top left!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 14,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 18,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 25.0,
+       "word": null,
+       "points": 26,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 30.0,
+       "word": null,
+       "points": 30,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 40.0,
+       "word": null,
+       "points": 34,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50.0,
+       "word": null,
+       "points": 38,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 60.0,
+       "word": null,
+       "points": 42,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 70.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      }
+     ]
+    }
+   ],
+   "dailies": [
+    {
+     "position": 8,
+     "name": "Cracked Crystals",
+     "text": "Defeat { Crystal monster from any world.",
+     "threshold": 1.0,
+     "points": 4
+    },
+    {
+     "position": 9,
+     "name": "Miniboss Masher",
+     "text": "Defeat { Miniboss from any world.",
+     "threshold": 1.0,
+     "points": 6
+    }
+   ],
+   "shop": [
+    {
+     "position": 0,
+     "text": "The first +{ kills each day are guaranteed to spawn a crystal monster",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 3.0,
+     "maxPurchases": 3.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbd2",
+     "rewardName": null
+    },
+    {
+     "position": 1,
+     "text": "All Hyperion Nebula Mobs respawn +{% faster. This boosts AFK kills per hour!",
+     "fills": [],
+     "bonusPerPurchase": 2.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbd1",
+     "rewardName": null
+    },
+    {
+     "position": 2,
+     "text": "+{ egg capacity in the Nest. Those Mobs wont hatch themselves after all!",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 6.0,
+     "maxPurchases": 2.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbd4",
+     "rewardName": null
+    },
+    {
+     "position": 3,
+     "text": "Boosts Max Lv. to { for 'Spice Spillage' Talent. Convenient Spice claiming!",
+     "fills": [],
+     "bonusPerPurchase": 20.0,
+     "cost": 1.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbd5",
+     "rewardName": null
+    },
+    {
+     "position": 4,
+     "text": "+{ connection range in the Lab, so players can connect from farther away!",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 2.0,
+     "maxPurchases": 8.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbd3",
+     "rewardName": null
+    },
+    {
+     "position": 5,
+     "text": "Unlocks recipe to craft Troll }.",
+     "fills": [
+      "Shoes",
+      "Pants",
+      "Torso",
+      "Helmet"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 2.0,
+     "maxPurchases": 4.0,
+     "requiredTask": "Begone Troll!",
+     "requiredTier": 2.0,
+     "reward": "SmithingRecipes4",
+     "rewardName": "Journeyman Recipe"
+    },
+    {
+     "position": 6,
+     "text": "+{ Bubbles upgraded by 'No Bubble Left Behind' per day. Bubble blowin' baby!",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 5.0,
+     "maxPurchases": 3.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSbd6",
+     "rewardName": null
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "tasks": [
+    {
+     "position": 0,
+     "name": "Sailin' Round Town",
+     "text": "Travel a total of {m in sailing.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 100.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 50000.0,
+       "word": null,
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 500000.0,
+       "word": null,
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 2500000.0,
+       "word": null,
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 20000000.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 100000000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 400000000.0,
+       "word": null,
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 2000000000.0,
+       "word": null,
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "name": "Decked out Decks",
+     "text": "Upgrade your boats { times. In other words, the Lv of all your boats combined.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 20.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 160.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 360.0,
+       "word": null,
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 640.0,
+       "word": null,
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1440.0,
+       "word": null,
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 2000.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 2750.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 3600.0,
+       "word": null,
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Divinilicious Licks",
+     "text": "Have the total Divinity LV of all your characters add up to {",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 25.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 60.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 100.0,
+       "word": null,
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 150.0,
+       "word": null,
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 225.0,
+       "word": null,
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 300.0,
+       "word": null,
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 450.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 600.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 750.0,
+       "word": null,
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 900.0,
+       "word": null,
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Truly Riveting Gaming",
+     "text": "Pick a total of { plants in gaming.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 25.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 100.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 200.0,
+       "word": null,
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 500.0,
+       "word": null,
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 2000.0,
+       "word": null,
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 7500.0,
+       "word": null,
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 15000.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 75000.0,
+       "word": null,
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 200000.0,
+       "word": null,
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Now I Aint Sayin You A...",
+     "text": "Get A Gold Nugget Multi of at least {x.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 100.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 500.0,
+       "word": null,
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 10000.0,
+       "word": null,
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 50000.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 200000.0,
+       "word": null,
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 999999.0,
+       "word": null,
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Slab of Legend",
+     "text": "Find a total of { items in the Slab.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 500.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 600.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 700.0,
+       "word": null,
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 800.0,
+       "word": null,
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 900.0,
+       "word": null,
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1100.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1200.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1300.0,
+       "word": null,
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1405.0,
+       "word": null,
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Cracking The Kruk!",
+     "text": "}",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 1.0,
+       "word": "Defeat the evil KattleKruk Divinity from within his Volcano",
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 1.0,
+       "word": "Defeat Kattlekruk without letting moles heal him more than 5 times",
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 6.0,
+       "word": "Defeat Kattlekruk on 6 players, in order, starting with the 1st",
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 1.0,
+       "word": "Kill Chaotic Kattlekruk.",
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 1.0,
+       "word": "Kill Chaotic Kattlekruk without letting moles heal more than 3 times.",
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1.0,
+       "word": "Defeat Chaotic Kattlekruk within 30 seconds of entering.",
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 7.0,
+       "word": "Defeat Chaotic Kattlekruk on 7 players, in order from the 1st",
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Kattlekruk, the scariest boss of all time.",
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1.0,
+       "word": "Defeat Nightmare Kattlekruk before he heals even once from moles",
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 10.0,
+       "word": "Defeat Nightmare Kattlekruk on 10 players, in order from the 1st",
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Achievement Promethean",
+     "text": "Complete { Smolderin Plateau achieves, accessed with that button in the top left!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 15,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 20,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 25,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 25.0,
+       "word": null,
+       "points": 30,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 30.0,
+       "word": null,
+       "points": 35,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 40.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 60.0,
+       "word": null,
+       "points": 50,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 70.0,
+       "word": null,
+       "points": 55,
+       "merits": 2
+      }
+     ]
+    }
+   ],
+   "dailies": [
+    {
+     "position": 8,
+     "name": "Nope",
+     "text": "You have enough daily stuff already. Go do the other world's daily task!",
+     "threshold": 69420.0,
+     "points": 6
+    },
+    {
+     "position": 9,
+     "name": "Nuh uh",
+     "text": "Seriously, you don't need more daily stuff to do. I wont let you.",
+     "threshold": 69420.0,
+     "points": 4
+    }
+   ],
+   "shop": [
+    {
+     "position": 0,
+     "text": "+{ Talent Pts for Tab 4, so you can max out those Elite Class talents!",
+     "fills": [],
+     "bonusPerPurchase": 3.0,
+     "cost": 1.0,
+     "maxPurchases": 20.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TalentPoint4",
+     "rewardName": "Talent Point Tab 4"
+    },
+    {
+     "position": 1,
+     "text": "All Smolderin Plateau Mobs respawn +{% faster. This boosts AFK kills per hour!",
+     "fills": [],
+     "bonusPerPurchase": 2.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSe1",
+     "rewardName": null
+    },
+    {
+     "position": 2,
+     "text": "+{ Loot Pile Capacity. More sailing chest storage ain't bad, eh?",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 2.0,
+     "maxPurchases": 7.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSe2",
+     "rewardName": null
+    },
+    {
+     "position": 3,
+     "text": "Boosts Max Lv. to { for 'Stat Overload' Talent. Get those 10k stats!",
+     "fills": [],
+     "bonusPerPurchase": 30.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSe4",
+     "rewardName": null
+    },
+    {
+     "position": 4,
+     "text": "+{% EXP for Sailing, Divinity, and Gaming skills. Experience POINTS!!!",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSe3",
+     "rewardName": null
+    },
+    {
+     "position": 5,
+     "text": "Unlocks recipe to craft Kattle }.",
+     "fills": [
+      "Shoes",
+      "Pants",
+      "Torso",
+      "Helmet",
+      "Spear",
+      "Bow",
+      "Wand",
+      "Gloves",
+      "Scarf"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 2.0,
+     "maxPurchases": 9.0,
+     "requiredTask": "Cracking The Kruk!",
+     "requiredTier": 2.0,
+     "reward": "SmithingRecipes5",
+     "rewardName": "Adept Recipe"
+    },
+    {
+     "position": 6,
+     "text": "+{% reduction in Atom Upgrade Costs, so you can upgrade Atoms more!!",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 3.0,
+     "maxPurchases": 4.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSe5",
+     "rewardName": null
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "tasks": [
+    {
+     "position": 0,
+     "name": "Crop Numbah",
+     "text": "Have a total of { digits across all crops owned, so 813 apples is +3 digits",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 30.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 60.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 120.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 180.0,
+       "word": null,
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 250.0,
+       "word": null,
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 350.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 500.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 750.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1400.0,
+       "word": null,
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "name": "OG, Oh Geez",
+     "text": "Overgrow your crops a total of { times.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 100.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 300.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 10000.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50000.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 250000.0,
+       "word": null,
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Peak Sneak",
+     "text": "Have at least one Ninja Twin with a Sneaking LV of {",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 20.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 30.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 50.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 75.0,
+       "word": null,
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 100.0,
+       "word": null,
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 120.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 140.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 160.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 180.0,
+       "word": null,
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 210.0,
+       "word": null,
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Gold's Charm",
+     "text": "Have the total +LV of all your best Gold Charms in Sneaking add up to {",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 20.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 50.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 100.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 150.0,
+       "word": null,
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 200.0,
+       "word": null,
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 250.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 300.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 350.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 400.0,
+       "word": null,
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 500.0,
+       "word": null,
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Essential Digits",
+     "text": "Have a total of { digits across all essence owned within Summoning.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 4.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 30.0,
+       "word": null,
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 45.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 60.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 80.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 100.0,
+       "word": null,
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 125.0,
+       "word": null,
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "name": "I'll Take It",
+     "text": "Find { items while sneaking around.",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 25.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 100.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 250.0,
+       "word": null,
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 500.0,
+       "word": null,
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 2000.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 3500.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 7500.0,
+       "word": null,
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 15000.0,
+       "word": null,
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Pillaging The Emperor!",
+     "text": "}",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 1.0,
+       "word": "Defeat the Emperor on his own sacred Castle Grounds",
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 1.0,
+       "word": "Reach Showdown 3 by defeating the Emperor twice",
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 3.0,
+       "word": "Defeat the Emperor on 3 players, in order, starting with the 1st",
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 1.0,
+       "word": "Reach Showdown 5 by defeating the Emperor twice.",
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 1.0,
+       "word": "Reach Showdown 10 by defeating the Emperor nine times.",
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1.0,
+       "word": "Reach Showdown 15 by defeating the Emperor fourteen times.",
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1.0,
+       "word": "Reach Showdown 21 by defeating the Emperor twenty times",
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1.0,
+       "word": "Reach Showdown 50 by defeating the Emperor fourty nine times",
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1.0,
+       "word": "Reach Showdown 75 by defeating the Emperor seventy four times",
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1.0,
+       "word": "Reach Showdown 100 by defeating the Emperor ninety nine times",
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Achievement Theist",
+     "text": "Complete { Spirited Valley achieves, accessed with that button in the top left!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 16,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 22,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 28,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 25.0,
+       "word": null,
+       "points": 34,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 30.0,
+       "word": null,
+       "points": 40,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 40.0,
+       "word": null,
+       "points": 46,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 60.0,
+       "word": null,
+       "points": 58,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 70.0,
+       "word": null,
+       "points": 64,
+       "merits": 2
+      }
+     ]
+    }
+   ],
+   "dailies": [
+    {
+     "position": 8,
+     "name": "Nope",
+     "text": "You have enough daily stuff already. Go do the other world's daily task!",
+     "threshold": 69420.0,
+     "points": 6
+    },
+    {
+     "position": 9,
+     "name": "Nuh uh",
+     "text": "Seriously, you don't need more daily stuff to do. I wont let you.",
+     "threshold": 69420.0,
+     "points": 4
+    }
+   ],
+   "shop": [
+    {
+     "position": 0,
+     "text": "+{ Talent Pts for the 5th tab, which is the Master Class's tab!",
+     "fills": [],
+     "bonusPerPurchase": 5.0,
+     "cost": 1.0,
+     "maxPurchases": 20.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TalentPoint5",
+     "rewardName": "Talent Point Tab 5"
+    },
+    {
+     "position": 1,
+     "text": "All Spirited Valley Mobs respawn +{% faster. This boosts AFK kills per hour!",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSz1",
+     "rewardName": null
+    },
+    {
+     "position": 2,
+     "text": "+{% Farming EXP and OG chance, and the first 3 purchases give +1 Land Plot.",
+     "fills": [],
+     "bonusPerPurchase": 2.0,
+     "cost": 2.0,
+     "maxPurchases": 15.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSz2",
+     "rewardName": null
+    },
+    {
+     "position": 3,
+     "text": "+{% Jade Gain, permanently.  ",
+     "fills": [],
+     "bonusPerPurchase": 3.0,
+     "cost": 1.0,
+     "maxPurchases": 20.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSz3",
+     "rewardName": null
+    },
+    {
+     "position": 4,
+     "text": "+{% Larger bonuses to all your Winner's Bonuses from Summoning",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 2.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "TaskSz4",
+     "rewardName": null
+    },
+    {
+     "position": 5,
+     "text": "Unlocks recipe to craft Emperor }.",
+     "fills": [
+      "Shoes",
+      "Pants",
+      "Torso",
+      "Helmet"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 2.0,
+     "maxPurchases": 4.0,
+     "requiredTask": "Pillaging The Emperor!",
+     "requiredTier": 2.0,
+     "reward": "SmithingRecipes6",
+     "rewardName": "Master Recipe"
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "tasks": [
+    {
+     "position": 0,
+     "name": "Marathon Delver",
+     "text": "Use up { or more Stamina in a single Spelunking Delve",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 100.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 500.0,
+       "word": null,
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 3100.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 8000.0,
+       "word": null,
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 20000.0,
+       "word": null,
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 40000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 80000.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 150000.0,
+       "word": null,
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 250000.0,
+       "word": null,
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 500000.0,
+       "word": null,
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "name": "Record Depths",
+     "text": "Have a total Best Depth of { across all tunnels, including Manic Mode!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 50.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 300.0,
+       "word": null,
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 10000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 25000.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50000.0,
+       "word": null,
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 10000.0,
+       "word": null,
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "name": "Minehead 1HKO",
+     "text": "Deal { Damage in a single round of Minehead's Depth Charge!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5000.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 20000.0,
+       "word": null,
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 100000.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 500000.0,
+       "word": null,
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 2500000.0,
+       "word": null,
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 10000000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 50000000.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 250000000.0,
+       "word": null,
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1000000000.0,
+       "word": null,
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 2000000000.0,
+       "word": null,
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "name": "Smarti Sushi",
+     "text": "Reach a total Knowledge LV across all your Sushi of {",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 100.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 200.0,
+       "word": null,
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 300.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 500.0,
+       "word": null,
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 750.0,
+       "word": null,
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1300.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1600.0,
+       "word": null,
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 2000.0,
+       "word": null,
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 2500.0,
+       "word": null,
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "name": "Undisclosed Task",
+     "text": "To be revealed in World 7 Part 3!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 4.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 30.0,
+       "word": null,
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 45.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 60.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 80.0,
+       "word": null,
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 100.0,
+       "word": null,
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 125.0,
+       "word": null,
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "name": "Undisclosed Task",
+     "text": "To be revealed in World 7 Part 3!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 10.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 25.0,
+       "word": null,
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 100.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 250.0,
+       "word": null,
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 500.0,
+       "word": null,
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1000.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 2000.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 3500.0,
+       "word": null,
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 7500.0,
+       "word": null,
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 15000.0,
+       "word": null,
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "name": "Sinking the Nautilus!",
+     "text": "}",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 1.0,
+       "word": "Defeat the World 7 boss!",
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 1.0,
+       "word": "Reach Showdown 3 by defeating the Emperor twice",
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 3.0,
+       "word": "Defeat the Emperor on 3 players, in order, starting with the 1st",
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 1.0,
+       "word": "Reach Showdown 5 by defeating the Emperor twice.",
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 1.0,
+       "word": "Reach Showdown 10 by defeating the Emperor nine times.",
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 1.0,
+       "word": "Reach Showdown 15 by defeating the Emperor fourteen times.",
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 1.0,
+       "word": "Reach Showdown 21 by defeating the Emperor twenty times",
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 1.0,
+       "word": "Reach Showdown 50 by defeating the Emperor fourty nine times",
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 1.0,
+       "word": "Reach Showdown 75 by defeating the Emperor seventy four times",
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 1.0,
+       "word": "Reach Showdown 100 by defeating the Emperor ninety nine times",
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "name": "Achievement Diver",
+     "text": "Complete { Shimmerfin Achievements, not that you can yet!",
+     "tiers": [
+      {
+       "tier": 1,
+       "threshold": 5.0,
+       "word": null,
+       "points": 10,
+       "merits": 1
+      },
+      {
+       "tier": 2,
+       "threshold": 10.0,
+       "word": null,
+       "points": 17,
+       "merits": 1
+      },
+      {
+       "tier": 3,
+       "threshold": 15.0,
+       "word": null,
+       "points": 24,
+       "merits": 1
+      },
+      {
+       "tier": 4,
+       "threshold": 20.0,
+       "word": null,
+       "points": 31,
+       "merits": 1
+      },
+      {
+       "tier": 5,
+       "threshold": 25.0,
+       "word": null,
+       "points": 38,
+       "merits": 1
+      },
+      {
+       "tier": 6,
+       "threshold": 30.0,
+       "word": null,
+       "points": 45,
+       "merits": 2
+      },
+      {
+       "tier": 7,
+       "threshold": 40.0,
+       "word": null,
+       "points": 52,
+       "merits": 2
+      },
+      {
+       "tier": 8,
+       "threshold": 50.0,
+       "word": null,
+       "points": 59,
+       "merits": 2
+      },
+      {
+       "tier": 9,
+       "threshold": 60.0,
+       "word": null,
+       "points": 66,
+       "merits": 2
+      },
+      {
+       "tier": 10,
+       "threshold": 70.0,
+       "word": null,
+       "points": 73,
+       "merits": 2
+      }
+     ]
+    }
+   ],
+   "dailies": [
+    {
+     "position": 8,
+     "name": "Nope",
+     "text": "You have enough daily stuff already. Go do the other world's daily task!",
+     "threshold": 69420.0,
+     "points": 6
+    },
+    {
+     "position": 9,
+     "name": "Nuh uh",
+     "text": "Seriously, you don't need more daily stuff to do. I wont let you.",
+     "threshold": 69420.0,
+     "points": 4
+    }
+   ],
+   "shop": [
+    {
+     "position": 0,
+     "text": "+{% Spelunking POW, but like, it's a multiplier!",
+     "fills": [],
+     "bonusPerPurchase": 15.0,
+     "cost": 1.0,
+     "maxPurchases": 15.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "Tasksy1",
+     "rewardName": null
+    },
+    {
+     "position": 1,
+     "text": "All Shimmerfin Deep Mobs respawn +{% faster. This boosts AFK kills per hour!",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "Tasksy2",
+     "rewardName": null
+    },
+    {
+     "position": 2,
+     "text": "+{ max Stamina for all characters in Spelunking!",
+     "fills": [],
+     "bonusPerPurchase": 20.0,
+     "cost": 1.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "Tasksy3",
+     "rewardName": null
+    },
+    {
+     "position": 3,
+     "text": "+{ Research PTS. Save these PTS for an emergency only!",
+     "fills": [],
+     "bonusPerPurchase": 1.0,
+     "cost": 2.0,
+     "maxPurchases": 5.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "Tasksy4",
+     "rewardName": null
+    },
+    {
+     "position": 4,
+     "text": "+{% Minehead Currency Gain! This is a multiplier too!!!",
+     "fills": [],
+     "bonusPerPurchase": 10.0,
+     "cost": 1.0,
+     "maxPurchases": 10.0,
+     "requiredTask": null,
+     "requiredTier": null,
+     "reward": "Tasksy5",
+     "rewardName": null
+    },
+    {
+     "position": 5,
+     "text": "Unlocks recipe to craft Nautilus }.",
+     "fills": [
+      "Shoes",
+      "Pants",
+      "Torso",
+      "Helmet"
+     ],
+     "bonusPerPurchase": 0.0,
+     "cost": 2.0,
+     "maxPurchases": 4.0,
+     "requiredTask": "Sinking the Nautilus!",
+     "requiredTier": 2.0,
+     "reward": "SmithingRecipes7",
+     "rewardName": "Virtuoso Recipe"
+    }
+   ]
+  }
+ ],
+ "unlocks": [
+  {
+   "world": 0,
+   "tiers": [
+    {
+     "tier": 1,
+     "opens": [
+      {
+       "item": "Steel Axe"
+      },
+      {
+       "item": "Militia Helm"
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "opens": [
+      {
+       "item": "Birch Longbow"
+      },
+      {
+       "item": "Thief Hood"
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "opens": [
+      {
+       "item": "Quarterstaff"
+      },
+      {
+       "item": "Top Hat"
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "opens": [
+      {
+       "item": "Icing Ironbite"
+      },
+      {
+       "item": "Saucy Logfries"
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "opens": [
+      {
+       "item": "Copper Fish Rod"
+      },
+      {
+       "item": "Cramped Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "opens": [
+      {
+       "item": "Copper Netted Net"
+      },
+      {
+       "item": "Cramped Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 7,
+     "opens": [
+      {
+       "item": "Iron Fishing Rod"
+      },
+      {
+       "item": "Small Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 8,
+     "opens": [
+      {
+       "item": "Reinforced Net"
+      },
+      {
+       "item": "Small Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 9,
+     "opens": [
+      {
+       "item": "Blunderbag"
+      },
+      {
+       "gems": 30
+      }
+     ]
+    },
+    {
+     "tier": 10,
+     "opens": [
+      {
+       "item": "Hide Shirt"
+      },
+      {
+       "gems": 20
+      }
+     ]
+    },
+    {
+     "tier": 11,
+     "opens": [
+      {
+       "item": "Dirty Coal Miner Baggy Soot Pants"
+      },
+      {
+       "gems": 20
+      }
+     ]
+    },
+    {
+     "tier": 12,
+     "opens": [
+      {
+       "item": "Sleek Shank"
+      },
+      {
+       "item": "Steel Band"
+      }
+     ]
+    },
+    {
+     "tier": 13,
+     "opens": [
+      {
+       "item": "Eco Friendly Oil"
+      },
+      {
+       "gems": 20
+      }
+     ]
+    },
+    {
+     "tier": 14,
+     "opens": [
+      {
+       "item": "Purple Tee"
+      },
+      {
+       "item": "Green Tee"
+      }
+     ]
+    },
+    {
+     "tier": 15,
+     "opens": [
+      {
+       "item": "Black Tee"
+      },
+      {
+       "gems": 20
+      }
+     ]
+    },
+    {
+     "tier": 16,
+     "opens": [
+      {
+       "gems": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "world": 1,
+   "tiers": [
+    {
+     "tier": 1,
+     "opens": [
+      {
+       "item": "Royal Bayonet"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "opens": [
+      {
+       "item": "Spiked Menace"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "opens": [
+      {
+       "item": "Starlight"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "opens": [
+      {
+       "item": "Bullet"
+      },
+      {
+       "item": "FMJ Bullet"
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "opens": [
+      {
+       "item": "Gold Pickaxe"
+      },
+      {
+       "item": "Average Mining Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "opens": [
+      {
+       "item": "Golden Axe"
+      },
+      {
+       "item": "Average Choppin Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 7,
+     "opens": [
+      {
+       "item": "Gold Fishing Rod"
+      },
+      {
+       "item": "Average Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 8,
+     "opens": [
+      {
+       "item": "Golden Net"
+      },
+      {
+       "item": "Average Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 9,
+     "opens": [
+      {
+       "item": "Bandage Wraps"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 10,
+     "opens": [
+      {
+       "item": "Enforced Slasher"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 11,
+     "opens": [
+      {
+       "item": "Pharaoh Bow"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 12,
+     "opens": [
+      {
+       "item": "Crows Nest"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 13,
+     "opens": [
+      {
+       "item": "Sandy Satchel"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 14,
+     "opens": [
+      {
+       "item": "Viking Cap"
+      },
+      {
+       "item": "Studded Hide"
+      }
+     ]
+    },
+    {
+     "tier": 15,
+     "opens": [
+      {
+       "item": "Sleek Coif"
+      },
+      {
+       "item": "Feral Leathering"
+      }
+     ]
+    },
+    {
+     "tier": 16,
+     "opens": [
+      {
+       "item": "Witch Hat"
+      },
+      {
+       "item": "Furled Robes"
+      }
+     ]
+    },
+    {
+     "tier": 17,
+     "opens": [
+      {
+       "item": "Cavern Trekkers"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 18,
+     "opens": [
+      {
+       "item": "Angler Boots"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 19,
+     "opens": [
+      {
+       "item": "Bandito Boots"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 20,
+     "opens": [
+      {
+       "item": "Logger Heels"
+      },
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 21,
+     "opens": [
+      {
+       "item": "Platinum Pickaxe"
+      },
+      {
+       "item": "Sizable Mining Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 22,
+     "opens": [
+      {
+       "item": "Plat Hatchet"
+      },
+      {
+       "item": "Sizable Choppin Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 23,
+     "opens": [
+      {
+       "item": "Plat Fishing Rod"
+      },
+      {
+       "item": "Sizable Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 24,
+     "opens": [
+      {
+       "item": "Platinet"
+      },
+      {
+       "item": "Sizable Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 25,
+     "opens": [
+      {
+       "item": "Slurpin Herm"
+      },
+      {
+       "item": "Buttered Toasted Butter"
+      }
+     ]
+    },
+    {
+     "tier": 26,
+     "opens": [
+      {
+       "item": "Sizable Food Pouch"
+      },
+      {
+       "item": "Sizable Materials Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 27,
+     "opens": [
+      {
+       "gems": 70
+      }
+     ]
+    },
+    {
+     "tier": 28,
+     "opens": [
+      {
+       "gems": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "world": 2,
+   "tiers": [
+    {
+     "tier": 1,
+     "opens": [
+      {
+       "item": "The Ice Breaker"
+      },
+      {
+       "gems": 30
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "opens": [
+      {
+       "item": "Blizzard Bow"
+      },
+      {
+       "gems": 30
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "opens": [
+      {
+       "item": "Spriggly Storm"
+      },
+      {
+       "gems": 30
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "opens": [
+      {
+       "item": "Critter Numnums"
+      },
+      {
+       "item": "Soulble Gum"
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "opens": [
+      {
+       "item": "Dementia Pickaxe"
+      },
+      {
+       "item": "Big Mining Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "opens": [
+      {
+       "item": "Dementia Dicer"
+      },
+      {
+       "item": "Big Choppin Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 7,
+     "opens": [
+      {
+       "item": "Dementia Rod for Fishing"
+      },
+      {
+       "item": "Big Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 8,
+     "opens": [
+      {
+       "item": "Dementia Net"
+      },
+      {
+       "item": "Big Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 9,
+     "opens": [
+      {
+       "item": "Natural Traps"
+      },
+      {
+       "item": "Big Critter Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 10,
+     "opens": [
+      {
+       "item": "Prickle Skull"
+      },
+      {
+       "item": "Big Soul Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 11,
+     "opens": [
+      {
+       "item": "Steel Traps"
+      },
+      {
+       "item": "Large Critter Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 12,
+     "opens": [
+      {
+       "item": "Manifested Skull"
+      },
+      {
+       "item": "Large Soul Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 13,
+     "opens": [
+      {
+       "item": "Eclectic Ordeal"
+      },
+      {
+       "item": "Uninflated Glove"
+      }
+     ]
+    },
+    {
+     "tier": 14,
+     "opens": [
+      {
+       "item": "Deuscythe"
+      },
+      {
+       "gems": 35
+      }
+     ]
+    },
+    {
+     "tier": 15,
+     "opens": [
+      {
+       "item": "Blackhole Bow"
+      },
+      {
+       "gems": 35
+      }
+     ]
+    },
+    {
+     "tier": 16,
+     "opens": [
+      {
+       "item": "Grey Gatsby"
+      },
+      {
+       "gems": 35
+      }
+     ]
+    },
+    {
+     "tier": 17,
+     "opens": [
+      {
+       "item": "Mark of Member"
+      },
+      {
+       "item": "Member Hoodie"
+      }
+     ]
+    },
+    {
+     "tier": 18,
+     "opens": [
+      {
+       "item": "Murmillo Helm"
+      },
+      {
+       "item": "Damascus Plates"
+      }
+     ]
+    },
+    {
+     "tier": 19,
+     "opens": [
+      {
+       "item": "Conquistador Plume"
+      },
+      {
+       "item": "Evergreen Wraps"
+      }
+     ]
+    },
+    {
+     "tier": 20,
+     "opens": [
+      {
+       "item": "Adornment of the High Priest"
+      },
+      {
+       "item": "Elegantine Robes"
+      }
+     ]
+    },
+    {
+     "tier": 21,
+     "opens": [
+      {
+       "item": "Void Imperium Pik"
+      },
+      {
+       "item": "Large Mining Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 22,
+     "opens": [
+      {
+       "item": "Void Imperium Axe"
+      },
+      {
+       "item": "Large Choppin Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 23,
+     "opens": [
+      {
+       "item": "Void Imperium Rod"
+      },
+      {
+       "item": "Large Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 24,
+     "opens": [
+      {
+       "item": "Void Imperium Net"
+      },
+      {
+       "item": "Large Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 25,
+     "opens": [
+      {
+       "item": "Shivering Sack"
+      },
+      {
+       "gems": 35
+      }
+     ]
+    },
+    {
+     "tier": 26,
+     "opens": [
+      {
+       "item": "Large Food Pouch"
+      },
+      {
+       "item": "Large Materials Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 27,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 28,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "world": 3,
+   "tiers": [
+    {
+     "tier": 1,
+     "opens": [
+      {
+       "item": "Knuckle Sabers"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "opens": [
+      {
+       "item": "Slimsharp Fin"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "opens": [
+      {
+       "item": "Shardsure Leif"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "opens": [
+      {
+       "item": "Skullslip Hallow"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "opens": [
+      {
+       "item": "Lustre Pickaxe"
+      },
+      {
+       "item": "Massive Mining Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "opens": [
+      {
+       "item": "Lustre Logger"
+      },
+      {
+       "item": "Massive Choppin Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 7,
+     "opens": [
+      {
+       "item": "Lustre Rod"
+      },
+      {
+       "item": "Massive Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 8,
+     "opens": [
+      {
+       "item": "Lustre Netting"
+      },
+      {
+       "item": "Massive Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 9,
+     "opens": [
+      {
+       "item": "Meaty Traps"
+      },
+      {
+       "item": "Massive Critter Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 10,
+     "opens": [
+      {
+       "item": "Glauss Skull"
+      },
+      {
+       "item": "Massive Soul Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 11,
+     "opens": [
+      {
+       "item": "Royal Traps"
+      },
+      {
+       "item": "Volumetric Critta Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 12,
+     "opens": [
+      {
+       "item": "Luciferian Skull"
+      },
+      {
+       "item": "Volumetric Soul Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 13,
+     "opens": [
+      {
+       "item": "Rough Rockers"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 14,
+     "opens": [
+      {
+       "item": "Fiberous Footings"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 15,
+     "opens": [
+      {
+       "item": "Deep Sea Galoshes"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 16,
+     "opens": [
+      {
+       "item": "Spaggy Westerados"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 17,
+     "opens": [
+      {
+       "item": "Diabolical Headcase"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 18,
+     "opens": [
+      {
+       "item": "Diabolical Abdomen"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 19,
+     "opens": [
+      {
+       "item": "Diabolical Trimed Leg Guards"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 20,
+     "opens": [
+      {
+       "item": "Diabolical Toe Tips"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 21,
+     "opens": [
+      {
+       "item": "Diabolical Gauntlet"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 22,
+     "opens": [
+      {
+       "item": "Diabolical Flesh Ripper"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 23,
+     "opens": [
+      {
+       "item": "Diabolical Continuit"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 24,
+     "opens": [
+      {
+       "item": "Diabolical Opticule"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 25,
+     "opens": [
+      {
+       "item": "Starfire Pickaxe"
+      },
+      {
+       "item": "Volumetric Mining Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 26,
+     "opens": [
+      {
+       "item": "Starfire Hatchet"
+      },
+      {
+       "item": "Volumetric Chopping Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 27,
+     "opens": [
+      {
+       "item": "Starfire Rod"
+      },
+      {
+       "item": "Volumetric Fish Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 28,
+     "opens": [
+      {
+       "item": "Starfire Trim Netting"
+      },
+      {
+       "item": "Volumetric Bug Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 29,
+     "opens": [
+      {
+       "item": "Chef Hat Shoes"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 30,
+     "opens": [
+      {
+       "item": "Sheek Scrubs"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 31,
+     "opens": [
+      {
+       "item": "Volumetric Food Pouch"
+      },
+      {
+       "item": "Volumetric Matty Pouch"
+      }
+     ]
+    },
+    {
+     "tier": 32,
+     "opens": [
+      {
+       "item": "Peeper Pouch"
+      },
+      {
+       "gems": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "world": 4,
+   "tiers": [
+    {
+     "tier": 1,
+     "opens": [
+      {
+       "item": "2 HR Time Candy"
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "opens": [
+      {
+       "item": "4 HR Time Candy"
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "opens": [
+      {
+       "item": "12 HR Time Candy"
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "opens": [
+      {
+       "item": "24 HR Time Candy"
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "opens": [
+      {
+       "gems": 10
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "opens": [
+      {
+       "gems": 15
+      }
+     ]
+    },
+    {
+     "tier": 7,
+     "opens": [
+      {
+       "gems": 20
+      }
+     ]
+    },
+    {
+     "tier": 8,
+     "opens": [
+      {
+       "gems": 25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "world": 5,
+   "tiers": [
+    {
+     "tier": 1,
+     "opens": [
+      {
+       "item": "Bramble of the Emperor"
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "opens": [
+      {
+       "gems": 10
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "opens": [
+      {
+       "gems": 15
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "opens": [
+      {
+       "gems": 20
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "opens": [
+      {
+       "gems": 25
+      }
+     ]
+    },
+    {
+     "tier": 7,
+     "opens": [
+      {
+       "gems": 30
+      }
+     ]
+    },
+    {
+     "tier": 8,
+     "opens": [
+      {
+       "gems": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "world": 6,
+   "tiers": [
+    {
+     "tier": 1,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 7,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    },
+    {
+     "tier": 8,
+     "opens": [
+      {
+       "gems": 5
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "trophies": [
+  {
+   "unlock": 1,
+   "trophies": 10
+  },
+  {
+   "unlock": 2,
+   "trophies": 19
+  },
+  {
+   "unlock": 3,
+   "trophies": 28
+  },
+  {
+   "unlock": 4,
+   "trophies": 37
+  },
+  {
+   "unlock": 5,
+   "trophies": 46
+  },
+  {
+   "unlock": 6,
+   "trophies": 57
+  },
+  {
+   "unlock": 7,
+   "trophies": 68
+  },
+  {
+   "unlock": 8,
+   "trophies": 79
+  },
+  {
+   "unlock": 9,
+   "trophies": 90
+  },
+  {
+   "unlock": 10,
+   "trophies": 101
+  },
+  {
+   "unlock": 11,
+   "trophies": 112
+  },
+  {
+   "unlock": 12,
+   "trophies": 123
+  },
+  {
+   "unlock": 13,
+   "trophies": 141
+  },
+  {
+   "unlock": 14,
+   "trophies": 159
+  },
+  {
+   "unlock": 15,
+   "trophies": 177
+  },
+  {
+   "unlock": 16,
+   "trophies": 195
+  },
+  {
+   "unlock": 17,
+   "trophies": 213
+  },
+  {
+   "unlock": 18,
+   "trophies": 231
+  },
+  {
+   "unlock": 19,
+   "trophies": 249
+  },
+  {
+   "unlock": 20,
+   "trophies": 267
+  },
+  {
+   "unlock": 21,
+   "trophies": 296
+  },
+  {
+   "unlock": 22,
+   "trophies": 325
+  },
+  {
+   "unlock": 23,
+   "trophies": 354
+  },
+  {
+   "unlock": 24,
+   "trophies": 383
+  },
+  {
+   "unlock": 25,
+   "trophies": 412
+  },
+  {
+   "unlock": 26,
+   "trophies": 441
+  },
+  {
+   "unlock": 27,
+   "trophies": 470
+  },
+  {
+   "unlock": 28,
+   "trophies": 499
+  },
+  {
+   "unlock": 29,
+   "trophies": 528
+  },
+  {
+   "unlock": 30,
+   "trophies": 557
+  },
+  {
+   "unlock": 31,
+   "trophies": 586
+  },
+  {
+   "unlock": 32,
+   "trophies": 615
+  },
+  {
+   "unlock": 33,
+   "trophies": 644
+  },
+  {
+   "unlock": 34,
+   "trophies": 673
+  },
+  {
+   "unlock": 35,
+   "trophies": 702
+  },
+  {
+   "unlock": 36,
+   "trophies": 731
+  },
+  {
+   "unlock": 37,
+   "trophies": 760
+  },
+  {
+   "unlock": 38,
+   "trophies": 789
+  },
+  {
+   "unlock": 39,
+   "trophies": 818
+  },
+  {
+   "unlock": 40,
+   "trophies": 847
+  },
+  {
+   "unlock": 41,
+   "trophies": 876
+  },
+  {
+   "unlock": 42,
+   "trophies": 905
+  },
+  {
+   "unlock": 43,
+   "trophies": 934
+  },
+  {
+   "unlock": 44,
+   "trophies": 963
+  },
+  {
+   "unlock": 45,
+   "trophies": 992
+  },
+  {
+   "unlock": 46,
+   "trophies": 1021
+  },
+  {
+   "unlock": 47,
+   "trophies": 1050
+  },
+  {
+   "unlock": 48,
+   "trophies": 1079
+  },
+  {
+   "unlock": 49,
+   "trophies": 1108
+  },
+  {
+   "unlock": 50,
+   "trophies": 1137
+  },
+  {
+   "unlock": 51,
+   "trophies": 1166
+  },
+  {
+   "unlock": 52,
+   "trophies": 1195
+  },
+  {
+   "unlock": 53,
+   "trophies": 1224
+  },
+  {
+   "unlock": 54,
+   "trophies": 1253
+  },
+  {
+   "unlock": 55,
+   "trophies": 1282
+  },
+  {
+   "unlock": 56,
+   "trophies": 1311
+  },
+  {
+   "unlock": 57,
+   "trophies": 1340
+  },
+  {
+   "unlock": 58,
+   "trophies": 1369
+  },
+  {
+   "unlock": 59,
+   "trophies": 1398
+  },
+  {
+   "unlock": 60,
+   "trophies": 1427
+  },
+  {
+   "unlock": 61,
+   "trophies": 1456
+  },
+  {
+   "unlock": 62,
+   "trophies": 1485
+  },
+  {
+   "unlock": 63,
+   "trophies": 1514
+  },
+  {
+   "unlock": 64,
+   "trophies": 1543
+  },
+  {
+   "unlock": 65,
+   "trophies": 1572
+  },
+  {
+   "unlock": 66,
+   "trophies": 1601
+  },
+  {
+   "unlock": 67,
+   "trophies": 1630
+  },
+  {
+   "unlock": 68,
+   "trophies": 1659
+  },
+  {
+   "unlock": 69,
+   "trophies": 1688
+  },
+  {
+   "unlock": 70,
+   "trophies": 1717
+  },
+  {
+   "unlock": 71,
+   "trophies": 1746
+  },
+  {
+   "unlock": 72,
+   "trophies": 1775
+  },
+  {
+   "unlock": 73,
+   "trophies": 1804
+  },
+  {
+   "unlock": 74,
+   "trophies": 1833
+  },
+  {
+   "unlock": 75,
+   "trophies": 1862
+  },
+  {
+   "unlock": 76,
+   "trophies": 1891
+  },
+  {
+   "unlock": 77,
+   "trophies": 1920
+  },
+  {
+   "unlock": 78,
+   "trophies": 1949
+  },
+  {
+   "unlock": 79,
+   "trophies": 1978
+  },
+  {
+   "unlock": 80,
+   "trophies": 2007
+  },
+  {
+   "unlock": 81,
+   "trophies": 2036
+  },
+  {
+   "unlock": 82,
+   "trophies": 2065
+  },
+  {
+   "unlock": 83,
+   "trophies": 2094
+  },
+  {
+   "unlock": 84,
+   "trophies": 2123
+  },
+  {
+   "unlock": 85,
+   "trophies": 2152
+  },
+  {
+   "unlock": 86,
+   "trophies": 2181
+  },
+  {
+   "unlock": 87,
+   "trophies": 2210
+  },
+  {
+   "unlock": 88,
+   "trophies": 2239
+  },
+  {
+   "unlock": 89,
+   "trophies": 2268
+  },
+  {
+   "unlock": 90,
+   "trophies": 2297
+  },
+  {
+   "unlock": 91,
+   "trophies": 2326
+  },
+  {
+   "unlock": 92,
+   "trophies": 2355
+  },
+  {
+   "unlock": 93,
+   "trophies": 2384
+  },
+  {
+   "unlock": 94,
+   "trophies": 2413
+  },
+  {
+   "unlock": 95,
+   "trophies": 2442
+  },
+  {
+   "unlock": 96,
+   "trophies": 2471
+  },
+  {
+   "unlock": 97,
+   "trophies": 2500
+  },
+  {
+   "unlock": 98,
+   "trophies": 2529
+  },
+  {
+   "unlock": 99,
+   "trophies": 2558
+  },
+  {
+   "unlock": 100,
+   "trophies": 2587
+  },
+  {
+   "unlock": 101,
+   "trophies": 2616
+  },
+  {
+   "unlock": 102,
+   "trophies": 2645
+  },
+  {
+   "unlock": 103,
+   "trophies": 2674
+  },
+  {
+   "unlock": 104,
+   "trophies": 2703
+  },
+  {
+   "unlock": 105,
+   "trophies": 2732
+  },
+  {
+   "unlock": 106,
+   "trophies": 2761
+  },
+  {
+   "unlock": 107,
+   "trophies": 2790
+  },
+  {
+   "unlock": 108,
+   "trophies": 2819
+  },
+  {
+   "unlock": 109,
+   "trophies": 2848
+  },
+  {
+   "unlock": 110,
+   "trophies": 2877
+  },
+  {
+   "unlock": 111,
+   "trophies": 2906
+  },
+  {
+   "unlock": 112,
+   "trophies": 2935
+  },
+  {
+   "unlock": 113,
+   "trophies": 2964
+  },
+  {
+   "unlock": 114,
+   "trophies": 2993
+  },
+  {
+   "unlock": 115,
+   "trophies": 3022
+  },
+  {
+   "unlock": 116,
+   "trophies": 3051
+  },
+  {
+   "unlock": 117,
+   "trophies": 3080
+  },
+  {
+   "unlock": 118,
+   "trophies": 3109
+  },
+  {
+   "unlock": 119,
+   "trophies": 3138
+  },
+  {
+   "unlock": 120,
+   "trophies": 3167
+  },
+  {
+   "unlock": 121,
+   "trophies": 3196
+  },
+  {
+   "unlock": 122,
+   "trophies": 3225
+  },
+  {
+   "unlock": 123,
+   "trophies": 3254
+  },
+  {
+   "unlock": 124,
+   "trophies": 3283
+  },
+  {
+   "unlock": 125,
+   "trophies": 3312
+  },
+  {
+   "unlock": 126,
+   "trophies": 3341
+  },
+  {
+   "unlock": 127,
+   "trophies": 3370
+  },
+  {
+   "unlock": 128,
+   "trophies": 3399
+  }
+ ],
+ "tabs": [
+  {
+   "tab": 2,
+   "unlocks": 7
+  },
+  {
+   "tab": 3,
+   "unlocks": 22
+  },
+  {
+   "tab": 4,
+   "unlocks": 60
+  },
+  {
+   "tab": 5,
+   "unlocks": 90
+  },
+  {
+   "tab": 6,
+   "unlocks": 106
+  },
+  {
+   "tab": 7,
+   "unlocks": 119
+  }
+ ]
+}

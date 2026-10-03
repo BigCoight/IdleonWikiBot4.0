@@ -1,0 +1,35 @@
+{
+  "Hoops:0": {"minigame": "Hoops", "index": 0, "text": "+{% Damage to Monsters", "levelSlot": 419},
+  "Hoops:1": {"minigame": "Hoops", "index": 1, "text": "+{% Coins dropped by monsters", "levelSlot": 420},
+  "Hoops:2": {
+    "minigame": "Hoops",
+    "index": 2,
+    "text": "+{% Class EXP when killing monsters",
+    "levelSlot": 421
+  },
+  "Hoops:3": {
+    "minigame": "Hoops",
+    "index": 3,
+    "text": "+{% Efficiency for all Skills, like Mining and Choppin!",
+    "levelSlot": 422
+  },
+  "Darts:0": {
+    "minigame": "Darts",
+    "index": 0,
+    "text": "+{% Extra Damage against Monsters!",
+    "levelSlot": 435
+  },
+  "Darts:1": {"minigame": "Darts", "index": 1, "text": "+{ Talent PTS for the first page!", "levelSlot": 436},
+  "Darts:2": {
+    "minigame": "Darts",
+    "index": 2,
+    "text": "All Vault upgrades are }x Cheaper!",
+    "levelSlot": 437
+  },
+  "Darts:3": {
+    "minigame": "Darts",
+    "index": 3,
+    "text": "+{% Movement Speed, so you can run faster!",
+    "levelSlot": 438
+  }
+}

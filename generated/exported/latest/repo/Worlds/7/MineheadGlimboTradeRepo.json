@@ -1,0 +1,144 @@
+{
+  "0": {"index": 0, "item": "Coral3", "costGrowth": 1.06, "vaultUpgrade": 2, "vaultRaiseBoosted": true},
+  "1": {
+    "index": 1,
+    "item": "Pearl6",
+    "costGrowth": 1.005,
+    "vaultUpgrade": 3,
+    "vaultRaiseBoosted": true
+  },
+  "2": {
+    "index": 2,
+    "item": "Refinery3",
+    "costGrowth": 1.2,
+    "vaultUpgrade": 13,
+    "vaultRaiseBoosted": false
+  },
+  "3": {
+    "index": 3,
+    "item": "Refinery4",
+    "costGrowth": 1.1,
+    "vaultUpgrade": 21,
+    "vaultRaiseBoosted": true
+  },
+  "4": {"index": 4, "item": "w7B1b", "costGrowth": 1.4, "vaultUpgrade": 32, "vaultRaiseBoosted": false},
+  "5": {
+    "index": 5,
+    "item": "Critter7A",
+    "costGrowth": 1.06,
+    "vaultUpgrade": 43,
+    "vaultRaiseBoosted": false
+  },
+  "6": {
+    "index": 6,
+    "item": "Refinery5",
+    "costGrowth": 1.1,
+    "vaultUpgrade": 45,
+    "vaultRaiseBoosted": true
+  },
+  "7": {
+    "index": 7,
+    "item": "Coral4",
+    "costGrowth": 1.06,
+    "vaultUpgrade": 50,
+    "vaultRaiseBoosted": true
+  },
+  "8": {
+    "index": 8,
+    "item": "Refinery6",
+    "costGrowth": 1.1,
+    "vaultUpgrade": 54,
+    "vaultRaiseBoosted": true
+  },
+  "9": {
+    "index": 9,
+    "item": "Critter9A",
+    "costGrowth": 1.05,
+    "vaultUpgrade": 56,
+    "vaultRaiseBoosted": true
+  },
+  "10": {
+    "index": 10,
+    "item": "Timecandy5",
+    "costGrowth": 1.01,
+    "vaultUpgrade": 57,
+    "vaultRaiseBoosted": false
+  },
+  "11": {
+    "index": 11,
+    "item": "Refinery7",
+    "costGrowth": 1.1,
+    "vaultUpgrade": 58,
+    "vaultRaiseBoosted": true
+  },
+  "12": {
+    "index": 12,
+    "item": "Refinery8",
+    "costGrowth": 1.3,
+    "vaultUpgrade": 61,
+    "vaultRaiseBoosted": false
+  },
+  "13": {
+    "index": 13,
+    "item": "Soul8",
+    "costGrowth": 1.35,
+    "vaultUpgrade": 63,
+    "vaultRaiseBoosted": true
+  },
+  "14": {
+    "index": 14,
+    "item": "Quest110",
+    "costGrowth": 1.35,
+    "vaultUpgrade": 65,
+    "vaultRaiseBoosted": true
+  },
+  "15": {
+    "index": 15,
+    "item": "w7B11b",
+    "costGrowth": 1.25,
+    "vaultUpgrade": 68,
+    "vaultRaiseBoosted": true
+  },
+  "16": {
+    "index": 16,
+    "item": "Critter10A",
+    "costGrowth": 1.07,
+    "vaultUpgrade": 71,
+    "vaultRaiseBoosted": true
+  },
+  "17": {
+    "index": 17,
+    "item": "Ladle",
+    "costGrowth": 1.25,
+    "vaultUpgrade": 75,
+    "vaultRaiseBoosted": true
+  },
+  "18": {
+    "index": 18,
+    "item": "Critter11",
+    "costGrowth": 1.2,
+    "vaultUpgrade": 81,
+    "vaultRaiseBoosted": true
+  },
+  "19": {
+    "index": 19,
+    "item": "Spelunking4",
+    "costGrowth": 1.25,
+    "vaultUpgrade": 85,
+    "vaultRaiseBoosted": true
+  },
+  "20": {
+    "index": 20,
+    "item": "SilverPen",
+    "costGrowth": 1.5,
+    "vaultUpgrade": 87,
+    "vaultRaiseBoosted": true
+  },
+  "21": {
+    "index": 21,
+    "item": "Refinery9",
+    "costGrowth": 1.5,
+    "vaultUpgrade": 89,
+    "vaultRaiseBoosted": false
+  }
+}
