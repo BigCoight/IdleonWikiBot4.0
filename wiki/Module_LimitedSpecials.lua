@@ -12,6 +12,7 @@
 local data = mw.loadJsonData('Module:LimitedSpecials/data.json')
 
 local p = {}
+local T = require('Module:GameTable')
 
 --- The wiki's banner picture of each period, by the period's first build.
 local BANNERS = {
@@ -113,36 +114,36 @@ end
 local function row(period, offer)
     local link = offer.item and ('|link=' .. offer.item) or '|link='
     local note = (NOTES[period.first] or {})[offer.slot] or ''
-    -- Each cell opens with "| ": a cell whose text starts with "+" or "-"
-    -- would otherwise read as a caption or a row ("+1 Hat Rack multi ...").
-    return table.concat({
-        '|-',
-        '| [[File:' .. (PICTURES[offer.name] or offer.picture) .. '.png|50px' .. link .. ']]',
-        '| ' .. offer.name .. note,
-        '| ' .. lines(offer.description),
-        '| ' .. (offer.max and exact(offer.max) or '&infin;'),
-        '| ' .. costs(offer),
-    }, '\n')
+    return { key = offer.slot, cells = {
+        image = '[[File:' .. (PICTURES[offer.name] or offer.picture) .. '.png|50px' .. link .. ']]',
+        name = offer.name .. note,
+        description = lines(offer.description),
+        max = offer.max and exact(offer.max) or '&infin;',
+        costs = costs(offer),
+    } }
 end
 
-local function period_text(period, newest)
+local function period_text(frame, period, newest)
     local out = { heading(period, newest) }
     local banner = BANNERS[period.first]
     if banner then table.insert(out, '[[File:' .. banner .. '|center]]') end
-    table.insert(out, '{| class="wikitable" style="text-align:center"')
-    table.insert(out, '|-')
-    table.insert(out, '! Image !! Name !! Description !! Max Purchases !! Gem Costs')
-    for _, offer in ipairs(period.offers) do table.insert(out, row(period, offer)) end
-    table.insert(out, '|}')
+    local rows = {}
+    for _, offer in ipairs(period.offers) do table.insert(rows, row(period, offer)) end
+    table.insert(out, T.draw(frame, { name = 'period ' .. period.first, title = 'name', style = 'text-align:center',
+        rows = rows, columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
+            { id = 'description', head = 'Description' }, { id = 'max', head = 'Max Purchases' },
+            { id = 'costs', head = 'Gem Costs' } } }))
     return table.concat(out, '\n')
 end
 
 function p.periods(frame)
     local out = {}
     for index, period in ipairs(data.periods) do
-        table.insert(out, period_text(period, index == 1))
+        table.insert(out, period_text(frame, period, index == 1))
     end
-    return frame:preprocess(table.concat(out, '\n\n'))
+    -- Each table comes from Module:GameTable expanded; the headings and
+    -- banners hold no template.
+    return table.concat(out, '\n\n')
 end
 
 return p
