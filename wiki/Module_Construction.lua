@@ -59,13 +59,23 @@ function p.tinyFlags(frame)
     return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
 end
 
+-- Each tier: the chance a new Tiny Cog is it, and what each kind of cog gives
+-- at it, as the board writes it: a multiplier, its label the board's.
 function p.tinyCogs(frame)
-    local rows = {}
-    for _, one in ipairs(data.tinyCogs.tiers) do
-        rows[#rows + 1] = { key = one.tier, cells = { tier = 'T' .. string.format('%d', one.tier), chance = T.chance(one.chance) } }
+    local columns = { { id = 'tier', head = 'Tier' }, { id = 'chance', head = 'Chance' } }
+    for at, kind in ipairs(data.tinyCogs.bonuses or {}) do
+        columns[#columns + 1] = { id = 'k' .. at, head = mw.text.trim((kind.label:gsub('^x%s*', ''))) }
     end
-    return T.draw(frame, { style = 'text-align:center;', caption = 'Tiny Cog Tiers', rows = rows,
-        columns = { { id = 'tier', head = 'Tier' }, { id = 'chance', head = 'Chance' } } })
+    local rows = {}
+    for at, one in ipairs(data.tinyCogs.tiers) do
+        local cells = { tier = 'T' .. string.format('%d', one.tier), chance = T.chance(one.chance) }
+        for k, kind in ipairs(data.tinyCogs.bonuses or {}) do
+            local multi = kind.multipliers[at]
+            cells['k' .. k] = multi and (string.format('%.10g', multi) .. 'x') or '&mdash;'
+        end
+        rows[#rows + 1] = { key = one.tier, cells = cells }
+    end
+    return T.draw(frame, { form = 'table', style = 'text-align:center;', caption = 'Tiny Cog Tiers', rows = rows, columns = columns })
 end
 
 -- A boost range, low to high percent, or a dash for a tier that rolls none.

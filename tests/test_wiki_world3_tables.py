@@ -128,3 +128,11 @@ def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> Non
     # Unlock costs from the refinery screen's list; Refinery9 asks for the game's filler material and is left out.
     assert [one["unlock"] for one in salts] == [None, 40, 150, 300, 500, 750, 10000, 100000]
     assert salts[1]["unlockSalt"] == "Redox Salts"
+
+
+def test_each_tiny_cog_kind_multiplies_by_tier(extracted: Callable[[str], Version]) -> None:
+    bonuses = _page(construction.construction_data, extracted("1.22"))["tinyCogs"]["bonuses"]
+    assert [one["label"] for one in bonuses] == ["x Total Flaggy Rate", "x Total Build Rate", "x Total Construction XP"]
+    # SmallCogBonus: 2, 4 and 1 times (25 + 25 * tier^2) * (1 + tier / 5), shown as 1 + bonus / 100.
+    assert [round(one["multipliers"][0], 4) for one in bonuses] == [1.5, 2.0, 1.25]
+    assert [round(one["multipliers"][9], 4) for one in bonuses] == [115.8, 230.6, 58.4]

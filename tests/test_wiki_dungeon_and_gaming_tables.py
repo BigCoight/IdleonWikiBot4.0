@@ -19,7 +19,10 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 def test_gaming_lists(extracted: Callable[[str], Version]) -> None:
     page = _page(gaming.gaming_data, extracted("1.22"))
     assert len(page["mutations"]) == 9
-    assert page["shellRanks"][1] == {"rank": 2, "evolutions": 55}
+    assert page["shellRanks"][2] == {"rank": 2, "evolutions": 55, "picture": 2}
+    # The screen's pictures: one each to rank 8, then five ranks a picture, the last from rank 39.
+    pictures = {one["rank"]: one["picture"] for one in page["shellRanks"]}
+    assert [pictures[rank] for rank in (0, 8, 9, 13, 14, 38, 39)] == [0, 8, 9, 9, 10, 14, 15]
     # A guess draws its death cards among ten.
     assert page["bogLog"][0] == {"guess": 1, "hours": 1, "safe": 0.9}
     assert page["snails"][:2] == ["Buckie Dumbo", "Newbie"]

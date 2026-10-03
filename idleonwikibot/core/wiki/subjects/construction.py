@@ -7,7 +7,8 @@ columns, each with its row, column and the flag requirement the board shows
 
 `TinyCogRollRepo` holds how a new Tiny Cog is rolled; ``tinyCogs`` gives each
 tier's chance with no bonus to the roll (T1 first), and how many kinds a cog
-can be, each as likely.
+can be, each as likely; ``bonuses`` (`TinyCogBonusRepo`) each kind's label and
+its multiplier at each tier, ``1 + SmallCogBonus / 100``.
 
 `JewelCogTierRepo` holds each Jewel Cog tier: ``jewelCogs`` gives its name, the
 chance a new cog stops at it and reaches it or better, and the boost it rolls
@@ -37,6 +38,7 @@ from idleonwikibot.repos.world3.jewel_cog_tier_repo import JewelCogTierRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
 from idleonwikibot.repos.world3.refinery_unlock_repo import RefineryUnlockRepo
+from idleonwikibot.repos.world3.tiny_cog_bonus_repo import TinyCogBonusRepo
 from idleonwikibot.repos.world3.tiny_cog_roll_repo import ONLY, TinyCogRollRepo
 
 
@@ -53,9 +55,14 @@ def _board(source: Source, kind: str) -> list[list[Any]]:
 def _tiny_cogs(source: Source) -> dict[str, Any]:
     roll = source.repo(TinyCogRollRepo).get(ONLY)
     assert roll is not None, "the tiny_cog_roll code fact is missing: run extract --facts-only"
+    bonuses: dict[int, dict[str, Any]] = {}
+    for one in source.repo(TinyCogBonusRepo).as_list:
+        kind = bonuses.setdefault(one.kind, {"label": one.label, "multipliers": []})
+        kind["multipliers"].append(1 + one.bonus / 100)
     return {
         "kinds": roll.kinds,
         "tiers": [{"tier": at, "chance": chance} for at, chance in enumerate(roll.tier_chances(), start=1)],
+        "bonuses": [bonuses[kind] for kind in sorted(bonuses)],
     }
 
 

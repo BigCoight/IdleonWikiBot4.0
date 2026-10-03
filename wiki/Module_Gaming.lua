@@ -90,17 +90,57 @@ function p.mutations(frame)
         { id = 'name', head = 'Mutation/<br/>Plant Name' }, { id = 'effect', head = 'Effect' } } })
 end
 
+-- The Elegant Seashell's ranks, grouped by the picture the Gaming screen draws
+-- them with (the game's own rule: each early rank its own, then five ranks to
+-- a picture, the last picture for every rank after). A rank's total is the
+-- plant evolutions it takes to reach it; its rank-up, those past the rank
+-- before. Counts are exact and written in full. Three pictures to a row.
 function p.shellRanks(frame)
-    local rows, before = {}, 0
+    local lang = mw.getContentLanguage()
+    local groups, order, last = {}, {}, -1
     for _, one in ipairs(data.shellRanks) do
-        -- The wiki holds a picture for the first ranks only; a rank past them has none.
-        local file = mw.title.makeTitle('File', 'Elegant Seashell Tier ' .. string.format('%d', one.rank) .. '.png')
-        local picture = (file and file.file and file.file.exists) and ('[[' .. file.prefixedText .. '|link=]]<br>') or ''
-        rows[#rows + 1] = { key = one.rank, cells = {
-            rank = picture .. "'''Rank " .. string.format('%d', one.rank - 1) .. "'''",
-            need = "'''Total:''' " .. T.amount(one.evolutions) .. "<br>'''To Rank Up:''' " .. T.amount(one.evolutions - before),
+        if one.picture then
+            if not groups[one.picture] then
+                groups[one.picture] = {}
+                order[#order + 1] = one.picture
+            end
+            table.insert(groups[one.picture], one)
+            last = math.max(last, one.picture)
+        end
+    end
+    local before = {}
+    local previous = 0
+    for _, one in ipairs(data.shellRanks) do
+        before[one.rank] = previous
+        previous = one.evolutions
+    end
+    local rows = {}
+    for _, picture in ipairs(order) do
+        local ranks = groups[picture]
+        local first, final = ranks[1].rank, ranks[#ranks].rank
+        local label
+        if picture == last then
+            label = 'Ranks ' .. string.format('%d', first) .. '+'
+        elseif first == final then
+            label = 'Rank ' .. string.format('%d', first)
+        else
+            label = 'Ranks ' .. string.format('%d', first) .. ' ~ ' .. string.format('%d', final)
+        end
+        local lines = {}
+        for _, one in ipairs(ranks) do
+            local total = lang:formatNum(one.evolutions)
+            local up = lang:formatNum(one.evolutions - (before[one.rank] or 0))
+            if #ranks == 1 then
+                lines[#lines + 1] = "'''Total:''' " .. total .. "<br>'''To Rank Up:''' " .. up
+            else
+                lines[#lines + 1] = "* '''Total For Rank " .. string.format('%d', one.rank) .. ":''' " .. total ..
+                    "<br>'''To Rank Up:''' " .. up
+            end
+        end
+        rows[#rows + 1] = { key = string.format('%d', picture), cells = {
+            rank = '[[File:Elegant Seashell Tier ' .. string.format('%d', picture + 1) .. ".png|link=]]<br>'''" .. label .. "'''",
+            need = (#ranks > 1 and '\n' or '') .. table.concat(lines, '\n'),
         } }
-        before = one.evolutions
     end
     return T.draw(frame, { name = 'shellRanks', form = 'table', class = 'wikitable mw-collapsible', perRow = 3, head = false,
         caption = 'Total Plants Evolved Requirement For Rank Up', rows = rows,

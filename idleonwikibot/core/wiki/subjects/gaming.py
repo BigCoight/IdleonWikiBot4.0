@@ -1,7 +1,8 @@
 """``Module:Gaming/data.json``: Gaming's Superbits and Palette, laid out as their screens draw them, and its lists.
 
 ``mutations`` (`GamingMutationRepo`) holds each mutation's text, ``shellRanks``
-(`GamingSeashellRankRepo`) the plant evolutions each Elegant Seashell rank needs,
+(`GamingSeashellRankRepo`) the plant evolutions each Elegant Seashell rank needs
+and the picture the screen draws it with,
 ``bogLog`` (`BogLogGuessRepo`) each guess's hours won and the chance it is safe
 (the death cards among ``BOG_LOG_CARDS``), ``snails`` (`GamingSnailRankRepo`)
 each snail rank's name and ``paletteTips`` (`GamingPaletteTipRepo`) the
@@ -125,7 +126,7 @@ def gaming_data(source: Source, version: str) -> DataPage:
         "palette": palette(source),
         "mutations": [{"index": one.index, "text": str(one.description)} for one in source.repo(GamingMutationRepo).as_list],
         "shellRanks": [
-            {"rank": one.rank, "evolutions": one.evolutions_required}
+            {"rank": one.rank, "evolutions": one.evolutions_required, "picture": one.picture}
             for one in source.repo(GamingSeashellRankRepo).as_list
         ],
         "bogLog": [

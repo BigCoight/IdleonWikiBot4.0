@@ -55,6 +55,7 @@ from idleonwikibot.core.extract.forge_card_drop import FORGE_CARD_DROP
 from idleonwikibot.core.extract.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.core.extract.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.core.extract.gaming_layout import GAMING_LAYOUT
+from idleonwikibot.core.extract.gaming_pictures import SEASHELL_PICTURES
 from idleonwikibot.core.extract.guild_giftbox import GUILD_GIFTBOX
 from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.core.extract.item_uses import ITEM_USES
@@ -100,6 +101,7 @@ from idleonwikibot.core.extract.table_rules import TABLE_RULES
 from idleonwikibot.core.extract.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.tier_chains import TIER_CHAINS
+from idleonwikibot.core.extract.tiny_cog_bonus import TINY_COG_BONUS
 from idleonwikibot.core.extract.tiny_cog_roll import TINY_COG_ROLL
 from idleonwikibot.core.extract.tome_rules import TOME_RULES
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
@@ -191,6 +193,8 @@ FACTS: tuple[Fact, ...] = (
     JEWEL_COG_ROLL,
     BOOST_COG_ROLL,
     REFINERY_UNLOCKS,
+    SEASHELL_PICTURES,
+    TINY_COG_BONUS,
     RIFT_SCREEN,
     JEWEL_RULES,
     LAB_BOARD,
