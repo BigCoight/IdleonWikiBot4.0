@@ -1,6 +1,6 @@
 # Task W19 — Make the wiki look good on a phone, and everywhere
 
-**Model:** Opus · **Size:** L · **Touches:** `wiki/Module_GameTable.lua`, `Template:GameTable/styles.css`, the modules that draw through them, a proposed rule for `MediaWiki:Mobile.css`, `standards/wiki_editing.md`
+**Model:** Opus · **Size:** XL · **Touches:** `wiki/Module_GameTable.lua`, `Template:GameTable/styles.css`, the modules that draw through them, a proposed rule for `MediaWiki:Mobile.css`, `standards/wiki_editing.md`
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, then
 W13's decisions 501 and 502 in
@@ -21,6 +21,9 @@ the board standard this task builds on.
 > that possible?
 >
 > I want to see a few ways of rendering the tables
+>
+> Old tables before the big GameTable merge still use their custom table
+> structure, we should migrate all tables to GameTables
 
 ## What there is, measured 2026-10-02
 
@@ -38,6 +41,27 @@ the board standard this task builds on.
   and Cargo queries are on many more.
 - The example that started this: Gaming's Palette, 8 columns at about 45px
   each on a 375px phone, words broken letter by letter (now a board).
+
+## Every bot table drawn through `Module:GameTable` (added 2026-10-03)
+
+Tables drawn before `Module:GameTable` keep their own structure, so the shared
+look, the phone fixes and the opt-in do not reach them. **Every table a bot
+module draws moves onto `Module:GameTable`** (`p.draw`, or `p.cards` for a
+board), its rows and columns unchanged, its design carried by the new look.
+
+Measured on `main` 2026-10-03 (`wiki/Module_*.lua`; re-measure, and include
+modules W16 and W20 add):
+
+- **No `Module:GameTable` at all (16)**: Caverns (15 table builds), Tasks (5),
+  Arcade, Enemy and SailingShips (4 each), Forging (3), Bosses, RoyalArmory,
+  SushiStation and SkillMastery (2 each), Dungeons, CardTable, ItemTable,
+  SetTable, ItemSections, CurrencyIcon (1 each; CurrencyIcon may not be a
+  table).
+- **Partly migrated**: Alchemy (7 table builds), Sneaking (8), Spelunking (5),
+  Breeding (4), Cooking (3), Summoning and WindWalker (2 each): the tables they
+  still build by hand.
+- Each module migrated is rendered before and after on every page that uses
+  it, at 375px and desktop, row for row; published with the maintainer's go.
 
 ## Several renderings to choose from
 
@@ -130,5 +154,8 @@ go. Merge `main` before touching the module.
 - Research's Grid is a board.
 - The `MediaWiki:Mobile.css` rule, tested, handed over with what it fixes.
 - The guide carries the cards-or-table rule and the two-width check.
+- Every table a bot module draws goes through `Module:GameTable`; a count of
+  hand-built tables in `wiki/Module_*.lua` reaches zero, with any exception
+  named.
 - The new look is opt-in: off by default, switched on by the gadget and by the
   reader toggle, both tested logged out and logged in, at 375px and desktop.
