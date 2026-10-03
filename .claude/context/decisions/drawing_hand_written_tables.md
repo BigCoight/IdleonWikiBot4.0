@@ -253,3 +253,9 @@ answers:
 - **Each icon has its name on hover and links to its row** in the tables below.
 - **The pictures are the game's own set, uploaded fresh** (the background, every
   `LabBonus` and `ConsoleJwl` picture), not the wiki's existing files.
+- **Rings: the fixed connection ranges and Sapphire Rhombol's line-width ring**
+  (the maintainer's answer, after the trace showed the game draws only the
+  latter, on hover): dashed rings at the fixed ranges `Labb("Dist")` gives, and
+  the 150 px ring, each from the game's numbers.
+- **The background repeats the game's two parallax layers** (`LabBGa0`, then
+  `LabBGa1` over it) across the board's width, one picture.

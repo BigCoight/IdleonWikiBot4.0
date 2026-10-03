@@ -63,6 +63,7 @@ from idleonwikibot.core.extract.jelly_screen import JELLY_SCREEN
 from idleonwikibot.core.extract.jewel_rules import JEWEL_RULES
 from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
 from idleonwikibot.core.extract.killroy_shop_rules import KILLROY_SHOP
+from idleonwikibot.core.extract.lab_board import LAB_BOARD
 from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.core.extract.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.core.extract.master_class_tasks import MASTER_CLASS_TASKS
@@ -185,6 +186,7 @@ FACTS: tuple[Fact, ...] = (
     TINY_COG_ROLL,
     RIFT_SCREEN,
     JEWEL_RULES,
+    LAB_BOARD,
     TOME_RULES,
     BOSS_RULES,
     FORGE_CARD_DROP,

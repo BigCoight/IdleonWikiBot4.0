@@ -98,3 +98,17 @@ def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Ve
     # Spice 14 is foraged by the Blue Jeans Group: the territory list's fifteenth row is the pet arena's.
     assert jewels["Emerald Pyramite"]["cost"]["spiceTerritory"] == "The Blue Jeans Group"
     assert len(page["chips"]) == 22
+
+
+def test_the_mainframe_board_places_every_node_and_jewel(extracted: Callable[[str], Version]) -> None:
+    board = _page(laboratory.laboratory_data, extracted("1.22"))["board"]
+    assert (len(board["nodes"]), len(board["jewels"])) == (18, 24)
+    # Positions are icon centres from the background's corner, attached 58 px down the screen.
+    amethyst = board["jewels"][0]
+    assert (amethyst["x"], amethyst["y"]) == (76, 134 - 58)
+    # Fixed ranges: Pyrite Rhombol and Pure Opal Navette 80, the Tesseract jewels 100; others 80 with no bonus.
+    fixed = {one["name"]: one["range"] for one in board["jewels"] if one["fixed"]}
+    assert fixed == {"Pyrite Rhombol": 80, "Pure Opal Navette": 80, "Deadly Wrath Jewel": 100,
+                     "North Winds Jewel": 100, "Eternal Energy Jewel": 100}
+    assert board["ring"] == {"jewel": "Sapphire Rhombol", "radius": 150, "width": 3, "colour": "#0099cc"}
+    assert (board["width"], board["height"]) == (2100, 416)

@@ -8,6 +8,11 @@
 - **Chips** (`LabChipRepo`): each chip's text, its value and its Chip Repository
   cost.
 
+- **The board** (`LabBoardSpotRepo`, `LabBoardRepo`): every node and jewel at
+  its centre on the board with its connection range and whether it is fixed,
+  its picture, the Prism, the ring the screen draws, and the board's width; see
+  :mod:`core.wiki.lab_board` for the pictures.
+
 A cost is an item by name, a meal by name (`CookingMealRepo`) and a spice by
 its number with the fight of the territory that forages it (`CookingSpiceRepo`):
 the game names no spice, the wiki names each after its territory.
@@ -18,12 +23,15 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki import lab_board
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
 from idleonwikibot.repos.world4.jewel_rules_repo import ONLY, JewelRulesRepo
+from idleonwikibot.repos.world4.lab_board_repo import ONLY as BOARD
+from idleonwikibot.repos.world4.lab_board_repo import LabBoardRepo, LabBoardSpotRepo
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
@@ -80,6 +88,37 @@ def _chips(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+#: The space the board leaves right of its furthest icon, and the step its width is rounded up to.
+BOARD_MARGIN, BOARD_STEP = 24, 100
+
+
+def board(source: Source) -> dict[str, Any]:
+    """The mainframe board: every spot from `LabBoardSpotRepo`, its picture, and the board's own layout."""
+    layout = source.repo(LabBoardRepo).get(BOARD)
+    assert layout is not None, "the lab_board code fact is missing: run extract --facts-only"
+    spots = source.repo(LabBoardSpotRepo).as_list
+    files = {"node": lab_board.node_file, "jewel": lab_board.jewel_file}
+    halves = {"node": layout.node_frame, "jewel": layout.jewel_offset}
+
+    def drawn(kind: str) -> list[dict[str, Any]]:
+        return [
+            {"number": one.number, "name": said(one.name), "x": one.x, "y": one.y, "range": one.range,
+             "fixed": one.fixed, "file": files[kind](said(one.name))}
+            for one in spots if one.kind == kind
+        ]
+
+    right = max(one.x + halves[one.kind] for one in spots)
+    ringed = next(one for one in spots if one.kind == "jewel" and one.number == layout.ring.jewel)
+    return {
+        "width": -(-(right + BOARD_MARGIN) // BOARD_STEP) * BOARD_STEP, "height": lab_board.HEIGHT,
+        "background": lab_board.BACKGROUND_FILE, "nodeHalf": layout.node_frame, "jewelHalf": layout.jewel_offset,
+        "prism": {"file": lab_board.PRISM_FILE, "x": 0, "y": layout.prism_y - layout.background_y},
+        "ring": {"jewel": said(ringed.name), "radius": layout.ring.radius, "width": layout.ring.width,
+                 "colour": layout.ring.colour},
+        "nodes": drawn("node"), "jewels": drawn("jewel"),
+    }
+
+
 def laboratory_data(source: Source, version: str) -> DataPage:
     """The Laboratory's mainframe nodes, jewels and chips."""
     payload = {
@@ -91,6 +130,7 @@ def laboratory_data(source: Source, version: str) -> DataPage:
         "nodeForJewels": said(source.repo(LabBonusRepo).as_list[_node(source)].name),
         "jewels": _jewels(source),
         "chips": _chips(source),
+        "board": board(source),
     }
     return DataPage(
         title="Module:Laboratory/data.json",
