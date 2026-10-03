@@ -25,6 +25,7 @@ FILES = {
     "Module:Colosseum/sandbox": ("Module_Colosseum_sandbox.lua", ""),
     "Module:Laboratory/sandbox": ("Module_Laboratory_sandbox.lua", ""),
     "Module:Skilling/sandbox": ("Module_Skilling_sandbox.lua", ""),
+    "Module:Breeding/sandbox": ("Module_Breeding_sandbox.lua", ""),
 }
 GO = "--go" in sys.argv
 asked = dict(one.rsplit("=", 1) for one in sys.argv[1:] if "=" in one)

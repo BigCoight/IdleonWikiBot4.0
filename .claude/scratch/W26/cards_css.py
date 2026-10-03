@@ -21,6 +21,30 @@ FRAME = """	border: 1px solid var(--accent-1);
 	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);"""
 
 CHANGES = [
+    # A chip's value keeps its line breaks (a list of costs): a block of
+    # inline pieces, each piece a picture-and-number pair.
+    (
+        """.gt-chip .gt-value,
+.gt-chip .gt-value span,
+.gt-chip .gt-value a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-weight: bold;
+}""",
+        """.gt-chip .gt-value {
+	display: inline-block;
+	font-weight: bold;
+}
+
+.gt-chip .gt-value span,
+.gt-chip .gt-value a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	vertical-align: middle;
+}""",
+    ),
     # Board cards and key lines take the frame; a card's own style (its colour)
     # is written on the card and still wins.
     (
@@ -107,8 +131,10 @@ CHANGES = [
 	margin: 0.5em 0;
 }
 
-/* The cards themselves, under the caption: the part that folds. */
+/* The cards themselves, under the caption: the part that folds. Below the
+   [Collapse] toggle, which would otherwise narrow the grid beside it. */
 .gt-list {
+	clear: both;
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 	align-items: stretch;
@@ -222,7 +248,7 @@ CHANGES = [
 	min-width: 0;
 	padding: 2px 10px;
 	border: 1px solid rgba(128, 128, 128, 0.45);
-	border-radius: 999px;
+	border-radius: 12px;
 	background: rgba(128, 128, 128, 0.12);
 	line-height: 1.4;
 }
@@ -231,10 +257,6 @@ CHANGES = [
 .gt-chip {
 	flex-wrap: wrap;
 	max-width: 100%;
-}
-
-.gt-chip .gt-value {
-	flex-wrap: wrap;
 }
 
 /* A label holding a picture ([[File:Smithing.png]]LV) stays on one line. */
@@ -293,7 +315,7 @@ CHANGES = [
         """@media screen and (max-width: 850px) {
 	/* A table's caption wraps and stays in view while the table scrolls, so
 	   its [Collapse] is on the screen. */
-	.gt-scroll > table.gt-table > caption {
+	.gt-scroll table.gt-table > caption {
 		position: sticky;
 		left: 0;
 		max-width: calc(100vw - 32px);

@@ -71,6 +71,17 @@ CHANGES = {
             """        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 20%;' |Name" },""",
         ),
     ],
+    # A price in a resource is a quantity too (the maintainer, 2026-10-03).
+    "Breeding": [
+        (
+            "local costs = '[[File:PetDeadCell.png|32px|link=]] Dead DNA: ' .. T.amount(one.dna)",
+            "local costs = T.amount(one.dna) .. 'x [[File:PetDeadCell.png|32px|link=]] Dead DNA'",
+        ),
+        (
+            "if one.meal then costs = costs .. '<br/>' .. meal(one.meal) .. ': ' .. T.amount(one.mealCost) end",
+            "if one.meal then costs = costs .. '<br/>' .. T.amount(one.mealCost) .. 'x ' .. meal(one.meal) end",
+        ),
+    ],
     "Skilling": [
         (
             "ore = '{{ItemDisplay|' .. one.ore .. '}} x' .. T.amount(one.ores),",

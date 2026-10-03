@@ -19,7 +19,7 @@
 local p = {}
 
 local DRAFT = true
-local DRAFT_SUBJECTS = { Anvil = true, Colosseum = true, Dungeon = true, Events = true, Laboratory = true, Skilling = true }
+local DRAFT_SUBJECTS = { Anvil = true, Breeding = true, Colosseum = true, Dungeon = true, Events = true, Laboratory = true, Skilling = true }
 
 local CONTROL = { gt_module = true, gt_fn = true }
 
