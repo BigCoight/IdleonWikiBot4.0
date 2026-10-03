@@ -297,6 +297,7 @@ sends nothing.
 | `Module:Arcade/data.json` | `ArcadeShop` |
 | `Module:Area/data.json` | none: drawn from the JSON |
 | `Module:AtomCollider/data.json` | none: drawn from the JSON |
+| `Module:Beanstalk/data.json` | none: drawn from the JSON |
 | `Module:BigFish/data.json` | none: drawn from the JSON |
 | `Module:BonusBallot/data.json` | none: drawn from the JSON |
 | `Module:Bosses/data.json` | none: drawn from the JSON |

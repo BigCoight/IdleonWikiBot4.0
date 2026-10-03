@@ -640,6 +640,10 @@
   "title": "Module:PortalRequirements"
  },
  {
+  "file": "Module_Beanstalk.lua",
+  "title": "Module:Beanstalk"
+ },
+ {
   "file": "Module_Gallery.lua",
   "title": "Module:Gallery"
  },

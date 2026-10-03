@@ -20,6 +20,7 @@ from idleonwikibot.core.extract.arcade_ball import ARCADE_BALL
 from idleonwikibot.core.extract.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
 from idleonwikibot.core.extract.atom_rules import ATOM_RULES
+from idleonwikibot.core.extract.beanstalk_bonus import BEANSTALK_BONUS
 from idleonwikibot.core.extract.boost_cog_roll import BOOST_COG_ROLL
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
 from idleonwikibot.core.extract.breeding_upgrades import BREEDING_UPGRADES
@@ -195,6 +196,7 @@ FACTS: tuple[Fact, ...] = (
     REFINERY_UNLOCKS,
     SEASHELL_PICTURES,
     TINY_COG_BONUS,
+    BEANSTALK_BONUS,
     RIFT_SCREEN,
     JEWEL_RULES,
     LAB_BOARD,
