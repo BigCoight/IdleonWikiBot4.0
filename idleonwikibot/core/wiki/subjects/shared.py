@@ -318,6 +318,24 @@ def notation_figure(value: float) -> str:
     return f"{float(value):.{max(4, whole_digits)}g}"
 
 
+def scaling_curve(func: str, x1: float, x2: float) -> dict[str, Any] | None:
+    """A curve from one of the game's scalings (a function name and two numbers).
+
+    ``decay`` and ``decayMulti`` are kept; ``bigBase`` is ``x1`` plus ``x2`` a
+    level; ``add`` with ``x2`` of 0 and ``addDECAY`` are ``x1`` a level (the
+    latter only to level 50,000). None for a scaling with no notation here
+    (``add`` with an ``x2``, ``intervalAdd``, ``reduce``): its mark is left for
+    the page to say it cannot fill.
+    """
+    if func in ("decay", "decayMulti"):
+        return curve(func, x1=x1, x2=x2)
+    if func == "bigBase":
+        return curve("add", per=x2, base=x1)
+    if func == "addDECAY" or (func == "add" and not x2):
+        return curve("addDecay" if func == "addDECAY" else "add", per=x1)
+    return None
+
+
 #: The forms a fill takes from its curve: the value (the game's ``{``), the
 #: multiplier ``1 + value / 100`` (its ``}``), and the value rounded up.
 FORMS = ("value", "multi", "up")

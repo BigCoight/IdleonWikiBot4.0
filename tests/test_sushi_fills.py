@@ -98,3 +98,19 @@ class TestOnTheLatestBuild:
         sushi = sushi_station.sushi_rows(source)
         assert sushi[0]["knowledgeCurve"] == {"kind": "add", "per": 20}
         assert {row["perfectedTimes"] for row in sushi} == {2}
+
+
+class TestTheBubbleScreensDollar:
+    SCREEN = (
+        'this._DummyList=a.engine.getGameAttribute("CustomLists").h.AlchemyDescription[0][0],'
+        '0==this._DummyNumber&&5==this._DummyNumber2?this._DummyText=y.replace(this._DummyText,"$",""+f(x)):'
+        '0==this._DummyNumber&&7==this._DummyNumber2?(this._DummyText=y.replace(this._DummyText,"{",""+v),'
+        'this._DummyText=y.replace(this._DummyText,"$","Pickaxes_and_Fishing_Rods.")):0,'
+        "a.engine.gameAttributes.h.DummyText=this._DummyText"
+    )
+
+    def test_a_string_is_kept_and_an_expression_reads_the_player(self) -> None:
+        from idleonwikibot.core.extract.alchemy_bubble_fills import _read as read_bubbles
+
+        assert read_bubbles(self.SCREEN) == {
+            "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}

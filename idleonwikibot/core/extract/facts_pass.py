@@ -13,6 +13,7 @@ from pathlib import Path
 
 from tree_sitter import Tree
 
+from idleonwikibot.core.extract.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
@@ -172,6 +173,7 @@ FACTS: tuple[Fact, ...] = (
     LORE_PAGE_READ,
     *TABLE_RULES,
     SUSHI_UPGRADE_FILLS,
+    ALCHEMY_BUBBLE_FILLS,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,

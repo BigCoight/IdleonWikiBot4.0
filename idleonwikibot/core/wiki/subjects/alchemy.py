@@ -32,11 +32,17 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    scaling_curve,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.world2.alchemy_bubble_fill_repo import AlchemyBubbleFillRepo
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_rules_repo import (
     AlchemyLevelUpGiftRepo,
@@ -74,7 +80,15 @@ def item_type(items: ItemRepo, key: str) -> str | None:
 
 
 def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
+    """Each cauldron's bubbles in the game's order.
+
+    ``curve`` is the bonus the text's ``{`` stands for, from the bubble's
+    scaling (absent where the scaling has no notation). ``dollar`` is the
+    fixed words the screen writes at ``$``; ``dollarReadsSave`` marks a ``$``
+    the screen fills from the player (HP, speed, the cauldrons' totals).
+    """
     items = source.repo(ItemRepo)
+    fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillRepo).as_list}
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in CAULDRONS}
     for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron not in found:
@@ -102,6 +116,14 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
                 "materials": materials,
             }
         )
+        row = found[one.cauldron][-1]
+        if scaling is not None and scaling.x1 is not None and scaling.x2 is not None:
+            drawn = scaling_curve(str(scaling.func), float(scaling.x1), float(scaling.x2))
+            if drawn is not None:
+                row["curve"] = drawn
+        fill = fills.get((CAULDRONS.index(one.cauldron), int(one.index)))
+        if fill is not None:
+            row.update({"dollar": fill.text} if fill.text is not None else {"dollarReadsSave": True})
     return found
 
 

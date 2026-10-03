@@ -22,6 +22,7 @@
 
 local data = mw.loadJsonData('Module:Alchemy/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -341,6 +342,21 @@ function p.gift(frame)
             { id = 'condition', head = 'Condition' }, { id = 'note', head = 'Notes' } }, rows = rows })
 end
 
+-- A bubble's text with its `$` settled: the words the game writes there (a
+-- TOOLS bubble's tools), or, where the game reads the player, "Total bonus: $"
+-- dropped (it only reports the player's total) and any other `$` left as a
+-- mark the page cannot fill.
+local function dollarSettled(one)
+    local text = tostring(one.text or '')
+    if one.dollar then
+        return (text:gsub('%$', function() return one.dollar end))
+    end
+    if one.dollarReadsSave then
+        text = text:gsub('%s*Total bonus:%s*%$', '')
+    end
+    return text
+end
+
 -- Each bubble of one cauldron as its card's arguments, the editors' notes
 -- standing in for the drawn values they name.
 local function cards(wanted)
@@ -348,8 +364,12 @@ local function cards(wanted)
     local out = {}
     for _, one in ipairs(data.cauldrons[wanted] or {}) do
         -- The card fills { with its bonus; the game writes some values as } or $.
-        local bonus = one.text
-        if not bonus:find('{', 1, true) then bonus = bonus:gsub('[}%$]', '{', 1) end
+        local bonus = dollarSettled(one)
+        if one.dollarReadsSave then
+            bonus = bonus:gsub('%$', 'X')
+        elseif not bonus:find('{', 1, true) then
+            bonus = bonus:gsub('[}%$]', '{', 1)
+        end
         bonus = bonus:gsub('%s*@%s*', ' ')
         -- The game's font draws ] as a superscript 2 (BUG] is Bug²).
         local values = { number = figure(one.number), name = (T.name(one.name):gsub('%]', '²')), bonus = bonus,
@@ -377,6 +397,9 @@ local function cards(wanted)
             local value = (note[param] and note[param] ~= '') and note[param] or values[param]
             if value and value ~= '' then card[param] = value end
         end
+        -- The Quick Look fills the game's own text from the bubble's curve.
+        card.quick = (note.bonus and note.bonus ~= '') and note.bonus or dollarSettled(one)
+        card.curve = one.curve
         out[#out + 1] = card
     end
     return out
@@ -411,10 +434,16 @@ function p.quickLook(frame)
     local rows = {}
     for _, card in ipairs(cards(wanted)) do
         if card.name ~= 'Bubble' then
-            -- The bonus with its value mark written x: +{ and { as x, {x and {% as
-            -- the x or % after them.
-            local effect = (card.bonus or ''):gsub('%+{', '+x'):gsub('{x', 'x'):gsub('{%%', '%%'):gsub('{', 'x')
-                :gsub('}', '')
+            -- The bonus with its marks filled from the bubble's curve: `{` the
+            -- bonus, `}` one plus it in hundredths; a mark with no curve, or one
+            -- the game fills from the player, is X.
+            local fill = {}
+            if card.curve then
+                fill['{'] = PerLevel.text(card.curve)
+                fill['}'] = PerLevel.text(card.curve, 'multi')
+            end
+            local effect = tostring(card.quick or ''):gsub('%s*@%s*', ' ')
+                :gsub('[{}%$]', function(mark) return fill[mark] or 'X' end)
             local materials = {}
             if card.material1 then materials[#materials + 1] = '{{ItemDisplay|' .. card.material1 .. '}}' end
             if card.icon1 then materials[#materials + 1] = '{{Icons|' .. card.icon1 .. '|text=' .. card.icon1 .. '}}' end
