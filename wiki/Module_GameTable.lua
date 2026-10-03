@@ -237,6 +237,12 @@ local function formOf(frame, spec, role)
     if style and FORMS[style] then return style end
     if spec.form and FORMS[spec.form] then return spec.form end
     if (spec.perRow or 1) > 1 or spec.head == false then return 'table' end
+    -- A table with no rows keeps its headings, so a reader sees it is empty.
+    local any = false
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then any = true break end
+    end
+    if not any then return 'table' end
     local columns, unnamed, long = 0, 0, false
     for _, column in ipairs(spec.columns) do
         if column.head then
@@ -470,6 +476,28 @@ function p.draw(frame, spec)
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
     end
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+--- The cells a row template draws (an editors' template that writes one table
+--- row: `|-`, then cells separated by `||` or on lines of their own), as a
+--- list, so a module can hand them to p.draw. The template stays the source of
+--- what it computes. A cell's own attributes (`style="..." | text`) are dropped.
+function p.templateCells(frame, title, args)
+    local text = frame:expandTemplate({ title = title, args = args })
+    text = mw.text.trim(text):gsub('^|%-[^\n]*\n?', '')
+    local cells = {}
+    for line in mw.text.gsplit(text, '\n', true) do
+        local first = line:sub(1, 1)
+        if first == '|' or first == '!' then
+            for cell in mw.text.gsplit(line:sub(2), first .. first, true) do
+                local content = cell:match('^[^|{%[]*=[^|{%[]*|(.*)$') or cell
+                cells[#cells + 1] = mw.text.trim(content)
+            end
+        elseif #cells > 0 then
+            cells[#cells] = cells[#cells] .. '\n' .. line
+        end
+    end
+    return cells
 end
 
 --- A game's board of cards, in the board's shape on every screen

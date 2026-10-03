@@ -19,8 +19,11 @@ from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 ROOT = Path(__file__).resolve().parents[3]
 module = sys.argv[1]
 limit = int(sys.argv[sys.argv.index("--pages") + 1]) if "--pages" in sys.argv else 10_000
-draft = (ROOT / "wiki" / f"Module_{module}.lua").read_text(encoding="utf-8")
 gametable = (ROOT / "wiki" / "Module_GameTable.lua").read_text(encoding="utf-8")
+# The module under test reads the local Module:GameTable draft, inlined in
+# place of its require, so a helper not yet published is the one it calls.
+draft = (ROOT / "wiki" / f"Module_{module}.lua").read_text(encoding="utf-8").replace(
+    "require('Module:GameTable')", "(function()\n" + gametable + "\nend)()")
 
 
 def lua(text):
@@ -52,9 +55,10 @@ def text(fragment):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
 
 
-def cells(h):
+def cells(h, heads=True):
     body = re.sub(r"<style.*?</style>", "", h, flags=re.S)
-    return [t for t in (text(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", body, flags=re.S)) if t]
+    tag = "t[dh]" if heads else "td"
+    return [t for t in (text(c) for c in re.findall(rf"<{tag}[^>]*>(.*?)</{tag}>", body, flags=re.S)) if t]
 
 
 def scan(h):
@@ -97,8 +101,7 @@ for i in range(0, len(pages), 50):
             q = ", ".join(f"[ {lua(k)} ] = {lua(v)}" for k, v in args.items())
             # The draft module runs as the console's own; Module:GameTable is the
             # local draft too, loaded in its place.
-            question = (f"package.loaded['Module:GameTable'] = nil; "
-                        f"print(p[ {lua(fn)} ](mw.getCurrentFrame():newChild{{title = {lua(page)}, args = {{{q}}}}}))")
+            question = (f"print(p[ {lua(fn)} ](mw.getCurrentFrame():newChild{{title = {lua(page)}, args = {{{q}}}}}))")
             got = w._call({"action": "scribunto-console", "title": f"Module:{module}", "content": draft,
                            "question": question, "token": token, "clear": "1"}, post=True)
             if got.get("type") != "normal":
@@ -110,7 +113,9 @@ for i in range(0, len(pages), 50):
             # Each cell's text as often in the draft's render as in the live
             # one: a table's cells counted as cells, a card's as text.
             whole, after_cells = text(after), collections.Counter(cells(after))
-            missing = [c for c, n in collections.Counter(cells(before)).items()
+            # Cards print no heading row: a heading cell is not looked for there.
+            carded = 'class="gt-up' in after
+            missing = [c for c, n in collections.Counter(cells(before, heads=not carded)).items()
                        if after_cells[c] < n and whole.count(c) < n]
             sb, sa = scan(before), scan(after)
             worse = {k: (sb[k], sa[k]) for k in sb if sa[k] > sb[k]}

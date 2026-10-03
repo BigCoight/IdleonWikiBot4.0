@@ -66,7 +66,8 @@ function p.battles(frame)
     local shown = COLOURS[colour + 1]
     local reads = reader()
     local name = mw.ustring.lower(shown.name) .. 'Battles'
-    local out = { "{|class='wikitable'", '!Name!!Enemy!!Bonus!!Attack!!HP!!Speed' }
+    local raw, rows = { "{|class='wikitable'", '!Name!!Enemy!!Bonus!!Attack!!HP!!Speed' }, {}
+    local ids = { 'name', 'enemy', 'bonus', 'attack', 'hp', 'speed' }
     for _, at in ipairs(stone and stone.opponents or {}) do
         local one = battle(at)
         local values = {
@@ -75,18 +76,32 @@ function p.battles(frame)
             Difficulty = one.difficulty and string.format('%.10g', one.difficulty) or '',
         }
         local note = reads.get(name, one.name) or {}
-        local call = { '{{SummoningBattle/Row' }
+        local args, call = {}, { '{{SummoningBattle/Row' }
         for _, param in ipairs(BATTLE) do
             local value = (note[param] and note[param] ~= '') and note[param] or values[param]
+            args[param] = value
             call[#call + 1] = param .. '=' .. value
         end
-        out[#out + 1] = table.concat(call, '|') .. '}}'
+        raw[#raw + 1] = table.concat(call, '|') .. '}}'
+        -- The row template computes a battle's attack, health and speed; its
+        -- cells go to Module:GameTable as they are.
+        local cells, drawn = T.templateCells(frame, 'SummoningBattle/Row', args), {}
+        for i, id in ipairs(ids) do drawn[id] = cells[i] or '' end
+        rows[#rows + 1] = { key = one.name, cells = drawn }
     end
-    out[#out + 1] = '|}'
-    for _, line in ipairs(reads.problems(name)) do out[#out + 1] = line end
-    local text = table.concat(out, '\n')
-    if frame.args.raw == '1' then return text end
-    return frame:preprocess(text)
+    -- raw=1 shows the template calls, for checking a note.
+    if frame.args.raw == '1' then
+        raw[#raw + 1] = '|}'
+        return table.concat(raw, '\n')
+    end
+    -- One form for every colour: a picture, a name, the bonus, and the
+    -- battle's numbers as chips.
+    local out = T.draw(frame, { name = name, form = 'upgrade', rows = rows, columns = {
+        { id = 'name', head = 'Name' }, { id = 'enemy', head = 'Enemy' }, { id = 'bonus', head = 'Bonus' },
+        { id = 'attack', head = 'Attack' }, { id = 'hp', head = 'HP' }, { id = 'speed', head = 'Speed' } } })
+    local problems = reads.problems(name)
+    if #problems > 0 then out = out .. '\n' .. table.concat(problems, '\n') end
+    return out
 end
 
 function p.upgrades(frame)
