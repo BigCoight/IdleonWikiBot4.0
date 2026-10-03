@@ -36,6 +36,8 @@ SOURCE_FIELDS: tuple[str, ...] = (
     "origin",
     "runtime",
     "condition",
+    "when",
+    "gone",
 )
 
 
@@ -185,6 +187,10 @@ def item_source_data(source: Source, version: str) -> DataPage:
             if skill and not said.get("page"):
                 said["page"] = skill[0]
             said["condition"] = _condition(source, one.condition)
+            # The editions or periods a time-limited source ran in, and whether
+            # the current build no longer gives the item that way.
+            said["when"] = ", ".join(one.when)
+            said["gone"] = not one.available
             row: dict[str, Any] = {"item": item, "ordering": at}
             for field in SOURCE_FIELDS:
                 row.update(item_field(field, said.get(field)))

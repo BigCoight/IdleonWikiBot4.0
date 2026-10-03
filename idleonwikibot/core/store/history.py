@@ -10,7 +10,9 @@ beside ``exported/latest/``:
 
 - ``limited_specials.json`` -- the Limited Specials panel's slots
   (:mod:`core.store.limited_specials`);
-- ``event_shop.json`` -- the event shop's edition (:mod:`core.store.event_shop`).
+- ``event_shop.json`` -- the event shop's edition (:mod:`core.store.event_shop`);
+- ``event_prizes.json`` -- each box's table and the live minigame's prizes
+  (:mod:`core.store.event_prizes`).
 
 Each file is ``{"builds": [...]}``, **one record per capture, oldest build
 first**, every capture included: one that sold nothing records an empty value
@@ -18,6 +20,11 @@ rather than being left out, so the history says where a lineup stopped. A record
 carries the capture's label, its bundle's `sha256`, the Steam manifest it came
 from and when that was published (:mod:`core.store.published`), so the history
 stands without either archive's register.
+
+**A box in ``event_prizes.json`` that the record before it holds unchanged is
+written** ``{"box": id, "same": true}``, and so is a minigame: a box changes a
+few times a year and a build's boxes are some tens of kilobytes. :func:`read`
+gives every record its whole value.
 
 **A record is written once and never re-derived.** :func:`fill` adds the captures
 a history lacks, reading each capture's archived bundle once for every subject,
@@ -37,12 +44,13 @@ from typing import Any
 
 from idleonwikibot.core.extract.early_output import normalise
 from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
 from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS
 from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.sections import Extractor
-from idleonwikibot.core.store import event_shop, limited_specials
+from idleonwikibot.core.store import event_prizes, event_shop, limited_specials
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import published
@@ -53,10 +61,18 @@ FOLDER = "history"
 #: Each subject: its file, and the key its value is filed under in a record.
 LIMITED_SPECIALS = ("limited_specials.json", "lineup")
 EVENT_SHOP = ("event_shop.json", "edition")
-SUBJECTS = (LIMITED_SPECIALS, EVENT_SHOP)
+EVENT_PRIZES = ("event_prizes.json", "prizes")
+SUBJECTS = (LIMITED_SPECIALS, EVENT_SHOP, EVENT_PRIZES)
+
+#: The subjects whose boxes are written ``{"box": id, "same": true}`` where
+#: the record before holds them unchanged, by file, with their value's key.
+COMPACT = {EVENT_PRIZES[0]: EVENT_PRIZES[1]}
+
+#: A part of a record that repeats the record before it.
+SAME = "same"
 
 #: The sections a record is read from, by subject.
-_SECTIONS = (limited_specials.SECTION, event_shop.UPGRADES_SECTION)
+_SECTIONS = (limited_specials.SECTION, event_shop.UPGRADES_SECTION, event_prizes.MONSTERS)
 
 
 def folder(exported_root: Path) -> Path:
@@ -65,19 +81,58 @@ def folder(exported_root: Path) -> Path:
 
 
 def read(path: Path) -> list[dict[str, Any]]:
-    """Every record in one history file, oldest build first; empty if there is none."""
+    """Every record in one history file, oldest build first, each with its value;
+    empty if there is none."""
     if not path.is_file():
         return []
-    return list(json.loads(path.read_text(encoding="utf-8"))["builds"])
+    records = list(json.loads(path.read_text(encoding="utf-8"))["builds"])
+    key = COMPACT.get(path.name)
+    if key is not None:
+        before: dict[str, Any] = {}
+        for one in records:
+            one[key] = _expanded(before, one[key])
+            before = one[key]
+    return records
 
 
 def write(path: Path, records: list[dict[str, Any]]) -> None:
+    """Write ``records``, each with its value; a compact subject's repeats are marked."""
+    key = COMPACT.get(path.name)
+    if key is not None:
+        records = [
+            {**one, key: _compacted(records[at - 1][key] if at else {}, one[key])}
+            for at, one in enumerate(records)
+        ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps({"builds": records}, indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
         newline="\n",
     )
+
+
+def _compacted(before: dict[str, Any], value: dict[str, Any]) -> dict[str, Any]:
+    """``value`` with each box ``before`` holds unchanged, and an unchanged
+    minigame, written as the same."""
+    held = {one["box"]: one for one in before.get("boxes", [])}
+    boxes = [
+        {"box": one["box"], SAME: True} if held.get(one["box"]) == one else one
+        for one in value.get("boxes", [])
+    ]
+    minigame: Any = value.get("minigame", [])
+    if minigame and minigame == before.get("minigame"):
+        minigame = {SAME: True}
+    return {"boxes": boxes, "minigame": minigame}
+
+
+def _expanded(before: dict[str, Any], value: dict[str, Any]) -> dict[str, Any]:
+    """A compacted value whole again, ``before`` being the record before's."""
+    held = {one["box"]: one for one in before.get("boxes", [])}
+    boxes = [held[one["box"]] if one.get(SAME) else one for one in value.get("boxes", [])]
+    minigame = value.get("minigame", [])
+    if isinstance(minigame, dict) and minigame.get(SAME):
+        minigame = before.get("minigame", [])
+    return {"boxes": boxes, "minigame": minigame}
 
 
 def record(entry: VersionEntry, key: str, value: Any) -> dict[str, Any]:
@@ -97,6 +152,7 @@ def values_of_sections(directory: Path) -> dict[str, Any]:
     return {
         LIMITED_SPECIALS[0]: limited_specials.lineup_of_sections(directory) or [],
         EVENT_SHOP[0]: event_shop.edition_of_sections(directory),
+        EVENT_PRIZES[0]: event_prizes.of_sections(directory),
     }
 
 
@@ -105,7 +161,9 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
     tree = parse(data)
     code = normalise(data)
     facts, _refused = read_facts(
-        tree if code is data else parse(code), code, (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES)
+        tree if code is data else parse(code),
+        code,
+        (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES, EVENT_BOXES),
     )
     extractor = Extractor(tree)
     sections = {
@@ -123,9 +181,15 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
         if event_shop.UPGRADES_SECTION in sections
         else []
     )
+    monsters = (
+        set(extractor.evaluate(sections[event_prizes.MONSTERS]))
+        if event_prizes.MONSTERS in sections
+        else set()
+    )
     return {
         LIMITED_SPECIALS[0]: limited_specials.lineup(mtx) or [],
         EVENT_SHOP[0]: event_shop.edition(dict(facts), ninja),
+        EVENT_PRIZES[0]: event_prizes.value(dict(facts), monsters),
     }
 
 

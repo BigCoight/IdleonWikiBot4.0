@@ -30,6 +30,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.core.extract.event_boxes import INVENTORY
+from idleonwikibot.core.extract.event_minigames import SCREEN
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.enums.source_kind import SourceKind
@@ -44,10 +46,14 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
+from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -78,6 +84,15 @@ CUSTOM_ORIGIN = "overrides/tables/custom_sources.toml"
 #: rather than one item, which the item join drops for the same reason a computed
 #: drop argument is refused.
 WEEKLY_ITEMS = "Items"
+
+#: The behaviour each named route reads, by the kinds it gives. A code grant
+#: compiled into the same behaviour is the same hand-out, unnamed, and is
+#: replaced where the named route gives the item.
+REPLACES = {
+    SourceKind.EventBox: f"{INVENTORY}.",
+    SourceKind.ItemUse: f"{INVENTORY}.",
+    SourceKind.EventMinigame: f"{SCREEN}.",
+}
 
 #: How the bundle names an actor type's own behaviour and a map's own behaviour.
 #: The number in each is an id one of the game's own tables gives a name to -- a
@@ -119,11 +134,15 @@ def rolled_chance(per_roll: float, rolls: float) -> float:
 class ItemSourceRepo(Repository[ItemSources]):
     """Every item, with every place it comes from, keyed by internal name.
 
-    An aggregator. Thirteen routes run: a monster's own drops and the shared
+    An aggregator. Sixteen routes run: a monster's own drops and the shared
     drop tables it can roll onto, anvil recipes and anvil production, the
     refinery, the fishing pools, five kinds of shop, quest rewards, post office
-    rewards, what the game's own code hands out, and the hand-written table for
-    what the game says nowhere.
+    rewards, the time-limited sources (event boxes, event minigames and the
+    Limited Specials, every edition and period), what one item gives when
+    used, a random event boss's unique drop, what the game's own code hands
+    out, and the hand-written table for what the game says nowhere. A code
+    grant compiled into the behaviour a named route reads is that route's
+    hand-out, unnamed, and is left out where the route gives the item.
 
     **A repository may only be a route here if it has been decided to be one.**
     `overrides/names/item_routes.toml` holds the verdict for every repository
@@ -168,9 +187,18 @@ class ItemSourceRepo(Repository[ItemSources]):
     code: ItemCodeGrantRepo
     monsters: MonsterRepo
     maps: MapRepo
+    timely: TimelySourceRepo
+    uses: ItemUseOutcomeRepo
+    #: None for a build older than this table; see `Repository.optional_dependencies`.
+    random_events: RandomEventRewardRepo | None
+    names: DisplayNameRepo
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
+
+        self._timely(found)
+        self._item_uses(found)
+        self._random_events(found)
 
         self._drops(found)
         self._drop_tables(found)
@@ -472,7 +500,12 @@ class ItemSourceRepo(Repository[ItemSources]):
         """
         names = self._handler_names()
         for entry in self.code.as_list:
+            replaced = tuple(
+                REPLACES[one.kind] for one in found.get(str(entry.item), []) if one.kind in REPLACES
+            )
             for grant in entry.grants:
+                if replaced and str(grant.reference).startswith(replaced):
+                    continue
                 bundle = str(grant.bundle) if grant.bundle else ""
                 name, named_by = names.get(
                     str(grant.reference), ("", SourceNamedBy.Unnamed)
@@ -488,6 +521,78 @@ class ItemSourceRepo(Repository[ItemSources]):
                         runtime=grant.runtime,
                     )
                 )
+
+    def _item(self, item: str) -> tuple[str, SourceNamedBy]:
+        """An item's display name, for a source that is an item: a box, an item used."""
+        name = self.names.resolved(NameSource.ITEM, item)
+        return (name, SourceNamedBy.Item) if name else ("", SourceNamedBy.Unnamed)
+
+    def _timely(self, found: dict[str, list[ItemSource]]) -> None:
+        """Every event box, event minigame and Limited Specials period that gave an item.
+
+        `TimelySourceRepo` reads every edition from the build that ran it; a
+        source the current build no longer gives is kept, marked unavailable,
+        with the editions or periods it ran in.
+        """
+        for row in self.timely.as_list:
+            if row.kind is SourceKind.EventBox:
+                name, named_by = self._item(row.reference)
+            elif row.name:
+                name, named_by = row.name, SourceNamedBy.Row
+            else:
+                name, named_by = "", SourceNamedBy.Kind
+            found[row.item].append(
+                ItemSource(
+                    kind=row.kind,
+                    reference=row.reference,
+                    name=name,
+                    named_by=named_by,
+                    origin="TimelySourceRepo",
+                    quantity=row.quantity,
+                    chance=row.chance,
+                    when=list(row.when),
+                    available=row.available,
+                    runtime=row.runtime,
+                )
+            )
+
+    def _item_uses(self, found: dict[str, list[ItemSource]]) -> None:
+        """Every item another item gives when used: the Gem Envelope's gems, the
+        Skeleton Key's prizes.
+
+        An outcome behind a state test holds its chance only while the test
+        holds, so it keeps no chance; a quantity the code computes keeps none.
+        """
+        for outcome in self.uses.as_list:
+            if outcome.item is None:
+                continue
+            name, named_by = self._item(outcome.used)
+            found[str(outcome.item)].append(
+                ItemSource(
+                    kind=SourceKind.ItemUse,
+                    reference=outcome.used,
+                    name=name,
+                    named_by=named_by,
+                    origin="ItemUseOutcomeRepo",
+                    quantity=outcome.quantity,
+                    chance=None if outcome.states else outcome.chance,
+                )
+            )
+
+    def _random_events(self, found: dict[str, list[ItemSource]]) -> None:
+        """Every unique drop of a random event's boss, at 1 in its odds."""
+        for reward in self.random_events.as_list if self.random_events else []:
+            name, named_by = self._monster(reward.boss)
+            found[reward.item].append(
+                ItemSource(
+                    kind=SourceKind.RandomEvent,
+                    reference=reward.boss,
+                    name=name,
+                    named_by=named_by,
+                    origin="RandomEventRewardRepo",
+                    chance=1 / float(reward.one_in) if float(reward.one_in) else None,
+                )
+            )
 
     def _recipes(self, found: dict[str, list[ItemSource]]) -> None:
         """Everything the anvil can craft."""

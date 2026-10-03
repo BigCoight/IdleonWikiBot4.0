@@ -46,5 +46,15 @@ class SourceKind(StrEnum):
     #: The reference names the script and handler, so the claim can be followed
     #: back to the call rather than argued about.
     Code = "Code"
+    #: Opened from an event box.
+    EventBox = "EventBox"
+    #: Won from an event's minigame.
+    EventMinigame = "EventMinigame"
+    #: Sold as one of the gem shop's Limited Specials.
+    LimitedSpecial = "LimitedSpecial"
+    #: Given by using another item.
+    ItemUse = "ItemUse"
+    #: Dropped by a random event's boss.
+    RandomEvent = "RandomEvent"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

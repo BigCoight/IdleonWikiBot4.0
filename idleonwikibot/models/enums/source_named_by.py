@@ -37,6 +37,9 @@ class SourceNamedBy(StrEnum):
     #: The row the source was read from spells the name out itself -- a quest's
     #: title, a gem shop entry's heading, a post office box's own name.
     Row = "Row"
+    #: The reference is an item id and the item table names it: the event box
+    #: opened, the item used.
+    Item = "Item"
     #: A person wrote the name in ``overrides/tables/custom_sources.toml``.
     Written = "Written"
     #: The kind is the whole answer and there is no second thing to name. An

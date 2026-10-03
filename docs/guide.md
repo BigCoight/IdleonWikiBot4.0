@@ -330,14 +330,17 @@ python -m idleonwikibot archive event-shop
 
 Adds every capture that `exported/history/` lacks: what each build sold of the
 game's time-limited content, one record per capture -- the Gem Shop's Limited
-Specials (`limited_specials.json`) and the event shop's edition
-(`event_shop.json`). Each capture's archived bundle is read once for both, from
+Specials (`limited_specials.json`), the event shop's edition
+(`event_shop.json`), and each event box's table with the live minigame's prizes
+(`event_prizes.json`, a box unchanged from the record before written as the
+same). Each capture's archived bundle is read once for all three, from
 `archive-old/` first, where this checkout has it, then `archive/`; a record
 already held is never re-derived. The folder is committed: it is the only copy
 git holds of what the builds before the renumbering sold. A capture filed by
 `archive capture` or `update` is added when it is filed.
-`LimitedSpecialsHistoryRepo` and `EventShopHistoryRepo` read it. A bundle takes
-fifteen seconds or more, so `--workers` reads several at once.
+`LimitedSpecialsHistoryRepo`, `EventShopHistoryRepo` and `TimelySourceRepo`
+read it. A bundle takes fifteen seconds or more, so `--workers` reads several at
+once.
 
 ```bash
 python -m idleonwikibot archive history --workers 6

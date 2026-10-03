@@ -21,12 +21,7 @@
 # regeneration cannot touch what you type here.
 
 [[source]]
-items = ["Quest50", "CardsY11", "CardsY12", "StoneWeb", "StoneT1eb", "StoneAeB"]
-name = "Summer Cooler"
-page = "Summer Cooler"
-
-[[source]]
-items = ["CardsY14", "StoneT1e", "StoneHelm1b", "CardsY1", "CardsY2", "Pearl4", "FoodEvent8", "FoodEvent7", "FoodEvent6", "FoodEvent1"]
+items = ["FoodEvent8", "FoodEvent7", "FoodEvent6"]
 name = "2021 Giftmas Box"
 page = "2021 Giftmas Box"
 
@@ -84,11 +79,6 @@ name = "Alchemy: Level up Gift"
 page = "Alchemy#Level up Gift"
 
 [[source]]
-items = ["Trophy9", "FoodPotYe3", "FoodPotYe2", "PremiumGem", "StoneA3b", "StoneW2", "StoneA2", "StonePremLUK", "StoneHelm6", "StoneW6", "ExpBalloon1", "ExpBalloon2", "ExpBalloon3", "ResetFrag", "Timecandy4", "Timecandy3", "Timecandy2", "Timecandy1"]
-name = "Guild Giftbox"
-page = "Guild Giftbox"
-
-[[source]]
 items = ["StampA1", "StampA2", "StampB1", "StampB2"]
 name = "Start"
 
@@ -111,11 +101,6 @@ page = "Alchemy#Liquid Shop"
 items = ["StoneW1", "StoneA1", "StoneT1", "StoneHelm1", "StoneA1b"]
 name = "Alchemy: Weak UPG Stone"
 page = "Alchemy#Liquid Shop"
-
-[[source]]
-items = ["Pearl3", "Pearl2", "Pearl1"]
-name = "Beach Oyster"
-page = "Beach Oyster"
 
 [[source]]
 items = ["StoneT1e", "StoneHelm1b"]
@@ -229,24 +214,8 @@ page = "Mimic"
 # The six event sources 3.0 held as a dict of source-to-item rather than a loop.
 
 [[source]]
-items = ["EquipmentHats42"]
-name = "Giftmas Event"
-
-[[source]]
-items = ["EquipmentHats51"]
-name = "Valenslimes Day Event"
-
-[[source]]
 items = ["EquipmentHats55"]
 name = "Steam Launch Event"
-
-[[source]]
-items = ["EquipmentHats56"]
-name = "Easter Event"
-
-[[source]]
-items = ["EquipmentHats63"]
-name = "Summer Break Event"
 
 [[source]]
 items = ["Trophy14"]
