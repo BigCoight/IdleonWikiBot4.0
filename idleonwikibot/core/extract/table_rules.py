@@ -16,12 +16,18 @@ shapes:
 
 from __future__ import annotations
 
+import re
+
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of, text_of_bytes
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.rule_expressions import branch_rule, rules_fact
+from idleonwikibot.core.extract.rule_expressions import (
+    branch_node,
+    branch_rule,
+    rules_fact,
+)
 
 
 def function_rule(body: Node, source: bytes) -> dict[str, object]:
@@ -105,8 +111,8 @@ SAILING_RULES = rules_fact(
     "a captain or ship slot's cost, and the frame a ship's level draws",
 )
 DIVINITY_RULES = rules_fact(
-    "divinity_rules", "Divinity", ("OfferingCost", "OfferingOdds"),
-    "an offering's cost and odds by divines pleased",
+    "divinity_rules", "Divinity", ("OfferingCost", "OfferingOdds", "StyleLvReq"),
+    "an offering's cost and odds by divines pleased, and the Divinity level each style opens at",
 )
 ARCANE_RULES = rules_fact(
     "arcane_rules", "ArcaneType", ("ArcaneMapMulti",),
@@ -133,6 +139,18 @@ REFINERY_RULES = rules_fact(
     "refinery_rules", "Refinery", ("PowerCAP", "CostsMulti", "PowerPerCycle"),
     "a salt rank's power cap, cost multiplier and power per cycle",
 )
+BUTTON_RULES = rules_fact(
+    "button_rules", "Minehead", ("Button_Task", "Button_REQ", "Button_BonusPerTime"),
+    "the Button's task and requirement by presses made, and each bonus's amount per press",
+)
+MINEHEAD_OPPONENT_RULES = rules_fact(
+    "minehead_opponent_rules", "Minehead", ("MaxHP_Opp", "Mines_Opp"),
+    "a Depth Charge opponent's hit points and depth charges by its place in the fight order",
+)
+POST_OFFICE_RULES = rules_fact(
+    "post_office_rules", "PostOfficeINFO", ("BonusAmount",),
+    "a post office box's bonus by the boxes a character has put in it",
+)
 DUNGEON_PARTY = rules_fact(
     "dungeon_party_rule", "DungeonStat", ("DropRate_Adjust",),
     "the dungeon drop rate by party size",
@@ -145,11 +163,30 @@ ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
 )
+FLAG_RULES = rules_fact(
+    "flag_rules", "WorkbenchStuff", ("FlagReq",),
+    "a Construction board slot's flag requirement by its slot",
+)
+STACK_CAP = rules_fact(
+    "stack_cap", "MaxCapacity", ("HardCappy",),
+    "the most any stack holds, the cap every item capacity is taken under",
+)
+RIFT_RULES = rules_fact(
+    "rift_rules", "RiftStuff", ("Mob", "mobHP", "Task", "riftBonus"),
+    "a Rift level's monster, health and task, and the level each Rift bonus opens at",
+)
+WORSHIP_MOB_RULES = rules_fact(
+    "worship_mob_rules", "2inputs", ("WorshipMobHpMulti",),
+    "a Worship enemy's health multiplier by its size and rank",
+)
 
 
 def read_breeding_rules(root: Node, source: bytes) -> Record:
-    """Breedability's multiplier and heart, and the shiny level's day requirement.
+    """Breedability's multiplier and heart, an egg's rarity's multiplier, and the shiny level's day requirement.
 
+    ``3rdMulti`` is the egg rarity's factor on the chance to breed the next pet,
+    ``1 + (.25 * rarity ** 1.4 + (rarity / 3) ** 6)`` of ``Breeding[0][0]``, once
+    the breeding screen's switch ``_GenINFO[53][1]`` is on.
     ``SpecialPassives`` answers ``"REQ"`` with the days a shiny level needs,
     given the level ``"Lv"`` counts; both are the one branch. ``heart`` is the
     heart a pet's breedability draws, ``"PetBrd" + Math.min(9, Math.floor(
@@ -158,7 +195,7 @@ def read_breeding_rules(root: Node, source: bytes) -> Record:
     counts hearts with a ``+1`` inside the cap, which is a different number.
     """
     body = function_body(root, source, "Breeding")
-    rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "SpecialPassives")}
+    rules = {key: branch_rule(body, source, key) for key in ("2ndMulti", "3rdMulti", "SpecialPassives")}
     heart = sub_expression(
         root, source, "the breedability heart",
         "^Math[.]min[(]9,Math[.]floor[(]Math[.]pow[(].*2ndMulti.*_GenINFO.44.*_GenINFO.46",
@@ -170,7 +207,7 @@ def read_breeding_rules(root: Node, source: bytes) -> Record:
 BREEDING_RULES = Fact(
     name="breeding_rules",
     block=None,
-    about="breedability's multiplier and the days each shiny level needs",
+    about="breedability's multiplier, an egg rarity's multiplier and the days each shiny level needs",
     read=read_breeding_rules,
 )
 
@@ -281,6 +318,86 @@ KILLROY_RULE = Fact(
     read=read_killroy_rules,
 )
 
+#: The anvil's purchase with monster drops: it buys only below this many points.
+ANVIL_CAP = re.compile(
+    rb'(\d+)>\w+\.asNumber\(\w+\.engine\.getGameAttribute\("AnvilPAstats"\)\[2\]\)&&\([^;]{0,300}?'
+    rb'_customBlock_RunCodeOfType\("Costs2TypeAnvilPA"\)'
+)
+
+
+def read_anvil_rules(root: Node, source: bytes) -> Record:
+    """An Anvil point's cost in monster drops, and the most points drops buy.
+
+    ``AnvilProduceStats("Costs2")`` is the next point's cost with ``AnvilPAstats[2]``
+    points bought; the production screen buys one only while
+    ``cap > AnvilPAstats[2]``, read as ``cap``.
+
+    Raises:
+        FactNotFound: If the branch is missing or the cap is not written once.
+    """
+    caps = set(ANVIL_CAP.findall(source))
+    if len(caps) != 1:
+        raise FactNotFound(f"the anvil's drop purchase cap is written {len(caps)} ways, not one")
+    body = function_body(root, source, "AnvilProduceStats")
+    return {"block": "AnvilProduceStats", "rules": {"Costs2": branch_rule(body, source, "Costs2")},
+            "cap": int(caps.pop())}
+
+
+ANVIL_RULES = Fact(
+    name="anvil_rules",
+    block=None,
+    about="an Anvil point's cost in monster drops by the points bought with them, and the most drops buy",
+    read=read_anvil_rules,
+)
+
+#: The skills whose node gives more than one item a hit, by ``SkillStats``' branch.
+ORE_VALUES = ("MiningOreValue", "ChoppinOreValue", "CatchingOreValue")
+#: Spelunking's, a branch of `Spelunk` rather than of `SkillStats`.
+SPELUNKING_ORE_VALUE = "SpelunkingOreValue"
+
+
+def read_harvest_rules(root: Node, source: bytes) -> Record:
+    """The chance to harvest a node, and the items one hit gives.
+
+    ``ChanceToHarvest`` divides the skill's efficiency by the node's defence into
+    ``DummyNumbersStatManager.Chnc2HarvDN`` and returns
+    ``.25 <= DN ? Math.min(1.512*(DN - .0763)/(DN + 5), 1) : 0``; that last
+    term is stored alone (the division before it assigns with ``/=``). Each
+    ``<Skill>OreValue`` returns ``Math.floor(Math.max(Math.pow(i/(10*Defence),
+    .25 + Prowess), 1) ...)``, stored with the efficiency local ``i`` as its input.
+    ``Spelunk("SpelunkingOreValue")`` is the same term, its efficiency local the
+    input in the same way.
+
+    Raises:
+        FactNotFound: If a term is not found exactly once.
+    """
+    harvest = branch_node(function_body(root, source, "RunCodeOfTypeXforThingY"), source, "ChanceToHarvest")
+    chance = sub_expression(harvest, source, "the chance to harvest", "1[.]512", kind="ternary_expression")
+    rules = {"ChanceToHarvest": {"inputs": [], "statements": [], "expression": chance}}
+    stats = function_body(root, source, "SkillStats")
+    for key in ORE_VALUES:
+        value = sub_expression(
+            branch_node(stats, source, key), source, f"{key}'s items a hit",
+            "^Math[.]floor[(]Math[.]max[(]Math[.]pow[(]",
+        )
+        local = value[len("Math.floor(Math.max(Math.pow("):].split("/", 1)[0]
+        rules[key] = {"inputs": [local], "statements": [], "expression": value}
+    spelunk = sub_expression(
+        branch_node(function_body(root, source, "Spelunk"), source, SPELUNKING_ORE_VALUE), source,
+        "SpelunkingOreValue's items a hit", "^Math[.]floor[(]Math[.]max[(]Math[.]pow[(]",
+    )
+    local = spelunk[len("Math.floor(Math.max(Math.pow("):].split("/", 1)[0]
+    rules[SPELUNKING_ORE_VALUE] = {"inputs": [local], "statements": [], "expression": spelunk}
+    return {"block": "SkillStats", "rules": rules}
+
+
+HARVEST_RULES = Fact(
+    name="harvest_rules",
+    block=None,
+    about="the chance to harvest a skilling node by efficiency over defence, and the items a hit gives",
+    read=read_harvest_rules,
+)
+
 #: Every table rule, in the order the facts pass writes them.
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
@@ -293,11 +410,20 @@ TABLE_RULES: tuple[Fact, ...] = (
     GIANT_MOB,
     COOKING_RULES,
     REFINERY_RULES,
+    BUTTON_RULES,
+    MINEHEAD_OPPONENT_RULES,
+    POST_OFFICE_RULES,
     DUNGEON_PARTY,
     ARCADE_COST,
+    FLAG_RULES,
+    WORSHIP_MOB_RULES,
+    RIFT_RULES,
+    STACK_CAP,
     COIN_DROP,
     BREEDING_RULES,
     EGG_RULES,
     KILLROY_RULE,
+    ANVIL_RULES,
+    HARVEST_RULES,
 )
 

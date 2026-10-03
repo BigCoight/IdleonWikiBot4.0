@@ -12,6 +12,9 @@
 -- p.islands    every island, its treasures and the artifacts it can turn up
 -- p.artifacts  every artifact under its island, with each form's bonus
 -- p.captains   each captain bonus, its least roll and its most per tier
+-- p.slots      each captain and ship slot's cost
+-- p.frames     the ship level each frame is drawn from
+-- p.chests     each chest tier's base chance
 
 local data = mw.loadJsonData('Module:SailingShips/data.json')
 local Numbers = require('Module:NumberFormater')
@@ -127,7 +130,10 @@ end
 
 -- The game's text as drawn: `{` is the artifact's amount, a value the game
 -- fills from a save (`}` or `$`) is X, and `@` is a line break.
+-- The game's text, its running total ("Total Bonus: +}% coins") left out: the
+-- wiki has no save to fill it from.
 local function game_text(text, amount)
+    text = text:gsub('%s*Total[ _]Bonus:[^@]*', '')
     text = text:gsub('{', amount and tostring(amount) or 'X'):gsub('[}$]', 'X')
     text = text:gsub('%s*@%s*', '<br>'):gsub('<br>(<br>)+', '<br>')
     text = text:gsub('^<br>', ''):gsub('<br>$', '')
@@ -231,6 +237,43 @@ function p.captains(frame)
     out[#out + 1] = '|}'
     problems_after(out, 'captains', keys)
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+local T = require('Module:GameTable')
+
+function p.slots(frame)
+    local columns, captain, ship = { { id = 'what', head = 'Slot:' } }, { what = 'Captain Slots' }, { what = 'Ship Slots' }
+    for _, one in ipairs(data.slots) do
+        local id = 's' .. string.format('%d', one.slot)
+        columns[#columns + 1] = { id = id, head = string.format('%d', one.slot) }
+        captain[id], ship[id] = T.amount(one.captain), T.amount(one.ship)
+    end
+    return T.draw(frame, { name = 'slots', form = 'table', columns = columns,
+        rows = { { key = 'captain', cells = captain }, { key = 'ship', cells = ship } } })
+end
+
+function p.frames(frame)
+    local columns, images = { { id = 'what', head = 'Level' } }, { what = 'Image' }
+    for _, one in ipairs(data.frames) do
+        local id = 'f' .. string.format('%d', one.frame)
+        columns[#columns + 1] = { id = id, head = string.format('%d', math.max(1, one.from)) ..
+            (one.gridSquare and ' (with its grid square)' or '') }
+        images[id] = '{{Icons|Sailing Ship Tier ' .. string.format('%d', one.frame + 1) .. '}}'
+    end
+    return T.draw(frame, { name = 'frames', form = 'table', columns = columns, rows = { { key = 'image', cells = images } } })
+end
+
+function p.chests(frame)
+    local rows = {}
+    for _, one in ipairs(data.chests) do
+        local tier = string.format('%d', one.tier)
+        rows[#rows + 1] = { key = one.tier, cells = {
+            chest = '[[File:Sail Chest ' .. tier .. '.png|link=]]', name = '[[File:Sail Chest ' .. tier .. ' - Name.png|link=]]',
+            chance = T.chance(one.chance),
+        } }
+    end
+    return T.draw(frame, { name = 'chests', form = 'table', rows = rows, columns = {
+        { id = 'chest', head = '' }, { id = 'name', head = 'Name' }, { id = 'chance', head = 'Base Chance' } } })
 end
 
 return p

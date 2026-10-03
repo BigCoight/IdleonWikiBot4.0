@@ -1,0 +1,64 @@
+"""Each post office box's bonuses at the most boxes it takes, from the game's own rule."""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+from idleonwikibot.models import formula
+from idleonwikibot.models.world2.post_office_box_cap import PostOfficeBoxCap
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS
+from idleonwikibot.repos.code_rules import RuleRefused, game_rules
+from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
+    MAX_LEVEL_COLUMN,
+    PostOfficeBoxUpgradeRepo,
+)
+
+FACT, RULE = "post_office_rules", "BonusAmount"
+SECTION = "PostOffUpgradeInfo"
+
+#: A box's three bonuses.
+BONUSES = range(3)
+
+
+class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
+    """One row per box, keyed by its name, with ``BonusAmount`` at its most boxes.
+
+    The rule reads the character's boxes in the shipment
+    (``PostOfficeInfo[3][box][0]``) and the box's row; the curve it calls,
+    ``ArbitraryCode5Inputs``, is :func:`models.formula.evaluate`.
+    """
+
+    sections = (FACTS, SECTION)
+    category = "Worlds/2"
+
+    boxes: PostOfficeBoxUpgradeRepo
+
+    def build(self) -> None:
+        rules = game_rules(self, FACT)
+        if rules is None:
+            return
+        rows = self.section(SECTION)
+        for index, (name, _box) in enumerate(self.boxes.items()):
+            most = math.ceil(float(rows[index][MAX_LEVEL_COLUMN])) - 1
+            bindings = _bindings(rows, index, most)
+            try:
+                values = [rules[RULE].run(index, which, bindings=bindings) for which in BONUSES]
+            except RuleRefused as error:
+                self.version.problem(f"{FACT} {name}: {error}")
+                continue
+            self.add(name, PostOfficeBoxCap(box=name, most_boxes=most, at_most=values))
+
+
+def _bindings(rows: Any, index: int, boxes: int) -> dict[str, Any]:
+    """What ``BonusAmount`` reads, with ``boxes`` in the box at ``index``."""
+    invested = [[0] for _ in rows]
+    invested[index] = [boxes]
+    return {
+        "CustomLists": {"h": {SECTION: rows}},
+        "PostOfficeInfo": [[], [], [], invested],
+        "DNSM": {"h": {}},
+        "ArbitraryCode5Inputs(...)": lambda func, x1, x2, level, *_: formula.evaluate(
+            str(func), float(x1), float(x2), float(level)),
+    }

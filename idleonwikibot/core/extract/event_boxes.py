@@ -122,8 +122,9 @@ def _counter(
 def _boxes(prototype: Node, source: bytes) -> list[tuple[str, str, str]]:
     """Each ``(box item, trigger, open function)`` the inventory dispatches.
 
-    The handler dispatches twice, once as an ``if`` chain and once as a chain of
-    conditionals, and the two do not list the same boxes; both are read.
+    The handler dispatches as an ``if`` chain, as a chain of conditionals, and
+    -- for the last box of a chain -- as ``"CardPack7"==item && (trigger, open)``;
+    they do not list the same boxes, and all three are read.
     """
     dispatches = matches(
         prototype,
@@ -133,6 +134,10 @@ def _boxes(prototype: Node, source: bytes) -> list[tuple[str, str, str]]:
         prototype,
         "((ternary_expression condition: (binary_expression"
         " left: (string (string_fragment) @box) right: (_) @slot) consequence: (_) @then))",
+    ) + matches(
+        prototype,
+        "((binary_expression left: (binary_expression left: (string (string_fragment) @box)"
+        ' right: (_) @slot) operator: "&&" right: (_) @then))',
     )
     found: list[tuple[str, str, str]] = []
     for dispatch in dispatches:

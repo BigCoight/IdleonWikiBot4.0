@@ -1,0 +1,63 @@
+"""The classes', sets', general rules' and Divinity's tables drawn from the game, on build 1.22."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import classes, divinity, mechanics, set_bonuses
+from idleonwikibot.repos.version import Version
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    return result
+
+
+def test_the_pages_are_listed_once() -> None:
+    for builder in (classes.classes_data, divinity.divinity_data, mechanics.mechanics_data, set_bonuses.set_bonuses_data):
+        assert data_pages.BUILDERS.count(builder) == 1
+
+
+def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Version]) -> None:
+    page = _page(classes.classes_data, extracted("1.22"))
+    family = page["family"]
+    assert [one["class"] for one in family[:4]] == ["Warrior", "Archer", "Mage", "Journeyman"]
+    # Fillers and Infinilyte, whose text is only a name, are left out; the Arcane Cultist is in.
+    assert "Filler" not in [one["class"] for one in family]
+    assert family[-1]["class"] == "Arcane Cultist"
+    barbarian = next(one for one in family if one["class"] == "Barbarian")
+    assert (barbarian["form"], barbarian["x1"], barbarian["x2"], barbarian["from"]) == ("decay", 25, 100, 29)
+    assert page["breakpoints"]["Elemental Sorcerer"][0] == {"points": 1, "level": 88}
+    assert page["masters"][0]["master"] == "Death Bringer"
+
+
+def test_sets_keep_the_games_order(extracted: Callable[[str], Version]) -> None:
+    sets = _page(set_bonuses.set_bonuses_data, extracted("1.22"))["sets"]
+    assert sets[0]["name"] == "Copper Set"
+    assert (sets[0]["toolsRequired"], sets[0]["bonus"]) == (1, 60)
+    assert sets[3]["text"] == "}x Coins Dropped by Monsters"
+
+
+def test_general_rules(extracted: Callable[[str], Version]) -> None:
+    page = _page(mechanics.mechanics_data, extracted("1.22"))
+    assert page["giants"][0] == {"spawned": 0, "chance": 1 / 150}
+    assert page["library"][0] == {"talent": "Tiptoe Quickness", "membership": 1}
+    # A 50% drop gives one a kill at most until the drop rate reaches 5.
+    four = next(one for one in page["drops"] if one["dropRate"] == 4)
+    assert four["byChance"]["0.5"] == 1
+
+
+def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> None:
+    page = _page(divinity.divinity_data, extracted("1.22"))
+    # The game's first row is 49 and 97 at 50% and 100%, not the wiki's 50 and 100.
+    assert page["offerings"][0]["costs"] == [1, 5, 10, 25, 49, 97]
+    assert [one["name"] for one in page["styles"]][:2] == ["Kinesis", "Chakra"]
+
+
+def test_divinity_styles_open_at_the_games_levels(extracted: Callable[[str], Version]) -> None:
+    styles = _page(divinity.divinity_data, extracted("1.22"))["styles"]
+    assert [one["level"] for one in styles] == [0, 5, 10, 15, 25, 40, 60, 80]

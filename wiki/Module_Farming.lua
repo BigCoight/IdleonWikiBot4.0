@@ -12,6 +12,8 @@
 --              event-shop stickers the depot shows and counts in no total
 -- p.crops      every crop, a tab per seed: picture and name, chance to
 --              evolve, growing time, EXP
+-- p.market     one market's upgrades (market=day or night), four to a row
+-- p.marketCalc one market's upgrades as Template:FarmUpg calculators
 
 local data = mw.loadJsonData('Module:Farming/data.json')
 local T = require('Module:GameTable')
@@ -134,6 +136,75 @@ function p.crops(frame)
             rows = by[seed] })
     end
     return frame:extensionTag('tabber', table.concat(tabs, '\n|-|\n'))
+end
+
+-- The Day Market is the game's first eight upgrades, the Night Market the rest.
+local DAY_MARKET = 8
+
+local function inMarket(market, at)
+    if market == 'night' then return at > DAY_MARKET end
+    return at <= DAY_MARKET
+end
+
+local function figure(value)
+    return string.format('%.10g', value)
+end
+
+-- An upgrade's text with its per-level amount: { is the amount, } a multiplier
+-- of 1 plus the amount in hundredths.
+local function marketText(one)
+    return T.text(one.text, {
+        ['{'] = "'''" .. T.perLevel(one.perLevel) .. "'''",
+        ['}'] = "'''{1 + " .. figure(one.perLevel / 100) .. " per level}'''",
+        -- The game writes ~ as itself here ("crop value ~ EXP").
+        ['~'] = '~',
+    })
+end
+
+-- One market's upgrades (market=day or night), four to a row, as the market
+-- draws them: name, text, highest level, cost and its growth, the crop it is
+-- paid in and how often that crop moves on, and the crops found that open it.
+function p.market(frame)
+    local market = frame.args.market or 'day'
+    local rows = {}
+    for at, one in ipairs(data.markets) do
+        if inMarket(market, at) then
+            local lines = { "'''" .. T.name(one.name) .. "'''", "''" .. marketText(one) .. "''",
+                "'''Max Lvl:''' " .. T.amount(one.maxLevel) }
+            local cost = "'''Base Cost:''' " .. T.amount(one.cost)
+            if market == 'day' then cost = cost .. ' {{Icons|FarmCrop' .. string.format('%d', one.cropId) .. '|20}}' end
+            lines[#lines + 1] = cost
+            if one.maxLevel > 1 then lines[#lines + 1] = "'''Increment:''' " .. figure(one.costExponent) .. 'x/Lvl' end
+            if market == 'day' then
+                lines[#lines + 1] = 'Next Crop To Upgrade Every ' .. string.format('%d', math.ceil(1 / one.cropIdIncrement - 1e-9)) .. ' Lvl'
+            end
+            lines[#lines + 1] = one.cropsFound > 0 and ("'''Find " .. string.format('%d', one.cropsFound) .. " Crops in Total to Unlock'''")
+                or "'''Initially unlocked'''"
+            rows[#rows + 1] = { key = one.name, cells = { card = table.concat(lines, '<br>') } }
+        end
+    end
+    return T.draw(frame, { name = 'market', notes = reader(), form = 'table', style = 'text-align:center', perRow = 4, head = false,
+        rows = { { raw = "!colspan='4' style='text-align:center'|Name & Description" }, unpack(rows) },
+        columns = { { id = 'card' } } })
+end
+
+-- One market's upgrades as Template:FarmUpg calculators (market=day or night),
+-- four to a row: the template works out each level's cost and bonus.
+function p.marketCalc(frame)
+    local market = frame.args.market or 'day'
+    local rows = {}
+    for at, one in ipairs(data.markets) do
+        if inMarket(market, at) then
+            local kind = market == 'night' and 'Night' or (at == 1 and 'First' or 'Normal')
+            local args = { name = one.name, textArr = one.text, cropId = figure(one.cropId),
+                cropIdIncrement = figure(one.cropIdIncrement), cost = figure(one.cost), costExponent = figure(one.costExponent),
+                bonusPerLvl = figure(one.perLevel), max = figure(one.maxLevel), marketType = kind }
+            rows[#rows + 1] = { key = one.name, cells = { card = frame:expandTemplate { title = 'FarmUpg', args = args } } }
+        end
+    end
+    local title = market == 'night' and 'Night Market' or 'Day Market'
+    return T.draw(frame, { name = 'marketCalc', form = 'table', class = 'wikitable wikitablecellborders', perRow = 4, head = false,
+        rows = { { raw = "!colspan='4'|" .. title }, unpack(rows) }, columns = { { id = 'card' } } })
 end
 
 return p

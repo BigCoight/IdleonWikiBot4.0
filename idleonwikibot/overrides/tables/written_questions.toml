@@ -523,6 +523,15 @@ two obols succeeds on `1 == randomInt(1, round(4 + ID))`."""
 underived = "neither cost's call site draws the stats, and nothing that names the reroll does"
 
 [[question]]
+about = "OptionsListAccount[71]"
+ask = "What does account slot 71 count, which the Dungeon Card Pack tests against 10,000?"
+known = """The Dungeon Card Pack (`CardPack4`, opened in `scripts.ActorEvents_38`)
+gives its Eldritch Croaker and Vengeful Grandfrogger cards a 50% branch only
+when `1e4 < OptionsListAccount[71]`. The wiki's note says "if you have
+collected at least 10k Dungeon Credits"."""
+underived = "no section or rule names the slot, and nothing in the pack's code says what fills it"
+
+[[question]]
 about = "BossInfo, BossDetails"
 ask = "Should the Emperor's fight take its defence and its EXP from Kattlekruk's entry, BossInfo[4], at whichever difficulty was last chosen at Kattlekruk's door?"
 known = """The Emperor's scene sets the hit parts' `Defence` to `BossInfo[4][2]`, and

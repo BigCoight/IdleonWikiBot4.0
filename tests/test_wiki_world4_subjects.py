@@ -10,13 +10,14 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import breeding, cooking, laboratory
+from idleonwikibot.core.wiki.subjects import breeding, cooking, laboratory, the_rift
 from idleonwikibot.repos.version import Version
 
 BUILDERS = [
     cooking.cooking_data,
     laboratory.laboratory_data,
     breeding.breeding_data,
+    the_rift.the_rift_data,
 ]
 
 
@@ -53,3 +54,61 @@ def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert (page["genes"][0]["name"], page["genes"][0]["cooldown"]) == ("Fighter", 5.0)
     # The Nebulon Mantle's fight group is named BRuh in the game.
     assert page["territories"][14]["group"] == "BRuh"
+
+
+def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: Callable[[str], Version]) -> None:
+    page = _page(breeding.breeding_data, extracted("1.22"))
+    # 3rdMulti: 1 + .25 * rarity ** 1.4 + (rarity / 3) ** 6; the wiki rounded these (Normal 1x, Godshard 2438x).
+    next_pet = [one["nextPet"] for one in page["eggs"]]
+    assert next_pet[0] == pytest.approx(1.2513717, rel=1e-6)
+    assert round(next_pet[9]) == 1379 and round(next_pet[10]) == 2438
+    assert page["eggs"][0]["rankUp"] == pytest.approx(0.09)
+    assert [one["heart"] for one in page["hearts"]] == list(range(1, 11))
+    assert page["shinyLevels"][0] == {"level": 1, "days": 0}
+    assert page["shinyLevels"][-1] == {"level": 20, "days": 2681786}
+    assert len(page["arenaWaves"]) == 50
+    assert page["arenaWaves"][0]["enemies"] == ["Dig Doug", "Dig Doug", "Dig Doug"]
+    # The arena's own health rule: wave 1 is 273 in cycle 0, where the wiki wrote 225.
+    assert round(page["arenaWaves"][0]["health"][0]) == 273
+
+
+def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
+    page = _page(the_rift.the_rift_data, extracted("1.22"))
+    challenges = page["challenges"]
+    # Levels 1 to 65 set a task; level 66's task has no progress mark and ends the Rift.
+    assert len(challenges) == 66
+    assert "{" not in challenges[-1]["task"] and all("{" in one["task"] for one in challenges[:-1])
+    # 5,000,000 at level 1, then 1.112 times that at level 2 (the wiki's 5,560,000).
+    assert [round(one["health"]) for one in challenges[:2]] == [5_000_000, 5_560_000]
+    assert challenges[0]["monster"] == "Slime"
+    bonuses = page["bonuses"]
+    # Bonus n opens once Rift[0] reaches 5n: level 5n + 1.
+    assert [one["opensAt"] for one in bonuses[:3]] == [6, 11, 16]
+    assert bonuses[2]["name"] == "Skill Mastery" and bonuses[2]["description"] is None
+    assert bonuses[0]["description"].startswith("The trapper drone in World 3")
+
+
+def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Version]) -> None:
+    page = _page(laboratory.laboratory_data, extracted("1.22"))
+    assert page["nodeForJewels"] == "Spelunker Obol"
+    jewels = {one["name"]: one for one in page["jewels"]}
+    # Each jewel is multiplied by the Spelunker Obol's 1.5 when connected; Pure Opal Navette is not.
+    assert (jewels["Amethyst Rhinestone"]["value"], jewels["Amethyst Rhinestone"]["withNode"]) == (1.5, 2.25)
+    assert jewels["Pure Opal Navette"]["withNode"] == jewels["Pure Opal Navette"]["value"]
+    # Spice 14 is foraged by the Blue Jeans Group: the territory list's fifteenth row is the pet arena's.
+    assert jewels["Emerald Pyramite"]["cost"]["spiceTerritory"] == "The Blue Jeans Group"
+    assert len(page["chips"]) == 22
+
+
+def test_the_mainframe_board_places_every_node_and_jewel(extracted: Callable[[str], Version]) -> None:
+    board = _page(laboratory.laboratory_data, extracted("1.22"))["board"]
+    assert (len(board["nodes"]), len(board["jewels"])) == (18, 24)
+    # Positions are icon centres from the background's corner, attached 58 px down the screen.
+    amethyst = board["jewels"][0]
+    assert (amethyst["x"], amethyst["y"]) == (76, 134 - 58)
+    # Fixed ranges: Pyrite Rhombol and Pure Opal Navette 80, the Tesseract jewels 100; others 80 with no bonus.
+    fixed = {one["name"]: one["range"] for one in board["jewels"] if one["fixed"]}
+    assert fixed == {"Pyrite Rhombol": 80, "Pure Opal Navette": 80, "Deadly Wrath Jewel": 100,
+                     "North Winds Jewel": 100, "Eternal Energy Jewel": 100}
+    assert board["ring"] == {"jewel": "Sapphire Rhombol", "radius": 150, "width": 3, "colour": "#0099cc"}
+    assert (board["width"], board["height"]) == (2100, 416)

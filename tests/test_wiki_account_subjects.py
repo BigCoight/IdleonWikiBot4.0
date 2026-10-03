@@ -100,6 +100,7 @@ def test_class_systems_on_build_122(extracted: Callable[[str], Version]) -> None
     version = extracted("1.22")
     grim = _page(grimoire.grimoire_data, version)["upgrades"]
     tess = _page(tesseract.tesseract_data, version)["upgrades"]
-    assert (len(grim), len(tess)) == (55, 63)
+    # The Tesseract's four unwritten slots (These pages are missing...) are left out of 63.
+    assert (len(grim), len(tess)) == (55, 59)
     # 999999 is the game's "no highest level".
     assert grim[0]["maxLevel"] is None and tess[0]["maxLevel"] is None

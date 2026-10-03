@@ -9,7 +9,8 @@
 -- p.observations  every observation: name, Research level, roll, hint, place found
 -- p.postyNotes    every Posty Note: picture, text, level unlocked
 -- p.shapes        every shape: picture, name, effect
--- p.grid          the Research Grid, square by square as the game lays it out
+-- p.grid          the Research Grid as a board, each square at its coordinate
+-- p.lenses        every observation lens: picture and name, effect
 
 local data = mw.loadJsonData('Module:Research/data.json')
 local T = require('Module:GameTable')
@@ -80,36 +81,45 @@ local function square(one)
     return out .. "<br/><small>'''Max LV:''' " .. T.amount(one.maxLevel) .. '</small>'
 end
 
--- The Research Grid laid out as the game lays it out: square n sits in column
--- n % width (A, B, ...) and row n // width. Only the columns and rows holding a
--- named square are drawn. A row is numbered from the grid's bottom row up, as
--- the page has numbered them; an empty square is a dash. `{5 per level}` is the
--- square's level times 5, before the shapes and companions that multiply it.
+-- The Research Grid as a compact board (Module:GameTable's p.cards: tiles and
+-- a key at every width, the grid being too wide for full text), laid out as the
+-- game lays it out: square n sits in column n % width and row n // width. Only
+-- the columns and rows holding a named square are drawn. Each tile is labelled
+-- with the game's coordinate, a column letter (A, B, ...) and a row number
+-- counted from the grid's bottom row up, as the page has numbered them. `{5
+-- per level}` is the square's level times 5, before the shapes and companions
+-- that multiply it.
 function p.grid(frame)
     local grid = data.grid
-    local by, left, right, top, bottom = {}, math.huge, -1, math.huge, -1
+    local left, right, top = math.huge, -1, math.huge
+    local squares = {}
     for _, one in ipairs(grid.squares) do
-        by[one.square] = one
         local column, row = one.square % grid.width, math.floor(one.square / grid.width)
-        left, right = math.min(left, column), math.max(right, column)
-        top, bottom = math.min(top, row), math.max(bottom, row)
+        left, right, top = math.min(left, column), math.max(right, column), math.min(top, row)
+        squares[#squares + 1] = { one = one, column = column, row = row }
     end
+    table.sort(squares, function(a, b) return a.one.square < b.one.square end)
     local letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-    local head = { '! #s' }
-    for column = left, right do
-        head[#head + 1] = 'style="min-width:175px;" | ' .. letters:sub(column + 1, column + 1)
+    local cards = {}
+    for _, at in ipairs(squares) do
+        cards[#cards + 1] = { row = at.row - top, column = at.column - left, body = square(at.one),
+            label = letters:sub(at.column + 1, at.column + 1) .. tostring(grid.rows - at.row) }
     end
-    local out = { '{| class="wikitable" style="text-align:center"', table.concat(head, ' !! ') }
-    for row = top, bottom do
-        out[#out + 1] = '|-'
-        out[#out + 1] = "| '''" .. tostring(grid.rows - row) .. "'''"
-        for column = left, right do
-            local one = by[row * grid.width + column]
-            out[#out + 1] = '| ' .. (one and square(one) or '&mdash;')
-        end
+    return T.cards(frame, { id = frame.args.id or 'research-grid', columns = right - left + 1, compact = true,
+        cards = cards })
+end
+
+-- Every observation lens: its picture and name, and what it does; the { a
+-- lens's own value, which the screen fills, is X.
+function p.lenses(frame)
+    local rows = {}
+    for _, one in ipairs(data.lenses) do
+        rows[#rows + 1] = { key = one.name, cells = {
+            lens = '[[File:Research Lens ' .. one.name .. '.png|40px]]' .. one.name, effect = T.text(one.text),
+        } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'lenses', notes = reader(), rows = rows, columns = {
+        { id = 'lens', head = 'Lens' }, { id = 'effect', head = 'Effect' } } })
 end
 
 return p

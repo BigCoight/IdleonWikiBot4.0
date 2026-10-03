@@ -40,6 +40,7 @@ from idleonwikibot.repos.world7.research_grid_fills_repo import (
     ONLY,
     ResearchGridFillsRepo,
 )
+from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
 
@@ -132,6 +133,7 @@ def research_data(source: Source, version: str) -> DataPage:
             for _key, one in source.repo(ResearchShapeRepo).items()
         ],
         "grid": grid(source),
+        "lenses": [{"name": said(one.name), "text": said(one.description)} for one in source.repo(ResearchMagnifierRepo).as_list],
     }
     return DataPage(
         title="Module:Research/data.json",

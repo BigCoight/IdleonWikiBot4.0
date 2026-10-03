@@ -15,6 +15,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.cli import wiki_files
 from idleonwikibot.core.wiki import files
 from idleonwikibot.core.wiki.client import Wiki
 
@@ -136,6 +137,18 @@ class TestRefusals:
         [judged] = files.plan(_wiki(), [export.named("Caviar.png")], [COMPANIONS], set())
         assert judged.action is files.Action.EMBARGOED
         assert judged.detail == "Companions"
+
+    def test_an_embargoed_generated_file_is_skipped_by_its_name(self, tmp_path: Path) -> None:
+        # A GIF cut from a sheet has no asset name of its own: the wiki name is
+        # what the embargo matches.
+        (tmp_path / "Ancientfish Idle.gif").write_bytes(b"GIF89a")
+        manifest = tmp_path / "Ancientfish Idle.gif.json"
+        manifest.write_text(json.dumps({"name": "Ancientfish Idle.gif", "file": "Ancientfish Idle.gif",
+                                        "source": "cut", "text": "t"}), encoding="utf-8")
+        candidate, _ = wiki_files._generated(manifest)
+        held = files.Embargo("Companions", False, ("Ancientfish*",))
+        [judged] = files.plan(_wiki(), [candidate], [held], set())
+        assert judged.action is files.Action.EMBARGOED
 
     def test_a_lifted_embargo_holds_nothing_back(self, export: files.ImageIndex) -> None:
         lifted = files.Embargo("Companions", True, ("w7b*",))

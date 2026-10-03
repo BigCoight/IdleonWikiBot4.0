@@ -28,6 +28,10 @@ class _Repo:
     def items(self) -> list[tuple[str, Any]]:
         return self.rows
 
+    @property
+    def as_list(self) -> list[Any]:
+        return [row for _key, row in self.rows]
+
 
 class _Source:
     """A source holding the three Sailing repositories, as given; empty by default."""

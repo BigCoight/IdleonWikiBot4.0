@@ -38,3 +38,5 @@ class UseKind(StrEnum):
     Building = "Building"
     #: The soul a prayer is bought with.
     Prayer = "Prayer"
+    #: The monster drop a character's Anvil points are bought with.
+    AnvilPoint = "AnvilPoint"

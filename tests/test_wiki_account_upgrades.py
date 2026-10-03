@@ -1,0 +1,125 @@
+"""The Arcade buckets, guild tasks, Weekly Battles' bosses and shop, and Glimbo's trades, on build 1.22."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import (
+    arcade,
+    guilds,
+    tome,
+    upgrade_vault,
+    weekly_battles,
+)
+from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
+from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    return result
+
+
+def test_arcade_rewards_are_what_the_code_hands_out(extracted: Callable[[str], Version]) -> None:
+    grants = ArcadeGrantRepo.load(extracted("1.22"))
+    assert grants.require("a0").portal == "d0"
+    assert grants.require("a7").slots == [75]
+    assert grants.require("a9").currencies == ["ObolFragments"]
+    assert grants.require("a8").money and grants.require("a16").gems
+    assert [one.item for one in grants.require("a15").items] == ["Gfoodcoupon"]
+    # One shared draw: each stone takes 2 of the reward's 8 points.
+    assert grants.require("a21").shares(0.08) == pytest.approx([0.25, 0.25, 0.25, 0.25])
+    # A fresh draw each: 8%, then 20% of what is left, then the rest.
+    assert grants.require("a19").shares(0.001) == pytest.approx([0.08, 0.184, 0.736])
+    # The Ancient pack below .99, the Eternal above, of a branch from .97.
+    assert grants.require("a26").shares(0.03) == pytest.approx([2 / 3, 1 / 3])
+
+
+def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Version]) -> None:
+    buckets = _page(arcade.arcade_data, extracted("1.22"))["buckets"]
+    assert len(buckets) == 7
+    white = {one["id"]: one for one in buckets[0]["rewards"]}
+    assert (white["a0"]["portal"], white["a7"]["slots"], white["a8"]["amount"]) == ("d0", [75], "50xLV")
+    gold = {one["id"]: one for one in buckets[3]["rewards"]}
+    stamps = gold["a19"]["items"]
+    assert [one["item"] for one in stamps] == ["Arcade Ball Stamp", "Gold Ball Stamp", "Ball Timer Stamp"]
+    assert [one["share"] for one in stamps] == pytest.approx([0.08, 0.184, 0.736])
+
+
+def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable[[str], Version]) -> None:
+    tasks = _page(guilds.guilds_data, extracted("1.22"))["tasks"]
+    kinds = [one["kind"] for one in tasks]
+    assert (kinds.count("daily"), kinds.count("weekly")) == (13, 7)
+    assert all(one["name"] != "Filler" for one in tasks)
+    assert {one["name"]: one["gp"] for one in tasks}["Collect Cards"] == 30
+
+
+def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
+    page = _page(weekly_battles.weekly_battles_data, extracted("1.22"))
+    lazlo = page["bosses"][0]
+    assert (lazlo["name"], lazlo["requires"], lazlo["health"]) == ("Eclectic Lazlo", [2, 3, 18], 200)
+    sections = [one["section"] for one in page["shop"]]
+    assert (sections.count("UI"), sections.count("Items")) == (12, 9)
+    assert {one["name"]: one["item"] for one in page["shop"]}["Pink Headband"] == "Pink Headband"
+
+
+def test_glimbos_trades(extracted: Callable[[str], Version]) -> None:
+    trades = _page(upgrade_vault.upgrade_vault_data, extracted("1.22"))["glimbo"]
+    assert len(trades) == 22
+    assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": True}
+    assert trades[2]["bogo"] is False
+
+
+def test_arcade_odds_from_the_balls_motion(extracted: Callable[[str], Version]) -> None:
+    odds = {one.reward + (":" + one.item if one.item else ""): one.per_launch
+            for one in ArcadeOddsRepo.load(extracted("1.22")).as_list}
+    # The wiki measured 1/54 and 1/116; the motion gives 1/58 and 1/106.
+    assert 1 / odds["a15:Gfoodcoupon"] == pytest.approx(58, abs=1)
+    assert 1 / odds["a4"] == pytest.approx(106, abs=1)
+    # A portal is a ball, not a reward.
+    assert not {"a0", "a1", "a2", "a3"} & set(odds)
+
+
+def test_the_guild_giftbox_rolls(extracted: Callable[[str], Version]) -> None:
+    outcomes = GuildGiftboxRepo.load(extracted("1.22")).as_list
+    assert len(outcomes) == 20
+    assert (outcomes[0].item, outcomes[0].quantity, outcomes[0].chance) == ("Trophy9", 1, pytest.approx(0.002))
+    assert sum(float(one.chance or 0) for one in outcomes) == pytest.approx(1)
+    page = _page(guilds.guilds_data, extracted("1.22"))["giftbox"]
+    assert (page[11]["low"], page[11]["high"]) == (1, 4)
+
+
+def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
+    picks = WeeklyShopPickRepo.load(extracted("1.22")).as_list
+    food = {one.level: [p.item for p in picks if p.prefix == "FoodG" and p.level == one.level] for one in picks}
+    assert food[1] == ["FoodG1", "FoodG2", "FoodG3", "FoodG4"]
+    assert food[5][-1] == "FoodG10"
+    statues = [p for p in picks if p.prefix == "EquipmentStatues" and p.level == 1]
+    assert len(statues) == 13 and sum(p.chance for p in statues) == pytest.approx(1)
+
+
+def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> None:
+    trophies = _page(weekly_battles.weekly_battles_data, extracted("1.22"))["trophies"]
+    # floor(6 + (difficulty + 1) / 3): the wiki's row.
+    assert trophies["perDifficulty"] == [6, 7, 7, 7, 8]
+    assert len(trophies["clouds"]) == 2
+
+
+def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) -> None:
+    bonuses = _page(tome.tome_data, extracted("1.22"))["bonuses"]
+    pages = {one["bonus"]: one for one in bonuses["pages"]}
+    assert (pages[0]["coefficient"], pages[0]["step"], pages[0]["power"]) == (10, 100, 0.7)
+    # The Red pages count from 8000 points; the wiki wrote 4000.
+    assert (pages[2]["from"], pages[2]["slot"]) == (8000, 197)
+    assert (pages[6]["beside"], pages[6]["upgrade"]) == (0, "Golden Tome")
+    assert [one["name"] for one in bonuses["bubbles"]] == [
+        "TOME STRENGTH", "TOME AGILITY", "TOME WISDOM", "CROP CHAPTER", "STEALTH CHAPTER", "ESSENCE CHAPTER"]
+    assert (len(bonuses["epilogue"]), bonuses["epilogue"][0]["most"], bonuses["epilogue"][0]["half"]) == (10, 420, 25)

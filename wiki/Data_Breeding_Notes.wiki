@@ -19,6 +19,10 @@ The tables and their columns:
 * <code>territories</code>: row = the fight's group name; columns <code>territory</code>, <code>group</code>, <code>health</code>, <code>enemies</code>
 * <code>spices</code>: row = the fight's group name; columns <code>territory</code>, <code>forage</code>, <code>spice</code>
 * <code>arena</code>: row = the reward's number (1 to 16); columns <code>rounds</code>, <code>reward</code>
+* <code>eggs</code>: row = the egg's rarity, from 1; <code>egg</code> is its name (the game names none); columns <code>rarity</code> (the picture and name), <code>exp</code>, <code>power</code>, <code>nextPet</code>, <code>rankUp</code>
+* <code>hearts</code>: row = the heart, from 1; columns <code>image</code>, <code>heart</code>, <code>multi</code>, <code>breedability</code>
+* <code>shinyLevels</code>: row = the shiny level; columns <code>level</code>, <code>days</code>
+* <code>arenaWaves</code>: row = the wave, from 1; columns <code>wave</code>, <code>enemies</code>, <code>hp1</code> to <code>hp4</code>
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -58,4 +62,15 @@ A line that matches no row, or a call missing its closing
 {{TableNote|mobs|Mechanical Mouse|name=Mecho Mouse|normal=[[File:Mecho Mouse Idle.gif|48px]]|shiny=[[File:Mecho Mouse Shiny.gif|48px]]}}
 {{TableNote|mobs|Purp Mushroom|from=Deafeating [[Massive Troll]]}}
 {{TableNote|mobs|Dog|normal=[[File:Dog Idle.gif|48px]]|shiny=<span class="shiny">[[File:Dog Idle.gif|48px]]</span>}}
+{{TableNote|eggs|1|egg=Normal Egg}}
+{{TableNote|eggs|2|egg=Copper Egg}}
+{{TableNote|eggs|3|egg=Iron Egg}}
+{{TableNote|eggs|4|egg=Gold Egg}}
+{{TableNote|eggs|5|egg=Platinum Egg}}
+{{TableNote|eggs|6|egg=Dementia Egg}}
+{{TableNote|eggs|7|egg=Void Egg}}
+{{TableNote|eggs|8|egg=Lustre Egg}}
+{{TableNote|eggs|9|egg=Starfire Egg}}
+{{TableNote|eggs|10|egg=Dreadlo Egg}}
+{{TableNote|eggs|11|egg=Godshard Egg}}
 |}

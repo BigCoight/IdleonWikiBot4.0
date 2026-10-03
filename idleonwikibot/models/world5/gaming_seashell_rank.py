@@ -15,6 +15,9 @@ class GamingSeashellRank(Model):
     #: The least whole count of evolutions the game's ``>=`` accepts: the
     #: requirement rounded up.
     evolutions_required: Count
+    #: The picture the Gaming screen draws the seashell with at this rank
+    #: (``GamingItem3_<picture>``); None where the build's code could not be read.
+    picture: Count | None = None
 
     class Meta:
         match_on = "rank"

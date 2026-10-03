@@ -92,6 +92,15 @@ def test_the_emperors_lines_by_where_he_says_them(v122: Version) -> None:
     assert sum(one.group == "SceneEvents_136._customEvent_AttackBoss" for one in emperor) == 5
 
 
+def test_king_doot_and_the_mobile_phone_have_their_lines(v122: Version) -> None:
+    lines = DialogueLineRepo.load(v122).as_list
+    doot = [str(one.text) for one in lines if one.speaker == "King_Doot"]
+    # Nineteen pushes, the last two the same line.
+    assert (len(doot), doot[0]) == (19, "Huh?? Who dares wake me?")
+    phone = [str(one.text) for one in lines if one.speaker == "Mobile_Phone"]
+    assert phone[0].startswith("Yo (Name), IdleOn is now available on iOS")
+
+
 def test_an_event_box_is_its_rolled_outcomes(v122: Version) -> None:
     boxes = EventBoxRepo.load(v122).as_list
     egg = [one for one in boxes if one.box == "Quest42"]

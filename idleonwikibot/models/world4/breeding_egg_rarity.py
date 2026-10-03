@@ -24,6 +24,9 @@ class BreedingEggRarity(Model):
     #: new egg is laid, before the Breeding upgrade that multiplies it and with
     #: ``Breeding[2][5]`` at 0.
     rank_up_chance: Numeric
+    #: ``Breeding("3rdMulti")``: the rarity's factor on the chance to breed the
+    #: next pet. The breed chance's other factors are 1 for a new player.
+    next_pet_multiplier: Numeric
 
     class Meta:
         match_on = "rarity"

@@ -10,6 +10,8 @@
 --             a calculator function in MediaWiki:Common.js; the game's own
 --             function is drawn, and a bonus the game computes another way
 --             (Bonus GP for small guilds, form=special1) keeps the wiki's.
+-- p.tasks     kind=daily or weekly: the guild's tasks, with the GP each pays
+-- p.giftbox   what a Guild Giftbox rolls; drawn on Guilds and on Guild Giftbox
 
 local data = mw.loadJsonData('Module:Guilds/data.json')
 local T = require('Module:GameTable')
@@ -47,6 +49,47 @@ function p.bonuses(frame)
     local text = table.concat(out, '\n')
     if frame.args.raw == '1' then return text end
     return frame:preprocess(text)
+end
+
+--- kind=daily or weekly, caption=: the guild's tasks of that kind: task,
+--- objective, the guild points it pays, and the wiki's notes and rotation.
+function p.tasks(frame)
+    local notes = T.notes('Data:Guilds Notes')
+    local kind = frame.args.kind or 'daily'
+    local rows = {}
+    for _, one in ipairs(data.tasks) do
+        if one.kind == kind then
+            rows[#rows + 1] = { key = one.name, cells = {
+                task = one.name, objective = T.amount(one.objective), gp = T.amount(one.gp),
+                notes = '', rotates = '',
+            } }
+        end
+    end
+    -- Both kinds' rows marked as read: one page draws each kind in its own call.
+    for _, one in ipairs(data.tasks) do notes.get('tasks', one.name) end
+    return T.draw(frame, { name = 'tasks', notes = notes, class = 'wikitable sortable mw-collapsible',
+        style = 'width:75%;', caption = frame.args.caption, rows = rows, columns = {
+            { id = 'task', head = 'style="width:10%"|Task' }, { id = 'objective', head = 'style="width:5%"|Objective' },
+            { id = 'gp', head = 'style="width:5%"|GP' }, { id = 'notes', head = 'style="width:20%"|Notes' },
+            { id = 'rotates', head = 'style="width:5%"|Rotates' } } })
+end
+
+--- caption=: what a Guild Giftbox rolls, in the code's order: item type, item,
+--- how many (a figure or a range), chance, and the wiki's notes.
+function p.giftbox(frame)
+    local rows = {}
+    for at, one in ipairs(data.giftbox) do
+        local many = one.quantity and (T.amount(one.quantity) .. 'x')
+            or (T.amount(one.low) .. '~' .. T.amount(one.high) .. 'x')
+        rows[#rows + 1] = { key = at, cells = {
+            type = one.type or '', item = '{{ItemDisplay|' .. one.item .. '}}', quantity = many,
+            chance = T.chance(one.chance), note = '',
+        } }
+    end
+    return T.draw(frame, { name = 'giftbox', notes = T.notes('Data:Guilds Notes'), class = 'wikitable sortable mw-collapsible',
+        caption = frame.args.caption or 'Guild Giftboxes', rows = rows, columns = {
+            { id = 'type', head = 'Item Type' }, { id = 'item', head = 'Name' }, { id = 'quantity', head = 'Quantity' },
+            { id = 'chance', head = 'Chance' }, { id = 'note', head = 'Notes' } } })
 end
 
 return p

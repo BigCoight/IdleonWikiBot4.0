@@ -13,19 +13,29 @@ import pytest
 from idleonwikibot.repos.dungeons.frog_cauldron_stage_repo import FrogCauldronStageRepo
 from idleonwikibot.repos.dungeons.frog_chop_summon_repo import FrogChopSummonRepo
 from idleonwikibot.repos.dungeons.frog_part_repo import FrogPartRepo
+from idleonwikibot.repos.misc.colosseum_chest_repo import ColosseumChestRepo
 from idleonwikibot.repos.misc.companion_food_repo import CompanionFoodRepo
 from idleonwikibot.repos.misc.master_class_task_repo import MasterClassTaskRepo
 from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.island_expedition_repo import IslandExpeditionRepo
+from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
+from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo
 from idleonwikibot.repos.world2.shimmer_challenge_repo import ShimmerChallengeRepo
 from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
     BreedingInfiniteTerritoryRepo,
 )
 from idleonwikibot.repos.world5.gaming_snail_rank_repo import GamingSnailRankRepo
 from idleonwikibot.repos.world5.msa_bonus_repo import MsaBonusRepo
+from idleonwikibot.repos.world7.button_bonus_repo import ButtonBonusRepo
+from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
+from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
+from idleonwikibot.repos.world7.coral_reef_fill_repo import CoralReefFillRepo
 from idleonwikibot.repos.world7.gallery_slot_grade_repo import GallerySlotGradeRepo
+from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
+    MineheadOpponentFightRepo,
+)
 from idleonwikibot.repos.world7.nametag_deposit_repo import NametagDepositRepo
 
 
@@ -124,3 +134,92 @@ def test_pet_arena_health_is_the_arenas_rule(v122: Version) -> None:
     # Wave 1's shipped health columns sum to 225, which the wiki prints; the
     # arena fights 273.
     assert round(waves.require("0").hp_by_cycle[0]) == 273
+
+
+def test_button_presses_run_the_games_rules(v122: Version) -> None:
+    presses = ButtonPressRepo.load(v122)
+    assert len(presses.as_list) == 500
+    first = presses.require("1")
+    # The wiki's press 1: "Find at least 500 items, as shown by the Slab".
+    assert (first.task, first.requirement, first.bonus) == (42, 500, 0)
+    # A step task is rounded up by the game: press 5 needs Spelunking LV 27,
+    # where the curve alone reads 26.
+    assert presses.require("5").requirement == 27
+    # An exponent task is not rounded: the panel rounds 104,217.09 to 104,217.
+    assert round(presses.require("42").requirement, 2) == 104_217.09
+    # Presses 491 to 495 raise Class EXP; press 500 wraps to Research XP.
+    assert (presses.require("491").bonus, presses.require("500").bonus) == (8, 0)
+
+
+def test_button_bonuses_are_the_panels_own(v122: Version) -> None:
+    bonuses = ButtonBonusRepo.load(v122)
+    assert [one.per_press for one in bonuses.as_list] == [2, 3, 2, 2, 4, 5, 4, 25, 5]
+    # The panel's names, glyphs and all; the wiki's are longer ("Research XP").
+    assert bonuses.require("0").label.raw == "}x_Res._XP割"
+    assert bonuses.require("8").label.raw == "+{%_Class_XP"
+
+
+def test_post_office_rewards_are_the_games_own_pick(v122: Version) -> None:
+    rewards = PostOfficeRewardRepo.load(v122)
+    assert len(rewards.as_list) == 88
+    stone = rewards.require("Simple Shippin:1")
+    # The wiki's table simulated 100,000 picks and printed 13.6%.
+    assert (stone.item, round(stone.chance, 4)) == ("StoneA1", 0.1363)
+    assert round(rewards.require("Simple Shippin:12").chance, 4) == 0.0009
+    # Down Undelivery's second reward comes on offer at 10 shipments, the
+    # game rounding its offer count (the wiki's "Min Ship #").
+    assert rewards.require("Down Undelivery:3").least_shipments == 10
+    assert rewards.require("Alpine Suppliers:17").least_shipments == 290
+    for box in {one.box for one in rewards.as_list}:
+        total = sum(one.chance for one in rewards.as_list if one.box == box)
+        assert abs(total - 1) < 1e-9, box
+
+
+def test_post_office_boxes_at_their_cap_run_the_games_rule(v122: Version) -> None:
+    caps = PostOfficeBoxCapRepo.load(v122)
+    civil = caps.require("Civil War Memory Box")
+    # The wiki's row: +400 Base Damage, +8.478 % Fight AFK Gain, +6 % Crit Chance.
+    assert (civil.most_boxes, [round(one, 3) for one in civil.at_most]) == (400, [400, 8.478, 6])
+    assert caps.require("Myriad Crate").most_boxes == 100_000
+
+
+def test_colosseum_chests_need_the_scores_the_game_compares(v122: Version) -> None:
+    chests = ColosseumChestRepo.load(v122)
+    molten = sorted(one.score for one in chests.as_list if one.colosseum == "Molten")
+    # The wiki's Point Thresholds for Molten: 0, 800K, 3M, 7M, 25.6M, 28M, 48M, 63M.
+    assert molten == [0, 8e5, 3e6, 7e6, 2.56e7, 2.8e7, 4.8e7, 6.3e7]
+    # The gold chests are spawned in a callback after the last wave; they are
+    # read all the same.
+    assert chests.require("Dewdrop:ChestC:2").score == 450_000
+    assert len(chests.as_list) == 48
+
+
+def test_clamworks_upgrades_carry_the_screens_names(v122: Version) -> None:
+    upgrades = ClamworksUpgradeRepo.load(v122)
+    assert [str(one.name) for one in upgrades.as_list] == [
+        "PEARL VALUE", "CLAM COMRADES", "LUCKY DAY", "MULTI-SCALPING", "FRUGALITY",
+        "PURE PEARLS", "ENCYSTATION UP", "SHINIER PEARLS", "ANTI INFLATION",
+    ]
+
+
+def test_minehead_opponents_fight_by_the_games_rules(v122: Version) -> None:
+    fights = MineheadOpponentFightRepo.load(v122)
+    assert len(fights.as_list) == 32
+    # (5 + 2b + b^2) * 1.8^b, b = 0: Bronzehead.
+    assert fights.require("0").hit_points == 5
+    # Past the tenth, the server's A_MineHP (1.01) compounds: b = 10.
+    b = 10
+    assert fights.require("10").hit_points == pytest.approx(
+        (5 + 2 * b + b**2) * 1.8**b * 1.85 ** ((b - 4) // 3) * 4 ** ((b - 5) // 7) * 1.01 ** (b - 9)
+    )
+    # A new account: 1 + floor(b/3) + floor(b/7) + floor(b/13) + min(1, floor(b/15)) + floor(b/17).
+    assert [fights.require(str(b)).depth_charges for b in (0, 3, 21, 31)] == [1, 2, 14, 19]
+
+
+def test_coral_fills_are_per_level_only_where_linear(v122: Version) -> None:
+    fills = CoralReefFillRepo.load(v122)
+    # Paragorgia: { is 3 x level; } is ceil(level / 4).
+    assert fills.require("4:{").per_level == 3
+    assert fills.require("4:}").per_level is None
+    # Brain Coral's { is the Grind Time total, which reads other systems.
+    assert fills.require("0:{").per_level is None

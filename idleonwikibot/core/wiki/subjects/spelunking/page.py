@@ -21,6 +21,7 @@ from idleonwikibot.core.wiki.subjects.spelunking.tables import (
     spelunking_chapter_rows,
     spelunking_elixir_rows,
     spelunking_haul_rows,
+    spelunking_page_read_rows,
 )
 
 
@@ -62,6 +63,7 @@ def spelunking_data(source: Source, version: str) -> DataPage:
         "amber": amber,
         "chapters": chapters,
         "auto": auto,
+        "pageReads": spelunking_page_read_rows(source),
     }
     return DataPage(
         title="Module:Spelunking/data.json",

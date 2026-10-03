@@ -16,6 +16,11 @@ TROLL = "Massive_Troll"
 #: The record the facts pass writes the code's own lines under.
 FACT = "dialogue"
 
+#: The terms a spliced line may be built round, and what its text writes for
+#: each: the character's name, as the game writes it into the line. A line
+#: built round any other term is left out.
+NAMED_TERMS = {"UserInfo[0]": "(Name)"}
+
 
 class DialogueLineRepo(Repository[DialogueLine]):
     """Dialogue, keyed ``speaker:group:index``.
@@ -24,8 +29,10 @@ class DialogueLineRepo(Repository[DialogueLine]):
     name; an empty string is no line and is left out, and the lines around it
     keep their positions. Every other line is `_customblocks.dialogue`: the
     literal lines the game's code hands its dialogue box, grouped by the
-    behaviour and event that says them. The lines whose text the code computes
-    are not in either.
+    behaviour and event that says them. A line the code joins round the
+    character's name is published with the name as ``(Name)``
+    (`NAMED_TERMS`); every other line whose text the code computes is not
+    published.
     """
 
     sections = ()
@@ -53,6 +60,14 @@ class DialogueLineRepo(Repository[DialogueLine]):
             index = positions.get(where, 0)
             positions[where] = index + 1
             self._line(line["speaker"], line["group"], index, line["text"])
+        for line in found.get("spliced", []) if found is not None else []:
+            joined = _named(line["parts"])
+            if joined is None:
+                continue
+            where = (line["speaker"], line["group"])
+            index = positions.get(where, 0)
+            positions[where] = index + 1
+            self._line(line["speaker"], line["group"], index, joined)
 
     def _line(self, speaker: str, group: str, index: int, text: str) -> None:
         try:
@@ -61,3 +76,16 @@ class DialogueLineRepo(Repository[DialogueLine]):
             self.version.problem(f"{speaker} {group} {index}: {error}")
             return
         self.add(f"{speaker}:{group}:{index}", line)
+
+
+def _named(parts: list[object]) -> str | None:
+    """A spliced line's text with each term written as `NAMED_TERMS` says, or None."""
+    out = []
+    for part in parts:
+        if isinstance(part, str):
+            out.append(part)
+        elif isinstance(part, dict) and part.get("term") in NAMED_TERMS:
+            out.append(NAMED_TERMS[str(part["term"])])
+        else:
+            return None
+    return "".join(out)

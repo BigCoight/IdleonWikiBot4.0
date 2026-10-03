@@ -503,6 +503,18 @@ each constellation's own picture, for the modules to place. Sends nothing.
 python -m idleonwikibot wiki-star-maps --version 1.22 --form overlay --chart Chronus --world 1
 ```
 
+### `wiki-lab-board`
+
+Writes the Laboratory mainframe board's pictures into the export: the
+background (the screen's two layers repeated across the board), the Prism,
+each node in its frame and each jewel. `Module:Laboratory`'s `board` places
+them from the data page. Sends nothing; `wiki-files --generated` uploads what
+it writes.
+
+```bash
+python -m idleonwikibot wiki-lab-board --version 1.22
+```
+
 ### `wiki-sandbox`
 
 Lists the bot account's sandbox pages, and with `--delete` deletes the ones

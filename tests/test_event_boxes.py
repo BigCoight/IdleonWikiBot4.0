@@ -78,3 +78,24 @@ def test_every_edition_box_counts_in_slot_25_before_its_roll(
         assert {(row.counter.slot, row.counter.before_roll) for row in rows if row.counter} == {
             (25, True)
         }, (label, box)
+
+
+def test_a_box_dispatched_by_and_is_read() -> None:
+    # The Spirit Card Pack is the last of a chain of conditionals, dispatched
+    # as `"CardPack7"==item && (trigger, open)`; reading only the `if` and `?:`
+    # forms left it with no roll.
+    dispatch = (
+        '"CardPack6"==""+h.string(a.engine.getGameAttribute("InventoryOrder")[0|this._ItemDragID])'
+        '?(this._TRIGGERtext="OpenW5Pack",this._customEvent_OpenEventBox()):'
+        '"CardPack7"==""+h.string(a.engine.getGameAttribute("InventoryOrder")[0|this._ItemDragID])'
+        '&&(this._TRIGGERtext="OpenW6Pack",this._customEvent_OpenEventBox());'
+    )
+    source = (
+        'z["scripts.ActorEvents_38"]=ma,ma.__name__="scripts.ActorEvents_38",'
+        f"ma.prototype=E(ta.prototype,{{_use:function(){{{dispatch}}},"
+        '_customEvent_OpenEventBox:function(){"OpenW5Pack"==this._TRIGGERtext&&(' + ROLL + ');'
+        '"OpenW6Pack"==this._TRIGGERtext&&(' + ROLL + ')}});'
+    ).encode()
+    boxes = read_event_boxes(parse(source).root_node, source)["boxes"]
+    assert sorted((box["box"], box["trigger"]) for box in boxes) == [
+        ("CardPack6", "OpenW5Pack"), ("CardPack7", "OpenW6Pack")]

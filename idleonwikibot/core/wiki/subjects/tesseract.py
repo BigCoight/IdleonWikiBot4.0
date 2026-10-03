@@ -1,8 +1,9 @@
 """``Module:Tesseract/data.json``: the Arcane Cultist's Tesseract upgrades.
 
 - **Upgrades** (`TesseractUpgradeRepo`): each upgrade in the game's order, with
-  its text, amount per level, the upgrades it needs bought first, and its highest
-  level (``None`` where the game's 999999 stands for no highest level).
+  its index (its picture's number), its text, amount per level, the upgrades it needs bought first, and its highest
+  level (``None`` where the game's 999999 stands for no highest level). A slot
+  the game holds for an unwritten upgrade (``These pages are missing...``) is left out.
 """
 
 from __future__ import annotations
@@ -20,6 +21,9 @@ from idleonwikibot.repos.talent.talent_repo import TalentRepo
 
 #: The game's highest level for an upgrade that has none.
 NO_HIGHEST_LEVEL = 999999
+
+#: The text of an upgrade the game has not written yet; such a slot is left out.
+PLACEHOLDER = "These pages are missing..."
 
 
 def said(text: object) -> str:
@@ -65,6 +69,7 @@ def tesseract_data(source: Source, version: str) -> DataPage:
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": [
             {
+                "index": index,
                 "name": said(one.name),
                 "text": said(one.description),
                 "cost": cost_item(items, one.cost_type),
@@ -72,8 +77,8 @@ def tesseract_data(source: Source, version: str) -> DataPage:
                 "requires": one.unlock_requirement,
                 "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,
             }
-            for one in source.repo(TesseractUpgradeRepo).as_list
-            if isinstance(one, TesseractUpgrade)
+            for index, one in enumerate(source.repo(TesseractUpgradeRepo).as_list)
+            if isinstance(one, TesseractUpgrade) and said(one.description) != PLACEHOLDER
         ],
         "rules": rules(source),
     }

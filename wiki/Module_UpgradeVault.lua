@@ -7,6 +7,7 @@
 --
 -- p.upgrades   every upgrade: picture and name, bonus and highest level, cost,
 --              upgrades needed first, notes
+-- p.glimbo     Glimbo's trades: material, the vault upgrade it raises, BOGO offer
 
 local data = mw.loadJsonData('Module:UpgradeVault/data.json')
 local T = require('Module:GameTable')
@@ -92,6 +93,22 @@ function p.upgrades(frame)
         caption = 'Upgrade Vault Bonuses',
         columns = { { id = 'upgrade', head = 'Upgrade' }, { id = 'bonus', head = 'Bonus' }, { id = 'cost', head = 'Cost' },
             { id = 'requires', head = 'Upgrades Required' }, { id = 'note', head = 'Notes' } }, rows = rows })
+end
+
+--- Glimbo's trades: the material each takes, the vault upgrade it raises, and
+--- whether the Glimbo VIP Pass doubles that raise (the BOGO offer).
+function p.glimbo(frame)
+    local rows = {}
+    for _, one in ipairs(data.glimbo) do
+        rows[#rows + 1] = { key = one.item, attrs = { bogo = 'style="text-align:center"' }, cells = {
+            material = '{{Icons|' .. one.item .. '|text=' .. one.item .. '}}',
+            vault = one.vault and ('{{Icons|Upgrade Vault ' .. one.vault .. '|text=' .. one.vault .. '}}') or '',
+            bogo = one.bogo and 'Yes' or 'No',
+        } }
+    end
+    return T.draw(frame, { name = 'glimbo', notes = T.notes('Data:Upgrade Vault Notes'), caption = frame.args.caption,
+        columns = { { id = 'material', head = 'Material Required' }, { id = 'vault', head = 'Vault Upgrade' },
+            { id = 'bogo', head = 'Glimbo BOGO Offer' } }, rows = rows })
 end
 
 return p

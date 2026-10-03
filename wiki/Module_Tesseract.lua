@@ -45,13 +45,15 @@ end
 function p.upgrades(frame)
     local rows = {}
     for at, one in ipairs(data.upgrades) do
+        -- The game's index: the picture's number and what special() reads.
+        local index = one.index or (at - 1)
         rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:ArcaneUpg' .. (at - 1) .. '.png|link=]]', name = one.name,
+            image = '[[File:ArcaneUpg' .. index .. '.png|link=]]', name = one.name,
             -- } is the bonus as a multiplier.
             bonus = T.text(T.withoutTotals(one.text), {
                 ['{'] = T.perLevel(one.perLevel),
                 ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')',
-                ['$'] = special(at - 1, one),
+                ['$'] = special(index, one),
             }),
             tachyon = '[[File:' .. one.cost.name .. '.png|32px|link=]] ' .. one.cost.name,
             requires = T.amount(one.requires),

@@ -4,20 +4,27 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.clamworks_upgrade import ClamworksUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: The entries of `Spelunky` holding the upgrades, in step. The game's own
 #: logic annotates the second `ClamBonuses` and the third `Clam_Cost`.
 DESCRIPTIONS, PER_LEVEL, GROWTH = 27, 28, 29
 
+#: The code fact holding the names the screen draws.
+NAMES = "clamworks_names"
+
 
 class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
-    """`Spelunky[27..29]`, keyed by the upgrade's position."""
+    """`Spelunky[27..29]` and the screen's names, keyed by the upgrade's position.
 
-    sections = ("Spelunky",)
+    A build whose names fact is missing still has its upgrades, unnamed.
+    """
+
+    sections = ("Spelunky", FACTS)
     category = "Worlds/7"
 
     def build(self) -> None:
-        section = self.section()
+        section = self.section("Spelunky")
         if len(section) <= GROWTH:
             self.version.problem(
                 f"Spelunky has {len(section)} entries; the Clamworks upgrades were "
@@ -38,10 +45,13 @@ class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
                 f"first {reach} are read together"
             )
 
+        fact = code_fact(self, NAMES)
+        names = list(fact["names"]) if fact else []
         for index in range(reach):
             try:
                 upgrade = ClamworksUpgrade(
                     index=index,
+                    name=names[index] if index < len(names) else None,
                     description=said[index],
                     bonus_per_level=per_level[index],
                     cost_growth=growth[index],

@@ -1,4 +1,4 @@
-"""``Module:Cooking/data.json``: Cooking's meals, recipes and ribbons.
+"""``Module:Cooking/data.json``: Cooking's meals, recipes, ribbons and kitchens.
 
 - **Meals** (`CookingMealRepo`): each meal in the game's order, with its bonus text,
   amount per level and flavour text.
@@ -12,6 +12,8 @@
   Emperor set, with the Equinox dream, with both, and with the Jelly Operator
   bonus too, and the rank-1 ribbons it takes; ``ribbonBonuses`` holds the
   game's text for each of the three.
+- **Kitchens** (`CookingKitchenRepo`): each kitchen in unlock order, its coin
+  cost (none for the first) and the spice each of its three upgrades costs.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world4.cooking_recipe import CookingRecipeCombo
+from idleonwikibot.repos.world4.cooking_kitchen_repo import CookingKitchenRepo
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_recipe_repo import CookingRecipeRepo
 from idleonwikibot.repos.world4.cooking_ribbon_repo import CookingRibbonRepo
@@ -70,6 +73,11 @@ def cooking_data(source: Source, version: str) -> DataPage:
             for one in source.repo(CookingRibbonRepo).as_list
         ],
         "ribbonBonuses": source.repo(CookingRibbonRepo).bonus_texts,
+        "kitchens": [
+            {"kitchen": one.kitchen, "coinCost": one.coin_cost,
+             "speed": one.speed_spice, "fire": one.fire_spice, "luck": one.luck_spice}
+            for one in source.repo(CookingKitchenRepo).as_list
+        ],
     }
     return DataPage(
         title="Module:Cooking/data.json",

@@ -1,0 +1,30 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Random Events table needs that the game does not state. [[Module:RandomEvents]] reads this page's text: saving it updates the table.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the event's place in the
+game's list, from 1), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. The table shows it.
+
+The tables and their columns:
+* <code>events</code>: row = the event's place, from 1; <code>event</code> is its name (the game names none), which names its picture, <code><nowiki>RE - <name>.png</nowiki></code>, and the drops' source; columns <code>picture</code>, <code>rewards</code>, <code>task</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the table.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|events|1|event=Meteorite|task=Beat up a rock.}}
+{{TableNote|events|2|event=Mega Grumblo|task=Murder a giant Grumblo.}}
+{{TableNote|events|3|event=Glacial Guild|task=Melt an Ice Guard.}}
+{{TableNote|events|4|event=Snake Swarm|task=Kill a harmless snek.}}
+{{TableNote|events|5|event=Angry Frogs|task=Big angry frog. Must kill.}}
+|}

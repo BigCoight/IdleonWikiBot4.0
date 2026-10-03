@@ -1,4 +1,16 @@
-"""``Module:Arcade/data.json``: the arcade's gold ball shop."""
+"""``Module:Arcade/data.json``: the arcade's gold ball shop and its buckets.
+
+The buckets are `ArcadeRewardRepo`'s rewards per tier (amount and chance, as
+the bucket's panel shows them) with what each hands out from
+`ArcadeGrantRepo`: its items, each with its share of the reward where the code
+picks one of several, or the kind of grant (portal, account slot, currency,
+gems, money, a picture placed on the board).
+
+The odds (`ArcadeOddsRepo`) are each reward's expected count per ball
+launched, the balls its portals and the jackpot drop included, from the ball's
+own motion; a reward that hands out one of several items keeps them, each with
+its own figure.
+"""
 
 from __future__ import annotations
 
@@ -14,7 +26,11 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     whole,
 )
+from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 
 #: What the arcade caps a shop bonus at. The game's own `ArcadeCost` returns a
 #: flat 5 once a bonus reaches this, which is the branch that says where the top
@@ -113,8 +129,48 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
+def _grant(source: Source, reward_id: str, chance: float) -> dict[str, Any]:
+    grant = source.repo(ArcadeGrantRepo).by_key.get(reward_id)
+    if grant is None:
+        return {}
+    found: dict[str, Any] = {}
+    if grant.items:
+        found["items"] = [
+            {"item": source.item_name(one.item), "count": one.qty, "share": share}
+            for one, share in zip(grant.items, grant.shares(chance), strict=True)
+        ]
+    for kind in ("slots", "currencies", "gems", "money", "placed", "portal"):
+        value = getattr(grant, kind)
+        if value:
+            found[kind] = list(value) if isinstance(value, list) else value
+    return found
+
+
+def arcade_buckets(source: Source) -> list[dict[str, Any]]:
+    """Each bucket's rewards, in the panel's order."""
+    tiers: dict[int, list[dict[str, Any]]] = {}
+    for one in source.repo(ArcadeRewardRepo).as_list:
+        chance = float(one.chance) / 100
+        tiers.setdefault(int(one.tier), []).append({
+            "id": str(one.id), "picture": int(str(one.id)[1:]) + 1,
+            "amount": one.amount, "chance": chance, **_grant(source, str(one.id), chance),
+        })
+    return [{"tier": tier, "rewards": rewards} for tier, rewards in sorted(tiers.items())]
+
+
+def arcade_odds(source: Source) -> list[dict[str, Any]]:
+    """Each reward's expected count per ball launched, the likeliest first."""
+    rewards: dict[str, dict[str, Any]] = {}
+    for one in source.repo(ArcadeOddsRepo).as_list:
+        row = rewards.setdefault(one.reward, {"id": one.reward, "picture": int(one.reward[1:]) + 1, "perLaunch": 0.0})
+        row["perLaunch"] += float(one.per_launch)
+        if one.item:
+            row.setdefault("items", []).append({"item": source.item_name(one.item), "perLaunch": float(one.per_launch)})
+    return sorted(rewards.values(), key=lambda row: -row["perLaunch"])
+
+
 def arcade_data(source: Source, version: str) -> DataPage:
-    """The gold ball shop, which is the arcade's only table a page reads."""
+    """The gold ball shop and the buckets."""
     bonuses = arcade_shop_rows(source)
     payload = {
         "_generated": {
@@ -124,6 +180,10 @@ def arcade_data(source: Source, version: str) -> DataPage:
             "bonuses": len(bonuses),
         },
         "bonuses": bonuses,
+        "buckets": arcade_buckets(source),
+        "odds": arcade_odds(source),
+        # Each bonus's cost to max with the Gold Ball Stamp's most reduction, in the bonuses' order.
+        "reducedCosts": [one.cost_to_max_reduced for one in source.repo(ArcadeBonusCostRepo).as_list],
     }
     return DataPage(
         title="Module:Arcade/data.json",

@@ -78,11 +78,12 @@ def test_shiny_levels(v122: Version) -> None:
     assert [levels.require(str(n)).days_exceeded for n in (2, 3, 4, 5)] == [3, 11, 33, 85]
 
 
-def test_coin_drops_at_the_wikis_drop_rates(v122: Version) -> None:
+def test_coin_drops_at_their_breakpoints(v122: Version) -> None:
     drops = DropCountRepo.load(v122)
-    # Coins #1: 100%, 150%, 200% ... 600% of the rate-1 count at chance 0.5.
-    expected = {"1": 0.5, "1.5": 0.75, "2": 1, "4": 1, "5": 3, "7": 4}
-    assert {rate: drops.require(f"0.5:{rate}").expected for rate in expected} == expected
+    half = {"1": 0.5, "1.5": 0.75, "2": 1, "4": 1, "4.01": 2, "5": 3, "7": 4, "2e+06": 1e6}
+    assert {rate: drops.require(f"0.5:{rate}").expected for rate in half} == half
+    whole = {"1": 1, "2": 1, "2.01": 2, "2.5": 3, "13": 13, "2e+06": 2e6}
+    assert {rate: drops.require(f"1:{rate}").expected for rate in whole} == whole
 
 
 def test_salt_ranks(v122: Version) -> None:

@@ -13,6 +13,7 @@ from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.world1.anvil_point_cost_repo import AnvilPointCostRepo
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
@@ -83,6 +84,7 @@ class ItemUsageRepo(Repository[ItemUses]):
     salt_lick: SaltLickRepo
     buildings: ConstructionBuildingRepo
     prayers: WorshipPrayerRepo
+    anvil_points: AnvilPointCostRepo
 
     def build(self) -> None:
         found: dict[str, list[ItemUsage]] = defaultdict(list)
@@ -97,6 +99,7 @@ class ItemUsageRepo(Repository[ItemUses]):
         self._salt_lick(found)
         self._buildings(found)
         self._prayers(found)
+        self._anvil_points(found)
         self._post_office(found)
         self._quests(found)
 
@@ -225,6 +228,23 @@ class ItemUsageRepo(Repository[ItemUses]):
                     repository="SaltLickRepo",
                     key=str(lick.desc),
                     quantity=lick.base_cost,
+                )
+            )
+
+    def _anvil_points(self, found: dict[str, list[ItemUsage]]) -> None:
+        """The drop each step of Anvil points is bought with, and the drops the step costs.
+
+        Keyed by the points the step buys, ``1-5``, counting from 1.
+        """
+        for step in self.anvil_points.as_list:
+            if step.last_point is None:
+                continue
+            found[str(step.item)].append(
+                ItemUsage(
+                    kind=UseKind.AnvilPoint,
+                    repository="AnvilPointCostRepo",
+                    key=f"{step.bought_from + 1}-{step.last_point}",
+                    quantity=step.total,
                 )
             )
 

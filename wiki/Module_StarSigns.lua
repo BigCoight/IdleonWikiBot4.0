@@ -11,6 +11,7 @@
 --           unexpanded. The table itself is opened by {{Starsigns/head}}.
 -- p.chart   one chart as the game draws it (chart=Chronus, Hydron or Seraph),
 --           each sign's icon at its place and its number from the notes under it.
+-- p.constellations every constellation: map, requirement, points, the editors' notes
 
 local data = mw.loadJsonData('Module:StarSigns/data.json')
 local T = require('Module:GameTable')
@@ -93,6 +94,44 @@ function p.chart(frame)
         end
     end
     return tostring(root)
+end
+
+local constellationNotes
+local function constellationReader()
+    constellationNotes = constellationNotes or T.notes('Data:Star Signs Notes')
+    return constellationNotes
+end
+
+-- A constellation's name as the wiki writes it and names its picture: A1 is A-1.
+local function constellation(name)
+    return (name:gsub('^(%a+)(%d+)$', '%1-%2'))
+end
+
+-- Every constellation in the game's order: its picture on hover, its map, its
+-- requirement as the game writes it (without the screen's progress line), the
+-- star chart points it gives, and the editors' notes on where it is; then the
+-- points of them all.
+function p.constellations(frame)
+    local rows, total = {}, 0
+    for _, one in ipairs(data.constellations) do
+        local named = constellation(one.name)
+        local requirement = mw.text.trim((one.requirement:gsub('%s*@%s*Progress:.*$', '')))
+        rows[#rows + 1] = { key = one.name, cells = {
+            name = '[[Constellation Locations#' .. named .. '|{{#simple-tooltip:' .. named ..
+                '|<span class="Infobox Detailbox">[[File:' .. named .. '.png|200px|link=]]</span>}}]]',
+            area = T.area(one.map), requirement = requirement, points = T.amount(one.points), notes = '',
+        } }
+        total = total + one.points
+    end
+    rows[#rows + 1] = { raw = '|colspan="3" style="text-align:right"|\'\'\'Total:\'\'\'||style="text-align:center"|' ..
+        T.amount(total) .. '||' }
+    local caption = frame.args.caption or 'Constellations'
+    return T.draw(frame, { name = 'constellations', notes = constellationReader(), form = 'table',
+        class = 'wikitable sortable mw-collapsible', style = 'width:100%;', caption = '<span id="' .. caption .. '">' .. caption .. '</span>',
+        rows = rows, columns = {
+            { id = 'name', head = 'Name', align = 'center' }, { id = 'area', head = 'Area', align = 'center' },
+            { id = 'requirement', head = 'Requirement', align = 'center' }, { id = 'points', head = 'Star Chart Points', align = 'center' },
+            { id = 'notes', head = 'Notes', align = 'center' } } })
 end
 
 return p

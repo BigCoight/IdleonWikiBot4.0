@@ -65,6 +65,9 @@ def test_build_122_names_each_upgrades_currency(extracted: Callable[[str], Versi
     source = Source.for_version(extracted("1.22"))
     arcane_page = json.loads(tesseract.tesseract_data(source, "1.22").text)
     assert arcane_page["upgrades"][0]["cost"] == {"id": "Tach0", "name": "Singulon"}
+    # Slots the game holds for unwritten upgrades are left out; the rest keep their index.
+    assert all(one["text"] != tesseract.PLACEHOLDER for one in arcane_page["upgrades"])
+    assert [one["index"] for one in arcane_page["upgrades"]] == list(range(len(arcane_page["upgrades"])))
     assert arcane_page["rules"]["tenteyecleTalent"] == "Tenteyecle"
     bones = json.loads(grimoire.grimoire_data(source, "1.22").text)
     assert {one["cost"]["name"] for one in bones["upgrades"]} == {"Femur", "Ribcage", "Cranium", "Bovinae"}

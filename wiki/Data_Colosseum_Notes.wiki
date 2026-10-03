@@ -1,0 +1,28 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the colosseum tables need that the game does not state. [[Module:Colosseum]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to
+show your own text in. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>chests</code>: row = the chest's kind as the game names it (<code>ChestA</code>, <code>ChestB</code>, <code>ChestC</code>); <code>name</code> is what the Point Thresholds tables call it, its picture and the section it links; <code>mark</code> is written after it
+* <code>enemies</code>: row = the monster's name as the game spells it; <code>shown</code> is drawn in place of its {{tl|Enemy}} link and picture
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the table.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|chests|ChestA|name=Bronze Chest}}
+{{TableNote|chests|ChestB|name=Silver Chest}}
+{{TableNote|chests|ChestC|name=Gold Chest|mark=*}}
+|}

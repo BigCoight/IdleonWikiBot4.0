@@ -166,9 +166,10 @@ def _generated(manifest: Path) -> tuple[files.Candidate, str]:
         KeyError: If the manifest lacks ``name``, ``file``, ``source`` or ``text``.
     """
     entry = json.loads(manifest.read_text(encoding="utf-8"))
-    candidate = files.Candidate(
-        _bare(entry["name"]), manifest.parent / entry["file"], entry["source"]
-    )
+    name, path = _bare(entry["name"]), manifest.parent / entry["file"]
+    # Matched against the embargoes like an asset's names: a file cut or drawn
+    # from the game's pictures shows the same thing they do.
+    candidate = files.Candidate(name, path, entry["source"], names=(name, path.name))
     return candidate, str(entry["text"])
 
 

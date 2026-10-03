@@ -1,0 +1,40 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Atom Collider table needs that the game does not state. [[Module:AtomCollider]] reads this page's text: saving it updates the table.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the atom's name
+as the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. The table shows it.
+
+The tables and their columns:
+* <code>atoms</code>: row = the atom's name; columns <code>image</code>, <code>name</code>, <code>effect</code>, <code>cost</code>; <code>after</code> is a line shown under the game's text, and <code>file</code> the picture's file name where it is not <code><nowiki><name>.png</nowiki></code>. Inside a note, write a bar as <code><nowiki>{{!}}</nowiki></code>.
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the table.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|atoms|Helium - Talent Power Stacker|after={{{!}}class='wikitable mw-collapsible mw-collapsed'
+{{!}}+Helium Works With
+{{!}}-
+{{!}}{{Icons|Copper Collector|text=Copper Collector|link=Warrior#Copper Collector}}{{!}}{{!}}{{Icons|Redox Rates|text=Redox Rates|link=Squire#Redox Rates}}{{!}}{{!}}{{Icons|Teleki'Net'Ic Logs|text=Teleki'Net'Ic Logs|link=Bowman#Teleki'Net'Ic Logs}}
+{{!}}-
+{{!}}{{Icons|Invasive Species|text=Invasive Species|link=Hunter#Invasive Species}}{{!}}{{!}}{{Icons|Leaf Thief|text=Leaf Thief|link=Mage#Leaf Thief}}{{!}}{{!}}{{Icons|Sooouls|text=Sooouls|link=Wizard#Sooouls}}
+{{!}}-
+!colspan='3'{{!}}Doesn't Work With
+{{!}}-
+{{!}}{{Icons|Orb Of Remembrance|text=Orb Of Remembrance|link=Divine Knight#Orb Of Remembrance}}{{!}}{{!}}{{Icons|Archlord Of The Pirates|text=Archlord Of The Pirates|link=Siege Breaker#Archlord Of The Pirates}}
+{{!}}-
+{{!}}}
+}}
+{{TableNote|atoms|Lithium - Bubble Insta Expander|after='''Note: Adds W4-6 bubbles to the upgrade pool.'''}}
+{{TableNote|atoms|Silicon - Minehead Currency Printer|file=Silicon - Minehead Money Printer.png}}
+|}

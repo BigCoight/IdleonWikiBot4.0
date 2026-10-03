@@ -1,0 +1,40 @@
+<includeonly><infobox>
+  <title source="name"><default>{{PAGENAME}}</default></title>
+  <image source="image"/>
+  <group>
+    <header>Info</header>
+    <data source="world"><label>World</label><format>[[{{{world}}}]]</format></data>
+    <data source="skill"><label>Related Skill</label><format>[[{{{skill}}}]]</format></data>
+    <data source="unlock"><label>Unlocked By</label></data>
+    <data source="summary"><label>Summary</label></data>
+  </group>
+</infobox></includeonly><noinclude>
+The box at the top of a feature's page: a game system that is not a skill (Sushi Station, The Clamworks). For a skill, use {{tl|InfoSkill}}.
+
+=== Usage ===
+<pre>{{FeatureInfobox
+|image   = Research Quick Sushi.png
+|world   = Shimmerfin Deep
+|skill   = Research
+|unlock  = [[Research]] grid tile J3
+|summary = A feature where sushi are created and merged ...
+}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>name</code> || The title. Default: the page's name.
+|-
+| <code>image</code> || The picture's file name, without <code>File:</code>. No picture when empty.
+|-
+| <code>world</code> || The world's page name; linked.
+|-
+| <code>skill</code> || The related skill's page name; linked.
+|-
+| <code>unlock</code> || What unlocks it, as text.
+|-
+| <code>summary</code> || One or two sentences.
+|}
+Rows left empty are not drawn.
+[[Category:Infobox templates]]</noinclude>

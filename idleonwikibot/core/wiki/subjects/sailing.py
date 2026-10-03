@@ -1,5 +1,11 @@
 """``Module:SailingShips/data.json``: Sailing's islands, artifacts, captains and ships.
 
+``slots`` (`SailingSlotCostRepo`) gives each captain and ship slot's cost,
+``frames`` (`SailingShipFrameRepo`) the ship level each frame is drawn from and
+whether it waits on a grid square, and ``chests`` (`SailingChestTierRepo`) each
+chest tier's base chance, from the game's ``NewCaptBoatSlot``, ``BoatFrame`` and
+``AddChest``.
+
 The islands, artifacts and captain bonuses are read from their repositories
 (`SailingIslandRepo`, `SailingArtifactRepo`, `SailingCaptainBonusRepo`); where an artifact sits
 and what a captain can roll follow the game's own rules, below.
@@ -35,7 +41,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
+from idleonwikibot.repos.world5.sailing_chest_tier_repo import SailingChestTierRepo
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world5.sailing_ship_frame_repo import SailingShipFrameRepo
+from idleonwikibot.repos.world5.sailing_slot_cost_repo import SailingSlotCostRepo
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = 20
@@ -218,6 +227,18 @@ def sailing_ships_data(source: Source, version: str) -> DataPage:
         "captains": captains(source),
         "loot": upgrade_table(LOOT),
         "speed": upgrade_table(SPEED),
+        "slots": [
+            {"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
+            for one in source.repo(SailingSlotCostRepo).as_list
+        ],
+        "frames": [
+            {"frame": one.frame, "from": one.level_from, "gridSquare": one.needs_grid_square}
+            for one in source.repo(SailingShipFrameRepo).as_list
+        ],
+        "chests": sorted(
+            ({"tier": one.tier, "chance": one.base_chance} for one in source.repo(SailingChestTierRepo).as_list),
+            key=lambda one: one["tier"],
+        ),
     }
     return DataPage(
         title="Module:SailingShips/data.json",

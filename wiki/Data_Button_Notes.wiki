@@ -1,0 +1,34 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything The Button's tables need that the game does not state. [[Module:Button]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to
+show your own text in. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>presses</code>: row = the press's number; columns <code>press</code>, <code>task</code>, <code>bonus</code>
+* <code>tasks</code>: row = the task's number in the game's list, from 0; <code>text</code> replaces the game's text on every press that sets it, <code>{</code> standing for the requirement
+* <code>bonuses</code>: row = the bonus's number, from 0 (Research XP first); <code>name</code> replaces the name the Button's panel gives it
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the first table.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|tasks|7|text=Have { of the 4th type of Arcane Cultist Tachyon in your Tesseract}}
+{{TableNote|bonuses|0|name=Research XP}}
+{{TableNote|bonuses|1|name=Minehead Currency}}
+{{TableNote|bonuses|2|name=Sushi Bucks}}
+{{TableNote|bonuses|3|name=Artifact Odds}}
+{{TableNote|bonuses|4|name=Xtra Masterclass Drops}}
+{{TableNote|bonuses|5|name=Spelunk POW}}
+{{TableNote|bonuses|8|name=Class EXP}}
+|}

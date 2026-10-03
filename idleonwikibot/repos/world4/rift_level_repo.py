@@ -1,0 +1,94 @@
+"""The Rift's levels and its bonuses' opening levels, run from the game's rules."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.world4.rift_level import RiftBonusDetail, RiftLevel
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.code_rules import RuleRefused, game_rules, least_whole
+from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo
+
+RULES, SCREEN = "rift_rules", "rift_screen"
+MOB, HEALTH, TASK, BONUS = "Mob", "mobHP", "Task", "riftBonus"
+
+#: `RiftStuff`'s lists: the task texts, the monsters, the task each level sets.
+TEXTS, MONSTERS, TASKS = 0, 2, 4
+
+#: A task text's progress mark. A task with none cannot be completed: the Rift
+#: ends at the first level that sets one.
+PROGRESS = "{"
+
+#: The most levels searched for a bonus's opening level.
+MOST_LEVELS = 1000
+
+
+def _bindings(lists: Any, at: int) -> dict[str, Any]:
+    # The task each level sets is held as text; the rule indexes with it.
+    numbered = [list(one) for one in lists]
+    numbered[TASKS] = [int(one) for one in lists[TASKS]]
+    return {"Rift": [at, 0], "CustomLists": {"h": {"RiftStuff": numbered}}}
+
+
+class RiftLevelRepo(Repository[RiftLevel]):
+    """One row per Rift level, keyed by the level from 1, to the level whose task cannot be done."""
+
+    sections = ("RiftStuff", FACTS)
+    category = "Worlds/4"
+
+    def build(self) -> None:
+        rules = game_rules(self, RULES)
+        if rules is None:
+            return
+        lists: Any = self.section("RiftStuff")
+        at = 0
+        while True:
+            bindings = _bindings(lists, at)
+            try:
+                task = str(lists[TEXTS][int(rules[TASK].run(0, bindings=bindings))])
+                row = RiftLevel(
+                    level=at + 1,
+                    monster=str(lists[MONSTERS][int(rules[MOB].run(0, bindings=bindings))]),
+                    health=rules[HEALTH].run(0, bindings=bindings),
+                    task=task,
+                )
+            except (RuleRefused, IndexError, ValueError) as error:
+                self.version.problem(f"{RULES} level {at + 1}: {error}")
+                return
+            self.add(str(row.level), row)
+            if PROGRESS not in task:
+                return
+            at += 1
+
+
+class RiftBonusDetailRepo(Repository[RiftBonusDetail]):
+    """One row per Rift bonus, keyed by its name, in the game's order."""
+
+    sections = ("RiftStuff", FACTS)
+    category = "Worlds/4"
+
+    bonuses: RiftBonusRepo
+
+    def build(self) -> None:
+        rules = game_rules(self, RULES)
+        screen = code_fact(self, SCREEN)
+        if rules is None or screen is None:
+            return
+        for bonus in self.bonuses.as_list:
+            index = int(bonus.index)
+
+            def opened(at: int, index: int = index) -> bool:
+                return rules[BONUS].run(index, bindings={"Rift": [at, 0]}) >= 1
+
+            try:
+                opens = least_whole(opened, 0, MOST_LEVELS)
+            except RuleRefused as error:
+                self.version.problem(f"{RULES} bonus {index}: {error}")
+                continue
+            if opens is None:
+                self.version.problem(f"{RULES} bonus {index} opens at no level up to {MOST_LEVELS}")
+                continue
+            self.add(str(bonus.name), RiftBonusDetail(
+                index=index, name=str(bonus.name), opens_at=opens + 1,
+                description=screen["descriptions"].get(str(index))))

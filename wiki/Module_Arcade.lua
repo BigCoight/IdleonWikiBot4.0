@@ -8,8 +8,14 @@
 --          that is what fills the ArcadeShop Cargo table.
 -- p.shop   draws a named set of bonuses as a grid, for a shop rotation.
 -- p.count  how many bonuses the shop holds.
+-- p.buckets every bucket's rewards, one tab each: amount, reward, chance. An
+--          item reward is a row per item it can hand out, at its share of the
+--          chance; the bucket's name and a non-item reward's name are the
+--          wiki's, on Data:Arcade Notes (see Template:TableNote).
+-- p.odds   each reward's chance per ball launched, from the ball's motion
 
 local data = mw.loadJsonData('Module:Arcade/data.json')
+local T = require('Module:GameTable')
 local p = {}
 
 local function value(one)
@@ -206,6 +212,109 @@ function p.all(frame)
     end
     out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- A bucket's amount as the panel writes it: a number, or "50xLV" (that much
+-- per level of the character), {50 per level} here.
+local function amount(text)
+    local per = tostring(text):match('^(%d+)xLV$')
+    if per then return T.perLevel(tonumber(per)) end
+    return tonumber(text) and T.amount(tonumber(text)) or tostring(text)
+end
+
+function p.buckets(frame)
+    local notes = T.notes('Data:Arcade Notes')
+    local tabs = {}
+    for _, bucket in ipairs(data.buckets) do
+        local named = notes.get('buckets', bucket.tier) or {}
+        local rows = {}
+        for _, reward in ipairs(bucket.rewards) do
+            local picture = '[[File:Arcade Reward ' .. reward.picture .. '.png]]'
+            if reward.items then
+                for _, one in ipairs(reward.items) do
+                    rows[#rows + 1] = { key = reward.id .. ':' .. one.item, cells = {
+                        amount = T.amount(one.count), reward = picture .. '{{ItemDisplay|' .. one.item .. '}}',
+                        chance = T.chance(reward.chance * one.share),
+                    } }
+                end
+            else
+                local name = (notes.get('rewards', reward.id) or {}).name or ''
+                rows[#rows + 1] = { key = reward.id, cells = {
+                    amount = amount(reward.amount), reward = picture .. ' ' .. name, chance = T.chance(reward.chance),
+                } }
+            end
+        end
+        local drawn = T.draw(frame, { name = 'bucket' .. bucket.tier, notes = notes, class = 'wikitable',
+            style = 'min-width:45%;', rows = rows, columns = {
+                { id = 'amount', head = 'style="width:15%;"|Amount' }, { id = 'reward', head = 'Reward' },
+                { id = 'chance', head = 'style="width:20%;"|Chance' } } })
+        tabs[#tabs + 1] = (named.name or ('Bucket ' .. (bucket.tier + 1))) .. '=\n[[File:Arcade Bucket ' ..
+            (bucket.tier + 1) .. '.png]]\n' .. drawn
+    end
+    -- Every bucket's and reward's note marked as read: each is read by one tab.
+    for _, bucket in ipairs(data.buckets) do
+        notes.get('buckets', bucket.tier)
+        for _, reward in ipairs(bucket.rewards) do notes.get('rewards', reward.id) end
+    end
+    local stray = {}
+    for _, table_name in ipairs({ 'buckets', 'rewards' }) do
+        for _, line in ipairs(notes.problems(table_name)) do stray[#stray + 1] = line end
+    end
+    return frame:extensionTag('tabber', table.concat(tabs, '\n|-|')) .. table.concat(stray, '\n')
+end
+
+--- caption=: each reward's chance per ball launched, the likeliest first: a
+--- ball's expected count of it, the balls its portals and the jackpot drop
+--- included. A reward that hands out one of several items lists each.
+function p.odds(frame)
+    local notes = T.notes('Data:Arcade Notes')
+    local rows = {}
+    for _, one in ipairs(data.odds) do
+        local picture = '[[File:Arcade Reward ' .. one.picture .. '.png]]'
+        local name
+        if one.items then
+            local items = {}
+            for _, item in ipairs(one.items) do items[#items + 1] = '{{ItemDisplay|' .. item.item .. '}}' end
+            name = table.concat(items, '<br>')
+        else
+            name = (notes.get('rewards', one.id) or {}).name or ''
+        end
+        rows[#rows + 1] = { key = one.id, cells = { reward = picture .. ' ' .. name, chance = T.chance(one.perLaunch) } }
+    end
+    return T.draw(frame, { name = 'odds', notes = notes, class = 'wikitable sortable', caption = frame.args.caption,
+        rows = rows, columns = { { id = 'reward', head = 'Item' }, { id = 'chance', head = 'Chance per ball launched' } } })
+end
+
+-- The bonuses' costs to max, without and with the Gold Ball Stamp's most
+-- reduction: bonuses sharing a cost are one row, the most shared one Standard
+-- Cost, every other naming its bonuses.
+function p.costs(frame)
+    local T = require('Module:GameTable')
+    local groups, order = {}, {}
+    for at, one in ipairs(data.bonuses) do
+        local reduced = data.reducedCosts[at]
+        local key = string.format('%d|%d', one.costToMax, reduced or 0)
+        if not groups[key] then
+            groups[key] = { full = one.costToMax, reduced = reduced, names = {} }
+            order[#order + 1] = key
+        end
+        table.insert(groups[key].names, one.bonus)
+    end
+    local most
+    for _, key in ipairs(order) do
+        if not most or #groups[key].names > #groups[most].names then most = key end
+    end
+    local lang = mw.getContentLanguage()
+    local rows = {}
+    for _, key in ipairs(order) do
+        local one = groups[key]
+        rows[#rows + 1] = { key = key, cells = {
+            name = key == most and 'Standard Cost' or table.concat(one.names, ', '),
+            full = lang:formatNum(one.full), reduced = one.reduced and lang:formatNum(one.reduced) or '&mdash;',
+        } }
+    end
+    return T.draw(frame, { name = 'costs', form = 'table', style = 'max-width:40%;', rows = rows, columns = {
+        { id = 'name', head = 'Bonus Name' }, { id = 'full', head = 'Full Cost' }, { id = 'reduced', head = 'w/ Max Reduction' } } })
 end
 
 return p

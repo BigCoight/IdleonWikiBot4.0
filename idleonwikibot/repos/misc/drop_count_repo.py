@@ -15,8 +15,13 @@ FACT, RULE = "coin_drop_rule", "DropOdds"
 #: of the rest but a few (``MonsterDrops``' ``COIN`` rows).
 CHANCES = (0.5, 1.0)
 
-#: The drop rates the table holds: the wiki's.
-DROP_RATES = (1.0, 1.5, 2.0, 4.0, 5.0, 7.0, 9.0, 11.0, 13.0)
+#: The drop rates the table holds. Up to 5 the counts are irregular, and each
+#: rate either column changes at is here: just above 2 a 100% drop gives two,
+#: at 2.5 three; just above 4 a 50% drop gives two, at 5 three. Past that a
+#: kill gives the chance times the rate, rounded, so the rows widen to 2
+#: million.
+DROP_RATES = (1.0, 1.5, 2.0, 2.01, 2.5, 3.0, 4.0, 4.01, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 20.0, 50.0, 100.0,
+              250.0, 500.0, 1e3, 2e3, 5e3, 1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6, 2e6)
 
 #: One kill, the rule's first input.
 KILLS = 1

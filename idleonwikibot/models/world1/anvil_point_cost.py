@@ -11,8 +11,10 @@ class AnvilPointCost(Model):
 
     The game's ``Costs2TypeAnvilPA`` chain names the drop for the next point
     from the points already bought: ``item`` while that count is at least
-    :attr:`bought_from` and below :attr:`bought_below`. The quantity paid is a
-    formula of the count (``AnvilProduceStats("Costs2")``) and is not here.
+    :attr:`bought_from` and below :attr:`bought_below`. Each point's quantity
+    is the game's ``AnvilProduceStats("Costs2")`` of the count; :attr:`total`
+    is the step's, every point from :attr:`bought_from` to :attr:`last_point`
+    with no bubble's reduction. The last step runs to the most points drops buy.
     """
 
     #: The step's position in the chain, from 0.
@@ -23,6 +25,10 @@ class AnvilPointCost(Model):
     bought_below: Count | None
     #: The drop's item id.
     item: str
+    #: The last point the step buys, counting from 1.
+    last_point: Count | None = None
+    #: The drops the step's points cost together.
+    total: Count | None = None
 
     class Meta:
         match_on = "index"

@@ -1,0 +1,36 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Portal Requirements tables need that the game does not state. [[Module:PortalRequirements]] reads this page's text: saving it updates every table.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table shows it.
+
+The tables and their columns:
+* <code>targets</code>: row = a target as the game names it; <code>name</code> is the name the wiki gives it, which its picture is named after (a mine's nodes: <code>Plat</code> is <code>Platinum Node</code>)
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|targets|Copper|name=Copper Node}}
+{{TableNote|targets|Iron|name=Iron Node}}
+{{TableNote|targets|Gold|name=Gold Node}}
+{{TableNote|targets|Plat|name=Platinum Node}}
+{{TableNote|targets|Dementia|name=Dementia Node}}
+{{TableNote|targets|Void|name=Void Node}}
+{{TableNote|targets|Lustre|name=Lustre Node}}
+{{TableNote|targets|Starfire|name=Starfire Node}}
+{{TableNote|targets|Dreadlo|name=Dreadlo Node}}
+{{TableNote|targets|Godshard|name=Godshard Node}}
+{{TableNote|targets|The Rift|name=Rift Spooker}}
+{{TableNote|targets|Pirate Deckhand|name=Pirate Deckhands}}
+|}

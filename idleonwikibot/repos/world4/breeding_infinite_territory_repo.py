@@ -8,7 +8,7 @@ from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.models.world4.breeding_infinite_territory import (
     BreedingInfiniteTerritory,
 )
-from idleonwikibot.models.world4.breeding_territory_enemy import enemies_from_row
+from idleonwikibot.models.world4.breeding_territory_enemy import ENEMY_WIDTH, MAX_ENEMIES
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.code_rules import RuleRefused
@@ -56,10 +56,11 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
         rule = found["rules"][HEALTH] if found is not None else None
         for index, row in enumerate(rows):
             try:
+                # Every slot the arena spawns, whatever its shipped health says.
                 slots = [
-                    (slot, enemy)
-                    for slot, enemy in enumerate(enemies_from_row(row, 0))
-                    if not str(enemy.id).startswith(EMPTY_SLOT)
+                    (slot, str(row[slot * ENEMY_WIDTH]))
+                    for slot in range(MAX_ENEMIES)
+                    if not str(row[slot * ENEMY_WIDTH]).startswith(EMPTY_SLOT)
                 ]
                 health = (
                     [_health(rule, index, cycle, len(rows), [slot for slot, _ in slots]) for cycle in CYCLES]
