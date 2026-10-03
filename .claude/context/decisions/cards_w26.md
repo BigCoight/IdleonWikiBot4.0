@@ -1,0 +1,52 @@
+# W26: cards that read well
+
+Decisions for W26. W19's decisions 17–28 (`look_w19.md`) stand; these refine
+how a card looks and how cards are reviewed.
+
+## Measured, 2026-10-03
+
+- Content width in Timeless: 876 px in a 1440 px window, 1339 px at 1920 px,
+  361 px on a 375 px phone.
+- 76 modules draw through `Module:GameTable` (239 draw calls); articles
+  invoke 249 module/function pairs.
+- On a desktop the upgrade form was W19's two-column list (U3): text top
+  right, fields under it, so a recipe's "Recipe From" line sat between the
+  materials and the numbers. Below 850 px the order was already name,
+  fields, text, further lines.
+
+## The maintainer's answers, 2026-10-03
+
+**1. Cards in a grid at every width, 280 px minimum.**
+`repeat(auto-fill, minmax(280px, 1fr))`: 4 cards at 1920 px, 3 at 1440 px,
+1 on a phone. Rejected: 240 px (5 and 3) and 200 px (6 and 4, cards 213 px
+wide; long effect text grows tall). This replaces W19's U3 two-column list
+on a desktop.
+
+**2. A card's order: name, numbers, text, further lines.** The fields
+(chips) come straight after the name, so they line up across a row of
+cards; the text follows; a further text column ("Recipe From") is last.
+It is the order W19 chose for a phone and needs no markup change.
+Rejected: text before numbers (the numbers then sit at different heights
+across a row).
+
+**3. A quantity is written before its item, through `{{Numdisplay}}`:**
+`1x Crimson String`, `1.25 Kx Platinum Bar`, `500 Mx Guardian Mace`; the
+full figure on hover. Rejected: the exact figure (`1,250x`), though the
+guide's exact-price rule would allow it for a recipe.
+
+**4. The review sheet draws through a review module.**
+`Module:GameTable/review` cuts each table to its first card. Until the
+stylesheet and modules are published, it draws through
+`Module:GameTable/sandbox` and the sandbox stylesheet
+(`User:BigCoight/sandbox/Card Review/styles.css`), and through a subject's
+`/sandbox` copy where the subject's own markup changes (`Module:Anvil/sandbox`
+for the quantity form), so readers see no change before the go. After
+publishing it draws through the live modules, and the sheet stays as the
+one page the maintainer reviews. Rejected: an inert `sample` option
+published to the live `Module:GameTable` first.
+
+**5. Defaults stated with the questions, not overruled.** Number tables
+stay tables on a desktop (W19 decision 3); the frame goes on their phone
+cards, on every upgrade card and on board cards, a board card's own colour
+winning. The Main Page's picture square also frames an item picture drawn
+inside the name (`{{ItemDisplay}}`).
