@@ -1,0 +1,139 @@
+# Bonus text to the per-level standard, and the last game tables
+
+Read for task W24. Numbers are global across this directory; this file starts at
+650 to stay clear of the numbers W25 and W26 take while running beside it (615 the
+highest on 2026-10-03). The survey these rest on was measured on 2026-10-03 on the
+live wiki: `bonus_sweep.py` over 2,834 articles, 335 `X`/`x` on 30 pages and raw
+game markers on 9 pages.
+
+The standard itself is decisions 296, 483, 497 and 564: a game fill-in marker is
+drawn `{N per level}` where the value per level is known, a written formula where
+it is not linear, `X` only where the game fills the value from a save, and a
+diminishing bonus's range.
+
+---
+
+## Rulings of 2026-10-03 (the question round)
+
+All recommendations taken: *"Go with your recommendations for all."*
+
+**650. A hand-written line naming one game source is filled with that source's
+formula, as a one-off edit.**
+- Drop Rate's "Droppin Loads +x% Drop Rate" (bubble `decay`, 40, 70) reads
+  `+{40 × level ÷ (70 + level)}% Drop Rate`; Minigames' "DMG +1% +x% Damage to
+  Monsters" reads `+{1 per level}% Damage to Monsters`.
+- Applies to the lists of sources on Drop Rate, Coins, Construction, 3D Printer,
+  Breeding, Divinity, Giant Monsters, Alchemy, Worship and Research, and to the
+  Minigames tables. A line whose value the game reads from a save (Arcane
+  Cultist's crystal, by kills) keeps `X`.
+- **Reason:** the value is the game's in every case; `x` hides a number the bot
+  holds.
+- **Rejected:** leaving `X` where the prose explains a mechanic.
+
+**651. The Guilds article's bonus table is drawn by `Module:Guilds`.**
+- A summary function draws the 17 bonuses (name, max level, effect with its
+  formula, requirement) from `Module:Guilds/data.json`, which already holds x1,
+  x2 and form for each; the hand-written `Guildbonuses/row` table is replaced by
+  the call in one edit. Bonus GP for small guilds keeps the wiki's text, as the
+  Guild Bonuses page's boxes do.
+- **Reason:** the article otherwise carries a hand copy of data the bot
+  publishes, and the copy's `+x` is the defect.
+
+**652. Kill caps stay hand-written.** The game's `HourlyKillRate` reads the
+player's stats and the monsters on screen; the wiki's figures are a third
+party's calculation under stated assumptions. Named in the report, not drawn.
+
+**653. A sushi's knowledge bonus is drawn per knowledge level with the tier
+factor folded in.**
+- The game: `KnowledgeBonusSpecific` = base × knowledge level ×
+  min(2, 1 + perfected) × (1 + (tier − 1) ÷ 30).
+- Fish Eggs (tier 1, base 20): `+{20 per level}% more Bucks generated`; Eggroll
+  (tier 2, base 2): `+{2.067 per level}% bonus Knowledge XP`; Live Squid
+  (tier 20, base 10, a `}` multiplier): `{1 + 0.1633 per level}x higher Fuel
+  Capacity`.
+- One line under the table: the bonus doubles once the sushi is perfected. The
+  "Base Value / Level" column keeps the game's base.
+- **Rejected:** the formula written out per row (`{2 × (1 + 1 ÷ 30) per level}`).
+
+**654. A sushi upgrade's marks follow the game's screen.** `{` is the bonus per
+level; `}` is `(1 + {N/100 per level})`; `$` is `{1 + 0.01 per level}` on rows
+2–5 and 9–12, and stays `X` where the screen reads the fuel cap, the fuel rate,
+the highest cook tier or a slot's effect (rows 1, 8, 6, 14).
+
+**655. A bubble's Quick Look bonus is its formula.**
+- DROPPIN LOADS `+{40 × level ÷ (70 + level)}% Drop Rate`; CALL ME BOB
+  `+{25 + 2.5 per level}%`; CALL ME POPE `{1 + 2.4 × level ÷ (70 + level)}x`;
+  ROID RAGIN `+{1 per level} Total STR` (`addDECAY`: linear to level 50,000).
+- The three TOOLS bubbles' `$` is the tool list the game writes in code
+  (*"…Hatchets and Worship Skulls."*), filled from a code fact. The damage and
+  liquid-cap bubbles' `$` reads Max HP, movement speed, Max MP or combined
+  Alchemy LV and stays `X`. CROPIUS MAPPER's "Total bonus: $" is dropped (657).
+
+**656. A diminishing bonus with its values on the page shows their range.** The
+Beanstalk's "Increases Mining Efficiency by X%." reads "by 17.2% → 34.2%" (a
+stack of 10K to 1M), the values `Module:Beanstalk`'s stack table already holds.
+
+**657. A line or sentence that only reports the player's total is dropped.**
+- "Total Bonus: +X% Tempest Drop Rate", "Current Research AFK rate: X%",
+  "Total bonus: Xx" (Kaipu): the wiki has no save to fill them from, as
+  `Module:GameTable`'s `withoutTotals` and the Royal Armory already rule.
+- **`X` stays where the save value sits inside the bonus sentence**: "Increases
+  base damage by +X. This bonus increases based on how much Max HP you have
+  above 250."
+
+**658. A card's effect is filled per tier.** "Mimic Card +{% Total Drop Rate"
+reads `+{2 per tier}% Total Drop Rate`, the card's bonus per tier
+(`Module:ItemRows`' `cards`; Drop Rate is its only page).
+- **Rejected:** dropping the mark (`+% Total Drop Rate`).
+
+**659. `{` after a number in an item's description is a plus.** Dungeon Loot
+Dice's "Dungeon Rank 10{" reads "Dungeon Rank 10+", the game's font drawing `{`
+as a plus glyph, as `Module:Equinox` already writes. Limited to item
+descriptions where `{` follows a digit.
+
+**660. `bonus_sweep.py` becomes a check.**
+- It removes conforming fills from the full text (braces holding a number or a
+  level word) before matching, then fails on a raw `{`, `}` or `$` and on any
+  `X` not in a reviewed list of save readouts, each entry with its page, text
+  and reason.
+- The editors' heading "Advice 4 $" on Secrets is not a game marker (the game
+  has no such title) and is allowed.
+- A blank where a number belongs ("+% Big Nugget Luck" on Gaming, "+% Cash" on
+  Guilds) is listed by the check for review and does not fail it: the brief
+  measures game markers and `X`, and a blank in an editor's sentence is not
+  always a number the bot holds.
+
+**661. The Worlds area features are drawn from data for the rows the game
+holds.**
+- Each area's enemies (`MapRepo`), NPCs (`MapLayoutRepo`, `NpcRepo`), skilling
+  nodes, vendors (`VendorRepo`) and worship totems (`WorshipRepo`) come from the
+  repositories: about 280 of 351 rows.
+- The wiki's descriptions ("Convert Ore to Bars"), kind labels, area ID codes
+  and the station rows (whose only game name is a sprite such as `Furnace`) are
+  carried word for word into `Data:Worlds Notes`.
+- **Rejected:** leaving the page hand-written.
+
+**662. `Module:Caverns` writes the standard notation.** Its own `+(1 per lvl)`
+and `(1 + 0.05 per lvl)x` (68 rows on Sentinel Passages and Bolaia) become
+`{1 per level}` and `{1 + 0.05 per level}x`, per decision 483.
+
+## Rulings that follow from the survey (no question needed)
+
+**663. A mark the game fills from the upgrade's own level and other systems is
+drawn with the upgrade's own share.** Grind Time coral's `{` is
+`10 × coral level` plus Clamworks, Minehead and Meritocracy shares read from a
+save; it reads `+{10 per level} LVs`, as every table leaves out global
+multipliers.
+
+**664. The tables already drawn are named as done.** Guild Giftboxes
+(`{{#invoke:Guilds|giftbox}}`), the Gaming Superbits pages and Construction's
+Jewel and Boost cogs are drawn from data on the live wiki; the catalogue of
+2026-10-03 lists them from an older inventory.
+
+**665. Unread tables that are the wiki's own are named, not drawn.** Underground
+Overgrowth's Jar Production and Gilded Jars tables are prose explanations;
+Glowshroom Tunnels' Thanks lists contributors; Zen Cogs' stats are descriptions.
+The Justice monument's two dialogue lines are code literals and are drawn from a
+code fact. Basic Cogs get one attempt at a `basic_cog_roll` fact (which tier
+reaches which body); if the rating thresholds cannot be read, the table is named
+with that reason.
