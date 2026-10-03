@@ -57,6 +57,7 @@ from pathlib import Path
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
 from idleonwikibot.core.cli.resolve import add_version, bundle_for
 from idleonwikibot.core.extract.source import GameNotFound
+from idleonwikibot.core.logic.handler_pages import PAGES, write_handler_export
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.logic.residue import RESIDUE_FILE, counts
@@ -258,6 +259,9 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     for name, count in sorted(counts(flagged).items()):
         print(f"    {name:20} {count:5}")
     _report_spans(decipherer)
+    handlers = write_handler_export(args.version, destination, decipherer)
+    # Two of the paths are the index and the records; the rest are pages.
+    print(f"wrote {len(handlers) - 2} handler pages to {destination / PAGES}")
     return 0
 
 

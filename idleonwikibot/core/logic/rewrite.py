@@ -32,6 +32,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from typing import Literal
 
 from tree_sitter import Node
 
@@ -40,9 +41,13 @@ from idleonwikibot.core.logic.rewrite_base import (
     MAX_INLINED,
     MAX_READS,
     MAX_TEMPORARY_NAME,
+    _unwrap,
 )
 from idleonwikibot.core.logic.rewrite_expressions import Expressions
 from idleonwikibot.core.logic.rewrite_statements import Statements
+
+#: Where a node being rewritten stands: see :meth:`Rewriter.rewrite`.
+Position = Literal["value", "statement", "returned"]
 
 
 @dataclass
@@ -88,7 +93,13 @@ class Rewriter(Expressions, Statements):
     point and the inliner. Construction is :class:`NodeRenderer`'s.
     """
 
-    def rewrite(self, node: Node, inputs: dict[str, str] | None = None) -> Rewritten:
+    def rewrite(
+        self,
+        node: Node,
+        inputs: dict[str, str] | None = None,
+        *,
+        position: Position = "value",
+    ) -> Rewritten:
         """Rewrite one expression or statement.
 
         Args:
@@ -96,12 +107,28 @@ class Rewriter(Expressions, Statements):
             inputs: What to print for this rule's own inputs, minified name to
                 shown name. Empty for every rule nobody has named an input of,
                 which on 1.20a is 1,050 of the 1,070.
+            position: Where the node stands. ``"value"`` prints an expression
+                as one; ``"statement"`` prints it as the statements it makes, the
+                way a guard's folded-in effects are run; ``"returned"`` prints it
+                as the function's value, after whatever it assigns first.
         """
         self.calls, self.state, self.unknown = set(), set(), set()
         self.inputs = inputs or {}
         self._inlined = {}
-        self._inlined = self._collect_inlinable(node) if self.inline else {}
-        body = self._node(node)
+        self._lifted = {}
+        self._block_arguments = set()
+        self._root = node
+        # One effect of a guard, printed alone, cannot tell which of its
+        # temporaries the rest of the rule reads: `s = []` is read two effects
+        # later. So nothing in it is substituted away.
+        inlining = self.inline and position != "statement"
+        self._inlined = self._collect_inlinable(node) if inlining else {}
+        if position == "statement":
+            body = self._statement(node)
+        elif position == "returned":
+            body = self._returned_value(node)
+        else:
+            body = self._node(node)
         return Rewritten(body, set(self.calls), set(self.state), set(self.unknown))
 
     def _collect_inlinable(self, root: Node) -> dict[str, str]:
@@ -117,9 +144,20 @@ class Rewriter(Expressions, Statements):
         times is load-bearing; a long value makes the formula worse, not better.
         """
         uses = self._uses(root)
-        out: dict[str, str] = {}
+        # `var e = this` is how the compiler lets a callback reach the behaviour
+        # it was written in. It is the behaviour however often it is read, and
+        # `this` is its name -- settled before any other value is rendered,
+        # since those values read it: `var n = e._GenINFO[3]`.
+        out: dict[str, str] = {
+            variable: "this"
+            for variable, count in uses.writes.items()
+            if count == 1
+            and len(variable) <= MAX_TEMPORARY_NAME
+            and _unwrap(uses.values[variable]).type == "this"
+        }
+        self._inlined = dict(out)
         for variable, count in uses.writes.items():
-            if count != 1 or len(variable) > MAX_TEMPORARY_NAME:
+            if count != 1 or len(variable) > MAX_TEMPORARY_NAME or variable in out:
                 continue
             if uses.reads.get(variable, 0) > MAX_READS:
                 continue
@@ -234,33 +272,58 @@ class Rewriter(Expressions, Statements):
         can only make this decline to inline.
         """
         uses = _Uses()
-        stack = [root]
+        # A function inside the body that takes a name as its parameter has its
+        # own variable of that name: `function(e){ e = 0 }` writes the callback's
+        # `e`, not the `var e = this` around it. Its uses are not counted.
+        stack: list[tuple[Node, frozenset[str]]] = [(root, frozenset())]
         while stack:
-            node = stack.pop()
+            node, shadowed = stack.pop()
+            if node != root and node.type in ("function_expression", "arrow_function"):
+                shadowed = shadowed | self._parameter_names(node)
             if node.type == "variable_declarator":
                 self._record_write(
                     uses,
                     node.child_by_field_name("name"),
                     node.child_by_field_name("value"),
+                    shadowed,
                 )
             elif node.type == "assignment_expression":
                 self._record_write(
                     uses,
                     node.child_by_field_name("left"),
                     node.child_by_field_name("right"),
+                    shadowed,
                 )
             elif node.type in ("update_expression", "augmented_assignment_expression"):
                 for child in node.named_children:
-                    if child.type == "identifier":
+                    if child.type == "identifier" and self.text(child) not in shadowed:
                         uses.writes[self.text(child)] = (
                             uses.writes.get(self.text(child), 0) + 2
                         )
-            elif node.type == "identifier":
+            elif node.type == "identifier" and self.text(node) not in shadowed:
                 uses.reads[self.text(node)] = uses.reads.get(self.text(node), 0) + 1
-            stack.extend(node.children)
+            stack.extend((child, shadowed) for child in node.children)
         return uses
 
-    def _record_write(self, uses: _Uses, name: Node | None, value: Node | None) -> None:
+    def _parameter_names(self, function: Node) -> frozenset[str]:
+        parameters = function.child_by_field_name("parameters")
+        names = {
+            self.text(one)
+            for one in (parameters.named_children if parameters is not None else [])
+            if one.type == "identifier"
+        }
+        single = function.child_by_field_name("parameter")
+        if single is not None:
+            names.add(self.text(single))
+        return frozenset(names)
+
+    def _record_write(
+        self,
+        uses: _Uses,
+        name: Node | None,
+        value: Node | None,
+        shadowed: frozenset[str] = frozenset(),
+    ) -> None:
         """One name given one value. Only the first value is kept.
 
         A second write disqualifies the name anyway, so there is nothing for a
@@ -269,6 +332,8 @@ class Rewriter(Expressions, Statements):
         if name is None or value is None or name.type != "identifier":
             return
         variable = self.text(name)
+        if variable in shadowed:
+            return
         uses.writes[variable] = uses.writes.get(variable, 0) + 1
         uses.values.setdefault(variable, value)
 

@@ -162,6 +162,11 @@ class TestChainedAssignment:
     def test_a_standalone_chain_splits_into_plain_assignments(self) -> None:
         assert simplify("i = save.X.Field = 0") == "i = 0\nsave.X.Field = 0"
 
+    def test_a_chain_whose_value_steps_steps_once(self) -> None:
+        # `this._DN5 = i = t++` in the Lab's chip rotation. Written as two
+        # lines each holding `t++` it stepped `t` twice.
+        assert simplify("this._DN5 = i = t++") == "i = t++\nthis._DN5 = i"
+
 
 class TestAdjacentCollapse:
     def test_an_intermediate_read_next_is_folded_in(self) -> None:

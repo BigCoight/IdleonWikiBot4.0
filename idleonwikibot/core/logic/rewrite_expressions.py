@@ -31,6 +31,7 @@ from idleonwikibot.core.logic.rewrite_base import (
     WORD_OPERATORS,
     _is_atomic,
     _is_num_literal,
+    _span,
     _unwrap,
     plain_number,
 )
@@ -61,8 +62,9 @@ class Expressions(Idioms):
 
     def _n_identifier(self, node: Node) -> str:
         name = self.text(node)
-        if name in self._inlined:
-            return self._inlined[name]
+        substituted = self._substituted(node)
+        if substituted is not None:
+            return substituted
         # An input's name is per-rule and beats the global table: `t` means one
         # thing in this branch and another in the next, which is exactly what a
         # global rename could not express.
@@ -90,12 +92,35 @@ class Expressions(Idioms):
         # `floor(x)`, which needs no parentheses even though the original did.
         return rendered if _is_atomic(rendered) else f"({rendered})"
     def _n_augmented_assignment_expression(self, node: Node) -> str:
+        """`x += v` where its value is used, bracketed like any assignment."""
         left = self._field(node, "left")
         right = self._field(node, "right")
         op = self._field(node, "operator")
         if left is None or right is None or op is None:
             return " ".join(self.text(node).split())
-        return f"{self._node(left)} {self.text(op)} {self._node(right)}"
+        return f"({self._node(left)} {self.text(op)} {self._node(right)})"
+
+    def _n_function_expression(self, node: Node) -> str:
+        """A function used as a value, where no statement can hold it as a block.
+
+        One line: its parameters, then its statements joined by `;`. Printed
+        raw it was the compiler's JavaScript.
+        """
+        parameters = self._field(node, "parameters")
+        body = self._field(node, "body")
+        names = (
+            ", ".join(self.text(one) for one in parameters.named_children)
+            if parameters is not None
+            else ""
+        )
+        if body is None:
+            return f"function({names})"
+        rendered = self._node(body) if body.type == "statement_block" else self._node(body)
+        joined = "; ".join(line.strip() for line in rendered.split("\n") if line.strip())
+        return f"function({names}): {joined}" if joined else f"function({names})"
+
+    def _n_arrow_function(self, node: Node) -> str:
+        return self._n_function_expression(node)
 
     def _n_update_expression(self, node: Node) -> str:
         return " ".join(self.text(node).split())
@@ -251,17 +276,26 @@ class Expressions(Idioms):
         )
 
     def _n_assignment_expression(self, node: Node) -> str:
-        left = self._field(node, "left")
-        right = self._field(node, "right")
-        if left is None or right is None:
-            return " ".join(self.text(node).split())
-        return f"{self._target(left)} = {self._node(right)}"
+        """An assignment where its value is used: bracketed, or its target.
+
+        **Value position only.** A statement reaches
+        :meth:`_assignment_text` instead. Here the assignment's value is read by
+        whatever holds it, and printed bare it gave `if null == r = temp = e = 0:`
+        -- a comparison against `r` followed by three assignments, which is not
+        what the game does and not anything at all. Bracketed it is
+        `null == (r = temp = e = 0)`. One already printed on its own line
+        above the statement is its target.
+        """
+        lifted = self._lifted.get(_span(node))
+        if lifted is not None:
+            return lifted
+        return f"({self._assignment_text(node)})"
 
     def _target(self, node: Node) -> str:
         """Render the left of an assignment: a place, never a value."""
         if node.type == "identifier":
             name = self.text(node)
-            if name in self._inlined:
+            if self._substituted(node) is not None:
                 return self.inputs.get(name, self.names.get(name, name))
         return self._node(node)
 
@@ -283,6 +317,11 @@ class Expressions(Idioms):
         if obj is None or prop is None:
             return " ".join(self.text(node).split())
         name = self.text(prop)
+        if name != "h" and _is_attribute_table(obj):
+            # `e.gameAttributes.h.DummyNumber4` with `e = Engine.engine` is the
+            # same attribute `getGameAttribute("DummyNumber4")` reads. Only the
+            # engine carries `gameAttributes`, so the receiver is not consulted.
+            return self._game_attribute(name)
         # `.h.` is the Haxe map's backing object; it carries no meaning.
         #
         # **Except where the key is itself called `h`.** `x.h.h` is the
@@ -316,7 +355,10 @@ class Expressions(Idioms):
         if callee is None or arguments is None:
             return " ".join(self.text(node).split())
 
-        args = [self._node(a) for a in arguments.named_children]
+        args = [
+            _HOLE if _span(a) in self._block_arguments else self._node(a)
+            for a in arguments.named_children
+        ]
         name = self._callee_name(callee)
 
         # Compiler-inserted conversions: keep only the value.
@@ -344,14 +386,7 @@ class Expressions(Idioms):
 
         # Reading a named piece of game state reads better as the name itself.
         if name in STATE_ACCESSORS and args:
-            attribute = args[0].strip('"')
-            self.state.add(attribute)
-            shown = self.names.get(attribute, attribute)
-            if attribute in DATA_CONTAINERS:
-                return shown
-            if attribute in CACHE_CONTAINERS:
-                return f"{CACHE_PREFIX}{CACHE_NAME}"
-            return f"{STATE_PREFIX}{shown}"
+            return self._game_attribute(args[0].strip('"'))
 
         if name.startswith("_customBlock_"):
             plain = name.removeprefix("_customBlock_")
@@ -383,6 +418,16 @@ class Expressions(Idioms):
         if name not in ENGINE_CALLS:
             self.calls.add(name)
         return f"{self._node(callee)}({', '.join(args)})"
+
+    def _game_attribute(self, attribute: str) -> str:
+        """One of the engine's game attributes, by the container it is in."""
+        self.state.add(attribute)
+        shown = self.names.get(attribute, attribute)
+        if attribute in DATA_CONTAINERS:
+            return shown
+        if attribute in CACHE_CONTAINERS:
+            return f"{CACHE_PREFIX}{CACHE_NAME}"
+        return f"{STATE_PREFIX}{shown}"
 
     def _negated_membership(self, node: Node) -> str | None:
         """``y not in x`` when ``node`` is a ``Utils.contains(x, y)`` call."""
@@ -474,3 +519,21 @@ def _accesses_a_map(obj: Node) -> bool:
         return False
     prop = obj.child_by_field_name("property")
     return prop is not None and prop.text == b"h"
+
+
+def _is_attribute_table(node: Node) -> bool:
+    """Whether this is the engine's attribute map: `x.gameAttributes` or its `.h`."""
+    if node.type != "member_expression":
+        return False
+    prop = node.child_by_field_name("property")
+    if prop is None or prop.text is None:
+        return False
+    if prop.text == b"h":
+        inner = node.child_by_field_name("object")
+        return inner is not None and _is_attribute_table(inner)
+    return prop.text == b"gameAttributes"
+
+
+#: Where a function handed to a call stood, when the call's statement prints it
+#: as a block beneath the call. Taken out of the argument list afterwards.
+_HOLE = "\x00"

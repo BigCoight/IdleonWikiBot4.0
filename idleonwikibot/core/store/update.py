@@ -28,6 +28,7 @@ from idleonwikibot.core.export.run import ExportSummary, export_all
 from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.core.extract.runner import ExtractionReport, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, GameNotFound, load_bundle
+from idleonwikibot.core.logic.handler_pages import write_handler_export
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
@@ -168,6 +169,8 @@ def run_update(
     decipherer = Decipherer(label, source.data)
     written = write_all(label, exported_root / label / "logic", decipherer)
     result.rules = len(written)
+    progress("rendering the handlers that read the game's tables")
+    write_handler_export(label, exported_root / label / "logic", decipherer)
 
     progress("archiving")
     # The inputs go in on every run, with no flag to remember. An N.js not kept
