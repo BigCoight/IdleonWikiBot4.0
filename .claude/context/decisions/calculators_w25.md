@@ -89,3 +89,26 @@ and the gadget reads it. A multiplier fill writes no `x` (W24's rule, live
 2026-10-03): the game's own `x` after `}` completes it, and a bare cell adds
 its `x` at the call. `p.exotic`'s strip of a trailing `x` is a no-op since,
 and goes with the next `Module:Farming` edit.
+
+**11. The gadget is tested on the wiki from the maintainer's user JS.** The
+bot wrote the build to `User:BigCoight/Calculator.js` (100296, identical to
+`wiki/MediaWiki_Gadget-Calculator.js`) and the fixture page
+`User:BigCoight/sandbox/W25 Calculator` (100297). The maintainer unticks
+Calculator in Special:Preferences and loads the user JS from their own
+`common.js`, so the old and new scripts never run on one page. The built file
+comes from `.claude/scratch/W25/build_gadget.py`: mediawiki.org's revision
+8138392 plus five exact replacements, each asserted to match once.
+
+**12. A table with a level box adds `Category:Pages using gadget Calculator`,
+in every namespace.** The gadget's definition loads it only on pages in that
+category, and `Template:Calculator` adds it everywhere; `Module:GameTable`
+does the same wherever it draws a level box. A stated exception to
+"categories on articles only": it is the gadget's loading switch, not a topic.
+
+**13. `Module:PerLevel`'s `p.text` returns the fill as a span**:
+`<span class="gt-per" data-kind data-per data-base data-x1 data-x2 data-every
+data-offset data-counter data-form>{…}</span>`, the notation unchanged inside.
+Every fill in every subject is marked with no subject change; the gadget acts
+only on a fill inside a row naming its level box (`data-gt-level`).
+`p.plain(curve, form)` returns the bare notation for a place a span cannot go
+(an HTML attribute, a link label). Built on the live module with W24.
