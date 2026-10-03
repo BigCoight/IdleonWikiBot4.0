@@ -105,6 +105,12 @@ cap.
   needs data no repository holds goes to the Master Architect, and the
   repository comes first. Recorded as "Repositories first" in
   `context/decisions/foundations.md`.
+- **Wiki data never goes in the repository layer** (the maintainer,
+  2026-10-03; bot Task 16 enforces it). No link, template, `[[`/`{{` or
+  wiki page name in a repository or model, and no `core.wiki` import under
+  `repos/` or `models/`; a test fails on either. A link a page needs (the
+  keychains' `[[Keychains#Misc 2 Rolling|Misc 2 Table]]`) is added by the wiki
+  subject that writes the page.
 - **One Python module generates one `data.json` page**, under
   `core/wiki/subjects/`, named after its subject: the page's builder, its row
   builders and the helpers only it uses. A subject too large for one file
