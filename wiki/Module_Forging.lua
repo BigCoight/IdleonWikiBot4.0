@@ -9,6 +9,7 @@
 -- p.value   one number of the rule, for a sentence: moreThanBars, fewestBars,
 --           exponent, perLevel, maxLevel, maxBonus
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:Forging/data.json')
 local p = {}
 
@@ -54,54 +55,56 @@ end
 function p.cards(frame)
     local cards = data.cards
     if not cards then return '' end
-    local out = {
-        '{| class="wikitable"',
-        '! Tab !! Slots !! Card !! Roll',
-    }
+    local out = {}
+
+    local tabRows = {}
     for _, one in ipairs(cards.tabs) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = table.concat({
-            '| ', one.tab, ' || ', one.firstSlot, '&ndash;', one.lastSlot,
-            ' || {{ItemDisplay|', one.card, '}} || 1 to ', exact(one.roll),
-        })
+        tabRows[#tabRows + 1] = { key = one.tab, cells = {
+            tab = one.tab, slots = one.firstSlot .. '&ndash;' .. one.lastSlot,
+            card = '{{ItemDisplay|' .. one.card .. '}}', roll = '1 to ' .. exact(one.roll) } }
     end
-    out[#out + 1] = '|}'
+    out[#out + 1] = T.draw(frame, { name = 'cardTabs', rows = tabRows, columns = {
+        { id = 'tab', head = 'Tab' }, { id = 'slots', head = 'Slots' }, { id = 'card', head = 'Card' },
+        { id = 'roll', head = 'Roll' } } })
 
-    out[#out + 1] = '{| class="wikitable"'
-    out[#out + 1] = '! Puff Puff Go level !! Multiplier'
+    local multipliers = {}
     for _, one in ipairs(cards.multipliers) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '| ' .. levels(one) .. ' || &times;' .. amount(one.multiplier)
+        multipliers[#multipliers + 1] = { key = levels(one), cells = {
+            level = levels(one), multiplier = '&times;' .. amount(one.multiplier) } }
     end
-    out[#out + 1] = '|}'
+    out[#out + 1] = T.draw(frame, { name = 'cardMultipliers', rows = multipliers, columns = {
+        { id = 'level', head = 'Puff Puff Go level' }, { id = 'multiplier', head = 'Multiplier' } } })
 
-    -- The examples: a column per roll size at the lowest and highest multiplier.
-    local head = { '! rowspan="2" | Bars taken' }
-    local under = {}
-    for _, roll in ipairs(cards.rolls) do
+    -- The examples: a column per roll size at the lowest and highest
+    -- multiplier, under two heading rows; chances compared across, a table.
+    local head, under, columns = { '! rowspan="2" | Bars taken' }, {}, { { id = 'bars', head = 'Bars taken' } }
+    for r, roll in ipairs(cards.rolls) do
         head[#head + 1] = '! colspan="' .. count(roll.certain) .. '" | ' .. tabs(roll.tabs)
-        for _, one in ipairs(roll.certain) do
+        for c, one in ipairs(roll.certain) do
             under[#under + 1] = '! &times;' .. amount(one.multiplier)
+            columns[#columns + 1] = { id = 'r' .. r .. 'c' .. c, head = '&times;' .. amount(one.multiplier) }
         end
     end
-    out[#out + 1] = '{| class="wikitable" style="text-align:center"'
-    out[#out + 1] = table.concat(head, '\n')
-    out[#out + 1] = '|-'
-    out[#out + 1] = table.concat(under, '\n')
+    local rows = { { raw = table.concat(head, '\n') }, { raw = table.concat(under, '\n') } }
     for _, row in ipairs(cards.examples) do
-        local cells = { '| ' .. amount(row.bars) }
-        for _, one in ipairs(row.chances) do cells[#cells + 1] = chance(one.chance) end
-        out[#out + 1] = '|-'
-        out[#out + 1] = table.concat(cells, ' || ')
+        local cells, at = { bars = amount(row.bars) }, 1
+        for _, one in ipairs(row.chances) do
+            cells[columns[at + 1].id] = chance(one.chance)
+            at = at + 1
+        end
+        rows[#rows + 1] = { key = row.bars, cells = cells }
     end
-    local certain = { "| '''Certain from'''" }
+    local certain, at = { bars = "'''Certain from'''" }, 1
     for _, roll in ipairs(cards.rolls) do
-        for _, one in ipairs(roll.certain) do certain[#certain + 1] = exact(one.bars) end
+        for _, one in ipairs(roll.certain) do
+            certain[columns[at + 1].id] = exact(one.bars)
+            at = at + 1
+        end
     end
-    out[#out + 1] = '|-'
-    out[#out + 1] = table.concat(certain, ' || ')
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    rows[#rows + 1] = { key = 'certain', cells = certain }
+    out[#out + 1] = T.draw(frame, { name = 'cardChances', form = 'table', style = 'text-align:center',
+        head = false, columns = columns, rows = rows })
+    return table.concat(out, '\n')
 end
 
 local VALUES = {
