@@ -12,17 +12,25 @@
 
 local data = mw.loadJsonData('Module:Minehead/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
 -- The screen's $ where it is the upgrade's own level: El' Cheapo Upgrado's
 -- discount is 100 x (1 - 1 / (1 + level x amount / 100)). The others are the
 -- screen's own tables or the player's figures, on Data:Minehead Notes.
-local DOLLAR = {
-    [26] = function(one)
-        return "'''{100 × (1 − 1 ÷ (1 + " .. string.format('%.10g', one.perLevel) .. " × level ÷ 100))}'''"
-    end,
-}
+-- An upgrade's $ as the upgrades screen fills it: a curve of the level with
+-- the unit the screen writes after it, or the words it picks from a list by
+-- the level, shown as their range from level 1. A $ the screen fills from the
+-- player is left to T.text, which writes X.
+local function dollar(one)
+    if one.dollarCurve then return PerLevel.text(one.dollarCurve) .. (one.dollarUnit or '') end
+    if one.dollarWords then
+        local words, unit = one.dollarWords, one.dollarUnit or ''
+        return words[2] .. unit .. ' → ' .. words[#words] .. unit
+    end
+    return nil
+end
 
 function p.upgrades(frame)
     local notes = T.notes('Data:Minehead Notes')
@@ -32,9 +40,9 @@ function p.upgrades(frame)
             image = '[[File:Minehead Upgrade ' .. at .. '.png|link=]]',
             name = one.name,
             max = T.amount(one.maxLevel),
-            -- { is the bonus, } the bonus as a multiplier.
-            effect = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
-                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')', ['$'] = DOLLAR[at - 1] and DOLLAR[at - 1](one) }),
+            -- { is the bonus, } the bonus as a multiplier, $ what the screen fills.
+            effect = T.text(one.text, { ['{'] = PerLevel.text(one.curve),
+                ['}'] = PerLevel.text(one.curve, 'multi'), ['$'] = dollar(one) }),
             research = one.research and T.amount(one.research) or '',
         } }
     end
@@ -52,6 +60,13 @@ local function listed(items)
     return table.concat(head, ', ') .. ' and ' .. items[#items]
 end
 
+-- An opponent's bonus without the sentence reporting the player's own figure
+-- ("Current Research AFK rate: $%.", "Based on your current weapon, you're
+-- getting $x Damage"): the wiki has no save to fill it from.
+local function withoutReadout(text)
+    return (tostring(text or ''):gsub('%s*Current [^@.!]-%$%%?%.?', ''):gsub('%s*Based on your current [^@]-%$x? Damage', ''))
+end
+
 function p.opponents(frame)
     local notes = T.notes('Data:Minehead Notes')
     local rows = {}
@@ -66,7 +81,7 @@ function p.opponents(frame)
             intro = 'Your ' .. one.ordinal .. ' opponent ' .. one.title .. ' ' .. one.name,
             -- { is the amount, } the amount as a multiplier, to two places as the
             -- fight screen draws it (1.10x).
-            bonus = T.text(one.bonus, { ['{'] = string.format('%.10g', one.amount),
+            bonus = T.text(withoutReadout(one.bonus), { ['{'] = string.format('%.10g', one.amount),
                 ['}'] = string.format('%.2f', 1 + one.amount / 100) }),
             -- Below 100 million the screen writes the hit points whole, rounded
             -- (CommaNotation); above, in its notation.

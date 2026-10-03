@@ -2,7 +2,9 @@
 
 `MineheadUpgradeRepo` holds the thirty upgrades in the order the game lists
 them: name, the most levels, the bonus per level the text's `{` stands for,
-and the game's text, marks and all. `MineheadOpponentRepo` holds the opponents
+and the game's text, marks and all; each upgrade's ``curve`` (what ``{``
+stands for) and its ``$`` as the upgrades screen fills it
+(`MineheadUpgradeFillRepo`). `MineheadOpponentRepo` holds the opponents
 in the fight order, and `MineheadOpponentFightRepo` their hit points and a new
 account's depth charges; ``lowers`` names the three bonuses that each remove
 one depth charge.
@@ -14,8 +16,15 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    curve,
+    fitted_curve,
+)
 from idleonwikibot.models.types import GameText
+from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
@@ -24,6 +33,7 @@ from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
 )
 from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
 from idleonwikibot.repos.world7.minehead_rules_repo import MineheadRulesRepo
+from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
 
 
@@ -70,9 +80,28 @@ def _opponents(source: Source) -> list[dict[str, Any]]:
     return out
 
 
+def _dollar(fill: MineheadUpgradeFill | None) -> dict[str, Any]:
+    """An upgrade's ``$`` as its row publishes it.
+
+    ``dollarCurve`` (and ``dollarUnit`` after it) where the screen computes it
+    from the upgrade's level; ``dollarWords`` where it picks a word from a list
+    by the level (from level 0); ``dollarUnread`` where it reads the player or
+    follows a curve the notation does not write.
+    """
+    if fill is None:
+        return {}
+    if fill.words is not None:
+        return {"dollarWords": fill.words, "dollarUnit": fill.unit}
+    drawn = fitted_curve(fill.curve)
+    if drawn is not None:
+        return {"dollarCurve": drawn, **({"dollarUnit": fill.unit} if fill.unit else {})}
+    return {"dollarUnread": True}
+
+
 def minehead_data(source: Source, version: str) -> DataPage:
     """Mr Minehead's upgrades."""
     rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
+    fills = {int(one.row): one for one in source.repo(MineheadUpgradeFillRepo).as_list}
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": [
@@ -83,6 +112,8 @@ def minehead_data(source: Source, version: str) -> DataPage:
                 "costExponent": one.cost_exponent,
                 "text": said(one.description),
                 "research": rules.research_level(at) if rules else None,
+                "curve": curve("add", per=float(one.bonus_per_level)),
+                **_dollar(fills.get(at)),
             }
             for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items())
         ],

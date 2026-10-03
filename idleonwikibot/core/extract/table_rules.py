@@ -425,6 +425,12 @@ JELLY_OPERATION_RULES = rules_fact(
 )
 
 
+MINEHEAD_SCREEN_RULES = rules_fact(
+    "minehead_screen_rules", "Minehead", ("UpgradeQTY", "BluecrownMulti", "JackpotOdds", "JackpotTiles"),
+    "what a Minehead upgrade's level gives, as its screen reads it",
+)
+
+
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
     GAMING_RULES,
@@ -455,5 +461,6 @@ TABLE_RULES: tuple[Fact, ...] = (
     CORAL_SHARE_RULES,
     COMPASS_BONUS_RULE,
     JELLY_OPERATION_RULES,
+    MINEHEAD_SCREEN_RULES,
 )
 

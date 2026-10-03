@@ -149,3 +149,26 @@ def test_build_122_gives_every_compass_upgrade_its_curve(extracted: Callable[[st
     assert fills[45].bonus == LevelCurve(kind="double", per=1, every=50)
     assert fills[36].dollar == LevelCurve(kind="cheaper", per=1)
     assert fills[4].dollar is None and fills[4].dollar_reads_save
+
+
+def test_build_122_reads_each_minehead_dollar(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import (
+        MineheadUpgradeFillRepo,
+    )
+
+    fills = {one.row: one for one in Source.for_version(extracted("1.22")).repo(MineheadUpgradeFillRepo).as_list}
+    # A list picked by level is read as the list; a multiplier keeps the x the
+    # screen writes after it; the discount is the game's.
+    assert fills[12].words is not None and fills[12].words[:3] == ["1.0", "1.2", "1.4"] and fills[12].unit == "x"
+    assert fills[14].curve == LevelCurve(kind="add", base=1.5, per=0.01) and fills[14].unit == "x"
+    assert fills[26].curve == LevelCurve(kind="cheaper", per=1)
+    # 1 in ceil(100 / (1 + level / 100)) lies on no curve the notation writes.
+    assert not fills[23].readable
+
+
+def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
+    from idleonwikibot.repos.screen_fill import level_list, number_and_unit
+
+    multiplier = 'y.replace(""+k._customBlock_NotateNumber(m._customBlock_Minehead("BluecrownMulti",0,0),"MultiplierInfo"),"#","")+"x"'
+    assert number_and_unit(multiplier) == ('m._customBlock_Minehead("BluecrownMulti",0,0)', "x")
+    assert level_list('"0 10 20".split(" ")[0|m._customBlock_Minehead("UpgradeQTY",17,0)]+"%"') == (["0", "10", "20"], "%", 17)

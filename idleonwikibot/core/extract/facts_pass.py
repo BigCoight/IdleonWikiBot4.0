@@ -79,6 +79,7 @@ from idleonwikibot.core.extract.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.core.extract.master_class_tasks import MASTER_CLASS_TASKS
 from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
 from idleonwikibot.core.extract.minehead_rules import MINEHEAD_RULES
+from idleonwikibot.core.extract.minehead_upgrade_fills import MINEHEAD_UPGRADE_FILLS
 from idleonwikibot.core.extract.minigame_upgrades import MINIGAME_UPGRADES
 from idleonwikibot.core.extract.msa_bonuses import MSA_BONUSES
 from idleonwikibot.core.extract.obol_reroll import OBOL_REROLL
@@ -178,6 +179,7 @@ FACTS: tuple[Fact, ...] = (
     ALCHEMY_BUBBLE_FILLS,
     COMPASS_FILLS,
     JELLY_UPGRADE_FILLS,
+    MINEHEAD_UPGRADE_FILLS,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,
