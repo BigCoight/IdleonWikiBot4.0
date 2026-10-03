@@ -173,6 +173,8 @@ end
 function p.upgrades(frame)
     local rows = {}
     for _, one in ipairs(data.upgrades) do
+      -- Slot 0 is the game's "No Upgrade Selected", not an upgrade.
+      if one.index ~= 0 then
         local picture = one.sprite and PICTURES[one.sprite]
         local costs = '[[File:PetDeadCell.png|32px|link=]] Dead DNA: ' .. T.amount(one.dna)
         if one.meal then costs = costs .. '<br/>' .. meal(one.meal) .. ': ' .. T.amount(one.mealCost) end
@@ -188,6 +190,7 @@ function p.upgrades(frame)
             max = T.amount(one.max), costs = costs,
             description = T.text(one.description) .. (effect ~= '' and ('<br/>' .. effect) or ''),
         } }
+      end
     end
     return T.draw(frame, { name = 'upgrades', notes = reader(),
         columns = { { id = 'level', head = 'Level<br/>Unlocked' }, { id = 'name', head = 'Upgrade' },
@@ -226,7 +229,7 @@ function p.hearts(frame)
             multi = string.format('%.2f', one.multi), breedability = T.amount(one.breedability),
         } }
     end
-    return T.draw(frame, { name = 'hearts', notes = reader(), class = 'wikitable mw-collapsible', rows = rows,
+    return T.draw(frame, { name = 'hearts', form = 'table', notes = reader(), class = 'wikitable mw-collapsible', rows = rows,
         columns = { { id = 'image', head = 'Image' }, { id = 'heart', head = 'Heart' },
             { id = 'multi', head = 'Multi Required' }, { id = 'breedability', head = 'Days to Obtain' } } })
 end

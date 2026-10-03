@@ -75,8 +75,8 @@ function p.opponents(frame)
         } }
     end
     local out = T.draw(frame, { name = 'opponents', notes = notes, caption = frame.args.caption,
-        columns = { { id = 'picture', head = 'Minehead' }, { id = 'intro', head = 'Introduction' },
-            { id = 'bonus', head = 'Bonus' }, { id = 'hp', head = 'Hp' },
+        columns = { { id = 'picture', head = 'Minehead' }, { id = 'bonus', head = 'Bonus', role = 'long' },
+            { id = 'intro', head = 'Introduction', role = 'long' }, { id = 'hp', head = 'Hp' },
             { id = 'charges', head = 'Depth Charges' } }, rows = rows })
     -- Copied out of the data with ipairs: `#` on mw.loadJsonData's tables is 0.
     local lowers = {}

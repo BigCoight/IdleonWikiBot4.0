@@ -40,7 +40,8 @@ function p.sets(frame)
         } }
     end
     return T.draw(frame, { name = 'sets', rows = rows, columns = {
-        { id = 'name', head = 'Name' }, { id = 'requirements', head = 'Requirements' }, { id = 'bonus', head = 'Bonus' } } })
+        { id = 'name', head = 'Name' }, { id = 'bonus', head = 'Bonus', role = 'long' },
+        { id = 'requirements', head = 'Requirements', role = 'long' } } })
 end
 
 return p

@@ -170,25 +170,19 @@ function p.elixirs(frame)
         'Position,Description,Quantity', { orderBy = 'Position', limit = '50' })
     if not ok or not rows or #rows == 0 then return '' end
 
-    local out = {
-        '{| class=wikitable',
-        '|+ ' .. (frame.args.caption or 'Spelunking Elixirs'),
-    }
-    for index, row in ipairs(rows) do
-        if (index - 1) % ACROSS == 0 then out[#out + 1] = '|-' end
+    local drawn = {}
+    for _, row in ipairs(rows) do
         local said = row.Description or ''
         said = said:gsub('{', tostring(row.Quantity or ''))
         -- `@` last: the game writes a space either side of it, and the two left
         -- behind collapse into one when the page is drawn. Any other mark
         -- becomes `?`, the same placeholder the shop uses.
         said = said:gsub('[%$#%^]', '?'):gsub('@', '')
-        out[#out + 1] = table.concat({
-            '|style="text-align: center"|[[File:Spelunking Elixir ',
-            tostring(row.Position), '.png|link=]]<br>', said,
-        })
+        drawn[#drawn + 1] = { key = tostring(row.Position), cells = {
+            image = '[[File:Spelunking Elixir ' .. tostring(row.Position) .. '.png|link=]]', effect = said } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'elixirs', caption = frame.args.caption or 'Spelunking Elixirs', rows = drawn,
+        columns = { { id = 'image', head = 'Elixir' }, { id = 'effect', head = 'Effect' } } })
 end
 
 -- How many trailing zeros a number written out has, which for a power of ten is
@@ -300,30 +294,13 @@ function p.shop(frame)
     if not ok or not rows or #rows == 0 then return '' end
 
     local ladder = rungs()
-
-    -- how many upgrades each column holds, which is what its cell spans
-    local held = {}
+    local drawn, seen = {}, nil
     for _, row in ipairs(rows) do
-        local column = tostring(row.ShopColumn or '')
-        held[column] = (held[column] or 0) + 1
-    end
-
-    local out = {
-        '{| class="wikitable mw-collapsible"',
-        '|+ ' .. (frame.args.caption or 'Spelunking Shop Upgrades'),
-        '!Column!!Image!!Name!!Description',
-        "!style='min-width:20%'|[[File:Spelunking Amber 1.png|" .. AMBER
-            .. "|link=]] Cost{{Tooltip|Base cost. A talent, a meal, bonuses from "
-            .. "Sushi and Jelly Operator each discount what you actually pay.|*}}",
-        '!Max Lv!!Upgrades To Unlock',
-    }
-    local seen = nil
-    for _, row in ipairs(rows) do
+        -- Each shop column under a heading of its own.
         local column = tostring(row.ShopColumn or '')
         if column ~= seen then
             seen = column
-            out[#out + 1] = '|-'
-            out[#out + 1] = '!rowspan="' .. tostring(held[column] + 1) .. '"|' .. column
+            drawn[#drawn + 1] = { raw = "! colspan='6' | Column " .. column }
         end
         -- `Filled` is the game's sentence with the numbers a page can carry
         -- already in it, and `?` where the number is one only a save has. What
@@ -343,21 +320,23 @@ function p.shop(frame)
             :gsub('{', "'''(" .. tostring(row.BonusPerLevel or '') .. "/Lvl)'''")
             :gsub('@', '')
         local most = tonumber(row.MaxLevel) or 0
-        out[#out + 1] = '|-'
-        out[#out + 1] = table.concat({
-            '|[[File:SpelunkingShop', tostring(row.Ordering), '.png|link=]]',
-            "||'''", tostring(row.Name or ''), "'''",
-            '||{{Autolink|', said, '}}',
-            "||'''Base unlock: '''", priced(row.UnlockCost, ladder),
-            "<br>'''Base level 1: '''", priced(row.LevelCost, ladder),
-            "<br>'''Increment: ''' ", tostring(row.CostIncrement or ''), 'x',
-            '||', most >= 99999 and '&mdash;'
-                or ('{{Numdisplay|' .. tostring(row.MaxLevel or '') .. '}}'),
-            '||', tostring(row.UnlockedBy or ''),
-        })
+        drawn[#drawn + 1] = { key = tostring(row.Name or ''), cells = {
+            image = '[[File:SpelunkingShop' .. tostring(row.Ordering) .. '.png|link=]]',
+            name = "'''" .. tostring(row.Name or '') .. "'''",
+            effect = '{{Autolink|' .. said .. '}}',
+            cost = "'''Base unlock: '''" .. priced(row.UnlockCost, ladder) ..
+                "<br>'''Base level 1: '''" .. priced(row.LevelCost, ladder) ..
+                "<br>'''Increment: ''' " .. tostring(row.CostIncrement or '') .. 'x',
+            max = most >= 99999 and '&mdash;' or ('{{Numdisplay|' .. tostring(row.MaxLevel or '') .. '}}'),
+            unlock = tostring(row.UnlockedBy or ''),
+        } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'shop', class = 'wikitable mw-collapsible', title = 'name',
+        caption = frame.args.caption or 'Spelunking Shop Upgrades', rows = drawn, columns = {
+            { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Description', role = 'long' },
+            { id = 'cost', head = "[[File:Spelunking Amber 1.png|" .. AMBER .. "|link=]] Cost{{Tooltip|Base cost. " ..
+                "A talent, a meal, bonuses from Sushi and Jelly Operator each discount what you actually pay.|*}}", role = 'plain' },
+            { id = 'max', head = 'Max Lv' }, { id = 'unlock', head = 'Upgrades To Unlock' } } })
 end
 
 -- One chapter bonus's sentence with its curve written into it.
@@ -425,35 +404,31 @@ function p.chapters(frame)
     for _, number in ipairs(order) do
         widest = math.max(widest, count(chapters[number][1].thresholds))
     end
-    local out = {
-        '{| class="wikitable mw-collapsible"',
-        '|+ ' .. (frame.args.caption or 'Chapter Bonuses'),
-    }
+    local columns = { { id = 'bonus' }, { id = 'pages' } }
+    for at = 1, widest do columns[#columns + 1] = { id = 'stack' .. at } end
+    local drawn = {}
     for _, number in ipairs(order) do
         local rows = chapters[number]
         local first = rows[1]
         local item = first.chapterItem
-        local page = (item and item ~= '') and ('[[File:' .. item .. '.png|link=]] [[' .. item .. ']]')
+        local page = (item and item ~= '') and ('[[File:' .. item .. '.png|40px|link=]] [[' .. item .. ']]')
             or first.chapterName
-        out[#out + 1] = '|-'
-        out[#out + 1] = '! colspan="' .. tostring(widest + 2) .. '" | ' .. page
+        -- Each chapter under its own heading and its own stack sizes.
+        drawn[#drawn + 1] = { raw = '! colspan="' .. tostring(widest + 2) .. '" | ' .. page }
         local heads = { 'Bonus', 'Min. pages per stack' }
         for at, stack in ipairs(first.thresholds) do
             heads[#heads + 1] = (at == 1 and 'Stack of ' or '') .. pages(stack) .. '+'
         end
         for _ = count(first.thresholds) + 1, widest do heads[#heads + 1] = '' end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '! ' .. table.concat(heads, ' !! ')
+        drawn[#drawn + 1] = { raw = '! ' .. table.concat(heads, ' !! ') }
         for _, row in ipairs(rows) do
-            local cells = { curved(row), pages(row.leastPages) }
-            for _, chance in ipairs(row.readChances) do cells[#cells + 1] = T.chance(chance) end
-            for _ = count(row.readChances) + 1, widest do cells[#cells + 1] = '' end
-            out[#out + 1] = '|-'
-            out[#out + 1] = '| ' .. table.concat(cells, ' || ')
+            local cells = { bonus = curved(row), pages = pages(row.leastPages) }
+            for at, chance in ipairs(row.readChances) do cells['stack' .. at] = T.chance(chance) end
+            drawn[#drawn + 1] = { key = row.chapter .. ':' .. tostring(row.leastPages), cells = cells }
         end
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'chapters', form = 'table', head = false, class = 'wikitable mw-collapsible',
+        caption = frame.args.caption or 'Chapter Bonuses', columns = columns, rows = drawn })
 end
 
 -- The lore levels one read gives, by the pages in the stack: for each count,
@@ -472,7 +447,7 @@ function p.pageReads(frame)
         } }
     end
     local out = T.draw(frame, { class = 'wikitable mw-collapsible', style = 'text-align:center;',
-        caption = frame.args.caption or 'Levels per Read', rows = rows, columns = {
+        form = 'table', caption = frame.args.caption or 'Levels per Read', rows = rows, columns = {
             { id = 'levels', head = 'Levels gained' }, { id = 'can', head = 'Fewest pages that can give it' },
             { id = 'always', head = 'Fewest pages that always give it' } } })
     if reads.boostedBy then
@@ -500,12 +475,7 @@ function p.auto(frame)
     local auto = data.auto
     if not auto then return '' end
     local gems = '[[Gem Shop|' .. auto.gemPurchase .. ']]'
-    local out = {
-        '{| class="wikitable" style="text-align:center"',
-        '! Clicks on AUTO !! Needs !! Time between actions'
-            .. ' !! Actions a second !! Compared with one click'
-            .. ' !! After an elixir !! After the hole is found',
-    }
+    local drawn = {}
     for _, one in ipairs(auto.tiers) do
         local needs
         if one.purchases == 0 then
@@ -513,16 +483,17 @@ function p.auto(frame)
         else
             needs = number(one.purchases) .. ' ' .. gems
         end
-        out[#out + 1] = '|-'
-        out[#out + 1] = table.concat({
-            '| ', number(one.tier), ' || ', needs,
-            ' || ', seconds(one.seconds), ' || ', number(one.perSecond),
-            ' || &times;', number(one.relative),
-            ' || ', seconds(one.afterElixir), ' || ', seconds(one.afterHole),
-        })
+        drawn[#drawn + 1] = { key = one.tier, cells = {
+            tier = number(one.tier), needs = needs, between = seconds(one.seconds), perSecond = number(one.perSecond),
+            relative = '&times;' .. number(one.relative), elixir = seconds(one.afterElixir),
+            hole = seconds(one.afterHole) } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    -- Tiers read down their columns: it stays a table.
+    return T.draw(frame, { name = 'auto', form = 'table', style = 'text-align:center', rows = drawn, columns = {
+        { id = 'tier', head = 'Clicks on AUTO' }, { id = 'needs', head = 'Needs' },
+        { id = 'between', head = 'Time between actions' }, { id = 'perSecond', head = 'Actions a second' },
+        { id = 'relative', head = 'Compared with one click' }, { id = 'elixir', head = 'After an elixir' },
+        { id = 'hole', head = 'After the hole is found' } } })
 end
 
 -- When Auto uses each elixir, one row per elixir the game lists.
@@ -564,16 +535,13 @@ end
 function p.autoElixirs(frame)
     local auto = data.auto
     if not auto then return '' end
-    local out = {
-        '{| class="wikitable"',
-        '! Elixir !! When Auto uses it',
-    }
+    local drawn = {}
     for _, one in ipairs(auto.elixirs) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '| style="text-align:center" | ' .. elixirIcon(one.position) .. ' || ' .. autoRule(one)
+        drawn[#drawn + 1] = { key = one.position, cells = { elixir = elixirIcon(one.position), rule = autoRule(one) },
+            attrs = { elixir = 'style="text-align:center"' } }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'autoElixirs', form = 'table', rows = drawn, columns = {
+        { id = 'elixir', head = 'Elixir' }, { id = 'rule', head = 'When Auto uses it' } } })
 end
 
 -- One number of the Auto rule, for a sentence: spotTries, tutorialSteps, updateMs.

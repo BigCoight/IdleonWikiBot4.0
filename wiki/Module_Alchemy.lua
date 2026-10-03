@@ -172,14 +172,14 @@ function p.shopCosts(frame)
                 first = n + 1
             end
         end
-        return T.draw(frame, { name = 'costs', class = 'wikitable', caption = frame.args.caption,
+        return T.draw(frame, { name = 'costs', form = 'table', class = 'wikitable', caption = frame.args.caption,
             columns = { { id = 'number', head = 'Purchase' }, { id = 'cost', head = 'Cost' } }, rows = rows })
     end
     for n = 1, count do
         rows[#rows + 1] = { key = tostring(n), cells = { number = tostring(n), cost = written(prices[n]),
             total = written(totals[n]), average = written(totals[n], n) } }
     end
-    return T.draw(frame, { name = 'costs', class = 'wikitable', caption = frame.args.caption,
+    return T.draw(frame, { name = 'costs', form = 'table', class = 'wikitable', caption = frame.args.caption,
         columns = { { id = 'number', head = 'Purchase' }, { id = 'cost', head = 'Cost' },
             { id = 'total', head = 'Cumulative Cost' }, { id = 'average', head = 'Average Cost' } }, rows = rows })
 end
@@ -272,8 +272,9 @@ function p.sigils(frame)
         } }
     end
     return T.draw(frame, { name = 'sigils', notes = reader(), caption = frame.args.caption,
-        columns = { { id = 'name', head = 'Sigil Name' }, { id = 'costs', head = 'Points to Unlock<br>Points to Boost' },
-            { id = 'effect', head = 'Effect (Unlocked/Boosted/Ionized/Ethereal/Eclectic)' } }, rows = rows })
+        columns = { { id = 'name', head = 'Sigil Name' },
+            { id = 'effect', head = 'Effect (Unlocked/Boosted/Ionized/Ethereal/Eclectic)', role = 'long' },
+            { id = 'costs', head = 'Points to Unlock<br>Points to Boost', role = 'long' } }, rows = rows })
 end
 
 -- What a gift band's named conditions say.
@@ -407,8 +408,7 @@ local COLOURS = { ['Power Cauldron'] = 'Orange', ['Quicc Cauldron'] = 'Green', [
 function p.quickLook(frame)
     local wanted = frame.args.cauldron
     local colour = COLOURS[wanted] or 'Orange'
-    local out = { '==Quick Look==', '<table class="wikitable bubble-table ' .. colour:lower() .. '-cauldron">',
-        '<tr><th>Icon</th><th>Name</th><th>Materials</th><th>Description</th></tr>' }
+    local rows = {}
     for _, card in ipairs(cards(wanted)) do
         if card.name ~= 'Bubble' then
             -- The bonus with its value mark written x: +{ and { as x, {x and {% as
@@ -420,14 +420,20 @@ function p.quickLook(frame)
             if card.icon1 then materials[#materials + 1] = '{{Icons|' .. card.icon1 .. '|text=' .. card.icon1 .. '}}' end
             if card.spice1 then materials[#materials + 1] = '{{Spice|' .. card.spice1 .. '}}' end
             if card.material2 then materials[#materials + 1] = '{{ItemDisplay|' .. card.material2 .. '}}' end
-            out[#out + 1] = '<tr><td class="icon">[[File:' .. colour .. 'Bubble' .. card.number .. '.png|48px|link=]]</td>' ..
-                '<td class="name" id="' .. card.name .. '">' .. card.name .. '</td>' ..
-                '<td><ul style="list-style-type:none; margin: 0 5px 0 0;"><li>' .. table.concat(materials, '</li><li>') ..
-                '</li></ul></td><td>' .. effect .. '</td></tr>'
+            rows[#rows + 1] = { key = card.name, cells = {
+                icon = '[[File:' .. colour .. 'Bubble' .. card.number .. '.png|48px|link=]]',
+                name = card.name,
+                materials = '<ul style="list-style-type:none; margin: 0 5px 0 0;"><li>' ..
+                    table.concat(materials, '</li><li>') .. '</li></ul>',
+                effect = effect,
+            }, attrs = { icon = 'class="icon"', name = 'class="name" id="' .. card.name .. '"' } }
         end
     end
-    out[#out + 1] = '</table>'
-    return frame:preprocess(table.concat(out, '\n'))
+    -- The site's bubble-table look, in the cauldron's colour: it stays a table.
+    return '==Quick Look==\n' .. T.draw(frame, { form = 'table',
+        class = 'wikitable bubble-table ' .. colour:lower() .. '-cauldron', rows = rows,
+        columns = { { id = 'icon', head = 'Icon' }, { id = 'name', head = 'Name' },
+            { id = 'materials', head = 'Materials' }, { id = 'effect', head = 'Description' } } })
 end
 
 return p
