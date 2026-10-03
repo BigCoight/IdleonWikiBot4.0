@@ -17,11 +17,13 @@ local T = require('Module:GameTable')
 local p = {}
 
 function p.drops(frame)
+    local lang = mw.getContentLanguage()
     local rows = {}
     for _, one in ipairs(data.drops) do
+        -- The data's "1" key is the number 1 once loaded.
         rows[#rows + 1] = { key = one.dropRate, cells = {
-            rate = string.format('%.2f', one.dropRate),
-            half = T.amount(one.byChance['0.5']), whole = T.amount(one.byChance['1']),
+            rate = one.dropRate < 1000 and string.format('%.2f', one.dropRate) or lang:formatNum(one.dropRate),
+            half = T.amount(one.byChance['0.5']), whole = T.amount(one.byChance[1] or one.byChance['1']),
         } }
     end
     return T.draw(frame, { name = 'drops', caption = frame.args.caption or 'Drops a Kill by Drop Rate', rows = rows, columns = {
