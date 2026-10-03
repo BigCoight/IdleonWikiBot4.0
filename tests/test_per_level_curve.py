@@ -33,6 +33,8 @@ CASES = [
     (curve("add", per=1500), "multi", "{1 + 15 per level}"),
     (curve("decay", x1=40, x2=70), "multi", "{1 + 0.4 × level ÷ (70 + level)}"),
     (curve("cheaper", per=1), "value", "{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}"),
+    (curve("power", per=3), "value", "{3^level}"),
+    (curve("decay", x1=50, x2=10, base=10), "value", "{10 + 50 × level ÷ (10 + level)}"),
 ]
 
 

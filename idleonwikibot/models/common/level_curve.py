@@ -5,8 +5,16 @@ in other blocks and in its own display rounding. Rather than restate the
 expression, a repository runs the game's text at a few levels and this module
 says which curve the values lie on: so much per level over a base, the
 game's discount ``100 * (1 - 1 / (1 + per * level / 100))``, a step,
-``per * ceil(level / every)``, or a doubling, ``per * level * 2^floor(level /
-every)``. A value that does not change with the level is a constant.
+``per * ceil(level / every)``, a doubling, ``per * level * 2^floor(level /
+every)``, a decay over a base, ``base + x1 * level / (x2 + level)``, or a
+power, ``per^level``. A value that does not change with the level is a
+constant.
+
+**An upgrade with a most level is fitted over its own levels** (``most``): a
+cap the game puts past the last level (``min(16, 1 + bonus)``) is then never
+reached, and a value that jumps when the first level is bought (``1 +
+min(4, 4 * bonus) + bonus / 100``) is fitted from level 1, its curve's base
+the line's, which level 0 does not lie on.
 
 **A fit is checked at every level it was run at, never assumed**: values that
 lie on no curve here are refused, and the mark is then a number a page cannot
@@ -38,14 +46,17 @@ class LevelCurve(Model):
 
     ``kind`` is ``constant`` (``base`` at every level), ``add`` (``base`` plus
     ``per`` a level), ``cheaper`` (``100 * (1 - 1 / (1 + per * level / 100))``)
-    ``ceil`` (``per * ceil(level / every)``) or ``double``
-    (``per * level * 2^floor(level / every)``).
+    ``ceil`` (``per * ceil(level / every)``), ``double``
+    (``per * level * 2^floor(level / every)``), ``decay``
+    (``base + x1 * level / (x2 + level)``) or ``power`` (``per^level``).
     """
 
     kind: str
     per: float = 0
     base: float = 0
     every: float = 0
+    x1: float = 0
+    x2: float = 0
 
     def at(self, level: float) -> float:
         """The curve's value at ``level``."""
@@ -55,6 +66,10 @@ class LevelCurve(Model):
             return self.per * math.ceil(level / self.every)
         if self.kind == "double":
             return self.per * level * math.pow(2, math.floor(level / self.every))
+        if self.kind == "decay":
+            return self.base + self.x1 * level / (self.x2 + level)
+        if self.kind == "power":
+            return math.pow(self.per, level)
         return self.base + self.per * level
 
     def render(self) -> str:
@@ -66,24 +81,64 @@ def _snap(value: float, figures: int = 10) -> float:
     return float(f"{round(value, 9):.{figures}g}")
 
 
-def fit_level_curve(value_at: Callable[[int], float]) -> LevelCurve | None:
-    """The curve ``value_at`` lies on at :data:`LEVELS`, or None if it lies on none.
+def levels_for(most: int | None) -> tuple[int, ...]:
+    """The levels a fill is run at: :data:`LEVELS`, or an upgrade's own up to ``most``."""
+    if most is None:
+        return LEVELS
+    return tuple(sorted({level for level in (0, 1, 2, 3, most // 3, 2 * most // 3, most) if level <= most}))
+
+
+def _fits(curve: LevelCurve, values: dict[int, float]) -> bool:
+    return all(abs(curve.at(level) - value) <= TOLERANCE for level, value in values.items())
+
+
+def fit_level_curve(value_at: Callable[[int], float], most: int | None = None) -> LevelCurve | None:
+    """The curve ``value_at`` lies on at :func:`levels_for`, or None if it lies on none.
 
     ``value_at`` runs the game's expression at a level; whatever it raises is
-    the caller's to handle (a term the caller did not bind).
+    the caller's to handle (a term the caller did not bind). ``most`` limits
+    the run to an upgrade's own levels.
     """
-    values = {level: float(value_at(level)) for level in LEVELS}
-    base, top, first = values[0], LEVELS[-1], 100
-    linear = LevelCurve(kind="add", base=_snap(base), per=_snap((values[top] - base) / top))
+    values = {level: float(value_at(level)) for level in levels_for(most)}
+    found = _fit(values)
+    if found is None and most is not None and len(values) > 3:
+        # A jump at the first level bought: the curve of the bought levels.
+        found = _fit({level: value for level, value in values.items() if level > 0}, from_one=True)
+    return found
+
+
+def _fit(values: dict[int, float], from_one: bool = False) -> LevelCurve | None:
+    """The first curve the values lie on, tried in order of simplicity."""
+    levels = sorted(values)
+    low, top = levels[0], levels[-1]
+    first = 100 if 100 in values else levels[len(levels) // 2]
+    if top == low:
+        return None
+    per = (values[top] - values[low]) / (top - low)
+    base = values[low] - per * low
+    if not from_one and 0 in values:
+        base = values[0]
+        per = (values[top] - base) / top
+    linear = LevelCurve(kind="add", base=_snap(base), per=_snap(per))
     if linear.per == 0:
         linear = LevelCurve(kind="constant", base=linear.base)
-    if all(abs(linear.at(level) - value) <= TOLERANCE for level, value in values.items()):
+    if _fits(linear, values):
         return linear
+    if from_one:
+        return None
+    base = values[0]
     if base == 0 and 0 < values[first] < 100:
         per = _snap((100 / (100 - values[first]) - 1) * 100 / first, figures=4)
         cheaper = LevelCurve(kind="cheaper", per=per)
         if all(abs(cheaper.at(level) - value) <= TOLERANCE for level, value in values.items()):
             return cheaper
+    decay = _decay(values)
+    if decay is not None and _fits(decay, values):
+        return decay
+    if values[1] > 0 and 1 < top and base == 1:
+        power = LevelCurve(kind="power", per=_snap(values[1], figures=6))
+        if _fits(power, values):
+            return power
     if base == 0 and values[1] > 0 and values[top] > 0:
         per = _snap(values[1])
         step = LevelCurve(kind="ceil", per=per, every=_snap(top * per / values[top], figures=6))
@@ -94,3 +149,20 @@ def fit_level_curve(value_at: Callable[[int], float]) -> LevelCurve | None:
             if all(abs(doubling.at(level) - value) <= TOLERANCE for level, value in values.items()):
                 return doubling
     return None
+
+
+def _decay(values: dict[int, float]) -> LevelCurve | None:
+    """``base + x1 * level / (x2 + level)`` through level 0 and two others, or None."""
+    levels = sorted(level for level in values if level > 0)
+    if 0 not in values or len(levels) < 2:
+        return None
+    a, b = levels[len(levels) // 2], levels[-1]
+    base = values[0]
+    ya, yb = values[a] - base, values[b] - base
+    denominator = ya / a - yb / b
+    if ya <= 0 or yb <= ya or abs(denominator) < 1e-12:
+        return None
+    x2 = (yb - ya) / denominator
+    if x2 <= 0:
+        return None
+    return LevelCurve(kind="decay", base=_snap(base), x1=_snap(ya * (x2 + a) / a, figures=6), x2=_snap(x2, figures=6))
