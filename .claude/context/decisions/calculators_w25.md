@@ -168,3 +168,28 @@ none left unclaimed; Wand Drops 1500 `7.5 K%` (hover `5 per level = 7,500`),
 Fractal Tesseract typed 80 reads 50 and `1.5x`, typed -3 reads 0, Gallery 9
 `+27%` and next level `2,749`, Sproutluck I `3.5x`, Datadigging `+3`; the old
 gadget's two Tesseract copies 50% and 500%.
+
+**18. Page-wide inputs are page fields, read by name (the maintainer,
+2026-10-03).** A field marked page-wide (`{{GameCalculator|page=yes}}`, outside
+any `gtc-container`) can be read by any formula on the page: a name a scope does
+not define is looked up among the page fields, and a change to one refreshes
+every scope that reads it. A cauldron page's settings box (cost reduction, vial
+and bargain levels, Prisma bonus, the SMRT checkbox) is such a set, and may sit
+anywhere on the page.
+
+**19. Two-way inputs are kept.** A level box and its percent-of-max box (stamps,
+bubbles), a quantity and its target bonus (golden food), a level and its target
+bonus (statues) compute each other, as today; each inverse is a named function.
+
+**20. The move goes bot's templates first.** 1: `Template:ItemStampBonus`
+(128 articles), `ItemStatueBonus` (32), `ItemGoldenFoodBonus` (17), `Boxdata`
+(Post Office/calculator). 2: the editors' `Template:Talent` (24),
+`FamilyBonus` (22), `Bubble` with the four cauldron pages' settings boxes,
+`Stampdata`, `FarmUpg`, `Guildbonus`, `Prayer`. 3: every `{{Calculator}}`.
+Each template keeps its name and parameters, so its callers do not change;
+each page is one edit with a go; the maintainer removes a calculator's
+`Common.js` code once its last page has moved.
+
+**21. Pictures are kept.** `format=coins` writes a number as the game's coin
+pictures (Common.js's `coindisplay`); a picture field shows a file named from a
+computed number (the Farm Market's `FarmCrop<N>.png`), by `Special:FilePath`.
