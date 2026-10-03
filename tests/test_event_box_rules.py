@@ -5,15 +5,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.subjects.events.box_rules import _rare, classify
 from idleonwikibot.models.misc.event_box_outcome import BoxRarePrize, EventBoxOutcome
+from idleonwikibot.models.misc.event_box_table import BoxOpening
+from idleonwikibot.repos.misc.event_box_rules import _rare, classify
 
 
-class Names:
-    """The two names a classification asks for."""
-
-    def enemy_name(self, internal: str) -> str:
-        return {"sheepB": "Floofie", "snakeY": "Shell Snake"}.get(internal, internal)
+def is_monster(internal: str) -> bool:
+    """The monsters a classification may spawn."""
+    return internal in {"sheepB", "snakeY"}
 
 
 def leaf(index: int, item: str | None, chance: float, **fields: Any) -> EventBoxOutcome:
@@ -78,7 +77,7 @@ def test_a_replacing_prizes_leaves_fold_back_to_one_row_at_the_whole_range() -> 
             rare=EARS,
         ),
     ]
-    sorted_out = classify(rows, Names(), None)  # type: ignore[arg-type]
+    sorted_out = classify(rows, is_monster)
     assert [(one.item, round(float(one.chance or 0), 5)) for one in sorted_out.rows] == [
         ("Quest43", 0.47475)
     ]
@@ -105,7 +104,7 @@ def test_an_unconditional_override_is_a_line_and_the_rows_keep_their_chances() -
         leaf(0, "Quest91", 0.0019, picks=[".99<c.randomFloat()"]),
         leaf(1, "PremiumGem", 0.1881, picks=["!(.99<c.randomFloat())"]),
     ]
-    sorted_out = classify(rows, Names(), None)  # type: ignore[arg-type]
+    sorted_out = classify(rows, is_monster)
     assert sorted_out.override == {"item": "Quest91", "one_in": 100}
     assert [(one.item, one.chance) for one in sorted_out.rows] == [("PremiumGem", 0.1881)]
 
@@ -117,7 +116,7 @@ def test_an_override_at_some_counts_only_stays_in_the_table() -> None:
         leaf(0, "Quest88", 0.0019, picks=[".99<c.randomFloat()"], **below),
         leaf(1, "PremiumGem", 0.19, picks=["!(.99<c.randomFloat())"], **below),
     ]
-    sorted_out = classify(rows, Names(), None)  # type: ignore[arg-type]
+    sorted_out = classify(rows, is_monster)
     assert sorted_out.override is None
     assert [one.item for one in sorted_out.rows] == ["Quest88", "PremiumGem"]
 
@@ -143,8 +142,8 @@ def test_spawns_and_dead_branches_and_opening_conditions() -> None:
         ),
         leaf(2, "Quest50", 0.0, states=[guard]),
     ]
-    sorted_out = classify(rows, Names(), None)  # type: ignore[arg-type]
-    assert sorted_out.opening == ["in the Colosseum"]
+    sorted_out = classify(rows, is_monster)
+    assert sorted_out.opening == [BoxOpening(scene="Colosseum")]
     assert [one.monster for one in sorted_out.spawns] == ["sheepB", "snakeY"]
     assert sorted_out.rows == []
 
@@ -158,7 +157,7 @@ def test_a_mask_built_from_a_number_is_its_family() -> None:
             item_computed='"EquipmentHats"+Math.round(86+c.randomInt(0,2))',
         )
     ]
-    [one] = classify(rows, Names(), None).rows  # type: ignore[arg-type]
+    [one] = classify(rows, is_monster).rows
     assert (one.family, one.family_low, one.family_high, one.item_computed) == (
         "EquipmentHats",
         86,
@@ -190,9 +189,9 @@ def _oyster(pearl_chances: dict[str, float]) -> list[EventBoxOutcome]:
 
 
 def test_a_box_that_spawns_and_gives_is_three_tables() -> None:
-    sorted_out = classify(_oyster({"Pearl4": 5 / 99, "Pearl1": 94 / 99}), Names(), None)  # type: ignore[arg-type]
+    sorted_out = classify(_oyster({"Pearl4": 5 / 99, "Pearl1": 94 / 99}), is_monster)
     assert sorted_out.tangled is None
-    assert sorted_out.opening == ["in the Colosseum"]
+    assert sorted_out.opening == [BoxOpening(scene="Colosseum")]
     assert [(one.item, round(float(one.chance or 0), 6)) for one in sorted_out.rows] == [
         ("Pearl4", round(5 / 99, 6)),
         ("Pearl1", round(94 / 99, 6)),
@@ -213,4 +212,4 @@ def test_a_box_whose_rolls_depend_on_each_other_is_refused() -> None:
     # The first monster's leaves with one pearl take chance from the other's.
     rows[0] = rows[0].model_copy(update={"chance": float(rows[0].chance or 0) + 0.01})
     rows[1] = rows[1].model_copy(update={"chance": float(rows[1].chance or 0) - 0.01})
-    assert classify(rows, Names(), None).tangled is not None  # type: ignore[arg-type]
+    assert classify(rows, is_monster).tangled is not None

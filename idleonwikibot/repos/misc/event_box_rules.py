@@ -6,8 +6,8 @@ page rather than folded into the table:
 
 - **Opening conditions**: the box cannot be opened in the Colosseum, or on a
   map (``166!=CurrentMap``, The Rift), and must be held. Every leaf carries
-  them; they become a line. An unlabelled flag (``NONdummies[46]``) is left
-  off the page.
+  them; they become a line, kept as the scene or the map's number. An
+  unlabelled flag (``NONdummies[46]``) is left off the page.
 - **A replacing prize** whose chance moves with the count opened
   (`EventBoxOutcome.rare`): its leaves are dropped, and every other leaf of a
   draw range is one row at the range's whole chance. The page draws the rule
@@ -35,12 +35,12 @@ table, which refuses a condition it cannot fold.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.misc.event_box_outcome import BoxRarePrize, EventBoxOutcome
-from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.models.misc.event_box_table import BoxOpening
 
 _V = r"[\w$]+"
 
@@ -58,8 +58,8 @@ FAMILY = re.compile(
     r'^"(?P<family>\w+)"\+Math\.round\((?P<base>\d+)\+[\w$]+\.randomInt\((?P<low>\d+),(?P<high>\d+)\)\)$'
 )
 
-#: The scene names the opening code tests, as a page names them.
-SCENES = {"Colosseum": "the Colosseum"}
+#: Whether an id is a monster's, which a spawning leaf names.
+IsMonster = Callable[[str], bool]
 
 
 @dataclass
@@ -67,7 +67,7 @@ class Classified:
     """A box's leaves for the table, and what is stated beside it."""
 
     rows: list[EventBoxOutcome]
-    opening: list[str] = field(default_factory=list)
+    opening: list[BoxOpening] = field(default_factory=list)
     rare: dict[str, Any] | None = None
     once: list[EventBoxOutcome] = field(default_factory=list)
     #: Whether the once-per-account bonus is given only while the event runs.
@@ -80,18 +80,17 @@ class Classified:
     tangled: str | None = None
 
 
-def classify(rows: list[EventBoxOutcome], names: Source, maps: Source) -> Classified:
+def classify(rows: list[EventBoxOutcome], is_monster: IsMonster) -> Classified:
     """``rows`` sorted into the table's leaves and the lines stated beside it.
 
     Args:
         rows: One box's leaves.
-        names: The build whose names a page prints.
-        maps: The box's own build, whose map numbers a guard reads.
+        is_monster: Whether an id is a monster in the box's own build.
     """
     if any(row.spawns and row.item is not None and row.monster is not None for row in rows):
-        return _spawns_and_gives(rows, maps)
+        return _spawns_and_gives(rows)
     out = Classified(rows=[])
-    opening: dict[str, None] = {}
+    opening: dict[str, BoxOpening] = {}
     rare = next((row.rare for row in rows if row.rare is not None), None)
     # An override that applies at some counts only (the 2024 Summer Cooler's
     # Golden Oyster below 1,400) is left in the table, as bands by count.
@@ -107,11 +106,11 @@ def classify(rows: list[EventBoxOutcome], names: Source, maps: Source) -> Classi
             continue
         states = []
         for state in row.states:
-            guard = _opening(state, maps)
+            guard = _opening(state)
             if guard is None:
                 states.append(state)
-            elif guard:
-                opening[guard] = None
+            elif guard is not _HELD:
+                opening[repr(guard)] = guard
         kind, kept_states, kept_picks, branch = _kind(row, states, rare, folded)
         if kind == "override":
             out.override = out.override or _override(row)
@@ -132,7 +131,7 @@ def classify(rows: list[EventBoxOutcome], names: Source, maps: Source) -> Classi
             continue
         stripped = row.model_copy(update={"states": kept_states, "picks": kept_picks})
         monster = str(row.monster or row.item)
-        if row.spawns and names.enemy_name(monster) != monster:
+        if row.spawns and is_monster(monster):
             out.spawns.append(stripped)
             continue
         ordinary.append((place, stripped))
@@ -148,15 +147,15 @@ def classify(rows: list[EventBoxOutcome], names: Source, maps: Source) -> Classi
             else float(row.chance or 0)
         )
         out.rows.append(row.model_copy(update={"chance": whole}))
-    out.opening = list(opening)
+    out.opening = list(opening.values())
     out.rare = _rare(rare) if rare is not None else None
     return out
 
 
-def _spawns_and_gives(rows: list[EventBoxOutcome], maps: Source) -> Classified:
+def _spawns_and_gives(rows: list[EventBoxOutcome]) -> Classified:
     """A box whose every leaf spawns a monster and gives an item, as three tables."""
     out = Classified(rows=[])
-    opening: dict[str, None] = {}
+    opening: dict[str, BoxOpening] = {}
     live: list[EventBoxOutcome] = []
     for row in rows:
         if not float(row.chance or 0):
@@ -165,12 +164,12 @@ def _spawns_and_gives(rows: list[EventBoxOutcome], maps: Source) -> Classified:
             out.tangled = f"leaf {row.index} does not both spawn and give"
             return out
         for state in row.states:
-            guard = _opening(state, maps)
+            guard = _opening(state)
             if guard is None:
                 out.tangled = f"leaf {row.index}: a condition other than opening: {state}"
                 return out
-            if guard:
-                opening[guard] = None
+            if guard is not _HELD:
+                opening[repr(guard)] = guard
         live.append(row)
     parts = ("item", "monster", "spawn_count")
     marginal: dict[str, dict[Any, float]] = {part: {} for part in parts}
@@ -213,7 +212,7 @@ def _spawns_and_gives(rows: list[EventBoxOutcome], maps: Source) -> Classified:
             {"count": count, "chance": chance}
             for count, chance in sorted(marginal["spawn_count"].items(), key=lambda one: one[0] or 0)
         ]
-    out.opening = list(opening)
+    out.opening = list(opening.values())
     return out
 
 
@@ -239,21 +238,21 @@ def _family(row: EventBoxOutcome) -> EventBoxOutcome:
     )
 
 
-def _opening(state: str, maps: Source) -> str | None:
-    """The page's words for a condition on opening the box; "" to leave it off; None if not one."""
+#: A condition on opening the box that a page leaves off: the box held, or an
+#: unlabelled flag.
+_HELD = BoxOpening()
+
+
+def _opening(state: str) -> BoxOpening | None:
+    """A condition on opening the box; `_HELD` to leave it off; None if not one."""
     found = SCENE.match(state)
     if found:
-        return f"in {SCENES.get(found['scene'], found['scene'])}"
+        return BoxOpening(scene=found["scene"])
     found = MAP.match(state)
     if found:
-        number = int(found["map"])
-        name = next(
-            (str(one.name) for one in maps.repo(MapNameRepo).as_list if one.id == number),
-            None,
-        )
-        return f"in {name}" if name else ""
+        return BoxOpening(map=int(found["map"]))
     if HELD.match(state) or FLAG.match(state):
-        return ""
+        return _HELD
     return None
 
 
