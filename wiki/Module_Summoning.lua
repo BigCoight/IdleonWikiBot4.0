@@ -94,9 +94,9 @@ function p.battles(frame)
         raw[#raw + 1] = '|}'
         return table.concat(raw, '\n')
     end
-    -- One form for every colour: a picture, a name, the bonus, and the
-    -- battle's numbers as chips.
-    local out = T.draw(frame, { name = name, form = 'upgrade', rows = rows, columns = {
+    -- One form for every colour: a picture, a name (the opponent's, which runs
+    -- long enough to read as text), the bonus, and the battle's numbers as chips.
+    local out = T.draw(frame, { name = name, form = 'upgrade', title = 'name', rows = rows, columns = {
         { id = 'name', head = 'Name' }, { id = 'enemy', head = 'Enemy' }, { id = 'bonus', head = 'Bonus' },
         { id = 'attack', head = 'Attack' }, { id = 'hp', head = 'HP' }, { id = 'speed', head = 'Speed' } } })
     local problems = reads.problems(name)
