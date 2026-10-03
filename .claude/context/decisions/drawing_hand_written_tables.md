@@ -292,3 +292,25 @@ move to the generated item blocks within W16.
 The Gaming screen shows the stored rank plus one (`"Rank_" + (rank + 1)`), so
 the table labels each row by that number. The picture is chosen on the stored
 rank, and the last picture covers Ranks 40 and up. The table runs to Rank 45.
+
+## The anvil tabs
+
+The seven `Smithing/Anvil Tab N` pages were hand-typed `{{ForgeSlot}}` calls,
+each storing a row of the `AnvilCraft` table. The maintainer's answers:
+
+- **`AnvilCraft` is retired.** `Module:Anvil` draws the tabs from
+  `Module:Anvil/data.json`, and every reader moves onto it first:
+  `Module:SourcesQuery`, `Module:Usedin`, `Module:RecipeDetails/data`,
+  `Template:InfoItem`, `Data:RecipeDetails`, and the Smithing, Dilapidated Slush
+  and Quest Items pages. The tab pages stop storing once they are published.
+- **Recipe From is the game's.** It covers monster drops, shared drop tables,
+  world task unlocks, Merit Shop purchases, quest rewards and quest drops, an
+  item used, and an Equinox dream. A shared table is named once, linked, with
+  its monsters on hover.
+- **A recipe unlocked at the start says nothing** until the game's rule is
+  traced. The start set is the new-account setup plus about ten save migrations
+  and some events, not one list. Two tab 7 recipes (Demented Emperor Opal and
+  Bramble of the Emperor) have no source anywhere in the game's files, and also
+  say nothing.
+- **`{{ForgeSlot/row}}` writes "Unobtainable" for an empty source.** A recipe
+  whose source is not known passes a blank cell instead.
