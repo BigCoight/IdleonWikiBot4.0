@@ -12,6 +12,8 @@
 --   template=    the row template, called once per item
 --   type=        the item types, comma-separated (ItemData's Type)
 --   name=        only these items; exclude= not these (comma-separated names)
+--   include=     items to list though the Slab does not and no source gives (a character's
+--                starting tools); their Source is a dash, not Unobtainable
 --   has=, lacks= text the name must all contain / none contain (comma-separated, any case)
 --   misc=        text the item's first misc bonus contains
 --   defence=     the item's Defence (a keychain's tier: 1, 3 or 10)
@@ -87,10 +89,14 @@ function p.rows(frame)
     if #names > 0 then where[#where + 1] = 'Name IN (' .. quoted(names) .. ')' end
     if not blank(args.defence) then where[#where + 1] = 'Defence=' .. string.format('%d', tonumber(args.defence) or 0) end
     if #where == 0 then return '<strong class="error">Module:ItemRows: give type= or name=</strong>' end
-    where[#where + 1] = 'SlabOrder IS NOT NULL'
+    local include = list(args.include)
+    local included = {}
+    for _, one in ipairs(include) do included[one] = true end
+    where[#where + 1] = #include > 0 and ('(SlabOrder IS NOT NULL OR Name IN (' .. quoted(include) .. '))')
+        or 'SlabOrder IS NOT NULL'
     local found = mw.ext.cargo.query('ItemData', FIELDS, {
         where = table.concat(where, ' AND '),
-        orderBy = args.order == 'name' and 'Name' or 'SlabOrder, Name', limit = 5000 })
+        orderBy = args.order == 'name' and 'Name' or 'SlabOrder IS NULL, SlabOrder, Name', limit = 5000 })
     local exclude = {}
     for _, one in ipairs(list(args.exclude)) do exclude[one] = true end
     local items, internals = {}, {}
@@ -125,11 +131,13 @@ function p.rows(frame)
         for _, use in ipairs(quests[internal] or {}) do quest[#quest + 1] = questLink(mw.text.decode(use.Reference)) end
         local set = (sets[internal] or {})[1]
         local keep = true
+        -- A named item is listed whatever the filters say.
         if args.obtainable == 'yes' then keep = known[internal] == true end
         if args.obtainable == 'no' then keep = known[internal] ~= true end
         if args.quest == 'yes' then keep = keep and #quest > 0 end
         if args.quest == 'no' then keep = keep and #quest == 0 end
         if not blank(args.set) then keep = keep and set ~= nil and set.SetName == args.set end
+        if included[row.Name] then keep = true end
         if keep then
             local level = not blank(row.LevelReqToEquip) and row.LevelReqToEquip or row.Level
             local cells = {
@@ -142,7 +150,7 @@ function p.rows(frame)
                 misc2 = blank(row.Misc2) and 'Null' or row.Misc2, upgrade = row.UpgradeSlotsLeft or '',
                 charge = row.MaxCharge or '', sellprice = row.SellPrice or '', setname = set and set.SetName or '',
                 quest = table.concat(quest, '<br>'),
-                source = (said[internal] or '') ~= '' and said[internal] or 'Unobtainable',
+                source = (said[internal] or '') ~= '' and said[internal] or (included[row.Name] and '&mdash;' or 'Unobtainable'),
             }
             local fish = (fishing[internal] or {})[1]
             if fish then
