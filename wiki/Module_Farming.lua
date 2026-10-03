@@ -14,9 +14,12 @@
 --              evolve, growing time, EXP
 -- p.market     one market's upgrades (market=day or night), four to a row
 -- p.marketCalc one market's upgrades as Template:FarmUpg calculators
+-- p.exotic     the Exotic Market: picture, name, a level box and the bonus at
+--              that level, and when it is next on sale (Module:ExoticMarket)
 
 local data = mw.loadJsonData('Module:Farming/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -151,11 +154,12 @@ local function figure(value)
 end
 
 -- An upgrade's text with its per-level amount: { is the amount, } a multiplier
--- of 1 plus the amount in hundredths.
+-- of 1 plus the amount in hundredths (the game writes the x after it).
 local function marketText(one)
+    local curve = { kind = 'add', per = one.perLevel }
     return T.text(one.text, {
-        ['{'] = "'''" .. T.perLevel(one.perLevel) .. "'''",
-        ['}'] = "'''{1 + " .. figure(one.perLevel / 100) .. " per level}'''",
+        ['{'] = "'''" .. PerLevel.text(curve) .. "'''",
+        ['}'] = "'''" .. PerLevel.text(curve, 'multi') .. "'''",
         -- The game writes ~ as itself here ("crop value ~ EXP").
         ['~'] = '~',
     })
@@ -196,7 +200,13 @@ function p.marketCalc(frame)
     for at, one in ipairs(data.markets) do
         if inMarket(market, at) then
             local kind = market == 'night' and 'Night' or (at == 1 and 'First' or 'Normal')
-            local args = { name = one.name, textArr = one.text, cropId = figure(one.cropId),
+            -- The calculator fills every { with its own result; } is the bonus as
+            -- a multiplier, written with its braces escaped so the calculator
+            -- leaves it alone.
+            local multi = PerLevel.plain({ kind = 'add', per = one.perLevel }, 'multi')
+                :gsub('{', '&#123;'):gsub('}', '&#125;')
+            local text = tostring(one.text):gsub('}', function() return multi end)
+            local args = { name = one.name, textArr = text, cropId = figure(one.cropId),
                 cropIdIncrement = figure(one.cropIdIncrement), cost = figure(one.cost), costExponent = figure(one.costExponent),
                 bonusPerLvl = figure(one.perLevel), max = figure(one.maxLevel), marketType = kind }
             rows[#rows + 1] = { key = one.name, cells = { card = frame:expandTemplate { title = 'FarmUpg', args = args } } }
@@ -205,6 +215,60 @@ function p.marketCalc(frame)
     local title = market == 'night' and 'Night Market' or 'Day Market'
     return T.draw(frame, { name = 'marketCalc', form = 'table', class = 'wikitable wikitablecellborders', perRow = 4, head = false,
         rows = { { raw = "!colspan='4'|" .. title }, unpack(rows) }, columns = { { id = 'card' } } })
+end
+
+-- An Exotic upgrade's bonus over a level, from its curve, in the gadget's
+-- formula language: per x level (add), or x1 x level / (x2 + level) (decay).
+-- `scale` divides the bonus (100 for the game's } multiplier); `level` is the
+-- formula's level field.
+local function exoticCurve(curve, scale, level)
+    if curve.kind == 'decay' then
+        return figure(curve.x1 / scale) .. ' * ' .. level .. ' / (' .. figure(curve.x2) .. ' + ' .. level .. ')'
+    end
+    return figure(curve.per / scale) .. ' * ' .. level
+end
+
+-- The bonus cell: the game's text with { as the bonus and } as 1 + the bonus in
+-- hundredths, each rounded to two places as the market draws them, and $ as
+-- the bonus rounded up. Before a level is typed each reads as its curve, in
+-- Module:PerLevel's bare notation (the field is this row's own calculator, so no
+-- level-box span); the game's text carries the x after }. The closing brace is
+-- &#125; so the template call does not take it.
+local function exoticText(one, level)
+    local function field(formula, notation)
+        return "'''{{Calculator|type=plain|formula=" .. formula .. '|default=' ..
+            notation:gsub('}$', '&#125;') .. "}}'''"
+    end
+    local curve = one.curve
+    return T.text(one.text, {
+        ['{'] = field('round(' .. exoticCurve(curve, 1, level) .. ', 2)', PerLevel.plain(curve, 'value')),
+        ['}'] = field('round(1 + ' .. exoticCurve(curve, 100, level) .. ', 2)', PerLevel.plain(curve, 'multi')),
+        ['$'] = field('ceil(' .. exoticCurve(curve, 1, level) .. ')', PerLevel.plain(curve, 'up')),
+    })
+end
+
+-- The Exotic Market, in the game's order. Each row's level box is lvl<index>,
+-- the game's row number; the row's anchor is its name.
+function p.exotic(frame)
+    local when = require('Module:ExoticMarket')._when
+    local rows = {}
+    for _, one in ipairs(data.exotic) do
+        local level = 'lvl' .. string.format('%d', one.index)
+        rows[#rows + 1] = { key = one.name, attrs = { image = 'id="' .. one.name .. '"' }, cells = {
+            image = '[[File:FarmCrop' .. string.format('%d', one.cropId) .. '.png|link=]]',
+            name = "'''" .. T.name(one.name) .. "'''",
+            effect = '{{Calculator|id=' .. level .. '|placeholder=Level|size=5|min=0}}<br>' .. exoticText(one, level),
+            next = when({ one.name }),
+        } }
+    end
+    -- A table, not cards: it sorts by Next Available, this week's first.
+    return T.draw(frame, { name = 'exotic', notes = reader(), caption = frame.args.caption or 'Exotic Market',
+        form = 'table',
+        class = 'wikitable wikitable-sortable mw-collapsible',
+        attrs = "data-sortable-options='Next Available=Currently Available' data-sortable-default='Next Available=Currently Available'",
+        columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
+            { id = 'effect', head = 'Effect' }, { id = 'next', head = 'Next Available' } },
+        rows = rows })
 end
 
 return p
