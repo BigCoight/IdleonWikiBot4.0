@@ -61,6 +61,15 @@ local function from(one, plain)
         return 'Using {{ItemDisplay|' .. one.name .. '}} ' .. T.chance(one.chance)
     elseif kind == 'Equinox' then
         return '[[Equinox|Equinox Dream ' .. string.format('%d', one.order) .. ']]'
+    elseif kind == 'Start' then
+        return 'Start of the tab'
+    elseif kind == 'Crafting' then
+        if plain then return 'Crafting [[' .. one.name .. ']]' end
+        return 'Crafting {{ItemDisplay|' .. one.name .. '}}'
+    elseif kind == 'Achievement' then
+        return 'Achievement: [[Achievements|' .. one.name .. ']]'
+    elseif kind == 'Map' then
+        return 'Entering [[' .. one.name .. ']]'
     end
     return ''
 end

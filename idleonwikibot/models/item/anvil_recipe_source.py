@@ -25,13 +25,22 @@ class RecipeSourceKind(StrEnum):
     Item = "Item"
     #: An Equinox dream completed.
     Equinox = "Equinox"
+    #: Unlocked from the start: the tab's first recipes.
+    Start = "Start"
+    #: Crafting another recipe on the anvil, outside the tutorial.
+    Crafting = "Crafting"
+    #: An achievement completed.
+    Achievement = "Achievement"
+    #: A map entered.
+    Map = "Map"
 
 
 class RecipeSource(Model):
     """One way to unlock a recipe."""
 
     kind: RecipeSourceKind
-    #: The monster, table, NPC or item's internal name; empty for a task unlock.
+    #: The monster, table, NPC, item or map's internal name, the crafted recipe's item, or the
+    #: achievement's name; empty for a task unlock or the start of a tab.
     reference: str = ""
     #: The quest's internal name, or its index in the NPC's dialogue where only that is known.
     quest: str = ""
