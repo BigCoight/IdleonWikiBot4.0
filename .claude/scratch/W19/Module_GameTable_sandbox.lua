@@ -1,15 +1,17 @@
--- Candidate looks for the tables Module:GameTable draws (W19). A sandbox: the
--- maintainer picks a look per kind of layout, and the chosen one moves into
--- Module:GameTable. Nothing outside the sandbox pages calls this module.
+-- The new look for the tables Module:GameTable draws (W19), in a sandbox
+-- before it moves into Module:GameTable. Nothing outside the sandbox pages
+-- calls this module.
 --
--- p.preview  redraws one subject's table in a candidate look, from the rows the
---            subject hands Module:GameTable:
---            {{#invoke:GameTable/sandbox|preview|module=Tesseract|fn=upgrades|style=U2}}
---            style: T1 refined table, T2 compact table, T3 card per row on a
---            phone, T4 card per row with label and value lines, U2 card per row, U3 two-column list; A/B draws A on a phone
---            and B on a wider screen.
+-- p.preview  redraws one subject's table from the rows the subject hands
+--            Module:GameTable, each cell drawn once:
+--            {{#invoke:GameTable/sandbox|preview|module=Tesseract|fn=upgrades}}
+--            Without style, a table with a text column takes upgrade cards
+--            (cards on a phone, a two-column list on a wider screen) and one of
+--            names and numbers takes number cards (cards on a phone, a table
+--            on a wider screen). style=table, upgrade or numbers overrides the
+--            rule; a subject's spec sets its default as `form`.
 -- p.board    the Research Grid as a board: style B1 numbered tiles, B2 named
---            tiles, B3 coordinate tiles; A/B as above.
+--            tiles, B3 coordinate tiles; A/B draws A on a phone, B wider.
 --
 -- The CSS is the page's own TemplateStyles sheet, named by `styles=`.
 
@@ -108,24 +110,16 @@ local function table_(frame, spec, class)
     return '<div class="gtl-scroll">\n' .. drawn .. '\n</div>'
 end
 
--- One card or list line per row. `kind` is 'cards' (U2: fields as chips),
--- 'pairs' (T3: fields as label and value lines) or 'list' (U3).
--- A field with no data: empty, or only a dash. A chip or list field is not
--- drawn for it; a card's label and value lines (T3, T4) keep it as a dash.
+-- A field with no data: empty, or only a dash. An upgrade card draws no chip
+-- for it; a number card keeps the line, as a dash, so cards list the same
+-- lines.
 local function blank(cell)
     local s = plain(cell)
     return s == '' or s == '—'
 end
 
-local function entries(frame, spec, kind)
-    local cellsOf = reader(spec)
-    local role, title = roles(spec, cellsOf)
-    local out = { '<div class="gtl-' .. kind .. '">' }
-    if spec.caption and spec.caption ~= '' then
-        out[#out + 1] = '<div class="gtl-caption">' .. spec.caption .. '</div>'
-    end
-    -- A column with a value in any row is a field on every card, an empty
-    -- cell drawn as a dash, so every card lists the same fields.
+-- The columns holding a value in any row.
+local function filledColumns(spec, cellsOf)
     local filled = {}
     for _, row in ipairs(spec.rows) do
         if not row.raw then
@@ -135,10 +129,24 @@ local function entries(frame, spec, kind)
             end
         end
     end
+    return filled
+end
+
+-- Upgrade cards, drawn once: on a phone a card per row (picture and name,
+-- the fields as chips, then the text); on a wider screen the same markup is a
+-- two-column list (name left, text and fields right).
+local function upgrades(frame, spec)
+    local cellsOf = reader(spec)
+    local role, title = roles(spec, cellsOf)
+    local filled = filledColumns(spec, cellsOf)
+    local out = { '<div class="gtl-up">' }
+    if spec.caption and spec.caption ~= '' then
+        out[#out + 1] = '<div class="gtl-caption">' .. spec.caption .. '</div>'
+    end
     for _, row in ipairs(spec.rows) do
         if not row.raw then
             local cells = cellsOf(row)
-            local image, body, fields = '', '', {}
+            local image, body, chips = '', '', {}
             for _, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
                 if column.id == title then
@@ -147,68 +155,85 @@ local function entries(frame, spec, kind)
                     if image == '' and cell ~= '' then image = cell end
                 elseif role[column.id] == 'long' and body == '' then
                     if plain(cell) ~= '' then body = cell end
-                elseif filled[column.id] then
-                    fields[#fields + 1] = { head = column.head or '', cell = plain(cell) ~= '' and cell or '&mdash;' }
+                elseif filled[column.id] and not blank(cell) then
+                    chips[#chips + 1] = '<span class="gtl-chip"><span class="gtl-label">' .. (column.head or '') ..
+                        '</span><span class="gtl-value">' .. cell .. '</span></span>'
                 end
             end
-            local name = '<span class="gtl-name">' .. (cells[title] or '') .. '</span>'
-            local head = '<div class="gtl-head">' ..
-                (image ~= '' and ('<span class="gtl-pic">' .. image .. '</span>') or '') .. name .. '</div>'
-            local parts = {}
-            if kind == 'list' then
-                for _, field in ipairs(fields) do
-                    if not blank(field.cell) then
-                        parts[#parts + 1] = '<span class="gtl-meta-item"><span class="gtl-label">' .. field.head ..
-                            '</span> <span class="gtl-value">' .. field.cell .. '</span></span>'
-                    end
-                end
-                out[#out + 1] = '<div class="gtl-list-row">' .. head .. '<div class="gtl-list-main">' ..
-                    (body ~= '' and ('<div class="gtl-body">\n' .. body .. '\n</div>') or '') ..
-                    '<div class="gtl-meta">' .. table.concat(parts, '') .. '</div></div></div>'
-            else
-                for _, field in ipairs(fields) do
-                    if kind == 'cards' then
-                        if not blank(field.cell) then
-                            parts[#parts + 1] = '<span class="gtl-chip"><span class="gtl-label">' .. field.head ..
-                                '</span><span class="gtl-value">' .. field.cell .. '</span></span>'
-                        end
-                    else
-                        parts[#parts + 1] = '<div class="gtl-pair"><span class="gtl-label">' .. field.head ..
-                            '</span><span class="gtl-value">' .. field.cell .. '</span></div>'
-                    end
-                end
-                local text = body ~= '' and ('<div class="gtl-body">\n' .. body .. '\n</div>') or ''
-                local block = '<div class="gtl-' .. (kind == 'cards' and 'chips' or 'fields') .. '">' ..
-                    table.concat(parts, '') .. '</div>'
-                -- U2 draws its chips above the effect text, so the chips line up
-                -- across a row and the text that varies comes last.
-                out[#out + 1] = '<div class="gtl-card">' .. head ..
-                    (kind == 'cards' and (block .. text) or (text .. block)) .. '</div>'
-            end
+            out[#out + 1] = '<div class="gtl-item"><div class="gtl-head">' ..
+                (image ~= '' and ('<span class="gtl-pic">' .. image .. '</span>') or '') ..
+                '<span class="gtl-name">' .. (cells[title] or '') .. '</span></div>' ..
+                '<div class="gtl-chips">' .. table.concat(chips, '') .. '</div>' ..
+                (body ~= '' and ('<div class="gtl-body">\n' .. body .. '\n</div>') or '') .. '</div>'
         end
     end
     out[#out + 1] = '</div>'
     return frame:preprocess(table.concat(out, '\n'))
 end
 
-local LOOKS = {
-    T1 = function(frame, spec) return table_(frame, spec, 'gtl-t1') end,
-    T2 = function(frame, spec) return table_(frame, spec, 'gtl-t2') end,
-    T3 = function(frame, spec)
-        return '<div class="gtl-phone">' .. entries(frame, spec, 'pairs') .. '</div>' ..
-            '<div class="gtl-wide">' .. table_(frame, spec, 'gtl-t1') .. '</div>'
-    end,
-    T4 = function(frame, spec) return entries(frame, spec, 'pairs') end,
-    U2 = function(frame, spec) return entries(frame, spec, 'cards') end,
-    U3 = function(frame, spec) return entries(frame, spec, 'list') end,
+-- Number cards, drawn once: a table on a wider screen (T1); on a phone each
+-- row is a card, each cell with its column's name beside it.
+local function numbers(frame, spec)
+    local cellsOf = reader(spec)
+    local role, title = roles(spec, cellsOf)
+    local filled = filledColumns(spec, cellsOf)
+    local out = { '{| class="wikitable gtl-t1 gtl-ncards"' }
+    if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ ' .. spec.caption end
+    local heads = {}
+    for _, column in ipairs(spec.columns) do
+        heads[#heads + 1] = role[column.id] == 'image' and '' or (column.head or '')
+    end
+    out[#out + 1] = '|- class="gtl-headrow"'
+    out[#out + 1] = '! ' .. table.concat(heads, ' !! ')
+    for _, row in ipairs(spec.rows) do
+        if row.raw then
+            if row.raw:sub(1, 2) ~= '|-' then out[#out + 1] = '|-' end
+            out[#out + 1] = row.raw
+        else
+            local cells = cellsOf(row)
+            out[#out + 1] = '|-' .. (row.line or '')
+            for _, column in ipairs(spec.columns) do
+                local cell = cells[column.id] or ''
+                local classes = {}
+                if column.id == title then classes[#classes + 1] = 'gtl-sticky gtl-title' end
+                if role[column.id] == 'number' then classes[#classes + 1] = 'gtl-num' end
+                if role[column.id] == 'image' then classes[#classes + 1] = 'gtl-img' end
+                if role[column.id] == 'long' then classes[#classes + 1] = 'gtl-long' end
+                if not filled[column.id] then classes[#classes + 1] = 'gtl-none' end
+                local label = ''
+                if column.id ~= title and role[column.id] ~= 'image' then
+                    label = '<span class="gtl-cell-label">' .. (column.head or '') .. '</span>'
+                    if plain(cell) == '' then cell = '&mdash;' end
+                end
+                local attrs = #classes > 0 and ('class="' .. table.concat(classes, ' ') .. '"') or ''
+                if column.align then attrs = attrs .. ' align="' .. column.align .. '"' end
+                out[#out + 1] = '| ' .. attrs .. ' | ' .. label .. '<span class="gtl-cell-value">' .. cell .. '</span>'
+            end
+        end
+    end
+    out[#out + 1] = '|}'
+    return '<div class="gtl-scroll">\n' .. frame:preprocess(table.concat(out, '\n')) .. '\n</div>'
+end
+
+-- The form a table takes: `style` (the article's call) over `form` (the
+-- subject module's default) over the rule: a text column makes upgrade
+-- cards, names and numbers make number cards. A table drawing entries side by
+-- side (perRow) stays a table.
+local FORMS = {
+    table = function(frame, spec) return table_(frame, spec, 'gtl-t1') end,
+    upgrade = upgrades,
+    numbers = numbers,
 }
 
--- `A` or `A/B`: A on a phone, B on a wider screen.
-local function look(style, frame, spec)
-    local phone, wide = style:match('^(%w+)/(%w+)$')
-    if not phone then return LOOKS[style](frame, spec) end
-    return '<div class="gtl-phone">' .. LOOKS[phone](frame, spec) .. '</div>' ..
-        '<div class="gtl-wide">' .. LOOKS[wide](frame, spec) .. '</div>'
+local function formOf(spec, style)
+    if style and style ~= '' then return style end
+    if spec.form and spec.form ~= '' then return spec.form end
+    if (spec.perRow or 1) > 1 then return 'table' end
+    local role = roles(spec, reader(spec))
+    for _, column in ipairs(spec.columns) do
+        if role[column.id] == 'long' then return 'upgrade' end
+    end
+    return 'numbers'
 end
 
 local function styles(frame)
@@ -219,11 +244,12 @@ end
 
 function p.preview(frame)
     local args = frame.args
-    local style = args.style or 'T1'
-    for name in style:gmatch('%w+') do
-        if not LOOKS[name] then return '<span class="error">GameTable/sandbox: no look ' .. name .. '</span>' end
+    if args.style and args.style ~= '' and not FORMS[args.style] then
+        return '<span class="error">GameTable/sandbox: no form ' .. args.style .. '</span>'
     end
-    local shim = setmetatable({ draw = function(f, spec) return look(style, f, spec) end }, { __index = T })
+    local shim = setmetatable({ draw = function(f, spec)
+        return FORMS[formOf(spec, args.style)](f, spec)
+    end }, { __index = T })
     local subjectName = 'Module:' .. args.module
     package.loaded['Module:GameTable'] = shim
     package.loaded[subjectName] = nil
