@@ -1,7 +1,5 @@
-import { BreedingTerritoryEnemyModel } from './breedingTerritoryEnemyModel';
-
 export interface BreedingInfiniteTerritoryModel {
-    enemies?: BreedingTerritoryEnemyModel[],
+    enemies?: string[],
     unreadColumn20: number,
     hpByCycle?: number[]
 }

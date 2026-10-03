@@ -1,0 +1,11 @@
+[
+  {"salt": 0, "cost": 0},
+  {"salt": 1, "cost": 40},
+  {"salt": 2, "cost": 150},
+  {"salt": 3, "cost": 300},
+  {"salt": 4, "cost": 500},
+  {"salt": 5, "cost": 750},
+  {"salt": 6, "cost": 10000},
+  {"salt": 7, "cost": 100000},
+  {"salt": 8, "cost": 1000000}
+]

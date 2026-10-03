@@ -1,0 +1,350 @@
+{
+  "a0": {
+    "id": "a0",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": "d0"
+  },
+  "a1": {
+    "id": "a1",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": "d1"
+  },
+  "a2": {
+    "id": "a2",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": "d2"
+  },
+  "a3": {
+    "id": "a3",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": "d3"
+  },
+  "a4": {
+    "id": "a4",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": "PachiDice",
+    "portal": null
+  },
+  "a5": {
+    "id": "a5",
+    "items": [],
+    "upper": null,
+    "slots": [74],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a7": {
+    "id": "a7",
+    "items": [],
+    "upper": null,
+    "slots": [75],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a8": {
+    "id": "a8",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": true,
+    "placed": null,
+    "portal": null
+  },
+  "a9": {
+    "id": "a9",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": ["ObolFragments"],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a10": {
+    "id": "a10",
+    "items": [
+      {"item": "Timecandy1", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a11": {
+    "id": "a11",
+    "items": [
+      {"item": "Timecandy2", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a12": {
+    "id": "a12",
+    "items": [
+      {"item": "Timecandy3", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a13": {
+    "id": "a13",
+    "items": [
+      {"item": "Timecandy4", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a14": {
+    "id": "a14",
+    "items": [
+      {"item": "Timecandy6", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a15": {
+    "id": "a15",
+    "items": [
+      {"item": "Gfoodcoupon", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a16": {
+    "id": "a16",
+    "items": [],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": true,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a17": {
+    "id": "a17",
+    "items": [
+      {"item": "ItemsCoupon1", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a18": {
+    "id": "a18",
+    "items": [
+      {"item": "ItemsCoupon2", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a19": {
+    "id": "a19",
+    "items": [
+      {"item": "StampC4", "qty": 1, "below": null, "chance": 0.08},
+      {"item": "StampC5", "qty": 1, "below": null, "chance": 0.2},
+      {"item": "StampC8", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": 0.5539,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a20": {
+    "id": "a20",
+    "items": [
+      {"item": "ExpBalloon2", "qty": 2, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a21": {
+    "id": "a21",
+    "items": [
+      {"item": "StonePremSTR", "qty": 1, "below": 0.35, "chance": null},
+      {"item": "StonePremWIS", "qty": 1, "below": 0.37, "chance": null},
+      {"item": "StonePremAGI", "qty": 1, "below": 0.39, "chance": null},
+      {"item": "StonePremLUK", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": 0.41,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a22": {
+    "id": "a22",
+    "items": [
+      {"item": "EquipmentHats65", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a23": {
+    "id": "a23",
+    "items": [
+      {"item": "GemP9", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a24": {
+    "id": "a24",
+    "items": [
+      {"item": "GemP10", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a25": {
+    "id": "a25",
+    "items": [
+      {"item": "ExpBalloon3", "qty": 3, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a26": {
+    "id": "a26",
+    "items": [
+      {"item": "CardPack2", "qty": 1, "below": 0.99, "chance": null},
+      {"item": "CardPack3", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": 1,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a27": {
+    "id": "a27",
+    "items": [
+      {"item": "BallJoePickle", "qty": 1, "below": null, "chance": null}
+    ],
+    "upper": null,
+    "slots": [],
+    "currencies": [],
+    "gems": false,
+    "money": false,
+    "placed": null,
+    "portal": null
+  },
+  "a28": {
+    "id": "a28",
+    "items": [],
+    "upper": null,
+    "slots": [75, 199],
+    "currencies": [],
+    "gems": true,
+    "money": false,
+    "placed": null,
+    "portal": null
+  }
+}

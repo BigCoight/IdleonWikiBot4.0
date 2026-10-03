@@ -6831,7 +6831,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ClamworksUpgradeRepo",
                     "key": "3",
-                    "name": "3",
+                    "name": "MULTI-SCALPING",
                     "path": "description",
                     "text": "Boosts pearl value based on your Multikill! Currently gives }x",
                     "route": BonusRouteEnum.Phrase,
@@ -13815,7 +13815,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ClamworksUpgradeRepo",
                     "key": "6",
-                    "name": "6",
+                    "name": "ENCYSTATION UP",
                     "path": "description",
                     "text": "Boosts the drop rate of pearls by }x",
                     "route": BonusRouteEnum.Phrase,

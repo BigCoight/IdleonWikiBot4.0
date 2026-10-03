@@ -20700,8 +20700,7 @@
    "agility": 0,
    "wisdom": 0,
    "luck": 0,
-   "upgradeSlotsLeft": 0,
-   "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
+   "upgradeSlotsLeft": 0
   },
   {
    "internalName": "EquipmentKeychain26",
@@ -20721,8 +20720,7 @@
    "agility": 0,
    "wisdom": 0,
    "luck": 0,
-   "upgradeSlotsLeft": 0,
-   "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
+   "upgradeSlotsLeft": 0
   },
   {
    "internalName": "EquipmentKeychain27",
@@ -20742,8 +20740,7 @@
    "agility": 0,
    "wisdom": 0,
    "luck": 0,
-   "upgradeSlotsLeft": 0,
-   "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
+   "upgradeSlotsLeft": 0
   },
   {
    "internalName": "EquipmentKeychain28",
@@ -20763,8 +20760,7 @@
    "agility": 0,
    "wisdom": 0,
    "luck": 0,
-   "upgradeSlotsLeft": 0,
-   "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
+   "upgradeSlotsLeft": 0
   },
   {
    "internalName": "EquipmentKeychain29",
@@ -20785,7 +20781,8 @@
    "wisdom": 0,
    "luck": 0,
    "upgradeSlotsLeft": 0,
-   "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
+   "misc1": "30% Money",
+   "misc2": "5% Damage Multi"
   },
   {
    "internalName": "EquipmentTools1",

@@ -1,0 +1,14 @@
+{
+  "Copper": {"item": "Copper", "bar": "CopperBar", "oresPerBar": 2, "secondsPerBar": 15},
+  "Iron": {"item": "Iron", "bar": "IronBar", "oresPerBar": 4, "secondsPerBar": 30},
+  "Gold": {"item": "Gold", "bar": "GoldBar", "oresPerBar": 7, "secondsPerBar": 60},
+  "Plat": {"item": "Plat", "bar": "PlatBar", "oresPerBar": 16, "secondsPerBar": 200},
+  "Dementia": {"item": "Dementia", "bar": "DementiaBar", "oresPerBar": 40, "secondsPerBar": 400},
+  "Void": {"item": "Void", "bar": "VoidBar", "oresPerBar": 100, "secondsPerBar": 750},
+  "Lustre": {"item": "Lustre", "bar": "LustreBar", "oresPerBar": 250, "secondsPerBar": 1300},
+  "Starfire": {"item": "Starfire", "bar": "StarfireBar", "oresPerBar": 500, "secondsPerBar": 2000},
+  "Dreadlo": {"item": "Dreadlo", "bar": "DreadloBar", "oresPerBar": 1000, "secondsPerBar": 3000},
+  "Marble": {"item": "Marble", "bar": "MarbleBar", "oresPerBar": 3000, "secondsPerBar": 5000},
+  "Godshard": {"item": "Godshard", "bar": "GodshardBar", "oresPerBar": 6000, "secondsPerBar": 10000},
+  "Prehistrium": {"item": "Prehistrium", "bar": "PrehistriumBar", "oresPerBar": 20000, "secondsPerBar": 15000}
+}

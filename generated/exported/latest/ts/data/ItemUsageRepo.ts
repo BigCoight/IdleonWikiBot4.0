@@ -2491,6 +2491,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 50
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "86-100",
+                    "quantity": 14844
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Dudes Next Door",
@@ -2611,6 +2617,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 10
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "101-115",
+                    "quantity": 18449
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Dudes Next Door",
@@ -2713,6 +2725,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 90
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "116-130",
+                    "quantity": 22302
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Dudes Next Door",
@@ -2753,6 +2771,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentTools6",
                     "quantity": 10500
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "131-150",
+                    "quantity": 36119
                 },
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -2797,6 +2821,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 150
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "151-175",
+                    "quantity": 56115
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Dudes Next Door",
@@ -2819,6 +2849,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentRings38",
                     "quantity": 1500
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "176-200",
+                    "quantity": 69153
                 },
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -2898,6 +2934,12 @@ export const initItemUsageRepo = () => {
             "item": "DesertC4",
             "displayName": "Shrapshell",
             "uses": [
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "201-225",
+                    "quantity": 83052
+                },
                 {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
@@ -6745,6 +6787,12 @@ export const initItemUsageRepo = () => {
                     "quantity": undefined
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "56-70",
+                    "quantity": 8443
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Dudes Next Door",
@@ -6803,6 +6851,12 @@ export const initItemUsageRepo = () => {
                     "repository": "RefineryCostRepo",
                     "key": "Refinery2",
                     "quantity": 10
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "71-85",
+                    "quantity": 11503
                 },
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -6907,6 +6961,12 @@ export const initItemUsageRepo = () => {
                     "quantity": undefined
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "376-410",
+                    "quantity": 286469
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Cosmic Carrier",
@@ -7003,6 +7063,12 @@ export const initItemUsageRepo = () => {
                     "quantity": undefined
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "411-440",
+                    "quantity": 276091
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Cosmic Carrier",
@@ -7025,6 +7091,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagM8",
                     "quantity": 130000
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "441-470",
+                    "quantity": 305321
                 }
             ]
         }),
@@ -7032,6 +7104,12 @@ export const initItemUsageRepo = () => {
             "item": "GalaxyB1",
             "displayName": "Bottle Cap",
             "uses": [
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "471-500",
+                    "quantity": 335497
+                },
                 {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
@@ -7075,6 +7153,12 @@ export const initItemUsageRepo = () => {
                     "quantity": undefined
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "501-540",
+                    "quantity": 495864
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Cosmic Carrier",
@@ -7104,6 +7188,12 @@ export const initItemUsageRepo = () => {
             "item": "GalaxyC1",
             "displayName": "Empty Oyster Shell",
             "uses": [
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "541-600",
+                    "quantity": 852041
+                },
                 {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
@@ -7223,6 +7313,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AlchemyVialRepo",
                     "key": "ELECTROLYTE",
                     "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "601-700",
+                    "quantity": 1725270
                 },
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -7555,6 +7651,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 10
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "1-5",
+                    "quantity": 38
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Dudes Next Door",
@@ -7583,6 +7685,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagM2",
                     "quantity": 50
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "6-15",
+                    "quantity": 446
                 },
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -7637,6 +7745,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AlchemyVialRepo",
                     "key": "DIETER DRINK",
                     "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "16-25",
+                    "quantity": 1129
                 },
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -7975,6 +8089,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 130
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "26-40",
+                    "quantity": 3342
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Dudes Next Door",
@@ -8028,6 +8148,12 @@ export const initItemUsageRepo = () => {
             "item": "Jungle3",
             "displayName": "Carrot Cube",
             "uses": [
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "41-55",
+                    "quantity": 5710
+                },
                 {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
@@ -11497,6 +11623,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 50
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "226-250",
+                    "quantity": 97751
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Alpine Suppliers",
@@ -11575,6 +11707,12 @@ export const initItemUsageRepo = () => {
             "displayName": "Ram Wool",
             "uses": [
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "351-375",
+                    "quantity": 181978
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Alpine Suppliers",
@@ -11591,6 +11729,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagM6",
                     "quantity": 15000
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "251-280",
+                    "quantity": 137768
                 },
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -11689,6 +11833,12 @@ export const initItemUsageRepo = () => {
                     "quantity": undefined
                 },
                 {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "281-310",
+                    "quantity": 161274
+                },
+                {
                     "kind": UseKindEnum.PostOffice,
                     "repository": "PostOfficeOrderRepo",
                     "key": "Alpine Suppliers",
@@ -11759,6 +11909,12 @@ export const initItemUsageRepo = () => {
                     "repository": "LabChipRepo",
                     "key": "Galvanic Nanochip",
                     "quantity": 100000
+                },
+                {
+                    "kind": UseKindEnum.AnvilPoint,
+                    "repository": "AnvilPointCostRepo",
+                    "key": "311-350",
+                    "quantity": 253626
                 },
                 {
                     "kind": UseKindEnum.PostOffice,

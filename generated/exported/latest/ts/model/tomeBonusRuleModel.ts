@@ -1,0 +1,11 @@
+export interface TomeBonusRuleModel {
+    bonus: number,
+    coefficient?: number,
+    fromPoints?: number,
+    step?: number,
+    power?: number,
+    slot?: number,
+    upgrade?: number,
+    bubble?: string,
+    beside?: number
+}

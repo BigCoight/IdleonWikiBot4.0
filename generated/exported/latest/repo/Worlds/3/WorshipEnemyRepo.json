@@ -1,0 +1,23 @@
+{
+  "rank 0": {"kind": "rank", "number": 0, "name": null, "health": 1},
+  "rank 1": {"kind": "rank", "number": 1, "name": null, "health": 3.3},
+  "rank 2": {"kind": "rank", "number": 2, "name": null, "health": 12.96},
+  "rank 3": {"kind": "rank", "number": 3, "name": null, "health": 59.31899999999999},
+  "rank 4": {"kind": "rank", "number": 4, "name": null, "health": 311.16960000000006},
+  "rank 5": {"kind": "rank", "number": 5, "name": null, "health": 1845.28125},
+  "rank 6": {"kind": "rank", "number": 6, "name": null, "health": 12230.590463999997},
+  "rank 7": {"kind": "rank", "number": 7, "name": null, "health": 89741.06778509995},
+  "rank 8": {"kind": "rank", "number": 8, "name": null, "health": 723019.6133913604},
+  "rank 9": {"kind": "rank", "number": 9, "name": null, "health": 6351461.955384049},
+  "rank 10": {"kind": "rank", "number": 10, "name": null, "health": 60466176},
+  "rank 11": {"kind": "rank", "number": 11, "name": null, "health": 620506083.8855281},
+  "rank 12": {"kind": "rank", "number": 12, "name": null, "health": 6831675453.247421},
+  "rank 13": {"kind": "rank", "number": 13, "name": null, "health": 80359676467.1635},
+  "rank 14": {"kind": "rank", "number": 14, "name": null, "health": 1006131972417.9158},
+  "rank 15": {"kind": "rank", "number": 15, "name": null, "health": 13363461010158.062},
+  "rank 16": {"kind": "rank", "number": 16, "name": null, "health": 187721338875244.5},
+  "size 1": {"kind": "size", "number": 1, "name": "Zoomo", "health": 0.3333333333333333},
+  "size 2": {"kind": "size", "number": 2, "name": "Normo", "health": 1},
+  "size 3": {"kind": "size", "number": 3, "name": "Largo", "health": 3},
+  "size 4": {"kind": "size", "number": 4, "name": "Gigao", "health": 9}
+}

@@ -34655,6 +34655,3180 @@ export const initEventBoxRepo = () => {
             "trigger": "OpenW5Pack",
             "opensWith": "_customEvent_OpenEventBox",
             "counter": undefined
+        }),
+        new EventBoxOutcomeBase(727, <EventBoxOutcomeModel>{
+            "index": 0,
+            "item": undefined,
+            "family": "CardsI",
+            "familyLow": 1,
+            "familyHigh": 15,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.18209099999999998,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 70
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "3!=u"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(728, <EventBoxOutcomeModel>{
+            "index": 1,
+            "item": undefined,
+            "family": "CardsI",
+            "familyLow": 1,
+            "familyHigh": 15,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.219765,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 70
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "3!=u"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(729, <EventBoxOutcomeModel>{
+            "index": 2,
+            "item": undefined,
+            "family": "CardsI",
+            "familyLow": 1,
+            "familyHigh": 15,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.226044,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 70
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "3!=u"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(730, <EventBoxOutcomeModel>{
+            "index": 3,
+            "item": undefined,
+            "family": "CardsF",
+            "familyLow": 30,
+            "familyHigh": 39,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.08180899999999999,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 70,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "3!=u"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(731, <EventBoxOutcomeModel>{
+            "index": 4,
+            "item": undefined,
+            "family": "CardsF",
+            "familyLow": 30,
+            "familyHigh": 39,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.098735,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 70,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "3!=u"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(732, <EventBoxOutcomeModel>{
+            "index": 5,
+            "item": undefined,
+            "family": "CardsF",
+            "familyLow": 30,
+            "familyHigh": 39,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.101556,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 70,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "3!=u"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(733, <EventBoxOutcomeModel>{
+            "index": 6,
+            "item": "CardsA15",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.002612871287128713,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 0,
+                    "stop": 1
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(734, <EventBoxOutcomeModel>{
+            "index": 7,
+            "item": "CardsA15",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0031534653465346532,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 0,
+                    "stop": 1
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(735, <EventBoxOutcomeModel>{
+            "index": 8,
+            "item": "CardsA15",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.0032435643564356436,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 0,
+                    "stop": 1
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(736, <EventBoxOutcomeModel>{
+            "index": 9,
+            "item": "CardsZ6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.013064356435643564,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 6
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(737, <EventBoxOutcomeModel>{
+            "index": 10,
+            "item": "CardsZ6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.015767326732673267,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 6
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(738, <EventBoxOutcomeModel>{
+            "index": 11,
+            "item": "CardsZ6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.01621782178217822,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 6
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(739, <EventBoxOutcomeModel>{
+            "index": 12,
+            "item": "CardsZ12",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.013064356435643564,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 6,
+                    "stop": 11
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(740, <EventBoxOutcomeModel>{
+            "index": 13,
+            "item": "CardsZ12",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.015767326732673267,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 6,
+                    "stop": 11
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(741, <EventBoxOutcomeModel>{
+            "index": 14,
+            "item": "CardsZ12",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.01621782178217822,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 6,
+                    "stop": 11
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(742, <EventBoxOutcomeModel>{
+            "index": 15,
+            "item": "CardsZ16",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.013064356435643564,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 11,
+                    "stop": 16
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(743, <EventBoxOutcomeModel>{
+            "index": 16,
+            "item": "CardsZ16",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.015767326732673267,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 11,
+                    "stop": 16
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(744, <EventBoxOutcomeModel>{
+            "index": 17,
+            "item": "CardsZ16",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.01621782178217822,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 11,
+                    "stop": 16
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(745, <EventBoxOutcomeModel>{
+            "index": 18,
+            "item": "CardsZ13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.01829009900990099,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 16,
+                    "stop": 23
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(746, <EventBoxOutcomeModel>{
+            "index": 19,
+            "item": "CardsZ13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.022074257425742577,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 16,
+                    "stop": 23
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(747, <EventBoxOutcomeModel>{
+            "index": 20,
+            "item": "CardsZ13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.022704950495049506,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 16,
+                    "stop": 23
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(748, <EventBoxOutcomeModel>{
+            "index": 21,
+            "item": "CardsZ19",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.01829009900990099,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 23,
+                    "stop": 30
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(749, <EventBoxOutcomeModel>{
+            "index": 22,
+            "item": "CardsZ19",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.022074257425742577,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 23,
+                    "stop": 30
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(750, <EventBoxOutcomeModel>{
+            "index": 23,
+            "item": "CardsZ19",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.022704950495049506,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 23,
+                    "stop": 30
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(751, <EventBoxOutcomeModel>{
+            "index": 24,
+            "item": "CardsZ18",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.026128712871287128,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 40
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(752, <EventBoxOutcomeModel>{
+            "index": 25,
+            "item": "CardsZ18",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.031534653465346535,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 40
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(753, <EventBoxOutcomeModel>{
+            "index": 26,
+            "item": "CardsZ18",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.03243564356435644,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 40
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(754, <EventBoxOutcomeModel>{
+            "index": 27,
+            "item": "CardsZ17",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.03396732673267327,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 40,
+                    "stop": 53
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(755, <EventBoxOutcomeModel>{
+            "index": 28,
+            "item": "CardsZ17",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0409950495049505,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 40,
+                    "stop": 53
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(756, <EventBoxOutcomeModel>{
+            "index": 29,
+            "item": "CardsZ17",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.04216633663366337,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 40,
+                    "stop": 53
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(757, <EventBoxOutcomeModel>{
+            "index": 30,
+            "item": "CardsZ21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.0600960396039604,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 53,
+                    "stop": 76
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(758, <EventBoxOutcomeModel>{
+            "index": 31,
+            "item": "CardsZ21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.07252970297029704,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 53,
+                    "stop": 76
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(759, <EventBoxOutcomeModel>{
+            "index": 32,
+            "item": "CardsZ21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.07460198019801981,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 53,
+                    "stop": 76
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(760, <EventBoxOutcomeModel>{
+            "index": 33,
+            "item": "CardsZ22",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.041805940594059406,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 76,
+                    "stop": 92
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(761, <EventBoxOutcomeModel>{
+            "index": 34,
+            "item": "CardsZ22",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.05045544554455445,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 76,
+                    "stop": 92
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(762, <EventBoxOutcomeModel>{
+            "index": 35,
+            "item": "CardsZ22",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.0518970297029703,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 76,
+                    "stop": 92
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(763, <EventBoxOutcomeModel>{
+            "index": 36,
+            "item": "CardsZ23",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.023515841584158415,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 92,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(764, <EventBoxOutcomeModel>{
+            "index": 37,
+            "item": "CardsZ23",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.02838118811881188,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 92,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(765, <EventBoxOutcomeModel>{
+            "index": 38,
+            "item": "CardsZ23",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.029192079207920794,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 92,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "9<c.randomInt(1,100)"
+            ],
+            "states": [
+                "!(3!=u)"
+            ],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(766, <EventBoxOutcomeModel>{
+            "index": 39,
+            "item": "CardsA15",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.00025841584158415833,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 0,
+                    "stop": 1
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(767, <EventBoxOutcomeModel>{
+            "index": 40,
+            "item": "CardsA15",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0003118811881188117,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 0,
+                    "stop": 1
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(768, <EventBoxOutcomeModel>{
+            "index": 41,
+            "item": "CardsA15",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.00032079207920792063,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 0,
+                    "stop": 1
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(769, <EventBoxOutcomeModel>{
+            "index": 42,
+            "item": "CardsZ6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.0012920792079207915,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 6
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(770, <EventBoxOutcomeModel>{
+            "index": 43,
+            "item": "CardsZ6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0015594059405940586,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 6
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(771, <EventBoxOutcomeModel>{
+            "index": 44,
+            "item": "CardsZ6",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.0016039603960396032,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 6
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(772, <EventBoxOutcomeModel>{
+            "index": 45,
+            "item": "CardsZ12",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.0012920792079207915,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 6,
+                    "stop": 11
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(773, <EventBoxOutcomeModel>{
+            "index": 46,
+            "item": "CardsZ12",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0015594059405940586,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 6,
+                    "stop": 11
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(774, <EventBoxOutcomeModel>{
+            "index": 47,
+            "item": "CardsZ12",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.0016039603960396032,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 6,
+                    "stop": 11
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(775, <EventBoxOutcomeModel>{
+            "index": 48,
+            "item": "CardsZ16",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.0012920792079207915,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 11,
+                    "stop": 16
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(776, <EventBoxOutcomeModel>{
+            "index": 49,
+            "item": "CardsZ16",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0015594059405940586,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 11,
+                    "stop": 16
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(777, <EventBoxOutcomeModel>{
+            "index": 50,
+            "item": "CardsZ16",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.0016039603960396032,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 11,
+                    "stop": 16
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(778, <EventBoxOutcomeModel>{
+            "index": 51,
+            "item": "CardsZ13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.0018089108910891083,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 16,
+                    "stop": 23
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(779, <EventBoxOutcomeModel>{
+            "index": 52,
+            "item": "CardsZ13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0021831683168316825,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 16,
+                    "stop": 23
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(780, <EventBoxOutcomeModel>{
+            "index": 53,
+            "item": "CardsZ13",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.002245544554455445,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 16,
+                    "stop": 23
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(781, <EventBoxOutcomeModel>{
+            "index": 54,
+            "item": "CardsZ19",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.0018089108910891083,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 23,
+                    "stop": 30
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(782, <EventBoxOutcomeModel>{
+            "index": 55,
+            "item": "CardsZ19",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0021831683168316825,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 23,
+                    "stop": 30
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(783, <EventBoxOutcomeModel>{
+            "index": 56,
+            "item": "CardsZ19",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.002245544554455445,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 23,
+                    "stop": 30
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(784, <EventBoxOutcomeModel>{
+            "index": 57,
+            "item": "CardsZ18",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.002584158415841583,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 40
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(785, <EventBoxOutcomeModel>{
+            "index": 58,
+            "item": "CardsZ18",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0031188118811881172,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 40
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(786, <EventBoxOutcomeModel>{
+            "index": 59,
+            "item": "CardsZ18",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.0032079207920792064,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 40
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(787, <EventBoxOutcomeModel>{
+            "index": 60,
+            "item": "CardsZ17",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.003359405940594058,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 40,
+                    "stop": 53
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(788, <EventBoxOutcomeModel>{
+            "index": 61,
+            "item": "CardsZ17",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.004054455445544553,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 40,
+                    "stop": 53
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(789, <EventBoxOutcomeModel>{
+            "index": 62,
+            "item": "CardsZ17",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.004170297029702969,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 40,
+                    "stop": 53
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(790, <EventBoxOutcomeModel>{
+            "index": 63,
+            "item": "CardsZ21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.0059435643564356416,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 53,
+                    "stop": 76
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(791, <EventBoxOutcomeModel>{
+            "index": 64,
+            "item": "CardsZ21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.007173267326732671,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 53,
+                    "stop": 76
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(792, <EventBoxOutcomeModel>{
+            "index": 65,
+            "item": "CardsZ21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.007378217821782176,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 53,
+                    "stop": 76
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(793, <EventBoxOutcomeModel>{
+            "index": 66,
+            "item": "CardsZ22",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.004134653465346533,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 76,
+                    "stop": 92
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(794, <EventBoxOutcomeModel>{
+            "index": 67,
+            "item": "CardsZ22",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.004990099009900988,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 76,
+                    "stop": 92
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(795, <EventBoxOutcomeModel>{
+            "index": 68,
+            "item": "CardsZ22",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.00513267326732673,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 76,
+                    "stop": 92
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(796, <EventBoxOutcomeModel>{
+            "index": 69,
+            "item": "CardsZ23",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(1,2)+1",
+            "chance": 0.002325742574257425,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 92,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 1,
+                    "stop": 30
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(797, <EventBoxOutcomeModel>{
+            "index": 70,
+            "item": "CardsZ23",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(2,2)+1",
+            "chance": 0.0028069306930693055,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 92,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 30,
+                    "stop": 65
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
+        }),
+        new EventBoxOutcomeBase(798, <EventBoxOutcomeModel>{
+            "index": 71,
+            "item": "CardsZ23",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": undefined,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": "t*Math.pow(3,2)+1",
+            "chance": 0.0028871287128712864,
+            "ranges": [
+                {
+                    "drawLow": 0,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 92,
+                    "stop": undefined
+                },
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": true,
+                    "start": 65,
+                    "stop": undefined
+                }
+            ],
+            "picks": [
+                "!(9<c.randomInt(1,100))"
+            ],
+            "states": [],
+            "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
+            "box": "CardPack7",
+            "trigger": "OpenW6Pack",
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         })    
 ]
 }

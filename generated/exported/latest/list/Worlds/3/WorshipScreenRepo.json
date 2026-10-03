@@ -1,0 +1,9 @@
+[
+  {
+    "sizes": ["Zoomo", "Normo", "Largo", "Gigao"],
+    "skullCap": 16,
+    "soulPrefix": "Soul",
+    "soulFrom": 1,
+    "towerFrom": 9
+  }
+]

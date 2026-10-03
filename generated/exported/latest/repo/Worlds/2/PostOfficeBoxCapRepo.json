@@ -1,0 +1,122 @@
+{
+  "Civil War Memory Box": {
+    "box": "Civil War Memory Box",
+    "mostBoxes": 400,
+    "atMost": [400, 8.478260869565217, 6]
+  },
+  "Locally Sourced Organs": {
+    "box": "Locally Sourced Organs",
+    "mostBoxes": 400,
+    "atMost": [201, 37.5, 18]
+  },
+  "Magician Starterpack": {
+    "box": "Magician Starterpack",
+    "mostBoxes": 400,
+    "atMost": [134, 37.5, 10.2]
+  },
+  "Box of Unwanted Stats": {
+    "box": "Box of Unwanted Stats",
+    "mostBoxes": 400,
+    "atMost": [100, 112.5, 18.51063829787234]
+  },
+  "Dwarven Supplies": {
+    "box": "Dwarven Supplies",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 28.571428571428573, 9.473684210526315]
+  },
+  "Blacksmith Box": {
+    "box": "Blacksmith Box",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 48.91304347826087, 20]
+  },
+  "Taped Up Timber": {
+    "box": "Taped Up Timber",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 28.571428571428573, 9.473684210526315]
+  },
+  "Carepack From Mum": {
+    "box": "Carepack From Mum",
+    "mostBoxes": 400,
+    "atMost": [15.333333333333334, 19.565217391304348, 18]
+  },
+  "Sealed Fishheads": {
+    "box": "Sealed Fishheads",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 28.571428571428573, 9.473684210526315]
+  },
+  "Potion Package": {
+    "box": "Potion Package",
+    "mostBoxes": 400,
+    "atMost": [46.666666666666664, 42.857142857142854, 30]
+  },
+  "Bug Hunting Supplies": {
+    "box": "Bug Hunting Supplies",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 28.571428571428573, 9.473684210526315]
+  },
+  "Non Predatory Loot Box": {
+    "box": "Non Predatory Loot Box",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 93.75, 39]
+  },
+  "Deaths Storage Unit": {
+    "box": "Deaths Storage Unit",
+    "mostBoxes": 400,
+    "atMost": [14.666666666666666, 10.714285714285714, 9]
+  },
+  "Utilitarian Capsule": {
+    "box": "Utilitarian Capsule",
+    "mostBoxes": 400,
+    "atMost": [3.3333333333333335, 9.782608695652174, 23.4]
+  },
+  "Lazzzy Lootcrate": {
+    "box": "Lazzzy Lootcrate",
+    "mostBoxes": 400,
+    "atMost": [20, 22.82608695652174, 21]
+  },
+  "Science Spare Parts": {
+    "box": "Science Spare Parts",
+    "mostBoxes": 400,
+    "atMost": [1600, 28.571428571428573, 18]
+  },
+  "Trapping Lockbox": {
+    "box": "Trapping Lockbox",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 32.608695652173914, 27]
+  },
+  "Construction Container": {
+    "box": "Construction Container",
+    "mostBoxes": 400,
+    "atMost": [100, 48.91304347826087, 150]
+  },
+  "Crate of the Creator": {
+    "box": "Crate of the Creator",
+    "mostBoxes": 400,
+    "atMost": [33.333333333333336, 130.43478260869566, 54]
+  },
+  "Chefs Essentials": {
+    "box": "Chefs Essentials",
+    "mostBoxes": 400,
+    "atMost": [1600, 39.130434782608695, 52.8]
+  },
+  "Myriad Crate": {
+    "box": "Myriad Crate",
+    "mostBoxes": 100000,
+    "atMost": [333.3333333333333, 833.1943286071727, 83.29156223893067]
+  },
+  "Scurvy C'arr'ate": {
+    "box": "Scurvy C'arr'ate",
+    "mostBoxes": 800,
+    "atMost": [5.333333333333333, 150, 15]
+  },
+  "Box of Gosh": {
+    "box": "Box of Gosh",
+    "mostBoxes": 800,
+    "atMost": [50, 150, 18]
+  },
+  "Gaming Lootcrate": {
+    "box": "Gaming Lootcrate",
+    "mostBoxes": 800,
+    "atMost": [9.333333333333334, 150, 15]
+  }
+}

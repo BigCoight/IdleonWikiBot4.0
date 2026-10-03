@@ -1,0 +1,882 @@
+import { SkillingNodeModel } from '../model/skillingNodeModel';
+
+export class SkillingNodeBase { constructor(public index: number, public data: SkillingNodeModel) { } }
+
+
+
+export const initSkillingNodeRepo = () => {
+    return [    
+        new SkillingNodeBase(0, <SkillingNodeModel>{
+            "id": "Copper",
+            "skill": "MINING",
+            "name": "Copper",
+            "defence": 25,
+            "exp": 2,
+            "firstChance": 7,
+            "everyHit": 250,
+            "moreItems": [
+                4000,
+                20250,
+                64000
+            ],
+            "areas": [
+                "Tunnels Entrance"
+            ]
+        }),
+        new SkillingNodeBase(1, <SkillingNodeModel>{
+            "id": "Iron",
+            "skill": "MINING",
+            "name": "Iron",
+            "defence": 140,
+            "exp": 5,
+            "firstChance": 35,
+            "everyHit": 1399,
+            "moreItems": [
+                22400,
+                113400,
+                358400
+            ],
+            "areas": [
+                "Freefall Caverns"
+            ]
+        }),
+        new SkillingNodeBase(2, <SkillingNodeModel>{
+            "id": "Gold",
+            "skill": "MINING",
+            "name": "Gold",
+            "defence": 1000,
+            "exp": 10,
+            "firstChance": 250,
+            "everyHit": 9991,
+            "moreItems": [
+                160000,
+                810000,
+                2560000
+            ],
+            "areas": [
+                "Freefall Caverns"
+            ]
+        }),
+        new SkillingNodeBase(3, <SkillingNodeModel>{
+            "id": "Plat",
+            "skill": "MINING",
+            "name": "Plat",
+            "defence": 7500,
+            "exp": 30,
+            "firstChance": 1875,
+            "everyHit": 74933,
+            "moreItems": [
+                1200000,
+                6075000,
+                19200000
+            ],
+            "areas": [
+                "The Ol' Straightaway"
+            ]
+        }),
+        new SkillingNodeBase(4, <SkillingNodeModel>{
+            "id": "Dementia",
+            "skill": "MINING",
+            "name": "Dementia",
+            "defence": 40000,
+            "exp": 55,
+            "firstChance": 10000,
+            "everyHit": 399638,
+            "moreItems": [
+                6400000,
+                32400000,
+                102400000
+            ],
+            "areas": [
+                "The Ol' Straightaway"
+            ]
+        }),
+        new SkillingNodeBase(5, <SkillingNodeModel>{
+            "id": "Void",
+            "skill": "MINING",
+            "name": "Void",
+            "defence": 100000,
+            "exp": 185,
+            "firstChance": 25000,
+            "everyHit": 999095,
+            "moreItems": [
+                16000000,
+                81000000,
+                256000000
+            ],
+            "areas": [
+                "Echoing Egress"
+            ]
+        }),
+        new SkillingNodeBase(6, <SkillingNodeModel>{
+            "id": "Lustre",
+            "skill": "MINING",
+            "name": "Lustre",
+            "defence": 250000,
+            "exp": 250,
+            "firstChance": 62500,
+            "everyHit": 2497738,
+            "moreItems": [
+                40000000,
+                202500000,
+                640000000
+            ],
+            "areas": [
+                "Echoing Egress"
+            ]
+        }),
+        new SkillingNodeBase(7, <SkillingNodeModel>{
+            "id": "Starfire",
+            "skill": "MINING",
+            "name": "Starfire",
+            "defence": 1000000,
+            "exp": 500,
+            "firstChance": 250000,
+            "everyHit": 9990949,
+            "moreItems": [
+                160000000,
+                810000000,
+                2560000000
+            ],
+            "areas": [
+                "Slip Slidy Ledges"
+            ]
+        }),
+        new SkillingNodeBase(8, <SkillingNodeModel>{
+            "id": "Dreadlo",
+            "skill": "MINING",
+            "name": "Dreadlo",
+            "defence": 5000000,
+            "exp": 850,
+            "firstChance": 1250000,
+            "everyHit": 49954743,
+            "moreItems": [
+                800000000,
+                4050000000,
+                12800000000
+            ],
+            "areas": [
+                "Slip Slidy Ledges"
+            ]
+        }),
+        new SkillingNodeBase(9, <SkillingNodeModel>{
+            "id": "Godshard",
+            "skill": "MINING",
+            "name": "Godshard",
+            "defence": 40000000,
+            "exp": 1600,
+            "firstChance": 10000000,
+            "everyHit": 399637938,
+            "moreItems": [
+                6400000000,
+                32400000000,
+                102400000000
+            ],
+            "areas": [
+                "Motherlode Pit"
+            ]
+        }),
+        new SkillingNodeBase(10, <SkillingNodeModel>{
+            "id": "Prehistrium",
+            "skill": "MINING",
+            "name": "Prehistrium",
+            "defence": 1200000000,
+            "exp": 5000,
+            "firstChance": 300000000,
+            "everyHit": 11989138125,
+            "moreItems": [
+                192000000000,
+                972000000000,
+                3072000000000
+            ],
+            "areas": [
+                "Balloon Bay"
+            ]
+        }),
+        new SkillingNodeBase(11, <SkillingNodeModel>{
+            "id": "Marble",
+            "skill": "MINING",
+            "name": "Marble",
+            "defence": 2000000,
+            "exp": 800,
+            "firstChance": 500000,
+            "everyHit": 19981897,
+            "moreItems": [
+                320000000,
+                1620000000,
+                5120000000
+            ],
+            "areas": []
+        }),
+        new SkillingNodeBase(12, <SkillingNodeModel>{
+            "id": "Motherlode",
+            "skill": "MINING",
+            "name": "Motherlode",
+            "defence": 30000,
+            "exp": 150,
+            "firstChance": 7500,
+            "everyHit": 299729,
+            "moreItems": [
+                4800000,
+                24300000,
+                76800000
+            ],
+            "areas": []
+        }),
+        new SkillingNodeBase(13, <SkillingNodeModel>{
+            "id": "OakTree",
+            "skill": "CHOPPIN",
+            "name": "Oak Tree",
+            "defence": 10,
+            "exp": 2,
+            "firstChance": 3,
+            "everyHit": 100,
+            "moreItems": [
+                1600,
+                8100,
+                25600
+            ],
+            "areas": [
+                "Spore Meadows"
+            ]
+        }),
+        new SkillingNodeBase(14, <SkillingNodeModel>{
+            "id": "BirchTree",
+            "skill": "CHOPPIN",
+            "name": "Birch Tree",
+            "defence": 40,
+            "exp": 6,
+            "firstChance": 10,
+            "everyHit": 400,
+            "moreItems": [
+                6400,
+                32400,
+                102400
+            ],
+            "areas": [
+                "Valley Of The Beans"
+            ]
+        }),
+        new SkillingNodeBase(15, <SkillingNodeModel>{
+            "id": "JungleTree",
+            "skill": "CHOPPIN",
+            "name": "Jungle Tree",
+            "defence": 120,
+            "exp": 12,
+            "firstChance": 30,
+            "everyHit": 1199,
+            "moreItems": [
+                19200,
+                97200,
+                307200
+            ],
+            "areas": [
+                "Vegetable Patch"
+            ]
+        }),
+        new SkillingNodeBase(16, <SkillingNodeModel>{
+            "id": "ForestTree",
+            "skill": "CHOPPIN",
+            "name": "Forest Tree",
+            "defence": 400,
+            "exp": 20,
+            "firstChance": 100,
+            "everyHit": 3997,
+            "moreItems": [
+                64000,
+                324000,
+                1024000
+            ],
+            "areas": [
+                "Tucked Away"
+            ]
+        }),
+        new SkillingNodeBase(17, <SkillingNodeModel>{
+            "id": "PalmTree",
+            "skill": "CHOPPIN",
+            "name": "Palm Tree",
+            "defence": 1000,
+            "exp": 32,
+            "firstChance": 250,
+            "everyHit": 9991,
+            "moreItems": [
+                160000,
+                810000,
+                2560000
+            ],
+            "areas": [
+                "Dessert Dunes"
+            ]
+        }),
+        new SkillingNodeBase(18, <SkillingNodeModel>{
+            "id": "ToiletTree",
+            "skill": "CHOPPIN",
+            "name": "Toilet Tree",
+            "defence": 3500,
+            "exp": 50,
+            "firstChance": 875,
+            "everyHit": 34969,
+            "moreItems": [
+                560000,
+                2835000,
+                8960000
+            ],
+            "areas": [
+                "Poopy Sewers"
+            ]
+        }),
+        new SkillingNodeBase(19, <SkillingNodeModel>{
+            "id": "StumpTree",
+            "skill": "CHOPPIN",
+            "name": "Stump Tree",
+            "defence": 10000,
+            "exp": 90,
+            "firstChance": 2500,
+            "everyHit": 99910,
+            "moreItems": [
+                1600000,
+                8100000,
+                25600000
+            ],
+            "areas": [
+                "Hollowed Trunk"
+            ]
+        }),
+        new SkillingNodeBase(20, <SkillingNodeModel>{
+            "id": "SaharanFoal",
+            "skill": "CHOPPIN",
+            "name": "Saharan Foal",
+            "defence": 15000,
+            "exp": 150,
+            "firstChance": 3750,
+            "everyHit": 149865,
+            "moreItems": [
+                2400000,
+                12150000,
+                38400000
+            ],
+            "areas": [
+                "Steep Sheep Ledge"
+            ]
+        }),
+        new SkillingNodeBase(21, <SkillingNodeModel>{
+            "id": "Tree7",
+            "skill": "CHOPPIN",
+            "name": "Wispy Tree",
+            "defence": 30000,
+            "exp": 275,
+            "firstChance": 7500,
+            "everyHit": 299729,
+            "moreItems": [
+                4800000,
+                24300000,
+                76800000
+            ],
+            "areas": [
+                "Waterlogged Entrance"
+            ]
+        }),
+        new SkillingNodeBase(22, <SkillingNodeModel>{
+            "id": "AlienTree",
+            "skill": "CHOPPIN",
+            "name": "Alien Tree",
+            "defence": 70000,
+            "exp": 500,
+            "firstChance": 17500,
+            "everyHit": 699367,
+            "moreItems": [
+                11200000,
+                56700000,
+                179200000
+            ],
+            "areas": [
+                "Outskirts of Fallstar Isle"
+            ]
+        }),
+        new SkillingNodeBase(23, <SkillingNodeModel>{
+            "id": "Tree8",
+            "skill": "CHOPPIN",
+            "name": "Cubed Tree",
+            "defence": 150000,
+            "exp": 1250,
+            "firstChance": 37500,
+            "everyHit": 1498643,
+            "moreItems": [
+                24000000,
+                121500000,
+                384000000
+            ],
+            "areas": [
+                "Standstill Plains"
+            ]
+        }),
+        new SkillingNodeBase(24, <SkillingNodeModel>{
+            "id": "Tree9",
+            "skill": "CHOPPIN",
+            "name": "Maple Tree",
+            "defence": 600000,
+            "exp": 2500,
+            "firstChance": 150000,
+            "everyHit": 5994570,
+            "moreItems": [
+                96000000,
+                486000000,
+                1536000000
+            ],
+            "areas": [
+                "The Killer Roundabout"
+            ]
+        }),
+        new SkillingNodeBase(25, <SkillingNodeModel>{
+            "id": "Tree10",
+            "skill": "CHOPPIN",
+            "name": "Dandelioli Tree",
+            "defence": 2500000,
+            "exp": 6600,
+            "firstChance": 625000,
+            "everyHit": 24977372,
+            "moreItems": [
+                400000000,
+                2025000000,
+                6400000000
+            ],
+            "areas": [
+                "Erruption River"
+            ]
+        }),
+        new SkillingNodeBase(26, <SkillingNodeModel>{
+            "id": "Tree11",
+            "skill": "CHOPPIN",
+            "name": "Equinox Willow",
+            "defence": 4200000,
+            "exp": 8500,
+            "firstChance": 1050000,
+            "everyHit": 41961984,
+            "moreItems": [
+                672000000,
+                3402000000,
+                10752000000
+            ],
+            "areas": []
+        }),
+        new SkillingNodeBase(27, <SkillingNodeModel>{
+            "id": "Tree12",
+            "skill": "CHOPPIN",
+            "name": "Bamboo",
+            "defence": 25000000,
+            "exp": 15000,
+            "firstChance": 6250000,
+            "everyHit": 249773711,
+            "moreItems": [
+                4000000000,
+                20250000000,
+                64000000000
+            ],
+            "areas": [
+                "Irrigation Station"
+            ]
+        }),
+        new SkillingNodeBase(28, <SkillingNodeModel>{
+            "id": "Tree13",
+            "skill": "CHOPPIN",
+            "name": "Effervescent Eucalyptus",
+            "defence": 125000000,
+            "exp": 32000,
+            "firstChance": 31250000,
+            "everyHit": 1248868555,
+            "moreItems": [
+                20000000000,
+                101250000000,
+                320000000000
+            ],
+            "areas": [
+                "Dozey Dogpark"
+            ]
+        }),
+        new SkillingNodeBase(29, <SkillingNodeModel>{
+            "id": "Tree14",
+            "skill": "CHOPPIN",
+            "name": "Ancient Seaweed",
+            "defence": 2000000000,
+            "exp": 150000,
+            "firstChance": 500000000,
+            "everyHit": 19981896875,
+            "moreItems": [
+                320000000000,
+                1620000000000,
+                5120000000000
+            ],
+            "areas": [
+                "Doodle Reef"
+            ]
+        }),
+        new SkillingNodeBase(30, <SkillingNodeModel>{
+            "id": "MotherlodeTREE",
+            "skill": "CHOPPIN",
+            "name": "Evertree",
+            "defence": 30000,
+            "exp": 32000,
+            "firstChance": 7500,
+            "everyHit": 299729,
+            "moreItems": [
+                4800000,
+                24300000,
+                76800000
+            ],
+            "areas": []
+        }),
+        new SkillingNodeBase(31, <SkillingNodeModel>{
+            "id": "Bug1",
+            "skill": "CATCHING",
+            "name": "Flies",
+            "defence": 10,
+            "exp": 2,
+            "firstChance": 3,
+            "everyHit": 100,
+            "moreItems": [
+                1600,
+                8100,
+                25600
+            ],
+            "areas": [
+                "Jar Bridge"
+            ]
+        }),
+        new SkillingNodeBase(32, <SkillingNodeModel>{
+            "id": "Bug2",
+            "skill": "CATCHING",
+            "name": "Butterflies",
+            "defence": 80,
+            "exp": 6,
+            "firstChance": 20,
+            "everyHit": 800,
+            "moreItems": [
+                12800,
+                64800,
+                204800
+            ],
+            "areas": [
+                "Bandit Bob's Hideout"
+            ]
+        }),
+        new SkillingNodeBase(33, <SkillingNodeModel>{
+            "id": "Bug3",
+            "skill": "CATCHING",
+            "name": "Sentient Cereal",
+            "defence": 400,
+            "exp": 10,
+            "firstChance": 100,
+            "everyHit": 3997,
+            "moreItems": [
+                64000,
+                324000,
+                1024000
+            ],
+            "areas": [
+                "Pincer Plateau"
+            ]
+        }),
+        new SkillingNodeBase(34, <SkillingNodeModel>{
+            "id": "Bug4",
+            "skill": "CATCHING",
+            "name": "Fruitflies",
+            "defence": 2000,
+            "exp": 20,
+            "firstChance": 500,
+            "everyHit": 19982,
+            "moreItems": [
+                320000,
+                1620000,
+                5120000
+            ],
+            "areas": [
+                "Up Up Down Down"
+            ]
+        }),
+        new SkillingNodeBase(35, <SkillingNodeModel>{
+            "id": "Bug5",
+            "skill": "CATCHING",
+            "name": "Mosquisnow",
+            "defence": 7500,
+            "exp": 40,
+            "firstChance": 1875,
+            "everyHit": 74933,
+            "moreItems": [
+                1200000,
+                6075000,
+                19200000
+            ],
+            "areas": [
+                "Mamooooth Mountain"
+            ]
+        }),
+        new SkillingNodeBase(36, <SkillingNodeModel>{
+            "id": "Bug6",
+            "skill": "CATCHING",
+            "name": "Flycicle",
+            "defence": 15000,
+            "exp": 75,
+            "firstChance": 3750,
+            "everyHit": 149865,
+            "moreItems": [
+                2400000,
+                12150000,
+                38400000
+            ],
+            "areas": [
+                "Overpass of Sound"
+            ]
+        }),
+        new SkillingNodeBase(37, <SkillingNodeModel>{
+            "id": "Bug7",
+            "skill": "CATCHING",
+            "name": "Bumble Bee",
+            "defence": 30000,
+            "exp": 150,
+            "firstChance": 7500,
+            "everyHit": 299729,
+            "moreItems": [
+                4800000,
+                24300000,
+                76800000
+            ],
+            "areas": [
+                "Jelly Cube Bridge"
+            ]
+        }),
+        new SkillingNodeBase(38, <SkillingNodeModel>{
+            "id": "Bug8",
+            "skill": "CATCHING",
+            "name": "Fairy",
+            "defence": 100000,
+            "exp": 300,
+            "firstChance": 25000,
+            "everyHit": 999095,
+            "moreItems": [
+                16000000,
+                81000000,
+                256000000
+            ],
+            "areas": [
+                "Shelled Shores"
+            ]
+        }),
+        new SkillingNodeBase(39, <SkillingNodeModel>{
+            "id": "Bug9",
+            "skill": "CATCHING",
+            "name": "Scarab",
+            "defence": 300000,
+            "exp": 550,
+            "firstChance": 75000,
+            "everyHit": 2997285,
+            "moreItems": [
+                48000000,
+                243000000,
+                768000000
+            ],
+            "areas": [
+                "The Great Molehill"
+            ]
+        }),
+        new SkillingNodeBase(40, <SkillingNodeModel>{
+            "id": "Bug10",
+            "skill": "CATCHING",
+            "name": "Dust Mote",
+            "defence": 2000000,
+            "exp": 1750,
+            "firstChance": 500000,
+            "everyHit": 19981897,
+            "moreItems": [
+                320000000,
+                1620000000,
+                5120000000
+            ],
+            "areas": [
+                "Mount Doomish"
+            ]
+        }),
+        new SkillingNodeBase(41, <SkillingNodeModel>{
+            "id": "Bug11",
+            "skill": "CATCHING",
+            "name": "Dream Particulate",
+            "defence": 6000000,
+            "exp": 3500,
+            "firstChance": 1500000,
+            "everyHit": 59945691,
+            "moreItems": [
+                960000000,
+                4860000000,
+                15360000000
+            ],
+            "areas": []
+        }),
+        new SkillingNodeBase(42, <SkillingNodeModel>{
+            "id": "Bug12",
+            "skill": "CATCHING",
+            "name": "Ladybug",
+            "defence": 25000000,
+            "exp": 7500,
+            "firstChance": 6250000,
+            "everyHit": 249773711,
+            "moreItems": [
+                4000000000,
+                20250000000,
+                64000000000
+            ],
+            "areas": [
+                "Troll Playground"
+            ]
+        }),
+        new SkillingNodeBase(43, <SkillingNodeModel>{
+            "id": "Bug13",
+            "skill": "CATCHING",
+            "name": "Firefly",
+            "defence": 150000000,
+            "exp": 20000,
+            "firstChance": 37500000,
+            "everyHit": 1498642266,
+            "moreItems": [
+                24000000000,
+                121500000000,
+                384000000000
+            ],
+            "areas": [
+                "Lightway Path"
+            ]
+        }),
+        new SkillingNodeBase(44, <SkillingNodeModel>{
+            "id": "Bug15",
+            "skill": "CATCHING",
+            "name": "Litterbug",
+            "defence": 2000000000,
+            "exp": 110000,
+            "firstChance": 500000000,
+            "everyHit": 19981896875,
+            "moreItems": [
+                320000000000,
+                1620000000000,
+                5120000000000
+            ],
+            "areas": [
+                "Plastic Basin"
+            ]
+        }),
+        new SkillingNodeBase(45, <SkillingNodeModel>{
+            "id": "Bug14",
+            "skill": "CATCHING",
+            "name": "Fractalfly",
+            "defence": 30000,
+            "exp": 150,
+            "firstChance": 7500,
+            "everyHit": 299729,
+            "moreItems": [
+                4800000,
+                24300000,
+                76800000
+            ],
+            "areas": []
+        }),
+        new SkillingNodeBase(46, <SkillingNodeModel>{
+            "id": "Spelunking0",
+            "skill": "SPELUNKING",
+            "name": "Fearful Tunnel",
+            "defence": 100,
+            "exp": 5,
+            "firstChance": 25,
+            "everyHit": 1000,
+            "moreItems": [
+                16000,
+                81000,
+                256000
+            ],
+            "areas": [
+                "Refraction Bend"
+            ]
+        }),
+        new SkillingNodeBase(47, <SkillingNodeModel>{
+            "id": "Spelunking1",
+            "skill": "SPELUNKING",
+            "name": "Decaying Crevasse",
+            "defence": 2500,
+            "exp": 18,
+            "firstChance": 625,
+            "everyHit": 24978,
+            "moreItems": [
+                400000,
+                2025000,
+                6400000
+            ],
+            "areas": [
+                "Barnacle Curb"
+            ]
+        }),
+        new SkillingNodeBase(48, <SkillingNodeModel>{
+            "id": "Spelunking2",
+            "skill": "SPELUNKING",
+            "name": "Buried Church",
+            "defence": 100000,
+            "exp": 70,
+            "firstChance": 25000,
+            "everyHit": 999095,
+            "moreItems": [
+                16000000,
+                81000000,
+                256000000
+            ],
+            "areas": [
+                "Middle of Nowhere"
+            ]
+        }),
+        new SkillingNodeBase(49, <SkillingNodeModel>{
+            "id": "Spelunking3",
+            "skill": "SPELUNKING",
+            "name": "One Way Opening",
+            "defence": 2000000,
+            "exp": 500,
+            "firstChance": 500000,
+            "everyHit": 19981897,
+            "moreItems": [
+                320000000,
+                1620000000,
+                5120000000
+            ],
+            "areas": [
+                "Coralcave Perimeter"
+            ]
+        }),
+        new SkillingNodeBase(50, <SkillingNodeModel>{
+            "id": "Spelunking4",
+            "skill": "SPELUNKING",
+            "name": "Plunder Cranny",
+            "defence": 15000000,
+            "exp": 1000,
+            "firstChance": 3750000,
+            "everyHit": 149864227,
+            "moreItems": [
+                2400000000,
+                12150000000,
+                38400000000
+            ],
+            "areas": [
+                "Pirate Upper Deck"
+            ]
+        }),
+        new SkillingNodeBase(51, <SkillingNodeModel>{
+            "id": "Spelunking5",
+            "skill": "SPELUNKING",
+            "name": "Kelp Forest",
+            "defence": 500000000,
+            "exp": 5000,
+            "firstChance": 125000000,
+            "everyHit": 4995474219,
+            "moreItems": [
+                80000000000,
+                405000000000,
+                1280000000000
+            ],
+            "areas": [
+                "Where the Kelp Meets Trench"
+            ]
+        })    
+]
+}

@@ -1962,6 +1962,210 @@ export const initDialogueLineRepo = () => {
             "group": "SceneEvents_136._DeadDialogue",
             "index": 18,
             "text": new GameText("How_could_this_be?_The_Emperor..._falling_to_a_mere_peon...?")
+        }),
+        new DialogueLineBase(326, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 0,
+            "text": new GameText("Huh??_Who_dares_wake_me?")
+        }),
+        new DialogueLineBase(327, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 1,
+            "text": new GameText("Can't_a_guy_just_be_dead_for_5_minutes_anymore??")
+        }),
+        new DialogueLineBase(328, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 2,
+            "text": new GameText("Would_you_mind?_I'm_tryin'_to_be_dead_here!")
+        }),
+        new DialogueLineBase(329, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 3,
+            "text": new GameText("Well_sheet,_here_we_roll_again...")
+        }),
+        new DialogueLineBase(330, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 4,
+            "text": new GameText("Unless_you're_the_toilet_paper_delivery_man,_you_shouldn't_be_here")
+        }),
+        new DialogueLineBase(331, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 5,
+            "text": new GameText("Why_did_my_servants_build_my_tomb_to_be_so_obvious_to_activate...")
+        }),
+        new DialogueLineBase(332, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 6,
+            "text": new GameText("Still_don't_have_that_one_rare_drop_of_mine,_huh?")
+        }),
+        new DialogueLineBase(333, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 7,
+            "text": new GameText("Better_free_up_the_cheaper_seats,_cause_here_comes_a_Greek_Tragedy")
+        }),
+        new DialogueLineBase(334, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 8,
+            "text": new GameText("You're_lucky_I_wasn't_buried_with_my_Dragon_Scimi_or_Gmaul...")
+        }),
+        new DialogueLineBase(335, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 9,
+            "text": new GameText("Ah_don't_worry_about_my_flail,_you'll_love_being_dead!")
+        }),
+        new DialogueLineBase(336, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 10,
+            "text": new GameText("Better_free_up_the_cheaper_seats,_cause_here_comes_a_Greek_Tragedy")
+        }),
+        new DialogueLineBase(337, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 11,
+            "text": new GameText("Hope_you've_drunk_some_embalming_fluid_lately...")
+        }),
+        new DialogueLineBase(338, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 12,
+            "text": new GameText("Stop_coming_here,_it's_extremely_annoying!")
+        }),
+        new DialogueLineBase(339, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 13,
+            "text": new GameText("You_should've_uninstalled_while_you_still_had_the_chance...")
+        }),
+        new DialogueLineBase(340, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 14,
+            "text": new GameText("Hang_on,_let_me_equip_my_drop_rate_ring_before_I_kill_you...")
+        }),
+        new DialogueLineBase(341, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 15,
+            "text": new GameText("Ah..._time_to_farm_some_players!!")
+        }),
+        new DialogueLineBase(342, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 16,
+            "text": new GameText("Hope_you_have_your_insta_respawn_so_I_can_kill_you_twice!")
+        }),
+        new DialogueLineBase(343, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 17,
+            "text": new GameText("Ugh..._disturbed_once_again...")
+        }),
+        new DialogueLineBase(344, <DialogueLineModel>{
+            "speaker": "King_Doot",
+            "group": "SceneEvents_51._KingDootSays",
+            "index": 18,
+            "text": new GameText("Ugh..._disturbed_once_again...")
+        }),
+        new DialogueLineBase(345, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "ActorEvents_312._customEvent_messagecrapOutside",
+            "index": 0,
+            "text": new GameText("2020_was_pretty_bad..._like,_wowwww._I_know_I'm_just_some_guy_in_his_room_you'll_probably_never_see,_but_lets_just_have_a_moment_together_here._@_(Name),_I_really_hope_you're_doing_ok,_even_if_'ok'_is_simply_getting_by_and_working_toward_something_far_in_the_future._@_Dont_lose_sight_of_whatever_you're_gunnin'_for,_it's_crazy_what's_possible_when_you_just_keep_your_head_up._Have_a_Great_holiday_Season,_enjoy_the_gems_\\_@_Love,_Santaflame2_")
+        }),
+        new DialogueLineBase(346, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "ActorEvents_345._customBlock_ActionBlock",
+            "index": 1,
+            "text": new GameText("Nice_job_(Name),_I_deposited_the_750_balls_to_your_arcade!")
+        }),
+        new DialogueLineBase(347, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "ActorEvents_345._customBlock_ActionBlock",
+            "index": 2,
+            "text": new GameText("Woah_there_(Name),_you_gotta_claim_the_rewards_in_order!")
+        }),
+        new DialogueLineBase(348, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "ActorEvents_345._customBlock_ActionBlock",
+            "index": 3,
+            "text": new GameText("Yo_yo_hold_up_(Name)!_Sorry_to_slow_you_down,_but_I'm_gonna_need_you_to_wait_until_tomorrow_before_you_claim_the_next_reward!")
+        }),
+        new DialogueLineBase(349, <DialogueLineModel>{
+            "speaker": "Mobile_Phone",
+            "group": "ActorEvents_358._event_press",
+            "index": 0,
+            "text": new GameText("Yo_(Name),_IdleOn_is_now_available_on_iOS_devices!_Come_visit_me_from_any_iPhone_or_iPad_during_the_event_and_I'll_give_you_something_extra_special!")
+        }),
+        new DialogueLineBase(350, <DialogueLineModel>{
+            "speaker": "Null_Nightmare",
+            "group": "ActorEvents_575.init",
+            "index": 4,
+            "text": new GameText("Your_time_has_come._We_promise_to_make_this_painless..._wait,_you're_not_(Name)2,_our_apologies.")
+        }),
+        new DialogueLineBase(351, <DialogueLineModel>{
+            "speaker": "Meritocracy_Meiser",
+            "group": "ActorEvents_670._event_2",
+            "index": 1,
+            "text": new GameText("Let's_take_a_look..._@_Yes_sir,_that's_real_Demonflesh!_@_Congratulations_(Name),_you're_in!_Let_me_register_that_there_vote_for_ya._@_Come_back_every_Thursday_for_a_new_vote!")
+        }),
+        new DialogueLineBase(352, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "ActorEvents_741._event_",
+            "index": 1,
+            "text": new GameText("Hey_(Name),_you're_after_a_new_Optical_Monocle?_You've_got_it!")
+        }),
+        new DialogueLineBase(353, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "ActorEvents_91._event_Updating2",
+            "index": 11,
+            "text": new GameText("Glad_to_see_you_here_on_Steam_(Name)!_Hope_you're_having_a_fun_time,_enjoy_the_hat!")
+        }),
+        new DialogueLineBase(354, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "ActorEvents_91._event_Updating2",
+            "index": 12,
+            "text": new GameText("LOL_you_tell_'em_(Name)!_Now_if_only_it_would_give_me_the_dang_grandma_hat,_been_grinding_for_that_for_months...")
+        }),
+        new DialogueLineBase(355, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "Design_23_23_EveryScene.init",
+            "index": 2,
+            "text": new GameText("Dang_(Name),_you're_really_figuring_things_out_fast!_You_can_quickly_swap_between_your_players_using_the_PLAYERS_button!_Have_fun_specializing_all_your_characters_into_different_classes!")
+        }),
+        new DialogueLineBase(356, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "Design_23_23_EveryScene.init",
+            "index": 3,
+            "text": new GameText("Yooo_(Name)_you_made_it_to_Steam!_Here's_your_2000_Gems,_have_fun_dog")
+        }),
+        new DialogueLineBase(357, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "SceneEvents_0.init",
+            "index": 3,
+            "text": new GameText("Wait_(Name),_go_back_to_town_and_get_your_quest_from_Scripticus!")
+        }),
+        new DialogueLineBase(358, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "SceneEvents_0.init",
+            "index": 4,
+            "text": new GameText("Hey_(Name)_it's_me_again,_equip_those_boxing_gloves_you_just_made!_They'll_boost_your_Damage,_just_remember_to_craft_a_better_weapon_later.")
+        }),
+        new DialogueLineBase(359, <DialogueLineModel>{
+            "speaker": "Lava_Flame2",
+            "group": "SceneEvents_37._event_EveryNsecs",
+            "index": 0,
+            "text": new GameText("Sorry_(Name),_that_wasn't_exactly_4_coconut_thingies!_Leave_the_map,_come_back_in,_and_try_again!")
         })    
 ]
 }

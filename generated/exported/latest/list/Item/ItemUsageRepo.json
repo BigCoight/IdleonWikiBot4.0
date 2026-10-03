@@ -1501,6 +1501,7 @@
       },
       {"kind": "Chip", "repository": "LabChipRepo", "key": "Grounded Processor", "quantity": 10000},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery3", "quantity": 50},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "86-100", "quantity": 14844},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -1571,6 +1572,7 @@
         "key": "Kazam Cauldron: LEVEL UP GIFT",
         "quantity": 10
       },
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "101-115", "quantity": 18449},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -1623,6 +1625,7 @@
         "key": "Quicc Cauldron: QUICK SLAP",
         "quantity": 90
       },
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "116-130", "quantity": 22302},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -1660,6 +1663,7 @@
     "displayName": "Pincer Arm",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentTools6", "quantity": 10500},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "131-150", "quantity": 36119},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -1702,6 +1706,7 @@
         "key": "High-IQ Cauldron: BREWSTACHIO",
         "quantity": 150
       },
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "151-175", "quantity": 56115},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -1721,6 +1726,7 @@
     "displayName": "Wakka Cherry",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentRings38", "quantity": 1500},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "176-200", "quantity": 69153},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -1774,6 +1780,7 @@
     "item": "DesertC4",
     "displayName": "Shrapshell",
     "uses": [
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "201-225", "quantity": 83052},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4050,6 +4057,7 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentHats18", "quantity": 50},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShirts10", "quantity": 500},
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "ANEARFUL", "quantity": null},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "56-70", "quantity": 8443},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4090,6 +4098,7 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPants17", "quantity": 500},
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "RAMIFICOCTION", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery2", "quantity": 10},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "71-85", "quantity": 11503},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4147,6 +4156,7 @@
         "quantity": 100000
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "CAPACHINO", "quantity": null},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "376-410", "quantity": 286469},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4218,6 +4228,7 @@
         "quantity": 250
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "DONUT DRINK", "quantity": null},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "411-440", "quantity": 276091},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4236,13 +4247,15 @@
     "item": "GalaxyA4",
     "displayName": "Genie Lamp",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM8", "quantity": 130000}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM8", "quantity": 130000},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "441-470", "quantity": 305321}
     ]
   },
   {
     "item": "GalaxyB1",
     "displayName": "Bottle Cap",
     "uses": [
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "471-500", "quantity": 335497},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4275,6 +4288,7 @@
     "displayName": "Tongue Bone",
     "uses": [
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "CALCIUM CARBONATE", "quantity": null},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "501-540", "quantity": 495864},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4300,6 +4314,7 @@
     "item": "GalaxyC1",
     "displayName": "Empty Oyster Shell",
     "uses": [
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "541-600", "quantity": 852041},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4360,6 +4375,12 @@
         "quantity": 200
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "ELECTROLYTE", "quantity": null},
+      {
+        "kind": "AnvilPoint",
+        "repository": "AnvilPointCostRepo",
+        "key": "601-700",
+        "quantity": 1725270
+      },
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4575,6 +4596,7 @@
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "MUSHROOM SOUP", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery1", "quantity": 10},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "1-5", "quantity": 38},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4590,6 +4612,7 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPants1", "quantity": 6},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentHats15", "quantity": 20},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM2", "quantity": 50},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "6-15", "quantity": 446},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4614,6 +4637,7 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShoes9", "quantity": 12},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentHats17", "quantity": 40},
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "DIETER DRINK", "quantity": null},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "16-25", "quantity": 1129},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4780,6 +4804,7 @@
         "key": "Quicc Cauldron: SANIC TOOLS",
         "quantity": 130
       },
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "26-40", "quantity": 3342},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -4814,6 +4839,7 @@
     "item": "Jungle3",
     "displayName": "Carrot Cube",
     "uses": [
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "41-55", "quantity": 5710},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -6797,6 +6823,7 @@
         "key": "Kazam Cauldron: COGS FOR HANDS",
         "quantity": 50
       },
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "226-250", "quantity": 97751},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -6860,6 +6887,7 @@
     "item": "SnowA4",
     "displayName": "Ram Wool",
     "uses": [
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "351-375", "quantity": 181978},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -6873,6 +6901,7 @@
     "displayName": "Sticky Stick",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM6", "quantity": 15000},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "251-280", "quantity": 137768},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -6939,6 +6968,7 @@
     "displayName": "Pen",
     "uses": [
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "VISIBLE INK", "quantity": null},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "281-310", "quantity": 161274},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",
@@ -6986,6 +7016,7 @@
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "SIPPY CUP", "quantity": null},
       {"kind": "Chip", "repository": "LabChipRepo", "key": "Galvanic Nanochip", "quantity": 100000},
+      {"kind": "AnvilPoint", "repository": "AnvilPointCostRepo", "key": "311-350", "quantity": 253626},
       {
         "kind": "PostOffice",
         "repository": "PostOfficeOrderRepo",

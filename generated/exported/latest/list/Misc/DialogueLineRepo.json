@@ -1914,5 +1914,209 @@
     "group": "SceneEvents_136._DeadDialogue",
     "index": 18,
     "text": "How could this be? The Emperor... falling to a mere peon...?"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 0,
+    "text": "Huh?? Who dares wake me?"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 1,
+    "text": "Can't a guy just be dead for 5 minutes anymore??"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 2,
+    "text": "Would you mind? I'm tryin' to be dead here!"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 3,
+    "text": "Well sheet, here we roll again..."
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 4,
+    "text": "Unless you're the toilet paper delivery man, you shouldn't be here"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 5,
+    "text": "Why did my servants build my tomb to be so obvious to activate..."
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 6,
+    "text": "Still don't have that one rare drop of mine, huh?"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 7,
+    "text": "Better free up the cheaper seats, cause here comes a Greek Tragedy"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 8,
+    "text": "You're lucky I wasn't buried with my Dragon Scimi or Gmaul..."
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 9,
+    "text": "Ah don't worry about my flail, you'll love being dead!"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 10,
+    "text": "Better free up the cheaper seats, cause here comes a Greek Tragedy"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 11,
+    "text": "Hope you've drunk some embalming fluid lately..."
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 12,
+    "text": "Stop coming here, it's extremely annoying!"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 13,
+    "text": "You should've uninstalled while you still had the chance..."
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 14,
+    "text": "Hang on, let me equip my drop rate ring before I kill you..."
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 15,
+    "text": "Ah... time to farm some players!!"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 16,
+    "text": "Hope you have your insta respawn so I can kill you twice!"
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 17,
+    "text": "Ugh... disturbed once again..."
+  },
+  {
+    "speaker": "King_Doot",
+    "group": "SceneEvents_51._KingDootSays",
+    "index": 18,
+    "text": "Ugh... disturbed once again..."
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_312._customEvent_messagecrapOutside",
+    "index": 0,
+    "text": "2020 was pretty bad... like, wowwww. I know I'm just some guy in his room you'll probably never see, but lets just have a moment together here. @ (Name), I really hope you're doing ok, even if 'ok' is simply getting by and working toward something far in the future. @ Dont lose sight of whatever you're gunnin' for, it's crazy what's possible when you just keep your head up. Have a Great holiday Season, enjoy the gems \\ @ Love, Santaflame2"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_345._customBlock_ActionBlock",
+    "index": 1,
+    "text": "Nice job (Name), I deposited the 750 balls to your arcade!"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_345._customBlock_ActionBlock",
+    "index": 2,
+    "text": "Woah there (Name), you gotta claim the rewards in order!"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_345._customBlock_ActionBlock",
+    "index": 3,
+    "text": "Yo yo hold up (Name)! Sorry to slow you down, but I'm gonna need you to wait until tomorrow before you claim the next reward!"
+  },
+  {
+    "speaker": "Mobile_Phone",
+    "group": "ActorEvents_358._event_press",
+    "index": 0,
+    "text": "Yo (Name), IdleOn is now available on iOS devices! Come visit me from any iPhone or iPad during the event and I'll give you something extra special!"
+  },
+  {
+    "speaker": "Null_Nightmare",
+    "group": "ActorEvents_575.init",
+    "index": 4,
+    "text": "Your time has come. We promise to make this painless... wait, you're not (Name)2, our apologies."
+  },
+  {
+    "speaker": "Meritocracy_Meiser",
+    "group": "ActorEvents_670._event_2",
+    "index": 1,
+    "text": "Let's take a look... @ Yes sir, that's real Demonflesh! @ Congratulations (Name), you're in! Let me register that there vote for ya. @ Come back every Thursday for a new vote!"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_741._event_",
+    "index": 1,
+    "text": "Hey (Name), you're after a new Optical Monocle? You've got it!"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 11,
+    "text": "Glad to see you here on Steam (Name)! Hope you're having a fun time, enjoy the hat!"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "ActorEvents_91._event_Updating2",
+    "index": 12,
+    "text": "LOL you tell 'em (Name)! Now if only it would give me the dang grandma hat, been grinding for that for months..."
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene.init",
+    "index": 2,
+    "text": "Dang (Name), you're really figuring things out fast! You can quickly swap between your players using the PLAYERS button! Have fun specializing all your characters into different classes!"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "Design_23_23_EveryScene.init",
+    "index": 3,
+    "text": "Yooo (Name) you made it to Steam! Here's your 2000 Gems, have fun dog"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_0.init",
+    "index": 3,
+    "text": "Wait (Name), go back to town and get your quest from Scripticus!"
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_0.init",
+    "index": 4,
+    "text": "Hey (Name) it's me again, equip those boxing gloves you just made! They'll boost your Damage, just remember to craft a better weapon later."
+  },
+  {
+    "speaker": "Lava_Flame2",
+    "group": "SceneEvents_37._event_EveryNsecs",
+    "index": 0,
+    "text": "Sorry (Name), that wasn't exactly 4 coconut thingies! Leave the map, come back in, and try again!"
   }
 ]

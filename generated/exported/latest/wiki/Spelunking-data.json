@@ -2940,7 +2940,19 @@
    "form": "add",
    "x1": 5.0,
    "x2": 0.0,
-   "requiredPages": 100
+   "requiredPages": 100,
+   "leastPages": 100,
+   "tryChance": null,
+   "thresholds": [
+    100,
+    2000,
+    25000
+   ],
+   "readChances": [
+    1.0,
+    0.625,
+    0.546875
+   ]
   },
   {
    "chapter": 1,
@@ -2951,7 +2963,19 @@
    "form": "decay",
    "x1": 1000.0,
    "x2": 1000.0,
-   "requiredPages": 2000
+   "requiredPages": 2000,
+   "leastPages": 2000,
+   "tryChance": 0.375,
+   "thresholds": [
+    100,
+    2000,
+    25000
+   ],
+   "readChances": [
+    0.0,
+    0.375,
+    0.328125
+   ]
   },
   {
    "chapter": 1,
@@ -2962,7 +2986,19 @@
    "form": "decay",
    "x1": 30.0,
    "x2": 2000.0,
-   "requiredPages": 25000
+   "requiredPages": 25000,
+   "leastPages": 25000,
+   "tryChance": 0.125,
+   "thresholds": [
+    100,
+    2000,
+    25000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.125
+   ]
   },
   {
    "chapter": 2,
@@ -2973,7 +3009,21 @@
    "form": "add",
    "x1": 10.0,
    "x2": 0.0,
-   "requiredPages": 100
+   "requiredPages": 100,
+   "leastPages": 100,
+   "tryChance": null,
+   "thresholds": [
+    100,
+    2500,
+    10000,
+    200000
+   ],
+   "readChances": [
+    1.0,
+    0.5,
+    0.3125,
+    0.2734375
+   ]
   },
   {
    "chapter": 2,
@@ -2984,7 +3034,21 @@
    "form": "decay",
    "x1": 30.0,
    "x2": 500.0,
-   "requiredPages": 2500
+   "requiredPages": 2500,
+   "leastPages": 2500,
+   "tryChance": 0.5,
+   "thresholds": [
+    100,
+    2500,
+    10000,
+    200000
+   ],
+   "readChances": [
+    0.0,
+    0.5,
+    0.3125,
+    0.2734375
+   ]
   },
   {
    "chapter": 2,
@@ -2995,7 +3059,21 @@
    "form": "decayMulti",
    "x1": 4.0,
    "x2": 1000.0,
-   "requiredPages": 10000
+   "requiredPages": 10000,
+   "leastPages": 10000,
+   "tryChance": 0.375,
+   "thresholds": [
+    100,
+    2500,
+    10000,
+    200000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.375,
+    0.328125
+   ]
   },
   {
    "chapter": 2,
@@ -3006,7 +3084,21 @@
    "form": "decayMulti",
    "x1": 4.0,
    "x2": 1000.0,
-   "requiredPages": 200000
+   "requiredPages": 200000,
+   "leastPages": 200000,
+   "tryChance": 0.125,
+   "thresholds": [
+    100,
+    2500,
+    10000,
+    200000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.0,
+    0.125
+   ]
   },
   {
    "chapter": 3,
@@ -3017,7 +3109,19 @@
    "form": "decay",
    "x1": 25.0,
    "x2": 500.0,
-   "requiredPages": 100
+   "requiredPages": 100,
+   "leastPages": 100,
+   "tryChance": null,
+   "thresholds": [
+    100,
+    10000,
+    200000
+   ],
+   "readChances": [
+    1.0,
+    0.625,
+    0.546875
+   ]
   },
   {
    "chapter": 3,
@@ -3028,7 +3132,19 @@
    "form": "decay",
    "x1": 50.0,
    "x2": 600.0,
-   "requiredPages": 10000
+   "requiredPages": 10000,
+   "leastPages": 10000,
+   "tryChance": 0.375,
+   "thresholds": [
+    100,
+    10000,
+    200000
+   ],
+   "readChances": [
+    0.0,
+    0.375,
+    0.328125
+   ]
   },
   {
    "chapter": 3,
@@ -3039,7 +3155,19 @@
    "form": "decay",
    "x1": 250.0,
    "x2": 1000.0,
-   "requiredPages": 200000
+   "requiredPages": 200000,
+   "leastPages": 200000,
+   "tryChance": 0.125,
+   "thresholds": [
+    100,
+    10000,
+    200000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.125
+   ]
   },
   {
    "chapter": 4,
@@ -3050,7 +3178,21 @@
    "form": "decay",
    "x1": 10.0,
    "x2": 400.0,
-   "requiredPages": 100
+   "requiredPages": 100,
+   "leastPages": 100,
+   "tryChance": null,
+   "thresholds": [
+    100,
+    4000,
+    100000,
+    2500000
+   ],
+   "readChances": [
+    1.0,
+    0.5,
+    0.3125,
+    0.2734375
+   ]
   },
   {
    "chapter": 4,
@@ -3061,7 +3203,21 @@
    "form": "decay",
    "x1": 50.0,
    "x2": 600.0,
-   "requiredPages": 4000
+   "requiredPages": 4000,
+   "leastPages": 4000,
+   "tryChance": 0.5,
+   "thresholds": [
+    100,
+    4000,
+    100000,
+    2500000
+   ],
+   "readChances": [
+    0.0,
+    0.5,
+    0.3125,
+    0.2734375
+   ]
   },
   {
    "chapter": 4,
@@ -3072,7 +3228,21 @@
    "form": "decay",
    "x1": 3.0,
    "x2": 1000.0,
-   "requiredPages": 100000
+   "requiredPages": 100000,
+   "leastPages": 100000,
+   "tryChance": 0.375,
+   "thresholds": [
+    100,
+    4000,
+    100000,
+    2500000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.375,
+    0.328125
+   ]
   },
   {
    "chapter": 4,
@@ -3083,7 +3253,21 @@
    "form": "decay",
    "x1": 50.0,
    "x2": 2000.0,
-   "requiredPages": 2500000
+   "requiredPages": 2500000,
+   "leastPages": 2500000,
+   "tryChance": 0.125,
+   "thresholds": [
+    100,
+    4000,
+    100000,
+    2500000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.0,
+    0.125
+   ]
   },
   {
    "chapter": 5,
@@ -3094,7 +3278,19 @@
    "form": "decay",
    "x1": 25.0,
    "x2": 1000.0,
-   "requiredPages": 100
+   "requiredPages": 100,
+   "leastPages": 100,
+   "tryChance": null,
+   "thresholds": [
+    100,
+    80000,
+    5000000
+   ],
+   "readChances": [
+    1.0,
+    0.625,
+    0.546875
+   ]
   },
   {
    "chapter": 5,
@@ -3105,7 +3301,19 @@
    "form": "decay",
    "x1": 3.0,
    "x2": 3500.0,
-   "requiredPages": 80000
+   "requiredPages": 80000,
+   "leastPages": 80000,
+   "tryChance": 0.375,
+   "thresholds": [
+    100,
+    80000,
+    5000000
+   ],
+   "readChances": [
+    0.0,
+    0.375,
+    0.328125
+   ]
   },
   {
    "chapter": 5,
@@ -3116,7 +3324,19 @@
    "form": "decay",
    "x1": 3.0,
    "x2": 3500.0,
-   "requiredPages": 5000000
+   "requiredPages": 5000000,
+   "leastPages": 5000000,
+   "tryChance": 0.125,
+   "thresholds": [
+    100,
+    80000,
+    5000000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.125
+   ]
   },
   {
    "chapter": 6,
@@ -3127,7 +3347,19 @@
    "form": "decay",
    "x1": 10.0,
    "x2": 3500.0,
-   "requiredPages": 5000
+   "requiredPages": 5000,
+   "leastPages": 100,
+   "tryChance": null,
+   "thresholds": [
+    100,
+    80000,
+    1000000
+   ],
+   "readChances": [
+    1.0,
+    0.625,
+    0.546875
+   ]
   },
   {
    "chapter": 6,
@@ -3138,7 +3370,19 @@
    "form": "decay",
    "x1": 10.0,
    "x2": 3500.0,
-   "requiredPages": 80000
+   "requiredPages": 80000,
+   "leastPages": 80000,
+   "tryChance": 0.375,
+   "thresholds": [
+    100,
+    80000,
+    1000000
+   ],
+   "readChances": [
+    0.0,
+    0.375,
+    0.328125
+   ]
   },
   {
    "chapter": 6,
@@ -3149,7 +3393,19 @@
    "form": "decay",
    "x1": 60.0,
    "x2": 6000.0,
-   "requiredPages": 1000000
+   "requiredPages": 1000000,
+   "leastPages": 1000000,
+   "tryChance": 0.125,
+   "thresholds": [
+    100,
+    80000,
+    1000000
+   ],
+   "readChances": [
+    0.0,
+    0.0,
+    0.125
+   ]
   }
  ],
  "auto": {

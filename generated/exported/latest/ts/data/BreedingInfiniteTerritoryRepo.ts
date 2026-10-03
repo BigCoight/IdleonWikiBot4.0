@@ -1,6 +1,4 @@
 import { BreedingInfiniteTerritoryModel } from '../model/breedingInfiniteTerritoryModel';
-import { BreedingTerritoryEnemyModel } from '../model/breedingTerritoryEnemyModel';
-import { GameText } from '../model/gameText';
 
 export class BreedingInfiniteTerritoryBase { constructor(public index: number, public data: BreedingInfiniteTerritoryModel) { } }
 
@@ -10,24 +8,9 @@ export const initBreedingInfiniteTerritoryRepo = () => {
     return [    
         new BreedingInfiniteTerritoryBase(0, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("shovelR"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("shovelR"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("shovelR"),
-                    "health": 125,
-                    "colour": 0,
-                    "size": 300
-                }
+                "shovelR",
+                "shovelR",
+                "shovelR"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -39,18 +22,8 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(1, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("mushG"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("beanG"),
-                    "health": 10,
-                    "colour": 0,
-                    "size": 200
-                }
+                "mushG",
+                "beanG"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -62,24 +35,9 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(2, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("carrotO"),
-                    "health": 700,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("snakeG"),
-                    "health": 10,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("frogBIG"),
-                    "health": 25,
-                    "colour": 0,
-                    "size": 200
-                }
+                "carrotO",
+                "snakeG",
+                "frogBIG"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -91,12 +49,7 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(3, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("goblinG"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "goblinG"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -108,18 +61,8 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(4, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("acorn"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("frogD"),
-                    "health": 210,
-                    "colour": 0,
-                    "size": 200
-                }
+                "acorn",
+                "frogD"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -131,18 +74,8 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(5, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("frogBIG"),
-                    "health": 2500,
-                    "colour": 70,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("frogBIG"),
-                    "health": 10,
-                    "colour": 0,
-                    "size": 100
-                }
+                "frogBIG",
+                "frogBIG"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -154,24 +87,9 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(6, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("ratB"),
-                    "health": 1500,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("ratB"),
-                    "health": 1500,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("ratB"),
-                    "health": 1500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "ratB",
+                "ratB",
+                "ratB"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -183,30 +101,10 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(7, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("poopSmall"),
-                    "health": 2000,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("poopSmall"),
-                    "health": 2000,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("poopSmall"),
-                    "health": 2000,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("poopSmall"),
-                    "health": 2000,
-                    "colour": 0,
-                    "size": 200
-                }
+                "poopSmall",
+                "poopSmall",
+                "poopSmall",
+                "poopSmall"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -218,24 +116,9 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(8, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("mushG"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("mushR"),
-                    "health": 100,
-                    "colour": 0,
-                    "size": 300
-                },
-                {
-                    "id": new GameText("mushW"),
-                    "health": 25,
-                    "colour": 0,
-                    "size": 400
-                }
+                "mushG",
+                "mushR",
+                "mushW"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -247,30 +130,10 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(9, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("ghost"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("ghost"),
-                    "health": 210,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("ghost"),
-                    "health": 25,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("moonman"),
-                    "health": 1000,
-                    "colour": 0,
-                    "size": 400
-                }
+                "ghost",
+                "ghost",
+                "ghost",
+                "moonman"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -282,12 +145,7 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(10, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("jarSand"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                }
+                "jarSand"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -299,29 +157,21 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(11, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("mimicA"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "mimicA",
+                "mimicA",
+                "jarSand"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                1841.213352293812,
-                11895247.72056243,
-                16583601387.908182,
-                15343061665655.088
+                4833.185049771256,
+                31225025.266476378,
+                43531953643.25897,
+                40275536872344.6
             ]
         }),
         new BreedingInfiniteTerritoryBase(12, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("jarSand"),
-                    "health": 700,
-                    "colour": 0,
-                    "size": 200
-                }
+                "jarSand"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -333,18 +183,8 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(13, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("jarSand"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                },
-                {
-                    "id": new GameText("mimicA"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "jarSand",
+                "mimicA"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -356,63 +196,49 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(14, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("crabcake"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                }
+                "crabcake",
+                "sandcastle",
+                "ghost",
+                "ghost"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                2208.366266107268,
-                11722650.793452712,
-                15741262841.006947,
-                14342862018912.379
+                12366.8510902007,
+                65646844.44333518,
+                88151071909.6389,
+                80320027305909.31
             ]
         }),
         new BreedingInfiniteTerritoryBase(15, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("coconut"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                }
+                "coconut",
+                "crabcake",
+                "coconut"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                3272.234261611214,
-                16359362.07822051,
-                21706521161.726093,
-                19680529305804.703
+                9816.702784833642,
+                49078086.234661534,
+                65119563485.17828,
+                59041587917414.11
             ]
         }),
         new BreedingInfiniteTerritoryBase(16, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("sandcastle"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "sandcastle",
+                "pincermin"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                4699.771475320616,
-                22186990.155178282,
-                29096855156.93128,
-                26252646975766.63
+                8056.751100549629,
+                38034840.26601991,
+                49880323126.16791,
+                45004537672742.8
             ]
         }),
         new BreedingInfiniteTerritoryBase(17, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("pincermin"),
-                    "health": 7000,
-                    "colour": 0,
-                    "size": 200
-                }
+                "pincermin"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -424,63 +250,52 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(18, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("potato"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "potato",
+                "potato",
+                "steak"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                5044.56579252906,
-                21391307.34925841,
-                27425774019.24194,
-                24509531468552.383
+                20178.26317011624,
+                85565229.39703365,
+                109703096076.96776,
+                98038125874209.53
             ]
         }),
         new BreedingInfiniteTerritoryBase(19, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("babaHour"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                }
+                "babaHour",
+                "potato",
+                "moonman",
+                "snailZ",
+                "Crystal1"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                8622.940720221299,
-                34774106.22098324,
-                44098180538.42457,
-                39225107380984.83
+                41882.85492678917,
+                168902801.64477575,
+                214191162615.20505,
+                190521950136212.03
             ]
         }),
         new BreedingInfiniteTerritoryBase(20, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("moonman"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                }
+                "moonman",
+                "steak",
+                "steak",
+                "sandcastle"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                7910.049219054356,
-                34710823.54141734,
-                49721677932.42334,
-                50264073468054.74
+                45878.28547051527,
+                201322776.54022056,
+                288385732008.05536,
+                291531626114717.5
             ]
         }),
         new BreedingInfiniteTerritoryBase(21, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("sandgiant"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "sandgiant"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -492,46 +307,36 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(22, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("rocky"),
-                    "health": 700,
-                    "colour": 100,
-                    "size": 300
-                }
+                "rocky",
+                "snailZ"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                11713.804027866292,
-                46966003.73167954,
-                65892641576.219444,
-                66011573909876.36
+                30455.89047245236,
+                122111609.7023668,
+                171320868098.17056,
+                171630092165678.56
             ]
         }),
         new BreedingInfiniteTerritoryBase(23, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("snailZ"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "snailZ",
+                "cactus",
+                "rocky",
+                "rocky",
+                "cactus"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                14208.360759936479,
-                54603955.442978874,
-                75840493042.85002,
-                75641368077855.88
+                90933.50886359347,
+                349465314.8350648,
+                485379155474.2402,
+                484104755698277.6
             ]
         }),
         new BreedingInfiniteTerritoryBase(24, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("babaMummy"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 300
-                }
+                "babaMummy"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -543,29 +348,20 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(25, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("snailZ"),
-                    "health": 50,
-                    "colour": 150,
-                    "size": 300
-                }
+                "snailZ",
+                "rocky"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                37403.799932809416,
-                132726568.45826282,
-                180777177121.8906,
-                178742645077005.53
+                62339.666554682364,
+                221210947.43043804,
+                301295295203.151,
+                297904408461675.9
             ]
         }),
         new BreedingInfiniteTerritoryBase(26, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("sheep"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "sheep"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -577,199 +373,156 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(27, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("flake"),
-                    "health": 7000,
-                    "colour": 0,
-                    "size": 200
-                }
+                "flake",
+                "sheep"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                30169.44505525128,
-                99451064.67543091,
-                132933683240.26463,
-                130329969257216.64
+                72406.66813260307,
+                238682555.22103417,
+                319040839776.63513,
+                312791926217319.94
             ]
         }),
         new BreedingInfiniteTerritoryBase(28, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("stache"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "stache",
+                "bloque"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                43512.738290863395,
-                138534919.462769,
-                183494452813.87106,
-                179155524219877.75
+                87025.47658172679,
+                277069838.925538,
+                366988905627.7421,
+                358311048439755.5
             ]
         }),
         new BreedingInfiniteTerritoryBase(29, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("flake"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 300
-                }
+                "flake",
+                "mamoth",
+                "stache"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                60918.387909607336,
-                187564082.65306693,
-                246222180234.6766,
-                239417346779012.5
+                174052.5368845924,
+                535897379.0087627,
+                703491943527.6475,
+                684049562225750
             ]
         }),
         new BreedingInfiniteTerritoryBase(30, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("bloque"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                }
+                "bloque",
+                "sheep",
+                "flake",
+                "flake"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                62565.741340538494,
-                186519598.34591243,
-                242710934088.64038,
-                235050771303487.75
+                323256.3302594489,
+                963684591.4538808,
+                1254006492791.3086,
+                1214428985068020
             ]
         }),
         new BreedingInfiniteTerritoryBase(31, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("bloque"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 300
-                }
+                "bloque",
+                "stache"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                62383.61793966906,
-                180279173.79039952,
-                232578348228.9973,
-                224340562939470.53
+                149720.68305520574,
+                432670017.0969589,
+                558188035749.5935,
+                538417351054729.25
             ]
         }),
         new BreedingInfiniteTerritoryBase(32, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("stache"),
-                    "health": 700,
-                    "colour": 0,
-                    "size": 200
-                }
+                "stache",
+                "bloque"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                104357.24518289465,
-                292657313.02177584,
-                374378954938.17896,
-                359697979924288.7
+                178898.13459924798,
+                501698250.8944729,
+                641792494179.7354,
+                616625108441637.8
             ]
         }),
         new BreedingInfiniteTerritoryBase(33, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("mamoth"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "mamoth",
+                "mamoth"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                88951.69307906905,
-                242327776.29086456,
-                307433441980.4597,
-                294230152362675.5
+                231274.40200557956,
+                630052218.3562479,
+                799326949149.1953,
+                764998396142956.2
             ]
         }),
         new BreedingInfiniteTerritoryBase(34, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("snowball"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                }
+                "snowball",
+                "penguin",
+                "snowball",
+                "glass"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                169626.88696375728,
-                449348839.3999162,
-                565448527632.796,
-                539088035132179.94
+                636100.8261140897,
+                1685058147.7496858,
+                2120431978622.9849,
+                2021580131745674.5
             ]
         }),
         new BreedingInfiniteTerritoryBase(35, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("mamoth"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                }
+                "mamoth",
+                "penguin",
+                "mamoth"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                126205.9215092904,
-                325398183.2220136,
-                406209435455.1476,
-                385804975458708.25
+                504823.6860371616,
+                1301592732.8880544,
+                1624837741820.5903,
+                1543219901834833
             ]
         }),
         new BreedingInfiniteTerritoryBase(36, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("glass"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "glass",
+                "snowball"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                150069.1996818882,
-                376929396.8862776,
-                466855503095.6471,
-                441745134107689.8
+                390179.91917290934,
+                980016431.9043219,
+                1213824308048.6826,
+                1148537348679993.5
             ]
         }),
         new BreedingInfiniteTerritoryBase(37, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("penguin"),
-                    "health": 7000,
-                    "colour": 0,
-                    "size": 200
-                }
+                "penguin",
+                "glass"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                285201.0756668191,
-                698426279.486729,
-                858402807185.3246,
-                809229666619502.8
+                534752.0168752858,
+                1309549274.0376167,
+                1609505263472.4834,
+                1517305624911567.5
             ]
         }),
         new BreedingInfiniteTerritoryBase(38, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("snowball"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "snowball"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -781,29 +534,23 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(39, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("thermostat"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                }
+                "thermostat",
+                "penguin",
+                "penguin",
+                "thermostat",
+                "thermostat"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                250709.93966688498,
-                585029323.3964258,
-                708303645439.4219,
-                662889507600595.4
+                1554401.625934687,
+                3627181805.0578403,
+                4391482601724.4155,
+                4109914947123691.5
             ]
         }),
         new BreedingInfiniteTerritoryBase(40, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("snakeB"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                }
+                "snakeB"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -815,12 +562,7 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(41, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("speaker"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "speaker"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
@@ -832,138 +574,119 @@ export const initBreedingInfiniteTerritoryRepo = () => {
         }),
         new BreedingInfiniteTerritoryBase(42, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("eye"),
-                    "health": 700,
-                    "colour": 0,
-                    "size": 200
-                }
+                "eye",
+                "speaker"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                649621.41178169,
-                1618068794.2663167,
-                2188175638655.924,
-                2312740224387172.5
+                1113636.7059114685,
+                2773832218.742257,
+                3751158237695.87,
+                3964697527520867
             ]
         }),
         new BreedingInfiniteTerritoryBase(43, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("eye"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "eye",
+                "slimeR",
+                "eye",
+                "slimeR",
+                "slimeR"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                659394.9165766403,
-                1608264994.6323628,
-                2159842244330.7944,
-                2274940989814474.5
+                3956369.499459842,
+                9649589967.794178,
+                12959053465984.768,
+                1.3649645938886848e+16
             ]
         }),
         new BreedingInfiniteTerritoryBase(44, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("ram"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                }
+                "ram",
+                "ram",
+                "speaker"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                650191.1031175933,
-                1553794712.071294,
-                2072467109917.2375,
-                2175488086569802.5
+                2600764.4124703733,
+                6215178848.285176,
+                8289868439668.95,
+                8701952346279210
             ]
         }),
         new BreedingInfiniteTerritoryBase(45, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("sheep"),
-                    "health": 50,
-                    "colour": 0,
-                    "size": 200
-                }
+                "sheep",
+                "sheep",
+                "glass"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                1076226.2680395097,
-                2521451375.87893,
-                3340590904152.02,
-                3494866053852980.5
+                3074932.194398599,
+                7204146788.225514,
+                9544545440434.344,
+                9985331582437088.0
             ]
         }),
         new BreedingInfiniteTerritoryBase(46, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("skele2"),
-                    "health": 500,
-                    "colour": 0,
-                    "size": 200
-                }
+                "skele2",
+                "speaker",
+                "skele2"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                908197.86500957,
-                2087203848.2330563,
-                2747034664313.912,
-                2864352614658514.5
+                3996070.6060421085,
+                9183696932.225449,
+                12086952522981.215,
+                1.2603151504497464e+16
             ]
         }),
         new BreedingInfiniteTerritoryBase(47, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("skele"),
-                    "health": 7000,
-                    "colour": 0,
-                    "size": 200
-                }
+                "skele",
+                "glass",
+                "eye",
+                "thermostat"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                1715487.9285223968,
-                3869387475.8014283,
-                5059583675268.392,
-                5258342263676522
+                6433079.731958988,
+                14510203034.255356,
+                18973438782256.47,
+                1.9718783488786956e+16
             ]
         }),
         new BreedingInfiniteTerritoryBase(48, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("skele2"),
-                    "health": 800,
-                    "colour": 0,
-                    "size": 200
-                }
+                "skele2",
+                "bloque",
+                "skele",
+                "skele2"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                1264877.4577310372,
-                2801536693.736419,
-                3639885640252.7847,
-                3770594898501607
+                7336289.254840015,
+                16248912823.67123,
+                21111336713466.152,
+                2.186945041130932e+16
             ]
         }),
         new BreedingInfiniteTerritoryBase(49, <BreedingInfiniteTerritoryModel>{
             "enemies": [
-                {
-                    "id": new GameText("Crystal2"),
-                    "health": 900,
-                    "colour": 0,
-                    "size": 200
-                }
+                "Crystal2",
+                "Crystal2",
+                "Crystal2",
+                "ram",
+                "ram"
             ],
             "unreadColumn20": 0,
             "hpByCycle": [
-                1491191.7538961528,
-                3244805619.6926775,
-                4189319146244.0605,
-                4325832637812692
+                9543627.224935379,
+                20766755966.03314,
+                26811642535961.99,
+                2.768532888200123e+16
             ]
         })    
 ]

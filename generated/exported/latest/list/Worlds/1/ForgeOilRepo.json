@@ -1,0 +1,9 @@
+[
+  {"item": "OilBarrel1", "effect": "SpeedForge", "boost": 15, "consumed": 75},
+  {"item": "OilBarrel2", "effect": "DoubleBarsForge", "boost": 20, "consumed": 60},
+  {"item": "OilBarrel3", "effect": "SpeedForge", "boost": 30, "consumed": 30},
+  {"item": "OilBarrel4", "effect": "SpeedForge", "boost": 999, "consumed": 200},
+  {"item": "OilBarrel5", "effect": "SpeedForge", "boost": 10, "consumed": 30},
+  {"item": "OilBarrel6", "effect": "DoubleBarsForge", "boost": 40, "consumed": 50},
+  {"item": "OilBarrel7", "effect": "DoubleBarsForge", "boost": 60, "consumed": 30}
+]

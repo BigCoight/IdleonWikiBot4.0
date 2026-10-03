@@ -1,0 +1,9 @@
+{
+  "trophies": {
+    "base": 6,
+    "offset": 1,
+    "per": 3,
+    "clouds": [1, 11],
+    "difficulties": 5
+  }
+}

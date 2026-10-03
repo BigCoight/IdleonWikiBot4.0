@@ -1,0 +1,2882 @@
+[
+  {
+    "map": 0,
+    "exit": 0,
+    "toMap": 6,
+    "toScene": "MininggA",
+    "x": 3,
+    "y": 234,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 0,
+    "exit": 1,
+    "toMap": 50,
+    "toScene": "zDesertaTown",
+    "x": 800,
+    "y": 131,
+    "portalId": 0,
+    "requirement": 1
+  },
+  {
+    "map": 0,
+    "exit": 2,
+    "toMap": 1,
+    "toScene": "GrasslandsA",
+    "x": 906,
+    "y": 344,
+    "portalId": 1,
+    "requirement": 0
+  },
+  {
+    "map": 1,
+    "exit": 0,
+    "toMap": 0,
+    "toScene": "GrasslandaTown",
+    "x": 8,
+    "y": 291,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 1,
+    "exit": 1,
+    "toMap": 2,
+    "toScene": "GrasslandsB",
+    "x": 900,
+    "y": 291,
+    "portalId": 0,
+    "requirement": 21
+  },
+  {
+    "map": 2,
+    "exit": 0,
+    "toMap": 1,
+    "toScene": "GrasslandsA",
+    "x": 74,
+    "y": 308,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 2,
+    "exit": 1,
+    "toMap": 14,
+    "toScene": "GrasslandsC",
+    "x": 879,
+    "y": 506,
+    "portalId": 0,
+    "requirement": 25
+  },
+  {
+    "map": 2,
+    "exit": 2,
+    "toMap": 39,
+    "toScene": "GrasslandsE",
+    "x": 232,
+    "y": 836,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 6,
+    "exit": 0,
+    "toMap": 0,
+    "toScene": "GrasslandaTown",
+    "x": 904,
+    "y": 352,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 6,
+    "exit": 1,
+    "toMap": 7,
+    "toScene": "MininggB",
+    "x": 22,
+    "y": 346,
+    "portalId": 0,
+    "requirement": 10
+  },
+  {
+    "map": 7,
+    "exit": 0,
+    "toMap": 6,
+    "toScene": "MininggA",
+    "x": 902,
+    "y": 102,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 7,
+    "exit": 1,
+    "toMap": 10,
+    "toScene": "MininggC",
+    "x": 7,
+    "y": 996,
+    "portalId": 0,
+    "requirement": 25
+  },
+  {
+    "map": 7,
+    "exit": 2,
+    "toMap": 43,
+    "toScene": "GrasslandsH",
+    "x": 872,
+    "y": 1022,
+    "portalId": 1,
+    "requirement": 81
+  },
+  {
+    "map": 8,
+    "exit": 0,
+    "toMap": 0,
+    "toScene": "GrasslandaTown",
+    "x": 1625,
+    "y": 55,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 8,
+    "exit": 1,
+    "toMap": 15,
+    "toScene": "SewerB",
+    "x": 10,
+    "y": 331,
+    "portalId": 0,
+    "requirement": 20000
+  },
+  {
+    "map": 9,
+    "exit": 0,
+    "toMap": 15,
+    "toScene": "SewerB",
+    "x": 900,
+    "y": 351,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 9,
+    "exit": 1,
+    "toMap": 38,
+    "toScene": "SewerD",
+    "x": 862,
+    "y": 23,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 10,
+    "exit": 0,
+    "toMap": 7,
+    "toScene": "MininggB",
+    "x": 1348,
+    "y": 97,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 10,
+    "exit": 1,
+    "toMap": 11,
+    "toScene": "MininggD",
+    "x": 171,
+    "y": 331,
+    "portalId": 0,
+    "requirement": 40
+  },
+  {
+    "map": 11,
+    "exit": 0,
+    "toMap": 10,
+    "toScene": "MininggC",
+    "x": 242,
+    "y": 70,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 11,
+    "exit": 1,
+    "toMap": 35,
+    "toScene": "Miningg2",
+    "x": 1457,
+    "y": 366,
+    "portalId": 0,
+    "requirement": 50
+  },
+  {
+    "map": 11,
+    "exit": 2,
+    "toMap": 12,
+    "toScene": "MininggE",
+    "x": 31,
+    "y": 804,
+    "portalId": 1,
+    "requirement": 60
+  },
+  {
+    "map": 12,
+    "exit": 0,
+    "toMap": 11,
+    "toScene": "MininggD",
+    "x": 831,
+    "y": 133,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 12,
+    "exit": 1,
+    "toMap": 32,
+    "toScene": "MininggF",
+    "x": 464,
+    "y": 593,
+    "portalId": 0,
+    "requirement": 60
+  },
+  {
+    "map": 13,
+    "exit": 0,
+    "toMap": 16,
+    "toScene": "JungleA",
+    "x": 642,
+    "y": 692,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 13,
+    "exit": 1,
+    "toMap": 18,
+    "toScene": "TreeInteriorB",
+    "x": 203,
+    "y": 48,
+    "portalId": 0,
+    "requirement": 2500
+  },
+  {
+    "map": 13,
+    "exit": 2,
+    "toMap": 30,
+    "toScene": "TreeInteriorD",
+    "x": 735,
+    "y": 968,
+    "portalId": 1,
+    "requirement": 50000
+  },
+  {
+    "map": 14,
+    "exit": 0,
+    "toMap": 2,
+    "toScene": "GrasslandsB",
+    "x": 316,
+    "y": 521,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 14,
+    "exit": 1,
+    "toMap": 16,
+    "toScene": "JungleA",
+    "x": 625,
+    "y": 961,
+    "portalId": 0,
+    "requirement": 50
+  },
+  {
+    "map": 14,
+    "exit": 2,
+    "toMap": 17,
+    "toScene": "GrasslandsD",
+    "x": 74,
+    "y": 909,
+    "portalId": 1,
+    "requirement": 2000
+  },
+  {
+    "map": 15,
+    "exit": 0,
+    "toMap": 8,
+    "toScene": "SewerA",
+    "x": 825,
+    "y": 74,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 15,
+    "exit": 1,
+    "toMap": 9,
+    "toScene": "SewerC",
+    "x": 34,
+    "y": 944,
+    "portalId": 0,
+    "requirement": 35000
+  },
+  {
+    "map": 16,
+    "exit": 0,
+    "toMap": 14,
+    "toScene": "GrasslandsC",
+    "x": 529,
+    "y": 354,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 16,
+    "exit": 1,
+    "toMap": 19,
+    "toScene": "JungleB",
+    "x": 31,
+    "y": 238,
+    "portalId": 0,
+    "requirement": 60
+  },
+  {
+    "map": 16,
+    "exit": 2,
+    "toMap": 13,
+    "toScene": "TreeInteriorA",
+    "x": 1468,
+    "y": 89,
+    "portalId": 1,
+    "requirement": 3000
+  },
+  {
+    "map": 17,
+    "exit": 0,
+    "toMap": 14,
+    "toScene": "GrasslandsC",
+    "x": 817,
+    "y": 244,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 18,
+    "exit": 0,
+    "toMap": 13,
+    "toScene": "TreeInteriorA",
+    "x": 446,
+    "y": 955,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 18,
+    "exit": 1,
+    "toMap": 31,
+    "toScene": "TreeInteriorC",
+    "x": 498,
+    "y": 52,
+    "portalId": 0,
+    "requirement": 5000
+  },
+  {
+    "map": 19,
+    "exit": 0,
+    "toMap": 16,
+    "toScene": "JungleA",
+    "x": 883,
+    "y": 273,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 19,
+    "exit": 1,
+    "toMap": 24,
+    "toScene": "JungleC",
+    "x": 87,
+    "y": 597,
+    "portalId": 0,
+    "requirement": 90
+  },
+  {
+    "map": 20,
+    "exit": 0,
+    "toMap": 20,
+    "toScene": "TutorialA",
+    "x": 20,
+    "y": 324,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 20,
+    "exit": 1,
+    "toMap": 21,
+    "toScene": "TutorialB",
+    "x": 905,
+    "y": 274,
+    "portalId": 0,
+    "requirement": 7
+  },
+  {
+    "map": 21,
+    "exit": 0,
+    "toMap": 20,
+    "toScene": "TutorialA",
+    "x": 18,
+    "y": 211,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 21,
+    "exit": 1,
+    "toMap": 22,
+    "toScene": "TutorialC",
+    "x": 905,
+    "y": 319,
+    "portalId": 0,
+    "requirement": 5
+  },
+  {
+    "map": 22,
+    "exit": 0,
+    "toMap": 13,
+    "toScene": "TreeInteriorA",
+    "x": 10,
+    "y": 318,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 24,
+    "exit": 0,
+    "toMap": 19,
+    "toScene": "JungleB",
+    "x": 1440,
+    "y": 352,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 24,
+    "exit": 1,
+    "toMap": 26,
+    "toScene": "ForestA",
+    "x": 69,
+    "y": 458,
+    "portalId": 0,
+    "requirement": 120
+  },
+  {
+    "map": 24,
+    "exit": 2,
+    "toMap": 37,
+    "toScene": "JungleGAME",
+    "x": 115,
+    "y": 115,
+    "portalId": 1,
+    "requirement": 2000
+  },
+  {
+    "map": 26,
+    "exit": 0,
+    "toMap": 24,
+    "toScene": "JungleC",
+    "x": 477,
+    "y": 44,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 26,
+    "exit": 1,
+    "toMap": 27,
+    "toScene": "ForestB",
+    "x": 433,
+    "y": 1135,
+    "portalId": 0,
+    "requirement": 130
+  },
+  {
+    "map": 27,
+    "exit": 0,
+    "toMap": 26,
+    "toScene": "ForestA",
+    "x": 231,
+    "y": 61,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 27,
+    "exit": 1,
+    "toMap": 37,
+    "toScene": "JungleGAME",
+    "x": 780,
+    "y": 280,
+    "portalId": 0,
+    "requirement": 30
+  },
+  {
+    "map": 27,
+    "exit": 2,
+    "toMap": 28,
+    "toScene": "ForestC",
+    "x": 43,
+    "y": 833,
+    "portalId": 1,
+    "requirement": 4200
+  },
+  {
+    "map": 28,
+    "exit": 0,
+    "toMap": 27,
+    "toScene": "ForestB",
+    "x": 820,
+    "y": 69,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 29,
+    "exit": 0,
+    "toMap": 27,
+    "toScene": "ForestB",
+    "x": 16,
+    "y": 471,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 30,
+    "exit": 0,
+    "toMap": 13,
+    "toScene": "TreeInteriorA",
+    "x": 514,
+    "y": 90,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 31,
+    "exit": 0,
+    "toMap": 18,
+    "toScene": "TreeInteriorB",
+    "x": 37,
+    "y": 361,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 32,
+    "exit": 0,
+    "toMap": 12,
+    "toScene": "MininggE",
+    "x": 152,
+    "y": 89,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 36,
+    "exit": 0,
+    "toMap": 2,
+    "toScene": "GrasslandsB",
+    "x": 718,
+    "y": 288,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 37,
+    "exit": 0,
+    "toMap": null,
+    "toScene": "PREVIOUSMAP",
+    "x": 426,
+    "y": 582,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 38,
+    "exit": 0,
+    "toMap": 9,
+    "toScene": "SewerC",
+    "x": 806,
+    "y": 95,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 39,
+    "exit": 0,
+    "toMap": 2,
+    "toScene": "GrasslandsB",
+    "x": 17,
+    "y": 345,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 42,
+    "exit": 0,
+    "toMap": 17,
+    "toScene": "GrasslandsD",
+    "x": 60,
+    "y": 306,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 43,
+    "exit": 0,
+    "toMap": null,
+    "toScene": "PREVIOUSMAP",
+    "x": 12,
+    "y": 532,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 50,
+    "exit": 0,
+    "toMap": 54,
+    "toScene": "zFishingA",
+    "x": 12,
+    "y": 342,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 50,
+    "exit": 1,
+    "toMap": 100,
+    "toScene": "ySnowaTown",
+    "x": 327,
+    "y": 105,
+    "portalId": 0,
+    "requirement": 1
+  },
+  {
+    "map": 50,
+    "exit": 2,
+    "toMap": 51,
+    "toScene": "zDesertCalmA",
+    "x": 1019,
+    "y": 341,
+    "portalId": 1,
+    "requirement": 0
+  },
+  {
+    "map": 50,
+    "exit": 3,
+    "toMap": 0,
+    "toScene": "GrasslandaTown",
+    "x": 640,
+    "y": 341,
+    "portalId": 2,
+    "requirement": 0
+  },
+  {
+    "map": 51,
+    "exit": 0,
+    "toMap": 50,
+    "toScene": "zDesertaTown",
+    "x": 6,
+    "y": 323,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 51,
+    "exit": 1,
+    "toMap": 52,
+    "toScene": "zDesertCalmB",
+    "x": 1150,
+    "y": 271,
+    "portalId": 0,
+    "requirement": 100
+  },
+  {
+    "map": 52,
+    "exit": 0,
+    "toMap": 51,
+    "toScene": "zDesertCalmA",
+    "x": 6,
+    "y": 255,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 52,
+    "exit": 1,
+    "toMap": 53,
+    "toScene": "zDesertCalmC",
+    "x": 905,
+    "y": 254,
+    "portalId": 0,
+    "requirement": 120
+  },
+  {
+    "map": 52,
+    "exit": 2,
+    "toMap": 67,
+    "toScene": "zDesertCavernA",
+    "x": 425,
+    "y": 927,
+    "portalId": 1,
+    "requirement": 1000
+  },
+  {
+    "map": 53,
+    "exit": 0,
+    "toMap": 52,
+    "toScene": "zDesertCalmB",
+    "x": 8,
+    "y": 599,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 53,
+    "exit": 1,
+    "toMap": 57,
+    "toScene": "zDesertMildA",
+    "x": 1059,
+    "y": 232,
+    "portalId": 0,
+    "requirement": 150
+  },
+  {
+    "map": 54,
+    "exit": 0,
+    "toMap": 50,
+    "toScene": "zDesertaTown",
+    "x": 1191,
+    "y": 220,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 54,
+    "exit": 1,
+    "toMap": 55,
+    "toScene": "zFishingB",
+    "x": 5,
+    "y": 301,
+    "portalId": 0,
+    "requirement": 15
+  },
+  {
+    "map": 55,
+    "exit": 0,
+    "toMap": 54,
+    "toScene": "zFishingA",
+    "x": 1482,
+    "y": 299,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 55,
+    "exit": 1,
+    "toMap": 61,
+    "toScene": "zFishingC",
+    "x": 13,
+    "y": 302,
+    "portalId": 0,
+    "requirement": 30
+  },
+  {
+    "map": 57,
+    "exit": 0,
+    "toMap": 53,
+    "toScene": "zDesertCalmC",
+    "x": 1229,
+    "y": 359,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 57,
+    "exit": 1,
+    "toMap": 58,
+    "toScene": "zDesertMildB",
+    "x": 39,
+    "y": 105,
+    "portalId": 0,
+    "requirement": 200
+  },
+  {
+    "map": 58,
+    "exit": 0,
+    "toMap": 57,
+    "toScene": "zDesertMildA",
+    "x": 896,
+    "y": 515,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 58,
+    "exit": 1,
+    "toMap": 59,
+    "toScene": "zDesertMildC",
+    "x": 18,
+    "y": 196,
+    "portalId": 0,
+    "requirement": 250
+  },
+  {
+    "map": 59,
+    "exit": 0,
+    "toMap": 58,
+    "toScene": "zDesertMildB",
+    "x": 1228,
+    "y": 597,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 59,
+    "exit": 1,
+    "toMap": 60,
+    "toScene": "zDesertMildD",
+    "x": 10,
+    "y": 203,
+    "portalId": 0,
+    "requirement": 300
+  },
+  {
+    "map": 60,
+    "exit": 0,
+    "toMap": 59,
+    "toScene": "zDesertMildC",
+    "x": 21,
+    "y": 156,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 60,
+    "exit": 1,
+    "toMap": 62,
+    "toScene": "zDesertNightA",
+    "x": 1725,
+    "y": 117,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 61,
+    "exit": 0,
+    "toMap": 55,
+    "toScene": "zFishingB",
+    "x": 1282,
+    "y": 239,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 62,
+    "exit": 0,
+    "toMap": 60,
+    "toScene": "zDesertMildD",
+    "x": 259,
+    "y": 496,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 62,
+    "exit": 1,
+    "toMap": 63,
+    "toScene": "zDesertNightB",
+    "x": 1277,
+    "y": 462,
+    "portalId": 0,
+    "requirement": 1000
+  },
+  {
+    "map": 63,
+    "exit": 0,
+    "toMap": 62,
+    "toScene": "zDesertNightA",
+    "x": 19,
+    "y": 105,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 63,
+    "exit": 1,
+    "toMap": 64,
+    "toScene": "zDesertNightC",
+    "x": 1523,
+    "y": 328,
+    "portalId": 0,
+    "requirement": 2000
+  },
+  {
+    "map": 64,
+    "exit": 0,
+    "toMap": 63,
+    "toScene": "zDesertNightB",
+    "x": 503,
+    "y": 687,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 64,
+    "exit": 1,
+    "toMap": 65,
+    "toScene": "zDesertNightD",
+    "x": 1170,
+    "y": 894,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 64,
+    "exit": 2,
+    "toMap": 69,
+    "toScene": "zDesertMummy",
+    "x": 236,
+    "y": 538,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 65,
+    "exit": 0,
+    "toMap": 64,
+    "toScene": "zDesertNightC",
+    "x": 432,
+    "y": 196,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 66,
+    "exit": 0,
+    "toMap": 65,
+    "toScene": "zDesertNightD",
+    "x": 1329,
+    "y": 352,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 67,
+    "exit": 0,
+    "toMap": 52,
+    "toScene": "zDesertCalmB",
+    "x": 565,
+    "y": 337,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 67,
+    "exit": 1,
+    "toMap": 70,
+    "toScene": "zDesertCavernB",
+    "x": 799,
+    "y": 331,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 68,
+    "exit": 0,
+    "toMap": 52,
+    "toScene": "zDesertCalmB",
+    "x": 840,
+    "y": 130,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 69,
+    "exit": 0,
+    "toMap": 64,
+    "toScene": "zDesertNightC",
+    "x": 195,
+    "y": 72,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 70,
+    "exit": 0,
+    "toMap": 67,
+    "toScene": "zDesertCavernA",
+    "x": 833,
+    "y": 336,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 71,
+    "exit": 0,
+    "toMap": 67,
+    "toScene": "zDesertCavernA",
+    "x": 1139,
+    "y": 530,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 72,
+    "exit": 0,
+    "toMap": 72,
+    "toScene": "zFishingD",
+    "x": 1211,
+    "y": 184,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 73,
+    "exit": 0,
+    "toMap": 53,
+    "toScene": "zDesertCalmC",
+    "x": 118,
+    "y": 334,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 100,
+    "exit": 0,
+    "toMap": 101,
+    "toScene": "ySnowA1",
+    "x": 1221,
+    "y": 435,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 100,
+    "exit": 1,
+    "toMap": 150,
+    "toScene": "xSpaceaaTown",
+    "x": 135,
+    "y": 105,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 100,
+    "exit": 2,
+    "toMap": 102,
+    "toScene": "ySnowZ1",
+    "x": 22,
+    "y": 668,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 100,
+    "exit": 3,
+    "toMap": 50,
+    "toScene": "zDesertaTown",
+    "x": 964,
+    "y": 668,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 100,
+    "exit": 4,
+    "toMap": 118,
+    "toScene": "ySnowA4",
+    "x": 598,
+    "y": 599,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 101,
+    "exit": 0,
+    "toMap": 100,
+    "toScene": "ySnowaTown",
+    "x": 557,
+    "y": 601,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 101,
+    "exit": 1,
+    "toMap": 103,
+    "toScene": "ySnowA2",
+    "x": 581,
+    "y": 88,
+    "portalId": 0,
+    "requirement": 1000
+  },
+  {
+    "map": 102,
+    "exit": 0,
+    "toMap": 100,
+    "toScene": "ySnowaTown",
+    "x": 1284,
+    "y": 534,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 103,
+    "exit": 0,
+    "toMap": 101,
+    "toScene": "ySnowA1",
+    "x": 83,
+    "y": 508,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 103,
+    "exit": 1,
+    "toMap": 104,
+    "toScene": "ySnowA3",
+    "x": 891,
+    "y": 144,
+    "portalId": 0,
+    "requirement": 2000
+  },
+  {
+    "map": 104,
+    "exit": 0,
+    "toMap": 103,
+    "toScene": "ySnowA2",
+    "x": 125,
+    "y": 371,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 104,
+    "exit": 1,
+    "toMap": 105,
+    "toScene": "ySnowB1",
+    "x": 1145,
+    "y": 563,
+    "portalId": 0,
+    "requirement": 3000
+  },
+  {
+    "map": 104,
+    "exit": 2,
+    "toMap": 116,
+    "toScene": "ySnowD1",
+    "x": 645,
+    "y": 59,
+    "portalId": 1,
+    "requirement": 100000
+  },
+  {
+    "map": 105,
+    "exit": 0,
+    "toMap": 104,
+    "toScene": "ySnowA3",
+    "x": 43,
+    "y": 46,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 105,
+    "exit": 1,
+    "toMap": 106,
+    "toScene": "ySnowB2",
+    "x": 890,
+    "y": 265,
+    "portalId": 0,
+    "requirement": 4000
+  },
+  {
+    "map": 106,
+    "exit": 0,
+    "toMap": 105,
+    "toScene": "ySnowB1",
+    "x": 92,
+    "y": 142,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 106,
+    "exit": 1,
+    "toMap": 107,
+    "toScene": "ySnowB3",
+    "x": 833,
+    "y": 482,
+    "portalId": 0,
+    "requirement": 6000
+  },
+  {
+    "map": 107,
+    "exit": 0,
+    "toMap": 106,
+    "toScene": "ySnowB2",
+    "x": 9,
+    "y": 24,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 107,
+    "exit": 1,
+    "toMap": 108,
+    "toScene": "ySnowB4",
+    "x": 1830,
+    "y": 385,
+    "portalId": 0,
+    "requirement": 8000
+  },
+  {
+    "map": 108,
+    "exit": 0,
+    "toMap": 107,
+    "toScene": "ySnowB3",
+    "x": 12,
+    "y": 351,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 108,
+    "exit": 1,
+    "toMap": 109,
+    "toScene": "ySnowB5",
+    "x": 1166,
+    "y": 87,
+    "portalId": 0,
+    "requirement": 11000
+  },
+  {
+    "map": 109,
+    "exit": 0,
+    "toMap": 108,
+    "toScene": "ySnowB4",
+    "x": 532,
+    "y": 925,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 109,
+    "exit": 1,
+    "toMap": 110,
+    "toScene": "ySnowC1",
+    "x": 648,
+    "y": 112,
+    "portalId": 0,
+    "requirement": 15000
+  },
+  {
+    "map": 110,
+    "exit": 0,
+    "toMap": 109,
+    "toScene": "ySnowB5",
+    "x": 855,
+    "y": 529,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 110,
+    "exit": 1,
+    "toMap": 111,
+    "toScene": "ySnowC2",
+    "x": 40,
+    "y": 50,
+    "portalId": 0,
+    "requirement": 18000
+  },
+  {
+    "map": 111,
+    "exit": 0,
+    "toMap": 110,
+    "toScene": "ySnowC1",
+    "x": 1139,
+    "y": 530,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 111,
+    "exit": 1,
+    "toMap": 112,
+    "toScene": "ySnowC3",
+    "x": 81,
+    "y": 105,
+    "portalId": 0,
+    "requirement": 22000
+  },
+  {
+    "map": 112,
+    "exit": 0,
+    "toMap": 111,
+    "toScene": "ySnowC2",
+    "x": 800,
+    "y": 773,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 112,
+    "exit": 1,
+    "toMap": 113,
+    "toScene": "ySnowC4",
+    "x": 574,
+    "y": 601,
+    "portalId": 0,
+    "requirement": 35000
+  },
+  {
+    "map": 113,
+    "exit": 0,
+    "toMap": 112,
+    "toScene": "ySnowC3",
+    "x": 269,
+    "y": 443,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 114,
+    "exit": 0,
+    "toMap": 113,
+    "toScene": "ySnowC4",
+    "x": 1336,
+    "y": 464,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 115,
+    "exit": 0,
+    "toMap": 103,
+    "toScene": "ySnowA2",
+    "x": 77,
+    "y": 382,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 116,
+    "exit": 0,
+    "toMap": 104,
+    "toScene": "ySnowA3",
+    "x": 732,
+    "y": 638,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 116,
+    "exit": 1,
+    "toMap": 117,
+    "toScene": "ySnowD2",
+    "x": 104,
+    "y": 75,
+    "portalId": 0,
+    "requirement": 250000
+  },
+  {
+    "map": 117,
+    "exit": 0,
+    "toMap": 116,
+    "toScene": "ySnowD1",
+    "x": 314,
+    "y": 368,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 118,
+    "exit": 0,
+    "toMap": 100,
+    "toScene": "ySnowaTown",
+    "x": 900,
+    "y": 348,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 119,
+    "exit": 0,
+    "toMap": 118,
+    "toScene": "ySnowA4",
+    "x": 580,
+    "y": 925,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 120,
+    "exit": 0,
+    "toMap": 117,
+    "toScene": "ySnowD2",
+    "x": 522,
+    "y": 377,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 150,
+    "exit": 0,
+    "toMap": 100,
+    "toScene": "ySnowaTown",
+    "x": 1239,
+    "y": 785,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 150,
+    "exit": 1,
+    "toMap": 200,
+    "toScene": "wLavaaTown",
+    "x": 1867,
+    "y": 343,
+    "portalId": 0,
+    "requirement": 1
+  },
+  {
+    "map": 150,
+    "exit": 2,
+    "toMap": 151,
+    "toScene": "xSpaceA1",
+    "x": 1235,
+    "y": 307,
+    "portalId": 1,
+    "requirement": 0
+  },
+  {
+    "map": 151,
+    "exit": 0,
+    "toMap": 150,
+    "toScene": "xSpaceaaTown",
+    "x": 879,
+    "y": 188,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 151,
+    "exit": 1,
+    "toMap": 152,
+    "toScene": "xSpaceA2",
+    "x": 30,
+    "y": 330,
+    "portalId": 0,
+    "requirement": 5000
+  },
+  {
+    "map": 152,
+    "exit": 0,
+    "toMap": 151,
+    "toScene": "xSpaceA1",
+    "x": 1139,
+    "y": 132,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 152,
+    "exit": 1,
+    "toMap": 153,
+    "toScene": "xSpaceA3",
+    "x": 468,
+    "y": 570,
+    "portalId": 0,
+    "requirement": 12000
+  },
+  {
+    "map": 153,
+    "exit": 0,
+    "toMap": 152,
+    "toScene": "xSpaceA2",
+    "x": 830,
+    "y": 530,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 153,
+    "exit": 1,
+    "toMap": 154,
+    "toScene": "xSpaceA4",
+    "x": 30,
+    "y": 240,
+    "portalId": 0,
+    "requirement": 18000
+  },
+  {
+    "map": 154,
+    "exit": 0,
+    "toMap": 153,
+    "toScene": "xSpaceA3",
+    "x": 1335,
+    "y": 352,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 154,
+    "exit": 1,
+    "toMap": 155,
+    "toScene": "xSpaceB1",
+    "x": 113,
+    "y": 283,
+    "portalId": 0,
+    "requirement": 25000
+  },
+  {
+    "map": 155,
+    "exit": 0,
+    "toMap": 154,
+    "toScene": "xSpaceA4",
+    "x": 1044,
+    "y": 194,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 155,
+    "exit": 1,
+    "toMap": 156,
+    "toScene": "xSpaceB2",
+    "x": 44,
+    "y": 307,
+    "portalId": 0,
+    "requirement": 40000
+  },
+  {
+    "map": 156,
+    "exit": 0,
+    "toMap": 155,
+    "toScene": "xSpaceB1",
+    "x": 611,
+    "y": 452,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 156,
+    "exit": 1,
+    "toMap": 157,
+    "toScene": "xSpaceB3",
+    "x": 522,
+    "y": 146,
+    "portalId": 0,
+    "requirement": 60000
+  },
+  {
+    "map": 157,
+    "exit": 0,
+    "toMap": 156,
+    "toScene": "xSpaceB2",
+    "x": 1264,
+    "y": 334,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 157,
+    "exit": 1,
+    "toMap": 158,
+    "toScene": "xSpaceB4",
+    "x": 65,
+    "y": 163,
+    "portalId": 0,
+    "requirement": 90000
+  },
+  {
+    "map": 158,
+    "exit": 0,
+    "toMap": 157,
+    "toScene": "xSpaceB3",
+    "x": 15,
+    "y": 441,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 158,
+    "exit": 1,
+    "toMap": 159,
+    "toScene": "xSpaceB5",
+    "x": 1323,
+    "y": 392,
+    "portalId": 0,
+    "requirement": 120000
+  },
+  {
+    "map": 159,
+    "exit": 0,
+    "toMap": 158,
+    "toScene": "xSpaceB4",
+    "x": 52,
+    "y": 363,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 159,
+    "exit": 1,
+    "toMap": 160,
+    "toScene": "xSpaceC1",
+    "x": 1424,
+    "y": 68,
+    "portalId": 0,
+    "requirement": 150000
+  },
+  {
+    "map": 160,
+    "exit": 0,
+    "toMap": 159,
+    "toScene": "xSpaceB5",
+    "x": 64,
+    "y": 338,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 160,
+    "exit": 1,
+    "toMap": 161,
+    "toScene": "xSpaceC2",
+    "x": 951,
+    "y": 197,
+    "portalId": 0,
+    "requirement": 190000
+  },
+  {
+    "map": 161,
+    "exit": 0,
+    "toMap": 160,
+    "toScene": "xSpaceC1",
+    "x": 695,
+    "y": 996,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 161,
+    "exit": 1,
+    "toMap": 162,
+    "toScene": "xSpaceC3",
+    "x": 755,
+    "y": 665,
+    "portalId": 0,
+    "requirement": 250000
+  },
+  {
+    "map": 162,
+    "exit": 0,
+    "toMap": 161,
+    "toScene": "xSpaceC2",
+    "x": 72,
+    "y": 113,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 162,
+    "exit": 1,
+    "toMap": 163,
+    "toScene": "xSpaceC4",
+    "x": 681,
+    "y": 491,
+    "portalId": 0,
+    "requirement": 300000
+  },
+  {
+    "map": 163,
+    "exit": 0,
+    "toMap": 162,
+    "toScene": "xSpaceC3",
+    "x": 446,
+    "y": 144,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 164,
+    "exit": 0,
+    "toMap": 152,
+    "toScene": "xSpaceA2",
+    "x": 829,
+    "y": 351,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 165,
+    "exit": 0,
+    "toMap": 163,
+    "toScene": "xSpaceC4",
+    "x": 0,
+    "y": 336,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 166,
+    "exit": 0,
+    "toMap": 161,
+    "toScene": "xSpaceC2",
+    "x": 10,
+    "y": 999,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 200,
+    "exit": 0,
+    "toMap": 150,
+    "toScene": "xSpaceaaTown",
+    "x": 970,
+    "y": 582,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 200,
+    "exit": 1,
+    "toMap": 250,
+    "toScene": "vSpiritaTown",
+    "x": 1385,
+    "y": 342,
+    "portalId": 0,
+    "requirement": 1
+  },
+  {
+    "map": 200,
+    "exit": 2,
+    "toMap": 201,
+    "toScene": "wLavaA1",
+    "x": 329,
+    "y": 805,
+    "portalId": 1,
+    "requirement": 0
+  },
+  {
+    "map": 201,
+    "exit": 0,
+    "toMap": 200,
+    "toScene": "wLavaaTown",
+    "x": 859,
+    "y": 166,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 201,
+    "exit": 1,
+    "toMap": 202,
+    "toScene": "wLavaA2",
+    "x": 60,
+    "y": 480,
+    "portalId": 0,
+    "requirement": 15000
+  },
+  {
+    "map": 202,
+    "exit": 0,
+    "toMap": 201,
+    "toScene": "wLavaA1",
+    "x": 350,
+    "y": 215,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 202,
+    "exit": 1,
+    "toMap": 203,
+    "toScene": "wLavaA3",
+    "x": 675,
+    "y": 783,
+    "portalId": 0,
+    "requirement": 25000
+  },
+  {
+    "map": 203,
+    "exit": 0,
+    "toMap": 202,
+    "toScene": "wLavaA2",
+    "x": 168,
+    "y": 195,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 203,
+    "exit": 1,
+    "toMap": 204,
+    "toScene": "wLavaA4",
+    "x": 91,
+    "y": 617,
+    "portalId": 0,
+    "requirement": 40000
+  },
+  {
+    "map": 203,
+    "exit": 2,
+    "toMap": 216,
+    "toScene": "wLavaAhole",
+    "x": 800,
+    "y": 278,
+    "portalId": 1,
+    "requirement": null
+  },
+  {
+    "map": 204,
+    "exit": 0,
+    "toMap": 203,
+    "toScene": "wLavaA3",
+    "x": 891,
+    "y": 274,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 204,
+    "exit": 1,
+    "toMap": 205,
+    "toScene": "wLavaA5",
+    "x": 21,
+    "y": 334,
+    "portalId": 0,
+    "requirement": 50000
+  },
+  {
+    "map": 205,
+    "exit": 0,
+    "toMap": 204,
+    "toScene": "wLavaA4",
+    "x": 1296,
+    "y": 564,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 205,
+    "exit": 1,
+    "toMap": 206,
+    "toScene": "wLavaB1",
+    "x": 77,
+    "y": 631,
+    "portalId": 0,
+    "requirement": 75000
+  },
+  {
+    "map": 206,
+    "exit": 0,
+    "toMap": 205,
+    "toScene": "wLavaA5",
+    "x": 1186,
+    "y": 222,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 206,
+    "exit": 1,
+    "toMap": 207,
+    "toScene": "wLavaB2",
+    "x": 19,
+    "y": 226,
+    "portalId": 0,
+    "requirement": 100000
+  },
+  {
+    "map": 207,
+    "exit": 0,
+    "toMap": 206,
+    "toScene": "wLavaB1",
+    "x": 886,
+    "y": 567,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 207,
+    "exit": 1,
+    "toMap": 208,
+    "toScene": "wLavaB3",
+    "x": 31,
+    "y": 58,
+    "portalId": 0,
+    "requirement": 200000
+  },
+  {
+    "map": 208,
+    "exit": 0,
+    "toMap": 207,
+    "toScene": "wLavaB2",
+    "x": 1209,
+    "y": 142,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 208,
+    "exit": 1,
+    "toMap": 209,
+    "toScene": "wLavaB4",
+    "x": 75,
+    "y": 332,
+    "portalId": 0,
+    "requirement": 300000
+  },
+  {
+    "map": 209,
+    "exit": 0,
+    "toMap": 208,
+    "toScene": "wLavaB3",
+    "x": 853,
+    "y": 565,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 209,
+    "exit": 1,
+    "toMap": 210,
+    "toScene": "wLavaB5",
+    "x": 17,
+    "y": 521,
+    "portalId": 0,
+    "requirement": 450000
+  },
+  {
+    "map": 210,
+    "exit": 0,
+    "toMap": 209,
+    "toScene": "wLavaB4",
+    "x": 1330,
+    "y": 310,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 210,
+    "exit": 1,
+    "toMap": 211,
+    "toScene": "wLavaB6",
+    "x": 94,
+    "y": 250,
+    "portalId": 0,
+    "requirement": 600000
+  },
+  {
+    "map": 211,
+    "exit": 0,
+    "toMap": 210,
+    "toScene": "wLavaB5",
+    "x": 1211,
+    "y": 184,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 211,
+    "exit": 1,
+    "toMap": 212,
+    "toScene": "wLavaC1",
+    "x": 1157,
+    "y": 655,
+    "portalId": 0,
+    "requirement": 1000000
+  },
+  {
+    "map": 212,
+    "exit": 0,
+    "toMap": 211,
+    "toScene": "wLavaB6",
+    "x": 101,
+    "y": 67,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 212,
+    "exit": 1,
+    "toMap": 213,
+    "toScene": "wLavaC2",
+    "x": 1237,
+    "y": 351,
+    "portalId": 0,
+    "requirement": 3000000
+  },
+  {
+    "map": 213,
+    "exit": 0,
+    "toMap": 212,
+    "toScene": "wLavaC1",
+    "x": 506,
+    "y": 154,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 214,
+    "exit": 0,
+    "toMap": 211,
+    "toScene": "wLavaB6",
+    "x": 140,
+    "y": 586,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 215,
+    "exit": 0,
+    "toMap": 202,
+    "toScene": "wLavaA2",
+    "x": 550,
+    "y": 750,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 216,
+    "exit": 0,
+    "toMap": 203,
+    "toScene": "wLavaA3",
+    "x": 905,
+    "y": 297,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 250,
+    "exit": 0,
+    "toMap": 200,
+    "toScene": "wLavaaTown",
+    "x": 1095,
+    "y": 788,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 250,
+    "exit": 1,
+    "toMap": 300,
+    "toScene": "uAquaaTown",
+    "x": 2164,
+    "y": 818,
+    "portalId": 0,
+    "requirement": 1
+  },
+  {
+    "map": 250,
+    "exit": 2,
+    "toMap": 251,
+    "toScene": "vSpiritA1",
+    "x": 31,
+    "y": 813,
+    "portalId": 1,
+    "requirement": 0
+  },
+  {
+    "map": 251,
+    "exit": 0,
+    "toMap": 250,
+    "toScene": "vSpiritaTown",
+    "x": 1315,
+    "y": 430,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 251,
+    "exit": 1,
+    "toMap": 252,
+    "toScene": "vSpiritA2",
+    "x": 23,
+    "y": 400,
+    "portalId": 0,
+    "requirement": 30000
+  },
+  {
+    "map": 252,
+    "exit": 0,
+    "toMap": 251,
+    "toScene": "vSpiritA1",
+    "x": 1154,
+    "y": 260,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 252,
+    "exit": 1,
+    "toMap": 253,
+    "toScene": "vSpiritA3",
+    "x": 23,
+    "y": 750,
+    "portalId": 0,
+    "requirement": 50000
+  },
+  {
+    "map": 253,
+    "exit": 0,
+    "toMap": 252,
+    "toScene": "vSpiritA2",
+    "x": 1345,
+    "y": 461,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 253,
+    "exit": 1,
+    "toMap": 254,
+    "toScene": "vSpiritA4",
+    "x": 23,
+    "y": 458,
+    "portalId": 0,
+    "requirement": 100000
+  },
+  {
+    "map": 254,
+    "exit": 0,
+    "toMap": 253,
+    "toScene": "vSpiritA3",
+    "x": 1345,
+    "y": 548,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 254,
+    "exit": 1,
+    "toMap": 255,
+    "toScene": "vSpiritA5",
+    "x": 14,
+    "y": 576,
+    "portalId": 0,
+    "requirement": 250000
+  },
+  {
+    "map": 255,
+    "exit": 0,
+    "toMap": 254,
+    "toScene": "vSpiritA4",
+    "x": 1358,
+    "y": 470,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 255,
+    "exit": 1,
+    "toMap": 256,
+    "toScene": "vSpiritB1",
+    "x": 51,
+    "y": 204,
+    "portalId": 0,
+    "requirement": 400000
+  },
+  {
+    "map": 256,
+    "exit": 0,
+    "toMap": 255,
+    "toScene": "vSpiritA5",
+    "x": 834,
+    "y": 950,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 256,
+    "exit": 1,
+    "toMap": 257,
+    "toScene": "vSpiritB2",
+    "x": 869,
+    "y": 386,
+    "portalId": 0,
+    "requirement": 1100000
+  },
+  {
+    "map": 257,
+    "exit": 0,
+    "toMap": 256,
+    "toScene": "vSpiritB1",
+    "x": 38,
+    "y": 426,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 257,
+    "exit": 1,
+    "toMap": 258,
+    "toScene": "vSpiritB3",
+    "x": 1357,
+    "y": 426,
+    "portalId": 0,
+    "requirement": 3200000
+  },
+  {
+    "map": 258,
+    "exit": 0,
+    "toMap": 257,
+    "toScene": "vSpiritB2",
+    "x": 653,
+    "y": 490,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 258,
+    "exit": 1,
+    "toMap": 259,
+    "toScene": "vSpiritB4",
+    "x": 1126,
+    "y": 143,
+    "portalId": 0,
+    "requirement": 8000000
+  },
+  {
+    "map": 259,
+    "exit": 0,
+    "toMap": 258,
+    "toScene": "vSpiritB3",
+    "x": 688,
+    "y": 950,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 259,
+    "exit": 1,
+    "toMap": 260,
+    "toScene": "vSpiritC1",
+    "x": 30,
+    "y": 302,
+    "portalId": 0,
+    "requirement": 12000000
+  },
+  {
+    "map": 260,
+    "exit": 0,
+    "toMap": 259,
+    "toScene": "vSpiritB4",
+    "x": 1205,
+    "y": 456,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 260,
+    "exit": 1,
+    "toMap": 261,
+    "toScene": "vSpiritC2",
+    "x": 36,
+    "y": 500,
+    "portalId": 0,
+    "requirement": 25000000
+  },
+  {
+    "map": 261,
+    "exit": 0,
+    "toMap": 260,
+    "toScene": "vSpiritC1",
+    "x": 1166,
+    "y": 364,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 261,
+    "exit": 1,
+    "toMap": 262,
+    "toScene": "vSpiritD1",
+    "x": 35,
+    "y": 543,
+    "portalId": 0,
+    "requirement": 70000000
+  },
+  {
+    "map": 262,
+    "exit": 0,
+    "toMap": 261,
+    "toScene": "vSpiritC2",
+    "x": 894,
+    "y": 711,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 262,
+    "exit": 1,
+    "toMap": 263,
+    "toScene": "vSpiritD2",
+    "x": 311,
+    "y": 78,
+    "portalId": 0,
+    "requirement": 100000000
+  },
+  {
+    "map": 263,
+    "exit": 0,
+    "toMap": 262,
+    "toScene": "vSpiritD1",
+    "x": 24,
+    "y": 613,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 263,
+    "exit": 1,
+    "toMap": 264,
+    "toScene": "vSpiritD3",
+    "x": 1201,
+    "y": 402,
+    "portalId": 0,
+    "requirement": 150000000
+  },
+  {
+    "map": 264,
+    "exit": 0,
+    "toMap": 263,
+    "toScene": "vSpiritD2",
+    "x": 131,
+    "y": 1099,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 265,
+    "exit": 0,
+    "toMap": 252,
+    "toScene": "vSpiritA2",
+    "x": 433,
+    "y": 584,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 266,
+    "exit": 0,
+    "toMap": 264,
+    "toScene": "vSpiritD3",
+    "x": 6,
+    "y": 580,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 300,
+    "exit": 0,
+    "toMap": 250,
+    "toScene": "vSpiritaTown",
+    "x": 1248,
+    "y": 794,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 300,
+    "exit": 1,
+    "toMap": null,
+    "toScene": "NEXTWORLD",
+    "x": 1000,
+    "y": 0,
+    "portalId": 0,
+    "requirement": 1
+  },
+  {
+    "map": 300,
+    "exit": 2,
+    "toMap": 301,
+    "toScene": "uAquaA1",
+    "x": 2745,
+    "y": 808,
+    "portalId": 1,
+    "requirement": 0
+  },
+  {
+    "map": 301,
+    "exit": 0,
+    "toMap": 300,
+    "toScene": "uAquaaTown",
+    "x": 72,
+    "y": 280,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 301,
+    "exit": 1,
+    "toMap": 302,
+    "toScene": "uAquaA2",
+    "x": 100,
+    "y": 602,
+    "portalId": 0,
+    "requirement": 100000
+  },
+  {
+    "map": 302,
+    "exit": 0,
+    "toMap": 301,
+    "toScene": "uAquaA1",
+    "x": 1222,
+    "y": 369,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 302,
+    "exit": 1,
+    "toMap": 303,
+    "toScene": "uAquaA3",
+    "x": 1349,
+    "y": 1013,
+    "portalId": 0,
+    "requirement": 250000
+  },
+  {
+    "map": 303,
+    "exit": 0,
+    "toMap": 302,
+    "toScene": "uAquaA2",
+    "x": 415,
+    "y": 371,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 303,
+    "exit": 1,
+    "toMap": 307,
+    "toScene": "uAquaA7",
+    "x": 1743,
+    "y": 587,
+    "portalId": 0,
+    "requirement": 10000000
+  },
+  {
+    "map": 303,
+    "exit": 2,
+    "toMap": 304,
+    "toScene": "uAquaA4",
+    "x": 49,
+    "y": 581,
+    "portalId": 1,
+    "requirement": 1500000
+  },
+  {
+    "map": 304,
+    "exit": 0,
+    "toMap": 303,
+    "toScene": "uAquaA3",
+    "x": 831,
+    "y": 247,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 304,
+    "exit": 1,
+    "toMap": 305,
+    "toScene": "uAquaA5",
+    "x": 800,
+    "y": 772,
+    "portalId": 0,
+    "requirement": 5000000
+  },
+  {
+    "map": 305,
+    "exit": 0,
+    "toMap": 304,
+    "toScene": "uAquaA4",
+    "x": 1238,
+    "y": 309,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 305,
+    "exit": 1,
+    "toMap": 315,
+    "toScene": "uAquaB1",
+    "x": 1177,
+    "y": 1034,
+    "portalId": 0,
+    "requirement": 20000000
+  },
+  {
+    "map": 305,
+    "exit": 2,
+    "toMap": 306,
+    "toScene": "uAquaA6",
+    "x": 70,
+    "y": 39,
+    "portalId": 1,
+    "requirement": 1000000
+  },
+  {
+    "map": 306,
+    "exit": 0,
+    "toMap": 305,
+    "toScene": "uAquaA5",
+    "x": 897,
+    "y": 374,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 307,
+    "exit": 0,
+    "toMap": 303,
+    "toScene": "uAquaA3",
+    "x": 24,
+    "y": 482,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 307,
+    "exit": 1,
+    "toMap": 310,
+    "toScene": "uAquaA10",
+    "x": 1275,
+    "y": 388,
+    "portalId": 0,
+    "requirement": 250000000
+  },
+  {
+    "map": 307,
+    "exit": 2,
+    "toMap": 308,
+    "toScene": "uAquaA8",
+    "x": 187,
+    "y": 70,
+    "portalId": 1,
+    "requirement": 20000000
+  },
+  {
+    "map": 308,
+    "exit": 0,
+    "toMap": 307,
+    "toScene": "uAquaA7",
+    "x": 805,
+    "y": 735,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 308,
+    "exit": 1,
+    "toMap": 309,
+    "toScene": "uAquaA9",
+    "x": 271,
+    "y": 207,
+    "portalId": 0,
+    "requirement": 60000000
+  },
+  {
+    "map": 309,
+    "exit": 0,
+    "toMap": 308,
+    "toScene": "uAquaA8",
+    "x": 790,
+    "y": 1027,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 310,
+    "exit": 0,
+    "toMap": 307,
+    "toScene": "uAquaA7",
+    "x": 1065,
+    "y": 502,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 310,
+    "exit": 1,
+    "toMap": 311,
+    "toScene": "uAquaA11",
+    "x": 29,
+    "y": 397,
+    "portalId": 0,
+    "requirement": 500000000
+  },
+  {
+    "map": 310,
+    "exit": 2,
+    "toMap": 310,
+    "toScene": "uAquaA10",
+    "x": 1970,
+    "y": 460,
+    "portalId": 1,
+    "requirement": 75000000
+  },
+  {
+    "map": 311,
+    "exit": 0,
+    "toMap": 310,
+    "toScene": "uAquaA10",
+    "x": 1347,
+    "y": 605,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 311,
+    "exit": 1,
+    "toMap": 312,
+    "toScene": "uAquaA12",
+    "x": 714,
+    "y": 322,
+    "portalId": 0,
+    "requirement": 1000000000
+  },
+  {
+    "map": 312,
+    "exit": 0,
+    "toMap": 311,
+    "toScene": "uAquaA11",
+    "x": 806,
+    "y": 740,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 315,
+    "exit": 0,
+    "toMap": 305,
+    "toScene": "uAquaA5",
+    "x": 96,
+    "y": 245,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 315,
+    "exit": 1,
+    "toMap": 316,
+    "toScene": "uAquaB2",
+    "x": 1149,
+    "y": 1252,
+    "portalId": 0,
+    "requirement": 2000000
+  },
+  {
+    "map": 316,
+    "exit": 0,
+    "toMap": 315,
+    "toScene": "uAquaB1",
+    "x": 33,
+    "y": 573,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 316,
+    "exit": 1,
+    "toMap": 317,
+    "toScene": "uAquaB3",
+    "x": 1818,
+    "y": 310,
+    "portalId": 0,
+    "requirement": 6000000
+  },
+  {
+    "map": 317,
+    "exit": 0,
+    "toMap": 316,
+    "toScene": "uAquaB2",
+    "x": 39,
+    "y": 413,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 317,
+    "exit": 1,
+    "toMap": 325,
+    "toScene": "uAquaB11",
+    "x": 518,
+    "y": 787,
+    "portalId": 0,
+    "requirement": 1000000000
+  },
+  {
+    "map": 317,
+    "exit": 2,
+    "toMap": 318,
+    "toScene": "uAquaB4",
+    "x": 1233,
+    "y": 430,
+    "portalId": 1,
+    "requirement": 40000000
+  },
+  {
+    "map": 318,
+    "exit": 0,
+    "toMap": 317,
+    "toScene": "uAquaB3",
+    "x": 25,
+    "y": 692,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 318,
+    "exit": 1,
+    "toMap": 319,
+    "toScene": "uAquaB5",
+    "x": 1526,
+    "y": 535,
+    "portalId": 0,
+    "requirement": 60000000
+  },
+  {
+    "map": 319,
+    "exit": 0,
+    "toMap": 318,
+    "toScene": "uAquaB4",
+    "x": 10,
+    "y": 685,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 319,
+    "exit": 1,
+    "toMap": 320,
+    "toScene": "uAquaB6",
+    "x": 1466,
+    "y": 136,
+    "portalId": 0,
+    "requirement": 125000000
+  },
+  {
+    "map": 320,
+    "exit": 0,
+    "toMap": 319,
+    "toScene": "uAquaB5",
+    "x": 77,
+    "y": 540,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 320,
+    "exit": 1,
+    "toMap": 321,
+    "toScene": "uAquaB7",
+    "x": 1425,
+    "y": 657,
+    "portalId": 0,
+    "requirement": 250000000
+  },
+  {
+    "map": 321,
+    "exit": 0,
+    "toMap": 320,
+    "toScene": "uAquaB6",
+    "x": 146,
+    "y": 302,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 321,
+    "exit": 1,
+    "toMap": 322,
+    "toScene": "uAquaB8",
+    "x": 58,
+    "y": 1022,
+    "portalId": 0,
+    "requirement": 350000000
+  },
+  {
+    "map": 322,
+    "exit": 0,
+    "toMap": 321,
+    "toScene": "uAquaB7",
+    "x": 1290,
+    "y": 124,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 322,
+    "exit": 1,
+    "toMap": 323,
+    "toScene": "uAquaB9",
+    "x": 92,
+    "y": 812,
+    "portalId": 0,
+    "requirement": 500000000
+  },
+  {
+    "map": 323,
+    "exit": 0,
+    "toMap": 322,
+    "toScene": "uAquaB8",
+    "x": 1305,
+    "y": 224,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 323,
+    "exit": 1,
+    "toMap": 323,
+    "toScene": "uAquaB9",
+    "x": 514,
+    "y": 588,
+    "portalId": 0,
+    "requirement": 750000000
+  },
+  {
+    "map": 325,
+    "exit": 0,
+    "toMap": 317,
+    "toScene": "uAquaB3",
+    "x": 991,
+    "y": 99,
+    "portalId": null,
+    "requirement": null
+  },
+  {
+    "map": 325,
+    "exit": 1,
+    "toMap": 326,
+    "toScene": "uAquaB12",
+    "x": 1395,
+    "y": 723,
+    "portalId": 0,
+    "requirement": 2000000000
+  },
+  {
+    "map": 326,
+    "exit": 0,
+    "toMap": 325,
+    "toScene": "uAquaB11",
+    "x": 42,
+    "y": 256,
+    "portalId": null,
+    "requirement": null
+  }
+]

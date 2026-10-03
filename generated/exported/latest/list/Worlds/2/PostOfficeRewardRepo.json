@@ -1,0 +1,794 @@
+[
+  {
+    "box": "Simple Shippin",
+    "position": 1,
+    "item": "StoneA1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.1362847222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 2,
+    "item": "StoneW1",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.1362847222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 3,
+    "item": "StoneT1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.1362847222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 4,
+    "item": "FoodG1",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.1362847222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 5,
+    "item": "Peanut",
+    "quantity": 50,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.1362847222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 6,
+    "item": "EquipmentStatues1",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.1362847222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 7,
+    "item": "ExpBalloon1",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05295138888888888
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 8,
+    "item": "EquipmentStatues4",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05295138888888888
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 9,
+    "item": "Key1",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05295138888888888
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 10,
+    "item": "Key2",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 0,
+    "chance": 0.01128472222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 11,
+    "item": "StoneHelm1",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 0,
+    "chance": 0.01128472222222222
+  },
+  {
+    "box": "Simple Shippin",
+    "position": 12,
+    "item": "PremiumGem",
+    "quantity": 1,
+    "thrownBack": 3,
+    "leastShipments": 0,
+    "chance": 0.0008680555555555555
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 1,
+    "item": "StoneA1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11804444444444455
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 2,
+    "item": "StoneW1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11804444444444442
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 3,
+    "item": "FoodG4",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11804444444444442
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 4,
+    "item": "FoodPotGr2",
+    "quantity": 100,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11804444444444442
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 5,
+    "item": "ExpBalloon1",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11804444444444442
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 6,
+    "item": "EquipmentStatues4",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11804444444444442
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 7,
+    "item": "StoneA2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05137777777777776
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 8,
+    "item": "StoneT2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05137777777777776
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 9,
+    "item": "EquipmentStatues6",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05137777777777776
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 10,
+    "item": "Key1",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05137777777777776
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 11,
+    "item": "StoneHelm1",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.05137777777777776
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 12,
+    "item": "FoodPotYe1",
+    "quantity": 100,
+    "thrownBack": 2,
+    "leastShipments": 0,
+    "chance": 0.011377777777777771
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 13,
+    "item": "Key2",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 0,
+    "chance": 0.011377777777777771
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 14,
+    "item": "StoneW2",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 0,
+    "chance": 0.011377777777777771
+  },
+  {
+    "box": "Plan-it Express",
+    "position": 15,
+    "item": "PremiumGem",
+    "quantity": 1,
+    "thrownBack": 3,
+    "leastShipments": 0,
+    "chance": 0.0007111111111111107
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 1,
+    "item": "StoneA1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525201
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 2,
+    "item": "StoneW1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525196
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 3,
+    "item": "FoodG2",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525196
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 4,
+    "item": "FoodPotYe2",
+    "quantity": 100,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525196
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 5,
+    "item": "OilBarrel3",
+    "quantity": 20,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525196
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 6,
+    "item": "ExpBalloon1",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525196
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 7,
+    "item": "StoneA2",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525196
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 8,
+    "item": "StoneT2",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.11203665139525196
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 9,
+    "item": "StoneW2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.04060807996668054
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 10,
+    "item": "Key2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 0,
+    "chance": 0.04060807996668054
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 11,
+    "item": "StoneA2",
+    "quantity": 2,
+    "thrownBack": 2,
+    "leastShipments": 0,
+    "chance": 0.00999583506872136
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 12,
+    "item": "StoneT2",
+    "quantity": 2,
+    "thrownBack": 2,
+    "leastShipments": 0,
+    "chance": 0.00999583506872136
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 13,
+    "item": "StoneW3",
+    "quantity": 1,
+    "thrownBack": 3,
+    "leastShipments": 0,
+    "chance": 0.001249479383590171
+  },
+  {
+    "box": "Dudes Next Door",
+    "position": 14,
+    "item": "PremiumGem",
+    "quantity": 2,
+    "thrownBack": 3,
+    "leastShipments": 10,
+    "chance": 0.001249479383590171
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 1,
+    "item": "StoneA2",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.09772392571928007
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 2,
+    "item": "StoneW2",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.09772392571928021
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 3,
+    "item": "FoodG5",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 10,
+    "chance": 0.09772392571928021
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 4,
+    "item": "FoodPotGr3",
+    "quantity": 100,
+    "thrownBack": 0,
+    "leastShipments": 30,
+    "chance": 0.09772392571928021
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 5,
+    "item": "OilBarrel3",
+    "quantity": 30,
+    "thrownBack": 0,
+    "leastShipments": 50,
+    "chance": 0.09772392571928021
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 6,
+    "item": "ExpBalloon1",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 70,
+    "chance": 0.09772392571928021
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 7,
+    "item": "EquipmentStatues13",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 90,
+    "chance": 0.09772392571928021
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 8,
+    "item": "EquipmentStatues14",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 110,
+    "chance": 0.09772392571928021
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 9,
+    "item": "StoneA2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 130,
+    "chance": 0.038900396307515496
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 10,
+    "item": "StoneT2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 150,
+    "chance": 0.038900396307515496
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 11,
+    "item": "EquipmentStatues15",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 170,
+    "chance": 0.038900396307515496
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 12,
+    "item": "Key1",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 190,
+    "chance": 0.038900396307515496
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 13,
+    "item": "StoneHelm1",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 210,
+    "chance": 0.038900396307515496
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 14,
+    "item": "FoodPotYe2",
+    "quantity": 100,
+    "thrownBack": 2,
+    "leastShipments": 230,
+    "chance": 0.007758527795404747
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 15,
+    "item": "Key2",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 250,
+    "chance": 0.007758527795404747
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 16,
+    "item": "StoneW3",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 270,
+    "chance": 0.007758527795404747
+  },
+  {
+    "box": "Down Undelivery",
+    "position": 17,
+    "item": "PremiumGem",
+    "quantity": 1,
+    "thrownBack": 3,
+    "leastShipments": 290,
+    "chance": 0.0004310293219669301
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 1,
+    "item": "StoneA1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.08764352301767278
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 2,
+    "item": "StoneW1",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.08764352301767278
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 3,
+    "item": "FoodG6",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 10,
+    "chance": 0.08764352301767278
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 4,
+    "item": "FoodPotGr3",
+    "quantity": 100,
+    "thrownBack": 0,
+    "leastShipments": 30,
+    "chance": 0.08764352301767278
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 5,
+    "item": "OilBarrel3",
+    "quantity": 50,
+    "thrownBack": 0,
+    "leastShipments": 50,
+    "chance": 0.08764352301767278
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 6,
+    "item": "ExpBalloon1",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 70,
+    "chance": 0.08764352301767278
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 7,
+    "item": "EquipmentStatues18",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 90,
+    "chance": 0.08764352301767278
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 8,
+    "item": "OilBarrel3",
+    "quantity": 100,
+    "thrownBack": 1,
+    "leastShipments": 110,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 9,
+    "item": "DesertA3b",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 130,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 10,
+    "item": "TreeInterior1b",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 150,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 11,
+    "item": "Sewers1b",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 170,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 12,
+    "item": "StoneA3",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 190,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 13,
+    "item": "StoneT3",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 210,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 14,
+    "item": "EquipmentStatues19",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 230,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 15,
+    "item": "Key2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 250,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 16,
+    "item": "StoneHelm1",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 270,
+    "chance": 0.04002447539862516
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 17,
+    "item": "FoodPotYe2",
+    "quantity": 100,
+    "thrownBack": 2,
+    "leastShipments": 290,
+    "chance": 0.008278443652593294
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 18,
+    "item": "Key3",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 310,
+    "chance": 0.008278443652593294
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 19,
+    "item": "StoneW3",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 330,
+    "chance": 0.008278443652593294
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 20,
+    "item": "StoneHelm6",
+    "quantity": 1,
+    "thrownBack": 3,
+    "leastShipments": 350,
+    "chance": 0.0007198646654428978
+  },
+  {
+    "box": "Alpine Suppliers",
+    "position": 21,
+    "item": "PremiumGem",
+    "quantity": 1,
+    "thrownBack": 3,
+    "leastShipments": 370,
+    "chance": 0.0007198646654428978
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 1,
+    "item": "StoneA4",
+    "quantity": 3,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.17878372199359854
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 2,
+    "item": "StoneW4",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.17878372199359854
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 3,
+    "item": "StoneT4",
+    "quantity": 2,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.17878372199359854
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 4,
+    "item": "FoodG7",
+    "quantity": 1,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.17878372199359854
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 5,
+    "item": "Ladle",
+    "quantity": 3,
+    "thrownBack": 0,
+    "leastShipments": 0,
+    "chance": 0.17878372199359854
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 6,
+    "item": "ExpBalloon2",
+    "quantity": 1,
+    "thrownBack": 1,
+    "leastShipments": 10,
+    "chance": 0.06767261088248742
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 7,
+    "item": "TixCol",
+    "quantity": 1,
+    "thrownBack": 3,
+    "leastShipments": 30,
+    "chance": 0.0018289894833104703
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 8,
+    "item": "StoneA3b",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 50,
+    "chance": 0.018289894833104704
+  },
+  {
+    "box": "Cosmic Carrier",
+    "position": 9,
+    "item": "StoneW3b",
+    "quantity": 1,
+    "thrownBack": 2,
+    "leastShipments": 70,
+    "chance": 0.018289894833104704
+  }
+]

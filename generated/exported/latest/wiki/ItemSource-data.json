@@ -3,8 +3,8 @@
   "by": "IdleonWikiBot",
   "from": "1.22",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
-  "items": 2001,
-  "sources": 5846
+  "items": 2000,
+  "sources": 5844
  },
  "sources": [
   {
@@ -25104,7 +25104,7 @@
    "kind": "SkullShop",
    "quantity": 3,
    "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
+   "origin": "KillroySkullShopRepo"
   },
   {
    "item": "Ladle",
@@ -26140,7 +26140,7 @@
    "kind": "SkullShop",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
+   "origin": "KillroySkullShopRepo"
   },
   {
    "item": "Lustre",
@@ -34503,7 +34503,7 @@
    "kind": "SkullShop",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
+   "origin": "KillroySkullShopRepo"
   },
   {
    "item": "Pearl4",
@@ -34541,7 +34541,7 @@
    "kind": "SkullShop",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
+   "origin": "KillroySkullShopRepo"
   },
   {
    "item": "Pearl5",
@@ -34740,7 +34740,7 @@
    "kind": "SkullShop",
    "quantity": 2,
    "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
+   "origin": "KillroySkullShopRepo"
   },
   {
    "item": "PetEgg",
@@ -62418,14 +62418,6 @@
    "origin": "AnvilRecipeRepo"
   },
   {
-   "item": "Timecandy#",
-   "ordering": 1,
-   "kind": "SkullShop",
-   "quantity": 1,
-   "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
-  },
-  {
    "item": "Timecandy1",
    "ordering": 1,
    "kind": "Drop",
@@ -62563,35 +62555,11 @@
    "kind": "SkullShop",
    "quantity": 1,
    "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
+   "origin": "KillroySkullShopRepo"
   },
   {
    "item": "Timecandy1",
    "ordering": 13,
-   "kind": "SkullShop",
-   "quantity": 6,
-   "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
-  },
-  {
-   "item": "Timecandy1",
-   "ordering": 14,
-   "kind": "SkullShop",
-   "quantity": 2,
-   "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
-  },
-  {
-   "item": "Timecandy1",
-   "ordering": 15,
-   "kind": "SkullShop",
-   "quantity": 3,
-   "namedBy": "Kind",
-   "origin": "SkullShopItemRepo"
-  },
-  {
-   "item": "Timecandy1",
-   "ordering": 16,
    "kind": "Quest",
    "reference": "Scripticus",
    "name": "Can't somebody else do it?",
@@ -62601,7 +62569,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 17,
+   "ordering": 14,
    "kind": "Quest",
    "reference": "Desert Davey",
    "name": "U Cool?",
@@ -62611,7 +62579,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 18,
+   "ordering": 15,
    "kind": "Quest",
    "reference": "Mutton",
    "name": "Clout Chasin'",
@@ -62621,7 +62589,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 19,
+   "ordering": 16,
    "kind": "Quest",
    "reference": "Fishpaste97",
    "name": "'Accidental' Exploit",
@@ -62631,7 +62599,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 20,
+   "ordering": 17,
    "kind": "Quest",
    "reference": "Snake Jar",
    "name": "A Noob, served Medium Rare!",
@@ -62641,7 +62609,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 21,
+   "ordering": 18,
    "kind": "Quest",
    "reference": "Cowbo Jones",
    "name": "No Country for One Character",
@@ -62651,7 +62619,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 22,
+   "ordering": 19,
    "kind": "Quest",
    "reference": "Centurion",
    "name": "Which one of yous is the Mafia?",
@@ -62661,7 +62629,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 23,
+   "ordering": 20,
    "kind": "Quest",
    "reference": "Loveulyte",
    "name": "Heart Hogger",
@@ -62671,7 +62639,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 24,
+   "ordering": 21,
    "kind": "Quest",
    "reference": "Iceland Irwin",
    "name": "Crikey, it's cold out!",
@@ -62681,7 +62649,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 25,
+   "ordering": 22,
    "kind": "Quest",
    "reference": "Hoggindaz",
    "name": "Trapping with the Lord",
@@ -62691,7 +62659,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 26,
+   "ordering": 23,
    "kind": "Quest",
    "reference": "Hoggindaz",
    "name": "Monke Tower Time!",
@@ -62701,7 +62669,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 27,
+   "ordering": 24,
    "kind": "Quest",
    "reference": "Shuvelle",
    "name": "Mayoral Luck",
@@ -62711,7 +62679,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 28,
+   "ordering": 25,
    "kind": "Quest",
    "reference": "Lonely Hunter",
    "name": "Leaf Him Alone!",
@@ -62721,7 +62689,7 @@
   },
   {
    "item": "Timecandy1",
-   "ordering": 29,
+   "ordering": 26,
    "kind": "Quest",
    "reference": "Lonely Hunter",
    "name": "Skeleton? Skelegone!",
@@ -62861,6 +62829,14 @@
   {
    "item": "Timecandy2",
    "ordering": 12,
+   "kind": "SkullShop",
+   "quantity": 1,
+   "namedBy": "Kind",
+   "origin": "KillroySkullShopRepo"
+  },
+  {
+   "item": "Timecandy2",
+   "ordering": 13,
    "kind": "Quest",
    "reference": "Stiltzcho",
    "name": "Time Crime Episode 1",
@@ -62870,7 +62846,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 13,
+   "ordering": 14,
    "kind": "Quest",
    "reference": "Speccius",
    "name": "More like 'Sleepius' lmao",
@@ -62880,7 +62856,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 14,
+   "ordering": 15,
    "kind": "Quest",
    "reference": "Postboy Pablob",
    "name": "Signed, Sealed and Lost in the Post",
@@ -62890,7 +62866,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 15,
+   "ordering": 16,
    "kind": "Quest",
    "reference": "Centurion",
    "name": "High Scorer",
@@ -62900,7 +62876,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 16,
+   "ordering": 17,
    "kind": "Quest",
    "reference": "Centurion",
    "name": "Colosseum Champ!",
@@ -62910,7 +62886,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 17,
+   "ordering": 18,
    "kind": "Quest",
    "reference": "Giftmas Blobulyte",
    "name": "Boo, Headshot!",
@@ -62920,7 +62896,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 18,
+   "ordering": 19,
    "kind": "Quest",
    "reference": "Telescope",
    "name": "I'm Seeing Stars!",
@@ -62930,7 +62906,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 19,
+   "ordering": 20,
    "kind": "Quest",
    "reference": "Loveulyte",
    "name": "Heartbreaker",
@@ -62940,7 +62916,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 20,
+   "ordering": 21,
    "kind": "Quest",
    "reference": "Hoggindaz",
    "name": "Voter Recognition",
@@ -62950,7 +62926,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 21,
+   "ordering": 22,
    "kind": "Quest",
    "reference": "Bill Brr",
    "name": "The Spores are a Bore",
@@ -62960,7 +62936,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 22,
+   "ordering": 23,
    "kind": "Quest",
    "reference": "Crystalswine",
    "name": "Melting the Snakes",
@@ -62970,7 +62946,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 23,
+   "ordering": 24,
    "kind": "Quest",
    "reference": "Shuvelle",
    "name": "Diggy Hole!",
@@ -62980,7 +62956,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 24,
+   "ordering": 25,
    "kind": "Bundle",
    "reference": "bun_f",
    "quantity": 20,
@@ -62989,7 +62965,7 @@
   },
   {
    "item": "Timecandy2",
-   "ordering": 25,
+   "ordering": 26,
    "kind": "Bundle",
    "reference": "bun_d",
    "quantity": 5,
@@ -63106,6 +63082,14 @@
   {
    "item": "Timecandy3",
    "ordering": 10,
+   "kind": "SkullShop",
+   "quantity": 1,
+   "namedBy": "Kind",
+   "origin": "KillroySkullShopRepo"
+  },
+  {
+   "item": "Timecandy3",
+   "ordering": 11,
    "kind": "Quest",
    "reference": "Stiltzcho",
    "name": "Time Crime Episode 2",
@@ -63115,7 +63099,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 11,
+   "ordering": 12,
    "kind": "Quest",
    "reference": "Papua Piggea",
    "name": "Crystal Crime Stopper",
@@ -63125,7 +63109,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 12,
+   "ordering": 13,
    "kind": "Quest",
    "reference": "Desert Davey",
    "name": "U Cool?",
@@ -63135,7 +63119,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 13,
+   "ordering": 14,
    "kind": "Quest",
    "reference": "Centurion",
    "name": "Colosseum Champ!",
@@ -63145,7 +63129,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 14,
+   "ordering": 15,
    "kind": "Quest",
    "reference": "Telescope",
    "name": "I'm Seeing Stars!",
@@ -63155,7 +63139,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 15,
+   "ordering": 16,
    "kind": "Quest",
    "reference": "Iceland Irwin",
    "name": "Crikey, it's cold out!",
@@ -63165,7 +63149,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 16,
+   "ordering": 17,
    "kind": "Quest",
    "reference": "Hoggindaz",
    "name": "Voter Appeasement",
@@ -63175,7 +63159,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 17,
+   "ordering": 18,
    "kind": "Quest",
    "reference": "Bill Brr",
    "name": "Have a Candy",
@@ -63185,7 +63169,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 18,
+   "ordering": 19,
    "kind": "Quest",
    "reference": "Crystalswine",
    "name": "Sunrunning to Chizoar",
@@ -63195,7 +63179,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 19,
+   "ordering": 20,
    "kind": "Quest",
    "reference": "Yondergreen",
    "name": "Stance on Big Tech",
@@ -63205,7 +63189,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 20,
+   "ordering": 21,
    "kind": "Quest",
    "reference": "Yondergreen",
    "name": "No Snapping Contract",
@@ -63215,7 +63199,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 21,
+   "ordering": 22,
    "kind": "Quest",
    "reference": "Shuvelle",
    "name": "Mayoral Sack Size",
@@ -63225,7 +63209,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 22,
+   "ordering": 23,
    "kind": "Quest",
    "reference": "Shuvelle",
    "name": "Diggy Diggy Hole!",
@@ -63235,7 +63219,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 23,
+   "ordering": 24,
    "kind": "Quest",
    "reference": "Shuvelle",
    "name": "Dig Diggily Diggy Dig Dig Hole!",
@@ -63245,7 +63229,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 24,
+   "ordering": 25,
    "kind": "Quest",
    "reference": "Lord of the Hunt",
    "name": "Frogecoin to the MOON!",
@@ -63255,7 +63239,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 25,
+   "ordering": 26,
    "kind": "Quest",
    "reference": "Lord of the Hunt",
    "name": "Yet another Cartoon Reference",
@@ -63265,7 +63249,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 26,
+   "ordering": 27,
    "kind": "Quest",
    "reference": "Lord of the Hunt",
    "name": "Small Stingers, Big Owie",
@@ -63275,7 +63259,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 27,
+   "ordering": 28,
    "kind": "Quest",
    "reference": "Snouts",
    "name": "Mana Plox",
@@ -63285,7 +63269,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 28,
+   "ordering": 29,
    "kind": "Bundle",
    "reference": "bun_d",
    "quantity": 2,
@@ -63294,7 +63278,7 @@
   },
   {
    "item": "Timecandy3",
-   "ordering": 29,
+   "ordering": 30,
    "kind": "Bundle",
    "reference": "bun_a",
    "quantity": 7,
