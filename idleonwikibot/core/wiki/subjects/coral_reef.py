@@ -24,7 +24,13 @@ import re
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage, curve, fitted_curve
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    curve,
+    fitted_curve,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
