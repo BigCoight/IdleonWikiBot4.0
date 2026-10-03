@@ -16,6 +16,87 @@ STYLES = "src = 'Template:GameTable/styles.css'"
 SANDBOX_STYLES = "src = 'User:BigCoight/sandbox/Card Review/styles.css'"
 
 CHANGES = [
+    # A row that leads with a name reads as a card (W26 decision 8): name,
+    # small fields, text, costs at the foot. A table of levels or steps (a
+    # row opening with a number) stays a table, as does one whose raw rows
+    # are data rather than group headings.
+    (
+        """-- The form: the article's `style=` over the subject's `form` over the rule.
+-- The rule keeps a table where cards would not help: entries side by side,
+-- columns without headings, one column, or three short columns or fewer; a
+-- text column makes upgrade cards; names and numbers make number cards.
+local function formOf(frame, spec, role)""",
+        """-- Words that make a row's first cell a step, not a name (Level 3, Tier 2).
+local STEPS = { 'level', 'lv', 'lvl', 'tier', 'wave', 'rank', 'stage', 'floor', 'day', 'week', 'round' }
+
+-- The words a cell shows, a template read as the text it draws: its text=,
+-- or its last argument ({{ItemDisplay|Copper Ore}}, {{Numdisplay|1}}).
+local function shownText(cell)
+    local s = tostring(cell or ''):gsub('{{([^{}]*)}}', function(inner)
+        return inner:match('|%s*text%s*=%s*([^|]*)') or inner:match('|%s*([^|=]*)%s*$') or ''
+    end)
+    return plain(s)
+end
+
+-- Whether a table's rows lead with a name: the first headed column that is
+-- not a picture names the row, and its cells are short words, never a
+-- number, a quantity or a step.
+local function leadsWithName(spec, role, title)
+    local first
+    for _, column in ipairs(spec.columns) do
+        if column.head and role[column.id] ~= 'image' then first = column.id break end
+    end
+    if not first or first ~= title then return false end
+    local seen = 0
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then
+            local s = shownText(row.cells[title])
+            if s ~= '' then
+                if not mw.ustring.find(s, '^%a') or mw.ustring.len(s) > 40 then return false end
+                local word = mw.ustring.lower(mw.ustring.match(s, '^(%a+)') or '')
+                for _, step in ipairs(STEPS) do
+                    if word == step and mw.ustring.find(s, '^%a+%.?%s*%d') then return false end
+                end
+                seen = seen + 1
+                if seen == 12 then break end
+            end
+        end
+    end
+    return seen > 0
+end
+
+-- Whether a raw row is data (cells of its own) rather than a group heading.
+local function rawData(spec)
+    for _, row in ipairs(spec.rows) do
+        if row.raw and (row.raw:find('||', 1, true) or select(2, row.raw:gsub('\\n[|!]', '')) > 1) then
+            return true
+        end
+    end
+    return false
+end
+
+-- The form: the article's `style=` over the subject's `form` over the rule.
+-- The rule keeps a table where cards would not help: entries side by side,
+-- columns without headings, one column, rows that are levels or steps, or
+-- two columns; a text column, or a row that leads with a name and has two
+-- fields or more, makes upgrade cards; numbers otherwise make number cards.
+local function formOf(frame, spec, role, title)""",
+    ),
+    (
+        """    if unnamed > 1 or columns <= 1 then return 'table' end
+    if long then return 'upgrade' end
+    if columns <= 3 then return 'table' end
+    return 'numbers'""",
+        """    if unnamed > 1 or columns <= 1 then return 'table' end
+    if long then return 'upgrade' end
+    if columns >= 3 and title and leadsWithName(spec, role, title) and not rawData(spec) then return 'upgrade' end
+    if columns <= 3 then return 'table' end
+    return 'numbers'""",
+    ),
+    (
+        """    local form = formOf(frame, spec, role)""",
+        """    local form = formOf(frame, spec, role, title)""",
+    ),
     # Which fields are big: a cost or a material, drawn at the card's foot.
     (
         """local function headText(head)

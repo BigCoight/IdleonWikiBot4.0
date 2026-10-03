@@ -70,6 +70,10 @@ CHANGES = {
             """        columns = { { id = 'picture', head = 'Image' }, { id = 'name', head = "style='width: 20%;' |Name" },""",
             """        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 20%;' |Name" },""",
         ),
+        (
+            """        columns = { { id = 'picture', head = 'Image' }, { id = 'name', head = "style='width: 17%;' | Name" },""",
+            """        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 17%;' | Name" },""",
+        ),
     ],
     # A price in a resource is a quantity too (the maintainer, 2026-10-03).
     "Breeding": [

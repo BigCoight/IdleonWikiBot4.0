@@ -70,3 +70,16 @@ agreed and no longer listed for review, the odd ones included (a nested
 table, a card without a name, a list). The sheet keeps the two tables
 flagged on the checklist (Events box, Breeding territories), the number
 cards, the boards and the plain tables: 141 of 230.
+
+**8. A row that leads with a name is a card (the maintainer, 2026-10-03).**
+"If a card looks like it can be chip, text, resource let it be that." A
+table without a text column becomes upgrade cards when its first headed
+column (not a picture) names the row and it has two fields more: the
+naming cells start with a letter, run to 40 characters at most, and are
+not a step (Level 3, Tier 2, Wave 5), a template read as the text it shows.
+A table of levels or steps, two columns, entries side by side, raw data
+rows, or a module's own `form` stays as it was. On the sheet 36 tables
+became cards (23 number tables, 13 plain tables), no overflow at 375 px or
+1440 px; this supersedes W19 decision 3's number table on a desktop for
+those tables. The sheet keeps 105: the two flagged tables, 8 number
+tables, 4 boards and 91 tables.
