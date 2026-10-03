@@ -26,6 +26,10 @@ updates every table that draws the row.
 |-
 | <code>note</code> || The Notes cell, on a table that has one.
 |}
+
+=== A template in a note ===
+A template inside a note keeps its own pipes: <code><nowiki>{{TableNote|paletteTips|1|tip=Some text{{Tooltip|More text|*}}}}</nowiki></code>.
+The notes reader keeps a nested template whole. Written with <code><nowiki>{{!}}</nowiki></code> for its pipes, the template is not expanded and shows as text.
 </noinclude><includeonly>
 |-
 | {{{1|}}} || {{{2|}}} || {{{note|}}}</includeonly>
