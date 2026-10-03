@@ -63,3 +63,10 @@ a level, a word) stay as chips under the name. A column's `chip = 'big'` or
 marked: Alchemy shop, Alchemy vials, Breeding upgrades, Caverns cove and
 fountain to the foot; Atom Collider, Beanstalk, Breeding genetics, Button,
 Caverns amplifiers at the top.
+
+**7. The agreed card is off the review sheet (the maintainer, 2026-10-03).**
+Upgrade and recipe cards made of text, small chips and foot fields are
+agreed and no longer listed for review, the odd ones included (a nested
+table, a card without a name, a list). The sheet keeps the two tables
+flagged on the checklist (Events box, Breeding territories), the number
+cards, the boards and the plain tables: 141 of 230.
