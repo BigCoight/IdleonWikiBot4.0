@@ -161,6 +161,10 @@ FLAG_RULES = rules_fact(
     "flag_rules", "WorkbenchStuff", ("FlagReq",),
     "a Construction board slot's flag requirement by its slot",
 )
+STACK_CAP = rules_fact(
+    "stack_cap", "MaxCapacity", ("HardCappy",),
+    "the most any stack holds, the cap every item capacity is taken under",
+)
 RIFT_RULES = rules_fact(
     "rift_rules", "RiftStuff", ("Mob", "mobHP", "Task", "riftBonus"),
     "a Rift level's monster, health and task, and the level each Rift bonus opens at",
@@ -328,6 +332,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     FLAG_RULES,
     WORSHIP_MOB_RULES,
     RIFT_RULES,
+    STACK_CAP,
     COIN_DROP,
     BREEDING_RULES,
     EGG_RULES,

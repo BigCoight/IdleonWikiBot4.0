@@ -1,0 +1,28 @@
+"""How many lore levels one read of a stack of pages gives, by stack size."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count
+
+
+class PageReadLevels(Model):
+    """One count of levels a read can give, and the stacks that give it.
+
+    ``Spelunk("PageReadingLVgains", stack)`` is ``floor((1 + log2(stack / 100) +
+    3 * getLOG(stack / 100) + random) * (1 + ChapterBonus / 100))``: a stack gives
+    the curve's whole part or one more, the draw deciding. ``can_from`` is the
+    fewest pages whose read can give ``levels``; ``always_from`` the fewest whose
+    read always gives at least that many, None past the stack cap. Both with no
+    chapter bonus to the levels.
+    """
+
+    levels: Count
+    can_from: Count
+    always_from: Count | None = None
+
+    class Meta:
+        match_on = "levels"
+
+    def render(self) -> str:
+        return f"{self.levels} levels: from {self.can_from} pages, always from {self.always_from}"

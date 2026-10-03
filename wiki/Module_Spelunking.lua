@@ -13,6 +13,7 @@
 -- p.tunnels how many tunnels the game has named.
 -- p.upgrades how many upgrades the shop sells.
 -- p.chapters   the Lore Journal's chapters and each bonus's chance per read
+-- p.pageReads  the lore levels one read gives, by the pages in the stack
 -- p.auto       the Auto button's speeds, from data.auto
 -- p.autoElixirs when Auto uses each elixir
 -- p.autoValue  one number of the Auto rule, for a sentence
@@ -366,10 +367,11 @@ end
 -- multiplier -- "}x Total Spelunking POW". The curve is form/x1/x2 from the
 -- game's own row.
 --
--- An `add` curve is a flat amount per level, written as every generated table
--- writes one, '''{N per level}'''. Anything else takes both arguments and what the
--- second means depends on the first, so both are shown with the function that
--- reads them.
+-- The curve as every generated table writes one, inside the per-level braces:
+-- `add` is '''{N per level}''', `decay` is '''{x1 × level ÷ (x2 + level)}''' (it
+-- approaches x1, half of it at level x2), and `decayMulti` is that plus 1, a
+-- multiplier '''{1 + x1 × level ÷ (x2 + level)}'''. A curve of any other form
+-- is shown with its function's name and both arguments.
 --
 -- The mark is never simply dropped: "x Total Spelunking POW" is a finished
 -- sentence missing its number, which reads as if there were none.
@@ -379,12 +381,16 @@ local function curved(row)
     if form == '' then
         return (text:gsub('[{}]', '?'))
     end
+    local x1, x2 = tostring(row.x1 or ''), tostring(row.x2 or '')
     local written
     if form == 'add' then
-        written = "'''{" .. tostring(row.x1 or '') .. " per level}'''"
+        written = "'''{" .. x1 .. " per level}'''"
+    elseif form == 'decay' then
+        written = "'''{" .. x1 .. ' × level ÷ (' .. x2 .. " + level)}'''"
+    elseif form == 'decayMulti' then
+        written = "'''{1 + " .. x1 .. ' × level ÷ (' .. x2 .. " + level)}'''"
     else
-        written = "'''(" .. tostring(row.x1 or '') .. '/' .. tostring(row.x2 or '')
-            .. ' ' .. form .. ")'''"
+        written = "'''(" .. x1 .. '/' .. x2 .. ' ' .. form .. ")'''"
     end
     return (text:gsub('[{}]', function() return written end))
 end
@@ -448,6 +454,34 @@ function p.chapters(frame)
     end
     out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The lore levels one read gives, by the pages in the stack: for each count,
+-- the fewest pages that can give it and the fewest that always give at least
+-- it. A read gives the curve's whole part or one more, the game's draw deciding,
+-- so each count can come from a smaller stack than the one that guarantees it.
+function p.pageReads(frame)
+    local reads = data.pageReads
+    if not reads then return '' end
+    local rows = {}
+    for _, one in ipairs(reads.rows) do
+        rows[#rows + 1] = { key = one.levels, cells = {
+            levels = string.format('%d', one.levels),
+            can = pages(one.canFrom),
+            always = one.alwaysFrom and pages(one.alwaysFrom) or '&mdash;',
+        } }
+    end
+    local out = T.draw(frame, { class = 'wikitable mw-collapsible', style = 'text-align:center;',
+        caption = frame.args.caption or 'Levels per Read', rows = rows, columns = {
+            { id = 'levels', head = 'Levels gained' }, { id = 'can', head = 'Fewest pages that can give it' },
+            { id = 'always', head = 'Fewest pages that always give it' } } })
+    if reads.boostedBy then
+        -- The bonus's own sentence, from its first word: "{% extra Chapter LVs from Pages".
+        local named = mw.text.trim((reads.boostedBy:gsub('^[%+{}%%%s]+', '')))
+        out = out .. '\n' .. frame:preprocess("''Without the chapter bonus '''" .. named ..
+            "''', which multiplies the levels a read gives.''")
+    end
+    return out
 end
 
 -- The Auto button: one row per speed, from data.auto.

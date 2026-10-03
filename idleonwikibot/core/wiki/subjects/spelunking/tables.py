@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
@@ -10,6 +11,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     scaling,
     whole,
 )
+from idleonwikibot.repos.code_facts import code_fact
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_amber_repo import (
     SpelunkingAmberRepo,
@@ -21,6 +23,9 @@ from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
     SpelunkingElixirRepo,
 )
 from idleonwikibot.repos.world7.spelunking.spelunking_haul_repo import SpelunkingHaulRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_page_read_repo import (
+    SpelunkingPageReadRepo,
+)
 
 
 def spelunking_elixir_rows(source: Source) -> list[dict[str, Any]]:
@@ -86,6 +91,35 @@ def _quoted(name: str) -> str:
     """
     inside = name.split("'")[1] if "'" in name else name
     return " ".join(inside.lower().split())
+
+
+#: The chapter bonus the levels' rule multiplies by: ``Spelunk("ChapterBonus", chapter, bonus)``.
+CHAPTER_BONUS = re.compile(r'_customBlock_Spelunk\("ChapterBonus",(\d+),(\d+)\)')
+
+
+def spelunking_page_read_rows(source: Source) -> dict[str, Any] | None:
+    """The fewest pages a read needs for each count of lore levels, and what raises the count.
+
+    ``rows`` holds, per count, the fewest pages that can give it and the fewest
+    that always give at least it (`SpelunkingPageReadRepo`), with no chapter
+    bonus to the levels; ``boostedBy`` names the chapter bonus the rule
+    multiplies by, read from the rule itself.
+    """
+    rows = [
+        {"levels": one.levels, "canFrom": one.can_from, "alwaysFrom": one.always_from}
+        for one in source.repo(SpelunkingPageReadRepo).as_list
+    ]
+    if not rows:
+        return None
+    read = code_fact(source.repo(SpelunkingPageReadRepo), "lore_page_read")
+    found = CHAPTER_BONUS.search(str((read or {}).get("levels_gained", {}).get("expression", "")))
+    boosted = None
+    if found:
+        chapters = source.repo(SpelunkingChapterRepo).as_list
+        chapter, bonus = int(found.group(1)), int(found.group(2))
+        if chapter < len(chapters) and bonus < len(chapters[chapter].bonuses):
+            boosted = str(chapters[chapter].bonuses[bonus].name).replace("_", " ")
+    return {"rows": rows, "boostedBy": boosted}
 
 
 def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
