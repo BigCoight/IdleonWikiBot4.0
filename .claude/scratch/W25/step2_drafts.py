@@ -67,10 +67,13 @@ def family_bonus(live: str) -> str:
 def guild_bonus(live: str) -> str:
     text = swap(live, '<div class="bonusDiv guildBonusDiv" data-x1="{{{X1}}}" data-x2="{{{X2}}}" data-basec="{{{baseC}}}" '
                 'data-incc="{{{incC}}}" data-func="{{{form}}}" data-max="{{{mlvl}}}">', '<div class="bonusDiv gtc-container">')
-    text = swap(text, "|{|<span class='result1'></span>}}",
-                "|{|{{GameCalculator|class=result1|type=plain|format=game|formula={{lc:{{{form}}}}}(lvl, {{{X1}}}, {{{X2}}})|default=0}}}}")
-    text = swap(text, "|]|<span class='result2'></span>}}",
-                "|]|{{GameCalculator|class=result2|type=plain|formula=10 + lvl|default=0}}}}")
+    # ] is replaced before {: an expanded field ends in its category link, whose ]]
+    # a later replacement of ] would break.
+    text = swap(text, "{{#vardefine:t1|{{#replace:{{{bonus}}}|{|<span class='result1'></span>}}}}",
+                "{{#vardefine:t1|{{#replace:{{{bonus}}}|]|{{GameCalculator|class=result2|type=plain|formula=10 + lvl|default=0}}}}}}")
+    text = swap(text, "{{#vardefine:t2|{{#replace:{{#var:t1}}|]|<span class='result2'></span>}}}}",
+                "{{#vardefine:t2|{{#replace:{{#var:t1}}|{|{{GameCalculator|class=result1|type=plain|format=game"
+                "|formula={{lc:{{{form}}}}}(lvl, {{{X1}}}, {{{X2}}})|default=0}}}}}}")
     text = swap(text, '[[File:{{{name}}}.png|50px]] <span class="valInput"></span>',
                 "[[File:{{{name}}}.png|50px]] ({{GameCalculator|id=lvl|placeholder=Level|size=6|min=0|max={{{mlvl}}}}})")
     return swap(text, 'Level up cost: <span class="cost"></span> Cost to get to level: <span class="tcost"></span>',

@@ -84,6 +84,20 @@ FUNCS = """\t// idleon.wiki: the game's formula kinds, (level, x1, x2), as Media
 \t\treduce: function ( l, x1, x2 ) { return x1 - x2 * l; },
 \t\t// "X% cheaper": 100 x (1 - 1 / (1 + x1 x level / 100)).
 \t\tcheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); },
+\t\t// The rest of lavaFunc's kinds, so any kind an editor writes has its function:
+\t\t// the *lower kinds are the gain from one more level.
+\t\tspecial1: function ( l, x1, x2 ) { return 100 - ( l * x1 ) / ( l + x2 ); },
+\t\taddlower: function ( l, x1, x2 ) { return x1 + x2 * ( l + 1 ); },
+\t\tdecaylower: function ( l, x1, x2 ) { return x1 * ( l + 1 ) / ( l + 1 + x2 ) - x1 * l / ( l + x2 ); },
+\t\tdecaymultilower: function ( l, x1, x2 ) { return x1 * ( l + 1 ) / ( l + 1 + x2 ) - x1 * l / ( l + x2 ); },
+\t\tbigbaselower: function ( l, x1, x2 ) { return x2; },
+\t\tintervaladdlower: function ( l, x1, x2 ) {
+\t\t\treturn Math.max( Math.floor( ( l + 1 ) / x2 ), 0 ) - Math.max( Math.floor( l / x2 ), 0 );
+\t\t},
+\t\treducelower: function ( l, x1, x2 ) { return x1 - x2 * ( l + 1 ); },
+\t\tptsspentonguildbonus: function ( l, x1, x2 ) {
+\t\t\treturn ( ( x1 + x2 ) / x2 + 0.5 * ( l - 1 ) ) / ( x1 / x2 ) * l * x1 - x2 * l;
+\t\t},
 \t\t// The percent of its most a decay or decayMulti bonus reaches at a level, and
 \t\t// the level that reaches a percent (999999 for 100 or more), as Common.js's
 \t\t// stamp and bubble calculators had them; addDecay's pair likewise.

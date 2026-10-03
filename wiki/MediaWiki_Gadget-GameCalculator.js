@@ -56,6 +56,20 @@
 		reduce: function ( l, x1, x2 ) { return x1 - x2 * l; },
 		// "X% cheaper": 100 x (1 - 1 / (1 + x1 x level / 100)).
 		cheaper: function ( l, x1 ) { return 100 * ( 1 - 1 / ( 1 + x1 * l / 100 ) ); },
+		// The rest of lavaFunc's kinds, so any kind an editor writes has its function:
+		// the *lower kinds are the gain from one more level.
+		special1: function ( l, x1, x2 ) { return 100 - ( l * x1 ) / ( l + x2 ); },
+		addlower: function ( l, x1, x2 ) { return x1 + x2 * ( l + 1 ); },
+		decaylower: function ( l, x1, x2 ) { return x1 * ( l + 1 ) / ( l + 1 + x2 ) - x1 * l / ( l + x2 ); },
+		decaymultilower: function ( l, x1, x2 ) { return x1 * ( l + 1 ) / ( l + 1 + x2 ) - x1 * l / ( l + x2 ); },
+		bigbaselower: function ( l, x1, x2 ) { return x2; },
+		intervaladdlower: function ( l, x1, x2 ) {
+			return Math.max( Math.floor( ( l + 1 ) / x2 ), 0 ) - Math.max( Math.floor( l / x2 ), 0 );
+		},
+		reducelower: function ( l, x1, x2 ) { return x1 - x2 * ( l + 1 ); },
+		ptsspentonguildbonus: function ( l, x1, x2 ) {
+			return ( ( x1 + x2 ) / x2 + 0.5 * ( l - 1 ) ) / ( x1 / x2 ) * l * x1 - x2 * l;
+		},
 		// The percent of its most a decay or decayMulti bonus reaches at a level, and
 		// the level that reaches a percent (999999 for 100 or more), as Common.js's
 		// stamp and bubble calculators had them; addDecay's pair likewise.
