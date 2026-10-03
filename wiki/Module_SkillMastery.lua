@@ -16,6 +16,7 @@
 --         caption=   replaces the table's caption
 --         collapsed= anything non-empty starts the table collapsed
 
+local T = require('Module:GameTable')
 local data = mw.loadJsonData('Module:SkillMastery/data.json')
 local Numbers = require('Module:NumberFormater')
 local Notes = require('Module:Notes')
@@ -90,10 +91,11 @@ local function bonus_text(list, key, game_text)
     return text
 end
 
-local function open(frame, caption, collapsed)
+-- A table's class: folding, and folded when the article asks.
+local function folding(collapsed)
     local class = 'mw-collapsible wikitable'
     if collapsed and collapsed ~= '' then class = class .. ' mw-collapsed' end
-    return { "{| class='" .. class .. "'", '|+ ' .. caption }
+    return class
 end
 
 local find_skill, kept_lines
@@ -168,13 +170,12 @@ function find_skill(name)
 end
 
 local function level_table(frame, list, lines, caption, collapsed, drawn)
-    local out = open(frame, caption, collapsed)
-    out[#out + 1] = '!Total Level Req!!Bonus'
+    local rows = {}
     for _, line in ipairs(lines) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. amount(line.level) .. '||' .. drawn(line)
+        rows[#rows + 1] = { key = line.level, cells = { level = amount(line.level), bonus = drawn(line) } }
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = list, class = folding(collapsed), caption = caption, rows = rows, columns = {
+        { id = 'level', head = 'Total Level Req' }, { id = 'bonus', head = 'Bonus' } } }) }
     problems_after(out, { list })
     return table.concat(out, '\n')
 end
@@ -209,8 +210,7 @@ end
 -- It writes the multiplier in one account bonus as `#` (1.10# DMG MULTI); the
 -- table draws `x`.
 local function sneak_table(frame, caption, collapsed)
-    local out = open(frame, caption, collapsed)
-    out[#out + 1] = '!Rank!!Sneaking Skill Bonus!!Account Bonus'
+    local rows = {}
     for _, rank in ipairs(data.sneak) do
         local left, right = rank.text:match('^(.-)%s*{%s*(.*)$')
         if not left then left, right = rank.text, '' end
@@ -219,10 +219,12 @@ local function sneak_table(frame, caption, collapsed)
         if note and note.skill and note.skill ~= '' then left = note.skill end
         if note and note.display and note.display ~= '' then right = note.display end
         if note and note.note and note.note ~= '' then right = right .. ' ' .. note.note end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. (ROMAN[rank.rank] or tostring(rank.rank)) .. '||' .. left .. '||' .. right
+        rows[#rows + 1] = { key = rank.rank, cells = { rank = ROMAN[rank.rank] or tostring(rank.rank),
+            skill = left, account = right } }
     end
-    out[#out + 1] = '|}'
+    local out = { T.draw(frame, { name = 'Sneak', title = 'rank', class = folding(collapsed), caption = caption,
+        rows = rows, columns = { { id = 'rank', head = 'Rank' }, { id = 'skill', head = 'Sneaking Skill Bonus' },
+            { id = 'account', head = 'Account Bonus' } } }) }
     problems_after(out, { 'Sneak' })
     return table.concat(out, '\n')
 end
@@ -250,9 +252,10 @@ end
 -- Every skill three to a row, the skills the editors keep after the game's,
 -- and Construct Mastery beneath.
 local function overview(frame, caption, collapsed)
-    local cells = {}
+    local rows = {}
     for _, skill in ipairs(data.skills) do
-        cells[#cells + 1] = { icon(skill.name), bullets(skill.name, skill.lines) }
+        -- A list opens its own line in its cell, or it is not read as a list.
+        rows[#rows + 1] = { key = skill.name, cells = { skill = icon(skill.name), bonus = '\n' .. bullets(skill.name, skill.lines) } }
     end
     local extra = {}
     for list, _ in pairs(notes().by) do
@@ -263,21 +266,16 @@ local function overview(frame, caption, collapsed)
     table.sort(extra)
     for _, list in ipairs(extra) do
         local name = list:gsub('^%l', string.upper)
-        cells[#cells + 1] = { icon(name), bullets(list, kept_lines(list), true) .. '\n\n' .. kept_label(name) }
+        rows[#rows + 1] = { key = list, cells = { skill = icon(name),
+            bonus = '\n' .. bullets(list, kept_lines(list), true) .. '\n\n' .. kept_label(name) } }
     end
-    local out = open(frame, caption, collapsed)
-    out[#out + 1] = "!Skill!!Bonus For Account's Skill Lv!!Skill!!Bonus For Account's Skill Lv!!Skill!!Bonus For Account's Skill Lv"
-    for at, cell in ipairs(cells) do
-        if (at - 1) % 3 == 0 then out[#out + 1] = '|-' end
-        out[#out + 1] = '|' .. cell[1]
-        out[#out + 1] = '|\n' .. cell[2]
-    end
-    out[#out + 1] = '|-'
-    out[#out + 1] = "!colspan='6'|Construct Mastery"
-    out[#out + 1] = '|-'
-    out[#out + 1] = '|[[File:Rift Bonus 8.png|link=The Rift#Rift Bonuses|38px]]'
-    out[#out + 1] = "|colspan='5'|\n" .. bullets('Construct', data.construct)
-    out[#out + 1] = '|}'
+    rows[#rows + 1] = { raw = "!colspan='6'|Construct Mastery" }
+    rows[#rows + 1] = { raw = "|[[File:Rift Bonus 8.png|link=The Rift#Rift Bonuses|38px]]\n|colspan='5'|\n" ..
+        bullets('Construct', data.construct) }
+    -- Three skills to a row, each its picture and its list: a table.
+    local out = { T.draw(frame, { name = 'all', form = 'table', perRow = 3, class = folding(collapsed),
+        caption = caption, rows = rows, columns = { { id = 'skill', head = 'Skill' },
+            { id = 'bonus', head = "Bonus For Account's Skill Lv" } } }) }
     local lists = { 'Construct' }
     for _, skill in ipairs(data.skills) do lists[#lists + 1] = skill.name end
     for _, list in ipairs(extra) do lists[#lists + 1] = list end
