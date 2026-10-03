@@ -35,6 +35,7 @@ from collections.abc import Callable, Sequence
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     alchemy,
+    anvil,
     arcade,
     area,
     atom_collider,
@@ -166,6 +167,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     big_fish.big_fish_data,
     obols.obols_data,
     portal_requirements.portal_requirements_data,
+    anvil.anvil_data,
     beanstalk.beanstalk_data,
     islands.islands_data,
     gallery.gallery_data,

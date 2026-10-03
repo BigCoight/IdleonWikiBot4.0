@@ -16,6 +16,7 @@ from tree_sitter import Tree
 from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.anvil_recipe_unlocks import ANVIL_RECIPE_UNLOCKS
 from idleonwikibot.core.extract.arcade_ball import ARCADE_BALL
 from idleonwikibot.core.extract.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
@@ -197,6 +198,7 @@ FACTS: tuple[Fact, ...] = (
     SEASHELL_PICTURES,
     TINY_COG_BONUS,
     BEANSTALK_BONUS,
+    ANVIL_RECIPE_UNLOCKS,
     RIFT_SCREEN,
     JEWEL_RULES,
     LAB_BOARD,

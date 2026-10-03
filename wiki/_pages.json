@@ -632,6 +632,10 @@
   "title": "Module:PortalRequirements"
  },
  {
+  "file": "Module_Anvil.lua",
+  "title": "Module:Anvil"
+ },
+ {
   "file": "Module_Beanstalk.lua",
   "title": "Module:Beanstalk"
  },

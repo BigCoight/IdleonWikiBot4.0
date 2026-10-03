@@ -294,6 +294,7 @@ sends nothing.
 | Data page | Cargo tables it fills |
 |---|---|
 | `Module:Alchemy/data.json` | none: drawn from the JSON |
+| `Module:Anvil/data.json` | none: drawn from the JSON |
 | `Module:Arcade/data.json` | `ArcadeShop` |
 | `Module:Area/data.json` | none: drawn from the JSON |
 | `Module:AtomCollider/data.json` | none: drawn from the JSON |
