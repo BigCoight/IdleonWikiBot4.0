@@ -16,7 +16,8 @@
 --               Template:MainDrops stored, for the pages that still read them.
 --               With table=, a shared table's own rows, for its page; with id=,
 --               the monster of that id (a boss difficulty with no article of
---               its own), and rolls= says how many times a kill rolls the list
+--               its own), and rolls= says how many times a kill rolls the list;
+--               name= is the name its caption gives
 -- p.sources     a shared table's sources: each monster that rolls it, and each
 --               shared table that rolls it with that table's monsters
 -- p.appendRows  Template:DropTable/append: a shared table's rows at a rate,
@@ -518,7 +519,7 @@ function p.drops(frame)
         end
         return '<strong class="error">No monster in the EnemyData table has the article "' .. title .. '".</strong>'
     end
-    local name = one.Page or one.Name
+    local name = given(args.name) or one.Page or one.Name
     local rolled = tonumber(args.rolls)
     local caption = 'Droptable for ' .. name
     if rolled and rolled > 1 then caption = caption .. ' (rolled ' .. rolled .. ' times per kill)' end
