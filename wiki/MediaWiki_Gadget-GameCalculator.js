@@ -67,8 +67,20 @@
 			if ( p >= 100 ) {
 				return 999999;
 			}
-			var target = x1 * p / 100;
-			return Math.round( target * x2 / ( x1 - target ) );
+			// In Common.js's order, so a level on a .5 boundary rounds as it did there.
+			var target = x1 * ( p / 100 );
+			return target >= x1 ? 999999 : Math.round( ( target * x2 ) / ( x1 - target ) );
+		},
+		decaymultilevel: function ( p, x1, x2 ) {
+			if ( p <= 0 ) {
+				return 0;
+			}
+			if ( p >= 100 ) {
+				return 999999;
+			}
+			var most = 1 + x1;
+			var bonus = ( 1 + ( most - 1 ) * ( p / 100 ) ) - 1;
+			return bonus >= x1 ? 999999 : Math.round( ( bonus * x2 ) / ( x1 - bonus ) );
 		},
 		adddecaypct: function ( l, x1 ) {
 			return l <= 0 ? 0 : Math.min( 100, gameFuncs.adddecay( l, x1 ) / ( x1 * 100000 ) * 100 );
@@ -80,7 +92,7 @@
 			if ( p >= 100 ) {
 				return 999999;
 			}
-			var target = x1 * 100000 * p / 100;
+			var target = ( x1 * 100000 ) * ( p / 100 );
 			if ( target <= x1 * 50000 ) {
 				return Math.round( target / x1 );
 			}
@@ -1046,13 +1058,16 @@
 				value = number( 'base', 0 ) + ' + adddecay(' + level + ', ' + per + ')';
 				break;
 			case 'decay':
-				value = 'decay(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+				value = number( 'base', 0 ) + ' + decay(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+				break;
+			case 'power':
+				value = 'pow(' + per + ', ' + level + ')';
 				break;
 			case 'cheaper':
 				value = 'cheaper(' + level + ', ' + per + ')';
 				break;
 			case 'decayMulti':
-				return 'decaymulti(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+				return number( 'base', 0 ) + ' + decaymulti(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
 			case 'double':
 				value = per + ' * ' + level + ' * pow(2, floor(' + level + ' / ' + number( 'every', 1 ) + '))';
 				break;

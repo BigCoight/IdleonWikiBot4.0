@@ -12,7 +12,7 @@ const c = new Function(top + pct + coinsSrc + '; return {calcBubbleMatCost, lava
 let n = 0, bad = 0;
 const rnd = (a, b) => Math.floor(a + Math.random() * (b - a));
 const same = (name, x, y, args) => { n++; const ok = (Number.isNaN(x) && Number.isNaN(y)) || x === y || Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y)); if (!ok) { bad++; if (bad < 15) console.log(name, args, 'gadget', x, 'common', y); } };
-for (let t = 0; t < 3000; t++) {
+for (let t = 0; t < 30000; t++) {
   const l = rnd(0, 2000), x1 = rnd(1, 600), x2 = rnd(1, 300);
   for (const k of ['add', 'decay', 'decayMulti', 'intervalAdd', 'bigBase', 'reduce']) same(k, g[k.toLowerCase()](l, x1, x2), c.lavaFunc(k, l, x1, x2), [l, x1, x2]);
   const big = rnd(0, 200000); same('addDECAY', g.adddecay(big, x1), c.lavaFunc('addDECAY', big, x1, 0), [big, x1]);
@@ -21,7 +21,7 @@ for (let t = 0; t < 3000; t++) {
   same('decaypct multi', g.decaypct(l, x1, x2), c.calculatePercentFromValue(c.lavaFunc('decayMulti', l, x1, x2), 'decayMulti', x1, x2), [l, x1, x2]);
   const p = Math.round(Math.random() * 10000) / 100;
   same('decaylevel', g.decaylevel(p, x1, x2), c.calculateValueFromPercent(p, 'decay', x1, x2), [p, x1, x2]);
-  same('decaylevel multi', g.decaylevel(p, x1, x2), c.calculateValueFromPercent(p, 'decayMulti', x1, x2), [p, x1, x2]);
+  same('decaymultilevel', g.decaymultilevel(p, x1, x2), c.calculateValueFromPercent(p, 'decayMulti', x1, x2), [p, x1, x2]);
   same('adddecaypct', g.adddecaypct(big, x1), c.calculatePercentFromValue(c.lavaFunc('addDECAY', big, x1, 0), 'addDECAY', x1, 0), [big, x1]);
   same('adddecaylevel', g.adddecaylevel(p, x1), c.calculateValueFromPercent(p, 'addDECAY', x1, 0), [p, x1]);
   const amount = rnd(1, 500), stack = rnd(0, 100000);

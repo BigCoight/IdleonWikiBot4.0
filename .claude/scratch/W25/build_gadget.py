@@ -95,8 +95,20 @@ FUNCS = """\t// idleon.wiki: the game's formula kinds, (level, x1, x2), as Media
 \t\t\tif ( p >= 100 ) {
 \t\t\t\treturn 999999;
 \t\t\t}
-\t\t\tvar target = x1 * p / 100;
-\t\t\treturn Math.round( target * x2 / ( x1 - target ) );
+\t\t\t// In Common.js's order, so a level on a .5 boundary rounds as it did there.
+\t\t\tvar target = x1 * ( p / 100 );
+\t\t\treturn target >= x1 ? 999999 : Math.round( ( target * x2 ) / ( x1 - target ) );
+\t\t},
+\t\tdecaymultilevel: function ( p, x1, x2 ) {
+\t\t\tif ( p <= 0 ) {
+\t\t\t\treturn 0;
+\t\t\t}
+\t\t\tif ( p >= 100 ) {
+\t\t\t\treturn 999999;
+\t\t\t}
+\t\t\tvar most = 1 + x1;
+\t\t\tvar bonus = ( 1 + ( most - 1 ) * ( p / 100 ) ) - 1;
+\t\t\treturn bonus >= x1 ? 999999 : Math.round( ( bonus * x2 ) / ( x1 - bonus ) );
 \t\t},
 \t\tadddecaypct: function ( l, x1 ) {
 \t\t\treturn l <= 0 ? 0 : Math.min( 100, gameFuncs.adddecay( l, x1 ) / ( x1 * 100000 ) * 100 );
@@ -108,7 +120,7 @@ FUNCS = """\t// idleon.wiki: the game's formula kinds, (level, x1, x2), as Media
 \t\t\tif ( p >= 100 ) {
 \t\t\t\treturn 999999;
 \t\t\t}
-\t\t\tvar target = x1 * 100000 * p / 100;
+\t\t\tvar target = ( x1 * 100000 ) * ( p / 100 );
 \t\t\tif ( target <= x1 * 50000 ) {
 \t\t\t\treturn Math.round( target / x1 );
 \t\t\t}
@@ -409,13 +421,16 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t\t\t\tvalue = number( 'base', 0 ) + ' + adddecay(' + level + ', ' + per + ')';
 \t\t\t\tbreak;
 \t\t\tcase 'decay':
-\t\t\t\tvalue = 'decay(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+\t\t\t\tvalue = number( 'base', 0 ) + ' + decay(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+\t\t\t\tbreak;
+\t\t\tcase 'power':
+\t\t\t\tvalue = 'pow(' + per + ', ' + level + ')';
 \t\t\t\tbreak;
 \t\t\tcase 'cheaper':
 \t\t\t\tvalue = 'cheaper(' + level + ', ' + per + ')';
 \t\t\t\tbreak;
 \t\t\tcase 'decayMulti':
-\t\t\t\treturn 'decaymulti(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
+\t\t\t\treturn number( 'base', 0 ) + ' + decaymulti(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 0 ) + ')';
 \t\t\tcase 'double':
 \t\t\t\tvalue = per + ' * ' + level + ' * pow(2, floor(' + level + ' / ' + number( 'every', 1 ) + '))';
 \t\t\t\tbreak;

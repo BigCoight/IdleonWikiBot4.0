@@ -199,3 +199,18 @@ Built 2026-10-03: the gadget's functions `decaypct`, `decaylevel`,
 `bubblecost`, `atomcost`, `stampgold`, `stampmaterial`, `prayercost`,
 `statuecost`, `guildtotal` and `crop` equal `Common.js` revision 91245's own
 code on 75,000 random inputs (`.claude/scratch/W25/functions.test.js`).
+
+**22. Step 1's templates give `Common.js`'s results (measured 2026-10-03).**
+Each draft rendered on its live article through TemplateSandbox, placed beside
+the live `Common.js` block, and fed the same inputs in the browser pane: Tomahawk
+Stamp (decay) 12 inputs and Sword Stamp (add) 11, every bonus, coin, percent,
+level and material figure equal; Health Statue 11 inputs equal; Golden Meat Pie
+10 of 11 equal; Post Office/calculator 576 figures (24 shipments, 8 levels, 3
+bonuses) equal to the old raw figure written through the game's ladder.
+Changed on purpose: the material line's sentence appears once (`Common.js`
+writes it twice below the offset); a food target no stack up to 10,000 reaches
+shows stack 0 with bonus 0 (`Common.js` kept the previous stack's bonus beside a
+0); a shipment's bonus is written through the ladder (`Common.js` wrote the raw
+float); a stamp bonus drops `toFixed`'s trailing zeros (12, not 12.000). The
+gadget's functions equal `Common.js` on 507,000 random inputs, the inverse ones
+computed in its own order so a .5 level rounds as it did.
