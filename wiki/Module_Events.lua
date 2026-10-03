@@ -176,7 +176,7 @@ function p.prizes(frame)
         }
     end
     return T.draw(frame, {
-        caption = frame.args.caption or one.minigame.name or 'Prizes',
+        caption = (frame.args.caption or '') ~= '' and frame.args.caption or one.minigame.name or 'Prizes',
         columns = { { id = 'prize', head = 'Prize' }, { id = 'chance', head = 'Chance' } },
         rows = rows,
     })
@@ -200,7 +200,7 @@ function p.shop(frame)
         } }
     end
     return T.draw(frame, {
-        caption = frame.args.caption or 'Shop',
+        caption = (frame.args.caption or '') ~= '' and frame.args.caption or 'Shop',
         columns = { { id = 'name', head = 'Upgrade' },
             { id = 'price', head = '{{Icons|Event Point|18}} Price' },
             { id = 'description', head = 'Description' } },

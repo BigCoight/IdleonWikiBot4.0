@@ -296,18 +296,20 @@ local function leadsWithName(spec, role, title)
         if column.head and role[column.id] ~= 'image' then first = column.id break end
     end
     if not first or first ~= title then return false end
+    -- Every row is read for a blank name (a row continuing the one above: a
+    -- grouped table); the first 12 for the name's form.
     local seen = 0
     for _, row in ipairs(spec.rows) do
         if not row.raw then
             local s = shownText(row.cells[title])
-            if s ~= '' then
+            if s == '' then return false end
+            if seen < 12 then
                 if not mw.ustring.find(s, '^%a') or mw.ustring.len(s) > 40 then return false end
                 local word = mw.ustring.lower(mw.ustring.match(s, '^(%a+)') or '')
                 for _, step in ipairs(STEPS) do
                     if word == step and mw.ustring.find(s, '^%a+%.?%s*%d') then return false end
                 end
                 seen = seen + 1
-                if seen == 12 then break end
             end
         end
     end

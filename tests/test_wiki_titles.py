@@ -41,12 +41,16 @@ DATA_PAGE = "data.json"
 #: wiki's own is Module:Documentation/styles.css.
 STYLES_PAGE = "styles.css"
 
+#: Module:GameTable's default table titles, a module's JSON page beside its
+#: data.json and named the same way (the maintainer, 2026-10-03, W26).
+TITLES_PAGE = "titles.json"
+
 
 def _capitalised(title: str) -> bool:
     tail = title.split(":", 1)[1] if ":" in title else title
     words = [one for one in tail.replace("/", " ").split() if one]
     return all(
-        one[0].isupper() or one[0].isdigit() or one in (DATA_PAGE, STYLES_PAGE)
+        one[0].isupper() or one[0].isdigit() or one in (DATA_PAGE, STYLES_PAGE, TITLES_PAGE)
         for one in words
     )
 
