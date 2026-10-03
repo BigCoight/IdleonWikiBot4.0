@@ -908,6 +908,18 @@
   "title": "Template:NPCInfobox/Box"
  },
  {
+  "file": "Template_NodeInfobox.wiki",
+  "title": "Template:NodeInfobox"
+ },
+ {
+  "file": "Template_FeatureInfobox.wiki",
+  "title": "Template:FeatureInfobox"
+ },
+ {
+  "file": "Template_DungeonBanner.wiki",
+  "title": "Template:DungeonBanner"
+ },
+ {
   "file": "Template_NPCNote.wiki",
   "title": "Template:NPCNote"
  },
