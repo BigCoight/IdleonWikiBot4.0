@@ -34,6 +34,9 @@ from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 from idleonwikibot.repos.weeklyboss.weekly_trophies_repo import WeeklyTrophiesRepo
 
 
+#: The text the game gives a shop entry it has none for.
+FILLER = "filler"
+
 def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
@@ -85,7 +88,8 @@ def weekly_battles_data(source: Source, version: str) -> DataPage:
         "shop": [
             {"section": one.section.value, "name": said(one.name), "cost": one.cost,
              "internal": str(one.internal_name),
-             "text": said(one.description),
+             # A skin's text is the game's ``filler``: no text.
+             "text": None if said(one.description).lower() == FILLER else said(one.description),
              "item": source.item_name(str(one.internal_name)) if one.grants_named_item else None}
             for one in source.repo(WeeklyBossShopRepo).as_list
         ],

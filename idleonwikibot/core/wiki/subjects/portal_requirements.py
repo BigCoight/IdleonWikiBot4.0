@@ -29,6 +29,7 @@ from collections import defaultdict
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.area import PLACEHOLDERS
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
@@ -56,11 +57,13 @@ def _areas(source: Source) -> list[dict[str, Any]]:
         exits[leaving.map].append(leaving)
     gated_into = {(way.map, way.to_map) for group in exits.values() for way in group if way.requirement is not None}
 
-    areas = {int(one.id) for one in maps if str(one.enemy) not in NONE and monsters.get(str(one.enemy)) is not None}
+    # A map the game names a placeholder (``fillername``) is not one a player reaches.
+    areas = {int(one.id) for one in maps if str(one.enemy) not in NONE and monsters.get(str(one.enemy)) is not None
+             and str(one.name) not in PLACEHOLDERS}
     out = []
     for one in maps:
         target = monsters.get(str(one.enemy))
-        if str(one.enemy) in NONE or target is None:
+        if int(one.id) not in areas or target is None:
             continue
         kind = str(target.afk_type)
         if kind == "FISHING":

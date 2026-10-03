@@ -28,6 +28,8 @@ from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
 
 #: The name the game gives its placeholder signs, with a number after it.
 PLACEHOLDER = "Fillerz"
+#: The name the game gives its placeholder constellations, with a number after it.
+FILLER = "Filler"
 
 
 def said(text: object) -> str:
@@ -43,6 +45,7 @@ def _constellations(source: Source) -> list[dict[str, Any]]:
         {"name": str(one.name), "map": maps.get(int(one.map_index), ""), "requirement": str(one.requirement).replace("_", " "),
          "players": one.players_required, "points": one.star_chart_points}
         for one in source.repo(StarChartConstellationRepo).as_list
+        if not str(one.name).startswith(FILLER)
     ]
 
 def star_signs_data(source: Source, version: str) -> DataPage:
