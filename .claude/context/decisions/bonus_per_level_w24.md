@@ -207,3 +207,16 @@ being the foods in the slot. A prayer's round(base × max(1, 1 + (level − 1)/1
 is written `{18 + 2 per level}` for base 20. A bonus compounding per God Rank
 says so: Coral Kid's `{1 + 0.2 × level ÷ (25 + level)}x Class EXP per God
 Rank, multiplied together`.
+
+**674. Bonus GP for small guilds is drawn from the game** (amends 651). The
+guild screen writes `}` as 100 less the bonus's decay and `]` as the level
+plus 10: `+{100 − 200 × level ÷ (50 + level)}% GP earned if your guild has
+{10 + 1 per level} members or less`. Module:PerLevel writes a decay with a
+negative `x1` and a base as `base − |x1| × level ÷ (x2 + level)`.
+
+**675. A text the screen cuts with `...` is joined to its second line.** The
+screen shows the two lines in turn; the table writes them as one, joined with
+one `...` ("added to your... Storage Chest every week."). A second line that
+runs into a readout (Guild Gifts' timer) ends at its last full sentence.
+
+**676. The Guilds summary table keeps the game's order**; it stays sortable.
