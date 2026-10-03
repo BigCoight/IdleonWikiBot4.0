@@ -83,6 +83,7 @@ from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.core.extract.ribbon_rules import RIBBON_RULES
 from idleonwikibot.core.extract.rift_screen import RIFT_SCREEN
+from idleonwikibot.core.extract.scene_portals import SCENE_PORTALS
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.snail_ranks import SNAIL_RANKS
 from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
@@ -187,6 +188,7 @@ FACTS: tuple[Fact, ...] = (
     RIFT_SCREEN,
     JEWEL_RULES,
     LAB_BOARD,
+    SCENE_PORTALS,
     TOME_RULES,
     BOSS_RULES,
     FORGE_CARD_DROP,

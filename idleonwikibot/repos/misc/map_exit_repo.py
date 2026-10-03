@@ -1,0 +1,79 @@
+"""Every way out of every map, and the kills its portal asks for, from the scenes' code."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.misc.map_exit import MapExit
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
+from idleonwikibot.repos.misc.map_repo import MapRepo
+
+FACT = "scene_portals"
+
+#: How far a portal may stand from the exit it serves: the scene makes it a few
+#: pixels off the place `_PortalsXY` lists.
+NEAR = 12
+
+#: The portal ID of a portal with no requirement.
+NO_REQUIREMENT = -1
+
+
+def _portal(exit_at: int, place: list[Any], portals: list[list[Any]], exits: int) -> list[Any] | None:
+    """The portal serving an exit: the one standing at it, else the one in its place in the scene's order."""
+    if len(place) >= 2 and place[0] is not None and place[1] is not None:
+        near = [one for one in portals
+                if one[0] is not None and one[1] is not None
+                and abs(one[0] - place[0]) <= NEAR and abs(one[1] - place[1]) <= NEAR]
+        if len(near) == 1:
+            return near[0]
+    if len(portals) == exits:
+        return portals[exit_at]
+    return None
+
+
+class MapExitRepo(Repository[MapExit]):
+    """One row per exit of every map whose scene lists its exits, keyed ``map:exit``.
+
+    A requirement no exit's portal carries (its portal is made where the scene
+    works out at run time) is reported, not guessed onto an exit.
+    """
+
+    sections = (FACTS,)
+    category = "Misc"
+
+    maps: MapRepo
+    layouts: MapLayoutRepo
+
+    def build(self) -> None:
+        fact = code_fact(self, FACT)
+        if fact is None:
+            return
+        scene_of = {str(one.name): str(int(one.id)) for one in self.layouts.as_list}
+        map_of = {str(one.internal_name): int(one.id) for one in self.maps.as_list}
+        for one in self.maps.as_list:
+            scene = fact["scenes"].get(scene_of.get(str(one.internal_name), ""))
+            if scene is None:
+                continue
+            exits, portals = scene["exits"], scene["portals"]
+            requirements = list(one.portal_requirements)
+            placed: set[int] = set()
+            for at, transition in enumerate(one.transitions):
+                place = exits[at] if at < len(exits) else []
+                portal = _portal(at, place, portals, len(exits))
+                portal_id = None if portal is None or portal[2] is None else int(portal[2])
+                need = None
+                if portal_id is not None and portal_id != NO_REQUIREMENT:
+                    if portal_id < len(requirements):
+                        need = requirements[portal_id]
+                        placed.add(portal_id)
+                    else:
+                        self.version.problem(f"{one.name}: exit {at}'s portal {portal_id} has no requirement listed")
+                self.add(f"{int(one.id)}:{at}", MapExit(
+                    map=int(one.id), exit=at, to_map=map_of.get(str(transition.scene)), to_scene=str(transition.scene),
+                    x=place[0] if place else None, y=place[1] if len(place) > 1 else None,
+                    portal_id=None if portal_id == NO_REQUIREMENT else portal_id, requirement=need))
+            for portal_id, need in enumerate(requirements):
+                if need and portal_id not in placed:
+                    self.version.problem(f"{one.name}: requirement {portal_id} ({need:g} kills) is on no exit's portal")
