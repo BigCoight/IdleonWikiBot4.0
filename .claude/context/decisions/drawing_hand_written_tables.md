@@ -314,3 +314,10 @@ each storing a row of the `AnvilCraft` table. The maintainer's answers:
   say nothing.
 - **`{{ForgeSlot/row}}` writes "Unobtainable" for an empty source.** A recipe
   whose source is not known passes a blank cell instead.
+
+## Templates inside a note
+
+Inside a `{{TableNote}}`, write a template's pipes as `|`, never `{{!}}`.
+MediaWiki matches braces before `{{!}}` becomes a pipe, so `{{Tooltip{{!}}...}}`
+stays text; `Module:Notes` keeps a nested `{{...}}` whole, so `{{Tooltip|text|*}}`
+renders.
