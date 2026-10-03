@@ -120,6 +120,10 @@
   "title": "Data:ItemSource 4"
  },
  {
+  "file": "Data_ItemSource_5.wiki",
+  "title": "Data:ItemSource 5"
+ },
+ {
   "file": "Data_ItemUses.wiki",
   "title": "Data:ItemUses"
  },
@@ -400,6 +404,14 @@
   "title": "Module:DungeonItems"
  },
  {
+  "file": "Module_EventShop.lua",
+  "title": "Module:EventShop"
+ },
+ {
+  "file": "Data_Event_Shop_Notes.wiki",
+  "title": "Data:Event Shop Notes"
+ },
+ {
   "file": "Module_Events.lua",
   "title": "Module:Events"
  },
@@ -490,6 +502,10 @@
  {
   "file": "Module_LegendTalents.lua",
   "title": "Module:LegendTalents"
+ },
+ {
+  "file": "Module_LimitedSpecials.lua",
+  "title": "Module:LimitedSpecials"
  },
  {
   "file": "Module_Minehead.lua",

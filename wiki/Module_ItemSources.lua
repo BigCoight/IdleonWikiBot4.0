@@ -19,6 +19,11 @@ local KIND = {
     PostOffice = 'Post Office',
     TaskUnlock = 'Task unlock',
     Keychain = 'Keychain',
+    EventBox = 'Event box',
+    EventMinigame = 'Event minigame',
+    LimitedSpecial = 'Limited Special',
+    ItemUse = 'Item use',
+    RandomEvent = 'Random event',
     Code = 'Game code',
     Custom = 'Other',
 }
@@ -35,6 +40,8 @@ local KIND_PAGE = {
     GemShop = 'Gem Shop',
     Bundle = 'Bundle',
     Keychain = 'Keychains',
+    EventMinigame = 'Events',
+    LimitedSpecial = 'Gem Shop/Limited Specials',
 }
 
 -- Kinds whose `SourceName` is reliably a page title, so the name may be linked
@@ -43,7 +50,13 @@ local KIND_PAGE = {
 -- A quest is not a page and its NPC is, which is why `Quest` links the
 -- reference instead. A shop, the Post Office, a bundle and the refinery name
 -- no page, so their names are drawn as words.
-local LINKED = { Drop = true, TaskUnlock = true }
+-- An event box and an item used are items, and a random event's boss is a
+-- monster: each has a page under its name.
+local LINKED = { Drop = true, TaskUnlock = true, EventBox = true, ItemUse = true,
+    RandomEvent = true }
+
+-- The kinds that are here for a while and then not, for a list's event flag.
+local TIMELY = { EventBox = true, EventMinigame = true, LimitedSpecial = true }
 
 -- How many sources the infobox's one-line Source row names before it stops.
 -- See `p.summary`.
@@ -76,6 +89,22 @@ local function route(one)
         said = said .. ', ' .. string.format('%.10g', rolls) .. ' rolls'
     end
     return waits .. " <small>''(" .. said .. ")''</small>"
+end
+
+--- When a time-limited source ran, and whether it still gives the item.
+--
+-- `RanIn` is the event editions, or the Limited Specials periods by the day each
+-- started; `Gone` is set where the current build no longer gives the item that
+-- way.
+local function timely(one)
+    local when = one.RanIn or ''
+    local gone = (one.Gone or '') == '1'
+    if when == '' and not gone then return '' end
+    local said = when
+    if gone then
+        said = said ~= '' and (said .. '; no longer available') or 'no longer available'
+    end
+    return " <small>''(" .. said .. ")''</small>"
 end
 
 local function cell(one)
@@ -218,12 +247,12 @@ local function sources(dropped, rest, hand, name)
     if #dropped == 0 and #rest == 0 and #hand == 0 then return '' end
     local out = { '{{ItemDropHead|Sources for ' .. name .. '}}' }
     for _, one in ipairs(dropped) do
-        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. '|' ..
+        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. timely(one) .. '|' ..
             (KIND[one.Kind] or one.Kind or '') .. '|' ..
             measured(one.Chance) .. '|' .. number(one.Quantity) .. '}}'
     end
     for _, one in ipairs(rest) do
-        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. '|' ..
+        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. timely(one) .. '|' ..
             (KIND[one.Kind] or one.Kind or '') .. '||' ..
             number(one.Quantity) .. '}}'
     end
@@ -326,7 +355,7 @@ function p.bulk(wanted)
 
     local read, hand = {}, {}
     for _, row in ipairs(mw.ext.cargo.query('ItemSourceData',
-        'Item,Kind,Reference,SourceName,Page,Chance,Quantity',
+        'Item,Kind,Reference,SourceName,Page,Chance,Quantity,RanIn,Gone',
         { where = 'Item IN (' .. table.concat(internals, ',') .. ')',
           orderBy = 'Item,Ordering', limit = '5000' })) do
         read[row.Item] = read[row.Item] or {}
@@ -347,6 +376,9 @@ function p.bulk(wanted)
         -- An event source says so three ways, and any of them counts: the
         -- category an editor picked, the page it links, and the flag for a
         -- drop that only happens while an event runs.
+        for _, row in ipairs(mine) do
+            if TIMELY[row.Kind] then seasonal[one.internal] = true end
+        end
         for _, row in ipairs(theirs) do
             -- Limited: here for a while and then not. An event is one way of
             -- being limited and the shops are another -- the Gem Shop's
@@ -467,7 +499,7 @@ function p.render(frame)
     if problem then return problem end
     local rows = mw.ext.cargo.query(
         'ItemSourceData',
-        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls,WaitsOn',
+        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls,WaitsOn,RanIn,Gone',
         {
             where = 'Item="' .. one.InternalName .. '"',
             orderBy = 'Ordering',
@@ -501,6 +533,8 @@ function p.render(frame)
                 SharedTable = row.SharedTable,
                 Rolls = row.Rolls,
                 WaitsOn = row.WaitsOn,
+                RanIn = row.RanIn,
+                Gone = row.Gone,
                 Chance = measured(mine.Chance) ~= '' and mine.Chance or row.Chance,
                 Quantity = (mine.Quantity or '') ~= '' and mine.Quantity
                     or row.Quantity,
@@ -511,7 +545,7 @@ function p.render(frame)
         -- Tested after the written row is applied, so a written rate keeps
         -- the row.
         if impossible(row) then -- nothing to draw
-        elseif row.Kind == 'Drop' and measured(row.Chance) ~= '' then
+        elseif measured(row.Chance) ~= '' then
             dropped[#dropped + 1] = row
         else
             rest[#rest + 1] = row

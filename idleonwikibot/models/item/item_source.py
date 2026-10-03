@@ -74,6 +74,13 @@ class ItemSource(Model):
     #: route is certain and the item is one of several it could give. A reader
     #: showing this to a player says so rather than presenting it as a promise.
     runtime: bool = False
+    #: When a time-limited source ran: the event editions, or the Limited
+    #: Specials periods by the day each started. Empty for a source that is not
+    #: time-limited, and for one the current build alone holds.
+    when: list[str] = []
+    #: False where the current build no longer hands the item out this way: an
+    #: edition's box that gives it no longer, a lineup that has moved on.
+    available: bool = True
 
     class Meta:
         match_on = "reference"

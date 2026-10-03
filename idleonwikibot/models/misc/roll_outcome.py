@@ -71,6 +71,9 @@ class RollOutcome(Model):
     #: The monster a summoning roll spawns, and whether the branch spawns one.
     monster: str | None = None
     spawns: bool = False
+    #: How many monsters a spawning loop makes, each rolled afresh, where the
+    #: code draws the count; the outcome is one pass's roll.
+    spawn_count: Count | None = None
     #: The quantity, where the code states one; or its range; or the code.
     quantity: Numeric | None = None
     quantity_low: Numeric | None = None
@@ -131,6 +134,9 @@ def outcome_fields(leaf: dict[str, Any]) -> dict[str, Any]:
         fields["family_except"] = list(item.get("except", []))
     elif isinstance(item, dict) and "computed" in item:
         fields["item_computed"] = item["computed"]
+    spawn_count = leaf.get("spawn_count")
+    if isinstance(spawn_count, (int, float)) and not isinstance(spawn_count, bool):
+        fields["spawn_count"] = spawn_count
     quantity = leaf.get("quantity")
     if isinstance(quantity, (int, float)) and not isinstance(quantity, bool):
         fields["quantity"] = quantity

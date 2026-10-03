@@ -345,10 +345,10 @@ manifest = false
 sha256 = "47a60ba994e6e44b8f75df50756038c9c0f4fbeeb9e8f0c3f20ff8242874cf9a"
 label = "1.21"
 steam_build = "25144753"
-manifest = false
+manifest = "4532347902643306895"
 
 [[version]]
 sha256 = "49a106e5ea60bd6eb3ec36173b7f43720a2805329d1fe08a4fada822c617165c"
 label = "1.22"
 steam_build = "25394689"
-manifest = false
+manifest = "7258034139183582154"

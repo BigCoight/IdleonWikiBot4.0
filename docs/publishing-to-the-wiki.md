@@ -320,6 +320,7 @@ sends nothing.
 | `Module:Dungeons/data.json` | none: drawn from the JSON |
 | `Module:Enemy/data.json` | `EnemyData`, `EnemyDrops` |
 | `Module:Equinox/data.json` | none: drawn from the JSON |
+| `Module:EventShop/data.json` | none: drawn from the JSON |
 | `Module:Events/data.json` | none: drawn from the JSON |
 | `Module:Farming/data.json` | none: drawn from the JSON |
 | `Module:Forging/data.json` | none: drawn from the JSON |
@@ -338,6 +339,7 @@ sends nothing.
 | `Module:Killroy/data.json` | none: drawn from the JSON |
 | `Module:Laboratory/data.json` | none: drawn from the JSON |
 | `Module:LegendTalents/data.json` | none: drawn from the JSON |
+| `Module:LimitedSpecials/data.json` | none: drawn from the JSON |
 | `Module:Mechanics/data.json` | none: drawn from the JSON |
 | `Module:Minehead/data.json` | none: drawn from the JSON |
 | `Module:MultiMeritocracy/data.json` | none: drawn from the JSON |

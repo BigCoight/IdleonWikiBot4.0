@@ -3,7 +3,8 @@
 App `1476970`, depot `1476971`. Every manifest Valve has published for the
 depot, newest first, as listed on `steamdb.info/depot/1476971/manifests/`.
 
-**Transcribed by hand, 2026-08-28, by the maintainer.** SteamDB serves 403 to a
+**Transcribed by hand, 2026-08-28, by the maintainer; the six rows from
+29 August 2026 to 18 September 2026 added 2026-10-02.** SteamDB serves 403 to a
 programmatic fetch and a browser attempt crashed the client, so this is a paste
 rather than something regenerated. Treat it as a snapshot: the top of the list
 grows every time the developer ships.
@@ -38,6 +39,12 @@ account name from `$IDLEON_STEAM_USER` so it is not typed or stored here.
 ## The list
 
 ```
+18 September 2026 – 16:56:46 UTC	7258034139183582154
+5 September 2026 – 19:45:33 UTC	4532347902643306895
+5 September 2026 – 19:02:10 UTC	8490981557236615926
+30 August 2026 – 17:47:50 UTC	2494208505917741640
+29 August 2026 – 23:19:14 UTC	6836468120269510516
+29 August 2026 – 16:03:49 UTC	2042050988303529683
 25 August 2026 – 23:31:46 UTC	7476548045608738099
 25 August 2026 – 19:05:26 UTC	1658369253347520411
 25 August 2026 – 17:09:09 UTC	7317111908606784190

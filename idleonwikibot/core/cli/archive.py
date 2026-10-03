@@ -24,6 +24,7 @@ import json
 from pathlib import Path
 
 from idleonwikibot.core.cli.archive_event_shop import add_event_shop
+from idleonwikibot.core.cli.archive_history import add_history
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -59,6 +60,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     _add_forget(inner)
     _add_rederived(inner)
     add_event_shop(inner)
+    add_history(inner)
 
 
 def _add_capture(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

@@ -405,3 +405,52 @@ verdict = "Use"
 fields = "soul"
 sample = 5
 reason = "the soul a prayer costs"
+
+[[route]]
+repository = "TimelySourceRepo"
+verdict = "Source"
+fields = "item"
+sample = 371
+reason = "the item an event box gives, an event minigame pays, or a Limited Special sells, in an edition or period"
+
+[[route]]
+repository = "ItemUseOutcomeRepo"
+verdict = "Source"
+fields = "item"
+sample = 25
+reason = "the item using another item gives"
+
+[[route]]
+repository = "RandomEventRewardRepo"
+verdict = "Source"
+fields = "item"
+sample = 7
+reason = "a random event boss's unique drop, at 1 in one_in"
+
+[[route]]
+repository = "EventBoxTableRepo"
+verdict = "Source"
+fields = "rows[].items, milestones[].items, once[].items, override.item, rare.item"
+sample = 119
+reason = "what opening the box gives; read through TimelySourceRepo"
+
+[[route]]
+repository = "EventBoxRepo"
+verdict = "Source"
+fields = "item"
+sample = 119
+reason = "one leaf of what opening the box gives; folded by EventBoxTableRepo"
+
+[[route]]
+repository = "EventMinigamePrizeRepo"
+verdict = "Source"
+fields = "items[].item"
+sample = 14
+reason = "what a minigame tier pays; read through TimelySourceRepo"
+
+[[route]]
+repository = "LimitedSpecialsHistoryRepo"
+verdict = "Source"
+fields = "offers[].item"
+sample = 85
+reason = "what a Limited Specials period sold; read through TimelySourceRepo"

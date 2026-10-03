@@ -14,6 +14,9 @@
 #   event      the hub's title under `Events/`, exactly as the wiki writes it.
 #   year       the edition's year; with `event` it names the subpage
 #              (`Events/Cropfall/2026`).
+#   key        the server key the event runs under (`EventActive`), as the
+#              build's event status tests it; it names the edition in the
+#              event shop's history.
 #   build      the archive's label of the build the edition is read from: the
 #              last archived build of a version released on or before the
 #              edition's end. It must be extracted, facts included.
@@ -37,20 +40,150 @@
 
 [[edition]]
 event = "Summer Break"
-year = 2025
-build = "1.00"
-minigame = true
+year = 2021
+key = "Summer"
+build = "2021-07-18"
+minigame = false
 shop = false
-boxes = []
+boxes = ["Quest49", "Quest50"]
 uses = []
-why = """Ran 2025-06-07 to 06-26; the build's event status ends 2025-06-26 08:01:01 \
-UTC under server key `SummerFRlessgo`. 1.00 is the oldest archived build and \
-postdates the edition, so only the Buried Treasure odds and prizes, absent from \
-the wiki, are drawn; the rest of the edition is the wiki's text."""
+why = """Server key `Summer`, end 2021-07-19 04:00 UTC. Its state is in 2021-06-27 to 2021-11-29; 2021-07-18 is the last published before the end. The Beach Oyster's spawn count, monster and pearl are three independent rolls, drawn as three tables."""
+
+[[edition]]
+event = "Giftmas"
+year = 2021
+key = "Winter"
+build = "2021-12-31"
+minigame = false
+shop = false
+boxes = ["Quest64"]
+uses = []
+why = """Server key `Winter`, end 2022-01-01 07:00 UTC. Its state is in 2021-12-12 to 2022-04-13a; 2021-12-31 is the last published before the end. Read through the earlier compiler's output, normalised."""
+
+[[edition]]
+event = "Easter"
+year = 2022
+key = "Easter"
+build = "2022-04-21"
+minigame = false
+shop = false
+boxes = ["Quest42", "Quest44", "Quest43"]
+uses = []
+why = """Server key `Easter`, end 2022-05-01 07:00 UTC. Its state is in 2022-04-21 to 2022-07-12; 2022-04-21 is the only one published before the end."""
+
+[[edition]]
+event = "iOS Release"
+year = 2022
+key = "iOS"
+build = "2022-09-21"
+minigame = false
+shop = false
+boxes = ["Quest70"]
+uses = ["Quest71"]
+why = """Server key `iOS`, end 2022-09-22 05:40 UTC. Its state is in 2022-08-12 to 2023-02-11a; 2022-09-21 is the last published before the end."""
+
+[[edition]]
+event = "Summer Break"
+year = 2023
+key = "SummerOn"
+build = "O1.89"
+minigame = false
+shop = false
+boxes = ["Quest49", "Quest50"]
+uses = []
+why = """Server key `SummerOn`, end 2023-08-28 17:00 UTC. Its state is in O1.88b \
+to O1.91; O1.89 is the last published (2023-08-21) before the end. The Beach Oyster spawns a monster and cannot be opened in the Colosseum or The Rift."""
+
+[[edition]]
+event = "Falloween"
+year = 2023
+key = "FallOn"
+build = "O1.91a"
+minigame = false
+shop = false
+boxes = ["Quest79"]
+uses = []
+why = """Server key `FallOn`, end 2023-11-06 08:37 UTC. Its state is in O1.91a to O2.05; O1.91a (2023-10-21) is the only one published before the end."""
+
+[[edition]]
+event = "Anniversary"
+year = 2024
+key = "AnniOn"
+build = "O2.05a"
+minigame = false
+shop = false
+boxes = ["Quest85"]
+uses = []
+why = """The 3rd anniversary. Server key `AnniOn`, end 2024-04-22 08:01 UTC. Its \
+state is in O2.05a to O2.12a; O2.05a (2024-04-02) is the only one published \
+before the end."""
+
+[[edition]]
+event = "Summer Break"
+year = 2024
+key = "SumOn"
+build = "O2.12b"
+minigame = false
+shop = true
+boxes = ["Quest49", "Quest88"]
+uses = []
+why = """Server key `SumOn`, end 2024-08-26 08:01 UTC. Its state is in O2.12b \
+to O2.23a; O2.12b (2024-08-10) is the only one published before the end."""
+
+[[edition]]
+event = "Giftmas"
+year = 2024
+key = "WintoOn"
+build = "O2.25"
+minigame = true
+shop = true
+boxes = ["Quest92", "Quest91"]
+uses = []
+why = """Server key `WintoOn`, end 2025-01-03 09:01 UTC. Its state is in O2.24 \
+to O2.27a; O2.25 (2024-12-12) is the last published before the end. The wheel \
+shows no odds; its chances are its slices' share of the turn. The Giftmas Present's separate Golden Gift roll (1 in 100) is stated as a line."""
+
+[[edition]]
+event = "Valenslimes Day"
+year = 2025
+key = "ValOn"
+build = "O2.30"
+minigame = true
+shop = true
+boxes = ["Quest40"]
+uses = []
+why = """Server key `ValOn`, end 2025-02-25 08:00 UTC (2025-02-24 in O2.28 and \
+O2.28a). Its state is in O2.28 to O2.34a; O2.30 (2025-02-23) is the last \
+published before the end. The wheel's chances are its slices' share."""
+
+[[edition]]
+event = "Anniversary"
+year = 2025
+key = "BabaBooeyOn"
+build = "O2.34d"
+minigame = true
+shop = true
+boxes = ["Quest85"]
+uses = []
+why = """The 4th anniversary. Server key `BabaBooeyOn`, end 2025-04-22 08:00 UTC. \
+Its state is in O2.34b to O2.37a; O2.34d (2025-04-04) is the last published \
+before the end."""
+
+[[edition]]
+event = "Summer Break"
+year = 2025
+key = "SummerFRlessgo"
+build = "O2.40a"
+minigame = true
+shop = true
+boxes = ["Quest49", "Quest88"]
+uses = []
+why = """Ran 2025-06-07 to 06-26; server key `SummerFRlessgo`, end 2025-06-26 08:01:01 UTC. Its state is in O2.38 to O2.41 and, for its minigame, in 1.00 to 1.00d; O2.40a (2025-06-24) is the last build published before the end. The wiki's text is kept where the game holds no table."""
 
 [[edition]]
 event = "Cropfall"
 year = 2025
+key = "WeeklyDealz"
 build = "1.02"
 minigame = true
 shop = true
@@ -63,6 +196,7 @@ version released before the end."""
 [[edition]]
 event = "Giftmas"
 year = 2025
+key = "SummerSummer"
 build = "1.04c"
 minigame = true
 shop = true
@@ -74,6 +208,7 @@ why = """Ran 2025-12-08 to 12-31; server key `SummerSummer`, end 2025-12-31 \
 [[edition]]
 event = "Valenslimes Day"
 year = 2026
+key = "LovelyDovey"
 build = "1.07"
 minigame = true
 shop = true
@@ -85,6 +220,7 @@ UTC. Its state is in 1.06 to 1.08."""
 [[edition]]
 event = "Goldrush"
 year = 2026
+key = "NowayyyYes"
 build = "1.09a"
 minigame = true
 shop = true
@@ -96,6 +232,7 @@ UTC. Its state is in 1.09 to 1.12a."""
 [[edition]]
 event = "Anniversary"
 year = 2026
+key = "EventioG"
 build = "1.14a"
 minigame = true
 shop = true
@@ -107,6 +244,7 @@ why = """The 5th anniversary, ran 2026-04-17 to 05-04; server key `EventioG`, en
 [[edition]]
 event = "Summer Break"
 year = 2026
+key = "SummerFunner"
 build = "1.19b"
 minigame = true
 shop = true
@@ -119,6 +257,7 @@ first opened in 1.19."""
 [[edition]]
 event = "Cropfall"
 year = 2026
+key = "CropFun"
 build = "1.22"
 minigame = true
 shop = true
@@ -126,6 +265,14 @@ boxes = ["Quest109"]
 uses = []
 why = """Ran 2026-08-26 to 09-21; server key `CropFun`, end 2026-09-21 07:00 UTC. \
 Its state is in 1.20c to 1.22."""
+
+[[correction]]
+# An item id a build wrote that no item carries, drawn as the item the game
+# later corrected it to, with a note. An id is never printed on the wiki.
+wrote = "EquipmentHats1116"
+item = "EquipmentHats116"
+note = "This edition's code named an item that does not exist; the game corrected it to Goldberry in version 1.00"
+evidence = """The Anniversary Box's open branch (`3rdYearAnni`) drops `EquipmentHats1116` up to 1.00d and `EquipmentHats116` (Goldberry) from 1.00e; no item is `EquipmentHats1116`."""
 
 [[currency]]
 slot = 310

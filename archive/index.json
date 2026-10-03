@@ -768,7 +768,7 @@
     {
       "sha256": "47a60ba994e6e44b8f75df50756038c9c0f4fbeeb9e8f0c3f20ff8242874cf9a",
       "directory": "47a60ba994e6",
-      "manifest": null,
+      "manifest": "4532347902643306895",
       "stated": "1.21",
       "steamBuild": "25144753",
       "captured": "2026-09-06 10:46:46",
@@ -783,7 +783,7 @@
     {
       "sha256": "49a106e5ea60bd6eb3ec36173b7f43720a2805329d1fe08a4fada822c617165c",
       "directory": "49a106e5ea60",
-      "manifest": null,
+      "manifest": "7258034139183582154",
       "stated": "1.22",
       "steamBuild": "25394689",
       "captured": "2026-09-22 09:53:48",

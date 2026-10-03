@@ -726,6 +726,21 @@ python -m idleonwikibot archive event-shop
 | --- | --- | --- |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 
+### `archive history`
+
+*reaches `archive/`, which has no second copy.*
+
+```bash
+python -m idleonwikibot archive history
+```
+
+| Argument | Required | What it is |
+| --- | --- | --- |
+| `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
+| `--old-archive-root` | no | The archive of the builds before the renumbering, read first. Skipped where it does not exist. Default `./archive-old`. |
+| `--exported-root` | no | The exported/ tree whose history/ folder is filled. Default `./generated/exported`. |
+| `--workers` | no | Bundles read at once. Each takes fifteen seconds or more. Default `1`. |
+
 ### `recover`
 
 *reaches `archive/`, which has no second copy.*

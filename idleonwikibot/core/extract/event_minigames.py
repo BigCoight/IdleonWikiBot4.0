@@ -12,6 +12,9 @@ its push's position, and three of them are the event's:
   literal (``this._DT1="1.108%,…"``) instead; that form is read where the push
   is absent.
 
+**The wheel** draws no odds string before the selector existed: it lands by a
+chain of angle tests, read as its slices (``wheel``).
+
 **An index is proved by use**: each is read back, by the same index, in the same
 behaviour. An entry this cannot prove is refused.
 
@@ -93,6 +96,9 @@ def read_event_screen(root: Node, source: bytes) -> Record:
     elif "odds" not in record:
         record["odds"] = _drawn_odds(prototype, source)
     record["chains"] = _chains(prototype, source)
+    wheel = _wheel(prototype, source)
+    if wheel is not None:
+        record["wheel"] = wheel
     return record
 
 
@@ -175,6 +181,121 @@ def _drawn_odds(prototype: Node, source: bytes) -> list[str] | None:
     if len(texts) > 1:
         raise FactNotFound(f"{SCREEN} draws {len(texts)} odds strings")
     return texts.pop().split(",") if texts else None
+
+
+# ----------------------------------------------------------------------
+# The wheel
+
+
+#: The wheel's resting angle, in degrees from 0 to 360, and the slice it lands on.
+ANGLE, LANDED = "_DN1", "_DN2"
+
+#: A full turn of the wheel.
+TURN = 360
+
+
+def _wheel(prototype: Node, source: bytes) -> dict[str, Any] | None:
+    """The wheel's slices, from the code that reads where it stopped; None if it has none.
+
+    The wheel draws no odds. It turns to a resting angle and a chain of tests on
+    it names the prize slot it stopped in -- ``this._DN2 = 2.5 >= this._DN1 ? 1 :
+    40.3 >= this._DN1 ? 2 : … : 5`` -- which is written to the ``_GenINFO`` entry
+    the prize chain tests (``this._GenINFO[146] = this._DN2``). Each slice is
+    ``[upper bound, slot]``, ascending; a slot can own several slices. **The
+    slices are the odds only if the resting angle is uniform**, which the caller
+    is told by the angle's own source being the spin; this records the chain.
+
+    Raises:
+        FactNotFound: Two different chains, a chain whose bounds do not rise to
+            a full turn, or a chain whose slot is never written to ``_GenINFO``.
+    """
+    found = matches(
+        prototype,
+        "((assignment_expression left: (member_expression object: (this) property:"
+        ' (property_identifier) @p) right: (ternary_expression) @chain) (#eq? @p "'
+        + LANDED
+        + '"))',
+    )
+    wheels: dict[str, dict[str, Any]] = {}
+    for one in found:
+        slices = _slices(one["chain"], source)
+        if slices is None:
+            continue
+        bounds = [upper for upper, _slot in slices]
+        if bounds != sorted(bounds) or bounds[-1] != TURN:
+            raise FactNotFound(f"{SCREEN}'s wheel slices do not rise to {TURN}: {bounds}")
+        wheels[text_of(one["chain"], source)] = {
+            "slot": _landed_in(one["chain"], source),
+            "slices": slices,
+        }
+    if not wheels:
+        return None
+    if len(wheels) > 1:
+        raise FactNotFound(f"{SCREEN} lands its wheel by {len(wheels)} different chains")
+    return next(iter(wheels.values()))
+
+
+def _landed_in(chain: Node, source: bytes) -> int:
+    """The ``_GenINFO`` entry the chain's slot is written to: the first write after it.
+
+    ``_DN2`` is a scratch variable the behaviour writes everywhere, and the
+    chain can sit inside a long ``if`` condition whose statement writes it again
+    further on, so only the first write that follows the chain in its statement
+    is the wheel's (``this._GenINFO[146] = this._DN2``, read back by the prize
+    chain's tests).
+
+    Raises:
+        FactNotFound: If that statement writes it to no entry.
+    """
+    statement: Node | None = chain
+    while statement is not None and statement.type != "expression_statement":
+        statement = statement.parent
+    if statement is None:
+        raise FactNotFound(f"{SCREEN}'s wheel chain is not in a statement")
+    written = sorted(
+        (one["set"].start_byte, int(literal(one["at"], source)))
+        for one in matches(
+            statement,
+            "((assignment_expression left: (subscript_expression object: (member_expression"
+            " property: (property_identifier) @p) index: (number) @at) right:"
+            " (member_expression object: (this) property: (property_identifier) @v)) @set"
+            ' (#eq? @p "_GenINFO") (#eq? @v "' + LANDED + '"))',
+        )
+        if one["set"].start_byte > chain.end_byte
+    )
+    if not written:
+        raise FactNotFound(f"{SCREEN} writes its wheel's slot to no _GenINFO entry")
+    return written[0][1]
+
+
+def _slices(chain: Node, source: bytes) -> list[list[float | int]] | None:
+    """``[[upper, slot], …]`` for a chain testing ``N >= this._DN1``; None for any other."""
+    out: list[list[float | int]] = []
+    node = unwrapped(chain)
+    while node.type == "ternary_expression":
+        condition = node.child_by_field_name("condition")
+        consequence = node.child_by_field_name("consequence")
+        alternative = node.child_by_field_name("alternative")
+        if condition is None or consequence is None or alternative is None:
+            return None
+        test = unwrapped(condition)
+        left = test.child_by_field_name("left")
+        right = test.child_by_field_name("right")
+        operator = test.child_by_field_name("operator")
+        if (
+            test.type != "binary_expression"
+            or operator is None
+            or text_of(operator, source) != ">="
+            or left is None
+            or right is None
+            or left.type != "number"
+            or text_of(right, source) != f"this.{ANGLE}"
+            or unwrapped(consequence).type != "number"
+        ):
+            return None
+        out.append([float(literal(left, source)), int(literal(unwrapped(consequence), source))])
+        node = unwrapped(alternative)
+    return out if len(out) > 1 else None
 
 
 # ----------------------------------------------------------------------

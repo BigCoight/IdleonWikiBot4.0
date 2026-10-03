@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
 from idleonwikibot.models.misc.roll_outcome import outcome_fields
 from idleonwikibot.repos.base import Repository
@@ -25,20 +27,34 @@ class EventBoxRepo(Repository[EventBoxOutcome]):
         found = code_fact(self, FACT)
         if found is None:
             return
-        for box in found["boxes"]:
-            for index, leaf in enumerate(box["outcomes"]):
-                try:
-                    outcome = EventBoxOutcome.model_validate(
-                        {
-                            "index": index,
-                            "box": box["box"],
-                            "trigger": box["trigger"],
-                            "opens_with": box["opens_with"],
-                            "counter": box.get("counter"),
-                            **outcome_fields(leaf),
-                        }
-                    )
-                except ValueError as error:
-                    self.version.problem(f"{FACT} {box['box']} {index}: {error}")
-                    continue
-                self.add(f"{box['box']}:{index}", outcome)
+        rows, problems = outcomes_of(found)
+        for problem in problems:
+            self.version.problem(problem)
+        for key, outcome in rows:
+            self.add(key, outcome)
+
+
+def outcomes_of(found: dict[str, Any]) -> tuple[list[tuple[str, EventBoxOutcome]], list[str]]:
+    """The fact's leaves as outcomes keyed ``box:index``, and the leaves refused."""
+    rows: list[tuple[str, EventBoxOutcome]] = []
+    problems: list[str] = []
+    for box in found["boxes"]:
+        for index, leaf in enumerate(box["outcomes"]):
+            try:
+                outcome = EventBoxOutcome.model_validate(
+                    {
+                        "index": index,
+                        "box": box["box"],
+                        "trigger": box["trigger"],
+                        "opens_with": box["opens_with"],
+                        "counter": box.get("counter"),
+                        "rare": (box.get("rules") or {}).get("rare"),
+                        "spawned": (box.get("rules") or {}).get("spawned") or {},
+                        **outcome_fields(leaf),
+                    }
+                )
+            except ValueError as error:
+                problems.append(f"{FACT} {box['box']} {index}: {error}")
+                continue
+            rows.append((f"{box['box']}:{index}", outcome))
+    return rows, problems
