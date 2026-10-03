@@ -1,4 +1,11 @@
-"""``Module:Gaming/data.json``: Gaming's Superbits and Palette, laid out as their screens draw them.
+"""``Module:Gaming/data.json``: Gaming's Superbits and Palette, laid out as their screens draw them, and its lists.
+
+``mutations`` (`GamingMutationRepo`) holds each mutation's text, ``shellRanks``
+(`GamingSeashellRankRepo`) the plant evolutions each Elegant Seashell rank needs,
+``bogLog`` (`BogLogGuessRepo`) each guess's hours won and the chance it is safe
+(the death cards among ``BOG_LOG_CARDS``), ``snails`` (`GamingSnailRankRepo`)
+each snail rank's name and ``paletteTips`` (`GamingPaletteTipRepo`) the
+Palette's instructions.
 
 - **Superbits** (`GamingSuperbitRepo`, `GamingSuperbitPlaceRepo`): each upgrade's
   page, row and column, name, text and cost in Bits. The text keeps what the
@@ -29,12 +36,17 @@ from idleonwikibot.core.wiki.subjects.shared import (
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
+from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
+from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
 from idleonwikibot.repos.world5.gaming_palette_place_repo import GamingPalettePlaceRepo
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import (
     ONLY,
     GamingPaletteRuleRepo,
 )
+from idleonwikibot.repos.world5.gaming_palette_tip_repo import GamingPaletteTipRepo
+from idleonwikibot.repos.world5.gaming_seashell_rank_repo import GamingSeashellRankRepo
+from idleonwikibot.repos.world5.gaming_snail_rank_repo import GamingSnailRankRepo
 from idleonwikibot.repos.world5.gaming_superbit_place_repo import GamingSuperbitPlaceRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 
@@ -100,12 +112,28 @@ def palette(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
+#: The cards a Bog Log guess draws its death cards among: the game picks them
+#: with ``randomInt(0, 9)``.
+BOG_LOG_CARDS = 10
+
+
 def gaming_data(source: Source, version: str) -> DataPage:
     """Gaming's Superbits and Palette."""
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "superbits": superbits(source),
         "palette": palette(source),
+        "mutations": [{"index": one.index, "text": str(one.description)} for one in source.repo(GamingMutationRepo).as_list],
+        "shellRanks": [
+            {"rank": one.rank, "evolutions": one.evolutions_required}
+            for one in source.repo(GamingSeashellRankRepo).as_list
+        ],
+        "bogLog": [
+            {"guess": one.guess, "hours": one.hours_won, "safe": 1 - one.death_cards / BOG_LOG_CARDS}
+            for one in source.repo(BogLogGuessRepo).as_list
+        ],
+        "snails": [str(one.name) for one in source.repo(GamingSnailRankRepo).as_list],
+        "paletteTips": [str(one.text) for one in source.repo(GamingPaletteTipRepo).as_list],
     }
     return DataPage(
         title="Module:Gaming/data.json",

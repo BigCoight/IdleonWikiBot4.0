@@ -113,3 +113,18 @@ def test_a_new_jewel_cog_climbs_at_35_percent_and_rolls_its_boost(extracted: Cal
     assert [round(one["chanceOrBetter"], 10) for one in jewels] == [round(0.35**t, 10) for t in range(6)]
     # randomInt(30, 40) + 23 per tier; Topaz is never climbed to and rolls none.
     assert [one["boost"] for one in jewels] == [None, [53, 63], [76, 86], [99, 109], [122, 132], [145, 155]]
+
+
+def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> None:
+    page = _page(construction.construction_data, extracted("1.22"))
+    tiers = page["boostCogs"]
+    assert [one["name"] for one in tiers] == ["Nooby", "Decent", "Superb", "Ulti"]
+    assert [one["boostChance"] for one in tiers] == [0.1, 0.25, 0.1, 0.1]
+    decent = {one["name"]: round(one["chance"], 4) for one in tiers[1]["areas"]}
+    assert (decent["Adjay"], decent["Diggle"]) == (0.4, 0.4)
+    assert {one["label"]: round(one["chance"], 4) for one in tiers[1]["stats"]} == {"% Build Rate": 0.7, "% Flaggy Rate": 0.3}
+    assert page["refineryRanks"][2] == {"rank": 3, "costMulti": 5, "perCycle": 4, "cap": 800}
+    salts = page["salts"]
+    # Unlock costs from the refinery screen's list; Refinery9 asks for the game's filler material and is left out.
+    assert [one["unlock"] for one in salts] == [None, 40, 150, 300, 500, 750, 10000, 100000]
+    assert salts[1]["unlockSalt"] == "Redox Salts"

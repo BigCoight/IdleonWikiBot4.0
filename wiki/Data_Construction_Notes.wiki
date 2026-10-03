@@ -1,0 +1,32 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Construction tables need that the game does not state. [[Module:Construction]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>boostCogs</code>: row = the game's word for the area (<code>adjacent</code>, <code>corners</code>); columns <code>type</code>, <code>t1</code> to <code>t4</code> (the tiers), <code>area</code>
+* <code>boostBonuses</code>: row = the stat as the game labels it (<code>% Build Rate</code>); columns <code>type</code>, <code>chance</code>, <code>strength</code>
+* <code>refineryRanks</code>, <code>salts</code>: drawn from the game alone
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|boostBonuses|% Build Rate|type='''+% Build Rate:''' Increases the Build Rate stat of characters or cogs within its AOE. This bonus is visible on individual characters/cogs and in the board-wide Total Build Rate.}}
+{{TableNote|boostBonuses|% Flaggy Rate|type='''+% Flaggy Rate:''' Increases the Flaggy Rate stat of characters or cogs within its AOE. This bonus is visible on individual characters/cogs and in the board-wide Total Flaggy Rate.}}
+{{TableNote|boostBonuses|% Player Construct XP|type='''+% Player Construct XP:''' Increases the EXP/hr of characters within its AOE. This bonus is visible on individual character heads, NOT in the board-wide Player XP Bonus.}}
+{{TableNote|boostBonuses|% Nothing sowwy|type='''+% Nothing! LOL /+% nothing sowwy:''' This boost does nothing.}}
+{{TableNote|boostBonuses|% Speed to Flags|type='''+% Speed to Flags:''' Increases the speed of flags within its AOE. This bonus is not visible because flags do not list their speed but flags within the AOE will unlock noticeably faster.}}
+|}

@@ -102,8 +102,7 @@ function p.masters(frame)
             voice = T.text(one.line), task = '', notes = '',
         } }
     end
-    -- A table, not cards: the Task and Notes columns are the editors' notes alone.
-    return T.draw(frame, { name = 'masters', notes = reader(), form = 'table', caption = 'All Tasks', rows = rows, columns = {
+    return T.draw(frame, { name = 'masters', notes = reader(), caption = 'All Tasks', rows = rows, columns = {
         { id = 'class', head = 'Class' }, { id = 'voice', head = 'The Inner Voice' },
         { id = 'task', head = 'Task' }, { id = 'notes', head = 'Notes' } } })
 end

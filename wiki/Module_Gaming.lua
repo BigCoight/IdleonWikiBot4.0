@@ -6,6 +6,11 @@
 --
 -- p.superbits  one page of Superbits as the screen lays it out (page=0, 1, 2)
 -- p.palette    the Palette board, colour by colour as the screen lays it out
+-- p.mutations  every mutation's effect, the plant's name from Data:Gaming Notes
+-- p.shellRanks the plant evolutions each Elegant Seashell rank needs
+-- p.bogLog     each Bog Log guess: the time it wins and the chance it is safe
+-- p.snails     every snail rank's title
+-- p.paletteTips the Palette screen's instructions
 --
 -- Both are boards (Module:GameTable's p.cards): the game's shape on every
 -- screen, full text on a wide one, numbered tiles and a key on a phone.
@@ -63,6 +68,71 @@ function p.palette(frame)
                 "<br>'''Lvl Up Chance Scale:''' " .. T.amount(one.levelUpScale) .. 'x per level</small>' }
     end
     return T.cards(frame, { id = 'palette', columns = columns, cards = cards })
+end
+
+local notes
+local function reader()
+    notes = notes or T.notes('Data:Gaming Notes')
+    return notes
+end
+
+function p.mutations(frame)
+    local rows = {}
+    for _, one in ipairs(data.mutations) do
+        local plant = one.index + 1
+        local named = (reader().get('mutations', plant) or {}).plant or ''
+        rows[#rows + 1] = { key = plant, cells = {
+            name = '[[File:Gaming Plant ' .. string.format('%d', plant) .. '.gif|link=]]<br/>' .. named,
+            effect = said(one.text),
+        } }
+    end
+    return T.draw(frame, { name = 'mutations', notes = reader(), form = 'table', rows = rows, columns = {
+        { id = 'name', head = 'Mutation/<br/>Plant Name' }, { id = 'effect', head = 'Effect' } } })
+end
+
+function p.shellRanks(frame)
+    local rows, before = {}, 0
+    for _, one in ipairs(data.shellRanks) do
+        rows[#rows + 1] = { key = one.rank, cells = {
+            rank = '[[File:Elegant Seashell Tier ' .. string.format('%d', one.rank) .. ".png|link=]]<br>'''Rank " ..
+                string.format('%d', one.rank - 1) .. "'''",
+            need = "'''Total:''' " .. T.amount(one.evolutions) .. "<br>'''To Rank Up:''' " .. T.amount(one.evolutions - before),
+        } }
+        before = one.evolutions
+    end
+    return T.draw(frame, { name = 'shellRanks', form = 'table', class = 'wikitable mw-collapsible', perRow = 3, head = false,
+        caption = 'Total Plants Evolved Requirement For Rank Up', rows = rows,
+        columns = { { id = 'rank', align = 'center' }, { id = 'need' } } })
+end
+
+function p.bogLog(frame)
+    local rows = {}
+    for _, one in ipairs(data.bogLog) do
+        rows[#rows + 1] = { key = one.guess, cells = {
+            guess = string.format('%d', one.guess),
+            time = T.amount(one.hours) .. (one.hours == 1 and ' Hour' or ' Hours'), chance = T.chance(one.safe),
+        } }
+    end
+    return T.draw(frame, { name = 'bogLog', form = 'table', class = 'wikitable mw-collapsible', caption = 'Time Forward For Guesses',
+        rows = rows, columns = { { id = 'guess', head = 'Guess #' }, { id = 'time', head = 'Time' }, { id = 'chance', head = 'Chance' } } })
+end
+
+function p.snails(frame)
+    local rows = {}
+    for at, one in ipairs(data.snails) do
+        rows[#rows + 1] = { key = at - 1, cells = { title = title(one) .. ' Snail' } }
+    end
+    return T.draw(frame, { name = 'snails', form = 'table', class = 'wikitable mw-collapsible', caption = 'Snail Titles', head = false,
+        rows = rows, columns = { { id = 'title' } } })
+end
+
+function p.paletteTips(frame)
+    local rows = {}
+    for at, one in ipairs(data.paletteTips) do
+        rows[#rows + 1] = { key = at, cells = { tip = said(one) } }
+    end
+    return T.draw(frame, { name = 'paletteTips', notes = reader(), form = 'table', class = 'wikitable mw-collapsible', style = 'width:100%',
+        caption = 'Palette Instructions', head = false, rows = rows, columns = { { id = 'tip' } } })
 end
 
 return p

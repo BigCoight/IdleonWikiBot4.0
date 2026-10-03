@@ -11,6 +11,10 @@
 -- p.rooms    rooms=<room numbers, comma-separated>, caption=: the rooms' goals,
 --            and what passes and wazams each
 -- p.jobs     caption=: every job, its amount, and the editors' notes
+-- p.frogParts the Gazebo's frog parts: source, summons and drop chance
+-- p.grandfroggers each Grandfrogger summoning stage's ingredients
+-- p.summonItems stage=: one stage's ingredients, for its Grandfrogger's page
+-- p.keychains tier=: one keychain tier's bonuses at their three levels
 
 local data = mw.loadJsonData('Module:Dungeon/data.json')
 local T = require('Module:GameTable')
@@ -111,6 +115,82 @@ function p.jobs(frame)
     return T.draw(frame, { name = 'jobs', notes = notes, caption = frame.args.caption,
         columns = { { id = 'icon', head = ' Icon ' }, { id = 'text', head = ' Job Description ' },
             { id = 'required', head = ' Req Amt ' }, { id = 'note', head = ' Notes' } }, rows = rows })
+end
+
+-- A dungeon monster linked by its page: the wiki's name where the notes give one.
+local function monster(notes, name)
+    if not name then return '&mdash;' end
+    local note = notes.get('enemies', name) or {}
+    return '[[' .. ((note.name and note.name ~= '') and note.name or name) .. ']]'
+end
+
+-- Grandfrog's Gazebo's frog parts: each part, the monster that drops it and
+-- the chance, and the monster it summons.
+function p.frogParts(frame)
+    local notes = T.notes(NOTES)
+    local rows = {}
+    for _, one in ipairs(data.frogParts) do
+        rows[#rows + 1] = { key = string.format('%d', one.part), cells = {
+            image = '[[File:' .. one.item .. '.png]]', name = '[[' .. one.item .. ']]', description = one.description,
+            source = monster(notes, one.source), summons = monster(notes, one.summons), chance = T.chance(one.chance),
+        } }
+    end
+    return T.draw(frame, { name = 'frogParts', notes = notes, form = 'table', caption = 'Frog Parts', rows = rows, columns = {
+        { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' }, { id = 'description', head = 'Description' },
+        { id = 'source', head = 'Source' }, { id = 'summons', head = 'Summons' }, { id = 'chance', head = 'Drop chance' } } })
+end
+
+-- Each summoning stage's ingredients; the Grandfrogger it summons is the
+-- wiki's name for the stage, on the notes.
+function p.grandfroggers(frame)
+    local notes = T.notes(NOTES)
+    local rows = {}
+    for _, one in ipairs(data.grandfroggers) do
+        local stage = string.format('%d', one.stage)
+        local named = (notes.get('grandfroggers', stage) or {}).boss or ('Stage ' .. stage)
+        local lines = {}
+        for _, part in ipairs(one.ingredients) do lines[#lines + 1] = '* ' .. part.item .. ' x' .. T.amount(part.count) end
+        rows[#rows + 1] = { key = stage, cells = {
+            image = '[[File:' .. named .. ' Idle.gif|72px]]', boss = '[[' .. named .. ']]', parts = '\n' .. table.concat(lines, '\n'),
+        } }
+    end
+    return T.draw(frame, { name = 'grandfroggers', notes = notes, form = 'table', caption = 'Summoning Grandfrogger',
+        rows = rows, columns = { { id = 'image', head = 'Image' }, { id = 'boss', head = 'Boss' }, { id = 'parts', head = 'Ingredients' } } })
+end
+
+-- One summoning stage's ingredients (stage=, from 0), for its Grandfrogger's page.
+function p.summonItems(frame)
+    local stage = tonumber(frame.args.stage)
+    local rows = {}
+    for _, one in ipairs(data.grandfroggers) do
+        if one.stage == stage then
+            for _, part in ipairs(one.ingredients) do
+                rows[#rows + 1] = { key = part.item, cells = { item = '{{ItemDisplay|' .. part.item .. '}} ' .. T.amount(part.count) .. 'x' } }
+            end
+        end
+    end
+    return T.draw(frame, { name = 'summonItems', form = 'table', class = 'wikitable mw-collapsible', style = 'margin:left',
+        caption = 'Items needed to summon ' .. mw.title.getCurrentTitle().text, rows = rows,
+        columns = { { id = 'item', head = 'Items Needed' } } })
+end
+
+-- One keychain tier's bonuses (tier=1, 2 or 3): each bonus its keychains roll,
+-- at its low, medium and high level.
+function p.keychains(frame)
+    local tier = tonumber(frame.args.tier) or 1
+    local rows = {}
+    for _, one in ipairs(data.keychains) do
+        if one.tier == tier then
+            for _, bonus in ipairs(one.bonuses) do
+                rows[#rows + 1] = { key = bonus.bonus, cells = {
+                    bonus = bonus.bonus, low = T.amount(bonus.levels[1]), medium = T.amount(bonus.levels[2]), high = T.amount(bonus.levels[3]),
+                } }
+            end
+        end
+    end
+    return T.draw(frame, { name = 'keychains' .. string.format('%d', tier), form = 'table',
+        caption = 'Tier ' .. string.format('%d', tier) .. ' Keychains', rows = rows, columns = {
+            { id = 'bonus', head = 'Bonus' }, { id = 'low', head = 'Low' }, { id = 'medium', head = 'Medium' }, { id = 'high', head = 'High' } } })
 end
 
 return p

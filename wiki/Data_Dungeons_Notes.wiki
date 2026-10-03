@@ -1,0 +1,47 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Dungeons tables need that the game does not state. [[Module:Dungeons]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>keychains</code>, <code>talents</code>, <code>gear</code>: one per group of the shop; row = the item's place in the whole shop, from 1; columns <code>item</code>, <code>description</code>, <code>cost</code>, <code>unlock</code>
+* <code>enhancerTypes</code>: row = the enhancer tier, from 0; <code>name</code> is the tier's name (the game names none)
+* <code>traits</code>: row = the trait set's name; columns <code>set</code>, <code>rank</code>, <code>description</code>
+* <code>party</code>, <code>enhancers</code>: drawn from the game alone
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|keychains|1|item=[[File:Wartooth Chain.png{{!}}36px{{!}}link=]] Tier 1 [[Keychains{{!}}Keychain]]}}
+{{TableNote|keychains|2|item=[[File:Cactus Chain.png{{!}}36px{{!}}link=]] Tier 2 [[Keychains{{!}}Keychain]]}}
+{{TableNote|keychains|3|item=[[File:Gilded Key Chain.png{{!}}36px{{!}}link=]] Tier 3 [[Keychains{{!}}Keychain]]}}
+{{TableNote|keychains|4|item=Tier 4 [[Keychains{{!}}Keychain]]}}
+{{TableNote|talents|6|unlock=Buy Supersource of Level 70+ and use it.}}
+{{TableNote|talents|7|unlock=Buy Dungeonic Damage of Level 80+ and use it.}}
+{{TableNote|talents|8|unlock=Buy Milkyway Candies of Level 90+ and use it.}}
+{{TableNote|talents|9|unlock=Buy Action Frenzy of Level 100+ and use it.}}
+{{TableNote|gear|11|unlock=Buy Cedar}}
+{{TableNote|gear|12|unlock=Buy Fishhead}}
+{{TableNote|gear|13|unlock=Buy Deathly Cluster}}
+{{TableNote|gear|14|unlock=Buy Hallowed Tail}}
+{{TableNote|gear|16|unlock=Buy Elf Twist}}
+{{TableNote|gear|17|unlock=Buy Rex}}
+{{TableNote|gear|18|unlock=Buy Bejeweled}}
+{{TableNote|gear|19|unlock=Buy Tenacity}}
+{{TableNote|enhancerTypes|0|name=Weapon Enhancer}}
+{{TableNote|enhancerTypes|1|name=Armor Enhancer}}
+{{TableNote|enhancerTypes|2|name=Jewelry Enhancer}}
+|}

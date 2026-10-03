@@ -13,6 +13,10 @@
   game's text and its picture on the wiki.
 - **Event stickers** (`FarmingEventStickerRepo`): the event-shop upgrades the
   Sticker Depot shows after them and counts in no total.
+- **Markets** (`FarmingMarketUpgradeRepo`): each Day and Night Market upgrade in
+  the game's order (the Day Market's eight, then the Night Market's), its text,
+  amount per level, highest level, cost and cost growth, the crop it is paid in
+  and how fast that crop moves on, and the crops found that open it.
 """
 
 from __future__ import annotations
@@ -26,6 +30,9 @@ from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
 from idleonwikibot.repos.world6.farming_event_sticker_repo import FarmingEventStickerRepo
 from idleonwikibot.repos.world6.farming_land_rank_upgrade_repo import (
     FarmingLandRankUpgradeRepo,
+)
+from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
+    FarmingMarketUpgradeRepo,
 )
 from idleonwikibot.repos.world6.farming_seed_repo import FarmingSeedRepo
 from idleonwikibot.repos.world6.farming_sticker_repo import FarmingStickerRepo
@@ -99,6 +106,12 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "image": picture(said(one.name)),
             }
             for one in source.repo(FarmingEventStickerRepo).as_list
+        ],
+        "markets": [
+            {"name": str(one.name), "text": str(one.bonus).replace("_", " "), "perLevel": one.bonus_per_level,
+             "maxLevel": one.max_level, "cost": one.cost, "costExponent": one.cost_exponent, "cropId": one.crop_id,
+             "cropIdIncrement": one.crop_id_increment, "cropsFound": one.crop_req}
+            for one in source.repo(FarmingMarketUpgradeRepo).as_list
         ],
     }
     return DataPage(

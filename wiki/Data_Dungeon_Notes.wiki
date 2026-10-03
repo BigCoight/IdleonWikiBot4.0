@@ -16,6 +16,8 @@ show your own text in. See [[Template:TableNote]] for the parameters.
 The tables and their columns:
 * <code>enemies</code>: row = the monster's name as the game spells it; <code>name</code> is the page its infobox names and links
 * <code>rooms</code>: row = the room's number (its picture's, Dung2Map<number>); <code>pass</code> and <code>wazam</code> replace the score the game needs with the editors' description; columns <code>image</code>, <code>room</code>, <code>pass</code>, <code>wazam</code>
+* <code>grandfroggers</code>: row = the summoning stage, from 0; <code>boss</code> is the Grandfrogger it summons (the game names none)
+* <code>frogParts</code>: row = the part, from 1; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>source</code>, <code>summons</code>, <code>chance</code>
 * <code>jobs</code>: row = the job's number (its picture's, Dung3Job<number>); <code>note</code> fills the Notes column
 
 The bosses' dialogue conditions are on each page, in its {{tl|NPCDialogueTable}} call.
@@ -82,4 +84,8 @@ A line that matches no row, or a call missing its closing
 {{TableNote|jobs|15|note=Top Left platform.}}
 {{TableNote|jobs|16|note=Just walk over the critter that spawns on a random platform.}}
 {{TableNote|jobs|17|note=Top Right platform.}}
+{{TableNote|grandfroggers|0|boss=Grandfrogger}}
+{{TableNote|grandfroggers|1|boss=Rotting Grandfrogger}}
+{{TableNote|grandfroggers|2|boss=Forlorn Grandfrogger}}
+{{TableNote|grandfroggers|3|boss=Vengeful Grandfrogger}}
 |}

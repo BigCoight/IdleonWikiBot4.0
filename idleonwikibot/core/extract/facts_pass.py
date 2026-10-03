@@ -20,6 +20,7 @@ from idleonwikibot.core.extract.arcade_ball import ARCADE_BALL
 from idleonwikibot.core.extract.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
 from idleonwikibot.core.extract.atom_rules import ATOM_RULES
+from idleonwikibot.core.extract.boost_cog_roll import BOOST_COG_ROLL
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
 from idleonwikibot.core.extract.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
@@ -80,6 +81,7 @@ from idleonwikibot.core.extract.pet_arena_rules import PET_ARENA_RULES
 from idleonwikibot.core.extract.post_office_rewards import POST_OFFICE_REWARDS
 from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
 from idleonwikibot.core.extract.recipe_rules import RECIPE_RULES
+from idleonwikibot.core.extract.refinery_unlocks import REFINERY_UNLOCKS
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.core.extract.ribbon_rules import RIBBON_RULES
@@ -187,6 +189,8 @@ FACTS: tuple[Fact, ...] = (
     WORSHIP_ENEMIES,
     TINY_COG_ROLL,
     JEWEL_COG_ROLL,
+    BOOST_COG_ROLL,
+    REFINERY_UNLOCKS,
     RIFT_SCREEN,
     JEWEL_RULES,
     LAB_BOARD,

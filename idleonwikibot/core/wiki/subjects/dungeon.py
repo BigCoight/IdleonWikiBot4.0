@@ -8,6 +8,12 @@ in these rows**: the pages name the ones they draw.
 
 A room's or a job's text is published as the game writes it, its running
 counter included (``{s left.``); the module leaves the counter out.
+
+`FrogPartRepo` holds Grandfrog's Gazebo's frog parts: each part's item, the
+monster that drops it and the chance, and the monster it summons;
+`FrogCauldronStageRepo` each summoning stage's ingredients, from the first.
+`DungeonKeychainBonusRepo` holds each keychain's tier and the bonus it rolls at
+its three levels; a tier's second roll draws from its keychains' bonuses.
 """
 
 from __future__ import annotations
@@ -20,7 +26,13 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.dungeons.dungeon_enemy_repo import DungeonEnemyRepo
 from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
+from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
+    DungeonKeychainBonusRepo,
+)
 from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
+from idleonwikibot.repos.dungeons.frog_cauldron_stage_repo import FrogCauldronStageRepo
+from idleonwikibot.repos.dungeons.frog_part_repo import FrogPartRepo
+from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 
 #: ``card_value`` of a monster with no card.
 NO_CARD = -1
@@ -50,6 +62,21 @@ def _enemies(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+def _frog_parts(source: Source) -> list[dict[str, Any]]:
+    items = source.repo(SpecificItemRepo)
+    out = []
+    for one in source.repo(FrogPartRepo).as_list:
+        item = items.get(str(one.item))
+        out.append({
+            "part": one.part, "item": source.item_name(str(one.item)),
+            "description": said(getattr(item, "description", "") or ""),
+            "source": source.enemy_name(str(one.source)),
+            "summons": source.enemy_name(str(one.summons)) if one.summons else None,
+            "chance": one.percent / 100 if one.percent is not None else None,
+        })
+    return out
+
+
 def dungeon_data(source: Source, version: str) -> DataPage:
     """The dungeons' monsters, rooms and jobs."""
     payload = {
@@ -63,6 +90,17 @@ def dungeon_data(source: Source, version: str) -> DataPage:
         "jobs": [
             {"job": one.index, "text": said(one.description), "required": one.required_amount}
             for one in source.repo(DungeonJobRepo).as_list
+        ],
+        "frogParts": _frog_parts(source),
+        "keychains": [
+            {"tier": one.tier, "name": str(one.display_name),
+             "bonuses": [{"bonus": str(b.bonus), "levels": [b.lvl1, b.lvl2, b.lvl3]} for b in one.bonuses]}
+            for one in source.repo(DungeonKeychainBonusRepo).as_list
+        ],
+        "grandfroggers": [
+            {"stage": one.stage,
+             "ingredients": [{"item": source.item_name(str(part.item)), "count": part.count} for part in one.ingredients]}
+            for one in source.repo(FrogCauldronStageRepo).as_list
         ],
     }
     return DataPage(

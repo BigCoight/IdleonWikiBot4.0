@@ -12,6 +12,14 @@ can be, each as likely.
 `JewelCogTierRepo` holds each Jewel Cog tier: ``jewelCogs`` gives its name, the
 chance a new cog stops at it and reaches it or better, and the boost it rolls
 (none on the first tier).
+
+``boostCogs`` (`BoostCogTierRepo`) gives each cog tier's chance of a boost and,
+given one, each area's chance (by the cog's name for it) and each stat's chance
+and range. ``refineryRanks`` (`RefinerySaltRankRepo`) gives each salt rank's
+cost multiplier, power per cycle and power cap; ``salts`` (`RefineryCostRepo`,
+`RefineryUnlockRepo`) each salt's materials and what it costs to unlock. A salt
+whose materials include the game's ``FillerMaterial`` is not released and is
+left out.
 """
 
 from __future__ import annotations
@@ -21,10 +29,14 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 from idleonwikibot.repos.world3.construction_flag_slot_repo import (
     ConstructionFlagSlotRepo,
 )
 from idleonwikibot.repos.world3.jewel_cog_tier_repo import JewelCogTierRepo
+from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
+from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
+from idleonwikibot.repos.world3.refinery_unlock_repo import RefineryUnlockRepo
 from idleonwikibot.repos.world3.tiny_cog_roll_repo import ONLY, TinyCogRollRepo
 
 
@@ -57,6 +69,35 @@ def _jewel_cogs(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+#: The game's placeholder material: a salt that asks for it is not released.
+FILLER = "FillerMaterial"
+
+
+def _boost_cogs(source: Source) -> list[dict[str, Any]]:
+    return [
+        {"name": one.name, "boostChance": one.boost_chance,
+         "areas": [{"area": a.area, "name": a.name, "chance": a.chance} for a in one.areas],
+         "stats": [{"label": s.label, "chance": s.chance, "range": [s.low, s.high]} for s in one.stats]}
+        for one in source.repo(BoostCogTierRepo).as_list
+    ]
+
+
+def _salts(source: Source) -> list[dict[str, Any]]:
+    unlocks = source.repo(RefineryUnlockRepo)
+    out: list[dict[str, Any]] = []
+    for index, one in enumerate(source.repo(RefineryCostRepo).as_list):
+        if any(str(part.item) == FILLER for part in one.cost):
+            continue
+        unlock = unlocks.get(str(index))
+        out.append({
+            "salt": source.item_name(str(one.name)),
+            "costs": [{"item": source.item_name(str(part.item)), "quantity": part.quantity} for part in one.cost],
+            "unlock": unlock.cost if unlock is not None and unlock.cost else None,
+            "unlockSalt": out[-1]["salt"] if out and unlock is not None and unlock.cost else None,
+        })
+    return out
+
+
 def construction_data(source: Source, version: str) -> DataPage:
     """The main board's and the tiny columns' flag requirements, and the Tiny and Jewel Cog tiers."""
     payload = {
@@ -65,6 +106,12 @@ def construction_data(source: Source, version: str) -> DataPage:
         "tinyFlags": _board(source, "tiny"),
         "tinyCogs": _tiny_cogs(source),
         "jewelCogs": _jewel_cogs(source),
+        "boostCogs": _boost_cogs(source),
+        "refineryRanks": [
+            {"rank": one.rank, "costMulti": one.cost_multiplier, "perCycle": one.power_per_cycle, "cap": one.power_cap}
+            for one in source.repo(RefinerySaltRankRepo).as_list
+        ],
+        "salts": _salts(source),
     }
     return DataPage(
         title="Module:Construction/data.json",
