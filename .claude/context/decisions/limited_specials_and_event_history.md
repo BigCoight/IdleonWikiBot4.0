@@ -307,3 +307,11 @@ Blueberry 37% and Plasti Doug 63% (wiki 38/62); 1, 2 or 3 monsters at 63.6%,
 Before the data was rebuilt, twelve edition builds' code facts were
 re-extracted (they predated the box rules); the published data was unchanged
 by it.
+
+**556. Chancedisplay stays; Funny 2hr Feather has its page (the maintainer,
+2026-10-03).** `{{Chancedisplay}}` already reads `1 in` and the number as
+`{{Numdisplay}}` writes it (`1 in 200 K`), the percentage on hover; kept as it
+is. `Funny 2hr Feather` (`GemP37`, a usable) had its data on the wiki and no
+page: created with the item skeleton `Funny 2hr Fishy` carries (ItemInfobox,
+ItemSources, ItemRecipe, ItemSections, ItemUsedIn), no error. The event pages
+now link no missing page; their only red links are the three banners.
