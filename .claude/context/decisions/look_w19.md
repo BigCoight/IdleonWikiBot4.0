@@ -118,3 +118,15 @@ takes number cards (T3). `style` overrides the rule with `table` (T1 on
 every width), `upgrade` or `numbers`. It is set in the subject module's
 `T.draw` spec as the table's default, and an article's `#invoke` call can
 override it with `|style=`.
+
+**20. The Research Grid is a compact board (2026-10-03).** Coordinate tiles
+and a key at every width, the key in two columns on a wider screen: ten
+columns of full text left about 92 px a card on a desktop and broke words.
+`p.cards` takes `compact = true` for such a board; Gaming's Superbits and
+Palette keep full-text cards on a desktop. Tile labels stay on one line.
+
+**21. Published 2026-10-03.** Module:GameTable, Template:GameTable/styles.css,
+Module:Research (99684-99686, then 99692-99694 for the compact board) and
+`form = 'table'` in Alchemy, Breeding, JellyOperator and Spelunking
+(99687-99690). The phone rule for `MediaWiki:Mobile.css` is with the
+maintainer.

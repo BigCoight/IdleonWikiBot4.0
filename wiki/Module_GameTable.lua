@@ -443,17 +443,20 @@ end
 --- row the game draws half a card across sits half a column over. `spec` holds:
 ---   id        the board's anchor, unique on the page; key lines are id-1, id-2..
 ---   columns   the board's width in cards
+---   compact   true for tiles and a key at every width (a board too wide
+---             for its full text on a desktop: the Research Grid)
 ---   cards     a list of { row = 0.., column = 0.., half = true for a card
 ---             set half a card to the right, style = the card's own CSS,
 ---             body = its wikitext, label = the tile's and key line's label
 ---             in place of its number (the Research Grid's coordinates) },
 ---             in the game's order, which numbers them
 function p.cards(frame, spec)
+    local compact = spec.compact and ' gt-cards-compact' or ''
     local board = {
-        '<div class="gt-cards" id="' .. spec.id .. '" style="grid-template-columns: repeat(' ..
+        '<div class="gt-cards' .. compact .. '" id="' .. spec.id .. '" style="grid-template-columns: repeat(' ..
             tostring(spec.columns * 2) .. ', minmax(0, 1fr))">',
     }
-    local key = { '<div class="gt-cards-key">' }
+    local key = { '<div class="gt-cards-key' .. compact .. '">' }
     for number, card in ipairs(spec.cards) do
         local anchor = spec.id .. '-' .. tostring(number)
         local start = card.column * 2 + 1 + (card.half and 1 or 0)

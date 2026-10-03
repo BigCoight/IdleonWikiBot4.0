@@ -1,8 +1,9 @@
-/* A board of cards drawn by Module:GameTable's p.cards (narrow from 850 px). The board keeps the
+/* A board of cards drawn by Module:GameTable's p.cards. The board keeps the
    game's shape on every screen: each card's place is set on the card itself
    (grid-row, grid-column). On a wide screen each card holds its full text and
-   the key is hidden; on a narrow one each card is a numbered tile linking to
-   its line in the key below the board. */
+   the key is hidden; on a narrow one (850 px or less), and on a compact board
+   at every width, each card is a labelled tile linking to its line in the key
+   below the board. */
 
 .gt-cards {
 	display: grid;
@@ -26,6 +27,62 @@
 	display: none;
 }
 
+/* A tile's label stays on one line (M10, not M1 / 0). */
+.gt-card-number a {
+	display: block;
+	padding: 0.6em 0;
+	white-space: nowrap;
+}
+
+.gt-cards-line {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	margin: 3px 0;
+	padding: 6px 8px;
+	border: 1px solid rgba(128, 128, 128, 0.35);
+	border-radius: 6px;
+	overflow-wrap: break-word;
+	break-inside: avoid;
+}
+
+.gt-cards-line p {
+	margin: 0;
+}
+
+.gt-cards-line:target {
+	outline: 2px solid rgba(128, 128, 128, 0.9);
+}
+
+.gt-cards-line-number {
+	flex: none;
+	min-width: 1.6em;
+	font-weight: bold;
+	text-align: center;
+}
+
+/* A compact board (the Research Grid): tiles and a key at every width; the
+   key in two columns where there is room. */
+.gt-cards-compact .gt-card {
+	padding: 0;
+}
+
+.gt-cards-compact .gt-card-text {
+	display: none;
+}
+
+.gt-cards-compact .gt-card-number {
+	display: block;
+	font-weight: bold;
+}
+
+.gt-cards-key.gt-cards-compact {
+	display: block;
+	margin: 0.5em 0;
+	columns: 2 22em;
+	column-gap: 8px;
+}
+
 @media screen and (max-width: 850px) {
 	.gt-cards {
 		gap: 3px;
@@ -42,40 +99,15 @@
 	.gt-card-number {
 		display: block;
 		font-weight: bold;
-	}
-
-	.gt-card-number a {
-		display: block;
-		padding: 0.6em 0;
+		font-size: 0.85em;
 	}
 
 	.gt-cards-key {
 		display: block;
 		margin: 0.5em 0;
 	}
-
-	.gt-cards-line {
-		display: flex;
-		gap: 8px;
-		align-items: flex-start;
-		margin: 3px 0;
-		padding: 6px 8px;
-		border: 1px solid rgba(128, 128, 128, 0.35);
-		border-radius: 6px;
-		overflow-wrap: break-word;
-	}
-
-	.gt-cards-line:target {
-		outline: 2px solid rgba(128, 128, 128, 0.9);
-	}
-
-	.gt-cards-line-number {
-		flex: none;
-		min-width: 1.6em;
-		font-weight: bold;
-		text-align: center;
-	}
 }
+
 /* The forms Module:GameTable's p.draw gives a table. Each table is drawn once
    and restyled by width; the narrow layout starts at 850 px, the wiki's own
    breakpoint. Colours are translucent so each form reads on the light and

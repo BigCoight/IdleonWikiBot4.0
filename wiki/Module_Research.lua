@@ -80,7 +80,8 @@ local function square(one)
     return out .. "<br/><small>'''Max LV:''' " .. T.amount(one.maxLevel) .. '</small>'
 end
 
--- The Research Grid as a board (Module:GameTable's p.cards), laid out as the
+-- The Research Grid as a compact board (Module:GameTable's p.cards: tiles and
+-- a key at every width, the grid being too wide for full text), laid out as the
 -- game lays it out: square n sits in column n % width and row n // width. Only
 -- the columns and rows holding a named square are drawn. Each tile is labelled
 -- with the game's coordinate, a column letter (A, B, ...) and a row number
@@ -103,7 +104,8 @@ function p.grid(frame)
         cards[#cards + 1] = { row = at.row - top, column = at.column - left, body = square(at.one),
             label = letters:sub(at.column + 1, at.column + 1) .. tostring(grid.rows - at.row) }
     end
-    return T.cards(frame, { id = frame.args.id or 'research-grid', columns = right - left + 1, cards = cards })
+    return T.cards(frame, { id = frame.args.id or 'research-grid', columns = right - left + 1, compact = true,
+        cards = cards })
 end
 
 return p
