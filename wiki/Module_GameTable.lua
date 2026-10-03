@@ -358,8 +358,28 @@ end
 -- wider one. A field with no data has no chip; a group's heading row is a
 -- heading across the cards.
 local function drawUpgrades(frame, spec, role, title, filled)
+    -- Every picture sits in one box of the table's size, so the names beside
+    -- them line up: the largest size a picture cell asks for (|40px), rounded
+    -- up to 32, 48, 64 or 80 px; 48 where none asks.
+    local asked = 0
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then
+            for _, column in ipairs(spec.columns) do
+                if role[column.id] == 'image' then
+                    for px in tostring(row.cells[column.id] or ''):gmatch('|%s*(%d+)px') do
+                        asked = math.max(asked, tonumber(px))
+                    end
+                end
+            end
+        end
+    end
+    local box = 48
+    for _, size in ipairs({ 32, 48, 64, 80 }) do
+        if asked > 0 and asked <= size then box = size break end
+        if asked > 80 then box = 80 end
+    end
     -- A list with no name column sizes its first column to the picture.
-    local out = { '<div class="gt-up' .. (title and '' or ' gt-up-untitled') .. '">' }
+    local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. '">' }
     if spec.caption and spec.caption ~= '' then
         out[#out + 1] = '<div class="gt-caption">' .. spec.caption .. '</div>'
     end
