@@ -46,11 +46,12 @@ local COLUMNS = {
     { key = 'quantity',    label = 'Quantity',    asked_only = true },
 }
 
--- What each column is on a card (Module:GameTable's role): the item's special
--- bonus is the card's text, its description a labelled line under it, and its
--- sources a labelled field like any stat. A drop chance is an item page's to
--- show, so `chance` and `quantity` are drawn only when `columns=` asks.
-local ROLES = { misc = 'long', misc2 = 'long', description = 'long', source = 'plain' }
+-- What each column is on a card (Module:GameTable's role): the item's
+-- description is the card's text; its special bonuses and its sources are
+-- labelled fields like any stat, so an item with no description is its fields
+-- alone. A drop chance is an item page's to show, so `chance` and `quantity`
+-- are drawn only when `columns=` asks.
+local ROLES = { misc = 'plain', misc2 = 'plain', description = 'long', source = 'plain' }
 
 -- Columns a list always draws, however empty. A row with no name is not a row,
 -- and a source column that disappears reads as an item with no source rather
@@ -163,7 +164,8 @@ local function draw(frame, rows, columns, caption, collapsed)
         end
         drawn[#drawn + 1] = { key = row.name or at, cells = cells }
     end
-    return T.draw(frame, { name = 'items', title = 'name', caption = caption, rows = drawn, columns = spec,
+    -- A card per item at every width; an item with no description is its fields alone.
+    return T.draw(frame, { name = 'items', form = 'upgrade', title = 'name', caption = caption, rows = drawn, columns = spec,
         class = 'wikitable sortable' .. (collapsed and ' mw-collapsible mw-collapsed' or '') })
 end
 
