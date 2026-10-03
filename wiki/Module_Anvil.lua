@@ -11,10 +11,6 @@
 -- p.forgeRows  {{ForgeSlot/row}} for each recipe whose item contains match=,
 --               in tab order (the Smithing page's anvil tab recipes)
 -- p.eachItem   a template once per recipe item, its name as Item= (Data:RecipeDetails)
--- p.componentRows  the items recipes cost, as rows of a template: recipe= and
---               component= are text the recipe's and the cost's names contain;
---               each row gets Name, Image, quest (the recipe's item), sellprice
---               and source, in Slab order (Quest Items' token components)
 -- p.smithed     (Lua) whether an item has an anvil recipe
 -- p.recipeFrom  (Lua) an item's recipe sources as plain links, '' where none is known
 -- p.usedIn      (Lua) the recipes that cost an item: { {item=, quantity=}, ... }, by item
@@ -170,39 +166,6 @@ function p.eachItem(frame)
     table.sort(items)
     local out = {}
     for _, item in ipairs(items) do out[#out + 1] = frame:expandTemplate { title = template, args = { Item = item } } end
-    return table.concat(out)
-end
-
-function p.componentRows(frame)
-    local recipeHas, componentHas = frame.args.recipe or '', frame.args.component or ''
-    local template = frame.args.template or 'InfoItem/Questitemrow'
-    local Sources = require('Module:ItemSources')
-    local rows, seen = {}, {}
-    for _, tab in ipairs(data.tabs) do
-        for _, recipe in ipairs(tab.recipes) do
-            if mw.ustring.find(recipe.item, recipeHas, 1, true) then
-                for _, cost in ipairs(recipe.costs) do
-                    local key = cost.item .. '|' .. recipe.item
-                    if mw.ustring.find(cost.item, componentHas, 1, true) and not seen[key] then
-                        seen[key] = true
-                        local found = mw.ext.cargo.query('ItemData', 'InternalName,SellPrice,SlabOrder',
-                            { where = 'Name="' .. cost.item:gsub('"', '\\"') .. '"', limit = 1 })[1] or {}
-                        rows[#rows + 1] = { order = tonumber(found.SlabOrder) or math.huge, args = {
-                            Name = cost.item, Image = '[[File:' .. cost.item .. '.png]]', quest = recipe.item,
-                            sellprice = found.SellPrice or '',
-                            source = found.InternalName and Sources.summary(found.InternalName, cost.item) or '',
-                        } }
-                    end
-                end
-            end
-        end
-    end
-    table.sort(rows, function(x, y)
-        if x.order ~= y.order then return x.order < y.order end
-        return x.args.Name < y.args.Name
-    end)
-    local out = {}
-    for _, row in ipairs(rows) do out[#out + 1] = frame:expandTemplate { title = template, args = row.args } end
     return table.concat(out)
 end
 

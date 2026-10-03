@@ -636,6 +636,10 @@
   "title": "Module:Anvil"
  },
  {
+  "file": "Module_QuestItems.lua",
+  "title": "Module:QuestItems"
+ },
+ {
   "file": "Module_Beanstalk.lua",
   "title": "Module:Beanstalk"
  },
