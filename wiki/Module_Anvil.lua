@@ -207,25 +207,24 @@ function p.tab(frame)
     end
     local rows = {}
     for _, recipe in ipairs(tab.recipes) do
-        local cells = {
-            craft = string.format('%d', recipe.craft), item = '{{ItemDisplay|' .. recipe.item .. '}}',
-            exp = T.amount(recipe.exp), level = string.format('%d', recipe.level), from = sources(recipe),
-        }
-        for at, cost in ipairs(recipe.costs) do
-            cells['cost' .. at] = '{{ItemDisplay|' .. cost.item .. '}} ' .. T.amount(cost.quantity)
+        local costs = {}
+        for _, cost in ipairs(recipe.costs) do
+            costs[#costs + 1] = '{{ItemDisplay|' .. cost.item .. '}} ' .. T.amount(cost.quantity)
         end
-        rows[#rows + 1] = { key = recipe.item, cells = cells }
+        rows[#rows + 1] = { key = recipe.item, cells = {
+            craft = string.format('%d', recipe.craft), item = '{{ItemDisplay|' .. recipe.item .. '}}',
+            exp = T.amount(recipe.exp), level = string.format('%d', recipe.level),
+            recipe = table.concat(costs, '<br>'), from = sources(recipe),
+        } }
     end
-    -- Number cards: the item names each card, every other field labelled under
-    -- it -- the recipe's resources first, where the recipe is unlocked last.
-    return T.draw(frame, { name = 'tab' .. string.format('%d', n), form = 'numbers',
+    -- Cards: the item, its number, EXP and level as fields; the recipe is the
+    -- card's text, and where it is unlocked a labelled line under it.
+    return T.draw(frame, { name = 'tab' .. string.format('%d', n), form = 'upgrade',
         class = 'wikitable sortable mw-collapsible',
         caption = '[[File:' .. tab.tier .. ' Tier.png|300px]]', rows = rows, columns = {
-            { id = 'craft', head = '#', align = 'center' }, { id = 'item', head = 'Item' }, { id = 'exp', head = 'Exp' },
-            { id = 'level', head = '[[File:Smithing.png|25px|link=Smithing]]LV', align = 'center' },
-            { id = 'cost1', head = 'Resource 1' }, { id = 'cost2', head = 'Resource 2' },
-            { id = 'cost3', head = 'Resource 3' }, { id = 'cost4', head = 'Resource 4' },
-            { id = 'from', head = 'Recipe From' } } })
+            { id = 'item', head = 'Item', role = 'plain' }, { id = 'craft', head = '#', align = 'center' },
+            { id = 'exp', head = 'Exp' }, { id = 'level', head = '[[File:Smithing.png|25px|link=Smithing]]LV', align = 'center' },
+            { id = 'recipe', head = 'Recipe', role = 'long' }, { id = 'from', head = 'Recipe From', role = 'long' } } })
 end
 
 return p

@@ -1,5 +1,6 @@
 local p = {}
 
+local T = require('Module:GameTable')
 local Sources = require('Module:ItemSources')
 
 -- Lists the items of a type, in two tables: what can be obtained and what
@@ -41,9 +42,15 @@ local COLUMNS = {
     { key = 'description', label = 'Description', field = 'Description' },
     { key = 'sellprice',   label = 'Sell Price',  field = 'SellPrice' },
     { key = 'source',      label = 'Source' },
-    { key = 'chance',      label = 'Chance' },
-    { key = 'quantity',    label = 'Quantity' },
+    { key = 'chance',      label = 'Chance',      asked_only = true },
+    { key = 'quantity',    label = 'Quantity',    asked_only = true },
 }
+
+-- What each column is on a card (Module:GameTable's role): the item's special
+-- bonus is the card's text, its description a labelled line under it, and its
+-- sources a labelled field like any stat. A drop chance is an item page's to
+-- show, so `chance` and `quantity` are drawn only when `columns=` asks.
+local ROLES = { misc = 'long', misc2 = 'long', description = 'long', source = 'plain' }
 
 -- Columns a list always draws, however empty. A row with no name is not a row,
 -- and a source column that disappears reads as an item with no source rather
@@ -136,34 +143,28 @@ local function hiding(said)
     return out
 end
 
-local function draw(rows, columns, caption, collapsed)
+local function draw(frame, rows, columns, caption, collapsed)
     if #rows == 0 then return '' end
-    local out = {
-        '{| class="wikitable sortable' ..
-            (collapsed and ' mw-collapsible mw-collapsed' or '') .. '"',
-        '|+ ' .. caption,
-    }
-    local head = {}
-    for _, column in ipairs(columns) do head[#head + 1] = column.label end
-    out[#out + 1] = '! ' .. table.concat(head, ' !! ')
-    for _, row in ipairs(rows) do
-        out[#out + 1] = '|-'
+    local drawn, spec = {}, {}
+    for _, column in ipairs(columns) do
+        spec[#spec + 1] = { id = column.key, head = column.label, role = ROLES[column.key],
+            align = (column.key ~= 'name' and column.key ~= 'image') and 'center' or nil }
+    end
+    for at, row in ipairs(rows) do
+        local cells = {}
         for _, column in ipairs(columns) do
             local said = row[column.key] or ''
-            if column.key == 'name' or column.key == 'image' then
-                out[#out + 1] = '|' .. said
-            elseif column.key == 'sellprice' then
-                out[#out + 1] = '|style="text-align:center"|' ..
-                    (blank(said) and '' or
-                     ('<span style="display:none">' .. said .. '</span>{{Coindisplay|' ..
-                      said .. '}}'))
-            else
-                out[#out + 1] = '|style="text-align:center"|' .. said
+            if column.key == 'sellprice' then
+                -- The hidden figure sorts the column; the coins show it.
+                said = blank(said) and '' or
+                    ('<span style="display:none">' .. said .. '</span>{{Coindisplay|' .. said .. '}}')
             end
+            cells[column.key] = said
         end
+        drawn[#drawn + 1] = { key = row.name or at, cells = cells }
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    return T.draw(frame, { name = 'items', title = 'name', caption = caption, rows = drawn, columns = spec,
+        class = 'wikitable sortable' .. (collapsed and ' mw-collapsible mw-collapsed' or '') })
 end
 
 --- What to order the query by, from `sort=`.
@@ -332,7 +333,7 @@ function p.render(frame)
         end
         if #together == 0 then return "''No item matches.''" end
         return frame:preprocess(
-            draw(together, filled(together, asked, hidden), caption, collapsed))
+            draw(frame, together, filled(together, asked, hidden), caption, collapsed))
     end
 
     for _, group in ipairs(GROUPS) do
@@ -343,7 +344,7 @@ function p.render(frame)
             -- introduces, so it keeps the caption it was given.
             local said = (how_many == 1) and caption or (caption .. group.suffix)
             parts[#parts + 1] =
-                draw(rows, filled(rows, asked, hidden), said, collapsed)
+                draw(frame, rows, filled(rows, asked, hidden), said, collapsed)
         end
     end
     if #parts == 0 and wanted_groups ~= nil then
