@@ -19,6 +19,7 @@
 
 local data = mw.loadJsonData('Module:Farming/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -209,10 +210,10 @@ function p.marketCalc(frame)
         rows = { { raw = "!colspan='4'|" .. title }, unpack(rows) }, columns = { { id = 'card' } } })
 end
 
--- An Exotic upgrade's bonus over a level, from its curve: per x level (add),
--- or x1 x level / (x2 + level) (decay). `scale` divides the bonus (100 for the
--- game's } multiplier); `level` is the formula's level field. `exoticNotation`
--- writes the same curve as every table writes it.
+-- An Exotic upgrade's bonus over a level, from its curve, in the gadget's
+-- formula language: per x level (add), or x1 x level / (x2 + level) (decay).
+-- `scale` divides the bonus (100 for the game's } multiplier); `level` is the
+-- formula's level field.
 local function exoticCurve(curve, scale, level)
     if curve.kind == 'decay' then
         return figure(curve.x1 / scale) .. ' * ' .. level .. ' / (' .. figure(curve.x2) .. ' + ' .. level .. ')'
@@ -220,26 +221,22 @@ local function exoticCurve(curve, scale, level)
     return figure(curve.per / scale) .. ' * ' .. level
 end
 
-local function exoticNotation(curve, scale)
-    if curve.kind == 'decay' then
-        return figure(curve.x1 / scale) .. ' × level ÷ (' .. figure(curve.x2) .. ' + level)'
-    end
-    return figure(curve.per / scale) .. ' per level'
-end
-
 -- The bonus cell: the game's text with { as the bonus and } as 1 + the bonus in
 -- hundredths, each rounded to two places as the market draws them, and $ as
--- the bonus rounded up. Before a level is typed each reads as its curve; the
--- closing brace is &#125; so the template call does not take it.
+-- the bonus rounded up. Before a level is typed each reads as its curve, in
+-- Module:PerLevel's notation; the game's text carries the x after }, so the
+-- notation's own is dropped. The closing brace is &#125; so the template call
+-- does not take it.
 local function exoticText(one, level)
     local function field(formula, notation)
-        return "'''{{Calculator|type=plain|formula=" .. formula .. '|default={' .. notation .. "&#125;}}'''"
+        return "'''{{Calculator|type=plain|formula=" .. formula .. '|default=' ..
+            notation:gsub('}$', '&#125;') .. "}}'''"
     end
     local curve = one.curve
     return T.text(one.text, {
-        ['{'] = field('round(' .. exoticCurve(curve, 1, level) .. ', 2)', exoticNotation(curve, 1)),
-        ['}'] = field('round(1 + ' .. exoticCurve(curve, 100, level) .. ', 2)', '1 + ' .. exoticNotation(curve, 100)),
-        ['$'] = field('ceil(' .. exoticCurve(curve, 1, level) .. ')', '⌈' .. exoticNotation(curve, 1) .. '⌉'),
+        ['{'] = field('round(' .. exoticCurve(curve, 1, level) .. ', 2)', PerLevel.text(curve, 'value')),
+        ['}'] = field('round(1 + ' .. exoticCurve(curve, 100, level) .. ', 2)', (PerLevel.text(curve, 'multi'):gsub('x$', ''))),
+        ['$'] = field('ceil(' .. exoticCurve(curve, 1, level) .. ')', PerLevel.text(curve, 'up')),
     })
 end
 
@@ -257,7 +254,9 @@ function p.exotic(frame)
             next = when({ one.name }),
         } }
     end
+    -- A table, not cards: it sorts by Next Available, this week's first.
     return T.draw(frame, { name = 'exotic', notes = reader(), caption = frame.args.caption or 'Exotic Market',
+        form = 'table',
         class = 'wikitable wikitable-sortable mw-collapsible',
         attrs = "data-sortable-options='Next Available=Currently Available' data-sortable-default='Next Available=Currently Available'",
         columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
