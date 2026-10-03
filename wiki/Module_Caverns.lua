@@ -483,7 +483,7 @@ function p.majiks(frame)
             noteAt = 2,
         }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Max Level' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption or 'Hole Majik', { 'Name', 'Bonus', 'Max Level' }, rows)
 end
 
 function p.fountain(frame)
@@ -531,7 +531,7 @@ function p.measurements(frame)
             STATS[one.statIndex] or titled(one.stat), resource(one.currency),
         }
     end
-    return drawn(frame, classOf(frame), frame.args.caption,
+    return drawn(frame, classOf(frame), frame.args.caption or 'Measurements',
         { 'Level', 'Image', 'Bonus', 'Multi Stat', 'Cost' }, rows)
 end
 

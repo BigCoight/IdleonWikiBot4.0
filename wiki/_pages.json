@@ -432,6 +432,10 @@
   "title": "Module:GameTable"
  },
  {
+  "file": "Module_GameTable_titles.json",
+  "title": "Module:GameTable/titles.json"
+ },
+ {
   "file": "Module_Gemshop.lua",
   "title": "Module:Gemshop"
  },

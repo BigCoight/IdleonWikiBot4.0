@@ -44,7 +44,7 @@ end
 local function enemy(notes, name, count)
     local note = notes.get('enemies', name) or {}
     local shown = (note.shown and note.shown ~= '') and note.shown or ('{{Enemy|' .. name .. '}}')
-    return shown .. ' x ' .. T.amount(count)
+    return T.amount(count) .. 'x ' .. shown
 end
 
 function p.waves(frame)
@@ -73,8 +73,8 @@ function p.waves(frame)
         rows[#rows + 1] = { key = string.format('%d', number), cells = cells }
     end
     rows[#rows + 1] = { key = 'Total', cells = { wave = 'Total',
-        enemy1 = '[[File:' .. one.name .. '_Colosseum.png]] x ' .. T.amount(total) } }
-    return T.draw(frame, { name = 'enemies', notes = notes, form = 'table', caption = caption,
+        enemy1 = T.amount(total) .. 'x [[File:' .. one.name .. '_Colosseum.png]]' } }
+    return T.draw(frame, { name = 'enemies', notes = notes, form = 'upgrade', caption = caption,
         class = 'wikitable sortable mw-collapsible' .. collapsed, style = 'width:100%;', rows = rows, columns = {
             { id = 'wave', head = 'Wave', align = 'center' }, { id = 'enemy1', head = 'Enemy 1' },
             { id = 'enemy2', head = 'Enemy 2' }, { id = 'enemy3', head = 'Enemy 3' }, { id = 'enemy4', head = 'Enemy 4' } } })

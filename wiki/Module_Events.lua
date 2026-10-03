@@ -71,7 +71,7 @@ local function currency(slot, quantity)
     else
         label = '{{Icons|' .. shown.icon .. '|link=' .. (shown.link or '') .. '|text=' .. shown.name .. '}}'
     end
-    return label .. ' ' .. T.amount(quantity) .. 'x'
+    return T.amount(quantity) .. 'x ' .. label
 end
 
 --- `12`, or `12-15` for a range, as amounts.
@@ -147,7 +147,7 @@ local function box_lines(frame, box)
                 opened = opened, chance = at.chance >= 1 and 'Certain' or T.chance(at.chance),
             } }
         end
-        out[#out + 1] = T.draw(frame, {
+        out[#out + 1] = T.draw(frame, { caption = 'Rare Drop Chance by Box Opened',
             columns = { { id = 'opened', head = 'Opened' }, { id = 'chance', head = 'Chance on that one' } },
             rows = rows,
         })
@@ -161,13 +161,13 @@ function p.prizes(frame)
     for _, tier in ipairs(one.minigame.tiers) do
         local prizes = {}
         for _, rank in ipairs(tier.ribbons) do
-            prizes[#prizes + 1] = '{{Icons|Ribbon Rank ' .. rank .. '|text=Ribbon Rank ' .. rank .. '}} 1x'
+            prizes[#prizes + 1] = '1x {{Icons|Ribbon Rank ' .. rank .. '|text=Ribbon Rank ' .. rank .. '}}'
         end
         for _, paid in ipairs(tier.currencies) do
             prizes[#prizes + 1] = currency(paid.slot, paid.quantity)
         end
         for _, given in ipairs(tier.items) do
-            prizes[#prizes + 1] = item(given.name) .. ' ' .. T.amount(given.quantity) .. 'x'
+            prizes[#prizes + 1] = T.amount(given.quantity) .. 'x ' .. item(given.name)
         end
         rows[#rows + 1] = {
             key = tier.tier,
@@ -229,7 +229,7 @@ local function spawn_tables(frame, box, part)
         end
         out[#out + 1] = T.draw(frame, {
             class = frame.args.class or 'wikitable',
-            caption = frame.args.caption,
+            caption = frame.args.caption or 'Spawned Monsters',
             columns = { { id = 'monster', head = 'Spawns' }, { id = 'chance', head = 'Chance' } },
             rows = spawned,
         })
@@ -247,7 +247,7 @@ local function spawn_tables(frame, box, part)
         end
         out[#out + 1] = T.draw(frame, {
             class = frame.args.class or 'wikitable',
-            caption = frame.args.caption,
+            caption = frame.args.caption or 'Monsters Spawned',
             columns = { { id = 'count', head = 'Monsters' }, { id = 'chance', head = 'Chance' } },
             rows = counted,
         })
@@ -297,7 +297,7 @@ function p.box(frame)
     if #rows > 0 then
         out[#out + 1] = T.draw(frame, {
             class = frame.args.class or 'wikitable',
-            caption = frame.args.caption,
+            caption = frame.args.caption or 'Box Drops',
             columns = { { id = 'item', head = 'Item' }, { id = 'chance', head = 'Chance' },
                 { id = 'amount', head = 'Amount' } },
             rows = rows,
@@ -334,7 +334,7 @@ function p.uses(frame)
         } }
     end
     return T.draw(frame, {
-        caption = frame.args.caption,
+        caption = frame.args.caption or 'Outcomes',
         columns = { { id = 'item', head = 'Outcome' }, { id = 'chance', head = 'Chance' },
             { id = 'amount', head = 'Amount' } },
         rows = rows,
