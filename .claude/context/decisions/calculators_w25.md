@@ -244,3 +244,11 @@ draft: 233 articles, 3,086 fields, 0 errors, 0 leaked braces
   `api.php` (revision content) and `$.globalEval`.
 - In the browser pane a page's scripts sometimes fail to load (`mw.hook`
   missing); reload the page.
+
+**24. GameCalculator is installed (the maintainer, 2026-10-04).**
+`MediaWiki:Gadget-GameCalculator.js` 100427 is byte-identical to build
+ed9fceae; `MediaWiki:Gadgets-definition` 100428 carries
+`* GameCalculator[ResourceLoader|default|categories=Pages using gadget GameCalculator]|GameCalculator.js`
+below Calculator's line. On the sandbox, logged out, the module is "ready" and,
+with the content hook fired (the browser pane never fires it), takes the 11
+fields and computes as the test copy did.
