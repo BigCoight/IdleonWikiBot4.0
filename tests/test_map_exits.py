@@ -2,8 +2,17 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
+import pytest
+
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.version import Version
+
+
+@pytest.fixture
+def v122(extracted: Callable[..., Version]) -> Version:
+    return extracted("1.22")
 
 
 def test_froggy_fields_exits_and_its_one_gated_portal(v122: Version) -> None:
