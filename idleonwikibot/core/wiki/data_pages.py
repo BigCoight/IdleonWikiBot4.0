@@ -241,12 +241,30 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
 )
 
 
-def pages(source: Source, version: str) -> list[DataPage]:
+#: Builders run only when a run asks for their page by name (``--only``).
+#: `Module:Events/data.json` reads each edition from its own build, and the
+#: pre-1.00 builds are extracted in W20's worktree, not in `main`'s
+#: `generated/sections` (the maintainer, 2026-10-03: skip it unless requested).
+ON_REQUEST: dict[Callable[[Source, str], DataPage], str] = {
+    events_page.events_data: "Module:Events/data.json",
+}
+
+
+def pages(source: Source, version: str, only: str | None = None) -> list[DataPage]:
     """Every page this project owns, for one build.
 
     Only the data page is generated. The module, the store template and the
     page that runs it are written once by a person and do not change with a
     build, so they are not rewritten every run -- a page nothing has to say
     anything new about should not appear in a diff.
+
+    Args:
+        only: The text ``--only`` names, or None. A builder in `ON_REQUEST` runs
+            only when this text is in its page's title.
     """
-    return [build(source, version) for build in BUILDERS]
+    wanted = (only or "").lower()
+    return [
+        build(source, version)
+        for build in BUILDERS
+        if build not in ON_REQUEST or (wanted and wanted in ON_REQUEST[build].lower())
+    ]

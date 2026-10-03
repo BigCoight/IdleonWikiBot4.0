@@ -76,7 +76,7 @@ def build_pages(args: argparse.Namespace) -> tuple[str, list[DataPage]]:
         Archive(args.archive_root), args.version, args.sections_root
     )
     source = Source.for_version(Version(resolved.label, args.sections_root))
-    owned = data_pages.pages(source, resolved.label)
+    owned = data_pages.pages(source, resolved.label, args.only)
     if args.only:
         wanted = args.only.lower()
         owned = [one for one in owned if wanted in one.title.lower()]
