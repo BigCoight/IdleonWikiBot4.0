@@ -42,9 +42,15 @@ local COLUMNS = {
     { key = 'description', label = 'Description', field = 'Description' },
     { key = 'sellprice',   label = 'Sell Price',  field = 'SellPrice' },
     { key = 'source',      label = 'Source' },
-    { key = 'chance',      label = 'Chance' },
-    { key = 'quantity',    label = 'Quantity' },
+    { key = 'chance',      label = 'Chance',      asked_only = true },
+    { key = 'quantity',    label = 'Quantity',    asked_only = true },
 }
+
+-- What each column is on a card (Module:GameTable's role): the item's special
+-- bonus is the card's text, its description a labelled line under it, and its
+-- sources a labelled field like any stat. A drop chance is an item page's to
+-- show, so `chance` and `quantity` are drawn only when `columns=` asks.
+local ROLES = { misc = 'long', misc2 = 'long', description = 'long', source = 'plain' }
 
 -- Columns a list always draws, however empty. A row with no name is not a row,
 -- and a source column that disappears reads as an item with no source rather
@@ -141,7 +147,7 @@ local function draw(frame, rows, columns, caption, collapsed)
     if #rows == 0 then return '' end
     local drawn, spec = {}, {}
     for _, column in ipairs(columns) do
-        spec[#spec + 1] = { id = column.key, head = column.label,
+        spec[#spec + 1] = { id = column.key, head = column.label, role = ROLES[column.key],
             align = (column.key ~= 'name' and column.key ~= 'image') and 'center' or nil }
     end
     for at, row in ipairs(rows) do
