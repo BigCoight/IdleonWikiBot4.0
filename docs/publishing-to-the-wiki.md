@@ -354,6 +354,7 @@ sends nothing.
 | `Module:TalentTab/data.json` | `TalentTabs` |
 | `Module:Tasks/data.json` | none: drawn from the JSON |
 | `Module:Tesseract/data.json` | none: drawn from the JSON |
+| `Module:TheRift/data.json` | none: drawn from the JSON |
 | `Module:Tome/data.json` | `Tome` |
 | `Module:Trapping/data.json` | none: drawn from the JSON |
 | `Module:UpgradeVault/data.json` | none: drawn from the JSON |

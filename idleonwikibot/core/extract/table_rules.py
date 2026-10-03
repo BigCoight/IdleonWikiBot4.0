@@ -161,6 +161,10 @@ FLAG_RULES = rules_fact(
     "flag_rules", "WorkbenchStuff", ("FlagReq",),
     "a Construction board slot's flag requirement by its slot",
 )
+RIFT_RULES = rules_fact(
+    "rift_rules", "RiftStuff", ("Mob", "mobHP", "Task", "riftBonus"),
+    "a Rift level's monster, health and task, and the level each Rift bonus opens at",
+)
 WORSHIP_MOB_RULES = rules_fact(
     "worship_mob_rules", "2inputs", ("WorshipMobHpMulti",),
     "a Worship enemy's health multiplier by its size and rank",
@@ -323,6 +327,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     ARCADE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,
+    RIFT_RULES,
     COIN_DROP,
     BREEDING_RULES,
     EGG_RULES,

@@ -1,0 +1,38 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything The Rift's tables need that the game does not state. [[Module:TheRift]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to
+show your own text in. See [[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>challenges</code>: row = the Rift level; columns <code>level</code>, <code>picture</code>, <code>name</code>, <code>health</code>, <code>task</code>
+* <code>bonuses</code>: row = the bonus's name as the game spells it; columns <code>level</code>, <code>icon</code>, <code>bonus</code>, <code>description</code>; <code>link</code> is the page the name links to, and <code>after</code> is shown under the description
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|challenges|41|picture=[[File:Ghost (Event) Idle.gif|40px]]|name=[[Ghost (Event)|Ghost]]}}
+{{TableNote|bonuses|Trap Box Vacuum|link=Trapping}}
+{{TableNote|bonuses|Infinite Stars|link=Star Signs}}
+{{TableNote|bonuses|Skill Mastery|link=The_Rift#Skill_Mastery|description=No in game description. Gain various account wide bonuses based on each skill's total skill level across all players. Bonuses can be seen by going into the rift map and pressing the bonus.}}
+{{TableNote|bonuses|Eclipse Skulls|link=Deathnote}}
+{{TableNote|bonuses|Stamp Mastery|link=Stamps}}
+{{TableNote|bonuses|Eldritch Artifact|link=Artifacts}}
+{{TableNote|bonuses|Vial Mastery|link=Alchemy/Vials}}
+{{TableNote|bonuses|Construct Mastery|link=Construction|description=No in game description. Total construction levels across buildings grant bonuses. Bonuses can be seen by going into the rift map and pressing the bonus.}}
+{{TableNote|bonuses|Ruby Cards|link=Cards}}
+{{TableNote|bonuses|Killroy Prime|link=Killroy's Slaughterhouse}}
+{{TableNote|bonuses|Sneak Mastery|link=Sneaking|after={{SkillMasteryTable|Sneak|collapsed=yes}}}}
+{{TableNote|bonuses|Cooking Mastery|link=Cooking}}
+|}

@@ -10,13 +10,14 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import breeding, cooking, laboratory
+from idleonwikibot.core.wiki.subjects import breeding, cooking, laboratory, the_rift
 from idleonwikibot.repos.version import Version
 
 BUILDERS = [
     cooking.cooking_data,
     laboratory.laboratory_data,
     breeding.breeding_data,
+    the_rift.the_rift_data,
 ]
 
 
@@ -69,3 +70,19 @@ def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: 
     assert page["arenaWaves"][0]["enemies"] == ["Dig Doug", "Dig Doug", "Dig Doug"]
     # The arena's own health rule: wave 1 is 273 in cycle 0, where the wiki wrote 225.
     assert round(page["arenaWaves"][0]["health"][0]) == 273
+
+
+def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
+    page = _page(the_rift.the_rift_data, extracted("1.22"))
+    challenges = page["challenges"]
+    # Levels 1 to 65 set a task; level 66's task has no progress mark and ends the Rift.
+    assert len(challenges) == 66
+    assert "{" not in challenges[-1]["task"] and all("{" in one["task"] for one in challenges[:-1])
+    # 5,000,000 at level 1, then 1.112 times that at level 2 (the wiki's 5,560,000).
+    assert [round(one["health"]) for one in challenges[:2]] == [5_000_000, 5_560_000]
+    assert challenges[0]["monster"] == "Slime"
+    bonuses = page["bonuses"]
+    # Bonus n opens once Rift[0] reaches 5n: level 5n + 1.
+    assert [one["opensAt"] for one in bonuses[:3]] == [6, 11, 16]
+    assert bonuses[2]["name"] == "Skill Mastery" and bonuses[2]["description"] is None
+    assert bonuses[0]["description"].startswith("The trapper drone in World 3")

@@ -264,6 +264,10 @@
   "title": "Data:Atom Collider Notes"
  },
  {
+  "file": "Data_The_Rift_Notes.wiki",
+  "title": "Data:The Rift Notes"
+ },
+ {
   "file": "Data_Tome_notes.wiki",
   "title": "Data:Tome notes"
  },
@@ -582,6 +586,10 @@
  {
   "file": "Module_Construction.lua",
   "title": "Module:Construction"
+ },
+ {
+  "file": "Module_TheRift.lua",
+  "title": "Module:TheRift"
  },
  {
   "file": "Module_UpgradeVault.lua",
