@@ -46,3 +46,12 @@ Traced in 1.22's bundle:
   colour 0x0099CC): its line-width radius.
 - Decision: circles as the game draws them; name on hover linking to the row;
   the game's own pictures uploaded fresh.
+
+## Not mine: Module:Spelunking/data.json's upgrades differ from a fresh build
+
+Since main's merge (W22/W23), a fresh build splits each Spelunking shop
+upgrade's running-total line out of its description (`totalBonus` gains
+"You've found # of these so far.", "which is currently ^! Total Bonus: ...").
+The live data predates it. W16 published only its own `pageReads` key on top of
+the live data (revision after 99470), so that change is still unpublished:
+the task that made it publishes it with its module.
