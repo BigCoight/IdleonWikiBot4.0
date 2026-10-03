@@ -1151,6 +1151,25 @@ NOW_HELD = {
     "coral reef fish": "CoralReefFishRepo",
     "Dancing Coral upgrades": "DancingCoralUpgradeRepo",
     "coral reef levels": "TomeEpilogueBonusRepo",
+    # Task 10 (merged 2026-10-02).
+    "island expeditions": "IslandExpeditionRepo",
+    "minigames": "MinigameUpgradeRepo",
+    "pet food": "CompanionFoodRepo",
+    "kitchen upgrades": "CookingKitchenRepo",
+    "gallery": "GallerySlotGradeRepo",
+    "MSA bonuses": "MsaBonusRepo",
+    "Masterius tasks": "MasterClassTaskRepo",
+    "egg rarities": "BreedingEggRarityRepo",
+    "breedability": "BreedingHeartRepo",
+    "equinox bar": "EquinoxBarRepo",
+    "post office streaks": "PostOfficeStreakRepo",
+    "sailing chests": "SailingChestTierRepo",
+    "ship tiers": "SailingShipFrameRepo",
+    "gaming snail": "GamingSnailRankRepo",
+    "pet arena waves": "BreedingInfiniteTerritoryRepo",
+    "skilling resource nodes": "MonsterRepo",
+    "obol rules": "ObolRuleRepo",
+    "dungeon summoning": "FrogCauldronStageRepo",
 }
 
 
