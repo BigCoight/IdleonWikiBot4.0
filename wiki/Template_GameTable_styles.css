@@ -175,6 +175,10 @@
    fields right. */
 .gt-up {
 	margin: 0.5em 0;
+}
+
+/* The cards themselves, under the caption: the part that folds. */
+.gt-list {
 	border: 1px solid rgba(128, 128, 128, 0.45);
 	border-radius: 6px;
 }
@@ -306,7 +310,7 @@
 @media screen and (max-width: 850px) {
 	/* Form upgrade, narrow: a card per row, the fields as chips above the
 	   text; cards one height per row, content at the top. */
-	.gt-up {
+	.gt-list {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 		align-items: stretch;

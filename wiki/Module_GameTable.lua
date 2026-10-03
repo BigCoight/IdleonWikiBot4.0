@@ -385,10 +385,16 @@ local function drawUpgrades(frame, spec, role, title, filled)
         if asked > 80 then box = 80 end
     end
     -- A list with no name column sizes its first column to the picture.
-    local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. '">' }
+    -- A table written to fold (mw-collapsible, mw-collapsed to start folded)
+    -- folds as cards too: the caption stays, the cards are the folding content.
+    local class = ' ' .. (spec.class or '') .. ' '
+    local folds = class:find(' mw-collapsible ', 1, true) and
+        (' mw-collapsible' .. (class:find(' mw-collapsed ', 1, true) and ' mw-collapsed' or '')) or ''
+    local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. folds .. '">' }
     if spec.caption and spec.caption ~= '' then
         out[#out + 1] = '<div class="gt-caption">' .. spec.caption .. '</div>'
     end
+    out[#out + 1] = '<div class="gt-list' .. (folds ~= '' and ' mw-collapsible-content' or '') .. '">'
     for _, row in ipairs(spec.rows) do
         if row.raw then
             out[#out + 1] = '<div class="gt-group">' .. rawText(row.raw) .. '</div>'
@@ -439,7 +445,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
                 '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text .. '</div>'
         end
     end
-    out[#out + 1] = '</div>'
+    out[#out + 1] = '</div></div>'
     return table.concat(out, '\n')
 end
 
