@@ -32,7 +32,7 @@ def run(w: Wiki, token: str, fn: str, args: dict[str, str]) -> str:
 CALLS = [
     ("preview", {"module": "Tesseract", "fn": "upgrades", "style": s}) for s in ("T1", "U2", "U3", "U2/U3", "U2/T1")
 ] + [
-    ("preview", {"module": "Alchemy", "fn": "vialLevels", "style": s, "caption": "Vials by Level"}) for s in ("T1", "T2", "T3")
+    ("preview", {"module": "Alchemy", "fn": "vialLevels", "style": s, "caption": "Vials by Level"}) for s in ("T1", "T2", "T3", "T4")
 ] + [
     ("preview", {"module": "Alchemy", "fn": "charge", "style": "T2", "caption": "Charge Requirement for each bubble"}),
 ] + [("board", {"style": s, "id": s.replace("/", "")}) for s in ("B1", "B2", "B3", "B3/B2")]

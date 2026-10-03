@@ -96,12 +96,14 @@
 .gtl-pairs {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-	align-items: start;
+	align-items: stretch;
 	gap: 8px;
 	margin: 0.5em 0;
 }
 
 .gtl-card {
+	display: flex;
+	flex-direction: column;
 	min-width: 0;
 	padding: 8px 10px;
 	border: 1px solid rgba(128, 128, 128, 0.45);
@@ -131,7 +133,8 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin-top: 6px;
+	margin-top: auto;
+	padding-top: 6px;
 	font-size: 0.85em;
 }
 
@@ -167,7 +170,8 @@
 }
 
 .gtl-fields {
-	margin-top: 6px;
+	margin-top: auto;
+	padding-top: 6px;
 }
 
 .gtl-pair {

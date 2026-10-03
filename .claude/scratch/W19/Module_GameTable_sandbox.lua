@@ -6,7 +6,7 @@
 --            subject hands Module:GameTable:
 --            {{#invoke:GameTable/sandbox|preview|module=Tesseract|fn=upgrades|style=U2}}
 --            style: T1 refined table, T2 compact table, T3 card per row on a
---            phone, U2 card per row, U3 two-column list; A/B draws A on a phone
+--            phone, T4 card per row with label and value lines, U2 card per row, U3 two-column list; A/B draws A on a phone
 --            and B on a wider screen.
 -- p.board    the Research Grid as a board: style B1 numbered tiles, B2 named
 --            tiles, B3 coordinate tiles; A/B as above.
@@ -172,6 +172,7 @@ local LOOKS = {
         return '<div class="gtl-phone">' .. entries(frame, spec, 'pairs') .. '</div>' ..
             '<div class="gtl-wide">' .. table_(frame, spec, 'gtl-t1') .. '</div>'
     end,
+    T4 = function(frame, spec) return entries(frame, spec, 'pairs') end,
     U2 = function(frame, spec) return entries(frame, spec, 'cards') end,
     U3 = function(frame, spec) return entries(frame, spec, 'list') end,
 }
