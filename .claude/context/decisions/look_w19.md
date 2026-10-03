@@ -110,3 +110,11 @@ width, with the phone rule). Chosen table by table with the maintainer.
 look that differs by width (U2 on a phone, U3 on a desktop; T3) is one
 markup restyled by CSS, never two copies, so every calculator field exists
 once (decision 12's rule).
+
+**19. The default form, and `style` over it (2026-10-03).** Without `style`,
+a table with a text column (a bonus, effect or description) takes upgrade
+cards (U2 on a phone, U3 on a desktop); a table of names and numbers only
+takes number cards (T3). `style` overrides the rule with `table` (T1 on
+every width), `upgrade` or `numbers`. It is set in the subject module's
+`T.draw` spec as the table's default, and an article's `#invoke` call can
+override it with `|style=`.
