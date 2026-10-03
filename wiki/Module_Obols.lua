@@ -14,6 +14,7 @@
 
 local data = mw.loadJsonData('Module:Obols/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -81,15 +82,21 @@ function p.reroll(frame)
     local rows = {}
     for _, row in ipairs(reroll.rows) do
         local cells = { stat = row.stat }
-        local range = row.low and (string.format('%d', row.low) .. ' ~ +' .. row.high) or nil
+        -- A roll's top is a number, or a curve of the obol's tier.
+        local high = row.highCurve and PerLevel.text(row.highCurve) or row.high
+        local range = row.low and (string.format('%d', row.low) .. ' ~ +' .. high) or nil
         for _, shape in ipairs(reroll.shapes) do
             local chance = row.chances[shape] or 0
             cells[shape] = (chance > 0 and range) and (share(chance) .. ': ' .. range) or share(chance)
         end
         rows[#rows + 1] = { key = row.stat, cells = cells }
     end
+    -- A roll whose top grows with the obol's tier names each tier's number.
+    local key = {}
+    for _, tier in ipairs(data.tiers) do key[#key + 1] = tier.name .. ' ' .. string.format('%d', tier.tier) end
     return T.draw(frame, { name = 'reroll', form = 'table', class = 'wikitable', style = 'text-align: center; width:100%;',
-        caption = frame.args.caption, rows = rows, columns = columns })
+        caption = frame.args.caption, rows = rows, columns = columns }) ..
+        "\n''Tier: " .. table.concat(key, ', ') .. ".''"
 end
 
 function p.fragmenting(frame)

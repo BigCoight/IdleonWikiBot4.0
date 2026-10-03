@@ -23,11 +23,12 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter, defaultdict
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage, curve
 from idleonwikibot.repos.misc.obol_reroll_step_repo import ObolRerollStepRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
@@ -86,6 +87,20 @@ def _tiers(source: Source) -> list[dict[str, Any]]:
 STATS = {"Weapon_Power": "Weapon Power", "STR": "Str", "AGI": "Agi", "WIS": "Wis", "LUK": "Luk"}
 
 
+#: A roll's top as the game writes it: a number, or the obol's tier (``ID``,
+#: from 0 at Bronze) with a number added.
+BY_TIER = re.compile(r"^(?:(\d+)\+)?ID$")
+
+
+def _high(high: str) -> dict[str, Any]:
+    """A roll's top: ``high`` where it is a number, ``highCurve`` where it grows
+    with the obol's tier."""
+    found = BY_TIER.match(high.replace(" ", ""))
+    if found is None:
+        return {"high": high}
+    return {"highCurve": curve("add", per=1, base=float(found.group(1) or 0), counter="tier")}
+
+
 def _reroll(source: Source) -> dict[str, Any]:
     repo = source.repo(ObolRerollStepRepo)
     steps = repo.as_list
@@ -104,7 +119,7 @@ def _reroll(source: Source) -> dict[str, Any]:
             chances[shape] = left[shape] * step.chance
             left[shape] *= 1 - step.chance
         rows.append({"stat": STATS.get(step.stat, step.stat), "low": step.low,
-                     "high": step.high.replace("1+ID", "X"), "chances": chances})
+                     **_high(step.high), "chances": chances})
     # What is left falls through to the misc bonuses, by what the obol has.
     first = misc[0].chance if misc else 0.0
     rows.append({"stat": "Misc (an obol with one misc bonus)", "low": -1, "high": "1", "chances": dict(left)})
