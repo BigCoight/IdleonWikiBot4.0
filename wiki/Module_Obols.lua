@@ -8,6 +8,7 @@
 --               per row of the altar: each slot's level and shape
 -- p.combining   each tier that combines: the chance it succeeds and loses the
 --               obols, and what combining two costs
+-- p.reroll      each stat's chance on one reroll roll, per obol shape, and its range
 -- p.fragmenting each tier: the fragments an obol breaks into, without and with
 --               the achievement
 
@@ -65,6 +66,30 @@ function p.combining(frame)
         rows[#rows + 1] = { key = row[1], cells = cells }
     end
     return T.draw(frame, { name = 'combining', form = 'table', class = 'wikitable', rows = rows, columns = columns })
+end
+
+--- A chance as the reroll table writes it: a percentage to three figures.
+local function share(value)
+    if value == 0 then return '0%' end
+    return (string.format('%.3g', value * 100)) .. '%'
+end
+
+function p.reroll(frame)
+    local reroll = data.reroll
+    local columns = { { id = 'stat', head = 'Type' } }
+    for _, shape in ipairs(reroll.shapes) do columns[#columns + 1] = { id = shape, head = shape, align = 'center' } end
+    local rows = {}
+    for _, row in ipairs(reroll.rows) do
+        local cells = { stat = row.stat }
+        local range = row.low and (string.format('%d', row.low) .. ' ~ +' .. row.high) or nil
+        for _, shape in ipairs(reroll.shapes) do
+            local chance = row.chances[shape] or 0
+            cells[shape] = (chance > 0 and range) and (share(chance) .. ': ' .. range) or share(chance)
+        end
+        rows[#rows + 1] = { key = row.stat, cells = cells }
+    end
+    return T.draw(frame, { name = 'reroll', form = 'table', class = 'wikitable', style = 'text-align: center; width:100%;',
+        caption = frame.args.caption, rows = rows, columns = columns })
 end
 
 function p.fragmenting(frame)

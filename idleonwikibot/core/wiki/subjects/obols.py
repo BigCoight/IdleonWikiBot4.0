@@ -11,6 +11,13 @@
   the cost of the obol in each slot. A tier's figures are those most of its
   obols share; ``exceptions`` names the obols that differ (the random events'
   obols carry another tier's). A tier combines only where a tier above it exists.
+- **Reroll** (`ObolRerollStepRepo`, `ObolShapeRepo`): the rolls a reroll makes,
+  and per stat the chance one roll sets it on an obol of each shape and the range
+  it is set in. The chain tries each stat in turn, so a stat's chance is its own
+  draw's times every earlier draw missing; a shape a step skips has 0 there and
+  its later chances unchanged. The misc bonus a roll falls through to depends on
+  the obol: with two misc bonuses, half each; with one, all of it; with none,
+  nothing changes.
 """
 
 from __future__ import annotations
@@ -21,6 +28,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.repos.misc.obol_reroll_step_repo import ObolRerollStepRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
 from idleonwikibot.repos.namedlist.obol_shape_repo import ObolShapeRepo
@@ -74,12 +82,46 @@ def _tiers(source: Source) -> list[dict[str, Any]]:
     return out
 
 
+#: The stats a reroll sets, as the altar names them; the misc bonuses are rows of their own.
+STATS = {"Weapon_Power": "Weapon Power", "STR": "Str", "AGI": "Agi", "WIS": "Wis", "LUK": "Luk"}
+
+
+def _reroll(source: Source) -> dict[str, Any]:
+    repo = source.repo(ObolRerollStepRepo)
+    steps = repo.as_list
+    shapes = [str(one.name) for one in source.repo(ObolShapeRepo).as_list]
+    rows: list[dict[str, Any]] = []
+    left = dict.fromkeys(shapes, 1.0)
+    misc = [one for one in steps if one.needs]
+    for step in steps:
+        if step.needs:
+            continue
+        chances = {}
+        for shape in shapes:
+            if f"{shape.upper()}_OBOL" in step.skips:
+                chances[shape] = 0.0
+                continue
+            chances[shape] = left[shape] * step.chance
+            left[shape] *= 1 - step.chance
+        rows.append({"stat": STATS.get(step.stat, step.stat), "low": step.low,
+                     "high": step.high.replace("1+ID", "X"), "chances": chances})
+    # What is left falls through to the misc bonuses, by what the obol has.
+    first = misc[0].chance if misc else 0.0
+    rows.append({"stat": "Misc (an obol with one misc bonus)", "low": -1, "high": "1", "chances": dict(left)})
+    rows.append({"stat": "Misc 1 and Misc 2, each (an obol with two)", "low": -1, "high": "1",
+                 "chances": {shape: left[shape] * first for shape in shapes}})
+    rows.append({"stat": "Nothing (an obol with no misc bonus)", "low": None, "high": "",
+                 "chances": dict(left)})
+    return {"rolls": repo.rolls, "shapes": shapes, "rows": rows}
+
+
 def obols_data(source: Source, version: str) -> DataPage:
-    """The altar's slots and each tier's combining and fragmenting."""
+    """The altar's slots, each tier's combining and fragmenting, and the reroll's chances."""
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "slots": _slots(source),
         "tiers": _tiers(source),
+        "reroll": _reroll(source),
     }
     return DataPage(
         title="Module:Obols/data.json",

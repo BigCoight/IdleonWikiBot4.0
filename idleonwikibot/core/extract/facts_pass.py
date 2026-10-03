@@ -76,6 +76,7 @@ from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
 from idleonwikibot.core.extract.minehead_rules import MINEHEAD_RULES
 from idleonwikibot.core.extract.minigame_upgrades import MINIGAME_UPGRADES
 from idleonwikibot.core.extract.msa_bonuses import MSA_BONUSES
+from idleonwikibot.core.extract.obol_reroll import OBOL_REROLL
 from idleonwikibot.core.extract.obol_rules import OBOL_RULES
 from idleonwikibot.core.extract.orion_fills import ORION_FILLS
 from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
@@ -199,6 +200,7 @@ FACTS: tuple[Fact, ...] = (
     TINY_COG_BONUS,
     BEANSTALK_BONUS,
     ANVIL_RECIPE_UNLOCKS,
+    OBOL_REROLL,
     RIFT_SCREEN,
     JEWEL_RULES,
     LAB_BOARD,
