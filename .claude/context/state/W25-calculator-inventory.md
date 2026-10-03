@@ -120,3 +120,32 @@ four corals with a cost (indexes 0, 2, 3, 4):
 At least 723 rows in 21 modules. A fill is written as text by
 `T.perLevel` (`{5 per level}`), or by `shared.per_level` with a base
 (`{50 + 10 per level}`); some subjects wrap it (`(1 + {0.01 per level})`).
+
+## The Common.js calculators (decision 17), measured 2026-10-03
+
+`MediaWiki:Common.js` (revid 91245, last edited by Rpgmakeracevx) draws eleven
+calculators in `$(document).ready`, each in its own `div`, its inputs written
+as `<input id="inField">` inside the div, its formulas the game's `lavaFunc`
+kinds or functions of its own. Articles counted by `list=embeddedin`,
+namespace 0.
+
+| Calculator (div) | Drawn by | Articles | Inputs | Outputs and functions |
+|---|---|---|---|---|
+| `skillDiv` | `Template:Talent` (editors) | 24 class pages | level (max from the template) | two `lavaFunc` results to 3 decimals |
+| `familyBonusDiv` | `Template:FamilyBonus` (editors) | 22 class pages | class level, talent level | `lavaFunc(func, class - tier)` x `1 + decay(talent, 40, 100)/100` |
+| `farmMarketDiv` | `Template:FarmUpg` (editors), `Module:Farming` `p.marketCalc` | Farming/Market | level | bonus, cost `cost x exp^(level-1)`, the crop picture swapped by level (md5 file path) |
+| `guildBonusDiv` | `Template:Guildbonus` (editors) | Guild Bonuses | level | `lavaFunc`, `10 + level`, cost and total cost (a sum) |
+| `boxDiv` | `Template:Boxdata`, from `Module:PostOffice` `p.calculator` | Post Office/calculator | level | three `lavaFunc` results, two with level offsets |
+| `stampDiv` | `Template:ItemStampBonus` (bot, via `Module:ItemSections`); `Template:Stampdata` (editors) | 128; 2 | level, percent of max bonus (two-way), Exalt multiplier | bonus, gold cost as coin pictures (`coindisplay`), material cost, upgrades left before the next max-level raise |
+| `prayerDiv` | `Template:Prayer` (editors) | Prayers | level (min 1) | bonus and curse `x (1 + (level-1)/10)`, cost with a break at level 6 and The Royal Sampler's own factors |
+| `gfoodDiv` | `Template:ItemGoldenFoodBonus` (bot); `Template:Gfoodbonus` (editors) | 17; 0 | quantity, target bonus (two-way, by search) | `goldFoodBonus` (`lavaLog`) |
+| `statueDiv` | `Template:ItemStatueBonus` (bot) | 32 | level, target bonus (two-way) | bonus, cost `level^1.17 x 1.35^(level/10) + 1` |
+| `cauldDiv` | written in the article | Alchemy/Power, Quicc, High-IQ and Kazam Cauldron | nine page-wide settings: cauldron cost reduction, bubble cost bubble and vial levels, bargain bubble and class levels, shop bargains, rift vial mastery, the SMRT achievement (a checkbox), Prisma bonus | read by every bubble on the page |
+| `bubbleDiv` | `Template:Bubble` (editors) | the same 4 pages | level, percent of max (two-way) | each material's cost (`calcBubbleMatCost`, eleven inputs), atom cost, bonus x Prisma |
+
+What GameCalculator does not have yet, for these: page-wide inputs read by
+every row (the cauldron settings), two-way inputs (level from a percent of the
+max, quantity or level from a target bonus), named functions for the long
+formulas (bubble material cost, atom cost, stamp gold and material cost,
+prayer cost, golden food bonus), a checkbox input, coin pictures as a number
+format, and a picture that changes with a value (the market's crop).
