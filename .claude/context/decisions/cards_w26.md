@@ -100,3 +100,17 @@ edits, and titles generated from table names. Alchemy vials by level,
 Colosseum waves, Construction salts and Dungeons shop draw as cards
 (`form = 'upgrade'`), as the checklist asked. Measured over all 230
 sample tables: no error, every table titled.
+
+**10. After publishing (the maintainer, 2026-10-03 and 04).**
+- No per-card shadow: scrolling Fisticuffs lagged with a blurred shadow on
+  every card (100356). Published without a measurement; the browser pane
+  was hidden and throttles frames.
+- `titles.json` keeps its lower-case name, as a module's own JSON page
+  beside `data.json`; `test_wiki_titles` accepts it.
+- A table whose first cell is blank on any row (a group continuing the row
+  above) stays a table (Alchemy gift).
+- An empty `|caption=` is no caption; the module's default stands.
+- Foot fields at the card text's size, labels at 85%; a foot picture at the
+  size its module asks, capped at 80 px (vials 52 px, their size in the
+  game; 80 px was asked first, then 52 px chosen as the game's size)
+  (100382).

@@ -317,14 +317,19 @@ applied to every table of its kind.
   list, an item or a picture with a name. A further text line ("Recipe From")
   follows the text. A column's `chip = 'big'` or `'small'` decides where the
   rule reads it wrongly.
+- **Foot fields read at the card's own size**: values at the card text's size,
+  labels at 85% like a chip's. A picture shows at the size its module asks (a
+  vial at 52 px, its size in the game), capped at 80 px; a chip's picture stays
+  one line tall.
 - **Cards sit in a grid at every width**: `repeat(auto-fill, minmax(280px,
   1fr))`, 4 to a row at 1920 px, 3 at 1440 px, 1 on a phone. The list sits
   below its [Collapse] toggle (`clear: both`), or the toggle narrows the grid.
 - **Every card carries the Main Page's frame**, through the skin's variables:
   `var(--accent-1)` border, `var(--base-2)` background, 3 px corners, the
   picture on a `var(--accent-2)` square, `var(--accent-3)` on hover.
-  TemplateStyles refuses `var()` in `box-shadow`: the skin's shadow is written
-  out (`0 0 8px rgba(0, 0, 0, 0.15)`).
+  **No per-card shadow**: a blurred shadow on every card is repainted while a
+  long page scrolls (laggy on Fisticuffs). TemplateStyles also refuses `var()`
+  in `box-shadow`.
 - **A card's name is the row's name, never its picture.** A picture drawn by a
   template (`{{Icons}}`) measures as text: give its column `role = 'image'`.
 - **A value never runs past its card**: a chip wraps and keeps its line breaks.

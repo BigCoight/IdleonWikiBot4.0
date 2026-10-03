@@ -345,7 +345,6 @@
 	margin-top: auto;
 	padding-top: 6px;
 	border-top: 1px solid rgba(128, 128, 128, 0.35);
-	font-size: 0.9em;
 }
 
 .gt-body {
@@ -371,7 +370,7 @@
 
 .gt-cost .gt-value img {
 	vertical-align: middle;
-	max-height: 1.6em;
+	max-height: 80px;
 	width: auto;
 }
 

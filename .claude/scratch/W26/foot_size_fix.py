@@ -1,5 +1,6 @@
-"""A card's foot fields at the card's own text size, and their pictures up to
-48 px (the maintainer, 2026-10-04: vial pictures tiny, foot text small).
+"""A card's foot fields at the card's own text size, and their pictures at the
+size their module asks, up to 80 px (vials 52 px, their size in the game; the
+maintainer, 2026-10-04: vial pictures tiny, foot text small).
 Template:GameTable/styles.css, built on the live text at rev 100356.
 
     python .claude/scratch/W26/foot_size_fix.py          plan and diff
@@ -22,7 +23,7 @@ NL = chr(10)
 CHANGES = [
     ("\tborder-top: 1px solid rgba(128, 128, 128, 0.35);" + NL + "\tfont-size: 0.9em;" + NL + "}",
      "\tborder-top: 1px solid rgba(128, 128, 128, 0.35);" + NL + "}"),
-    ("\tmax-height: 1.6em;" + NL, "\tmax-height: 48px;" + NL),
+    ("\tmax-height: 1.6em;" + NL, "\tmax-height: 80px;" + NL),
 ]
 
 w = Wiki(DEFAULT_API)
@@ -48,6 +49,6 @@ if "--go" not in sys.argv:
 w.log_in(*upload.credentials(None, None))
 if rev()["revid"] != BASE:
     raise SystemExit(f"{TITLE} moved; nothing written")
-w.edit(TITLE, new, "W26: foot fields at the card text size; their pictures up to 48 px", content_model="sanitized-css")
+w.edit(TITLE, new, "W26: foot fields at the card text size; their pictures at their own size, up to 80 px", content_model="sanitized-css")
 (ROOT / "wiki" / "Template_GameTable_styles.css").write_text(w.read(TITLE), encoding="utf-8", newline=NL)
 print("written", TITLE, rev()["revid"])
