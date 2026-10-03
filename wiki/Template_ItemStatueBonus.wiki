@@ -23,7 +23,7 @@ other in.
 </noinclude><includeonly><!--
   --><div class="bonusDiv gtc-container"><!--
     --><div class="bonusHead">{{{name|{{PAGENAME}}}}} Bonus</div><!--
-    -->{{#vardefine:ItemStatueBonus|{{#replace:{{{2|}}}|@ |{{GameCalculator|class=result1|type=plain|formula=round(lvl * {{{1|0}}}, 0)|default=0}}&nbsp;}}}}<!--
+    -->{{#vardefine:ItemStatueBonus|{{#invoke:String|replace|source={{{2|}}}|pattern=@|replace={{GameCalculator|class=result1|type=plain|formula=round(lvl * {{{1|0}}}, 0)|default=0}}|plain=true}}}}<!--
     --><p>[[File:{{{name|{{PAGENAME}}}}}.png|36px]]<br>{{GameCalculator|id=lvl|placeholder=Level|size=6|min=0|step=1|formula=ceil(target / {{{1|0}}})}} <span class="tooltip" style="border-bottom: 0;">{{GameCalculator|id=target|placeholder=Target Bonus|size=8|min=0|step=0.01|formula=round(lvl * {{{1|0}}}, 0)}}<span style="min-width: 100px;">Desired Bonus Value</span></span></p><!--
     --><p>{{#var:ItemStatueBonus}}<!--
     --><br>{{GameCalculator|class=result2|type=plain|format=full|formula=statuecost(lvl)|default=0}} Statues required to level this bonus.</p><!--

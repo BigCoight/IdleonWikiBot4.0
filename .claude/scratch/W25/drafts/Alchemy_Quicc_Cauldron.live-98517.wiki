@@ -1,0 +1,41 @@
+{{TableNotes|Alchemy}}
+<div style="float:right">__TOC__</div>
+<div class="cauldDiv">
+{| class="wikitable cauldInput green-cauldron"
+|-
+!colspan="2" style="text-align:center;"|Input your levels to see cost reductions:
+|-
+|Quicc Cauldron '''Cost Boost''' 
+|<div class="cauldCostReduxLvlInput"></div>
+|-
+|'''Undeveloped Costs''' Bubble 
+|<div class="bubbleCostBubbleInput"></div>
+|-
+|'''Barley Brew''' (Iron Bar) Vial 
+|<div class="bubbleCostVialInput"></div>
+|-
+|'''Green Bargain''' Bubble
+|<div class="bubbleBargainInput"></div>
+|-
+|''(If Archer)'' '''Archer Or Bust''' Bubble 
+|<div class="bubbleMultClassInput"></div>
+|-
+|'''Shop Bargain''' bought
+|<div class="shopBargainInput"></div>
+|-
+|Max level Vials #<br/>if '''[[The_Rift#Rift_Bonuses|Rift - Vial Mastery]]''' is active
+|<div class="riftVialMasteryInput"></div>
+|-
+|'''S-M-R-T Achievement''' earned
+|<div class="smrtBubbleInput"></div>
+|-
+|'''Prisma Bonus'''
+|<div class="prismaBonusInput"></div>
+|}
+
+==Bubble Calcs==
+<div class="BubbleFlex GenericFlex green-cauldron">
+{{#invoke:Alchemy|bubbles|cauldron=Quicc Cauldron}}
+</div></div>
+
+{{#invoke:Alchemy|quickLook|cauldron=Quicc Cauldron}}

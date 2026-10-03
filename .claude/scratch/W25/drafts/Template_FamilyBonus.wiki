@@ -2,7 +2,7 @@
 <p {{#if:{{{NoFamilyMan|}}}||style="float:left; width: 50%;"}}><b>{{Tooltip|Level of the highest leveled {{PAGENAME}} Character.|Class Level}}</b><br/>{{GameCalculator|id=cls|placeholder=Class Level|size=8|min={{#expr:{{#switch:{{{tier|1}}}|1=9|2=29|3=69|4=129|0}} + 1}}}}</p>
 {{#if:{{{NoFamilyMan|}}}||<p style="float:right; width: 50%;"><b>{{Tooltip|Does not show in the UI. Only applies to the character if they are the one supplying the bonus.|Family Guy Talent}}</b><br/>{{GameCalculator|id=tal|placeholder=Talent Level|size=8|min={{#expr:{{#switch:{{{tier|1}}}|1=9|2=29|3=69|4=129|0}} + 1}}}}</p>}}
 <br clear='both'/>
-<p>{{#replace:{{{textArr}}}|(Table 1)|{{GameCalculator|class=result|type=plain|style=color:#358510;font-weight:bold;|decimals=2|formula=max({{lc:{{{form}}}}}(coalesce(cls - {{#switch:{{{tier|1}}}|1=9|2=29|3=69|4=129|0}}, 0), {{{x1}}}, {{{x2}}}) * coalesce(1 + decay(tal, 40, 100) / 100, 1), 0)|default=0}}}}</p>
+<p>{{#invoke:String|replace|source={{{textArr}}}|pattern=(Table 1)|replace={{GameCalculator|class=result|type=plain|style=color:#358510;font-weight:bold;|decimals=2|formula=max({{lc:{{{form}}}}}(coalesce(cls - {{#switch:{{{tier|1}}}|1=9|2=29|3=69|4=129|0}}, 0), {{{x1}}}, {{{x2}}}) * coalesce(1 + decay(tal, 40, 100) / 100, 1), 0)|default=0}}|plain=true}}</p>
 </div></includeonly>
 <noinclude><!-- "Tier" values are based on the Tree progression level of the class. I.e. Class, Subclass, Elite, Master, ect. The values they represent are gathered from the ClassAccountBonus function through a bit of deduction.
 the values for form, x1, and x2 are grabbed from the ClassFamilyBonuses function. -->Example (Blood Berserker):<pre>

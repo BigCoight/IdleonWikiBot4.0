@@ -1,7 +1,7 @@
 <includeonly><!--
   --><div class="GenericChild"><div class="bonusDiv gtc-container"><!--
-    -->{{#vardefine:t1|{{#replace:{{{bonus}}}|]|{{GameCalculator|class=result2|type=plain|formula=10 + lvl|default=0}}}}}}<!--
-    -->{{#vardefine:t2|{{#replace:{{#var:t1}}|{|{{GameCalculator|class=result1|type=plain|format=game|formula={{lc:{{{form}}}}}(lvl, {{{X1}}}, {{{X2}}})|default=0}}}}}}<!--
+    -->{{#vardefine:t1|{{#invoke:String|replace|source={{{bonus}}}|pattern=]|replace={{GameCalculator|class=result2|type=plain|formula=10 + lvl|default=0}}|plain=true}}}}<!--
+    -->{{#vardefine:t2|{{#invoke:String|replace|source={{#var:t1}}|pattern={|replace={{GameCalculator|class=result1|type=plain|format=game|formula={{lc:{{{form}}}}}(lvl, {{{X1}}}, {{{X2}}})|default=0}}|plain=true}}}}<!--
     --><div class="bonusHead">{{{name}}}</div>
 [[File:{{{name}}}.png|50px]] ({{GameCalculator|id=lvl|placeholder=Level|size=6|min=0|max={{{mlvl}}}}})  
     <p>{{#var:t2}}</p><!--

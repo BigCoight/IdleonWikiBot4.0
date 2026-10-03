@@ -7,6 +7,9 @@ must occur exactly once. Drafts land in .claude/scratch/W25/drafts/; nothing is
 written to the wiki.
 
     python .claude/scratch/W25/step2_drafts.py
+
+It also drafts the four cauldron articles: their settings box becomes page
+fields (decision 18) and the cauldDiv wrapper Common.js keyed on goes.
 """
 
 from __future__ import annotations
@@ -190,6 +193,62 @@ DRAFTS = {
 }
 
 
+def _call_end(text: str, start: int) -> int:
+    """Where the {{...}} call starting at `start` ends; {{{parameters}}} are skipped whole."""
+    depth, at = 0, start
+    while at < len(text):
+        if text.startswith("{{{", at) and not text.startswith("{{{{", at):
+            at = text.index("}}}", at) + 3
+        elif text.startswith("{{", at):
+            depth, at = depth + 1, at + 2
+        elif text.startswith("}}", at):
+            depth, at = depth - 1, at + 2
+            if depth == 0:
+                return at
+        else:
+            at += 1
+    raise SystemExit("an unbalanced call")
+
+
+def _arguments(body: str) -> list[str]:
+    """A call's arguments, split at the pipes outside nested calls and links."""
+    parts: list[str] = []
+    depth, current, at = 0, "", 0
+    while at < len(body):
+        pair = body[at:at + 2]
+        if pair in ("{{", "[["):
+            depth, current, at = depth + 1, current + pair, at + 2
+        elif pair in ("}}", "]]"):
+            depth, current, at = depth - 1, current + pair, at + 2
+        elif body[at] == "|" and depth == 0:
+            parts.append(current)
+            current, at = "", at + 1
+        else:
+            current, at = current + body[at], at + 1
+    return [*parts, current]
+
+
+def lua_replace(text: str) -> str:
+    """Every {{#replace:}} that inserts a GameCalculator field, as Module:String's replace.
+
+    ParserFunctions caps #replace at 1,000 characters, and a field's markup is
+    long: Cookin Roadkill's four marks passed it. Lua has no cap; plain=true
+    keeps a formula's % literal. A named argument is trimmed, so a mark's
+    trailing space stays in the text after the field.
+    """
+    out, at = "", 0
+    while (start := text.find("{{#replace:", at)) >= 0:
+        end = _call_end(text, start)
+        call = text[start:end]
+        args = _arguments(call[len("{{#replace:"):-2])
+        if len(args) == 3 and "{{GameCalculator" in args[2]:
+            source, mark, field = args
+            call = ("{{#invoke:String|replace|source=" + source + "|pattern=" + mark.rstrip(" ")
+                    + "|replace=" + field.removesuffix("&nbsp;") + "|plain=true}}")
+        out, at = out + text[at:start] + call, end
+    return out + text[at:]
+
+
 def main() -> None:
     wiki = Wiki(DEFAULT_API)
     OUT.mkdir(exist_ok=True)
@@ -199,9 +258,51 @@ def main() -> None:
         base = revisions[title]
         name = title.replace(":", "_")
         (OUT / f"{name}.live-{base.revid}.wiki").write_text(live, encoding="utf-8", newline="\n")
-        (OUT / f"{name}.wiki").write_text(make(live), encoding="utf-8", newline="\n")
+        (OUT / f"{name}.wiki").write_text(lua_replace(make(live)), encoding="utf-8", newline="\n")
         print(title, base.revid, base.user)
+
+
+
+
+#: A cauldron page's settings box: each Common.js hook and the page field it becomes.
+CAULDRON_FIELDS = {
+    '<div class="cauldCostReduxLvlInput"></div>': "{{GameCalculator|id=cauldredux|placeholder=Level|min=0}}",
+    '<div class="bubbleCostBubbleInput"></div>': "{{GameCalculator|id=costbubble|placeholder=Level|min=0}}",
+    '<div class="bubbleCostVialInput"></div>': "{{GameCalculator|id=costvial|placeholder=Level|min=0}}",
+    '<div class="bubbleBargainInput"></div>': "{{GameCalculator|id=bargain|placeholder=Level|min=0}}",
+    '<div class="bubbleMultClassInput"></div>': "{{GameCalculator|id=multclass|placeholder=Level|min=0}}",
+    '<div class="shopBargainInput"></div>': "{{GameCalculator|id=shopbargain|placeholder=Level|min=0}}",
+    '<div class="riftVialMasteryInput"></div>': "{{GameCalculator|id=riftmastery|placeholder=Lvl 13 Vials|min=0}}",
+    '<div class="smrtBubbleInput"></div>': "{{GameCalculator|id=smrt|type=checkbox}}",
+    '<div class="prismaBonusInput"></div>': "{{GameCalculator|id=prisma|placeholder=Prisma Bonus|min=2|step=0.01}}",
+}
+CAULDRONS = ["Alchemy/Power Cauldron", "Alchemy/Quicc Cauldron", "Alchemy/High-IQ Cauldron", "Alchemy/Kazam Cauldron"]
+
+
+def cauldron(live: str) -> str:
+    """A cauldron article with its settings box as page fields, and no cauldDiv for Common.js."""
+    text = swap(live, '<div class="cauldDiv">', "<div>")
+    # Each cauldron lists the settings its bubbles read; a row may be absent, never doubled.
+    for old, new in CAULDRON_FIELDS.items():
+        if text.count(old) > 1:
+            raise SystemExit(f"twice: {old}")
+        text = text.replace(old, new)
+    if "Input\"></div>" in text:
+        raise SystemExit("a settings hook with no page field")
+    return text
+
+
+def cauldrons() -> None:
+    wiki = Wiki(DEFAULT_API)
+    revisions = wiki.revisions(CAULDRONS)
+    for title in CAULDRONS:
+        live = (wiki.read(title) or "").replace("\r\n", "\n")
+        name = title.replace("/", "_").replace(" ", "_")
+        (OUT / f"{name}.live-{revisions[title].revid}.wiki").write_text(live, encoding="utf-8", newline="\n")
+        (OUT / f"{name}.wiki").write_text(cauldron(live), encoding="utf-8", newline="\n")
+        print(title, revisions[title].revid, revisions[title].user)
 
 
 if __name__ == "__main__":
     main()
+    cauldrons()
