@@ -150,3 +150,14 @@ upgrades), none where it has none; whole levels. A typed level outside them is
 clamped and the row computes there. The hover is the wiki's own
 (Extension:SimpleTooltip, as `{{Numdisplay}}`): the formula and, where the
 ladder rounded, the full figure.
+
+**17. W25 overhauls every calculator onto GameCalculator (the maintainer,
+2026-10-03, overriding the brief's scope).** The eleven `MediaWiki:Common.js`
+calculators (skills and talents, family bonus, farm market, guild bonus, post
+office boxes, stamps, statues, prayers, golden food, cauldrons, bubbles) move
+to GameCalculator fields: their templates rewritten, a page-wide input scope
+for values from outside a row (a cauldron's cost-reduction, vial and bargain
+levels), and functions for formulas too long to write inline (bubble
+material cost). Their `Common.js` code is removed by the maintainer once
+nothing uses it. Then every `{{Calculator}}` moves to the new gadget. The old
+gadget runs beside the new one until the last page has moved.
