@@ -111,6 +111,13 @@ cap.
   `repos/` or `models/`; a test fails on either. A link a page needs (the
   keychains' `[[Keychains#Misc 2 Rolling|Misc 2 Table]]`) is added by the wiki
   subject that writes the page.
+- **An article's `#invoke` carries display options, never rows** (a caption,
+  a style). A row's facts come from data; its picture from the subject's file
+  mapping; the wiki's own words from the notes page. A call with a value per
+  row (`page:<Name>=`, `image:<Name>=`) is a hand-written table.
+- **A table stands with its notes page emptied of game facts.** A note holds
+  only what the game does not: a link, a remark, a name the game lacks. A game
+  fact found on a notes page moves to the data.
 - **One Python module generates one `data.json` page**, under
   `core/wiki/subjects/`, named after its subject: the page's builder, its row
   builders and the helpers only it uses. A subject too large for one file
