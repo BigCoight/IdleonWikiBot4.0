@@ -59,30 +59,25 @@ function p.waves(frame)
     end
     local caption = frame.args.caption or (one.name .. ' Colosseum Waves')
     local collapsed = (frame.args.collapsed or '') ~= '' and ' mw-collapsed' or ''
-    local out = {
-        '{|class="wikitable sortable mw-collapsible' .. collapsed .. '" style="width:100%;"',
-        '|+class="nowrap"|' .. caption,
-        '! Wave\n! Enemy 1\n! Enemy 2\n! Enemy 3\n! Enemy 4',
-    }
-    local total = 0
+    -- Four monsters a row, as the waves screen lists them; a wave of more stacks
+    -- the rest under them in the same columns.
+    local rows, total = {}, 0
     for number, wave in ipairs(one.waves) do
-        local monsters = merged(wave)
-        local lines = math.max(1, math.ceil(#monsters / 4))
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|align="center"' .. (lines > 1 and (' rowspan="' .. lines .. '"') or '') ..
-            '|' .. number
-        for at = 1, lines * 4 do
-            local monster = monsters[at]
-            if monster then total = total + monster.count end
-            out[#out + 1] = '|' .. (monster and enemy(notes, monster.enemy, monster.count) or '')
-            if at % 4 == 0 and at < lines * 4 then out[#out + 1] = '|-' end
+        local cells = { wave = string.format('%d', number) }
+        for at, monster in ipairs(merged(wave)) do
+            total = total + monster.count
+            local id = 'enemy' .. ((at - 1) % 4 + 1)
+            local shown = enemy(notes, monster.enemy, monster.count)
+            cells[id] = cells[id] and (cells[id] .. '<br>' .. shown) or shown
         end
+        rows[#rows + 1] = { key = string.format('%d', number), cells = cells }
     end
-    out[#out + 1] = '|-\n|align="center"|Total\n|[[File:' .. one.name .. '_Colosseum.png]] x ' ..
-        T.amount(total) .. '\n|\n|\n|'
-    out[#out + 1] = '|}'
-    for _, line in ipairs(notes.problems('enemies')) do out[#out + 1] = line end
-    return frame:preprocess(table.concat(out, '\n'))
+    rows[#rows + 1] = { key = 'Total', cells = { wave = 'Total',
+        enemy1 = '[[File:' .. one.name .. '_Colosseum.png]] x ' .. T.amount(total) } }
+    return T.draw(frame, { name = 'enemies', notes = notes, form = 'table', caption = caption,
+        class = 'wikitable sortable mw-collapsible' .. collapsed, style = 'width:100%;', rows = rows, columns = {
+            { id = 'wave', head = 'Wave', align = 'center' }, { id = 'enemy1', head = 'Enemy 1' },
+            { id = 'enemy2', head = 'Enemy 2' }, { id = 'enemy3', head = 'Enemy 3' }, { id = 'enemy4', head = 'Enemy 4' } } })
 end
 
 function p.thresholds(frame)
@@ -96,18 +91,19 @@ function p.thresholds(frame)
         if a.chest ~= b.chest then return a.chest < b.chest end
         return a.order < b.order
     end)
-    local out = { '{| style="min-width:300px;"' }
-    for at, chest in ipairs(chests) do
+    local rows = {}
+    for _, chest in ipairs(chests) do
         local note = notes.get('chests', chest.chest) or {}
         local name = (note.name and note.name ~= '') and note.name or chest.chest
-        if at > 1 then out[#out + 1] = '|-' end
-        out[#out + 1] = '|[[file:' .. name .. '.png|50px]]||\'\'\'' .. T.amount(chest.score) ..
-            '\'\'\'||' .. (ORDINALS[chest.order + 1] or tostring(chest.order + 1)) ..
-            ' [[#' .. name .. '|' .. name .. ']]' .. (note.mark or '')
+        rows[#rows + 1] = { key = chest.chest .. ' ' .. string.format('%d', chest.order), cells = {
+            chest = '[[file:' .. name .. '.png|50px]]', score = "'''" .. T.amount(chest.score) .. "'''",
+            reward = (ORDINALS[chest.order + 1] or tostring(chest.order + 1)) .. ' [[#' .. name .. '|' .. name .. ']]' ..
+                (note.mark or ''),
+        } }
     end
-    out[#out + 1] = '|}'
-    for _, line in ipairs(notes.problems('chests')) do out[#out + 1] = line end
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'chests', notes = notes, form = 'table', head = false, title = false,
+        style = 'min-width:300px;', rows = rows, columns = {
+            { id = 'chest', head = 'Chest' }, { id = 'score', head = 'Score' }, { id = 'reward', head = 'Reward' } } })
 end
 
 return p

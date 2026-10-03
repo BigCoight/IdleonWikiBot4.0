@@ -35,15 +35,17 @@ end
 function p.streaks(frame)
     local from = tonumber(frame.args.from) or 5
     local to = tonumber(frame.args.to) or 50
-    local heads, cells = { '! Streak' }, { '! Extra Boxes' }
+    -- One column a streak, as the Post Office lists them across.
+    local columns, cells = { { id = 'what', head = 'Streak' } }, { what = "'''Extra Boxes'''" }
     for _, one in ipairs(data.streaks) do
         if one.streak >= from and one.streak <= to then
-            heads[#heads + 1] = '| ' .. T.amount(one.streak)
-            cells[#cells + 1] = '| +' .. T.amount(one.boxes)
+            local id = 'streak' .. string.format('%d', one.streak)
+            columns[#columns + 1] = { id = id, head = T.amount(one.streak), align = 'center' }
+            cells[id] = '+' .. T.amount(one.boxes)
         end
     end
-    return frame:preprocess('{| class="wikitable" style="text-align: center; min-width:50%"\n' ..
-        table.concat(heads, '\n') .. '\n|-\n' .. table.concat(cells, '\n') .. '\n|}')
+    return T.draw(frame, { name = 'streaks', form = 'table', class = 'wikitable', style = 'text-align: center; min-width:50%',
+        rows = { { key = 'boxes', cells = cells } }, columns = columns })
 end
 
 function p.boxes(frame)

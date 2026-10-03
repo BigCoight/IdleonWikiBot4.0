@@ -186,14 +186,14 @@ function p.costs()
 end
 
 function p.picker(frame)
-    local cells = {}
+    local links = {}
     for _, tab in ipairs(data.tabs) do
         local n = string.format('%d', tab.tab)
-        cells[#cells + 1] = '<td>[[File:Anvil Tab ' .. n .. '.png|50px|link=Smithing/Anvil Tab ' .. n .. ']]</td>'
+        links[#links + 1] = '[[File:Anvil Tab ' .. n .. '.png|50px|link=Smithing/Anvil Tab ' .. n .. ']]'
     end
-    return frame:preprocess("<div style='max-width:" .. (#cells * 50 + 20) .. "px; margin:auto; text-align:center;'>" ..
-        "<table><tr><td colspan='" .. #cells .. "'><sub><b>Select a Smithing Tab</b></sub></td></tr><tr>" ..
-        table.concat(cells) .. '</tr></table></div>')
+    -- A row of links, not a table: the tab pictures, centred under their label.
+    return frame:preprocess("<div style='margin:auto; text-align:center;'><sub><b>Select a Smithing Tab</b></sub><br>" ..
+        table.concat(links, ' ') .. '</div>')
 end
 
 function p.tab(frame)

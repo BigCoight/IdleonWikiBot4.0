@@ -24,22 +24,21 @@ function p.slots(frame)
     if not rows then
         return '<span class="error">Module:Obols: tab=' .. mw.text.nowiki(tab) .. ' is not personal or family</span>'
     end
-    local out = { '{| class="wikitable" style="text-align:center; min-width:45%;"',
-        '! style="text-align:center" | ' .. CAPTIONS[tab] }
-    for _, row in ipairs(rows) do
+    -- One row a line of slots, as the altar lays them out.
+    local most, out = 0, {}
+    for at, row in ipairs(rows) do
         local cells = {}
-        for _, slot in ipairs(row) do
-            cells[#cells + 1] = "'''" .. string.format('%d', slot.level) .. "'''<br>" .. slot.shape
+        for n, slot in ipairs(row) do
+            cells['slot' .. n] = "'''" .. string.format('%d', slot.level) .. "'''<br>" .. slot.shape
         end
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|style="padding:0.4em 0;"|'
-        out[#out + 1] = '{| style="width:100%"'
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. table.concat(cells, '||')
-        out[#out + 1] = '|}'
+        -- Counted as walked: # on a mw.loadJsonData table is 0.
+        for n in ipairs(row) do most = math.max(most, n) end
+        out[#out + 1] = { key = string.format('%d', at), cells = cells }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    local columns = {}
+    for n = 1, most do columns[#columns + 1] = { id = 'slot' .. n, head = 'Slot ' .. n, align = 'center' } end
+    return T.draw(frame, { name = 'slots', form = 'table', head = false, title = false, caption = CAPTIONS[tab],
+        class = 'wikitable', style = 'text-align:center; min-width:45%;', rows = out, columns = columns })
 end
 
 local function percent(value)
@@ -57,13 +56,15 @@ function p.combining(frame)
             coins[#coins + 1] = '{{Coindisplay|' .. string.format('%d', tier.coinCost) .. '}}'
         end
     end
-    local out = { '{| class="wikitable"', '! ' .. table.concat(heads, ' !! ') }
+    local columns = { { id = 'what', head = '' } }
+    for at = 2, #heads do columns[#columns + 1] = { id = 'tier' .. at, head = heads[at], align = 'center' } end
+    local rows = {}
     for _, row in ipairs({ success, loss, fragments, coins }) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. table.concat(row, '||')
+        local cells = { what = row[1] }
+        for at = 2, #row do cells['tier' .. at] = row[at] end
+        rows[#rows + 1] = { key = row[1], cells = cells }
     end
-    out[#out + 1] = '|}'
-    return frame:preprocess(table.concat(out, '\n'))
+    return T.draw(frame, { name = 'combining', form = 'table', class = 'wikitable', rows = rows, columns = columns })
 end
 
 function p.fragmenting(frame)
