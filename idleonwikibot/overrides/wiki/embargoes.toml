@@ -54,7 +54,14 @@ covers them: a file named for an abomination is to be refused by hand."""
 [[embargo]]
 name = "Companions"
 lifted = false
-assets = ["w7b*"]
+assets = ["w7b*", "Ancientfish*", "Boomy Mine*", "Dreadnaught Captain*", "Eggroll*", "Glowfish*",
+          "Jellofish*", "Kelpfish*", "Magni Pufferfin*", "Mantaray*", "Pirate Deckhand*", "Pirate Underling*",
+          "Trench Fish*"]
 why = """The companion embargo, agreed outside the embargo pages: 19 of 93 \
 companions are held behind an embargo image. Internal names beginning `w7b` are \
-the World 7 monsters and their drops (15 pictures on 1.22, 13 not on the wiki)."""
+the World 7 monsters' drops (15 pictures on 1.22, 13 not on the wiki). The \
+monsters themselves are named: their sheets and cards have sprite and card \
+numbers for internal names, and a GIF cut from a sheet has only its exported \
+name, so the pattern is the monster's name. They are the 12 Shimmerfin Deep \
+monsters with a page and no picture of any kind on the wiki; the other 12 have \
+card, icon and all three animations."""
