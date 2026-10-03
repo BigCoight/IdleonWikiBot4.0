@@ -13,9 +13,10 @@ FACT, RULE = "gaming_rules", "ShellRankREQ"
 #: The record of which picture each rank is drawn with.
 PICTURES = "seashell_pictures"
 
-#: The ranks the table holds: from the first, which needs nothing, to the wiki's
-#: last. The rule has no ceiling.
-RANKS = range(0, 40)
+#: The ranks the table holds, as the game stores them: from the first, which
+#: needs nothing, past the last picture's first rank. The rule has no ceiling.
+#: The screen shows a stored rank plus one ("Rank_" + (rank + 1)).
+RANKS = range(0, 45)
 
 
 class GamingSeashellRankRepo(Repository[GamingSeashellRank]):

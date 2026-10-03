@@ -92,9 +92,11 @@ end
 
 -- The Elegant Seashell's ranks, grouped by the picture the Gaming screen draws
 -- them with (the game's own rule: each early rank its own, then five ranks to
--- a picture, the last picture for every rank after). A rank's total is the
--- plant evolutions it takes to reach it; its rank-up, those past the rank
--- before. Counts are exact and written in full. Three pictures to a row.
+-- a picture, the last picture for every rank after). The data holds the ranks
+-- as the game stores them; the screen shows each one higher ("Rank_" + (rank +
+-- 1)), and so does this table. A rank's total is the plant evolutions it takes
+-- to reach it; its rank-up, those past the rank before. Counts are exact and
+-- written in full. Three pictures to a row.
 function p.shellRanks(frame)
     local lang = mw.getContentLanguage()
     local groups, order, last = {}, {}, -1
@@ -117,7 +119,7 @@ function p.shellRanks(frame)
     local rows = {}
     for _, picture in ipairs(order) do
         local ranks = groups[picture]
-        local first, final = ranks[1].rank, ranks[#ranks].rank
+        local first, final = ranks[1].rank + 1, ranks[#ranks].rank + 1
         local label
         if picture == last then
             label = 'Ranks ' .. string.format('%d', first) .. '+'
@@ -133,7 +135,7 @@ function p.shellRanks(frame)
             if #ranks == 1 then
                 lines[#lines + 1] = "'''Total:''' " .. total .. "<br>'''To Rank Up:''' " .. up
             else
-                lines[#lines + 1] = "* '''Total For Rank " .. string.format('%d', one.rank) .. ":''' " .. total ..
+                lines[#lines + 1] = "* '''Total For Rank " .. string.format('%d', one.rank + 1) .. ":''' " .. total ..
                     "<br>'''To Rank Up:''' " .. up
             end
         end
