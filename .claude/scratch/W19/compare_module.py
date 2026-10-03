@@ -117,8 +117,7 @@ found = w._call({"action": "query", "list": "search", "srsearch": f'insource:"#i
 for template in [one["title"] for one in found]:
     body = w.read(template) or ""
     body = re.sub(r"<noinclude>.*?</noinclude>", "", body, flags=re.S)
-    invokes = [m[0] for m in pat.finditer(body)]
-    if not invokes:
+    if not re.search(r"\{\{#invoke:\s*" + re.escape(module) + r"\s*\|", body):
         continue
     name = template.split(":", 1)[1]
     head = "[" + name[0].upper() + name[0].lower() + "]" + re.escape(name[1:]).replace(r"\ ", "[ _]")
@@ -133,16 +132,33 @@ for template in [one["title"] for one in found]:
                 else:
                     n += 1
                     args[str(n)] = part.strip()
-            calls += [(page, fill(invoke, args)) for invoke in invokes]
+            # The template's text with this call's parameters filled; each
+            # call in it read to its balancing braces.
+            filled = fill(body, args)
+            for found in re.finditer(r"\{\{#invoke:\s*" + re.escape(module) + r"\s*\|", filled):
+                depth, at = 0, found.start()
+                while at < len(filled):
+                    if filled.startswith("{{", at):
+                        depth, at = depth + 1, at + 2
+                    elif filled.startswith("}}", at):
+                        depth, at = depth - 1, at + 2
+                        if depth == 0:
+                            break
+                    else:
+                        at += 1
+                calls.append((page, filled[found.start():at]))
 checked, problems = 0, []
 for page, call in calls:
-    for m in [pat.fullmatch(call)]:
-        if m is None:
-            problems.append((page, call[:60], "a call the check cannot read"))
-            continue
+    # The call split at its top-level pipes: the function, then its arguments.
+    inner = call[2:-2] if call.startswith("{{") and call.endswith("}}") else ""
+    parts = split(inner) if inner else []
+    if len(parts) < 2:
+        problems.append((page, call[:60], "a call the check cannot read"))
+        continue
+    for _ in [None]:
         if True:
-            fn, rest = m[1].strip(), m[2]
-            before = w._call({"action": "parse", "title": page, "text": m[0], "prop": "text",
+            fn, rest = parts[1].strip(), "".join("|" + one for one in parts[2:])
+            before = w._call({"action": "parse", "title": page, "text": call, "prop": "text",
                               "contentmodel": "wikitext"}, post=True)["parse"]["text"]["*"]
             args, n = {}, 0
             for part in split(rest):
