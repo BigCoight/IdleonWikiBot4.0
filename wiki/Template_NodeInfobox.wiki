@@ -1,7 +1,11 @@
 <includeonly>{{#invoke:Skilling|nodeInfobox|{{{1|}}}}}</includeonly><noinclude>
-A skilling node's box, drawn from [[Module:Skilling/data.json]], which IdleonWikiBot writes from the game's own files. The efficiencies are the least that give a first chance, an item every hit, and two, three and four items a hit, with no other bonus. The card is the node's in the EnemyData table. Presentation is [[Module:Skilling]]'s <code>nodeInfobox</code>.
+A skilling node's box, drawn from [[Module:Skilling/data.json]], which IdleonWikiBot writes from the game's own files. The efficiencies are the least that give a first chance, an item every hit, and two, three and four items a hit, with no other bonus. The card is the node's in the EnemyData table. Its drops are [[Template:EnemyDropTable]]'s, which finds the node the same way. Presentation is [[Module:Skilling]]'s <code>nodeInfobox</code>.
 
 === Usage ===
+On a page titled with the game's name for its node:
+<pre>{{NodeInfobox}}
+{{EnemyDropTable}}</pre>
+On a page titled otherwise, the node's id in the game:
 <pre>{{NodeInfobox|Bug7}}
 {{EnemyDropTable|id=Bug7}}</pre>
 
@@ -9,6 +13,6 @@ A skilling node's box, drawn from [[Module:Skilling/data.json]], which IdleonWik
 {| class="wikitable"
 ! Parameter !! Notes
 |-
-| <code>1</code> || The node's id in the game (OakTree, Copper, Bug7, Spelunking0). The node table on each skill's page lists them in [[Module:Skilling/data.json]].
+| <code>1</code> || Optional. The node's id in the game (OakTree, Copper, Bug7, Spelunking0), for a page whose title is not the game's name for the node (Bee Hive is the game's Bumble Bee). Without it the page's title is the node's name. The node table on each skill's page lists the names and ids in [[Module:Skilling/data.json]].
 |}
 [[Category:Infobox templates]]</noinclude>

@@ -503,6 +503,15 @@ local function dropTable(frame, caption, drawn)
     return out
 end
 
+--- The one monster the game gives this name, which a page with no EnemyData article (a
+--- skilling node) is found by. Nil where none or more than one has it: each Spelunking
+--- node shares its name with a second entry, so its page gives the id.
+local function enemyByName(name)
+    local found = mw.ext.cargo.query('EnemyData', ENEMY_FIELDS,
+        { where = 'Name="' .. (name:gsub('"', '\\"')) .. '"', limit = 2 })
+    return #found == 1 and decoded(found[1]) or nil
+end
+
 function p.drops(frame)
     local args = arguments(frame)
     -- A shared table's own page: its rows, as a monster rolling it once would see them.
@@ -513,13 +522,17 @@ function p.drops(frame)
     end
     local title = given(args.enemy) or mw.title.getCurrentTitle().text
     local one = given(args.id) and enemyById(args.id) or (not given(args.id) and enemy(title))
+    -- A page titled with the game's name for a monster that has no article of its own.
+    local byName = not one and not given(args.id) and enemyByName(title)
+    one = one or byName
     if not one then
         if given(args.id) then
             return '<strong class="error">No monster in the EnemyData table has the id "' .. args.id .. '".</strong>'
         end
-        return '<strong class="error">No monster in the EnemyData table has the article "' .. title .. '".</strong>'
+        return '<strong class="error">No monster in the EnemyData table has the article or the name "' .. title ..
+            '", or more than one has the name. Give the id: {{EnemyDropTable|id=Bug7|name=Bee Hive}}.</strong>'
     end
-    local name = given(args.name) or one.Page or one.Name
+    local name = given(args.name) or one.Page or (byName and mw.title.getCurrentTitle().subpageText) or one.Name
     local rolled = tonumber(args.rolls)
     local caption = 'Droptable for ' .. name
     if rolled and rolled > 1 then caption = caption .. ' (rolled ' .. rolled .. ' times per kill)' end

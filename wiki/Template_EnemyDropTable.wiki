@@ -17,11 +17,11 @@ each shared table it rolls expanded in place under a separator. Replaces
 {| class="wikitable"
 ! Parameter !! Notes
 |-
-| <code>enemy</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>.
+| <code>enemy</code> || The article the data is looked up by. Defaults to <code>{{PAGENAME}}</code>. A page that is no monster's article is looked up by the game's name for it instead, so a skilling node titled with that name (Oak Tree) needs no parameter. Where two of the game's entries share the name (each Spelunking node and its card's entry), give the <code>id</code>.
 |-
 | <code>id</code> || The monster's id instead, for a monster with no article of its own: a boss's Chaotic and third difficulties (<code>wolfB</code>). [[Template:BossDropTable]] passes it.
 |-
-| <code>name</code> || The name the caption gives, where the page's own differs from the game's (a skilling node: <code>Platinum Vein</code> for <code>Plat</code>). Defaults to the monster's article, then its name.
+| <code>name</code> || The name the caption gives, where the page's own differs from the game's (a skilling node: <code>Platinum Vein</code> for <code>Plat</code>). Defaults to the monster's article, then the page found by the game's name, then the game's name.
 |-
 | <code>rolls</code> || How many times a kill rolls the list; above 1 the caption says so. A boss kill rolls its list three times.
 |}

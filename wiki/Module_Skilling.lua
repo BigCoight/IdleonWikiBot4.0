@@ -13,9 +13,13 @@
 -- p.anvilPoints  the monster drops Anvil points are bought with, per step
 -- p.forgeTimes   each ore the forge smelts: ores and seconds a bar
 -- p.oils         each oil barrel's boost and the chance a bar uses it up
--- p.nodeInfobox  Template:NodeInfobox: one node's box by its id ({{NodeInfobox|Bug7}}):
---                its skill, the efficiency each yield needs, EXP, product, card
---                and areas. The card is the node's in the EnemyData table.
+-- p.nodeInfobox  Template:NodeInfobox: one node's box. The node is the
+--                one whose game name is the page's title ({{NodeInfobox}} on
+--                Fearful Tunnel); a page titled otherwise gives the node's id
+--                ({{NodeInfobox|Copper}} on Copper Vein, {{NodeInfobox|Bug7}} on
+--                Bee Hive). Its skill, the efficiency each yield needs, EXP,
+--                product, card and areas; the card is the node's in the
+--                EnemyData table.
 
 local data = mw.loadJsonData('Module:Skilling/data.json')
 local T = require('Module:GameTable')
@@ -136,17 +140,23 @@ local function boxRow(label, value)
 end
 
 function p.nodeInfobox(frame)
-    local id = mw.text.trim(frame.args[1] or '')
+    local page = mw.title.getCurrentTitle().subpageText
+    local wanted = mw.text.trim(frame.args[1] or '')
+    if wanted == '' then wanted = page end
+    -- The game's name first, as an item is found; the id where the page's title is the wiki's own.
     local skill, node
-    for name, list in pairs(data.nodes) do
-        for _, one in ipairs(list) do
-            if one.id == id then skill, node = name, one end
+    for _, field in ipairs({ 'name', 'id' }) do
+        for name, list in pairs(data.nodes) do
+            for _, one in ipairs(list) do
+                if not node and one[field] == wanted then skill, node = name, one end
+            end
         end
     end
     if not node then
-        return '<strong class="error">Module:Skilling: no node has the id "' .. mw.text.nowiki(id) .. '".</strong>'
+        return '<strong class="error">Module:Skilling: no node has the name or id "' .. mw.text.nowiki(wanted) ..
+            '". A page titled otherwise than the game names its node gives the id: {{NodeInfobox|Bug7}}.</strong>'
     end
-    local page = mw.title.getCurrentTitle().subpageText
+    local id = node.id
     local card = mw.ext.cargo.query('EnemyData', 'CardName,CardEffect,CardChance',
         { where = 'Id="' .. id .. '"', limit = 1 })[1] or {}
     local cardName = card.CardName and mw.text.decode(card.CardName) or nil
