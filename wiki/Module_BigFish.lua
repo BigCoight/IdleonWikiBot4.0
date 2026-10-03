@@ -5,17 +5,36 @@
 -- is safe to edit -- it is presentation.
 --
 -- p.advice  every piece of advice the Big Fish sells: its name and the game's
---           text, its bonus written X as the game's screen fills it from a save
+--           text, its bonus written as its curve in the per-level braces
 
 local data = mw.loadJsonData('Module:BigFish/data.json')
 local T = require('Module:GameTable')
 
 local p = {}
 
+-- A number as the curve writes it: whole where it is whole.
+local function plain(value)
+    if value == math.floor(value) then
+        return string.format('%d', value)
+    end
+    return tostring(value)
+end
+
+-- The curve in place of the game's marks. A piece of advice gives
+-- max × level ÷ (half + level): `{` is that bonus, `}` a multiplier the game
+-- applies as 1 + bonus ÷ 100.
+local function curve(one)
+    local half = plain(data.half)
+    return {
+        ['{'] = "'''{" .. plain(one.max) .. ' × level ÷ (' .. half .. " + level)}'''",
+        ['}'] = "'''{1 + " .. plain(one.max / 100) .. ' × level ÷ (' .. half .. " + level)}'''",
+    }
+end
+
 function p.advice(frame)
     local rows = {}
     for _, one in ipairs(data.advice) do
-        rows[#rows + 1] = { key = one.name, cells = { name = one.name, info = T.text(one.text) } }
+        rows[#rows + 1] = { key = one.name, cells = { name = one.name, info = T.text(one.text, curve(one)) } }
     end
     return T.draw(frame, { caption = frame.args.caption or 'Advice 4 $', rows = rows,
         columns = { { id = 'name', head = 'Name' }, { id = 'info', head = 'Info' } } })
