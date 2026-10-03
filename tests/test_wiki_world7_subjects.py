@@ -79,6 +79,11 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert len(talents) == 40
     # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
     assert [one["name"] for one in talents[:2]] == ["Super Talent Points", "Super Duper Talents"]
+    # Research Grid L6, Legendary Red Fever, raises Superb Gallerium by its level, to +3.
+    raised = {one["name"]: one["raisedBy"] for one in talents if "raisedBy" in one}
+    assert len(raised) == 20
+    assert raised["Superb Gallerium"] == {"square": "L6", "name": "Legendary Red Fever", "perLevel": 1,
+                                          "maxLevel": 3, "extra": 3}
     assert len(_page(zenith_market.zenith_market_data, version)["purchases"]) == 11
     assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
     lab = _page(research.research_data, version)

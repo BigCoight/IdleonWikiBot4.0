@@ -14,17 +14,25 @@
   game's text for each of the three.
 - **Kitchens** (`CookingKitchenRepo`): each kitchen in unlock order, its coin
   cost (none for the first) and the spice each of its three upgrades costs.
+- **Meal levels** (`CookingMealLevelCostRepo`): from the level a meal starts at
+  (1) to the highest it reaches, the meals each level-up costs and the running
+  total from level 1, with no reductions. Entry ``i`` is the step from level
+  ``i`` to ``i + 1``.
 """
 
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world4.cooking_recipe import CookingRecipeCombo
 from idleonwikibot.repos.world4.cooking_kitchen_repo import CookingKitchenRepo
+from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
+    CookingMealLevelCostRepo,
+)
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_recipe_repo import CookingRecipeRepo
 from idleonwikibot.repos.world4.cooking_ribbon_repo import CookingRibbonRepo
@@ -42,6 +50,17 @@ def combo(one: CookingRecipeCombo | None) -> dict[str, object] | None:
     if one is None:
         return None
     return {"spices": one.spices, "fire": one.fire, "chance": one.chance}
+
+
+def _meal_levels(source: Source) -> list[dict[str, Any]]:
+    """Each level-up from level 1, its cost and the total paid since level 1."""
+    out, total = [], 0.0
+    for one in source.repo(CookingMealLevelCostRepo).as_list:
+        if one.level < 1:
+            continue
+        total += float(one.cost)
+        out.append({"level": one.level, "cost": one.cost, "total": total})
+    return out
 
 
 def cooking_data(source: Source, version: str) -> DataPage:
@@ -78,6 +97,7 @@ def cooking_data(source: Source, version: str) -> DataPage:
              "speed": one.speed_spice, "fire": one.fire_spice, "luck": one.luck_spice}
             for one in source.repo(CookingKitchenRepo).as_list
         ],
+        "mealLevels": _meal_levels(source),
     }
     return DataPage(
         title="Module:Cooking/data.json",

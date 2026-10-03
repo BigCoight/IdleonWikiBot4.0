@@ -4,7 +4,12 @@
 Talents screen shows them: name, the most levels, the bonus per level its
 text's `{` stands for (``curve``), and the game's text, marks and all; its
 ``$`` as the screen fills it (`LegendTalentFillRepo`): ``dollarCurve`` from
-the talent's level, ``dollarReadsSave`` from the player.
+the talent's level, ``dollarReadsSave`` from the player. ``raisedBy`` is the Research Grid square
+that raises a talent's most levels (`ResearchGridFillsRepo.legend_talents`):
+its label as the Research page writes it (column letter, row counted from the
+bottom: ``L6``), its name and its own most levels. The talent's Max LV rises
+by the square's level (the square's text writes it ``|``), so ``extra``, the
+most it adds, is the square's most levels.
 """
 
 from __future__ import annotations
@@ -24,6 +29,11 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
+from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
+from idleonwikibot.repos.world7.research_grid_fills_repo import (
+    ONLY,
+    ResearchGridFillsRepo,
+)
 
 
 def said(text: object) -> str:
@@ -40,10 +50,36 @@ def _dollar(fill: LegendTalentFill | None) -> dict[str, Any]:
     return {"dollarCurve": drawn} if drawn is not None else {"dollarReadsSave": True}
 
 
+#: The Research Grid's column letters, as its page labels a square.
+COLUMNS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
+    """Each talent a Research Grid square raises, by the talent's place in the game's list."""
+    grid = source.repo(ResearchGridFillsRepo).by_key.get(ONLY)
+    if grid is None:
+        return {}
+    squares = {int(one.square): one for one in source.repo(ResearchGridBonusRepo).as_list}
+    rows = grid.size // grid.width
+    out: dict[int, dict[str, Any]] = {}
+    for key, talents in grid.legend_talents.items():
+        square = squares.get(int(key))
+        if square is None:
+            continue
+        number = int(key)
+        most = int(float(square.max_level))
+        raised = {"square": f"{COLUMNS[number % grid.width]}{rows - number // grid.width}", "name": said(square.name),
+                  "perLevel": 1, "maxLevel": most, "extra": most}
+        for at in talents:
+            out[int(at)] = raised
+    return out
+
+
 def legend_talents_data(source: Source, version: str) -> DataPage:
     """The Legend Talents."""
     talents = source.repo(LegendTalentRepo)
     fills = {int(one.index): one for one in source.repo(LegendTalentFillRepo).as_list}
+    raised = _raised_by(source)
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         # In the screen's order (Spelunky[26]); index is the talent's place in the game's list.
@@ -52,7 +88,8 @@ def legend_talents_data(source: Source, version: str) -> DataPage:
                 {"index": index, "position": one.position, "name": said(one.name), "maxLevel": one.max_level,
                  "perLevel": one.bonus_value, "text": said(one.description),
                  **({"curve": curve("add", per=float(one.bonus_value))} if one.bonus_value is not None else {}),
-                 **_dollar(fills.get(index))}
+                 **_dollar(fills.get(index)),
+                 **({"raisedBy": raised[index]} if index in raised else {})}
                 for index, one in enumerate(talents.as_list)
                 if talents.by_key.get(str(one.name)) is one
             ),

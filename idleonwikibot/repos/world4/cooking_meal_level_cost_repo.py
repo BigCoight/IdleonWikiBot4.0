@@ -8,11 +8,17 @@ from idleonwikibot.models.world4.cooking_meal_level_cost import CookingMealLevel
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS
 from idleonwikibot.repos.code_rules import RuleRefused, game_rules
+from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
-FACT, RULE = "cooking_rules", "CookingMenuMealCosts"
+FACT, RULE, MOST = "cooking_rules", "CookingMenuMealCosts", "CookingMealMaxLVlol"
 
-#: The levels the table holds: the wiki's range. The rule has no ceiling.
-LEVELS = range(0, 110)
+#: The artifact whose bonus raises every meal's highest level: Causticolumn.
+CAUSTICOLUMN = 17
+
+#: How the game multiplies an artifact's bonus at each tier past the first:
+#: it tests the tier's text, "The artifact's main bonus is doubled!", and
+#: multiplies by the number the word names.
+TIER_WORDS = {"doubled": 2, "tripled": 3, "quadrupled": 4, "quintupled": 5, "sixtupled": 6}
 
 #: The player's state the rule reads, held at none: the companion that divides
 #: the cost, achievement 233, and the dream cloud applied over the upgrades
@@ -30,17 +36,48 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
     """``CookingR("CookingMenuMealCosts")`` per level, keyed by the level, for meal 0.
 
     Every meal pays the same: the rule reads only the meal's level,
-    ``Meals[0][meal]``.
+    ``Meals[0][meal]``. The levels run from 0 to one below the highest a meal
+    reaches, ``CookingR("CookingMealMaxLVlol")`` with everything that raises
+    it at its most (:meth:`highest_level`).
     """
 
-    sections = (FACTS,)
+    sections = (FACTS, "ArtifactInfo")
     category = "Worlds/4"
+
+    artifacts: SailingArtifactRepo
+
+    def highest_level(self, rules: dict[str, Any]) -> int:
+        """The highest meal level, everything that raises it at its most.
+
+        Causticolumn's bonus at its last tier (its bonus times the number that
+        tier's text names), both Jade Emporium upgrades and the Lore Boss
+        bought, and the Grimoire's upgrade past the rule's own cap.
+
+        Raises:
+            RuleRefused: The rule reads anything else.
+        """
+        artifact = self.artifacts.as_list[CAUSTICOLUMN]
+        tiers = [artifact.ancient_bonus, artifact.eldritch_bonus, artifact.sovereign_bonus,
+                 artifact.omnipotent_bonus, artifact.transcendent_bonus]
+        times = max([1] + [number for text in tiers if text for word, number in TIER_WORDS.items() if word in str(text)])
+        bindings: dict[str, Any] = {
+            "Sailing(...)": lambda *_: float(artifact.qty_bonus) * times,
+            "Ninja(...)": lambda *_: 1,
+            "Spelunk(...)": lambda *_: 1,
+            "Summoning(...)": lambda *_: float("inf"),
+        }
+        return int(rules[MOST].run(0, 0, bindings=bindings))
 
     def build(self) -> None:
         rules = game_rules(self, FACT)
         if rules is None:
             return
-        for level in LEVELS:
+        try:
+            most = self.highest_level(rules)
+        except (RuleRefused, IndexError, OverflowError) as error:
+            self.version.problem(f"{FACT}: {MOST}: {error}")
+            return
+        for level in range(0, most):
             bindings = {**NO_REDUCTIONS, "Meals": [[level]]}
             try:
                 cost = rules[RULE].run(0, 0, bindings=bindings)

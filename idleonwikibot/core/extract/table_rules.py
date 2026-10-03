@@ -132,8 +132,8 @@ GIANT_MOB = rules_fact(
 )
 COOKING_RULES = rules_fact(
     "cooking_rules", "CookingR",
-    ("CookingMenuMealCosts", "CookingNewKitchenCoinCost", "CookingUpgSpiceCostType"),
-    "a meal's level-up cost, a kitchen's price and its upgrades' spices",
+    ("CookingMenuMealCosts", "CookingNewKitchenCoinCost", "CookingUpgSpiceCostType", "CookingMealMaxLVlol"),
+    "a meal's level-up cost and highest level, a kitchen's price and its upgrades' spices",
 )
 REFINERY_RULES = rules_fact(
     "refinery_rules", "Refinery", ("PowerCAP", "CostsMulti", "PowerPerCycle"),
