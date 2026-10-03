@@ -63,3 +63,27 @@ notation, W25 the `data-` markup and the gadget). W25 adds an `exotic` table to 
 editors' `Module:ExoticMarket` `when` for the Next Available column, and
 replaces the 60 hand-written rows on Farming with one edit. Each wiki write
 with its own go. The gadget work follows.
+
+**8. The Exotic Market is a table** (`form = 'table'` in `p.exotic`'s spec):
+it sorts by Next Available, this week's rows first, which cards cannot.
+Published 2026-10-03: `Module:Farming/data.json` 100278, `Module:Farming`
+100279 and 100291, Farming 100292 (the 60 `{{ExoticTableRow}}` calls
+replaced by `{{#invoke:Farming|exotic}}`). Measured after purge: 60 rows, 120
+calculator fields, 60 unique level ids, 0 errors, anchors kept; formulas
+equal the old table's at levels 1, 100 and 1000 except Datadigging, which
+rounds up as the game does. `Template:ExoticTableRow` is used by no article
+and stays, the editors' template.
+
+**9. The two-width check uses the browser pane, read-only.** The sandbox
+pages are opened at 375 px and 1280 px, measured and photographed; nothing is
+edited and nobody logs in there. In the pane, mediawiki.org's script never
+finishes loading (`ext.gadget.Global-Calculator` stays "executing", on the
+live Farming page too), so the gadget's behaviour is checked by loading the
+raw script into a blank tab with the page's rendered rows.
+
+**10. Per-level notation is W24's `Module:PerLevel`** (W24 decisions
+666-667). The bot publishes a fill's curve
+(`{"kind", "per" | "x1", "x2", "base", ...}`); `PerLevel.text(curve, form)`
+writes it (`value`, `multi`, `up`); W25 adds the `data-` markup inside it
+and the gadget reads it. `'multi'` writes its own `x`; where the game's text
+already has `}x`, the caller drops one (W24 asked to settle the rule).
