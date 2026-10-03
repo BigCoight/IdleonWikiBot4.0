@@ -92,7 +92,6 @@ open questions before writing code.
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | W4 | [Let a wiki editor remove a source the bot read](tasks/W4-let-a-wiki-editor-remove-a-source-the-bot-read.md) | [dispatch](prompts/W4-let-a-wiki-editor-remove-a-source-the-bot-read.md) | **Sonnet 5.5** | **medium** | M | ⏸️ **Parked** by the maintainer. A `Remove=yes` on `ItemWrittenSourceStore`, a new column, Recreate data and a refill | `wiki/Module_ItemSources.lua` |
-| W20 | [Fill Limited Specials and the event pages from every capture](tasks/W20-fill-limited-specials-and-the-event-pages-from-every-capture.md) | [dispatch](prompts/W20-fill-limited-specials-and-the-event-pages-from-every-capture.md) | **Opus** | **high** | L | 🔄 **DISPATCHED 2026-10-02 alongside W22; the per-capture inventory is a stop; the Events/Shop part follows W16's merge.** The archive holds 53 captures (1.00–1.22). `Gem Shop/Limited Specials` (12 typed periods) and the `Events/` editions drawn from the build each ran in, through histories in Task 10 Part 4's shape (filled once, appended by `update`) | `core/wiki/subjects/`, Limited Specials, `Events/` |
 
 
 Effort: S under an hour, M a session, L more than one session.
