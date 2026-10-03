@@ -17,6 +17,10 @@
   the game's order (the Day Market's eight, then the Night Market's), its text,
   amount per level, highest level, cost and cost growth, the crop it is paid in
   and how fast that crop moves on, and the crops found that open it.
+- **Exotic Market** (`ExoticMarketUpgradeRepo`): each upgrade in the game's
+  order, its text, the crop it is paid in, and its bonus: ``value * level``,
+  or ``value * level / (1000 + level)`` where ``diminishing``. The game's
+  twenty placeholder rows (named ``NAME_MAGNI``) are left out.
 """
 
 from __future__ import annotations
@@ -26,6 +30,7 @@ import json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
 from idleonwikibot.repos.world6.farming_event_sticker_repo import FarmingEventStickerRepo
 from idleonwikibot.repos.world6.farming_land_rank_upgrade_repo import (
@@ -44,13 +49,17 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
+#: The name the game gives its unfilled Exotic Market rows.
+EXOTIC_PLACEHOLDER = "NAME_MAGNI"
+
+
 def picture(name: str) -> str:
     """A sticker's picture on the wiki: its name, as the files are uploaded."""
     return f"{name}.png"
 
 
 def farming_data(source: Source, version: str) -> DataPage:
-    """Farming's seeds, crops, land ranks and stickers."""
+    """Farming's seeds, crops, land ranks, stickers and markets."""
     crops = source.repo(FarmingCropRepo).as_list
     first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
     payload = {
@@ -112,6 +121,12 @@ def farming_data(source: Source, version: str) -> DataPage:
              "maxLevel": one.max_level, "cost": one.cost, "costExponent": one.cost_exponent, "cropId": one.crop_id,
              "cropIdIncrement": one.crop_id_increment, "cropsFound": one.crop_req}
             for one in source.repo(FarmingMarketUpgradeRepo).as_list
+        ],
+        "exotic": [
+            {"index": index, "name": said(one.name), "text": said(one.bonus), "cropId": one.cost_type,
+             "value": one.bonus_value, "diminishing": one.diminishing == 1}
+            for index, one in enumerate(source.repo(ExoticMarketUpgradeRepo).as_list)
+            if said(one.name) != said(EXOTIC_PLACEHOLDER)
         ],
     }
     return DataPage(
