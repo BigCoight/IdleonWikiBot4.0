@@ -1,0 +1,62 @@
+# W25: calculators scoped to their table, from the bot's data
+
+The maintainer's answers, 2026-10-03. Measurements in
+[`state/W25-calculator-inventory.md`](../state/W25-calculator-inventory.md).
+
+**1. The wiki owns its calculator gadget: a copy of mediawiki.org's script
+with the game's additions.** `MediaWiki:Gadget-Calculator.js` holds the
+script itself (`Gadget-Global-Calculator.js`, revision 8138392, CC BY-SA,
+attribution kept) instead of loading it from mediawiki.org. Every existing
+`{{Calculator}}` field and note formula keeps working unchanged. Added:
+numbers written as the tables write them, the game's formula kinds as
+formula functions, a level box the bot writes as `data-` attributes, and CSS
+matching the cards. The bot never edits `MediaWiki:` pages: the JS and CSS
+are written in the repository, tested on a local page with real rendered rows
+and on the sandbox through a one-line loader in the maintainer's own user
+JS, and installed by the maintainer, who replaces today's one-line loader.
+The definition line and gadget name stay; brief question 2 (removing the old
+gadget) falls away. Rejected: keeping mediawiki.org's script (it cannot
+write numbers the game's way) and a gadget written from scratch (every
+existing field would need migrating).
+
+**2. One scope is one drawn table.** `Module:GameTable` marks each table or
+card list it draws `calculator-container`; the script evaluates a container's
+fields together and renames a duplicate id inside it. A table drawn twice
+computes in both copies (measured on Arcane Cultist's Tesseract cards), and
+rows of one table still read each other: Wand Drops and Ring Drops read
+Fractal Tesseract's `bonus39`. Field names are unique within a table.
+Rejected: a scope per row or card (scopes do not nest, so a note reading
+another row gets NaN).
+
+**3. Every row with a per-level fill gets a level box, with a switch.** On by
+default for every row with a `{N per level}` fill; `level = false` in a
+table's `T.draw` spec turns it off, and an article's `#invoke` may override
+the spec with `|level=` as it does `|style=`. A table past the script's 200
+fields per scope is checked before publishing.
+
+**4. Computed numbers are written like the tables'.** Per field, as the
+guide's Numbers section: an amount through the game's ladder
+(`Module:NumberFormater`'s rules, ported to the gadget), a price in full with
+separators (the game draws `ReefCost` in comma notation).
+
+**5. A row's level box is `lvl<row key>`, and notes read it.** Tesseract's
+Wand Drops (key 5) has `lvl5`, Coral Reef's Gallery (key 4) `lvl4`.
+`Data:Tesseract Notes` drops its three `{{calculator|id=lvlN}}` inputs and
+keeps its formulas word for word; `Module:CoralReef`'s `coralN_lvl` becomes
+the row's `lvlN`. One level input per row. Each page is one edit with a go.
+
+**6. A computed value's hover shows the notation it replaced and the full
+figure.** Before a level is typed a cell reads as today (`+{5 per level}%
+Quality`). After, it shows the value the game's way, and its tooltip holds
+the notation and, where the ladder rounded, the exact figure: Wand Drops at
+level 1500 shows `7.5 K%`, hover `5 per level = 7,500`; the Gallery coral at
+level 5 shows `+15%`, hover `3 per level`.
+
+**7. The Exotic Market is drawn from the bot's data, in W25 and first** (the
+maintainer, overriding the brief's scope for this item). The repository
+exists (`ExoticMarketUpgradeRepo`, 80 rows in 1.22; the wiki's hand-written
+table has 60). W25 adds an `exotic` table to `Module:Farming/data.json`
+(`subjects/farming.py`), a `Module:Farming` function drawing it, keeps the
+editors' `Module:ExoticMarket` `when` for the Next Available column, and
+replaces the 60 hand-written rows on Farming with one edit. Each wiki write
+with its own go. The gadget work follows.
