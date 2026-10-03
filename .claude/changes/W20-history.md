@@ -48,10 +48,14 @@ renderer: false
   published source. A code grant a named route states is replaced by it, and
   seven `custom_sources.toml` entries are removed. Box folding moves into
   `EventBoxTableRepo`.
+- **Events/Shop** (taken over from W16): `Module:EventShop/data.json` lists
+  every edition that sold each upgrade by the wiki's edition name, with its
+  price and name there (`core/wiki/subjects/event_shop.py`); no build label or
+  server key is published.
 - On the wiki (each with the maintainer's go): `Gem Shop/Limited Specials`,
   `Module:LimitedSpecials` and its data, nine pictures, `Module:Events` and
   its data (19 editions), and twelve edition pages. Revisions are in
-  `context/decisions/limited_specials_and_event_history.md` (541 to 555).
+  `context/decisions/limited_specials_and_event_history.md` (541 to 562).
 
 `format: true`: the export gains `Misc/LimitedSpecialsHistoryRepo`,
 `EventShopEdition` gains `edition`, `EventBoxOutcome` gains `rare` and `spawned`,

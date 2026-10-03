@@ -371,3 +371,22 @@ available" after a source's name, a chance drawn for any row with one, and a
 list's limited flag for the timely kinds; the draft rendered on eight items at
 `Module:ItemSources/sandbox` first, with no error. Every page using the module
 was purged.
+
+**562. Events/Shop is W20's and drawn from the game (the maintainer,
+2026-10-03).** W16 handed the page over (`a9a66872`) with its draft on the
+sandbox, whose Source column was 44 notes (12 upgrades had none, 26 notes
+missed editions) and whose price tooltip showed build labels and server keys.
+W20 took the code from W16's branch at `8fbbf006` and W16 was asked to drop it
+from its branch. `Module:EventShop/data.json` 99342 -> 99957 lists every
+edition that sold each upgrade by the wiki's edition name and year, with its
+price and name there; `Module:EventShop` 99343 -> 99958 draws the Source
+column (each edition linked to its page, "(as More Storage)" where the name
+differed) and the earlier prices on hover; `Data:Event Shop Notes` 99344 ->
+99956 loses the 44 source notes and keeps the two "Works like Sacred Methods
+Pack" lines, the Tiny Cog Twins description and two picture names.
+`Events/Shop` 93674 -> 99959 keeps its intro and draws all 56 upgrades: 15 the
+article lacked, More Storage as Storage Chest's earlier name, twelve prices at
+the current build's with the old ones on hover (Higgs Boson's 200 has no
+edition behind it: 150 in every one), the game's descriptions (the links to
+The Tome and Equinox Valley dropped). No error, internal name, missing
+picture or red link.
