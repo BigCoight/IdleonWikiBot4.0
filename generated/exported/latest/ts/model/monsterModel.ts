@@ -19,5 +19,6 @@ export interface MonsterModel {
     expType: number,
     defence: number,
     moveSpeed: number,
-    damages?: number[]
+    damages?: number[],
+    bossHpBar?: boolean
 }

@@ -1,0 +1,12 @@
+{
+  "1": {"size": 1, "dropRateMultiplier": 1},
+  "2": {"size": 2, "dropRateMultiplier": 0.7071067811865476},
+  "3": {"size": 3, "dropRateMultiplier": 0.5773502691896257},
+  "4": {"size": 4, "dropRateMultiplier": 0.5},
+  "5": {"size": 5, "dropRateMultiplier": 0.4472135954999579},
+  "6": {"size": 6, "dropRateMultiplier": 0.408248290463863},
+  "7": {"size": 7, "dropRateMultiplier": 0.3779644730092272},
+  "8": {"size": 8, "dropRateMultiplier": 0.3535533905932738},
+  "9": {"size": 9, "dropRateMultiplier": 0.3333333333333333},
+  "10": {"size": 10, "dropRateMultiplier": 0.31622776601683794}
+}

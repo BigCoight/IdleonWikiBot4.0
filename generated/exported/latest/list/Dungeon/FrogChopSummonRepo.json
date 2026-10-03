@@ -1,0 +1,6 @@
+[
+  {"stage": 3, "threshold": 26, "hatchet": "void_imperium", "summons": "frogY"},
+  {"stage": 2, "threshold": 18, "hatchet": "plat", "summons": "frogBIG"},
+  {"stage": 1, "threshold": 10, "hatchet": "iron", "summons": "frogP"},
+  {"stage": null, "threshold": 7, "hatchet": "copper", "summons": "frogG"}
+]

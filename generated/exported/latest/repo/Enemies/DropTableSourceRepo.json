@@ -350,10 +350,7 @@
       {"name": "w6b2", "chance": 0.0025, "rolls": 1, "through": "DropTable30"},
       {"name": "w6b3", "chance": 0.0029, "rolls": 1, "through": "DropTable30"},
       {"name": "w6b4", "chance": 0.0031, "rolls": 1, "through": "DropTable30"},
-      {"name": "Boss6", "chance": 1, "rolls": 2, "through": "DropTable30"},
-      {"name": "Boss6A", "chance": 1, "rolls": 2, "through": "DropTable30"},
-      {"name": "Boss6B", "chance": 1, "rolls": 2, "through": "DropTable30"},
-      {"name": "Boss6C", "chance": 1, "rolls": 2, "through": "DropTable30"}
+      {"name": "Boss6A", "chance": 1, "rolls": 2, "through": "DropTable30"}
     ]
   },
   "DropTable31": {
@@ -362,10 +359,7 @@
       {"name": "Crystal5", "chance": 0.17, "rolls": 1, "through": "DropTable31"},
       {"name": "w6c1", "chance": 0.0033, "rolls": 1, "through": "DropTable31"},
       {"name": "w6c2", "chance": 0.0035, "rolls": 1, "through": "DropTable31"},
-      {"name": "Boss6", "chance": 1, "rolls": 2, "through": "DropTable31"},
-      {"name": "Boss6A", "chance": 1, "rolls": 2, "through": "DropTable31"},
-      {"name": "Boss6B", "chance": 1, "rolls": 2, "through": "DropTable31"},
-      {"name": "Boss6C", "chance": 1, "rolls": 2, "through": "DropTable31"}
+      {"name": "Boss6A", "chance": 1, "rolls": 2, "through": "DropTable31"}
     ]
   },
   "DropTable32": {
@@ -375,10 +369,7 @@
       {"name": "w6d1", "chance": 0.0028, "rolls": 1, "through": "DropTable32"},
       {"name": "w6d2", "chance": 0.0035, "rolls": 1, "through": "DropTable32"},
       {"name": "w6d3", "chance": 0.0035, "rolls": 1, "through": "DropTable32"},
-      {"name": "Boss6", "chance": 1, "rolls": 2, "through": "DropTable32"},
-      {"name": "Boss6A", "chance": 1, "rolls": 2, "through": "DropTable32"},
-      {"name": "Boss6B", "chance": 1, "rolls": 2, "through": "DropTable32"},
-      {"name": "Boss6C", "chance": 1, "rolls": 2, "through": "DropTable32"}
+      {"name": "Boss6A", "chance": 1, "rolls": 2, "through": "DropTable32"}
     ]
   },
   "DropTable33": {
@@ -734,25 +725,16 @@
       {"name": "w6b2", "chance": 1.25e-05, "rolls": 1, "through": "DropTable30"},
       {"name": "w6b3", "chance": 1.45e-05, "rolls": 1, "through": "DropTable30"},
       {"name": "w6b4", "chance": 1.55e-05, "rolls": 1, "through": "DropTable30"},
-      {"name": "Boss6", "chance": 0.005, "rolls": 2, "through": "DropTable30"},
       {"name": "Boss6A", "chance": 0.005, "rolls": 2, "through": "DropTable30"},
-      {"name": "Boss6B", "chance": 0.005, "rolls": 2, "through": "DropTable30"},
-      {"name": "Boss6C", "chance": 0.005, "rolls": 2, "through": "DropTable30"},
       {"name": "Crystal5", "chance": 0.0008500000000000001, "rolls": 1, "through": "DropTable31"},
       {"name": "w6c1", "chance": 1.65e-05, "rolls": 1, "through": "DropTable31"},
       {"name": "w6c2", "chance": 1.7500000000000002e-05, "rolls": 1, "through": "DropTable31"},
-      {"name": "Boss6", "chance": 0.005, "rolls": 2, "through": "DropTable31"},
       {"name": "Boss6A", "chance": 0.005, "rolls": 2, "through": "DropTable31"},
-      {"name": "Boss6B", "chance": 0.005, "rolls": 2, "through": "DropTable31"},
-      {"name": "Boss6C", "chance": 0.005, "rolls": 2, "through": "DropTable31"},
       {"name": "Crystal5", "chance": 0.0008500000000000001, "rolls": 1, "through": "DropTable32"},
       {"name": "w6d1", "chance": 1.4e-05, "rolls": 1, "through": "DropTable32"},
       {"name": "w6d2", "chance": 1.7500000000000002e-05, "rolls": 1, "through": "DropTable32"},
       {"name": "w6d3", "chance": 1.7500000000000002e-05, "rolls": 1, "through": "DropTable32"},
-      {"name": "Boss6", "chance": 0.005, "rolls": 2, "through": "DropTable32"},
       {"name": "Boss6A", "chance": 0.005, "rolls": 2, "through": "DropTable32"},
-      {"name": "Boss6B", "chance": 0.005, "rolls": 2, "through": "DropTable32"},
-      {"name": "Boss6C", "chance": 0.005, "rolls": 2, "through": "DropTable32"},
       {"name": "Crystal5", "chance": 0.00102, "rolls": 1, "through": "DropTable33"},
       {"name": "Tree12", "chance": 5.3400000000000004e-05, "rolls": 1, "through": "DropTable33"},
       {"name": "Tree13", "chance": 5.3400000000000004e-05, "rolls": 1, "through": "DropTable33"},

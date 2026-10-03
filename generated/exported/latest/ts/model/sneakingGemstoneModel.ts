@@ -8,5 +8,6 @@ export interface SneakingGemstoneModel {
     particleHue: string,
     baseValue: number,
     description: GameText,
-    scale: number
+    scale: number,
+    bonus?: string
 }

@@ -1,0 +1,1921 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "upgrades": [
+  {
+   "colour": 0,
+   "name": "White Essence Champ",
+   "text": "+{% White Essence generated per hour for each win across all colours. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 10,
+   "costExponent": 1.12,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Unit Health",
+   "text": "Increases the HP of all summoned units in competition by +{",
+   "perLevel": 1.0,
+   "cost": 10,
+   "costExponent": 1.3,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Familiar",
+   "text": "Summons a slime familiar to chill in your sanctuary, generating 10 Summoning EXP every hour. @ Cost resets in |",
+   "perLevel": 1.0,
+   "cost": 100,
+   "costExponent": 10.0,
+   "maxLevel": 25,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Unit Damage",
+   "text": "Increases the DMG of all summoned units in competition by +{",
+   "perLevel": 1.0,
+   "cost": 20,
+   "costExponent": 1.35,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Green Summoning",
+   "text": "Unlocks the Green Summoning Stone, and begins generating Green Essence. @ Also, +{% Green Essence per hour",
+   "perLevel": 10.0,
+   "cost": 4000,
+   "costExponent": 1.2,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Mana Generation",
+   "text": "During competition, mana generation is +{% higher than normal.",
+   "perLevel": 2.0,
+   "cost": 40,
+   "costExponent": 1.35,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Familiar Merging",
+   "text": "3 Slime Familiars merge into a Vrumbi Familiar which gives 4x Summoning Exp. 4 Vrumbies then merge and give 5x exp. This repeats many times.",
+   "perLevel": 1.0,
+   "cost": 2500,
+   "costExponent": 1.2,
+   "maxLevel": 1,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Dodge Roll",
+   "text": "All your units get a +{% chance to dodge damage when colliding with an enemy",
+   "perLevel": 1.0,
+   "cost": 80,
+   "costExponent": 1.3,
+   "maxLevel": 30,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "Multi-Number Cards",
+   "text": "There's a chance cards can played multiple times, indicated by the number in the top-left corner. These cards also come with a smaller cost!",
+   "perLevel": 1.0,
+   "cost": 7500,
+   "costExponent": 1.5,
+   "maxLevel": 1,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Vrumbi",
+   "text": "7% chance to draw a Vrumbi during competition. They have 1.5x SPD, 2.0x DMG, and +{% Dodge Chance",
+   "perLevel": 5.0,
+   "cost": 10,
+   "costExponent": 7.5,
+   "maxLevel": 10,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Unit Wellness",
+   "text": "Increases the HP of all summoned units in competition by +{",
+   "perLevel": 2.0,
+   "cost": 25,
+   "costExponent": 1.3,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Green Essence Victor",
+   "text": "+{% Green Essence generated per hour for each Green circuit win. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 50,
+   "costExponent": 1.12,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Powerful Units",
+   "text": "Increases the DMG of all summoned units in competition by +{",
+   "perLevel": 2.0,
+   "cost": 70,
+   "costExponent": 1.35,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Yellow Summoning",
+   "text": "Unlocks the Yellow Summoning Stone, and begins generating Yellow Essence. @ Also, +{% Yellow Essence per hour",
+   "perLevel": 10.0,
+   "cost": 15000,
+   "costExponent": 1.2,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Mana Overflow",
+   "text": "During competition, when your mana pool is full, expand max mana by 1.5x and boost mana generation by +15%",
+   "perLevel": 1.0,
+   "cost": 4000,
+   "costExponent": 1.5,
+   "maxLevel": 1,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Spiked Placement",
+   "text": "When summoning any unit, deal { damage to all enemies within 100 pixels of where you click... You don't have to click in your spawn!",
+   "perLevel": 4.0,
+   "cost": 250,
+   "costExponent": 1.4,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Starting Mana frfr",
+   "text": "Start each competition with +{ more mana",
+   "perLevel": 1.0,
+   "cost": 750,
+   "costExponent": 1.6,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Bloomy",
+   "text": "4% chance to draw a Bloomy during competition. They sit in the backline and give +{% Mana Generation while alive.",
+   "perLevel": 5.0,
+   "cost": 20,
+   "costExponent": 25.0,
+   "maxLevel": 10,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Yellow Essence Winnin'",
+   "text": "+{% Yellow Essence generated per hour for each Yellow circuit win. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 50,
+   "costExponent": 1.12,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Luck of the Draw",
+   "text": "All special units are >x more likely to be drawn instead of slime.",
+   "perLevel": 2.0,
+   "cost": 130,
+   "costExponent": 3.0,
+   "maxLevel": 10,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Unit Constitution",
+   "text": "Increases the HP of all summoned units in competition by +{%",
+   "perLevel": 5.0,
+   "cost": 250,
+   "costExponent": 1.3,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Stronger Units",
+   "text": "Increases the DMG of all summoned units in competition by +{",
+   "perLevel": 4.0,
+   "cost": 525,
+   "costExponent": 1.35,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Slime Cellsplit",
+   "text": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!",
+   "perLevel": 1.0,
+   "cost": 900,
+   "costExponent": 1.15,
+   "maxLevel": 30,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Blue Summoning",
+   "text": "Unlocks the Blue Summoning Stone, and begins generating Blue Essence. @ Also, +{% Blue Essence per hour",
+   "perLevel": 10.0,
+   "cost": 50000,
+   "costExponent": 1.2,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Re-Draw",
+   "text": "Unlocks the Re-Draw button, allowing you to instantly redraw all your cards for a cost... but you get the first { for free!",
+   "perLevel": 1.0,
+   "cost": 2000,
+   "costExponent": 5.0,
+   "maxLevel": 3,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Another Slot",
+   "text": "Adds +1 Card Slot, letting you hold more cards at once!",
+   "perLevel": 1.0,
+   "cost": 10000,
+   "costExponent": 1.5,
+   "maxLevel": 1,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Tonka",
+   "text": "5% chance to draw a Tonka during competition. They have 0.75x SPD, 0.75x DMG, and 8.0x HP. Your upgrades here boost its HP by a further +{%.",
+   "perLevel": 10.0,
+   "cost": 30,
+   "costExponent": 1.85,
+   "maxLevel": 20,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Blue Essence Ballin'",
+   "text": "+{% Blue Essence generated per hour for each Blue circuit win. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 70,
+   "costExponent": 1.12,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Slime Mitosis",
+   "text": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!",
+   "perLevel": 1.0,
+   "cost": 200,
+   "costExponent": 1.5,
+   "maxLevel": 30,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Manaranarr",
+   "text": "During competition, mana generation is +{% higher than normal.",
+   "perLevel": 2.0,
+   "cost": 450,
+   "costExponent": 1.5,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Blue Knowledge",
+   "text": "+{% Blue Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 750,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Beefier Units",
+   "text": "Increases the DMG of all summoned units in competition by +{",
+   "perLevel": 6.0,
+   "cost": 1500,
+   "costExponent": 1.35,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Jeweled Cards",
+   "text": "{% chance to draw a Jeweled variant of any card, which costs 2x Mana but spawns 4x Units!",
+   "perLevel": 6.0,
+   "cost": 6000,
+   "costExponent": 170.0,
+   "maxLevel": 3,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Purple Summoning",
+   "text": "Unlocks the Purple Summoning Stone, and begins generating Purple Essence. @ Also, +{% Purple Essence per hour",
+   "perLevel": 10.0,
+   "cost": 250000,
+   "costExponent": 1.2,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Another Slot",
+   "text": "Adds +1 Card Slot! Or as an AI might say, this upgrade further substantiates the incremental improvement to the quantity of cards you hold by 1",
+   "perLevel": 1.0,
+   "cost": 15000,
+   "costExponent": 1.5,
+   "maxLevel": 1,
+   "discount": false
+  },
+  {
+   "colour": 3,
+   "name": "Unit Ache Pea",
+   "text": "Increases the HP of all summoned units in competition by +{",
+   "perLevel": 9.0,
+   "cost": 5000,
+   "costExponent": 1.3,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Regalis",
+   "text": "3% chance to draw a Regalis during competition. They spawn a Slime Unit every 1 sec. Upgrading this boosts slime unit spawn rate by +{%",
+   "perLevel": 1.0,
+   "cost": 50,
+   "costExponent": 1.7,
+   "maxLevel": 30,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Unit Hitpoints",
+   "text": "Increases the HP of all summoned units in competition by +{",
+   "perLevel": 13.0,
+   "cost": 100,
+   "costExponent": 1.25,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Purp Essence Pumpin'",
+   "text": "+{% Purple Essence generated per hour for each Purple circuit win. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 250,
+   "costExponent": 1.12,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Familiar Skipping",
+   "text": "When summoning a Slime Familiar, there's a 1 in 8 to get a Vrumbi instead of Slime, and 1 in 50 to get a Bloomy. Upgrading this boosts this chance by +{%",
+   "perLevel": 1.0,
+   "cost": 600,
+   "costExponent": 1.25,
+   "maxLevel": 100,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Purple Knowledge",
+   "text": "+{% Purple Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 1000,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Final Card",
+   "text": "If you play every card in your hand, get +{% Mana Regen per card played. Playing Multi-Number cards counts multiple times for this!",
+   "perLevel": 1.0,
+   "cost": 2000,
+   "costExponent": 2500.0,
+   "maxLevel": 3,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Mana Dividends",
+   "text": "During competition, mana generation is +{% higher than normal.",
+   "perLevel": 2.0,
+   "cost": 4500,
+   "costExponent": 1.5,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Brutal Units",
+   "text": "Increases the DMG of all summoned units in competition by +{%",
+   "perLevel": 5.0,
+   "cost": 9000,
+   "costExponent": 1.25,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 4,
+   "name": "Red Summoning",
+   "text": "Unlocks the Red Summoning Stone, and begins generating Red Essence. @ Also, +{% Red Essence per hour",
+   "perLevel": 10.0,
+   "cost": 1000000,
+   "costExponent": 1.2,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Sparkie",
+   "text": "5% chance to draw a Sparkie during competition. They have 3.0X DMG and explode on death. Your upgrades here boost it's DMG by a further +{%.",
+   "perLevel": 5.0,
+   "cost": 75,
+   "costExponent": 1.75,
+   "maxLevel": 30,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Red Essence Ragin'",
+   "text": "+{% Red Essence generated per hour for each Red circuit win. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 200,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Seeing Red",
+   "text": "When an enemy crosses your line and damages you, all units get {% DMG for the rest of the fight. This stacks every time an enemy crosses your line.",
+   "perLevel": 1.0,
+   "cost": 750,
+   "costExponent": 1.8,
+   "maxLevel": 10,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Slime Duplication",
+   "text": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!",
+   "perLevel": 1.0,
+   "cost": 2000,
+   "costExponent": 1.5,
+   "maxLevel": 40,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Cost Crashing",
+   "text": "All Summoning upgrades cost }% less Essence.",
+   "perLevel": 1.0,
+   "cost": 4000,
+   "costExponent": 1.25,
+   "maxLevel": null,
+   "discount": true
+  },
+  {
+   "colour": 5,
+   "name": "Unit Blood",
+   "text": "Increases the HP of all summoned units in competition by a brand new multiplier of +{%",
+   "perLevel": 10.0,
+   "cost": 8000,
+   "costExponent": 1.4,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Merciless Units",
+   "text": "Increases the DMG of all summoned units in competition by a brand new multiplier of +{%",
+   "perLevel": 8.0,
+   "cost": 15000,
+   "costExponent": 1.41,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Red Knowledge",
+   "text": "+{% Red Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 30000,
+   "costExponent": 1.52,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 5,
+   "name": "Cyan Summoning",
+   "text": "Unlocks the Cyan Summoning Stone, and begins generating Cyan Essence. @ Also, +{% Cyan Essence per hour",
+   "perLevel": 10.0,
+   "cost": 3000000,
+   "costExponent": 1.21,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Cyan Essence King",
+   "text": "+{% Cyan Essence generated per hour for each Cyan circuit win. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 150,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "I Frames",
+   "text": "All your units get a +{% chance to dodge damage when colliding with an enemy",
+   "perLevel": 1.0,
+   "cost": 400,
+   "costExponent": 1.5,
+   "maxLevel": 30,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Units of Destruction",
+   "text": "Increases the DMG of all summoned units in competition by +{%",
+   "perLevel": 10.0,
+   "cost": 2000,
+   "costExponent": 1.43,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Cost Deflation",
+   "text": "All Summoning upgrades cost }% less Essence.",
+   "perLevel": 2.0,
+   "cost": 1200,
+   "costExponent": 1.21,
+   "maxLevel": null,
+   "discount": true
+  },
+  {
+   "colour": 6,
+   "name": "Cyan Knowledge",
+   "text": "+{% Cyan Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 5000,
+   "costExponent": 1.55,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Undying Units",
+   "text": "Increases the HP of all summoned units in competition by +{%",
+   "perLevel": 14.0,
+   "cost": 10000,
+   "costExponent": 1.41,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "DMG Laundering",
+   "text": "Boosts the DMG of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 20000,
+   "costExponent": 1.79,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "HP Laundering",
+   "text": "Boosts the HP of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 50000,
+   "costExponent": 1.78,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Infinite Essence",
+   "text": "The generation of all essence colours is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 100000,
+   "costExponent": 1.35,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Infinite Health",
+   "text": "The HP of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%",
+   "perLevel": 2.0,
+   "cost": 300000,
+   "costExponent": 1.38,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Infinite Damage",
+   "text": "The DMG of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%",
+   "perLevel": 2.0,
+   "cost": 600000,
+   "costExponent": 1.41,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 0,
+   "name": "White Knowledge",
+   "text": "+{% White Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 1500,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 1,
+   "name": "Green Knowledge",
+   "text": "+{% Green Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 1200,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Yellow Knowledge",
+   "text": "+{% Yellow Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 300,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 2,
+   "name": "Sharpened Spikes",
+   "text": "Spike damage is increased by {% of your base unit damage. @ Total Bonus Spike DMG: +}",
+   "perLevel": 1.0,
+   "cost": 12000,
+   "costExponent": 1.65,
+   "maxLevel": 20,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Guardio",
+   "text": "4% chance to draw a Guardio! They sit in midfield, do 0 DMG, have 12x HP, and aren't knocked back. Your upgrades here boost its HP by a further +{%.",
+   "perLevel": 8.0,
+   "cost": 100,
+   "costExponent": 3.5,
+   "maxLevel": 30,
+   "discount": false
+  },
+  {
+   "colour": 6,
+   "name": "Endless Summoning",
+   "text": "Unlocks the Endless Summoning feature, accessed in the Top Right when selecting an opponent! Go to the Summoner's Table, you can't miss it!",
+   "perLevel": 1.0,
+   "cost": 2500,
+   "costExponent": 1.55,
+   "maxLevel": 1,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Muddah",
+   "text": "2% chance to draw a Muddah during competition. They have 25x HP, 5x DMG, and spawn 2 to 3 random units on death.",
+   "perLevel": 1.0,
+   "cost": 100000,
+   "costExponent": 1.55,
+   "maxLevel": 1,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Sell Sell Sell",
+   "text": "All Summoning upgrades cost }% less Essence.",
+   "perLevel": 3.0,
+   "cost": 500000,
+   "costExponent": 1.2,
+   "maxLevel": null,
+   "discount": true
+  },
+  {
+   "colour": 7,
+   "name": "Teal Tirade",
+   "text": "+{% Teal Essence generated per hour for each Teal circuit win. @ Total bonus: +}%",
+   "perLevel": 5.0,
+   "cost": 1000000,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Unit Obliteration",
+   "text": "Increases the DMG of all summoned units in compeition by +{%",
+   "perLevel": 50.0,
+   "cost": 5000000,
+   "costExponent": 1.4,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Cost Laundering",
+   "text": "Reduces the cost of all Summoning Upgrades by +{% for every 100 total summoning upgrades purchased. @ Total bonus: }% cost reduction",
+   "perLevel": 1.0,
+   "cost": 10000000,
+   "costExponent": 50000.0,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Hundredaire",
+   "text": "If you have 100x the mana cost of a unit when summoned, you'll multiply Unit Damage by +{% for the rest of the match!",
+   "perLevel": 1.0,
+   "cost": 40000000,
+   "costExponent": 2.8,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Serrated Spikes",
+   "text": "Spike damage is increased by {%",
+   "perLevel": 1.0,
+   "cost": 90000000,
+   "costExponent": 1.35,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Allstar",
+   "text": "Hey now, all your Summoning Doublers give +{% Extra multiplier to their attached bonuses!",
+   "perLevel": 1.0,
+   "cost": 200000000,
+   "costExponent": 170.0,
+   "maxLevel": 50,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Whims of the Tide",
+   "text": "+{% Total pla... player damage? Am I looking at this right...? Seems like it! @ +{% Total Player Damage Multiplier!",
+   "perLevel": 2.0,
+   "cost": 550000000,
+   "costExponent": 12.0,
+   "maxLevel": 250,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Teal Knowledge",
+   "text": "+{% Teal Essence generation per Summoning LV you have. @ Total bonus: +}%",
+   "perLevel": 1.0,
+   "cost": 1000000000,
+   "costExponent": 1.15,
+   "maxLevel": null,
+   "discount": false
+  },
+  {
+   "colour": 7,
+   "name": "Glombolic Units",
+   "text": "Embiggens your units, glombolicizing their health by a homogonic +{% emulcified pediatrician.",
+   "perLevel": 100.0,
+   "cost": 2000000000,
+   "costExponent": 1.42,
+   "maxLevel": null,
+   "discount": false
+  }
+ ],
+ "stones": [
+  {
+   "stone": 0,
+   "opponents": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+   ],
+   "boss": 106,
+   "bossDamage": 2000.0,
+   "bossHp": 250000.0
+  },
+  {
+   "stone": 1,
+   "opponents": [
+    0,
+    12,
+    1,
+    9,
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    4,
+    10,
+    8,
+    13,
+    19
+   ],
+   "boss": 107,
+   "bossDamage": 5000.0,
+   "bossHp": 1000000.0
+  },
+  {
+   "stone": 2,
+   "opponents": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "boss": 108,
+   "bossDamage": 1000000.0,
+   "bossHp": 150000000.0
+  },
+  {
+   "stone": 3,
+   "opponents": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+   ],
+   "boss": 109,
+   "bossDamage": 75000.0,
+   "bossHp": 10000000.0
+  },
+  {
+   "stone": 4,
+   "opponents": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58
+   ],
+   "boss": 110,
+   "bossDamage": 20000.0,
+   "bossHp": 4000000.0
+  },
+  {
+   "stone": 5,
+   "opponents": [
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "boss": 111,
+   "bossDamage": 300000.0,
+   "bossHp": 40000000.0
+  },
+  {
+   "stone": 6,
+   "opponents": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+   ],
+   "boss": 112,
+   "bossDamage": 5000000.0,
+   "bossHp": 500000000.0
+  },
+  {
+   "stone": 7,
+   "opponents": [
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130
+   ],
+   "boss": 113,
+   "bossDamage": 100000000.0,
+   "bossHp": 2000000000.0
+  },
+  {
+   "stone": 8,
+   "opponents": [],
+   "boss": 114,
+   "bossDamage": 100000000.0,
+   "bossHp": 12000000000.0
+  }
+ ],
+ "battles": [
+  {
+   "at": 0,
+   "name": "Jonesy and his Lil Mushies",
+   "enemy": "Green Mushroom",
+   "bonus": 1,
+   "bonusQty": 15.0,
+   "difficulty": 4.0
+  },
+  {
+   "at": 1,
+   "name": "Lex and her Hoppy Frogs",
+   "enemy": "Frog",
+   "bonus": 2,
+   "bonusQty": 30.0,
+   "difficulty": 6.0
+  },
+  {
+   "at": 4,
+   "name": "TP Pete Jr and his Battle Poops",
+   "enemy": "Poop",
+   "bonus": 6,
+   "bonusQty": 15.0,
+   "difficulty": 25.0
+  },
+  {
+   "at": 8,
+   "name": "Kyle and his Branch Brigade",
+   "enemy": "Walking Stick",
+   "bonus": 3,
+   "bonusQty": 4.0,
+   "difficulty": 31.0
+  },
+  {
+   "at": 9,
+   "name": "Bongo and his Lazy Beans",
+   "enemy": "Bored Bean",
+   "bonus": 1,
+   "bonusQty": 16.0,
+   "difficulty": 8.0
+  },
+  {
+   "at": 10,
+   "name": "Michael and his Rodents",
+   "enemy": "Rat",
+   "bonus": 4,
+   "bonusQty": 15.0,
+   "difficulty": 28.0
+  },
+  {
+   "at": 11,
+   "name": "Sam and his Goopy Slimes",
+   "enemy": "Slime",
+   "bonus": 5,
+   "bonusQty": 0.3,
+   "difficulty": 10.0
+  },
+  {
+   "at": 12,
+   "name": "Walter and his Lil Shrooms",
+   "enemy": "Red Mushroom",
+   "bonus": 7,
+   "bonusQty": 10.0,
+   "difficulty": 5.0
+  },
+  {
+   "at": 13,
+   "name": "Aaron and his Aacorn Gang",
+   "enemy": "Nutto",
+   "bonus": 6,
+   "bonusQty": 20.0,
+   "difficulty": 39.0
+  },
+  {
+   "at": 14,
+   "name": "Mika and his Itty Bitty Baby Boas",
+   "enemy": "Baby Boa",
+   "bonus": 2,
+   "bonusQty": 35.0,
+   "difficulty": 12.0
+  },
+  {
+   "at": 15,
+   "name": "Guy Montag and his Walking Veggies",
+   "enemy": "Carrotman",
+   "bonus": 3,
+   "bonusQty": 5.0,
+   "difficulty": 15.0
+  },
+  {
+   "at": 16,
+   "name": "Gork and his Ugly Glublins",
+   "enemy": "Glublin",
+   "bonus": 4,
+   "bonusQty": 20.0,
+   "difficulty": 17.0
+  },
+  {
+   "at": 17,
+   "name": "Ed and his Stolen Planks",
+   "enemy": "Wode Board",
+   "bonus": 8,
+   "bonusQty": 10.0,
+   "difficulty": 19.0
+  },
+  {
+   "at": 18,
+   "name": "Gigachad and his Awesome Gigafrogs",
+   "enemy": "Gigafrog",
+   "bonus": 5,
+   "bonusQty": 0.3,
+   "difficulty": 21.0
+  },
+  {
+   "at": 19,
+   "name": "Kip and his Lil Fungi",
+   "enemy": "Wood Mushroom",
+   "bonus": 1,
+   "bonusQty": 19.0,
+   "difficulty": 50.0
+  },
+  {
+   "at": 21,
+   "name": "Karen and her Pots",
+   "enemy": "Sandy Pot",
+   "bonus": 9,
+   "bonusQty": 5.0,
+   "difficulty": 9.0
+  },
+  {
+   "at": 22,
+   "name": "Jimmy and his Enthusiastic Mimics",
+   "enemy": "Mimic",
+   "bonus": 7,
+   "bonusQty": 15.0,
+   "difficulty": 11.0
+  },
+  {
+   "at": 23,
+   "name": "Eugene and his Frosted Crabs",
+   "enemy": "Crabcake",
+   "bonus": 10,
+   "bonusQty": 2.0,
+   "difficulty": 14.0
+  },
+  {
+   "at": 24,
+   "name": "Nobby and his Gang of Nuts",
+   "enemy": "Mafioso",
+   "bonus": 2,
+   "bonusQty": 40.0,
+   "difficulty": 16.0
+  },
+  {
+   "at": 25,
+   "name": "Tiny Tim and his Cool Castles",
+   "enemy": "Sand Castle",
+   "bonus": 8,
+   "bonusQty": 15.0,
+   "difficulty": 18.0
+  },
+  {
+   "at": 26,
+   "name": "Tira and her Shrewd Pincermen",
+   "enemy": "Pincermin",
+   "bonus": 7,
+   "bonusQty": 25.0,
+   "difficulty": 22.0
+  },
+  {
+   "at": 27,
+   "name": "Misha and her Super Spuds",
+   "enemy": "Mashed Potato",
+   "bonus": 3,
+   "bonusQty": 6.0,
+   "difficulty": 26.0
+  },
+  {
+   "at": 28,
+   "name": "Wlad and his Rootin' Tootin' Tysons",
+   "enemy": "Tyson",
+   "bonus": 5,
+   "bonusQty": 0.3,
+   "difficulty": 30.0
+  },
+  {
+   "at": 29,
+   "name": "Mac and his Many Moonmoons",
+   "enemy": "Moonmoon",
+   "bonus": 11,
+   "bonusQty": 10.0,
+   "difficulty": 34.0
+  },
+  {
+   "at": 30,
+   "name": "Sir Reginald and his Gentlemen Giants",
+   "enemy": "Sand Giant",
+   "bonus": 4,
+   "bonusQty": 20.0,
+   "difficulty": 45.0
+  },
+  {
+   "at": 31,
+   "name": "Shelby and her Shelled Snelbies",
+   "enemy": "Snelbie",
+   "bonus": 1,
+   "bonusQty": 25.0,
+   "difficulty": 60.0
+  },
+  {
+   "at": 32,
+   "name": "Paulie and his Sheepie Herd",
+   "enemy": "Sheepie",
+   "bonus": 12,
+   "bonusQty": 1.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 33,
+   "name": "Dirk and his Celsius Flakes",
+   "enemy": "Frost Flake",
+   "bonus": 9,
+   "bonusQty": 10.0,
+   "difficulty": 23.0
+  },
+  {
+   "at": 34,
+   "name": "Mr Harrison and his Mighty Staches",
+   "enemy": "Sir Stache",
+   "bonus": 6,
+   "bonusQty": 30.0,
+   "difficulty": 27.0
+  },
+  {
+   "at": 35,
+   "name": "Gibby and his Bloque Offensive",
+   "enemy": "Bloque",
+   "bonus": 1,
+   "bonusQty": 30.0,
+   "difficulty": 29.0
+  },
+  {
+   "at": 36,
+   "name": "Esther and her Trampler Mamooths",
+   "enemy": "Mamooth",
+   "bonus": 8,
+   "bonusQty": 15.0,
+   "difficulty": 32.0
+  },
+  {
+   "at": 37,
+   "name": "Frosty and his Relatives",
+   "enemy": "Snowman",
+   "bonus": 13,
+   "bonusQty": 10.0,
+   "difficulty": 35.0
+  },
+  {
+   "at": 38,
+   "name": "The Accountant and his Trusty Penguins",
+   "enemy": "Penguin",
+   "bonus": 2,
+   "bonusQty": 50.0,
+   "difficulty": 38.0
+  },
+  {
+   "at": 39,
+   "name": "Fermi and his Thermies",
+   "enemy": "Thermister",
+   "bonus": 4,
+   "bonusQty": 20.0,
+   "difficulty": 41.0
+  },
+  {
+   "at": 40,
+   "name": "Kristen and her Chill Quenchies",
+   "enemy": "Quenchie",
+   "bonus": 10,
+   "bonusQty": 3.0,
+   "difficulty": 46.0
+  },
+  {
+   "at": 41,
+   "name": "Rob and his Ice Cold Killer Snakes",
+   "enemy": "Cryosnake",
+   "bonus": 14,
+   "bonusQty": 30.0,
+   "difficulty": 49.0
+  },
+  {
+   "at": 42,
+   "name": "Lil Plump and his Dope Bops",
+   "enemy": "Bop Box",
+   "bonus": 15,
+   "bonusQty": 10.0,
+   "difficulty": 51.0
+  },
+  {
+   "at": 43,
+   "name": "Nadia and her All Seeing Eyes",
+   "enemy": "Neyeptune",
+   "bonus": 7,
+   "bonusQty": 30.0,
+   "difficulty": 54.0
+  },
+  {
+   "at": 44,
+   "name": "Shepherd and his Flock of Rams",
+   "enemy": "Dedotated Ram",
+   "bonus": 5,
+   "bonusQty": 0.3,
+   "difficulty": 65.0
+  },
+  {
+   "at": 45,
+   "name": "Brody and his Infamous Bloodbones",
+   "enemy": "Bloodbone",
+   "bonus": 11,
+   "bonusQty": 15.0,
+   "difficulty": 74.0
+  },
+  {
+   "at": 46,
+   "name": "ProXD and his Mushrooms of Mischief",
+   "enemy": "Purp Mushroom",
+   "bonus": 16,
+   "bonusQty": 50.0,
+   "difficulty": 33.0
+  },
+  {
+   "at": 47,
+   "name": "Tallie and her Rambunctious TVs",
+   "enemy": "TV",
+   "bonus": 9,
+   "bonusQty": 15.0,
+   "difficulty": 36.0
+  },
+  {
+   "at": 48,
+   "name": "Homer and his Epic Donuts",
+   "enemy": "Donut",
+   "bonus": 1,
+   "bonusQty": 35.0,
+   "difficulty": 37.0
+  },
+  {
+   "at": 49,
+   "name": "Nostalgo and his Genies of Olde",
+   "enemy": "Demon Genie",
+   "bonus": 3,
+   "bonusQty": 6.0,
+   "difficulty": 42.0
+  },
+  {
+   "at": 50,
+   "name": "Dalia and her Hyperactive Drinks",
+   "enemy": "Soda Can",
+   "bonus": 12,
+   "bonusQty": 2.0,
+   "difficulty": 43.0
+  },
+  {
+   "at": 51,
+   "name": "Werm and his Worms",
+   "enemy": "Flying Worm",
+   "bonus": 6,
+   "bonusQty": 35.0,
+   "difficulty": 47.0
+  },
+  {
+   "at": 52,
+   "name": "JelloL0ver87 and his Beloved Gel Cubes",
+   "enemy": "Gelatinous Cuboid",
+   "bonus": 8,
+   "bonusQty": 20.0,
+   "difficulty": 52.0
+  },
+  {
+   "at": 53,
+   "name": "Megacorp Representative and his Product",
+   "enemy": "Choccie",
+   "bonus": 13,
+   "bonusQty": 15.0,
+   "difficulty": 56.0
+  },
+  {
+   "at": 54,
+   "name": "Werm's Stepsister and her Worms",
+   "enemy": "Biggole Wurm",
+   "bonus": 1,
+   "bonusQty": 50.0,
+   "difficulty": 61.0
+  },
+  {
+   "at": 55,
+   "name": "DQ and their abandoned Clammies",
+   "enemy": "Clammie",
+   "bonus": 2,
+   "bonusQty": 75.0,
+   "difficulty": 62.0
+  },
+  {
+   "at": 56,
+   "name": "Dee and her 'dars",
+   "enemy": "Octodar",
+   "bonus": 4,
+   "bonusQty": 25.0,
+   "difficulty": 66.0
+  },
+  {
+   "at": 57,
+   "name": "Gordon and his Eloquent Flombeiges",
+   "enemy": "Flombeige",
+   "bonus": 10,
+   "bonusQty": 5.0,
+   "difficulty": 70.0
+  },
+  {
+   "at": 58,
+   "name": "Giuseppe and his Power Tools",
+   "enemy": "Stilted Seeker",
+   "bonus": 14,
+   "bonusQty": 60.0,
+   "difficulty": 78.0
+  },
+  {
+   "at": 59,
+   "name": "Jawz and his Hot Smokin Suggmas",
+   "enemy": "Suggma",
+   "bonus": 17,
+   "bonusQty": 30.0,
+   "difficulty": 44.0
+  },
+  {
+   "at": 60,
+   "name": "Macdonald and his Homemade Maccies",
+   "enemy": "Maccie",
+   "bonus": 15,
+   "bonusQty": 10.0,
+   "difficulty": 48.0
+  },
+  {
+   "at": 61,
+   "name": "Brandon and his Iconic Brightsides",
+   "enemy": "Mister Brightside",
+   "bonus": 1,
+   "bonusQty": 40.0,
+   "difficulty": 53.0
+  },
+  {
+   "at": 62,
+   "name": "Lola and her Crazy Crackers",
+   "enemy": "Cheese Nub",
+   "bonus": 5,
+   "bonusQty": 0.3,
+   "difficulty": 55.0
+  },
+  {
+   "at": 63,
+   "name": "Mr M and his Holey Moleys",
+   "enemy": "Stiltmole",
+   "bonus": 11,
+   "bonusQty": 25.0,
+   "difficulty": 57.0
+  },
+  {
+   "at": 64,
+   "name": "The Don's Molto Bene Moltis",
+   "enemy": "Molti",
+   "bonus": 16,
+   "bonusQty": 90.0,
+   "difficulty": 59.0
+  },
+  {
+   "at": 65,
+   "name": "Smoggy Shaman and their Scary Bones",
+   "enemy": "Purgatory Stalker",
+   "bonus": 7,
+   "bonusQty": 30.0,
+   "difficulty": 63.0
+  },
+  {
+   "at": 66,
+   "name": "Thomas and his Halftime Breakforce",
+   "enemy": "Citringe",
+   "bonus": 18,
+   "bonusQty": 25.0,
+   "difficulty": 69.0
+  },
+  {
+   "at": 67,
+   "name": "Larry and his Lava Lamps",
+   "enemy": "Lampar",
+   "bonus": 9,
+   "bonusQty": 25.0,
+   "difficulty": 71.0
+  },
+  {
+   "at": 68,
+   "name": "OwO and their Spirit Army",
+   "enemy": "Fire Spirit",
+   "bonus": 3,
+   "bonusQty": 7.0,
+   "difficulty": 75.0
+  },
+  {
+   "at": 69,
+   "name": "Briggs and his Mole Workforce",
+   "enemy": "Biggole Mole",
+   "bonus": 6,
+   "bonusQty": 25.0,
+   "difficulty": 79.0
+  },
+  {
+   "at": 70,
+   "name": "Krepe and his Crawlies",
+   "enemy": "Crawler",
+   "bonus": 4,
+   "bonusQty": 15.0,
+   "difficulty": 82.0
+  },
+  {
+   "at": 71,
+   "name": "Grinder23 and his Favorite Mobs",
+   "enemy": "Tremor Wurm",
+   "bonus": 10,
+   "bonusQty": 10.0,
+   "difficulty": 84.0
+  },
+  {
+   "at": 72,
+   "name": "Spiffy Jr and their Whelming Liquids",
+   "enemy": "Sprout Spirit",
+   "bonus": 19,
+   "bonusQty": 3.0,
+   "difficulty": 58.0
+  },
+  {
+   "at": 73,
+   "name": "iFarm and their 0cal Units",
+   "enemy": "Ricecake",
+   "bonus": 2,
+   "bonusQty": 50.0,
+   "difficulty": 64.0
+  },
+  {
+   "at": 74,
+   "name": "Spiffy Sr and his Bigtime Liquids",
+   "enemy": "River Spirit",
+   "bonus": 8,
+   "bonusQty": 20.0,
+   "difficulty": 67.0
+  },
+  {
+   "at": 75,
+   "name": "Bart and his Trollsquad",
+   "enemy": "Baby Troll",
+   "bonus": 12,
+   "bonusQty": 2.0,
+   "difficulty": 68.0
+  },
+  {
+   "at": 76,
+   "name": "Grunkle and their Rooted Whimsy",
+   "enemy": "Woodlin Spirit",
+   "bonus": 14,
+   "bonusQty": 80.0,
+   "difficulty": 72.0
+  },
+  {
+   "at": 77,
+   "name": "Barb and her Overworked Blobs",
+   "enemy": "Bamboo Spirit",
+   "bonus": 13,
+   "bonusQty": 20.0,
+   "difficulty": 73.0
+  },
+  {
+   "at": 78,
+   "name": "Lumi and her Bright Lights",
+   "enemy": "Lantern Spirit",
+   "bonus": 1,
+   "bonusQty": 60.0,
+   "difficulty": 76.0
+  },
+  {
+   "at": 79,
+   "name": "Marge and her Troll Patrol",
+   "enemy": "Mama Troll",
+   "bonus": 16,
+   "bonusQty": 120.0,
+   "difficulty": 77.0
+  },
+  {
+   "at": 80,
+   "name": "Lief and his Overzealous Leeks",
+   "enemy": "Leek Spirit",
+   "bonus": 5,
+   "bonusQty": 0.3,
+   "difficulty": 80.0
+  },
+  {
+   "at": 81,
+   "name": "Seru and their Ceramic Entities",
+   "enemy": "Ceramic Spirit",
+   "bonus": 15,
+   "bonusQty": 20.0,
+   "difficulty": 81.0
+  },
+  {
+   "at": 82,
+   "name": "Mr Walker and his Untiring Doggies",
+   "enemy": "Skydoggie Spirit",
+   "bonus": 17,
+   "bonusQty": 50.0,
+   "difficulty": 83.0
+  },
+  {
+   "at": 83,
+   "name": "Duke of Yolk and his Subjects",
+   "enemy": "Royal Egg",
+   "bonus": 3,
+   "bonusQty": 8.0,
+   "difficulty": 85.0
+  },
+  {
+   "at": 84,
+   "name": "Sorel and her Esteemed Sludge",
+   "enemy": "Minichief Spirit",
+   "bonus": 18,
+   "bonusQty": 70.0,
+   "difficulty": 86.0
+  },
+  {
+   "at": 85,
+   "name": "Shinji and his Inevitable Army",
+   "enemy": "Samurai Guardian",
+   "bonus": 20,
+   "bonusQty": 3.0,
+   "difficulty": 87.0
+  },
+  {
+   "at": 86,
+   "name": "Pablo and his Plump Piggies",
+   "enemy": "Mr Pig",
+   "bonus": 1,
+   "bonusQty": 8.0,
+   "difficulty": 0.0
+  },
+  {
+   "at": 87,
+   "name": "Gam3rPr0digy and their Boar Stampede",
+   "enemy": "Wild Boar",
+   "bonus": 2,
+   "bonusQty": 15.0,
+   "difficulty": 1.0
+  },
+  {
+   "at": 88,
+   "name": "Donald and his Quacky Ducks",
+   "enemy": "Mallay",
+   "bonus": 3,
+   "bonusQty": 3.0,
+   "difficulty": 2.0
+  },
+  {
+   "at": 89,
+   "name": "Sandy and her Nutty Squirrels",
+   "enemy": "Squirrel",
+   "bonus": 6,
+   "bonusQty": 7.0,
+   "difficulty": 3.0
+  },
+  {
+   "at": 90,
+   "name": "Popo and their Largest of Mammalians",
+   "enemy": "Whale",
+   "bonus": 4,
+   "bonusQty": 15.0,
+   "difficulty": 5.0
+  },
+  {
+   "at": 91,
+   "name": "Little Susie and her Bunny Family",
+   "enemy": "Bunny",
+   "bonus": 2,
+   "bonusQty": 25.0,
+   "difficulty": 7.0
+  },
+  {
+   "at": 92,
+   "name": "MovieFan84 and his Famous Nacho Batallion",
+   "enemy": "Chippy",
+   "bonus": 1,
+   "bonusQty": 12.0,
+   "difficulty": 13.0
+  },
+  {
+   "at": 93,
+   "name": "Ronaldo and his Cool Freakin' Birdz",
+   "enemy": "Cool Bird",
+   "bonus": 5,
+   "bonusQty": 0.3,
+   "difficulty": 24.0
+  },
+  {
+   "at": 94,
+   "name": "Master Oogman and his Speedy Hedgehogs",
+   "enemy": "Hedgehog",
+   "bonus": 3,
+   "bonusQty": 4.0,
+   "difficulty": 40.0
+  },
+  {
+   "at": 106,
+   "name": "The Aetherdoot",
+   "enemy": "King Doot",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 107,
+   "name": "The Grover Glunko",
+   "enemy": "Glunko The Massive",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 108,
+   "name": "The Shimmerlord",
+   "enemy": "Demented Spiritlord",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 109,
+   "name": "The Freezerslush",
+   "enemy": "Dilapidated Slush",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 110,
+   "name": "The Hexermush",
+   "enemy": "Mutated Mush",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 111,
+   "name": "The Cinderdomeo",
+   "enemy": "Domeo Magmus",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 112,
+   "name": "The Zephyeror",
+   "enemy": "Boss6",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 113,
+   "name": "W7 boss",
+   "enemy": "Baba Yaga",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 114,
+   "name": "W8 boss",
+   "enemy": "Baba Yaga",
+   "bonus": 0,
+   "bonusQty": 0.0,
+   "difficulty": 20.0
+  },
+  {
+   "at": 115,
+   "name": "Danny and his Shiny Fishies",
+   "enemy": "Equinox Broadbass",
+   "bonus": 1,
+   "bonusQty": 250.0,
+   "difficulty": 95.0
+  },
+  {
+   "at": 116,
+   "name": "Monty and his Dastardly Doodlefish",
+   "enemy": "Doodlefish",
+   "bonus": 4,
+   "bonusQty": 17.0,
+   "difficulty": 120.0
+  },
+  {
+   "at": 117,
+   "name": "Rhea and her Eccentric Eels",
+   "enemy": "Eamsy Earl",
+   "bonus": 10,
+   "bonusQty": 5.0,
+   "difficulty": 150.0
+  },
+  {
+   "at": 118,
+   "name": "Clarence and his Slug Entourage",
+   "enemy": "Shellslug",
+   "bonus": 12,
+   "bonusQty": 3.0,
+   "difficulty": 180.0
+  },
+  {
+   "at": 119,
+   "name": "Nina and her Birthday Balloonfish",
+   "enemy": "Balloonfish",
+   "bonus": 1,
+   "bonusQty": 350.0,
+   "difficulty": 220.0
+  },
+  {
+   "at": 120,
+   "name": "Karl and his Downtrodden Clamrades",
+   "enemy": "Noble Clam",
+   "bonus": 17,
+   "bonusQty": 250.0,
+   "difficulty": 206.0
+  },
+  {
+   "at": 121,
+   "name": "Jojo and his Bizarre Recyclables",
+   "enemy": "Litterfish",
+   "bonus": 4,
+   "bonusQty": 20.0,
+   "difficulty": 300.0
+  },
+  {
+   "at": 122,
+   "name": "Penny and her Lane of Puffers",
+   "enemy": "Pufferblob",
+   "bonus": 14,
+   "bonusQty": 300.0,
+   "difficulty": 320.0
+  },
+  {
+   "at": 123,
+   "name": "Bill and his Spiky Balls of Pain",
+   "enemy": "Demonblub",
+   "bonus": 20,
+   "bonusQty": 1.0,
+   "difficulty": 350.0
+  },
+  {
+   "at": 124,
+   "name": "Maple and her Nostalgic Spearfish",
+   "enemy": "Spearfish",
+   "bonus": 1,
+   "bonusQty": 500.0,
+   "difficulty": 400.0
+  },
+  {
+   "at": 125,
+   "name": "Mr. K and his Crusty Crabs",
+   "enemy": "Coralcave Crab",
+   "bonus": 4,
+   "bonusQty": 23.0,
+   "difficulty": 450.0
+  },
+  {
+   "at": 126,
+   "name": "Frankton and his Crab Army of Doom",
+   "enemy": "Coralcave Guardian",
+   "bonus": 11,
+   "bonusQty": 90.0,
+   "difficulty": 500.0
+  },
+  {
+   "at": 127,
+   "name": "Kai and his Bluesteel Koi",
+   "enemy": "Trench Fish",
+   "bonus": 1,
+   "bonusQty": 400.0,
+   "difficulty": 525.0
+  },
+  {
+   "at": 128,
+   "name": "Minnie and her Merciless Mines",
+   "enemy": "Boomy Mine",
+   "bonus": 9,
+   "bonusQty": 80.0,
+   "difficulty": 550.0
+  },
+  {
+   "at": 129,
+   "name": "Crusty and his Smol Crew",
+   "enemy": "Pirate Underling",
+   "bonus": 16,
+   "bonusQty": 150.0,
+   "difficulty": 575.0
+  },
+  {
+   "at": 130,
+   "name": "Ozeki and his Roll Tide",
+   "enemy": "Eggroll",
+   "bonus": 11,
+   "bonusQty": 70.0,
+   "difficulty": 600.0
+  }
+ ]
+}

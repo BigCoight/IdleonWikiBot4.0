@@ -2310,7 +2310,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 3,
-            "misc1": "25Base Damage",
+            "misc1": "25 Base Damage",
             "misc2": "",
             "upgradeSlotsLeft": 2,
             "skill": "",
@@ -6611,7 +6611,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 40,
-            "misc1": "300Cooking Efficncy",
+            "misc1": "300 Cooking Efficncy",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -6634,7 +6634,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 45,
-            "misc1": "800Cooking Efficncy",
+            "misc1": "800 Cooking Efficncy",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -6657,7 +6657,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 20,
             "defence": 0,
-            "misc1": "300Lab Efficiency",
+            "misc1": "300 Lab Efficiency",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -6680,7 +6680,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 30,
             "defence": 0,
-            "misc1": "700Lab Efficiency",
+            "misc1": "700 Lab Efficiency",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -7232,7 +7232,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 10,
             "luck": 0,
             "defence": 5,
-            "misc1": "30Purple Depth",
+            "misc1": "30 Purple Depth",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -7347,7 +7347,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 3,
             "defence": 0,
-            "misc1": "13Accuracy",
+            "misc1": "13 Accuracy",
             "misc2": "",
             "upgradeSlotsLeft": 1,
             "skill": "",
@@ -7371,7 +7371,7 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 0,
             "misc1": "15% Fishing Xp Gain",
-            "misc2": "15Purple Depth",
+            "misc2": "15 Purple Depth",
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7532,7 +7532,7 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 0,
             "misc1": "5% Fish Afk Gain",
-            "misc2": "40Purple Depth",
+            "misc2": "40 Purple Depth",
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8014,7 +8014,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "20Yellow Depth",
+            "misc1": "20 Yellow Depth",
             "misc2": "",
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
@@ -8037,7 +8037,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "30Red Depth",
+            "misc1": "30 Red Depth",
             "misc2": "",
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
@@ -8060,7 +8060,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "40Purple Depth",
+            "misc1": "40 Purple Depth",
             "misc2": "",
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
@@ -8083,7 +8083,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "35Accuracy",
+            "misc1": "35 Accuracy",
             "misc2": "",
             "upgradeSlotsLeft": 4,
             "skill": "",
@@ -8336,7 +8336,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 10,
-            "misc1": "350Lab Efficiency",
+            "misc1": "350 Lab Efficiency",
             "misc2": "15% Lab Efficiency",
             "upgradeSlotsLeft": 2,
             "skill": "",
@@ -8359,7 +8359,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 10,
-            "misc1": "400Cooking Efficncy",
+            "misc1": "400 Cooking Efficncy",
             "misc2": "15% Cooking Efficncy",
             "upgradeSlotsLeft": 2,
             "skill": "",
@@ -19416,7 +19416,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "5Base Damage",
+            "misc1": "5 Base Damage",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Damage",
@@ -19441,7 +19441,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 0,
             "defence": 0,
-            "misc1": "10Base Damage",
+            "misc1": "10 Base Damage",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Damage",
@@ -19466,7 +19466,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 0,
             "defence": 0,
-            "misc1": "20Base Damage",
+            "misc1": "20 Base Damage",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Damage",
@@ -19491,7 +19491,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 3,
             "luck": 3,
             "defence": 0,
-            "misc1": "50Base Damage",
+            "misc1": "50 Base Damage",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Damage",
@@ -19516,7 +19516,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 5,
             "luck": 5,
             "defence": 0,
-            "misc1": "100Base Damage",
+            "misc1": "100 Base Damage",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Damage",
@@ -23038,7 +23038,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1200,
             "luck": 1200,
             "defence": 3,
-            "misc1": "163Frames",
+            "misc1": "163 Frames",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -23246,8 +23246,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[1, 2, 5] Base Defence",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain1", <KeychainItemModel>{
             "internalName": "EquipmentKeychain1",
@@ -23267,8 +23268,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[2, 3, 5] Accuracy",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain2", <KeychainItemModel>{
             "internalName": "EquipmentKeychain2",
@@ -23288,8 +23290,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[1, 1.5, 2] % Movement Speed",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain3", <KeychainItemModel>{
             "internalName": "EquipmentKeychain3",
@@ -23309,8 +23312,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[5, 10, 20] Base Damage",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain4", <KeychainItemModel>{
             "internalName": "EquipmentKeychain4",
@@ -23330,8 +23334,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[3, 6, 10] % Card Drop Chance",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain5", <KeychainItemModel>{
             "internalName": "EquipmentKeychain5",
@@ -23351,8 +23356,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[4, 7, 10] % Money",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain6", <KeychainItemModel>{
             "internalName": "EquipmentKeychain6",
@@ -23372,8 +23378,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[2, 4, 6] Str OR +[2, 4, 6] Agi",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain7", <KeychainItemModel>{
             "internalName": "EquipmentKeychain7",
@@ -23393,8 +23400,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 1,
             "misc1": "+[2, 4, 6] Wis OR +[2, 4, 6] Luk",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain8", <KeychainItemModel>{
             "internalName": "EquipmentKeychain8",
@@ -23414,8 +23422,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[1, 2, 4] % Defence",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain9", <KeychainItemModel>{
             "internalName": "EquipmentKeychain9",
@@ -23435,8 +23444,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[8, 12, 20] % Mining Xp Gain",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain10", <KeychainItemModel>{
             "internalName": "EquipmentKeychain10",
@@ -23456,8 +23466,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[1.5, 2.5, 3] % Total Damage",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain11", <KeychainItemModel>{
             "internalName": "EquipmentKeychain11",
@@ -23477,8 +23488,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[3, 5, 8] % Drop Rate",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain12", <KeychainItemModel>{
             "internalName": "EquipmentKeychain12",
@@ -23498,8 +23510,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[3, 4, 6] % Basic Atk Speed",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain13", <KeychainItemModel>{
             "internalName": "EquipmentKeychain13",
@@ -23519,8 +23532,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[1.5, 2.5, 3] % Crit Chance",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain14", <KeychainItemModel>{
             "internalName": "EquipmentKeychain14",
@@ -23540,8 +23554,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[8, 12, 20] % Fishing Xp Gain",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain15", <KeychainItemModel>{
             "internalName": "EquipmentKeychain15",
@@ -23561,8 +23576,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[4, 6, 10] % Xp From Monsters",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain16", <KeychainItemModel>{
             "internalName": "EquipmentKeychain16",
@@ -23582,8 +23598,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 3,
             "misc1": "+[5, 7, 12] % Multikill",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain17", <KeychainItemModel>{
             "internalName": "EquipmentKeychain17",
@@ -23603,8 +23620,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[3, 5, 8] % Defence",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain18", <KeychainItemModel>{
             "internalName": "EquipmentKeychain18",
@@ -23624,8 +23642,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[2, 4, 6] % Str OR +[2, 4, 6] % Agi",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain19", <KeychainItemModel>{
             "internalName": "EquipmentKeychain19",
@@ -23645,8 +23664,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[2, 3, 5] % All Afk Gain",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain20", <KeychainItemModel>{
             "internalName": "EquipmentKeychain20",
@@ -23666,8 +23686,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[3, 4, 7] % Total Damage",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain21", <KeychainItemModel>{
             "internalName": "EquipmentKeychain21",
@@ -23687,8 +23708,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[2, 4, 6] % Wis OR +[2, 4, 6] % Luk",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain22", <KeychainItemModel>{
             "internalName": "EquipmentKeychain22",
@@ -23708,8 +23730,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[3, 4, 6] % Mob Respawn",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain23", <KeychainItemModel>{
             "internalName": "EquipmentKeychain23",
@@ -23729,8 +23752,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[1, 1.5, 2] % All Skill Speed",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain24", <KeychainItemModel>{
             "internalName": "EquipmentKeychain24",
@@ -23750,8 +23774,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 10,
             "misc1": "+[1, 2.5, 4] % All Stats",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": true
         }),
         new BaseItemBase("EquipmentKeychain25", <KeychainItemModel>{
             "internalName": "EquipmentKeychain25",
@@ -23771,8 +23796,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 5,
             "misc1": "",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": false
         }),
         new BaseItemBase("EquipmentKeychain26", <KeychainItemModel>{
             "internalName": "EquipmentKeychain26",
@@ -23792,8 +23818,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 5,
             "misc1": "",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": false
         }),
         new BaseItemBase("EquipmentKeychain27", <KeychainItemModel>{
             "internalName": "EquipmentKeychain27",
@@ -23813,8 +23840,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 5,
             "misc1": "",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": false
         }),
         new BaseItemBase("EquipmentKeychain28", <KeychainItemModel>{
             "internalName": "EquipmentKeychain28",
@@ -23834,8 +23862,9 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 5,
             "misc1": "",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc2": "",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": false
         }),
         new BaseItemBase("EquipmentKeychain29", <KeychainItemModel>{
             "internalName": "EquipmentKeychain29",
@@ -23854,9 +23883,10 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 5,
-            "misc1": "",
-            "misc2": "[[Keychains#Misc 2 Rolling|Misc 2 Table]]",
-            "upgradeSlotsLeft": 0
+            "misc1": "30% Money",
+            "misc2": "5% Damage Multi",
+            "upgradeSlotsLeft": 0,
+            "secondBonusRolled": false
         }),
         new BaseItemBase("EquipmentTools1", <ToolItemModel>{
             "internalName": "EquipmentTools1",
@@ -26049,7 +26079,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 25,
-            "misc1": "250Base Damage",
+            "misc1": "250 Base Damage",
             "misc2": "2% All Stats",
             "upgradeSlotsLeft": 0,
             "skill": "Worship",

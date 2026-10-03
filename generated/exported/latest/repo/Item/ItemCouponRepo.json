@@ -1,0 +1,20 @@
+{
+  "ItemsCoupon1:0": {"coupon": "ItemsCoupon1", "index": 0, "item": "Iron", "quantity": 75},
+  "ItemsCoupon1:1": {"coupon": "ItemsCoupon1", "index": 1, "item": "CopperBar", "quantity": 50},
+  "ItemsCoupon1:2": {"coupon": "ItemsCoupon1", "index": 2, "item": "JungleTree", "quantity": 50},
+  "ItemsCoupon1:3": {"coupon": "ItemsCoupon1", "index": 3, "item": "BirchTree", "quantity": 60},
+  "ItemsCoupon1:4": {"coupon": "ItemsCoupon1", "index": 4, "item": "Fish1", "quantity": 50},
+  "ItemsCoupon1:5": {"coupon": "ItemsCoupon1", "index": 5, "item": "Fish2", "quantity": 50},
+  "ItemsCoupon1:6": {"coupon": "ItemsCoupon1", "index": 6, "item": "Gold", "quantity": 75},
+  "ItemsCoupon1:7": {"coupon": "ItemsCoupon1", "index": 7, "item": "Bug1", "quantity": 125},
+  "ItemsCoupon1:8": {"coupon": "ItemsCoupon1", "index": 8, "item": "Bug2", "quantity": 150},
+  "ItemsCoupon2:0": {"coupon": "ItemsCoupon2", "index": 0, "item": "Dementia", "quantity": 80},
+  "ItemsCoupon2:1": {"coupon": "ItemsCoupon2", "index": 1, "item": "PalmTree", "quantity": 120},
+  "ItemsCoupon2:2": {"coupon": "ItemsCoupon2", "index": 2, "item": "StumpTree", "quantity": 100},
+  "ItemsCoupon2:3": {"coupon": "ItemsCoupon2", "index": 3, "item": "Fish3", "quantity": 100},
+  "ItemsCoupon2:4": {"coupon": "ItemsCoupon2", "index": 4, "item": "Fish4", "quantity": 100},
+  "ItemsCoupon2:5": {"coupon": "ItemsCoupon2", "index": 5, "item": "Gold", "quantity": 75},
+  "ItemsCoupon2:6": {"coupon": "ItemsCoupon2", "index": 6, "item": "PlatBar", "quantity": 20},
+  "ItemsCoupon2:7": {"coupon": "ItemsCoupon2", "index": 7, "item": "Bug3", "quantity": 150},
+  "ItemsCoupon2:8": {"coupon": "ItemsCoupon2", "index": 8, "item": "Bug5", "quantity": 100}
+}

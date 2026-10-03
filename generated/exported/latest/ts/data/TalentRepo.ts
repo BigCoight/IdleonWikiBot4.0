@@ -25,7 +25,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(1, <TalentModel>{
             "id": 1,
@@ -43,7 +45,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(2, <TalentModel>{
             "id": 2,
@@ -65,7 +69,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(3, <TalentModel>{
             "id": 3,
@@ -87,7 +93,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(4, <TalentModel>{
             "id": 4,
@@ -109,7 +117,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(5, <TalentModel>{
             "id": 5,
@@ -131,7 +141,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(6, <TalentModel>{
             "id": 6,
@@ -153,7 +165,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(7, <TalentModel>{
             "id": 7,
@@ -175,7 +189,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(8, <TalentModel>{
             "id": 8,
@@ -193,7 +209,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(9, <TalentModel>{
             "id": 9,
@@ -215,7 +233,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(10, <TalentModel>{
             "id": 10,
@@ -233,7 +253,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(11, <TalentModel>{
             "id": 11,
@@ -251,7 +273,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(12, <TalentModel>{
             "id": 12,
@@ -269,7 +293,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(13, <TalentModel>{
             "id": 13,
@@ -287,7 +313,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(14, <TalentModel>{
             "id": 14,
@@ -313,7 +341,9 @@ export const initTalentRepo = () => {
                 "afkType": "projectile",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(15, <TalentModel>{
             "id": 15,
@@ -347,7 +377,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(16, <TalentModel>{
             "id": 16,
@@ -377,7 +409,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(17, <TalentModel>{
             "id": 17,
@@ -395,7 +429,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(18, <TalentModel>{
             "id": 18,
@@ -417,7 +453,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(19, <TalentModel>{
             "id": 19,
@@ -451,7 +489,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(20, <TalentModel>{
             "id": 20,
@@ -469,7 +509,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(21, <TalentModel>{
             "id": 21,
@@ -487,7 +529,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(22, <TalentModel>{
             "id": 22,
@@ -505,7 +549,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(23, <TalentModel>{
             "id": 23,
@@ -523,7 +569,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(24, <TalentModel>{
             "id": 24,
@@ -545,7 +593,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(25, <TalentModel>{
             "id": 25,
@@ -575,7 +625,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(26, <TalentModel>{
             "id": 26,
@@ -593,7 +645,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(27, <TalentModel>{
             "id": 27,
@@ -611,7 +665,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(28, <TalentModel>{
             "id": 28,
@@ -629,7 +685,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(29, <TalentModel>{
             "id": 29,
@@ -647,7 +705,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(30, <TalentModel>{
             "id": 30,
@@ -677,7 +737,9 @@ export const initTalentRepo = () => {
                 "afkType": "projectile",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(31, <TalentModel>{
             "id": 31,
@@ -695,7 +757,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(32, <TalentModel>{
             "id": 32,
@@ -729,7 +793,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(33, <TalentModel>{
             "id": 33,
@@ -751,7 +817,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(34, <TalentModel>{
             "id": 34,
@@ -769,7 +837,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(35, <TalentModel>{
             "id": 35,
@@ -787,7 +857,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%")
+            "enhancement": new GameText("Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%"),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(36, <TalentModel>{
             "id": 36,
@@ -805,7 +877,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(37, <TalentModel>{
             "id": 37,
@@ -823,7 +897,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(38, <TalentModel>{
             "id": 38,
@@ -845,7 +921,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(39, <TalentModel>{
             "id": 39,
@@ -863,7 +941,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(40, <TalentModel>{
             "id": 40,
@@ -897,7 +977,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(41, <TalentModel>{
             "id": 41,
@@ -919,7 +1001,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(42, <TalentModel>{
             "id": 42,
@@ -937,7 +1021,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Left Hand of Learning also applies for you, and gives double its bonus to you specifically.")
+            "enhancement": new GameText("Left Hand of Learning also applies for you, and gives double its bonus to you specifically."),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(43, <TalentModel>{
             "id": 43,
@@ -955,7 +1041,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Right Hand of Action also applies for you, and gives double its bonus to you specifically.")
+            "enhancement": new GameText("Right Hand of Action also applies for you, and gives double its bonus to you specifically."),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(44, <TalentModel>{
             "id": 44,
@@ -973,7 +1061,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(45, <TalentModel>{
             "id": 45,
@@ -1007,7 +1097,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(46, <TalentModel>{
             "id": 46,
@@ -1041,7 +1133,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(47, <TalentModel>{
             "id": 47,
@@ -1063,7 +1157,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(48, <TalentModel>{
             "id": 48,
@@ -1085,7 +1181,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(49, <TalentModel>{
             "id": 49,
@@ -1103,7 +1201,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText(">")
+            "enhancement": new GameText(">"),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(50, <TalentModel>{
             "id": 50,
@@ -1121,7 +1221,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(51, <TalentModel>{
             "id": 51,
@@ -1143,7 +1245,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(52, <TalentModel>{
             "id": 52,
@@ -1165,7 +1269,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(53, <TalentModel>{
             "id": 53,
@@ -1187,7 +1293,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(54, <TalentModel>{
             "id": 54,
@@ -1209,7 +1317,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(55, <TalentModel>{
             "id": 55,
@@ -1227,7 +1337,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(56, <TalentModel>{
             "id": 56,
@@ -1245,7 +1357,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(57, <TalentModel>{
             "id": 57,
@@ -1263,7 +1377,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(58, <TalentModel>{
             "id": 58,
@@ -1281,7 +1397,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(59, <TalentModel>{
             "id": 59,
@@ -1299,7 +1417,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(60, <TalentModel>{
             "id": 60,
@@ -1313,7 +1433,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(61, <TalentModel>{
             "id": 61,
@@ -1327,7 +1449,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(62, <TalentModel>{
             "id": 62,
@@ -1341,7 +1465,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(63, <TalentModel>{
             "id": 63,
@@ -1355,7 +1481,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(64, <TalentModel>{
             "id": 64,
@@ -1369,7 +1497,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(65, <TalentModel>{
             "id": 65,
@@ -1383,7 +1513,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(66, <TalentModel>{
             "id": 66,
@@ -1397,7 +1529,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(67, <TalentModel>{
             "id": 67,
@@ -1411,7 +1545,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(68, <TalentModel>{
             "id": 68,
@@ -1425,7 +1561,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(69, <TalentModel>{
             "id": 69,
@@ -1439,7 +1577,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(70, <TalentModel>{
             "id": 70,
@@ -1453,7 +1593,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(71, <TalentModel>{
             "id": 71,
@@ -1467,7 +1609,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(72, <TalentModel>{
             "id": 72,
@@ -1481,7 +1625,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(73, <TalentModel>{
             "id": 73,
@@ -1495,7 +1641,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(74, <TalentModel>{
             "id": 74,
@@ -1509,7 +1657,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(75, <TalentModel>{
             "id": 75,
@@ -1527,7 +1677,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(76, <TalentModel>{
             "id": 76,
@@ -1545,7 +1697,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(77, <TalentModel>{
             "id": 77,
@@ -1563,7 +1717,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(78, <TalentModel>{
             "id": 78,
@@ -1581,7 +1737,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(79, <TalentModel>{
             "id": 79,
@@ -1599,7 +1757,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains.")
+            "enhancement": new GameText("Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains."),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(80, <TalentModel>{
             "id": 80,
@@ -1621,7 +1781,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(81, <TalentModel>{
             "id": 81,
@@ -1639,7 +1801,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(82, <TalentModel>{
             "id": 82,
@@ -1653,7 +1817,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(83, <TalentModel>{
             "id": 83,
@@ -1667,7 +1833,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(84, <TalentModel>{
             "id": 84,
@@ -1681,7 +1849,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(85, <TalentModel>{
             "id": 85,
@@ -1699,7 +1869,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(86, <TalentModel>{
             "id": 86,
@@ -1717,7 +1889,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(87, <TalentModel>{
             "id": 87,
@@ -1735,7 +1909,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(88, <TalentModel>{
             "id": 88,
@@ -1753,7 +1929,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(89, <TalentModel>{
             "id": 89,
@@ -1771,7 +1949,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(90, <TalentModel>{
             "id": 90,
@@ -1801,7 +1981,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(91, <TalentModel>{
             "id": 91,
@@ -1835,7 +2017,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(92, <TalentModel>{
             "id": 92,
@@ -1853,7 +2037,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(93, <TalentModel>{
             "id": 93,
@@ -1871,7 +2057,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(94, <TalentModel>{
             "id": 94,
@@ -1905,7 +2093,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -1
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(95, <TalentModel>{
             "id": 95,
@@ -1923,7 +2113,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(96, <TalentModel>{
             "id": 96,
@@ -1941,7 +2133,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(97, <TalentModel>{
             "id": 97,
@@ -1959,7 +2153,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(98, <TalentModel>{
             "id": 98,
@@ -1977,7 +2173,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(99, <TalentModel>{
             "id": 99,
@@ -1995,7 +2193,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(100, <TalentModel>{
             "id": 100,
@@ -2025,7 +2225,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 1
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(101, <TalentModel>{
             "id": 101,
@@ -2043,7 +2245,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(102, <TalentModel>{
             "id": 102,
@@ -2061,7 +2265,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(103, <TalentModel>{
             "id": 103,
@@ -2079,7 +2285,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(104, <TalentModel>{
             "id": 104,
@@ -2097,7 +2305,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(105, <TalentModel>{
             "id": 105,
@@ -2131,7 +2341,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(106, <TalentModel>{
             "id": 106,
@@ -2165,7 +2377,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(107, <TalentModel>{
             "id": 107,
@@ -2199,7 +2413,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(108, <TalentModel>{
             "id": 108,
@@ -2233,7 +2449,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(109, <TalentModel>{
             "id": 109,
@@ -2251,7 +2469,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(110, <TalentModel>{
             "id": 110,
@@ -2273,7 +2493,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(111, <TalentModel>{
             "id": 111,
@@ -2291,7 +2513,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(112, <TalentModel>{
             "id": 112,
@@ -2309,7 +2533,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(113, <TalentModel>{
             "id": 113,
@@ -2331,7 +2557,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(114, <TalentModel>{
             "id": 114,
@@ -2349,7 +2577,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(115, <TalentModel>{
             "id": 115,
@@ -2379,7 +2609,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 4
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(116, <TalentModel>{
             "id": 116,
@@ -2401,7 +2633,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(117, <TalentModel>{
             "id": 117,
@@ -2419,7 +2653,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(118, <TalentModel>{
             "id": 118,
@@ -2437,7 +2673,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(119, <TalentModel>{
             "id": 119,
@@ -2455,7 +2693,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(120, <TalentModel>{
             "id": 120,
@@ -2489,7 +2729,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(121, <TalentModel>{
             "id": 121,
@@ -2523,7 +2765,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(122, <TalentModel>{
             "id": 122,
@@ -2557,7 +2801,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(123, <TalentModel>{
             "id": 123,
@@ -2575,7 +2821,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(124, <TalentModel>{
             "id": 124,
@@ -2609,7 +2857,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(125, <TalentModel>{
             "id": 125,
@@ -2627,7 +2877,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(126, <TalentModel>{
             "id": 126,
@@ -2641,7 +2893,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(127, <TalentModel>{
             "id": 127,
@@ -2659,7 +2913,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(128, <TalentModel>{
             "id": 128,
@@ -2673,7 +2929,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(129, <TalentModel>{
             "id": 129,
@@ -2691,7 +2949,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(130, <TalentModel>{
             "id": 130,
@@ -2721,7 +2981,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(131, <TalentModel>{
             "id": 131,
@@ -2739,7 +3001,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(132, <TalentModel>{
             "id": 132,
@@ -2757,7 +3021,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(133, <TalentModel>{
             "id": 133,
@@ -2775,7 +3041,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(134, <TalentModel>{
             "id": 134,
@@ -2789,7 +3057,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(135, <TalentModel>{
             "id": 135,
@@ -2819,7 +3089,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(136, <TalentModel>{
             "id": 136,
@@ -2853,7 +3125,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(137, <TalentModel>{
             "id": 137,
@@ -2887,7 +3161,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(138, <TalentModel>{
             "id": 138,
@@ -2905,7 +3181,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(139, <TalentModel>{
             "id": 139,
@@ -2923,7 +3201,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(140, <TalentModel>{
             "id": 140,
@@ -2941,7 +3221,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(141, <TalentModel>{
             "id": 141,
@@ -2959,7 +3241,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(142, <TalentModel>{
             "id": 142,
@@ -2981,7 +3265,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(143, <TalentModel>{
             "id": 143,
@@ -3003,7 +3289,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(144, <TalentModel>{
             "id": 144,
@@ -3021,7 +3309,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(145, <TalentModel>{
             "id": 145,
@@ -3051,7 +3341,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(146, <TalentModel>{
             "id": 146,
@@ -3073,7 +3365,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {")
+            "enhancement": new GameText("Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {"),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(147, <TalentModel>{
             "id": 147,
@@ -3091,7 +3385,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(148, <TalentModel>{
             "id": 148,
@@ -3109,7 +3405,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(149, <TalentModel>{
             "id": 149,
@@ -3127,7 +3425,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(150, <TalentModel>{
             "id": 150,
@@ -3141,7 +3441,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(151, <TalentModel>{
             "id": 151,
@@ -3155,7 +3457,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(152, <TalentModel>{
             "id": 152,
@@ -3169,7 +3473,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(153, <TalentModel>{
             "id": 153,
@@ -3183,7 +3489,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(154, <TalentModel>{
             "id": 154,
@@ -3197,7 +3505,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(155, <TalentModel>{
             "id": 155,
@@ -3211,7 +3521,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(156, <TalentModel>{
             "id": 156,
@@ -3225,7 +3537,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(157, <TalentModel>{
             "id": 157,
@@ -3239,7 +3553,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(158, <TalentModel>{
             "id": 158,
@@ -3253,7 +3569,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(159, <TalentModel>{
             "id": 159,
@@ -3267,7 +3585,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(160, <TalentModel>{
             "id": 160,
@@ -3281,7 +3601,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(161, <TalentModel>{
             "id": 161,
@@ -3295,7 +3617,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(162, <TalentModel>{
             "id": 162,
@@ -3309,7 +3633,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(163, <TalentModel>{
             "id": 163,
@@ -3323,7 +3649,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(164, <TalentModel>{
             "id": 164,
@@ -3337,7 +3665,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(165, <TalentModel>{
             "id": 165,
@@ -3367,7 +3697,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("Knightly Disciple lasts 20 sec longer than normal.")
+            "enhancement": new GameText("Knightly Disciple lasts 20 sec longer than normal."),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(166, <TalentModel>{
             "id": 166,
@@ -3389,7 +3721,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(167, <TalentModel>{
             "id": 167,
@@ -3419,7 +3753,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(168, <TalentModel>{
             "id": 168,
@@ -3449,7 +3785,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(169, <TalentModel>{
             "id": 169,
@@ -3467,7 +3805,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(170, <TalentModel>{
             "id": 170,
@@ -3485,7 +3825,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(171, <TalentModel>{
             "id": 171,
@@ -3499,7 +3841,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(172, <TalentModel>{
             "id": 172,
@@ -3513,7 +3857,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(173, <TalentModel>{
             "id": 173,
@@ -3527,7 +3873,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(174, <TalentModel>{
             "id": 174,
@@ -3541,7 +3889,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(175, <TalentModel>{
             "id": 175,
@@ -3559,7 +3909,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(176, <TalentModel>{
             "id": 176,
@@ -3577,7 +3929,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(177, <TalentModel>{
             "id": 177,
@@ -3595,7 +3949,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(178, <TalentModel>{
             "id": 178,
@@ -3613,7 +3969,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(179, <TalentModel>{
             "id": 179,
@@ -3627,7 +3985,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(180, <TalentModel>{
             "id": 180,
@@ -3641,7 +4001,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(181, <TalentModel>{
             "id": 181,
@@ -3655,7 +4017,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(182, <TalentModel>{
             "id": 182,
@@ -3669,7 +4033,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(183, <TalentModel>{
             "id": 183,
@@ -3683,7 +4049,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(184, <TalentModel>{
             "id": 184,
@@ -3697,7 +4065,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(185, <TalentModel>{
             "id": 185,
@@ -3711,7 +4081,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(186, <TalentModel>{
             "id": 186,
@@ -3725,7 +4097,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(187, <TalentModel>{
             "id": 187,
@@ -3739,7 +4113,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(188, <TalentModel>{
             "id": 188,
@@ -3753,7 +4129,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(189, <TalentModel>{
             "id": 189,
@@ -3767,7 +4145,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(190, <TalentModel>{
             "id": 190,
@@ -3781,7 +4161,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(191, <TalentModel>{
             "id": 191,
@@ -3795,7 +4177,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(192, <TalentModel>{
             "id": 192,
@@ -3809,7 +4193,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(193, <TalentModel>{
             "id": 193,
@@ -3823,7 +4209,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(194, <TalentModel>{
             "id": 194,
@@ -3837,7 +4225,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(195, <TalentModel>{
             "id": 195,
@@ -3867,7 +4257,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(196, <TalentModel>{
             "id": 196,
@@ -3897,7 +4289,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(197, <TalentModel>{
             "id": 197,
@@ -3919,7 +4313,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(198, <TalentModel>{
             "id": 198,
@@ -3953,7 +4349,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(199, <TalentModel>{
             "id": 199,
@@ -3975,7 +4373,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(200, <TalentModel>{
             "id": 200,
@@ -3993,7 +4393,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(201, <TalentModel>{
             "id": 201,
@@ -4011,7 +4413,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(202, <TalentModel>{
             "id": 202,
@@ -4033,7 +4437,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(203, <TalentModel>{
             "id": 203,
@@ -4051,7 +4457,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(204, <TalentModel>{
             "id": 204,
@@ -4069,7 +4477,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(205, <TalentModel>{
             "id": 205,
@@ -4087,7 +4497,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(206, <TalentModel>{
             "id": 206,
@@ -4105,7 +4517,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(207, <TalentModel>{
             "id": 207,
@@ -4123,7 +4537,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(208, <TalentModel>{
             "id": 208,
@@ -4141,7 +4557,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(209, <TalentModel>{
             "id": 209,
@@ -4159,7 +4577,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(210, <TalentModel>{
             "id": 210,
@@ -4173,7 +4593,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(211, <TalentModel>{
             "id": 211,
@@ -4187,7 +4609,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(212, <TalentModel>{
             "id": 212,
@@ -4201,7 +4625,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(213, <TalentModel>{
             "id": 213,
@@ -4215,7 +4641,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(214, <TalentModel>{
             "id": 214,
@@ -4229,7 +4657,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(215, <TalentModel>{
             "id": 215,
@@ -4243,7 +4673,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(216, <TalentModel>{
             "id": 216,
@@ -4257,7 +4689,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(217, <TalentModel>{
             "id": 217,
@@ -4271,7 +4705,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(218, <TalentModel>{
             "id": 218,
@@ -4285,7 +4721,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(219, <TalentModel>{
             "id": 219,
@@ -4299,7 +4737,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(220, <TalentModel>{
             "id": 220,
@@ -4313,7 +4753,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(221, <TalentModel>{
             "id": 221,
@@ -4327,7 +4769,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(222, <TalentModel>{
             "id": 222,
@@ -4341,7 +4785,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(223, <TalentModel>{
             "id": 223,
@@ -4355,7 +4801,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(224, <TalentModel>{
             "id": 224,
@@ -4369,7 +4817,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(225, <TalentModel>{
             "id": 225,
@@ -4399,7 +4849,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(226, <TalentModel>{
             "id": 226,
@@ -4429,7 +4881,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(227, <TalentModel>{
             "id": 227,
@@ -4459,7 +4913,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(228, <TalentModel>{
             "id": 228,
@@ -4477,7 +4933,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(229, <TalentModel>{
             "id": 229,
@@ -4499,7 +4957,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(230, <TalentModel>{
             "id": 230,
@@ -4517,7 +4977,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(231, <TalentModel>{
             "id": 231,
@@ -4535,7 +4997,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(232, <TalentModel>{
             "id": 232,
@@ -4553,7 +5017,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(233, <TalentModel>{
             "id": 233,
@@ -4567,7 +5033,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(234, <TalentModel>{
             "id": 234,
@@ -4597,7 +5065,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(235, <TalentModel>{
             "id": 235,
@@ -4615,7 +5085,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(236, <TalentModel>{
             "id": 236,
@@ -4637,7 +5109,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(237, <TalentModel>{
             "id": 237,
@@ -4659,7 +5133,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(238, <TalentModel>{
             "id": 238,
@@ -4677,7 +5153,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(239, <TalentModel>{
             "id": 239,
@@ -4695,7 +5173,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(240, <TalentModel>{
             "id": 240,
@@ -4709,7 +5189,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(241, <TalentModel>{
             "id": 241,
@@ -4723,7 +5205,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(242, <TalentModel>{
             "id": 242,
@@ -4737,7 +5221,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(243, <TalentModel>{
             "id": 243,
@@ -4751,7 +5237,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(244, <TalentModel>{
             "id": 244,
@@ -4765,7 +5253,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(245, <TalentModel>{
             "id": 245,
@@ -4779,7 +5269,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(246, <TalentModel>{
             "id": 246,
@@ -4793,7 +5285,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(247, <TalentModel>{
             "id": 247,
@@ -4807,7 +5301,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(248, <TalentModel>{
             "id": 248,
@@ -4821,7 +5317,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(249, <TalentModel>{
             "id": 249,
@@ -4835,7 +5333,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(250, <TalentModel>{
             "id": 250,
@@ -4849,7 +5349,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(251, <TalentModel>{
             "id": 251,
@@ -4863,7 +5365,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(252, <TalentModel>{
             "id": 252,
@@ -4877,7 +5381,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(253, <TalentModel>{
             "id": 253,
@@ -4891,7 +5397,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(254, <TalentModel>{
             "id": 254,
@@ -4905,7 +5413,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(255, <TalentModel>{
             "id": 255,
@@ -4919,7 +5429,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(256, <TalentModel>{
             "id": 256,
@@ -4933,7 +5445,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(257, <TalentModel>{
             "id": 257,
@@ -4947,7 +5461,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(258, <TalentModel>{
             "id": 258,
@@ -4961,7 +5477,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(259, <TalentModel>{
             "id": 259,
@@ -4975,7 +5493,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(260, <TalentModel>{
             "id": 260,
@@ -4989,7 +5509,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(261, <TalentModel>{
             "id": 261,
@@ -5003,7 +5525,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(262, <TalentModel>{
             "id": 262,
@@ -5017,7 +5541,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(263, <TalentModel>{
             "id": 263,
@@ -5035,7 +5561,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(264, <TalentModel>{
             "id": 264,
@@ -5049,7 +5577,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(265, <TalentModel>{
             "id": 265,
@@ -5067,7 +5597,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(266, <TalentModel>{
             "id": 266,
@@ -5085,7 +5617,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(267, <TalentModel>{
             "id": 267,
@@ -5103,7 +5637,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(268, <TalentModel>{
             "id": 268,
@@ -5121,7 +5657,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(269, <TalentModel>{
             "id": 269,
@@ -5139,7 +5677,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(270, <TalentModel>{
             "id": 270,
@@ -5173,7 +5713,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(271, <TalentModel>{
             "id": 271,
@@ -5207,7 +5749,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(272, <TalentModel>{
             "id": 272,
@@ -5225,7 +5769,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(273, <TalentModel>{
             "id": 273,
@@ -5259,7 +5805,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -1
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(274, <TalentModel>{
             "id": 274,
@@ -5277,7 +5825,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(275, <TalentModel>{
             "id": 275,
@@ -5295,7 +5845,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(276, <TalentModel>{
             "id": 276,
@@ -5313,7 +5865,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(277, <TalentModel>{
             "id": 277,
@@ -5331,7 +5885,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(278, <TalentModel>{
             "id": 278,
@@ -5349,7 +5905,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(279, <TalentModel>{
             "id": 279,
@@ -5367,7 +5925,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(280, <TalentModel>{
             "id": 280,
@@ -5389,7 +5949,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(281, <TalentModel>{
             "id": 281,
@@ -5407,7 +5969,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(282, <TalentModel>{
             "id": 282,
@@ -5429,7 +5993,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(283, <TalentModel>{
             "id": 283,
@@ -5447,7 +6013,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(284, <TalentModel>{
             "id": 284,
@@ -5465,7 +6033,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(285, <TalentModel>{
             "id": 285,
@@ -5499,7 +6069,9 @@ export const initTalentRepo = () => {
                 "afkType": "circle",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(286, <TalentModel>{
             "id": 286,
@@ -5533,7 +6105,9 @@ export const initTalentRepo = () => {
                 "afkType": "target",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(287, <TalentModel>{
             "id": 287,
@@ -5551,7 +6125,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(288, <TalentModel>{
             "id": 288,
@@ -5585,7 +6161,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(289, <TalentModel>{
             "id": 289,
@@ -5603,7 +6181,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(290, <TalentModel>{
             "id": 290,
@@ -5621,7 +6201,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(291, <TalentModel>{
             "id": 291,
@@ -5639,7 +6221,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(292, <TalentModel>{
             "id": 292,
@@ -5657,7 +6241,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(293, <TalentModel>{
             "id": 293,
@@ -5675,7 +6261,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(294, <TalentModel>{
             "id": 294,
@@ -5693,7 +6281,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(295, <TalentModel>{
             "id": 295,
@@ -5711,7 +6301,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(296, <TalentModel>{
             "id": 296,
@@ -5729,7 +6321,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(297, <TalentModel>{
             "id": 297,
@@ -5747,7 +6341,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(298, <TalentModel>{
             "id": 298,
@@ -5765,7 +6361,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(299, <TalentModel>{
             "id": 299,
@@ -5783,7 +6381,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(300, <TalentModel>{
             "id": 300,
@@ -5813,7 +6413,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(301, <TalentModel>{
             "id": 301,
@@ -5847,7 +6449,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(302, <TalentModel>{
             "id": 302,
@@ -5877,7 +6481,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(303, <TalentModel>{
             "id": 303,
@@ -5911,7 +6517,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(304, <TalentModel>{
             "id": 304,
@@ -5929,7 +6537,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(305, <TalentModel>{
             "id": 305,
@@ -5947,7 +6557,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(306, <TalentModel>{
             "id": 306,
@@ -5961,7 +6573,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(307, <TalentModel>{
             "id": 307,
@@ -5979,7 +6593,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(308, <TalentModel>{
             "id": 308,
@@ -5993,7 +6609,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(309, <TalentModel>{
             "id": 309,
@@ -6011,7 +6629,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(310, <TalentModel>{
             "id": 310,
@@ -6045,7 +6665,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(311, <TalentModel>{
             "id": 311,
@@ -6063,7 +6685,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(312, <TalentModel>{
             "id": 312,
@@ -6081,7 +6705,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(313, <TalentModel>{
             "id": 313,
@@ -6099,7 +6725,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(314, <TalentModel>{
             "id": 314,
@@ -6113,7 +6741,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(315, <TalentModel>{
             "id": 315,
@@ -6147,7 +6777,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(316, <TalentModel>{
             "id": 316,
@@ -6181,7 +6813,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(317, <TalentModel>{
             "id": 317,
@@ -6215,7 +6849,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(318, <TalentModel>{
             "id": 318,
@@ -6249,7 +6885,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins.")
+            "enhancement": new GameText("Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins."),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(319, <TalentModel>{
             "id": 319,
@@ -6267,7 +6905,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(320, <TalentModel>{
             "id": 320,
@@ -6285,7 +6925,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(321, <TalentModel>{
             "id": 321,
@@ -6299,7 +6941,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(322, <TalentModel>{
             "id": 322,
@@ -6313,7 +6957,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(323, <TalentModel>{
             "id": 323,
@@ -6327,7 +6973,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(324, <TalentModel>{
             "id": 324,
@@ -6341,7 +6989,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(325, <TalentModel>{
             "id": 325,
@@ -6359,7 +7009,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(326, <TalentModel>{
             "id": 326,
@@ -6377,7 +7029,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(327, <TalentModel>{
             "id": 327,
@@ -6395,7 +7049,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(328, <TalentModel>{
             "id": 328,
@@ -6413,7 +7069,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(329, <TalentModel>{
             "id": 329,
@@ -6427,7 +7085,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(330, <TalentModel>{
             "id": 330,
@@ -6441,7 +7101,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(331, <TalentModel>{
             "id": 331,
@@ -6455,7 +7117,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(332, <TalentModel>{
             "id": 332,
@@ -6469,7 +7133,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(333, <TalentModel>{
             "id": 333,
@@ -6483,7 +7149,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(334, <TalentModel>{
             "id": 334,
@@ -6497,7 +7165,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(335, <TalentModel>{
             "id": 335,
@@ -6511,7 +7181,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(336, <TalentModel>{
             "id": 336,
@@ -6525,7 +7197,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(337, <TalentModel>{
             "id": 337,
@@ -6539,7 +7213,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(338, <TalentModel>{
             "id": 338,
@@ -6553,7 +7229,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(339, <TalentModel>{
             "id": 339,
@@ -6567,7 +7245,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(340, <TalentModel>{
             "id": 340,
@@ -6581,7 +7261,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(341, <TalentModel>{
             "id": 341,
@@ -6595,7 +7277,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(342, <TalentModel>{
             "id": 342,
@@ -6609,7 +7293,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(343, <TalentModel>{
             "id": 343,
@@ -6623,7 +7309,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(344, <TalentModel>{
             "id": 344,
@@ -6637,7 +7325,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(345, <TalentModel>{
             "id": 345,
@@ -6651,7 +7341,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(346, <TalentModel>{
             "id": 346,
@@ -6665,7 +7357,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(347, <TalentModel>{
             "id": 347,
@@ -6679,7 +7373,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(348, <TalentModel>{
             "id": 348,
@@ -6693,7 +7389,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(349, <TalentModel>{
             "id": 349,
@@ -6707,7 +7405,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(350, <TalentModel>{
             "id": 350,
@@ -6721,7 +7421,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(351, <TalentModel>{
             "id": 351,
@@ -6735,7 +7437,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(352, <TalentModel>{
             "id": 352,
@@ -6749,7 +7453,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(353, <TalentModel>{
             "id": 353,
@@ -6763,7 +7469,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(354, <TalentModel>{
             "id": 354,
@@ -6777,7 +7485,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(355, <TalentModel>{
             "id": 355,
@@ -6791,7 +7501,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(356, <TalentModel>{
             "id": 356,
@@ -6805,7 +7517,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(357, <TalentModel>{
             "id": 357,
@@ -6819,7 +7533,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(358, <TalentModel>{
             "id": 358,
@@ -6833,7 +7549,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(359, <TalentModel>{
             "id": 359,
@@ -6847,7 +7565,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(360, <TalentModel>{
             "id": 360,
@@ -6877,7 +7597,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(361, <TalentModel>{
             "id": 361,
@@ -6911,7 +7633,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(362, <TalentModel>{
             "id": 362,
@@ -6945,7 +7669,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec.")
+            "enhancement": new GameText("+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec."),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(363, <TalentModel>{
             "id": 363,
@@ -6979,7 +7705,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(364, <TalentModel>{
             "id": 364,
@@ -6997,7 +7725,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(365, <TalentModel>{
             "id": 365,
@@ -7015,7 +7745,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(366, <TalentModel>{
             "id": 366,
@@ -7033,7 +7765,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(367, <TalentModel>{
             "id": 367,
@@ -7055,7 +7789,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(368, <TalentModel>{
             "id": 368,
@@ -7077,7 +7813,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(369, <TalentModel>{
             "id": 369,
@@ -7091,7 +7829,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(370, <TalentModel>{
             "id": 370,
@@ -7125,7 +7865,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(371, <TalentModel>{
             "id": 371,
@@ -7143,7 +7885,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(372, <TalentModel>{
             "id": 372,
@@ -7161,7 +7905,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(373, <TalentModel>{
             "id": 373,
@@ -7179,7 +7925,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(374, <TalentModel>{
             "id": 374,
@@ -7197,7 +7945,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(375, <TalentModel>{
             "id": 375,
@@ -7211,7 +7961,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(376, <TalentModel>{
             "id": 376,
@@ -7225,7 +7977,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(377, <TalentModel>{
             "id": 377,
@@ -7239,7 +7993,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(378, <TalentModel>{
             "id": 378,
@@ -7253,7 +8009,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(379, <TalentModel>{
             "id": 379,
@@ -7267,7 +8025,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(380, <TalentModel>{
             "id": 380,
@@ -7281,7 +8041,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(381, <TalentModel>{
             "id": 381,
@@ -7295,7 +8057,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(382, <TalentModel>{
             "id": 382,
@@ -7309,7 +8073,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(383, <TalentModel>{
             "id": 383,
@@ -7323,7 +8089,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(384, <TalentModel>{
             "id": 384,
@@ -7337,7 +8105,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(385, <TalentModel>{
             "id": 385,
@@ -7351,7 +8121,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(386, <TalentModel>{
             "id": 386,
@@ -7365,7 +8137,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(387, <TalentModel>{
             "id": 387,
@@ -7379,7 +8153,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(388, <TalentModel>{
             "id": 388,
@@ -7393,7 +8169,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(389, <TalentModel>{
             "id": 389,
@@ -7407,7 +8185,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(390, <TalentModel>{
             "id": 390,
@@ -7421,7 +8201,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(391, <TalentModel>{
             "id": 391,
@@ -7435,7 +8217,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(392, <TalentModel>{
             "id": 392,
@@ -7449,7 +8233,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(393, <TalentModel>{
             "id": 393,
@@ -7463,7 +8249,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(394, <TalentModel>{
             "id": 394,
@@ -7477,7 +8265,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(395, <TalentModel>{
             "id": 395,
@@ -7491,7 +8281,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(396, <TalentModel>{
             "id": 396,
@@ -7505,7 +8297,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(397, <TalentModel>{
             "id": 397,
@@ -7519,7 +8313,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(398, <TalentModel>{
             "id": 398,
@@ -7533,7 +8329,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(399, <TalentModel>{
             "id": 399,
@@ -7547,7 +8345,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(400, <TalentModel>{
             "id": 400,
@@ -7561,7 +8361,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(401, <TalentModel>{
             "id": 401,
@@ -7575,7 +8377,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(402, <TalentModel>{
             "id": 402,
@@ -7589,7 +8393,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(403, <TalentModel>{
             "id": 403,
@@ -7603,7 +8409,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(404, <TalentModel>{
             "id": 404,
@@ -7617,7 +8425,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(405, <TalentModel>{
             "id": 405,
@@ -7631,7 +8441,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(406, <TalentModel>{
             "id": 406,
@@ -7645,7 +8457,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(407, <TalentModel>{
             "id": 407,
@@ -7659,7 +8473,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(408, <TalentModel>{
             "id": 408,
@@ -7673,7 +8489,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(409, <TalentModel>{
             "id": 409,
@@ -7687,7 +8505,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(410, <TalentModel>{
             "id": 410,
@@ -7701,7 +8521,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(411, <TalentModel>{
             "id": 411,
@@ -7715,7 +8537,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(412, <TalentModel>{
             "id": 412,
@@ -7729,7 +8553,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(413, <TalentModel>{
             "id": 413,
@@ -7743,7 +8569,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(414, <TalentModel>{
             "id": 414,
@@ -7757,7 +8585,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(415, <TalentModel>{
             "id": 415,
@@ -7771,7 +8601,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(416, <TalentModel>{
             "id": 416,
@@ -7785,7 +8617,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(417, <TalentModel>{
             "id": 417,
@@ -7799,7 +8633,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(418, <TalentModel>{
             "id": 418,
@@ -7813,7 +8649,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(419, <TalentModel>{
             "id": 419,
@@ -7827,7 +8665,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(420, <TalentModel>{
             "id": 420,
@@ -7857,7 +8697,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(421, <TalentModel>{
             "id": 421,
@@ -7887,7 +8729,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(422, <TalentModel>{
             "id": 422,
@@ -7905,7 +8749,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(423, <TalentModel>{
             "id": 423,
@@ -7935,7 +8781,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(424, <TalentModel>{
             "id": 424,
@@ -7957,7 +8805,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(425, <TalentModel>{
             "id": 425,
@@ -7975,7 +8825,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(426, <TalentModel>{
             "id": 426,
@@ -7997,7 +8849,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(427, <TalentModel>{
             "id": 427,
@@ -8015,7 +8869,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(428, <TalentModel>{
             "id": 428,
@@ -8033,7 +8889,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(429, <TalentModel>{
             "id": 429,
@@ -8063,7 +8921,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(430, <TalentModel>{
             "id": 430,
@@ -8081,7 +8941,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(431, <TalentModel>{
             "id": 431,
@@ -8103,7 +8965,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(432, <TalentModel>{
             "id": 432,
@@ -8121,7 +8985,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(433, <TalentModel>{
             "id": 433,
@@ -8139,7 +9005,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(434, <TalentModel>{
             "id": 434,
@@ -8157,7 +9025,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(435, <TalentModel>{
             "id": 435,
@@ -8171,7 +9041,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(436, <TalentModel>{
             "id": 436,
@@ -8185,7 +9057,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(437, <TalentModel>{
             "id": 437,
@@ -8199,7 +9073,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(438, <TalentModel>{
             "id": 438,
@@ -8213,7 +9089,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(439, <TalentModel>{
             "id": 439,
@@ -8227,7 +9105,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(440, <TalentModel>{
             "id": 440,
@@ -8241,7 +9121,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(441, <TalentModel>{
             "id": 441,
@@ -8255,7 +9137,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(442, <TalentModel>{
             "id": 442,
@@ -8269,7 +9153,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(443, <TalentModel>{
             "id": 443,
@@ -8283,7 +9169,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(444, <TalentModel>{
             "id": 444,
@@ -8297,7 +9185,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(445, <TalentModel>{
             "id": 445,
@@ -8315,7 +9205,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(446, <TalentModel>{
             "id": 446,
@@ -8333,7 +9225,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(447, <TalentModel>{
             "id": 447,
@@ -8355,7 +9249,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": false,
+            "usableInDungeons": undefined
         }),
         new TalentBase(448, <TalentModel>{
             "id": 448,
@@ -8373,7 +9269,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(449, <TalentModel>{
             "id": 449,
@@ -8391,7 +9289,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(450, <TalentModel>{
             "id": 450,
@@ -8421,7 +9321,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(451, <TalentModel>{
             "id": 451,
@@ -8451,7 +9353,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(452, <TalentModel>{
             "id": 452,
@@ -8469,7 +9373,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(453, <TalentModel>{
             "id": 453,
@@ -8499,7 +9405,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(454, <TalentModel>{
             "id": 454,
@@ -8521,7 +9429,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(455, <TalentModel>{
             "id": 455,
@@ -8539,7 +9449,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(456, <TalentModel>{
             "id": 456,
@@ -8557,7 +9469,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(457, <TalentModel>{
             "id": 457,
@@ -8575,7 +9489,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(458, <TalentModel>{
             "id": 458,
@@ -8593,7 +9509,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(459, <TalentModel>{
             "id": 459,
@@ -8611,7 +9529,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(460, <TalentModel>{
             "id": 460,
@@ -8645,7 +9565,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 3
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(461, <TalentModel>{
             "id": 461,
@@ -8663,7 +9585,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(462, <TalentModel>{
             "id": 462,
@@ -8681,7 +9605,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(463, <TalentModel>{
             "id": 463,
@@ -8703,7 +9629,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(464, <TalentModel>{
             "id": 464,
@@ -8721,7 +9649,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(465, <TalentModel>{
             "id": 465,
@@ -8751,7 +9681,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(466, <TalentModel>{
             "id": 466,
@@ -8785,7 +9717,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(467, <TalentModel>{
             "id": 467,
@@ -8819,7 +9753,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(468, <TalentModel>{
             "id": 468,
@@ -8853,7 +9789,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(469, <TalentModel>{
             "id": 469,
@@ -8887,7 +9825,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(470, <TalentModel>{
             "id": 470,
@@ -8905,7 +9845,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(471, <TalentModel>{
             "id": 471,
@@ -8919,7 +9861,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(472, <TalentModel>{
             "id": 472,
@@ -8937,7 +9881,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(473, <TalentModel>{
             "id": 473,
@@ -8951,7 +9897,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(474, <TalentModel>{
             "id": 474,
@@ -8969,7 +9917,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(475, <TalentModel>{
             "id": 475,
@@ -9003,7 +9953,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(476, <TalentModel>{
             "id": 476,
@@ -9021,7 +9973,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(477, <TalentModel>{
             "id": 477,
@@ -9039,7 +9993,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(478, <TalentModel>{
             "id": 478,
@@ -9057,7 +10013,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(479, <TalentModel>{
             "id": 479,
@@ -9071,7 +10029,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(480, <TalentModel>{
             "id": 480,
@@ -9101,7 +10061,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(481, <TalentModel>{
             "id": 481,
@@ -9135,7 +10097,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(482, <TalentModel>{
             "id": 482,
@@ -9169,7 +10133,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(483, <TalentModel>{
             "id": 483,
@@ -9191,7 +10157,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(484, <TalentModel>{
             "id": 484,
@@ -9209,7 +10177,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(485, <TalentModel>{
             "id": 485,
@@ -9227,7 +10197,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(486, <TalentModel>{
             "id": 486,
@@ -9245,7 +10217,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(487, <TalentModel>{
             "id": 487,
@@ -9263,7 +10237,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(488, <TalentModel>{
             "id": 488,
@@ -9281,7 +10257,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(489, <TalentModel>{
             "id": 489,
@@ -9299,7 +10277,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(490, <TalentModel>{
             "id": 490,
@@ -9333,7 +10313,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(491, <TalentModel>{
             "id": 491,
@@ -9351,7 +10333,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(492, <TalentModel>{
             "id": 492,
@@ -9373,7 +10357,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(493, <TalentModel>{
             "id": 493,
@@ -9391,7 +10377,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(494, <TalentModel>{
             "id": 494,
@@ -9409,7 +10397,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(495, <TalentModel>{
             "id": 495,
@@ -9443,7 +10433,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(496, <TalentModel>{
             "id": 496,
@@ -9477,7 +10469,9 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(497, <TalentModel>{
             "id": 497,
@@ -9511,7 +10505,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce.")
+            "enhancement": new GameText("Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce."),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(498, <TalentModel>{
             "id": 498,
@@ -9545,7 +10541,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(499, <TalentModel>{
             "id": 499,
@@ -9563,7 +10561,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(500, <TalentModel>{
             "id": 500,
@@ -9581,7 +10581,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(501, <TalentModel>{
             "id": 501,
@@ -9595,7 +10597,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(502, <TalentModel>{
             "id": 502,
@@ -9609,7 +10613,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(503, <TalentModel>{
             "id": 503,
@@ -9623,7 +10629,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(504, <TalentModel>{
             "id": 504,
@@ -9637,7 +10645,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(505, <TalentModel>{
             "id": 505,
@@ -9655,7 +10665,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(506, <TalentModel>{
             "id": 506,
@@ -9673,7 +10685,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(507, <TalentModel>{
             "id": 507,
@@ -9691,7 +10705,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(508, <TalentModel>{
             "id": 508,
@@ -9709,7 +10725,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(509, <TalentModel>{
             "id": 509,
@@ -9723,7 +10741,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(510, <TalentModel>{
             "id": 510,
@@ -9737,7 +10757,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(511, <TalentModel>{
             "id": 511,
@@ -9751,7 +10773,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(512, <TalentModel>{
             "id": 512,
@@ -9765,7 +10789,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(513, <TalentModel>{
             "id": 513,
@@ -9779,7 +10805,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(514, <TalentModel>{
             "id": 514,
@@ -9793,7 +10821,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(515, <TalentModel>{
             "id": 515,
@@ -9807,7 +10837,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(516, <TalentModel>{
             "id": 516,
@@ -9821,7 +10853,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(517, <TalentModel>{
             "id": 517,
@@ -9835,7 +10869,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(518, <TalentModel>{
             "id": 518,
@@ -9849,7 +10885,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(519, <TalentModel>{
             "id": 519,
@@ -9863,7 +10901,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(520, <TalentModel>{
             "id": 520,
@@ -9877,7 +10917,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(521, <TalentModel>{
             "id": 521,
@@ -9891,7 +10933,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(522, <TalentModel>{
             "id": 522,
@@ -9905,7 +10949,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(523, <TalentModel>{
             "id": 523,
@@ -9919,7 +10965,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(524, <TalentModel>{
             "id": 524,
@@ -9933,7 +10981,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(525, <TalentModel>{
             "id": 525,
@@ -9967,7 +11017,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(526, <TalentModel>{
             "id": 526,
@@ -10001,7 +11053,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(527, <TalentModel>{
             "id": 527,
@@ -10031,7 +11085,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": true
         }),
         new TalentBase(528, <TalentModel>{
             "id": 528,
@@ -10049,7 +11105,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(529, <TalentModel>{
             "id": 529,
@@ -10079,7 +11137,9 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(530, <TalentModel>{
             "id": 530,
@@ -10097,7 +11157,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(531, <TalentModel>{
             "id": 531,
@@ -10115,7 +11177,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(532, <TalentModel>{
             "id": 532,
@@ -10137,7 +11201,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(533, <TalentModel>{
             "id": 533,
@@ -10159,7 +11225,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(534, <TalentModel>{
             "id": 534,
@@ -10173,7 +11241,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(535, <TalentModel>{
             "id": 535,
@@ -10191,7 +11261,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(536, <TalentModel>{
             "id": 536,
@@ -10209,7 +11281,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left.")
+            "enhancement": new GameText("Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left."),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(537, <TalentModel>{
             "id": 537,
@@ -10227,7 +11301,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(538, <TalentModel>{
             "id": 538,
@@ -10245,7 +11321,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(539, <TalentModel>{
             "id": 539,
@@ -10263,7 +11341,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(540, <TalentModel>{
             "id": 540,
@@ -10277,7 +11357,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(541, <TalentModel>{
             "id": 541,
@@ -10291,7 +11373,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(542, <TalentModel>{
             "id": 542,
@@ -10305,7 +11389,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(543, <TalentModel>{
             "id": 543,
@@ -10319,7 +11405,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(544, <TalentModel>{
             "id": 544,
@@ -10333,7 +11421,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(545, <TalentModel>{
             "id": 545,
@@ -10347,7 +11437,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(546, <TalentModel>{
             "id": 546,
@@ -10361,7 +11453,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(547, <TalentModel>{
             "id": 547,
@@ -10375,7 +11469,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(548, <TalentModel>{
             "id": 548,
@@ -10389,7 +11485,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(549, <TalentModel>{
             "id": 549,
@@ -10403,7 +11501,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(550, <TalentModel>{
             "id": 550,
@@ -10417,7 +11517,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(551, <TalentModel>{
             "id": 551,
@@ -10431,7 +11533,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(552, <TalentModel>{
             "id": 552,
@@ -10445,7 +11549,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(553, <TalentModel>{
             "id": 553,
@@ -10459,7 +11565,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(554, <TalentModel>{
             "id": 554,
@@ -10473,7 +11581,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(555, <TalentModel>{
             "id": 555,
@@ -10487,7 +11597,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(556, <TalentModel>{
             "id": 556,
@@ -10501,7 +11613,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(557, <TalentModel>{
             "id": 557,
@@ -10515,7 +11629,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(558, <TalentModel>{
             "id": 558,
@@ -10529,7 +11645,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(559, <TalentModel>{
             "id": 559,
@@ -10543,7 +11661,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(560, <TalentModel>{
             "id": 560,
@@ -10557,7 +11677,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(561, <TalentModel>{
             "id": 561,
@@ -10571,7 +11693,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(562, <TalentModel>{
             "id": 562,
@@ -10585,7 +11709,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(563, <TalentModel>{
             "id": 563,
@@ -10599,7 +11725,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(564, <TalentModel>{
             "id": 564,
@@ -10613,7 +11741,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(565, <TalentModel>{
             "id": 565,
@@ -10627,7 +11757,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(566, <TalentModel>{
             "id": 566,
@@ -10641,7 +11773,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(567, <TalentModel>{
             "id": 567,
@@ -10655,7 +11789,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(568, <TalentModel>{
             "id": 568,
@@ -10669,7 +11805,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(569, <TalentModel>{
             "id": 569,
@@ -10683,7 +11821,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(570, <TalentModel>{
             "id": 570,
@@ -10697,7 +11837,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(571, <TalentModel>{
             "id": 571,
@@ -10711,7 +11853,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(572, <TalentModel>{
             "id": 572,
@@ -10725,7 +11869,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(573, <TalentModel>{
             "id": 573,
@@ -10739,7 +11885,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(574, <TalentModel>{
             "id": 574,
@@ -10753,7 +11901,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(575, <TalentModel>{
             "id": 575,
@@ -10767,7 +11917,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(576, <TalentModel>{
             "id": 576,
@@ -10781,7 +11933,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(577, <TalentModel>{
             "id": 577,
@@ -10795,7 +11949,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(578, <TalentModel>{
             "id": 578,
@@ -10809,7 +11965,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(579, <TalentModel>{
             "id": 579,
@@ -10823,7 +11981,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(580, <TalentModel>{
             "id": 580,
@@ -10837,7 +11997,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(581, <TalentModel>{
             "id": 581,
@@ -10851,7 +12013,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(582, <TalentModel>{
             "id": 582,
@@ -10865,7 +12029,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(583, <TalentModel>{
             "id": 583,
@@ -10879,7 +12045,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(584, <TalentModel>{
             "id": 584,
@@ -10893,7 +12061,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(585, <TalentModel>{
             "id": 585,
@@ -10923,7 +12093,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(586, <TalentModel>{
             "id": 586,
@@ -10953,7 +12125,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(587, <TalentModel>{
             "id": 587,
@@ -10971,7 +12145,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(588, <TalentModel>{
             "id": 588,
@@ -11001,7 +12177,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(589, <TalentModel>{
             "id": 589,
@@ -11019,7 +12197,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(590, <TalentModel>{
             "id": 590,
@@ -11041,7 +12221,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(591, <TalentModel>{
             "id": 591,
@@ -11063,7 +12245,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(592, <TalentModel>{
             "id": 592,
@@ -11081,7 +12265,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(593, <TalentModel>{
             "id": 593,
@@ -11099,7 +12285,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(594, <TalentModel>{
             "id": 594,
@@ -11117,7 +12305,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(595, <TalentModel>{
             "id": 595,
@@ -11135,7 +12325,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(596, <TalentModel>{
             "id": 596,
@@ -11157,7 +12349,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(597, <TalentModel>{
             "id": 597,
@@ -11175,7 +12369,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(598, <TalentModel>{
             "id": 598,
@@ -11193,7 +12389,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(599, <TalentModel>{
             "id": 599,
@@ -11215,7 +12413,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(600, <TalentModel>{
             "id": 600,
@@ -11229,7 +12429,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(601, <TalentModel>{
             "id": 601,
@@ -11243,7 +12445,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(602, <TalentModel>{
             "id": 602,
@@ -11257,7 +12461,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(603, <TalentModel>{
             "id": 603,
@@ -11271,7 +12477,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(604, <TalentModel>{
             "id": 604,
@@ -11285,7 +12493,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(605, <TalentModel>{
             "id": 605,
@@ -11299,7 +12509,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(606, <TalentModel>{
             "id": 606,
@@ -11313,7 +12525,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(607, <TalentModel>{
             "id": 607,
@@ -11327,7 +12541,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(608, <TalentModel>{
             "id": 608,
@@ -11341,7 +12557,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(609, <TalentModel>{
             "id": 609,
@@ -11355,7 +12573,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(610, <TalentModel>{
             "id": 610,
@@ -11369,7 +12589,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(611, <TalentModel>{
             "id": 611,
@@ -11383,7 +12605,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(612, <TalentModel>{
             "id": 612,
@@ -11397,7 +12621,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(613, <TalentModel>{
             "id": 613,
@@ -11411,7 +12637,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(614, <TalentModel>{
             "id": 614,
@@ -11425,7 +12653,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(615, <TalentModel>{
             "id": 615,
@@ -11443,7 +12673,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(616, <TalentModel>{
             "id": 616,
@@ -11461,7 +12693,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(617, <TalentModel>{
             "id": 617,
@@ -11479,7 +12713,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(618, <TalentModel>{
             "id": 618,
@@ -11497,7 +12733,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(619, <TalentModel>{
             "id": 619,
@@ -11515,7 +12753,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(620, <TalentModel>{
             "id": 620,
@@ -11533,7 +12773,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(621, <TalentModel>{
             "id": 621,
@@ -11551,7 +12793,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(622, <TalentModel>{
             "id": 622,
@@ -11569,7 +12813,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(623, <TalentModel>{
             "id": 623,
@@ -11599,7 +12845,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -1
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(624, <TalentModel>{
             "id": 624,
@@ -11617,7 +12865,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(625, <TalentModel>{
             "id": 625,
@@ -11635,7 +12885,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(626, <TalentModel>{
             "id": 626,
@@ -11665,7 +12917,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(627, <TalentModel>{
             "id": 627,
@@ -11683,7 +12937,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(628, <TalentModel>{
             "id": 628,
@@ -11701,7 +12957,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(629, <TalentModel>{
             "id": 629,
@@ -11719,7 +12977,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(630, <TalentModel>{
             "id": 630,
@@ -11737,7 +12997,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(631, <TalentModel>{
             "id": 631,
@@ -11755,7 +13017,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(632, <TalentModel>{
             "id": 632,
@@ -11773,7 +13037,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(633, <TalentModel>{
             "id": 633,
@@ -11791,7 +13057,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(634, <TalentModel>{
             "id": 634,
@@ -11821,7 +13089,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(635, <TalentModel>{
             "id": 635,
@@ -11851,7 +13121,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(636, <TalentModel>{
             "id": 636,
@@ -11869,7 +13141,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(637, <TalentModel>{
             "id": 637,
@@ -11887,7 +13161,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(638, <TalentModel>{
             "id": 638,
@@ -11905,7 +13181,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(639, <TalentModel>{
             "id": 639,
@@ -11935,7 +13213,9 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": -2
             },
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": false
         }),
         new TalentBase(640, <TalentModel>{
             "id": 640,
@@ -11957,7 +13237,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(641, <TalentModel>{
             "id": 641,
@@ -11979,7 +13261,9 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(642, <TalentModel>{
             "id": 642,
@@ -11997,7 +13281,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(643, <TalentModel>{
             "id": 643,
@@ -12015,7 +13301,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(644, <TalentModel>{
             "id": 644,
@@ -12033,7 +13321,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(645, <TalentModel>{
             "id": 645,
@@ -12051,7 +13341,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(646, <TalentModel>{
             "id": 646,
@@ -12069,7 +13361,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(647, <TalentModel>{
             "id": 647,
@@ -12087,7 +13381,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(648, <TalentModel>{
             "id": 648,
@@ -12101,7 +13397,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(649, <TalentModel>{
             "id": 649,
@@ -12119,7 +13417,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(650, <TalentModel>{
             "id": 650,
@@ -12137,7 +13437,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(651, <TalentModel>{
             "id": 651,
@@ -12155,7 +13457,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(652, <TalentModel>{
             "id": 652,
@@ -12173,7 +13477,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(653, <TalentModel>{
             "id": 653,
@@ -12191,7 +13497,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(654, <TalentModel>{
             "id": 654,
@@ -12209,7 +13517,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(655, <TalentModel>{
             "id": 655,
@@ -12227,7 +13537,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(656, <TalentModel>{
             "id": 656,
@@ -12245,7 +13557,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(657, <TalentModel>{
             "id": 657,
@@ -12263,7 +13577,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(658, <TalentModel>{
             "id": 658,
@@ -12281,7 +13597,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(659, <TalentModel>{
             "id": 659,
@@ -12295,7 +13613,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(660, <TalentModel>{
             "id": 660,
@@ -12309,7 +13629,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(661, <TalentModel>{
             "id": 661,
@@ -12323,7 +13645,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(662, <TalentModel>{
             "id": 662,
@@ -12337,7 +13661,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(663, <TalentModel>{
             "id": 663,
@@ -12351,7 +13677,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(664, <TalentModel>{
             "id": 664,
@@ -12365,7 +13693,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(665, <TalentModel>{
             "id": 665,
@@ -12379,7 +13709,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(666, <TalentModel>{
             "id": 666,
@@ -12393,7 +13725,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(667, <TalentModel>{
             "id": 667,
@@ -12407,7 +13741,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(668, <TalentModel>{
             "id": 668,
@@ -12421,7 +13757,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(669, <TalentModel>{
             "id": 669,
@@ -12435,7 +13773,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(670, <TalentModel>{
             "id": 670,
@@ -12449,7 +13789,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(671, <TalentModel>{
             "id": 671,
@@ -12463,7 +13805,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(672, <TalentModel>{
             "id": 672,
@@ -12477,7 +13821,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(673, <TalentModel>{
             "id": 673,
@@ -12491,7 +13837,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(674, <TalentModel>{
             "id": 674,
@@ -12505,7 +13853,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(675, <TalentModel>{
             "id": 675,
@@ -12519,7 +13869,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(676, <TalentModel>{
             "id": 676,
@@ -12533,7 +13885,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(677, <TalentModel>{
             "id": 677,
@@ -12547,7 +13901,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(678, <TalentModel>{
             "id": 678,
@@ -12561,7 +13917,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         }),
         new TalentBase(679, <TalentModel>{
             "id": 679,
@@ -12575,7 +13933,9 @@ export const initTalentRepo = () => {
                 "second": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("")
+            "enhancement": new GameText(""),
+            "libraryBook": true,
+            "usableInDungeons": undefined
         })    
 ]
 }

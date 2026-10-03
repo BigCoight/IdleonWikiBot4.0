@@ -1,0 +1,441 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "items": [
+  {
+   "name": "Helping Heart",
+   "rarity": "Common",
+   "text": "Increases your max HP by +{",
+   "levelText": "Next Lv: +{ Max HP",
+   "base": 3.0,
+   "perLevel": 0.2,
+   "maxLevel": 10
+  },
+  {
+   "name": "Rusty Blade",
+   "rarity": "Common",
+   "text": "Increases your base damage by +{",
+   "levelText": "Next Lv: +{ Base DMG",
+   "base": 3.0,
+   "perLevel": 0.2,
+   "maxLevel": 10
+  },
+  {
+   "name": "Mana Crystal",
+   "rarity": "Common",
+   "text": "Increases your max MP by +{",
+   "levelText": "Next Lv: +{ Max MP",
+   "base": 2.0,
+   "perLevel": 0.2,
+   "maxLevel": 10
+  },
+  {
+   "name": "Sandulls",
+   "rarity": "Common",
+   "text": "Increases your Move Speed by +{%",
+   "levelText": "Next Lv: +{% Move speed",
+   "base": 2.5,
+   "perLevel": 0.1,
+   "maxLevel": 10
+  },
+  {
+   "name": "Pan Lid",
+   "rarity": "Common",
+   "text": "Increases your Block Chance by +{%. I Guess pan lids are effective shields!",
+   "levelText": "Next Lv: +{% Block chance",
+   "base": 3.0,
+   "perLevel": 0.1,
+   "maxLevel": 10
+  },
+  {
+   "name": "Rabbit Paw",
+   "rarity": "Common",
+   "text": "Increases your Drop Rate by +{%",
+   "levelText": "Next Lv: +{% Drop rate",
+   "base": 5.0,
+   "perLevel": 0.2,
+   "maxLevel": 8
+  },
+  {
+   "name": "Tax Ledger",
+   "rarity": "Common",
+   "text": "Monsters drop +{% more Cash to spend at NPC shop.",
+   "levelText": "Next Lv: +{% Cash dropped",
+   "base": 14.0,
+   "perLevel": 1.0,
+   "maxLevel": 8
+  },
+  {
+   "name": "Big Ol Belly",
+   "rarity": "Common",
+   "text": "Food heals is +{% more effective, and immediately drops 2 food items!",
+   "levelText": "Next Lv: +{% Food effect",
+   "base": 20.0,
+   "perLevel": 1.5,
+   "maxLevel": 10
+  },
+  {
+   "name": "Decaf Latte",
+   "rarity": "Common",
+   "text": "Skilling speed is +{% faster. Things like mining, fishing, and other skill actions.",
+   "levelText": "Next Lv: +{% Skill speed",
+   "base": 25.0,
+   "perLevel": 2.0,
+   "maxLevel": 8
+  },
+  {
+   "name": "Sharp Eye",
+   "rarity": "Common",
+   "text": "Increases critical hit chance by +{%. Critical hits are epic!",
+   "levelText": "Next Lv: +{% Crit chance",
+   "base": 3.0,
+   "perLevel": 0.5,
+   "maxLevel": 6
+  },
+  {
+   "name": "Unbalanced Scale",
+   "rarity": "Common",
+   "text": "All items you can sell are worth +{% more. Bruh, that's so money!",
+   "levelText": "Next Lv: +{% sell price",
+   "base": 20.0,
+   "perLevel": 2.0,
+   "maxLevel": 7
+  },
+  {
+   "name": "Sugar Rush",
+   "rarity": "Common",
+   "text": "Increases regular attack speed by +{%. Pow pow pow!",
+   "levelText": "Next Lv: +{% attack speed",
+   "base": 15.0,
+   "perLevel": 1.0,
+   "maxLevel": 7
+  },
+  {
+   "name": "Handy Icepick",
+   "rarity": "Common",
+   "text": "Regular attacks have a +{% chance to hit an additional line of damage.",
+   "levelText": "Next Lv: +{% extra hit chance",
+   "base": 25.0,
+   "perLevel": 2.0,
+   "maxLevel": 8
+  },
+  {
+   "name": "Stardew Drop",
+   "rarity": "Common",
+   "text": "Increase damage by +{% if MP is full. FULL, remember.",
+   "levelText": "Next Lv: +{% damage boost",
+   "base": 50.0,
+   "perLevel": 2.0,
+   "maxLevel": 10
+  },
+  {
+   "name": "Grey Grumblo",
+   "rarity": "Common",
+   "text": "Increases damage by +{% if all RNG items you've selected are Grey Rarity",
+   "levelText": "Next Lv: +{% damage boost",
+   "base": 40.0,
+   "perLevel": 2.0,
+   "maxLevel": 10
+  },
+  {
+   "name": "Muscle Memory",
+   "rarity": "Common",
+   "text": "Each skilling action you perform increases damage by +{% up to +50%",
+   "levelText": "Next Lv: +{% dmg per action",
+   "base": 0.5,
+   "perLevel": 0.02,
+   "maxLevel": 10
+  },
+  {
+   "name": "Boss Skull",
+   "rarity": "Common",
+   "text": "Increases boss damage by +{%",
+   "levelText": "Next Lv: +{% Boss Damage",
+   "base": 20.0,
+   "perLevel": 3.0,
+   "maxLevel": 8
+  },
+  {
+   "name": "Golden Dice",
+   "rarity": "Common",
+   "text": "Gives you a chance to get an additional Loot Dice based on how much Cash you have at the end.",
+   "levelText": "Next Lv: +{% extra dice chance based on Cash.",
+   "base": 10.0,
+   "perLevel": 5.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Plump Dice",
+   "rarity": "Common",
+   "text": "Gives you a chance to get an additional Loot Dice based on how much HP you have at the end.",
+   "levelText": "Next Lv: +{% extra dice chance based on HP.",
+   "base": 10.0,
+   "perLevel": 5.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Recycler",
+   "rarity": "Common",
+   "text": "Drops a new RNG item to pick up. {% chance to drop an additional RNG item.",
+   "levelText": "Next Lv: +{% chance for extra item",
+   "base": 5.0,
+   "perLevel": 0.5,
+   "maxLevel": 30
+  },
+  {
+   "name": "Sucker Punch",
+   "rarity": "Uncommon",
+   "text": "Increases Critical Damage by +{%",
+   "levelText": "Next Lv: +{% Crit Dmg",
+   "base": 30.0,
+   "perLevel": 3.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Thorny Rose",
+   "rarity": "Uncommon",
+   "text": "+{ Max HP, but take 6 damage. This can be lethal, watch out!",
+   "levelText": "Next Lv: +{ max HP",
+   "base": 13.0,
+   "perLevel": 1.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Battery",
+   "rarity": "Uncommon",
+   "text": "Attack abilities cooldown +{% faster.",
+   "levelText": "Next Lv: +{% cooldown reduction.",
+   "base": 25.0,
+   "perLevel": 1.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Liars Craps",
+   "rarity": "Uncommon",
+   "text": "+{% drop rate, -{% Max HP.",
+   "levelText": "Next Lv: +{% DR, -{% Max HP",
+   "base": 15.0,
+   "perLevel": 1.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Blood Vial",
+   "rarity": "Uncommon",
+   "text": "+2% Dmg every 1% HP missing, up to {%. Having more of this item only increases max cap.",
+   "levelText": "Next Lv: +{% Max Cap",
+   "base": 30.0,
+   "perLevel": 2.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Fashion Sense",
+   "rarity": "Uncommon",
+   "text": "Equipment drops being of a higher rarity will happen +{% more often.",
+   "levelText": "Next Lv: +{% rare equip chance",
+   "base": 25.0,
+   "perLevel": 2.0,
+   "maxLevel": 8
+  },
+  {
+   "name": "Can of Varnish",
+   "rarity": "Uncommon",
+   "text": "Rusty Blades gives +{% more base DMG. Also comes with 1 Rusty Blade, what a deal!",
+   "levelText": "Next Lv: +{% higher dmg bonus from Rusty Blades",
+   "base": 30.0,
+   "perLevel": 2.0,
+   "maxLevel": 6
+  },
+  {
+   "name": "Spare Change",
+   "rarity": "Uncommon",
+   "text": "Every 30 seconds, if you're standing still, you'll notice some cash on the floor!",
+   "levelText": "Next Lv: +{% Cash Found",
+   "base": 50.0,
+   "perLevel": 5.0,
+   "maxLevel": 6
+  },
+  {
+   "name": "Sneaky Cap",
+   "rarity": "Uncommon",
+   "text": "For every minute you go undamaged, +{% crit chance, up to +30%.",
+   "levelText": "Next Lv: +{% crit chance per minute",
+   "base": 10.0,
+   "perLevel": 0.1,
+   "maxLevel": 5
+  },
+  {
+   "name": "Ninja Smoke",
+   "rarity": "Uncommon",
+   "text": "+{ sec of invincibility time whenever you get hit.",
+   "levelText": "Next Lv: +{ seconds",
+   "base": 2.0,
+   "perLevel": 0.1,
+   "maxLevel": 10
+  },
+  {
+   "name": "Tortoise Shell",
+   "rarity": "Uncommon",
+   "text": "Each time you get hit, +0.3% block chance, up to a max of +{%",
+   "levelText": "Next Lv: +{% max cap",
+   "base": 6.0,
+   "perLevel": 0.2,
+   "maxLevel": 5
+  },
+  {
+   "name": "Vampire Fangs",
+   "rarity": "Uncommon",
+   "text": "Whenever you kill a monster, {% chance to heal +1 HP.",
+   "levelText": "Next Lv: {% chance to heal on kill",
+   "base": 50.0,
+   "perLevel": 2.5,
+   "maxLevel": 8
+  },
+  {
+   "name": "Dead Book",
+   "rarity": "Rare",
+   "text": "+{% Dmg and Crit chance for each monster type you defeat, even before getting this.",
+   "levelText": "Next Lv: +{% Dmg and Crit chance.",
+   "base": 0.6,
+   "perLevel": 0.05,
+   "maxLevel": 5
+  },
+  {
+   "name": "Armadillo",
+   "rarity": "Rare",
+   "text": "+{ base damage for every 10 Max HP you have. Also gives 2 Helping Hearts, because he loves u!",
+   "levelText": "Next Lv: +{ Base DMG per 10 Max HP.",
+   "base": 3.0,
+   "perLevel": 0.1,
+   "maxLevel": 5
+  },
+  {
+   "name": "Spiky Spine",
+   "rarity": "Rare",
+   "text": "Whenever you get hit, deal {% damage to that monster. If you block, deal a critical hit.",
+   "levelText": "Next Lv: +{% retaliation dmg",
+   "base": 120.0,
+   "perLevel": 5.0,
+   "maxLevel": 6
+  },
+  {
+   "name": "Single Cut",
+   "rarity": "Rare",
+   "text": "Take 10 dmg, and gain +{% dmg. Also, 90% chance this item will drop on the floor again.",
+   "levelText": "Next Lv: +{% damage.",
+   "base": 6.0,
+   "perLevel": 0.2,
+   "maxLevel": 5
+  },
+  {
+   "name": "RNG Voucher",
+   "rarity": "Rare",
+   "text": "Selling any enhancer has a {% chance to drop an RNG item of 1 choice.",
+   "levelText": "Next Lv: +{% chance",
+   "base": 10.0,
+   "perLevel": 1.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Prepaid Debit Card",
+   "rarity": "Rare",
+   "text": "Auto purchases 4 of each equipment, free of charge. Also multiplies current cash by {x",
+   "levelText": "Next Lv: {x Money Multiplier",
+   "base": 1.5,
+   "perLevel": 0.1,
+   "maxLevel": 4
+  },
+  {
+   "name": "Super Soda",
+   "rarity": "Rare",
+   "text": "Basic attack hits regen {% mana. Also comes with 1 sugar rush, so you can pop pop pop!",
+   "levelText": "Next Lv: +{% mana regen.",
+   "base": 5.0,
+   "perLevel": 0.2,
+   "maxLevel": 5
+  },
+  {
+   "name": "3 of a Kind",
+   "rarity": "Rare",
+   "text": "For every RNG item you have 3 or more of, get +1 more of that item!",
+   "levelText": "Next Lv: +{% chance for +2 more",
+   "base": 5.0,
+   "perLevel": 0.6,
+   "maxLevel": 5
+  },
+  {
+   "name": "Angelite",
+   "rarity": "Epic",
+   "text": "If you die, use up this item and revive instantly without losing 2 RNG items. Also +{% drop Rate.",
+   "levelText": "Next Lv: +{% drop rate.",
+   "base": 20.0,
+   "perLevel": 1.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Genesis Sphere",
+   "rarity": "Epic",
+   "text": "Choosing a Grey rarity RNG item has a {% chance to drop a new grey RNG item, up to 60%",
+   "levelText": "Next Lv: +{% chance for genesis.",
+   "base": 18.5,
+   "perLevel": 0.3,
+   "maxLevel": 5
+  },
+  {
+   "name": "Shattered Mirror",
+   "rarity": "Epic",
+   "text": "Whenever you cast an attack ability, {% chance to cast it again shorty after for no mana cost.",
+   "levelText": "Next Lv: +{% recast chance",
+   "base": 25.0,
+   "perLevel": 1.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Transmogrifier Box",
+   "rarity": "Epic",
+   "text": "Lose all Grey RNG items that you have just 1 of, and get a new one for each one you lost.",
+   "levelText": "Next Lv: +{ more ZAP!",
+   "base": 1.0,
+   "perLevel": 1.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Coin Flip",
+   "rarity": "Epic",
+   "text": "Heads you get an Orange RNG item if you have none, tails you get 4 grey RNG items.",
+   "levelText": "Next Lv: +{ flippy wippy boo.",
+   "base": 10.0,
+   "perLevel": 5.0,
+   "maxLevel": 5
+  },
+  {
+   "name": "Horn of the Foal",
+   "rarity": "Legendary",
+   "text": "+15% Crit Chance, +{% Crit Dmg, and -60% max HP. Oh, and Non Crits deal no damage.",
+   "levelText": "Next Lv: +{% crit dmg, all else equal.",
+   "base": 600.0,
+   "perLevel": 15.0,
+   "maxLevel": 10
+  },
+  {
+   "name": "Stone of the Bulwark",
+   "rarity": "Legendary",
+   "text": "-85% attack speed and mana regen. +30% Block chance and +{% damage.",
+   "levelText": "Next Lv: +{% damage, all else equal.",
+   "base": 500.0,
+   "perLevel": 10.0,
+   "maxLevel": 10
+  },
+  {
+   "name": "Triad of Manafine",
+   "rarity": "Legendary",
+   "text": "+100% Max Mana, +120% Atk cooldown spd. +{% Mana regen every hit, but no more passive regen.",
+   "levelText": "Next Lv: +{% mana regen per hit.",
+   "base": 2.0,
+   "perLevel": 0.1,
+   "maxLevel": 10
+  }
+ ]
+}

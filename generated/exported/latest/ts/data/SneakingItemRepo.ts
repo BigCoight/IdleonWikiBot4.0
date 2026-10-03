@@ -454,7 +454,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "130",
             "baseValue": 40,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 10000
+            "scale": 10000,
+            "bonus": new GameText("{}%_Stealth_@_for_all_Ninjas")
         }),
         new SneakingItemBase(54, <SneakingGemstoneModel>{
             "internalName": "NjGem1",
@@ -463,7 +464,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "70",
             "baseValue": 15,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 5000
+            "scale": 5000,
+            "bonus": new GameText("{}%_Jade_@_Gain")
         }),
         new SneakingItemBase(55, <SneakingGemstoneModel>{
             "internalName": "NjGem2",
@@ -472,7 +474,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "285",
             "baseValue": 12,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 2500
+            "scale": 2500,
+            "bonus": new GameText("{}%_Damage_@_to_Doors")
         }),
         new SneakingItemBase(56, <SneakingGemstoneModel>{
             "internalName": "NjGem3",
@@ -481,7 +484,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "0",
             "baseValue": 5,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 200
+            "scale": 200,
+            "bonus": new GameText("+}%_Gold_@_Charm_Bonus")
         }),
         new SneakingItemBase(57, <SneakingGemstoneModel>{
             "internalName": "NjGem4",
@@ -490,7 +494,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "-35",
             "baseValue": 10,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 1000
+            "scale": 1000,
+            "bonus": new GameText("{}%_Sneak_@_EXP_Gain")
         }),
         new SneakingItemBase(58, <SneakingGemstoneModel>{
             "internalName": "NjGem5",
@@ -499,7 +504,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "230",
             "baseValue": 3,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 300
+            "scale": 300,
+            "bonus": new GameText("{}%_Bonuses_@_from_Gemstones")
         }),
         new SneakingItemBase(59, <SneakingGemstoneModel>{
             "internalName": "NjGem6",
@@ -508,7 +514,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "70",
             "baseValue": 1,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 2500
+            "scale": 2500,
+            "bonus": new GameText("$%_Cheaper_@_Upgrades")
         }),
         new SneakingItemBase(60, <SneakingGemstoneModel>{
             "internalName": "NjGem7",
@@ -517,7 +524,8 @@ export const initSneakingItemRepo = () => {
             "particleHue": "290",
             "baseValue": 1,
             "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
-            "scale": 30
+            "scale": 30,
+            "bonus": new GameText("{}_Higher_@_Charm_LVs")
         }),
         new SneakingItemBase(61, <SneakingSymbolModel>{
             "internalName": "NjSym0",

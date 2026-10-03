@@ -16,6 +16,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 48,
             "y": 82,
+            "interfaceRow": 0,
             "previousRequired": 0,
             "cost": 0
         }),
@@ -28,6 +29,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 177,
             "y": 114,
+            "interfaceRow": 1,
             "previousRequired": 0,
             "cost": 0
         }),
@@ -40,6 +42,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 56,
             "y": 162,
+            "interfaceRow": 2,
             "previousRequired": 0,
             "cost": 0
         }),
@@ -52,6 +55,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 135,
             "y": 161,
+            "interfaceRow": 3,
             "previousRequired": 0,
             "cost": 0
         }),
@@ -64,6 +68,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 289,
             "y": 155,
+            "interfaceRow": 4,
             "previousRequired": 0,
             "cost": 2
         }),
@@ -76,6 +81,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 413,
             "y": 104,
+            "interfaceRow": 5,
             "previousRequired": 4,
             "cost": 2
         }),
@@ -88,6 +94,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 386,
             "y": 185,
+            "interfaceRow": 7,
             "previousRequired": 5,
             "cost": 2
         }),
@@ -100,6 +107,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 465,
             "y": 160,
+            "interfaceRow": 6,
             "previousRequired": 5,
             "cost": 2
         }),
@@ -112,6 +120,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 749,
             "y": 302,
+            "interfaceRow": 18,
             "previousRequired": 17,
             "cost": 3
         }),
@@ -125,6 +134,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 556,
             "y": 379,
+            "interfaceRow": 23,
             "previousRequired": 22,
             "cost": 2
         }),
@@ -137,6 +147,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 642,
             "y": 276,
+            "interfaceRow": 22,
             "previousRequired": 21,
             "cost": 2
         }),
@@ -148,6 +159,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 539,
             "y": 132,
+            "interfaceRow": 9,
             "previousRequired": 5,
             "cost": 2
         }),
@@ -160,6 +172,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 873,
             "y": 376,
+            "interfaceRow": 19,
             "previousRequired": 17,
             "cost": 2
         }),
@@ -173,6 +186,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 867,
             "y": 266,
+            "interfaceRow": 17,
             "previousRequired": 16,
             "cost": 2
         }),
@@ -184,6 +198,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 655,
             "y": 190,
+            "interfaceRow": 10,
             "previousRequired": 9,
             "cost": 2
         }),
@@ -195,6 +210,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 652,
             "y": 72,
+            "interfaceRow": 12,
             "previousRequired": 11,
             "cost": 1
         }),
@@ -206,6 +222,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 746,
             "y": 104,
+            "interfaceRow": 13,
             "previousRequired": 11,
             "cost": 1
         }),
@@ -217,6 +234,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 835,
             "y": 69,
+            "interfaceRow": 14,
             "previousRequired": 11,
             "cost": 1
         }),
@@ -228,6 +246,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 877,
             "y": 143,
+            "interfaceRow": 15,
             "previousRequired": 11,
             "cost": 1
         }),
@@ -239,6 +258,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 371,
             "y": 362,
+            "interfaceRow": 28,
             "previousRequired": 26,
             "cost": 3
         }),
@@ -250,6 +270,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 375,
             "y": 243,
+            "interfaceRow": 26,
             "previousRequired": 25,
             "cost": 3
         }),
@@ -261,6 +282,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 322,
             "y": 76,
+            "interfaceRow": 8,
             "previousRequired": 7,
             "cost": 2
         }),
@@ -274,6 +296,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 498,
             "y": 288,
+            "interfaceRow": 24,
             "previousRequired": 22,
             "cost": 2
         }),
@@ -286,6 +309,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 563,
             "y": 200,
+            "interfaceRow": 25,
             "previousRequired": 24,
             "cost": 3
         }),
@@ -297,6 +321,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 146,
             "y": 374,
+            "interfaceRow": 29,
             "previousRequired": 28,
             "cost": 3
         }),
@@ -310,6 +335,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 163,
             "y": 326,
+            "interfaceRow": 32,
             "previousRequired": 30,
             "cost": 4
         }),
@@ -321,6 +347,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 261,
             "y": 276,
+            "interfaceRow": 30,
             "previousRequired": 28,
             "cost": 4
         }),
@@ -333,6 +360,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 780,
             "y": 248,
+            "interfaceRow": 20,
             "previousRequired": 19,
             "cost": 2
         }),
@@ -346,6 +374,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 223,
             "y": 200,
+            "interfaceRow": 31,
             "previousRequired": 30,
             "cost": 4
         }),
@@ -358,6 +387,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 67,
             "y": 266,
+            "interfaceRow": 33,
             "previousRequired": 32,
             "cost": 4
         }),
@@ -369,6 +399,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 441,
             "y": 342,
+            "interfaceRow": 27,
             "previousRequired": 26,
             "cost": 3
         }),
@@ -380,6 +411,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 738,
             "y": 178,
+            "interfaceRow": 11,
             "previousRequired": 10,
             "cost": 2
         }),
@@ -393,6 +425,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 818,
             "y": 206,
+            "interfaceRow": 16,
             "previousRequired": 11,
             "cost": 2
         }),
@@ -406,6 +439,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 707,
             "y": 356,
+            "interfaceRow": 21,
             "previousRequired": 19,
             "cost": 3
         }),
@@ -418,6 +452,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 445,
             "y": 384,
+            "interfaceRow": 34,
             "previousRequired": 0,
             "cost": 1
         }),
@@ -429,6 +464,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 258,
             "y": 374,
+            "interfaceRow": 35,
             "previousRequired": 34,
             "cost": 1
         }),
@@ -440,6 +476,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 129,
             "y": 307,
+            "interfaceRow": 36,
             "previousRequired": 35,
             "cost": 2
         }),
@@ -451,6 +488,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 71,
             "y": 220,
+            "interfaceRow": 37,
             "previousRequired": 36,
             "cost": 2
         }),
@@ -462,6 +500,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 50,
             "y": 93,
+            "interfaceRow": 38,
             "previousRequired": 37,
             "cost": 2
         }),
@@ -473,6 +512,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 97,
             "y": 136,
+            "interfaceRow": 39,
             "previousRequired": 37,
             "cost": 2
         }),
@@ -484,6 +524,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 121,
             "y": 89,
+            "interfaceRow": 40,
             "previousRequired": 39,
             "cost": 2
         }),
@@ -496,6 +537,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 213,
             "y": 82,
+            "interfaceRow": 41,
             "previousRequired": 39,
             "cost": 2
         }),
@@ -507,6 +549,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 582,
             "y": 58,
+            "interfaceRow": 42,
             "previousRequired": 41,
             "cost": 2
         }),
@@ -520,6 +563,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 748,
             "y": 70,
+            "interfaceRow": 43,
             "previousRequired": 42,
             "cost": 2
         }),
@@ -532,6 +576,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 868,
             "y": 94,
+            "interfaceRow": 44,
             "previousRequired": 43,
             "cost": 3
         }),
@@ -543,6 +588,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 818,
             "y": 140,
+            "interfaceRow": 45,
             "previousRequired": 43,
             "cost": 3
         }),
@@ -555,6 +601,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 879,
             "y": 190,
+            "interfaceRow": 46,
             "previousRequired": 45,
             "cost": 3
         }),
@@ -566,6 +613,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 835,
             "y": 231,
+            "interfaceRow": 47,
             "previousRequired": 45,
             "cost": 3
         }),
@@ -579,6 +627,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 834,
             "y": 367,
+            "interfaceRow": 48,
             "previousRequired": 47,
             "cost": 3
         }),
@@ -591,6 +640,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 805,
             "y": 322,
+            "interfaceRow": 49,
             "previousRequired": 47,
             "cost": 3
         }),
@@ -603,6 +653,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 709,
             "y": 343,
+            "interfaceRow": 50,
             "previousRequired": 49,
             "cost": 4
         }),
@@ -615,6 +666,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 529,
             "y": 334,
+            "interfaceRow": 51,
             "previousRequired": 50,
             "cost": 4
         }),
@@ -627,6 +679,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 287,
             "y": 286,
+            "interfaceRow": 52,
             "previousRequired": 51,
             "cost": 4
         }),
@@ -638,6 +691,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 217,
             "y": 238,
+            "interfaceRow": 53,
             "previousRequired": 52,
             "cost": 5
         }),
@@ -650,6 +704,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 159,
             "y": 177,
+            "interfaceRow": 54,
             "previousRequired": 53,
             "cost": 5
         }),
@@ -662,6 +717,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 212,
             "y": 155,
+            "interfaceRow": 55,
             "previousRequired": 53,
             "cost": 5
         }),
@@ -674,6 +730,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 347,
             "y": 105,
+            "interfaceRow": 56,
             "previousRequired": 55,
             "cost": 5
         }),
@@ -686,6 +743,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 623,
             "y": 135,
+            "interfaceRow": 57,
             "previousRequired": 56,
             "cost": 4
         }),
@@ -698,6 +756,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 721,
             "y": 214,
+            "interfaceRow": 58,
             "previousRequired": 57,
             "cost": 4
         }),
@@ -710,6 +769,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 748,
             "y": 271,
+            "interfaceRow": 59,
             "previousRequired": 58,
             "cost": 4
         }),
@@ -721,6 +781,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 685,
             "y": 297,
+            "interfaceRow": 60,
             "previousRequired": 58,
             "cost": 4
         }),
@@ -734,6 +795,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 523,
             "y": 285,
+            "interfaceRow": 61,
             "previousRequired": 60,
             "cost": 4
         }),
@@ -745,6 +807,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 349,
             "y": 208,
+            "interfaceRow": 62,
             "previousRequired": 61,
             "cost": 4
         }),
@@ -756,6 +819,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 443,
             "y": 173,
+            "interfaceRow": 63,
             "previousRequired": 62,
             "cost": 4
         }),
@@ -767,6 +831,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 459,
             "y": 392,
+            "interfaceRow": 64,
             "previousRequired": 0,
             "cost": 1
         }),
@@ -779,6 +844,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 347,
             "y": 338,
+            "interfaceRow": 65,
             "previousRequired": 64,
             "cost": 2
         }),
@@ -790,6 +856,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 308,
             "y": 364,
+            "interfaceRow": 66,
             "previousRequired": 65,
             "cost": 2
         }),
@@ -801,6 +868,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 183,
             "y": 353,
+            "interfaceRow": 67,
             "previousRequired": 66,
             "cost": 2
         }),
@@ -812,6 +880,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 127,
             "y": 292,
+            "interfaceRow": 68,
             "previousRequired": 67,
             "cost": 3
         }),
@@ -824,6 +893,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 145,
             "y": 233,
+            "interfaceRow": 69,
             "previousRequired": 68,
             "cost": 3
         }),
@@ -835,6 +905,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 26,
             "y": 180,
+            "interfaceRow": 70,
             "previousRequired": 69,
             "cost": 4
         }),
@@ -846,6 +917,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 109,
             "y": 107,
+            "interfaceRow": 71,
             "previousRequired": 70,
             "cost": 5
         }),
@@ -857,6 +929,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 190,
             "y": 194,
+            "interfaceRow": 72,
             "previousRequired": 69,
             "cost": 4
         }),
@@ -869,6 +942,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 250,
             "y": 322,
+            "interfaceRow": 73,
             "previousRequired": 65,
             "cost": 3
         }),
@@ -880,6 +954,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 293,
             "y": 269,
+            "interfaceRow": 74,
             "previousRequired": 73,
             "cost": 3
         }),
@@ -892,6 +967,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 385,
             "y": 233,
+            "interfaceRow": 75,
             "previousRequired": 74,
             "cost": 3
         }),
@@ -903,6 +979,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 283,
             "y": 207,
+            "interfaceRow": 76,
             "previousRequired": 75,
             "cost": 4
         }),
@@ -914,6 +991,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 227,
             "y": 137,
+            "interfaceRow": 77,
             "previousRequired": 76,
             "cost": 4
         }),
@@ -925,6 +1003,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 305,
             "y": 87,
+            "interfaceRow": 78,
             "previousRequired": 77,
             "cost": 5
         }),
@@ -938,6 +1017,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 474,
             "y": 188,
+            "interfaceRow": 79,
             "previousRequired": 75,
             "cost": 11
         }),
@@ -950,6 +1030,7 @@ export const initStarSignRepo = () => {
             ],
             "x": 679,
             "y": 344,
+            "interfaceRow": 80,
             "previousRequired": 64,
             "cost": 999
         }),
@@ -959,6 +1040,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 859,
             "y": 386,
+            "interfaceRow": 81,
             "previousRequired": 80,
             "cost": 999
         }),
@@ -968,6 +1050,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 891,
             "y": 290,
+            "interfaceRow": 82,
             "previousRequired": 81,
             "cost": 999
         }),
@@ -977,6 +1060,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 813,
             "y": 321,
+            "interfaceRow": 83,
             "previousRequired": 84,
             "cost": 999
         }),
@@ -986,6 +1070,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 749,
             "y": 276,
+            "interfaceRow": 84,
             "previousRequired": 80,
             "cost": 999
         }),
@@ -995,6 +1080,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 855,
             "y": 234,
+            "interfaceRow": 85,
             "previousRequired": 84,
             "cost": 999
         }),
@@ -1004,6 +1090,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 898,
             "y": 133,
+            "interfaceRow": 86,
             "previousRequired": 85,
             "cost": 999
         }),
@@ -1013,6 +1100,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 879,
             "y": 77,
+            "interfaceRow": 87,
             "previousRequired": 86,
             "cost": 999
         }),
@@ -1022,6 +1110,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 813,
             "y": 108,
+            "interfaceRow": 88,
             "previousRequired": 85,
             "cost": 999
         }),
@@ -1031,6 +1120,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 751,
             "y": 79,
+            "interfaceRow": 89,
             "previousRequired": 88,
             "cost": 999
         }),
@@ -1040,6 +1130,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 709,
             "y": 160,
+            "interfaceRow": 90,
             "previousRequired": 88,
             "cost": 999
         }),
@@ -1049,6 +1140,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 657,
             "y": 104,
+            "interfaceRow": 91,
             "previousRequired": 90,
             "cost": 999
         }),
@@ -1058,6 +1150,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 701,
             "y": 235,
+            "interfaceRow": 92,
             "previousRequired": 90,
             "cost": 999
         }),
@@ -1067,6 +1160,7 @@ export const initStarSignRepo = () => {
             "bonuses": [],
             "x": 618,
             "y": 247,
+            "interfaceRow": 93,
             "previousRequired": 92,
             "cost": 999
         })    

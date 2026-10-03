@@ -22,7 +22,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 100,
                     "particleHue": 320,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": undefined,
+                    "leastPages": 100,
+                    "readChances": [
+                        1,
+                        0.625,
+                        0.546875
+                    ]
                 },
                 {
                     "name": new GameText("+{%_Total|Spelunking_Efficiency"),
@@ -34,7 +41,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 2000,
                     "particleHue": 320,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.375,
+                    "leastPages": 2000,
+                    "readChances": [
+                        0,
+                        0.375,
+                        0.328125
+                    ]
                 },
                 {
                     "name": new GameText("+{%_Faster|Spelunking_Speed"),
@@ -46,8 +60,20 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 25000,
                     "particleHue": 320,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.125,
+                    "leastPages": 25000,
+                    "readChances": [
+                        0,
+                        0,
+                        0.125
+                    ]
                 }
+            ],
+            "thresholds": [
+                100,
+                2000,
+                25000
             ]
         }),
         new SpelunkingChapterBase(1, <SpelunkingChapterModel>{
@@ -64,7 +90,15 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 100,
                     "particleHue": 320,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": undefined,
+                    "leastPages": 100,
+                    "readChances": [
+                        1,
+                        0.5,
+                        0.3125,
+                        0.2734375
+                    ]
                 },
                 {
                     "name": new GameText("+{%_Spelunking|EXP_gain"),
@@ -76,7 +110,15 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 2500,
                     "particleHue": 80,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.5,
+                    "leastPages": 2500,
+                    "readChances": [
+                        0,
+                        0.5,
+                        0.3125,
+                        0.2734375
+                    ]
                 },
                 {
                     "name": new GameText("}x_Total|Spelunking_POW"),
@@ -88,7 +130,15 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 10000,
                     "particleHue": 80,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.375,
+                    "leastPages": 10000,
+                    "readChances": [
+                        0,
+                        0,
+                        0.375,
+                        0.328125
+                    ]
                 },
                 {
                     "name": new GameText("}x_Total|Amber_Found"),
@@ -100,8 +150,22 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 200000,
                     "particleHue": 80,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.125,
+                    "leastPages": 200000,
+                    "readChances": [
+                        0,
+                        0,
+                        0,
+                        0.125
+                    ]
                 }
+            ],
+            "thresholds": [
+                100,
+                2500,
+                10000,
+                200000
             ]
         }),
         new SpelunkingChapterBase(2, <SpelunkingChapterModel>{
@@ -118,7 +182,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 100,
                     "particleHue": 150,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": undefined,
+                    "leastPages": 100,
+                    "readChances": [
+                        1,
+                        0.625,
+                        0.546875
+                    ]
                 },
                 {
                     "name": new GameText("+{%_Faster|Stamina_Regeneration"),
@@ -130,7 +201,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 10000,
                     "particleHue": 150,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.375,
+                    "leastPages": 10000,
+                    "readChances": [
+                        0,
+                        0.375,
+                        0.328125
+                    ]
                 },
                 {
                     "name": new GameText("{%_extra|Overstim_Fill_Rate"),
@@ -142,8 +220,20 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 200000,
                     "particleHue": 150,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.125,
+                    "leastPages": 200000,
+                    "readChances": [
+                        0,
+                        0,
+                        0.125
+                    ]
                 }
+            ],
+            "thresholds": [
+                100,
+                10000,
+                200000
             ]
         }),
         new SpelunkingChapterBase(3, <SpelunkingChapterModel>{
@@ -160,7 +250,15 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 100,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": undefined,
+                    "leastPages": 100,
+                    "readChances": [
+                        1,
+                        0.5,
+                        0.3125,
+                        0.2734375
+                    ]
                 },
                 {
                     "name": new GameText("+{%_Spelunking|EXP_gain"),
@@ -172,7 +270,15 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 4000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.5,
+                    "leastPages": 4000,
+                    "readChances": [
+                        0,
+                        0.5,
+                        0.3125,
+                        0.2734375
+                    ]
                 },
                 {
                     "name": new GameText("+{%_chance_to|not_use_up_Elixir"),
@@ -184,7 +290,15 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 100000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.375,
+                    "leastPages": 100000,
+                    "readChances": [
+                        0,
+                        0,
+                        0.375,
+                        0.328125
+                    ]
                 },
                 {
                     "name": new GameText("{%_extra_Chapter|LVs_from_Pages"),
@@ -196,8 +310,22 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 2500000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.125,
+                    "leastPages": 2500000,
+                    "readChances": [
+                        0,
+                        0,
+                        0,
+                        0.125
+                    ]
                 }
+            ],
+            "thresholds": [
+                100,
+                4000,
+                100000,
+                2500000
             ]
         }),
         new SpelunkingChapterBase(4, <SpelunkingChapterModel>{
@@ -214,7 +342,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 100,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": undefined,
+                    "leastPages": 100,
+                    "readChances": [
+                        1,
+                        0.625,
+                        0.546875
+                    ]
                 },
                 {
                     "name": new GameText("}x_Total|Amber_Found"),
@@ -226,7 +361,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 80000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.375,
+                    "leastPages": 80000,
+                    "readChances": [
+                        0,
+                        0.375,
+                        0.328125
+                    ]
                 },
                 {
                     "name": new GameText("}x_Total|Spelunking_POW"),
@@ -238,8 +380,20 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 5000000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.125,
+                    "leastPages": 5000000,
+                    "readChances": [
+                        0,
+                        0,
+                        0.125
+                    ]
                 }
+            ],
+            "thresholds": [
+                100,
+                80000,
+                5000000
             ]
         }),
         new SpelunkingChapterBase(5, <SpelunkingChapterModel>{
@@ -256,7 +410,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 5000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": undefined,
+                    "leastPages": 100,
+                    "readChances": [
+                        1,
+                        0.625,
+                        0.546875
+                    ]
                 },
                 {
                     "name": new GameText("}x_Total|Amber_Found"),
@@ -268,7 +429,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 80000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.375,
+                    "leastPages": 80000,
+                    "readChances": [
+                        0,
+                        0.375,
+                        0.328125
+                    ]
                 },
                 {
                     "name": new GameText("+{%_Faster|Stamina_Regeneration"),
@@ -280,8 +448,20 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 1000000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.125,
+                    "leastPages": 1000000,
+                    "readChances": [
+                        0,
+                        0,
+                        0.125
+                    ]
                 }
+            ],
+            "thresholds": [
+                100,
+                80000,
+                1000000
             ]
         }),
         new SpelunkingChapterBase(6, <SpelunkingChapterModel>{
@@ -298,7 +478,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 100,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": undefined,
+                    "leastPages": 100,
+                    "readChances": [
+                        1,
+                        0.625,
+                        0.546875
+                    ]
                 },
                 {
                     "name": new GameText("}x_Filler"),
@@ -310,7 +497,14 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 80000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.375,
+                    "leastPages": 80000,
+                    "readChances": [
+                        0,
+                        0.375,
+                        0.328125
+                    ]
                 },
                 {
                     "name": new GameText("}x_Filler"),
@@ -322,8 +516,20 @@ export const initSpelunkingChapterRepo = () => {
                     "artifactBoosted": 1,
                     "requiredPages": 5000000,
                     "particleHue": 0,
-                    "unreadColumn7": 0
+                    "unreadColumn7": 0,
+                    "tryChance": 0.125,
+                    "leastPages": 5000000,
+                    "readChances": [
+                        0,
+                        0,
+                        0.125
+                    ]
                 }
+            ],
+            "thresholds": [
+                100,
+                80000,
+                5000000
             ]
         })    
 ]

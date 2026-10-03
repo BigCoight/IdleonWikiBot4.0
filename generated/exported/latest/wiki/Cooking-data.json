@@ -1,0 +1,2930 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "meals": [
+  {
+   "name": "Turkey of Thank",
+   "text": "+{% Total Damage",
+   "perLevel": 2.0,
+   "flavour": "Do I smell gratitude? Oh, no, that's colonialization..."
+  },
+  {
+   "name": "Egg",
+   "text": "+{% Meal Cooking Speed",
+   "perLevel": 5.0,
+   "flavour": "It's just an egg."
+  },
+  {
+   "name": "Salad",
+   "text": "+{% Cash from Monsters",
+   "perLevel": 3.0,
+   "flavour": "Yea uhm, could I get a burger, but hold the meat and buns?"
+  },
+  {
+   "name": "Pie",
+   "text": "+{% Recipe Cooking Spd",
+   "perLevel": 5.0,
+   "flavour": "Cartoon characters with a fear of levitation HATE the smell of this!"
+  },
+  {
+   "name": "Frenk Fries",
+   "text": "+{% New Mob Breed Odds",
+   "perLevel": 5.0,
+   "flavour": "You're breeding Mobs in outer space, don't be shocked that there's no France!"
+  },
+  {
+   "name": "Spaghetti",
+   "text": "+{% Breeding EXP",
+   "perLevel": 4.0,
+   "flavour": "Your mom made this. It's her spaghetti."
+  },
+  {
+   "name": "Corn",
+   "text": "+{% Skill Efficiency",
+   "perLevel": 2.0,
+   "flavour": "To think the government is subsidizing this... its bonus is terrible!!!"
+  },
+  {
+   "name": "Garlic Bread",
+   "text": "+{% VIP Library PTS",
+   "perLevel": 4.0,
+   "flavour": "The letter H ain't lookin' so good after eating a few of these..."
+  },
+  {
+   "name": "Garlicles Bread",
+   "text": "+{% Lab EXP",
+   "perLevel": 2.0,
+   "flavour": "Many revolutions in the world originate from an increase in the price of bread"
+  },
+  {
+   "name": "Pizza",
+   "text": "+{% New Mob Breed Odds",
+   "perLevel": 9.0,
+   "flavour": "Mama mia mahhh piiiiiiiizzza!!! Wait I already did that joke, replace this one"
+  },
+  {
+   "name": "Apple",
+   "text": "+{ Base DEF",
+   "perLevel": 5.0,
+   "flavour": "Aw jeez Richard, I sure am hungry for apples!"
+  },
+  {
+   "name": "Pancakes",
+   "text": "+{Px Line Width in Lab",
+   "perLevel": 2.0,
+   "flavour": "Ohhh, they're called 'pan'cakes because they're like cakes made in a pan haha"
+  },
+  {
+   "name": "Corndog",
+   "text": "+{% Meal Cooking Speed",
+   "perLevel": 12.0,
+   "flavour": "Ohhh, they're called 'corn'dogs because... wait, why are they called corndogs?"
+  },
+  {
+   "name": "Cabbage",
+   "text": "+{% Cooking Spd per Ten",
+   "perLevel": 5.0,
+   "flavour": "Ten means every 10 total kitchen upgrade LVs! That's one IMPORTANT vegetable!"
+  },
+  {
+   "name": "Potato P Pastry",
+   "text": "+{% Lower Egg Creation Time",
+   "perLevel": 1.0,
+   "flavour": "Yuhhhh it's that Triple P threat! Look out for them P's bro!"
+  },
+  {
+   "name": "Dango",
+   "text": "+{% Lower Kitchen Costs",
+   "perLevel": 2.0,
+   "flavour": "Look, I'm not sure what these are either, just go with it."
+  },
+  {
+   "name": "Sourish Fish",
+   "text": "+{% VIP Library PTS",
+   "perLevel": 4.0,
+   "flavour": "Shhh stop saying they're sweet, you're gonna get me in trouble!"
+  },
+  {
+   "name": "Octoplop",
+   "text": "+{% Total Damage",
+   "perLevel": 2.0,
+   "flavour": "They really did just plop an octopus on a plate and call it a day."
+  },
+  {
+   "name": "Croissant",
+   "text": "+{% Mob Fighting Damage",
+   "perLevel": 1.0,
+   "flavour": "Carl loves these!"
+  },
+  {
+   "name": "Canopy",
+   "text": "+{% Recipe Cooking Spd",
+   "perLevel": 10.0,
+   "flavour": "...oh, you said 'Can of Pea's. You know, that does make a lot more sense."
+  },
+  {
+   "name": "Cannoli",
+   "text": "+{% PTS in Tower Defence",
+   "perLevel": 1.0,
+   "flavour": "Ain't got no joke for this one, it's existence is enough of a joke."
+  },
+  {
+   "name": "Cheese",
+   "text": "+{% Cooking EXP",
+   "perLevel": 5.0,
+   "flavour": "Sourced organically, straight from the moon!"
+  },
+  {
+   "name": "Sawdust",
+   "text": "+{% Lab EXP",
+   "perLevel": 5.0,
+   "flavour": "'Id rather starve than eat that' - Angie, 2021"
+  },
+  {
+   "name": "Eggplant",
+   "text": "+{% Mob Breedability Rate",
+   "perLevel": 5.0,
+   "flavour": "Idk what you Zoomers are up to with those eggplant emojis, but I don't like it..."
+  },
+  {
+   "name": "Cheesy Bread",
+   "text": "+{% Total Accuracy",
+   "perLevel": 1.0,
+   "flavour": "Another bread meal? Wow so unoriginal, I'm glad I already left a 1 star rating."
+  },
+  {
+   "name": "Wild Boar",
+   "text": "+{Px Line Width in Lab",
+   "perLevel": 2.0,
+   "flavour": "It's not really wild anymore is it, it looks kinda dead and roasted."
+  },
+  {
+   "name": "Donut",
+   "text": "+{% New Mob Breed Odds",
+   "perLevel": 15.0,
+   "flavour": "Mmmmm... doooooooonut..."
+  },
+  {
+   "name": "Riceball",
+   "text": "+{% Skill Efficiency",
+   "perLevel": 3.0,
+   "flavour": "Dude it's just a ball of rice, like what do you want me to say about it?"
+  },
+  {
+   "name": "Cauliflower",
+   "text": "+{% Basic Atk Speed",
+   "perLevel": 1.0,
+   "flavour": "The white part is called Curd! Hmm, time to recategorize this as an educational game!"
+  },
+  {
+   "name": "Durian Fruit",
+   "text": "+{% Lower Kitchen costs",
+   "perLevel": 6.0,
+   "flavour": "This must have been in the room when Kurt said it smelled like 'teen spirit'..."
+  },
+  {
+   "name": "Orange",
+   "text": "+{% VIP Library PTS",
+   "perLevel": 3.0,
+   "flavour": "The true arch-nemesis of rappers and poets alike."
+  },
+  {
+   "name": "Bunt Cake",
+   "text": "+{% Cash from Monsters",
+   "perLevel": 7.0,
+   "flavour": "Bunt cake more like Punt cake because I'm kicking this trash straight to the garbage."
+  },
+  {
+   "name": "Chocala Truffle",
+   "text": "+{% New Mob Breed Odds",
+   "perLevel": 25.0,
+   "flavour": "I mean it's got a bite taken out of it, pretty gross."
+  },
+  {
+   "name": "Leek",
+   "text": "+{% skilling prowess",
+   "perLevel": 2.0,
+   "flavour": "Prowess lowers the efficiency needed when efficiency bar is orange in AFK info"
+  },
+  {
+   "name": "Fortune Cookie",
+   "text": "+{% Library Checkout Spd",
+   "perLevel": 4.0,
+   "flavour": "It reads: 'Salvation lies not within enjoying video games, but from gitting gud at them'"
+  },
+  {
+   "name": "Pretzel",
+   "text": "+{% Lab EXP",
+   "perLevel": 7.0,
+   "flavour": "I love pretzels, people really be sleepin' on the versatility they bring to the table!"
+  },
+  {
+   "name": "Sea Urchin",
+   "text": "+{% Critters from traps",
+   "perLevel": 1.0,
+   "flavour": "At least one person reading this has eating one of these. Oh, it's you? Good for you."
+  },
+  {
+   "name": "Mashed Potato",
+   "text": "+{% Cooking EXP",
+   "perLevel": 6.0,
+   "flavour": "This nutritious meal reminds me of the potato monster from that IdleOn video game!"
+  },
+  {
+   "name": "Mutton",
+   "text": "+{% Crit Chance",
+   "perLevel": 1.0,
+   "flavour": "Yeap I tell you hwat Bobby, this is a real man's meal right here!"
+  },
+  {
+   "name": "Wedding Cake",
+   "text": "+{% Mob Fighting Damage",
+   "perLevel": 2.0,
+   "flavour": "Imagine getting married lol so cringe haha am I right??!?! High-five, fellow kids!"
+  },
+  {
+   "name": "Eel",
+   "text": "+{% Line Width in Lab",
+   "perLevel": 1.0,
+   "flavour": "The younger sibling of the Loch Ness Monster. He's real, but no one really cares."
+  },
+  {
+   "name": "Whipped Cocoa",
+   "text": "+{% Skill Efficiency",
+   "perLevel": 4.0,
+   "flavour": "Why is this being served on a plate? Was the cup not good enough for you??"
+  },
+  {
+   "name": "Onion",
+   "text": "+{% Total Damage",
+   "perLevel": 3.0,
+   "flavour": "No, I'm not crying, this onion is just stimulating the lachrymal glands in my eyes."
+  },
+  {
+   "name": "Soda",
+   "text": "+{% Meal Cooking Speed",
+   "perLevel": 20.0,
+   "flavour": "Yea those red marks are grill marks, our chef doesn't know what he's doing."
+  },
+  {
+   "name": "Sushi Roll",
+   "text": "+{% VIP Library PTS",
+   "perLevel": 7.0,
+   "flavour": "For something called a 'sushi roll', it isn't moving around very much."
+  },
+  {
+   "name": "Buncha Banana",
+   "text": "+{ Max LVs for TPPST",
+   "perLevel": 4.0,
+   "flavour": "TPPST stands for TP Pete Star Talent, the one that boosts stamps!"
+  },
+  {
+   "name": "Pumpkin",
+   "text": "+{% Liquid Cap",
+   "perLevel": 2.0,
+   "flavour": "Specifically for Liquid Types 1 and 2 in the Alchemy skill!"
+  },
+  {
+   "name": "Cotton Candy",
+   "text": "+{% Divinity EXP",
+   "perLevel": 2.0,
+   "flavour": "The most exquisite of fairground cuisine!"
+  },
+  {
+   "name": "Massive Fig",
+   "text": "+{% Total Damage",
+   "perLevel": 3.0,
+   "flavour": "This thing has gotta weigh at least 30!"
+  },
+  {
+   "name": "Chef Geustloaf",
+   "text": "+{% Bits Gain in Gaming",
+   "perLevel": 4.0,
+   "flavour": "How DARE you question the honorable Chef Geustloaf's cooking abilities!"
+  },
+  {
+   "name": "Kiwi Fruit",
+   "text": "+{% Liquid Cap",
+   "perLevel": 2.0,
+   "flavour": "Specifically for Liquid Types 3 and 4 in the Alchemy skill!"
+  },
+  {
+   "name": "Popped Corn",
+   "text": "+{% Sailing Speed",
+   "perLevel": 2.0,
+   "flavour": "Effectively no different than a normal bowl of popcorn, but it's still impressive!"
+  },
+  {
+   "name": "Double Cherry",
+   "text": "+{% Meal Cooking Spd",
+   "perLevel": 30.0,
+   "flavour": "So like... why did the yellow circle want these again? This bonus is pretty bad."
+  },
+  {
+   "name": "Ratatouey",
+   "text": "+{% Lower Kitchen costs",
+   "perLevel": 8.0,
+   "flavour": "Hey cmon man how should I know how to spell Ratatouille, there's no France remember?"
+  },
+  {
+   "name": "Giant Tomato",
+   "text": "+{% Gaming EXP",
+   "perLevel": 5.0,
+   "flavour": "It's big, it's large, it's round, it's red, and it'll fill you up thats for sure!"
+  },
+  {
+   "name": "Wrath Grapes",
+   "text": "+{% Divinity EXP",
+   "perLevel": 4.0,
+   "flavour": "I'd be angry too if I were a grape."
+  },
+  {
+   "name": "Sausy Sausage",
+   "text": "+{% Bits Gain in Gaming",
+   "perLevel": 6.0,
+   "flavour": "Plump innit! Would go great with some momey milk!"
+  },
+  {
+   "name": "Seasoned Marrow",
+   "text": "+{% Farming EXP",
+   "perLevel": 3.0,
+   "flavour": "You ate all the edible stuff around the bone? Why not try the stuff inside the bone!"
+  },
+  {
+   "name": "Sticky Bun",
+   "text": "+{% Essence Gain",
+   "perLevel": 5.0,
+   "flavour": "You know, Summoning Essence, the currency for the Summoning Skill in World 6 bro!"
+  },
+  {
+   "name": "Frazzleberry",
+   "text": "+{% Sneaking EXP",
+   "perLevel": 2.0,
+   "flavour": "Big. Blue. Beautiful. Boing. Boat. Broom. Balls. Backgammon. Bort."
+  },
+  {
+   "name": "MrLoin Steak",
+   "text": "+{% Jade Gain",
+   "perLevel": 6.0,
+   "flavour": "Jade is the currency for the Sneaking Skill in World 6 my man!"
+  },
+  {
+   "name": "Large Pohayoh",
+   "text": "+{% Summoning EXP",
+   "perLevel": 2.0,
+   "flavour": "Aye lad if thah ain't tha larjes' fookin' poh'ay'oh eyev evah seen wih me own eyes!"
+  },
+  {
+   "name": "Bill Jack Pep",
+   "text": "+{% Crop Evo Chance",
+   "perLevel": 5.0,
+   "flavour": "For farming! Crop Evo chance is for the Farming skill in World 6, not gaming!"
+  },
+  {
+   "name": "Burned Mello",
+   "text": "+{% Meal Cooking Spd",
+   "perLevel": 40.0,
+   "flavour": "IMPORTANT, this bonus DOUBLES at Farming Lv 50. Triples at Farming Lv 100, and so on!"
+  },
+  {
+   "name": "Yumi Peachring",
+   "text": "+{% Gold Food bonus",
+   "perLevel": 2.0,
+   "flavour": "This boosts ALL Golden food, insane!"
+  },
+  {
+   "name": "Plumpcakes",
+   "text": "+{% Total Damage",
+   "perLevel": 6.0,
+   "flavour": "Ohhh, they're called 'plump'cakes because they're dummy thicc can I get an amen!"
+  },
+  {
+   "name": "Nyanborgir",
+   "text": "+{% Crop Evo Chance",
+   "perLevel": 9.0,
+   "flavour": "It's the greatest meal ever! Bonus DOUBLES at Summoning Lv 50, Triples at 100, etc"
+  },
+  {
+   "name": "Tempura Shrimp",
+   "text": "+{% Spelunking EXP",
+   "perLevel": 0.07,
+   "flavour": "Ah yes, the Chicken Wings of the sea... Shrimply delicious."
+  },
+  {
+   "name": "Woahtermelon",
+   "text": "+{% lower Spelunk costs",
+   "perLevel": 0.03,
+   "flavour": "IMPORTANT, this bonus DOUBLES once your first character reaches Lv 50 Spelunking!"
+  },
+  {
+   "name": "Cookies",
+   "text": "+{% Spelunking POW",
+   "perLevel": 0.3,
+   "flavour": "They're pipin' hot, fresh outta the oven... wait, what oven?"
+  },
+  {
+   "name": "Singing Seed",
+   "text": "+{% Amber from Spelunking",
+   "perLevel": 0.2,
+   "flavour": "You're asking me will my love grow? Pistachioooooh ohhh, Pishaaaaaaachio!!!"
+  },
+  {
+   "name": "Tasty Treat",
+   "text": "+{% Polymer Refinery Spd",
+   "perLevel": 0.01,
+   "flavour": "Hey look! It's... wait, where's this from? I know I recognize it from somewhere..."
+  },
+  {
+   "name": "Giga Chip",
+   "text": "+{% Research EXP",
+   "perLevel": 0.01,
+   "flavour": "People always say 'That's Not Yo chip' for some reason... This is YES yo chip!"
+  },
+  {
+   "name": "Divorce Cake",
+   "text": "+{% Mine Currency gain",
+   "perLevel": 0.02,
+   "flavour": "Mine Currency is used in Mr. Minehead's Depth Charge shop in World 7!"
+  }
+ ],
+ "spices": [
+  {
+   "index": 0,
+   "territory": 0,
+   "fight": "The Grass Gang"
+  },
+  {
+   "index": 1,
+   "territory": 1,
+   "fight": "The Carrot Crew"
+  },
+  {
+   "index": 2,
+   "territory": 2,
+   "fight": "Big Boy Plank and the Gs"
+  },
+  {
+   "index": 3,
+   "territory": 3,
+   "fight": "Branchial Heirarchy"
+  },
+  {
+   "index": 4,
+   "territory": 4,
+   "fight": "Dr. Def, phD MD"
+  },
+  {
+   "index": 5,
+   "territory": 5,
+   "fight": "Confetti Cake Brigade"
+  },
+  {
+   "index": 6,
+   "territory": 6,
+   "fight": "The Giant Grumblo"
+  },
+  {
+   "index": 7,
+   "territory": 7,
+   "fight": "The Beach Boys"
+  },
+  {
+   "index": 8,
+   "territory": 8,
+   "fight": "The Sands of Time"
+  },
+  {
+   "index": 9,
+   "territory": 9,
+   "fight": "The Dungeoneering Duo"
+  },
+  {
+   "index": 10,
+   "territory": 10,
+   "fight": "The Stray Flock"
+  },
+  {
+   "index": 11,
+   "territory": 11,
+   "fight": "The Permafrost Brothers"
+  },
+  {
+   "index": 12,
+   "territory": 12,
+   "fight": "The Coolest Beats"
+  },
+  {
+   "index": 13,
+   "territory": 13,
+   "fight": "The Cursed Shepherd Boy"
+  },
+  {
+   "index": 14,
+   "territory": 15,
+   "fight": "The Blue Jeans Group"
+  },
+  {
+   "index": 15,
+   "territory": 16,
+   "fight": "The Big Fissure Wurm"
+  },
+  {
+   "index": 16,
+   "territory": 17,
+   "fight": "Calamity Clammies"
+  },
+  {
+   "index": 17,
+   "territory": 18,
+   "fight": "The Suggma Ballers"
+  },
+  {
+   "index": 18,
+   "territory": 19,
+   "fight": "The Juicer Gang"
+  },
+  {
+   "index": 19,
+   "territory": 20,
+   "fight": "The Ultrawurm et All"
+  },
+  {
+   "index": 20,
+   "territory": 21,
+   "fight": "The Dihydrogen Monoxiders"
+  },
+  {
+   "index": 21,
+   "territory": 22,
+   "fight": "Mama Mia and the Babbies"
+  },
+  {
+   "index": 22,
+   "territory": 23,
+   "fight": "Mr Johnson's Pottery Class"
+  },
+  {
+   "index": 23,
+   "territory": 24,
+   "fight": "Green Eggs and BLAM"
+  },
+  {
+   "index": 24,
+   "territory": 25,
+   "fight": "The Doodling School"
+  },
+  {
+   "index": 25,
+   "territory": 26,
+   "fight": "The Koi Gee Biv Crew"
+  }
+ ],
+ "recipes": [
+  {
+   "meal": 0,
+   "luck": {
+    "spices": [
+     0
+    ],
+    "fire": 20.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     0
+    ],
+    "fire": 20.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     0
+    ],
+    "fire": 20.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 1,
+   "luck": {
+    "spices": [
+     1
+    ],
+    "fire": 80.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     1
+    ],
+    "fire": 80.0,
+    "chance": 0.8
+   },
+   "earliest": {
+    "spices": [
+     1
+    ],
+    "fire": 80.0,
+    "chance": 0.8
+   }
+  },
+  {
+   "meal": 2,
+   "luck": {
+    "spices": [
+     2
+    ],
+    "fire": 180.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     0,
+     1
+    ],
+    "fire": 80.0,
+    "chance": 0.095
+   },
+   "earliest": {
+    "spices": [
+     0,
+     1
+    ],
+    "fire": 80.0,
+    "chance": 0.095
+   }
+  },
+  {
+   "meal": 3,
+   "luck": {
+    "spices": [
+     1,
+     18
+    ],
+    "fire": 104000000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     1
+    ],
+    "fire": 80.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     1
+    ],
+    "fire": 80.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 4,
+   "luck": {
+    "spices": [
+     4
+    ],
+    "fire": 1000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     1,
+     2
+    ],
+    "fire": 180.0,
+    "chance": 0.18000000000000002
+   },
+   "earliest": {
+    "spices": [
+     1,
+     2
+    ],
+    "fire": 180.0,
+    "chance": 0.18000000000000002
+   }
+  },
+  {
+   "meal": 5,
+   "luck": {
+    "spices": [
+     2,
+     17
+    ],
+    "fire": 28000000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     2
+    ],
+    "fire": 180.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     2
+    ],
+    "fire": 180.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 6,
+   "luck": {
+    "spices": [
+     6
+    ],
+    "fire": 6000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     2,
+     3
+    ],
+    "fire": 500.0,
+    "chance": 0.18000000000000002
+   },
+   "earliest": {
+    "spices": [
+     2,
+     3
+    ],
+    "fire": 500.0,
+    "chance": 0.18000000000000002
+   }
+  },
+  {
+   "meal": 7,
+   "luck": {
+    "spices": [
+     7
+    ],
+    "fire": 25000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     1,
+     2,
+     3
+    ],
+    "fire": 500.0,
+    "chance": 0.049
+   },
+   "earliest": {
+    "spices": [
+     1,
+     2,
+     3
+    ],
+    "fire": 500.0,
+    "chance": 0.049
+   }
+  },
+  {
+   "meal": 8,
+   "luck": {
+    "spices": [
+     3
+    ],
+    "fire": 500.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     3
+    ],
+    "fire": 500.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     3
+    ],
+    "fire": 500.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 9,
+   "luck": {
+    "spices": [
+     9
+    ],
+    "fire": 150000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     2,
+     3,
+     4
+    ],
+    "fire": 1000.0,
+    "chance": 0.095
+   },
+   "earliest": {
+    "spices": [
+     2,
+     3,
+     4
+    ],
+    "fire": 1000.0,
+    "chance": 0.095
+   }
+  },
+  {
+   "meal": 10,
+   "luck": {
+    "spices": [
+     4,
+     15
+    ],
+    "fire": 2500000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     4
+    ],
+    "fire": 1000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     4
+    ],
+    "fire": 1000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 11,
+   "luck": {
+    "spices": [
+     11
+    ],
+    "fire": 6000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "fire": 1400.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "fire": 1400.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 12,
+   "luck": {
+    "spices": [
+     12
+    ],
+    "fire": 16000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     2,
+     4,
+     5
+    ],
+    "fire": 2800.0,
+    "chance": 0.049
+   },
+   "earliest": {
+    "spices": [
+     2,
+     4,
+     5
+    ],
+    "fire": 2800.0,
+    "chance": 0.049
+   }
+  },
+  {
+   "meal": 13,
+   "luck": {
+    "spices": [
+     5
+    ],
+    "fire": 2800.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     5
+    ],
+    "fire": 2800.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     5
+    ],
+    "fire": 2800.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 14,
+   "luck": {
+    "spices": [
+     14
+    ],
+    "fire": 600000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "fire": 4000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "fire": 4000.0,
+    "chance": 0.02
+   }
+  },
+  {
+   "meal": 15,
+   "luck": {
+    "spices": [
+     6,
+     13
+    ],
+    "fire": 80000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     6
+    ],
+    "fire": 6000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     6
+    ],
+    "fire": 6000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 16,
+   "luck": {
+    "spices": [
+     16
+    ],
+    "fire": 14000000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     4,
+     5,
+     6
+    ],
+    "fire": 8000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     4,
+     5,
+     6
+    ],
+    "fire": 8000.0,
+    "chance": 0.02
+   }
+  },
+  {
+   "meal": 17,
+   "luck": {
+    "spices": [
+     17
+    ],
+    "fire": 28000000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     1,
+     4,
+     5,
+     6
+    ],
+    "fire": 10000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "fire": 16000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 18,
+   "luck": {
+    "spices": [
+     18
+    ],
+    "fire": 104000000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "fire": 16000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "fire": 16000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 19,
+   "luck": {
+    "spices": [
+     7,
+     12
+    ],
+    "fire": 16000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     7
+    ],
+    "fire": 25000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     7
+    ],
+    "fire": 25000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 20,
+   "luck": {
+    "spices": [
+     8
+    ],
+    "fire": 40000.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     8
+    ],
+    "fire": 40000.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     8
+    ],
+    "fire": 40000.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 21,
+   "luck": {
+    "spices": [
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     5,
+     7,
+     8
+    ],
+    "fire": 70000.0,
+    "chance": 0.05
+   },
+   "earliest": {
+    "spices": [
+     2,
+     5,
+     6,
+     7
+    ],
+    "fire": 70000.0,
+    "chance": 0.02
+   }
+  },
+  {
+   "meal": 22,
+   "luck": {
+    "spices": [
+     22
+    ],
+    "fire": 180000000000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     6,
+     7,
+     8
+    ],
+    "fire": 100000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     3,
+     5,
+     6,
+     7
+    ],
+    "fire": 100000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 23,
+   "luck": {
+    "spices": [
+     9,
+     10
+    ],
+    "fire": 1000000.0,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     9
+    ],
+    "fire": 150000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     9
+    ],
+    "fire": 150000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 24,
+   "luck": {
+    "spices": [
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     6,
+     8,
+     9
+    ],
+    "fire": 220000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     3,
+     6,
+     7,
+     8
+    ],
+    "fire": 400000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 25,
+   "luck": {
+    "spices": [
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.8
+   },
+   "fire": {
+    "spices": [
+     7,
+     8,
+     9
+    ],
+    "fire": 400000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "fire": 600000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 26,
+   "luck": {
+    "spices": [
+     12,
+     14
+    ],
+    "fire": 600000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "fire": 600000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "fire": 600000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 27,
+   "luck": {
+    "spices": [
+     10
+    ],
+    "fire": 1000000.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     10
+    ],
+    "fire": 1000000.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     10
+    ],
+    "fire": 1000000.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 28,
+   "luck": {
+    "spices": [
+     13,
+     14
+    ],
+    "fire": 600000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     8,
+     9,
+     10
+    ],
+    "fire": 1500000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     4,
+     7,
+     8,
+     9
+    ],
+    "fire": 2000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 29,
+   "luck": {
+    "spices": [
+     14,
+     15
+    ],
+    "fire": 2500000000.0,
+    "chance": 0.684
+   },
+   "fire": {
+    "spices": [
+     4,
+     7,
+     8,
+     9
+    ],
+    "fire": 2000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "fire": 3000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 30,
+   "luck": {
+    "spices": [
+     14,
+     16
+    ],
+    "fire": 14000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "fire": 3000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "fire": 3000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 31,
+   "luck": {
+    "spices": [
+     11,
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     11
+    ],
+    "fire": 6000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     11
+    ],
+    "fire": 6000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 32,
+   "luck": {
+    "spices": [
+     15,
+     16
+    ],
+    "fire": 14000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     5,
+     8,
+     9,
+     10
+    ],
+    "fire": 10000000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     5,
+     8,
+     9,
+     10
+    ],
+    "fire": 10000000.0,
+    "chance": 0.02
+   }
+  },
+  {
+   "meal": 33,
+   "luck": {
+    "spices": [
+     12,
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     12
+    ],
+    "fire": 16000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     12
+    ],
+    "fire": 16000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 34,
+   "luck": {
+    "spices": [
+     16,
+     17
+    ],
+    "fire": 28000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     10,
+     11,
+     12
+    ],
+    "fire": 24000000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "fire": 40000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 35,
+   "luck": {
+    "spices": [
+     17,
+     18
+    ],
+    "fire": 104000000000.0,
+    "chance": 0.684
+   },
+   "fire": {
+    "spices": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "fire": 40000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "fire": 40000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 36,
+   "luck": {
+    "spices": [
+     17,
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     6,
+     9,
+     10,
+     11
+    ],
+    "fire": 60000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     7,
+     9,
+     10,
+     11
+    ],
+    "fire": 180000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 37,
+   "luck": {
+    "spices": [
+     13
+    ],
+    "fire": 80000000.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     13
+    ],
+    "fire": 80000000.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     13
+    ],
+    "fire": 80000000.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 38,
+   "luck": {
+    "spices": [
+     18,
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     7,
+     9,
+     10,
+     11
+    ],
+    "fire": 180000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "fire": 270000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 39,
+   "luck": {
+    "spices": [
+     19,
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 0.684
+   },
+   "fire": {
+    "spices": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "fire": 270000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "fire": 270000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 40,
+   "luck": {
+    "spices": [
+     19,
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     7,
+     10,
+     11,
+     12
+    ],
+    "fire": 400000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     8,
+     10,
+     11,
+     12
+    ],
+    "fire": 1000000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 41,
+   "luck": {
+    "spices": [
+     14,
+     17,
+     18
+    ],
+    "fire": 104000000000.0,
+    "chance": 0.684
+   },
+   "fire": {
+    "spices": [
+     14
+    ],
+    "fire": 600000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     14
+    ],
+    "fire": 600000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 42,
+   "luck": {
+    "spices": [
+     20,
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     8,
+     10,
+     11,
+     12
+    ],
+    "fire": 1000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "fire": 1400000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 43,
+   "luck": {
+    "spices": [
+     21,
+     22
+    ],
+    "fire": 180000000000000.0,
+    "chance": 0.684
+   },
+   "fire": {
+    "spices": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "fire": 1400000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "fire": 1400000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 44,
+   "luck": {
+    "spices": [
+     21,
+     23
+    ],
+    "fire": 1e+17,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     8,
+     11,
+     12,
+     13
+    ],
+    "fire": 1800000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     9,
+     11,
+     12,
+     13
+    ],
+    "fire": 3400000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 45,
+   "luck": {
+    "spices": [
+     15
+    ],
+    "fire": 2500000000.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     15
+    ],
+    "fire": 2500000000.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     15
+    ],
+    "fire": 2500000000.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 46,
+   "luck": {
+    "spices": [
+     22,
+     23
+    ],
+    "fire": 1e+17,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     9,
+     11,
+     12,
+     13
+    ],
+    "fire": 3400000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "fire": 8000000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 47,
+   "luck": {
+    "spices": [
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "fire": 8000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "fire": 8000000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 48,
+   "luck": {
+    "spices": [
+     16,
+     17,
+     18
+    ],
+    "fire": 104000000000.0,
+    "chance": 0.67032
+   },
+   "fire": {
+    "spices": [
+     16
+    ],
+    "fire": 14000000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     16
+    ],
+    "fire": 14000000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 49,
+   "luck": {
+    "spices": [
+     23,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.7200000000000001
+   },
+   "fire": {
+    "spices": [
+     10,
+     12,
+     13,
+     14
+    ],
+    "fire": 20000000000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     10,
+     12,
+     13,
+     14
+    ],
+    "fire": 20000000000.0,
+    "chance": 0.02
+   }
+  },
+  {
+   "meal": 50,
+   "luck": {
+    "spices": [
+     17,
+     18,
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 0.67032
+   },
+   "fire": {
+    "spices": [
+     17
+    ],
+    "fire": 28000000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     17
+    ],
+    "fire": 28000000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 51,
+   "luck": {
+    "spices": [
+     14,
+     18,
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 0.16758
+   },
+   "fire": {
+    "spices": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "fire": 40000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "fire": 40000000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 52,
+   "luck": {
+    "spices": [
+     16,
+     18,
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 0.16758
+   },
+   "fire": {
+    "spices": [
+     9,
+     13,
+     14,
+     15
+    ],
+    "fire": 64000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     11,
+     13,
+     14,
+     15
+    ],
+    "fire": 180000000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 53,
+   "luck": {
+    "spices": [
+     18,
+     19,
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 0.67032
+   },
+   "fire": {
+    "spices": [
+     18
+    ],
+    "fire": 104000000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     18
+    ],
+    "fire": 104000000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 54,
+   "luck": {
+    "spices": [
+     19,
+     20,
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.67032
+   },
+   "fire": {
+    "spices": [
+     11,
+     13,
+     14,
+     15
+    ],
+    "fire": 180000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     12,
+     13,
+     14,
+     15
+    ],
+    "fire": 260000000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 55,
+   "luck": {
+    "spices": [
+     19,
+     20,
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.16758
+   },
+   "fire": {
+    "spices": [
+     12,
+     13,
+     14,
+     15
+    ],
+    "fire": 260000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     12,
+     13,
+     14,
+     15
+    ],
+    "fire": 260000000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 56,
+   "luck": {
+    "spices": [
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     19
+    ],
+    "fire": 450000000000.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 57,
+   "luck": {
+    "spices": [
+     22,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.684
+   },
+   "fire": {
+    "spices": [
+     14,
+     18,
+     19,
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 0.049
+   },
+   "earliest": {
+    "spices": [
+     14,
+     18,
+     19,
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 0.049
+   }
+  },
+  {
+   "meal": 58,
+   "luck": {
+    "spices": [
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     20
+    ],
+    "fire": 1400000000000.0,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 59,
+   "luck": {
+    "spices": [
+     7,
+     21,
+     22,
+     23
+    ],
+    "fire": 1e+17,
+    "chance": 0.16758
+   },
+   "fire": {
+    "spices": [
+     16,
+     18,
+     19,
+     20
+    ],
+    "fire": 2000000000000.0,
+    "chance": 0.02
+   },
+   "earliest": {
+    "spices": [
+     16,
+     18,
+     19,
+     20
+    ],
+    "fire": 2000000000000.0,
+    "chance": 0.02
+   }
+  },
+  {
+   "meal": 60,
+   "luck": {
+    "spices": [
+     21,
+     22,
+     23,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.6636168
+   },
+   "fire": {
+    "spices": [
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     21
+    ],
+    "fire": 3400000000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 61,
+   "luck": {
+    "spices": [
+     6,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.1659042
+   },
+   "fire": {
+    "spices": [
+     17,
+     18,
+     19,
+     20
+    ],
+    "fire": 12000000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     17,
+     18,
+     19,
+     20
+    ],
+    "fire": 12000000000000.0,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 62,
+   "luck": {
+    "spices": [
+     8,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.1659042
+   },
+   "fire": {
+    "spices": [
+     15,
+     19,
+     20,
+     21
+    ],
+    "fire": 70000000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     17,
+     19,
+     20,
+     21
+    ],
+    "fire": 1600000000000000.0,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 63,
+   "luck": {
+    "spices": [
+     22,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.6636168
+   },
+   "fire": {
+    "spices": [
+     22
+    ],
+    "fire": 180000000000000.0,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     22
+    ],
+    "fire": 180000000000000.0,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 64,
+   "luck": {
+    "spices": [
+     6,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.1659042
+   },
+   "fire": {
+    "spices": [
+     17,
+     19,
+     20,
+     21
+    ],
+    "fire": 1600000000000000.0,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     18,
+     19,
+     20,
+     21
+    ],
+    "fire": 1.2e+16,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 65,
+   "luck": {
+    "spices": [
+     16,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.1659042
+   },
+   "fire": {
+    "spices": [
+     18,
+     19,
+     20,
+     21
+    ],
+    "fire": 1.2e+16,
+    "chance": 0.01
+   },
+   "earliest": {
+    "spices": [
+     18,
+     19,
+     20,
+     21
+    ],
+    "fire": 1.2e+16,
+    "chance": 0.01
+   }
+  },
+  {
+   "meal": 66,
+   "luck": {
+    "spices": [
+     23
+    ],
+    "fire": 1e+17,
+    "chance": 1.0
+   },
+   "fire": {
+    "spices": [
+     23
+    ],
+    "fire": 1e+17,
+    "chance": 1.0
+   },
+   "earliest": {
+    "spices": [
+     23
+    ],
+    "fire": 1e+17,
+    "chance": 1.0
+   }
+  },
+  {
+   "meal": 67,
+   "luck": {
+    "spices": [
+     17,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.092169
+   },
+   "fire": {
+    "spices": [
+     20,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.04851
+   },
+   "earliest": {
+    "spices": [
+     20,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.04851
+   }
+  },
+  {
+   "meal": 68,
+   "luck": {
+    "spices": [
+     19,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.092169
+   },
+   "fire": {
+    "spices": [
+     20,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.0198
+   },
+   "earliest": {
+    "spices": [
+     20,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 69,
+   "luck": {
+    "spices": [
+     20,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.092169
+   },
+   "fire": {
+    "spices": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.00996
+   },
+   "earliest": {
+    "spices": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.00996
+   }
+  },
+  {
+   "meal": 70,
+   "luck": {
+    "spices": [
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.2
+   },
+   "fire": {
+    "spices": [
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     24
+    ],
+    "fire": 3.90625e+22,
+    "chance": 0.2
+   }
+  },
+  {
+   "meal": 71,
+   "luck": {
+    "spices": [
+     21,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.04851
+   },
+   "fire": {
+    "spices": [
+     21,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.04851
+   },
+   "earliest": {
+    "spices": [
+     21,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.04851
+   }
+  },
+  {
+   "meal": 72,
+   "luck": {
+    "spices": [
+     21,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.0198
+   },
+   "fire": {
+    "spices": [
+     21,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.0198
+   },
+   "earliest": {
+    "spices": [
+     21,
+     23,
+     24,
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.0198
+   }
+  },
+  {
+   "meal": 73,
+   "luck": {
+    "spices": [
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.2
+   },
+   "fire": {
+    "spices": [
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.2
+   },
+   "earliest": {
+    "spices": [
+     25
+    ],
+    "fire": 6.103515625e+26,
+    "chance": 0.2
+   }
+  }
+ ],
+ "ribbons": [
+  {
+   "rank": 1,
+   "base": 1.05,
+   "emperor": 1.05,
+   "equinox": 1.05,
+   "both": 1.05,
+   "all": 1.05,
+   "rankOnes": 1
+  },
+  {
+   "rank": 2,
+   "base": 1.1400000000000001,
+   "emperor": 1.1400000000000001,
+   "equinox": 1.1400000000000001,
+   "both": 1.1400000000000001,
+   "all": 1.1400000000000001,
+   "rankOnes": 2
+  },
+  {
+   "rank": 3,
+   "base": 1.19,
+   "emperor": 1.19,
+   "equinox": 1.19,
+   "both": 1.19,
+   "all": 1.19,
+   "rankOnes": 4
+  },
+  {
+   "rank": 4,
+   "base": 1.28,
+   "emperor": 1.33,
+   "equinox": 1.28,
+   "both": 1.33,
+   "all": 1.33,
+   "rankOnes": 8
+  },
+  {
+   "rank": 5,
+   "base": 1.46,
+   "emperor": 1.51,
+   "equinox": 1.46,
+   "both": 1.51,
+   "all": 1.51,
+   "rankOnes": 16
+  },
+  {
+   "rank": 6,
+   "base": 1.6099999999999999,
+   "emperor": 1.6600000000000001,
+   "equinox": 1.6099999999999999,
+   "both": 1.6600000000000001,
+   "all": 1.6600000000000001,
+   "rankOnes": 32
+  },
+  {
+   "rank": 7,
+   "base": 1.6600000000000001,
+   "emperor": 1.71,
+   "equinox": 1.6600000000000001,
+   "both": 1.71,
+   "all": 1.71,
+   "rankOnes": 64
+  },
+  {
+   "rank": 8,
+   "base": 1.8199999999999998,
+   "emperor": 1.92,
+   "equinox": 1.8199999999999998,
+   "both": 1.92,
+   "all": 1.92,
+   "rankOnes": 128
+  },
+  {
+   "rank": 9,
+   "base": 1.87,
+   "emperor": 1.97,
+   "equinox": 1.87,
+   "both": 1.97,
+   "all": 1.97,
+   "rankOnes": 256
+  },
+  {
+   "rank": 10,
+   "base": 2.35,
+   "emperor": 2.45,
+   "equinox": 2.3600000000000003,
+   "both": 2.46,
+   "all": 2.46,
+   "rankOnes": 512
+  },
+  {
+   "rank": 11,
+   "base": 2.4,
+   "emperor": 2.5,
+   "equinox": 2.41,
+   "both": 2.51,
+   "all": 2.51,
+   "rankOnes": 1024
+  },
+  {
+   "rank": 12,
+   "base": 2.62,
+   "emperor": 2.77,
+   "equinox": 2.63,
+   "both": 2.7800000000000002,
+   "all": 2.7800000000000002,
+   "rankOnes": 2048
+  },
+  {
+   "rank": 13,
+   "base": 2.67,
+   "emperor": 2.8200000000000003,
+   "equinox": 2.6799999999999997,
+   "both": 2.83,
+   "all": 2.83,
+   "rankOnes": 4096
+  },
+  {
+   "rank": 14,
+   "base": 2.8899999999999997,
+   "emperor": 3.04,
+   "equinox": 2.9,
+   "both": 3.05,
+   "all": 3.05,
+   "rankOnes": 8192
+  },
+  {
+   "rank": 15,
+   "base": 3.39,
+   "emperor": 3.54,
+   "equinox": 3.4,
+   "both": 3.55,
+   "all": 3.55,
+   "rankOnes": 16384
+  },
+  {
+   "rank": 16,
+   "base": 3.68,
+   "emperor": 3.88,
+   "equinox": 3.69,
+   "both": 3.89,
+   "all": 3.89,
+   "rankOnes": 32768
+  },
+  {
+   "rank": 17,
+   "base": 3.73,
+   "emperor": 3.93,
+   "equinox": 3.74,
+   "both": 3.94,
+   "all": 3.94,
+   "rankOnes": 65536
+  },
+  {
+   "rank": 18,
+   "base": 4.01,
+   "emperor": 4.21,
+   "equinox": 4.02,
+   "both": 4.220000000000001,
+   "all": 4.220000000000001,
+   "rankOnes": 131072
+  },
+  {
+   "rank": 19,
+   "base": 4.0600000000000005,
+   "emperor": 4.26,
+   "equinox": 4.07,
+   "both": 4.27,
+   "all": 4.27,
+   "rankOnes": 262144
+  },
+  {
+   "rank": 20,
+   "base": 5.0,
+   "emperor": 5.25,
+   "equinox": 5.02,
+   "both": 5.27,
+   "all": 5.32,
+   "rankOnes": 524288
+  },
+  {
+   "rank": 21,
+   "base": 5.05,
+   "emperor": 5.3,
+   "equinox": 5.07,
+   "both": 5.32,
+   "all": 5.37,
+   "rankOnes": 1048576
+  },
+  {
+   "rank": 22,
+   "base": 5.4,
+   "emperor": 5.65,
+   "equinox": 5.42,
+   "both": 5.67,
+   "all": 5.72,
+   "rankOnes": 2097152
+  },
+  {
+   "rank": 23,
+   "base": 5.45,
+   "emperor": 5.7,
+   "equinox": 5.47,
+   "both": 5.72,
+   "all": 5.77,
+   "rankOnes": 4194304
+  },
+  {
+   "rank": 24,
+   "base": 5.8,
+   "emperor": 6.1,
+   "equinox": 5.82,
+   "both": 6.12,
+   "all": 6.17,
+   "rankOnes": 8388608
+  },
+  {
+   "rank": 25,
+   "base": 6.63,
+   "emperor": 6.93,
+   "equinox": 6.65,
+   "both": 6.95,
+   "all": 7.0,
+   "rankOnes": 16777216
+  }
+ ],
+ "ribbonBonuses": {
+  "emperor": "Ribbons and Exalted Stamps give }x more multi",
+  "equinox": "Ribbons give +1% extra multi every 10 Ranks!",
+  "jelly": "Ribbons that are Tier 20 or above now give a +{% higher multiplier to meal bonus!"
+ }
+}

@@ -3579,22 +3579,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 0,
@@ -3620,22 +3604,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -3676,22 +3644,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -3851,22 +3803,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 0,
@@ -3892,22 +3828,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -3948,22 +3868,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -5508,22 +5412,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "Direct",
-        "chance": 1,
-        "quantity": 1000000,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6B",
-        "route": "Direct",
-        "chance": 1,
-        "quantity": 1000000,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6C",
         "route": "Direct",
         "chance": 1,
         "quantity": 1000000,
@@ -8221,22 +8109,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.75,
-        "quantity": 8,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.75,
-        "quantity": 8,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 0.085,
@@ -8262,22 +8134,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.75,
-        "quantity": 8,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.75,
-        "quantity": 8,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.75,
         "quantity": 8,
@@ -8318,22 +8174,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.75,
-        "quantity": 8,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.75,
-        "quantity": 8,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.75,
         "quantity": 8,
@@ -13657,22 +13497,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 2.999549999999629e-06,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 2.999549999999629e-06,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 2.55e-07,
@@ -13698,22 +13522,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 2.999549999999629e-06,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 2.999549999999629e-06,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 2.999549999999629e-06,
         "quantity": 1,
@@ -13754,22 +13562,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 2.999549999999629e-06,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 2.999549999999629e-06,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 2.999549999999629e-06,
         "quantity": 1,
@@ -15647,22 +15439,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.0008594999999999997,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.0008594999999999997,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 7.65e-05,
@@ -15688,22 +15464,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.0008594999999999997,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.0008594999999999997,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.0008594999999999997,
         "quantity": 1,
@@ -15744,22 +15504,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.0008594999999999997,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.0008594999999999997,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.0008594999999999997,
         "quantity": 1,
@@ -24727,10 +24471,138 @@
         "rolls": 1
       },
       {
+        "source": "wolfA",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "wolfB",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "wolfC",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
         "source": "babaMummy",
         "route": "Direct",
         "chance": 0.75,
         "quantity": 5,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss2A",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss2B",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss2C",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss3A",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss3B",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss3C",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss4A",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss4B",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss4C",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss5A",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss5B",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss5C",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss6A",
+        "route": "Direct",
+        "chance": 0.08333333333333333,
+        "quantity": 1,
         "table": "",
         "rolls": null
       },
@@ -28271,22 +28143,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.3599999999999999,
-        "quantity": 3,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.3599999999999999,
-        "quantity": 3,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 0.034,
@@ -28312,22 +28168,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.3599999999999999,
-        "quantity": 3,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.3599999999999999,
-        "quantity": 3,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.3599999999999999,
         "quantity": 3,
@@ -28368,22 +28208,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.3599999999999999,
-        "quantity": 3,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.3599999999999999,
-        "quantity": 3,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.3599999999999999,
         "quantity": 3,
@@ -35027,22 +34851,6 @@
         "quantity": 1,
         "table": "DropTable32",
         "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.012957749999999879,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.012957749999999879,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
       }
     ],
     "displayName": "Golden Dumpling"
@@ -35405,22 +35213,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.009974999999999956,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.009974999999999956,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 0.0008500000000000001,
@@ -35446,22 +35238,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.009974999999999956,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.009974999999999956,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.009974999999999956,
         "quantity": 1,
@@ -35502,22 +35278,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.009974999999999956,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.009974999999999956,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.009974999999999956,
         "quantity": 1,
@@ -35609,22 +35369,6 @@
         "quantity": 1,
         "table": "DropTable30",
         "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.01593600000000006,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.01593600000000006,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
       }
     ],
     "displayName": "Stealth Statue"
@@ -35674,22 +35418,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.012560309999999908,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.012560309999999908,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.012560309999999908,
         "quantity": 1,
@@ -35757,22 +35485,6 @@
         "quantity": 1,
         "table": "DropTable30",
         "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.00033997110000005826,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.00033997110000005826,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
       }
     ],
     "displayName": "Sneaky Peeky Stamp"
@@ -35811,22 +35523,6 @@
         "quantity": 1,
         "table": "DropTable31",
         "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.013951000000000047,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.013951000000000047,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
       }
     ],
     "displayName": "Essence Statue"
@@ -35860,22 +35556,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.00023998560000004776,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.00023998560000004776,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.00023998560000004776,
         "quantity": 1,
@@ -35922,22 +35602,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.00015999359999996354,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.00015999359999996354,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.00015999359999996354,
         "quantity": 1,
@@ -36109,22 +35773,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 8.995950000000308e-06,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 8.995950000000308e-06,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 7.65e-07,
@@ -36150,22 +35798,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 8.995950000000308e-06,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 8.995950000000308e-06,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 8.995950000000308e-06,
         "quantity": 1,
@@ -36206,22 +35838,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 8.995950000000308e-06,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 8.995950000000308e-06,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 8.995950000000308e-06,
         "quantity": 1,
@@ -36387,22 +36003,6 @@
         "rolls": 2
       },
       {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.00014887499999999997,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
-        "route": "SharedTable",
-        "chance": 0.00014887499999999997,
-        "quantity": 1,
-        "table": "DropTable30",
-        "rolls": 2
-      },
-      {
         "source": "Crystal5",
         "route": "SharedTable",
         "chance": 1.275e-05,
@@ -36428,22 +36028,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.00014887499999999997,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.00014887499999999997,
-        "quantity": 1,
-        "table": "DropTable31",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.00014887499999999997,
         "quantity": 1,
@@ -36484,22 +36068,6 @@
       },
       {
         "source": "Boss6A",
-        "route": "SharedTable",
-        "chance": 0.00014887499999999997,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6B",
-        "route": "SharedTable",
-        "chance": 0.00014887499999999997,
-        "quantity": 1,
-        "table": "DropTable32",
-        "rolls": 2
-      },
-      {
-        "source": "Boss6C",
         "route": "SharedTable",
         "chance": 0.00014887499999999997,
         "quantity": 1,
@@ -39545,9 +39113,7 @@
         "table": "",
         "rolls": null
       },
-      {"source": "Boss6A", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null},
-      {"source": "Boss6B", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null},
-      {"source": "Boss6C", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null}
+      {"source": "Boss6A", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null}
     ],
     "displayName": null
   },
@@ -39578,9 +39144,7 @@
         "table": "",
         "rolls": null
       },
-      {"source": "Boss6A", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null},
-      {"source": "Boss6B", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null},
-      {"source": "Boss6C", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null}
+      {"source": "Boss6A", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null}
     ],
     "displayName": null
   },
@@ -39619,9 +39183,7 @@
         "table": "",
         "rolls": null
       },
-      {"source": "Boss6A", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null},
-      {"source": "Boss6B", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null},
-      {"source": "Boss6C", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null}
+      {"source": "Boss6A", "route": "Direct", "chance": 1, "quantity": 2, "table": "", "rolls": null}
     ],
     "displayName": null
   },
@@ -41183,6 +40745,60 @@
     ],
     "displayName": "Amarok Slab"
   },
+  "Key1": {
+    "item": "Key1",
+    "sources": [
+      {
+        "source": "wolfA",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "wolfB",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "wolfC",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestA1",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestB1",
+        "route": "Direct",
+        "chance": 0.1,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestC1",
+        "route": "Direct",
+        "chance": 0.18,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Forest Villa Key"
+  },
   "CardsZ4": {
     "item": "CardsZ4",
     "sources": [
@@ -41896,6 +41512,30 @@
         "source": "babaMummy",
         "route": "Direct",
         "chance": 0.8,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss2A",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss2B",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss2C",
+        "route": "Direct",
+        "chance": 0.04,
         "quantity": 1,
         "table": "",
         "rolls": null
@@ -42797,6 +42437,15 @@
     ],
     "displayName": "Bloodbone Card"
   },
+  "Crystal3": {
+    "item": "Crystal3",
+    "sources": [
+      {"source": "Boss3A", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null},
+      {"source": "Boss3B", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null},
+      {"source": "Boss3C", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null}
+    ],
+    "displayName": "Galaxial Amethyst"
+  },
   "CardsZ8": {
     "item": "CardsZ8",
     "sources": [
@@ -42900,6 +42549,68 @@
       }
     ],
     "displayName": "Chizoar Spike"
+  },
+  "Key3": {
+    "item": "Key3",
+    "sources": [
+      {
+        "source": "Boss3A",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss3B",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss3C",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "mini3a",
+        "route": "Direct",
+        "chance": 0.8,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestA3",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestB3",
+        "route": "Direct",
+        "chance": 0.1,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestC3",
+        "route": "Direct",
+        "chance": 0.18,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Chizoar's Cavern Key"
   },
   "CardsZ9": {
     "item": "CardsZ9",
@@ -43007,43 +42718,14 @@
     ],
     "displayName": "Slushy Obol of Much Dilapidation"
   },
-  "Key3": {
-    "item": "Key3",
+  "Crystal4": {
+    "item": "Crystal4",
     "sources": [
-      {
-        "source": "mini3a",
-        "route": "Direct",
-        "chance": 0.8,
-        "quantity": 2,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestA3",
-        "route": "Direct",
-        "chance": 0.04,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestB3",
-        "route": "Direct",
-        "chance": 0.1,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestC3",
-        "route": "Direct",
-        "chance": 0.18,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      }
+      {"source": "Boss4A", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null},
+      {"source": "Boss4B", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null},
+      {"source": "Boss4C", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null}
     ],
-    "displayName": "Chizoar's Cavern Key"
+    "displayName": "Magma Geode"
   },
   "CardsZ10": {
     "item": "CardsZ10",
@@ -43119,6 +42801,76 @@
     ],
     "displayName": "Troll Scales"
   },
+  "Key4": {
+    "item": "Key4",
+    "sources": [
+      {
+        "source": "Boss4A",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss4B",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss4C",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "mini4a",
+        "route": "Direct",
+        "chance": 0.5,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "w4c4",
+        "route": "Direct",
+        "chance": 6.667e-05,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestA4",
+        "route": "Direct",
+        "chance": 0.006,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestB4",
+        "route": "Direct",
+        "chance": 0.012,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "ChestC4",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Troll's Enclave Key"
+  },
   "CardsZ11": {
     "item": "CardsZ11",
     "sources": [
@@ -43174,52 +42926,6 @@
       }
     ],
     "displayName": "Mutated Mush Card"
-  },
-  "Key4": {
-    "item": "Key4",
-    "sources": [
-      {
-        "source": "mini4a",
-        "route": "Direct",
-        "chance": 0.5,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "w4c4",
-        "route": "Direct",
-        "chance": 6.667e-05,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestA4",
-        "route": "Direct",
-        "chance": 0.006,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestB4",
-        "route": "Direct",
-        "chance": 0.012,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestC4",
-        "route": "Direct",
-        "chance": 0.04,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      }
-    ],
-    "displayName": "Troll's Enclave Key"
   },
   "PetEgg": {
     "item": "PetEgg",
@@ -43419,6 +43125,30 @@
         "source": "w5c2",
         "route": "Direct",
         "chance": 4e-05,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss5A",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss5B",
+        "route": "Direct",
+        "chance": 0.04,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Boss5C",
+        "route": "Direct",
+        "chance": 0.04,
         "quantity": 1,
         "table": "",
         "rolls": null
@@ -44464,6 +44194,15 @@
     ],
     "displayName": "Dementia Sword Stamp"
   },
+  "Crystal5": {
+    "item": "Crystal5",
+    "sources": [
+      {"source": "Boss5A", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null},
+      {"source": "Boss5B", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null},
+      {"source": "Boss5C", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null}
+    ],
+    "displayName": "Spirit Diamond"
+  },
   "KrukPart": {
     "item": "KrukPart",
     "sources": [
@@ -44772,6 +44511,34 @@
     ],
     "displayName": "Sprout Spirit Card"
   },
+  "EquipmentHats90": {
+    "item": "EquipmentHats90",
+    "sources": [
+      {
+        "source": "w6a1",
+        "route": "Direct",
+        "chance": 5e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Straw Hat"
+  },
+  "EquipmentHats91": {
+    "item": "EquipmentHats91",
+    "sources": [
+      {
+        "source": "w6a1",
+        "route": "Direct",
+        "chance": 3.4000000000000003e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Wig Bandana"
+  },
   "SpiA2": {
     "item": "SpiA2",
     "sources": [
@@ -44815,6 +44582,20 @@
     ],
     "displayName": "Ricecake Card"
   },
+  "EquipmentHats104": {
+    "item": "EquipmentHats104",
+    "sources": [
+      {
+        "source": "w6a2",
+        "route": "Direct",
+        "chance": 4e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Charcoal Hat"
+  },
   "SpiA3": {
     "item": "SpiA3",
     "sources": [
@@ -44836,6 +44617,20 @@
     ],
     "displayName": "River Spirit Card"
   },
+  "EquipmentHats92": {
+    "item": "EquipmentHats92",
+    "sources": [
+      {
+        "source": "w6a3",
+        "route": "Direct",
+        "chance": 2.3120000000000003e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Funky Hat"
+  },
   "SpiA4": {
     "item": "SpiA4",
     "sources": [
@@ -44856,6 +44651,34 @@
       }
     ],
     "displayName": "Baby Troll Card"
+  },
+  "EquipmentHats93": {
+    "item": "EquipmentHats93",
+    "sources": [
+      {
+        "source": "w6a4",
+        "route": "Direct",
+        "chance": 1.5721600000000002e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Reinforced Headband"
+  },
+  "EquipmentHats94": {
+    "item": "EquipmentHats94",
+    "sources": [
+      {
+        "source": "w6a4",
+        "route": "Direct",
+        "chance": 1.0690688000000003e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Shogun Helmet"
   },
   "SpiA5": {
     "item": "SpiA5",
@@ -44892,6 +44715,20 @@
     ],
     "displayName": "Woodlin Spirit Card"
   },
+  "EquipmentHats95": {
+    "item": "EquipmentHats95",
+    "sources": [
+      {
+        "source": "w6a5",
+        "route": "Direct",
+        "chance": 7.269667840000002e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Gilded Headband"
+  },
   "SpiB1": {
     "item": "SpiB1",
     "sources": [
@@ -44912,6 +44749,28 @@
       }
     ],
     "displayName": "Bamboo Spirit Card"
+  },
+  "EquipmentHats96": {
+    "item": "EquipmentHats96",
+    "sources": [
+      {
+        "source": "w6b1",
+        "route": "Direct",
+        "chance": 4.943374131200002e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "luckEvent1",
+        "route": "Direct",
+        "chance": 0.001,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Bamboo Hat"
   },
   "SpiB2": {
     "item": "SpiB2",
@@ -44948,6 +44807,20 @@
     ],
     "displayName": "Lantern Spirit Card"
   },
+  "EquipmentHats97": {
+    "item": "EquipmentHats97",
+    "sources": [
+      {
+        "source": "w6b2",
+        "route": "Direct",
+        "chance": 3.361494409216001e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Festive Beast Mask"
+  },
   "SpiB3": {
     "item": "SpiB3",
     "sources": [
@@ -44968,6 +44841,20 @@
       }
     ],
     "displayName": "Mama Troll Card"
+  },
+  "EquipmentHats98": {
+    "item": "EquipmentHats98",
+    "sources": [
+      {
+        "source": "w6b3",
+        "route": "Direct",
+        "chance": 2.2858161982668813e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Heiress Headdress"
   },
   "SpiB4": {
     "item": "SpiB4",
@@ -44990,6 +44877,20 @@
     ],
     "displayName": "Leek Spirit Card"
   },
+  "EquipmentHats99": {
+    "item": "EquipmentHats99",
+    "sources": [
+      {
+        "source": "w6b4",
+        "route": "Direct",
+        "chance": 1.5543550148214793e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Spirited Mane"
+  },
   "SpiC1": {
     "item": "SpiC1",
     "sources": [
@@ -45010,6 +44911,20 @@
       }
     ],
     "displayName": "Ceramic Spirit Card"
+  },
+  "EquipmentHats100": {
+    "item": "EquipmentHats100",
+    "sources": [
+      {
+        "source": "w6c1",
+        "route": "Direct",
+        "chance": 1.056961410078606e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Fiery Mane"
   },
   "SpiC2": {
     "item": "SpiC2",
@@ -45095,6 +45010,20 @@
     ],
     "displayName": "Royal Egg Card"
   },
+  "EquipmentHats102": {
+    "item": "EquipmentHats102",
+    "sources": [
+      {
+        "source": "w6d1",
+        "route": "Direct",
+        "chance": 4.887389560203475e-09,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Fanned Blossomage"
+  },
   "SpiD2": {
     "item": "SpiD2",
     "sources": [
@@ -45115,6 +45044,20 @@
       }
     ],
     "displayName": "Minichief Spirit Card"
+  },
+  "EquipmentHats103": {
+    "item": "EquipmentHats103",
+    "sources": [
+      {
+        "source": "w6d2",
+        "route": "Direct",
+        "chance": 3.323424900938363e-09,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Dainty Brim"
   },
   "SpiD3": {
     "item": "SpiD3",
@@ -45174,27 +45117,32 @@
     ],
     "displayName": "Winter Candle"
   },
+  "EquipmentHats101": {
+    "item": "EquipmentHats101",
+    "sources": [
+      {
+        "source": "w6d3",
+        "route": "Direct",
+        "chance": 7.187337588534522e-09,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Guardian Mane"
+  },
+  "Crystal6": {
+    "item": "Crystal6",
+    "sources": [
+      {"source": "Boss6A", "route": "Direct", "chance": 1, "quantity": 1, "table": "", "rolls": null}
+    ],
+    "displayName": "Gem to W7"
+  },
   "EmpPart": {
     "item": "EmpPart",
     "sources": [
       {
         "source": "Boss6A",
-        "route": "Direct",
-        "chance": 0.04,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6B",
-        "route": "Direct",
-        "chance": 0.04,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6C",
         "route": "Direct",
         "chance": 0.04,
         "quantity": 1,
@@ -45214,22 +45162,6 @@
         "quantity": 1,
         "table": "",
         "rolls": null
-      },
-      {
-        "source": "Boss6B",
-        "route": "Direct",
-        "chance": 0.001,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6C",
-        "route": "Direct",
-        "chance": 0.001,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
       }
     ],
     "displayName": "Emperor Card"
@@ -45240,23 +45172,7 @@
       {
         "source": "Boss6A",
         "route": "Direct",
-        "chance": 0.001,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6B",
-        "route": "Direct",
-        "chance": 0.001,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6C",
-        "route": "Direct",
-        "chance": 0.001,
+        "chance": 0.0005,
         "quantity": 1,
         "table": "",
         "rolls": null
@@ -45270,23 +45186,7 @@
       {
         "source": "Boss6A",
         "route": "Direct",
-        "chance": 0.001,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6B",
-        "route": "Direct",
-        "chance": 0.001,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6C",
-        "route": "Direct",
-        "chance": 0.001,
+        "chance": 0.0001,
         "quantity": 1,
         "table": "",
         "rolls": null
@@ -45304,22 +45204,6 @@
         "quantity": 1,
         "table": "",
         "rolls": null
-      },
-      {
-        "source": "Boss6B",
-        "route": "Direct",
-        "chance": 2.5e-05,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6C",
-        "route": "Direct",
-        "chance": 2.5e-05,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
       }
     ],
     "displayName": "Gilded Emperor Wings"
@@ -45329,22 +45213,6 @@
     "sources": [
       {
         "source": "Boss6A",
-        "route": "Direct",
-        "chance": 4e-05,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6B",
-        "route": "Direct",
-        "chance": 4e-05,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "Boss6C",
         "route": "Direct",
         "chance": 4e-05,
         "quantity": 1,
@@ -46563,36 +46431,6 @@
       }
     ],
     "displayName": "Copper Bar"
-  },
-  "Key1": {
-    "item": "Key1",
-    "sources": [
-      {
-        "source": "ChestA1",
-        "route": "Direct",
-        "chance": 0.04,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestB1",
-        "route": "Direct",
-        "chance": 0.1,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      },
-      {
-        "source": "ChestC1",
-        "route": "Direct",
-        "chance": 0.18,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      }
-    ],
-    "displayName": "Forest Villa Key"
   },
   "EquipmentHats17": {
     "item": "EquipmentHats17",
@@ -48955,20 +48793,6 @@
       }
     ],
     "displayName": "Green Beanie"
-  },
-  "EquipmentHats96": {
-    "item": "EquipmentHats96",
-    "sources": [
-      {
-        "source": "luckEvent1",
-        "route": "Direct",
-        "chance": 0.001,
-        "quantity": 1,
-        "table": "",
-        "rolls": null
-      }
-    ],
-    "displayName": "Bamboo Hat"
   },
   "EquipmentHats130": {
     "item": "EquipmentHats130",

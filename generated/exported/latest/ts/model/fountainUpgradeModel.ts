@@ -3,6 +3,7 @@ import { GameText } from './gameText';
 export interface FountainUpgradeModel {
     group: number,
     index: number,
+    canMarbleize?: boolean,
     name: GameText,
     unlockedBy: number,
     position: string,

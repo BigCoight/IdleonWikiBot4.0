@@ -5,5 +5,8 @@ export interface AchievementModel {
     quantity: number,
     description: GameText,
     rewards: GameText,
-    world: string
+    world: string,
+    steamIndex?: number,
+    arcadeBallBonus?: number,
+    displayOrder?: number
 }

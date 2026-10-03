@@ -16,6 +16,7 @@ import pytest
 from idleonwikibot.models.item.definition import ItemDefinition, MissingBlock
 from idleonwikibot.models.item.specific.armour_item import ArmourItem
 from idleonwikibot.models.item.specific.base_item import BaseItem
+from idleonwikibot.models.item.specific.keychain_item import KeychainItem
 from idleonwikibot.models.item.specific.obol_item import ObolItem
 from idleonwikibot.models.item.specific.stone_item import StoneItem
 from idleonwikibot.models.item.statue import StatueData
@@ -88,6 +89,26 @@ class TestBonusSlots:
             equipment(UQ1txt="_BASE_DAMAGE", UQ1val=250)
         )
         assert item.misc_1 == "250 Base Damage"
+
+
+class TestKeychain:
+    """A keychain publishes what the game says, and no wikitext."""
+
+    def test_a_rolled_keychain_keeps_its_first_bonus_and_marks_the_second(self) -> None:
+        item = KeychainItem.from_definition(
+            equipment("EquipmentKeychain1"), bonus="+[2, 3, 5] Accuracy"
+        )
+        assert (item.misc_1, item.misc_2) == ("+[2, 3, 5] Accuracy", "")
+        assert item.second_bonus_rolled
+
+    def test_a_keychain_with_up_fields_publishes_them(self) -> None:
+        # EquipmentKeychain29: %_MONEY 30 and %_DAMAGE_MULTI 5.
+        item = KeychainItem.from_definition(equipment(
+            "EquipmentKeychain29", UQ1txt="%_MONEY", UQ1val=30,
+            UQ2txt="%_DAMAGE_MULTI", UQ2val=5,
+        ))
+        assert (item.misc_1, item.misc_2) == ("30% Money", "5% Damage Multi")
+        assert not item.second_bonus_rolled
 
 
 class TestSkillPower:

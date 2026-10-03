@@ -1,0 +1,14 @@
+[
+  {
+    "eventShop": 37,
+    "name": "Rift Guy Sticker",
+    "description": "Increases all Sticker Bonuses by +30%",
+    "sprite": "FarmStickerSrift"
+  },
+  {
+    "eventShop": 49,
+    "name": "Doggie Sticker",
+    "description": "Boosts Sticker odds by 2x daily, resets when finding one",
+    "sprite": "FarmStickerSdog"
+  }
+]

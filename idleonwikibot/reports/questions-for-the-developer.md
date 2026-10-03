@@ -809,3 +809,11 @@ Why this one is written out rather than found: no rule located that reads the ra
 The reroll's costs are `RunCodeOfTypeXforThingY("ObolRerollCostFrag")`, `ceil(.8 * sellPrice)` fragments, and `("ObolRerollCostMoney")` coins. Combining two obols succeeds on `1 == randomInt(1, round(4 + ID))`.
 
 Why this one is written out rather than found: neither cost's call site draws the stats, and nothing that names the reroll does.
+
+### Which keychains drop with which tier, and what do EquipmentKeychain25 to 29 roll?
+
+*About `keychainn`, `GiveItem`, `DungKEYCHAINS`.*
+
+`keychainn(e)` draws a keychain's two bonuses from `RANDOlist[45 + e]` for `e` of 0, 1 or 2, and the second is a copy of the first 22.5% of the time. GiveItem fills `UQ1`/`UQ2` of any item whose name contains `EquipmentKeychain` from a generated list. EquipmentKeychain0 to 24 are rolled keychains. EquipmentKeychain25 to 28 (Eye Owe Ess, Key to Desert, Mountains, Purgatory) have `UQ1txt`/`UQ2txt` of `"0"` and no `DungKEYCHAINS` row. Which `e` each keychain is generated with, and whether GiveItem's roll replaces the fixed `UQ` bonuses of EquipmentKeychain29 (`%_MONEY` 30, `%_DAMAGE_MULTI` 5), is decided by a caller that the logic export does not hold.
+
+Why this one is written out rather than found: no extracted rule calls `keychainn` or sets the generated list GiveItem reads.

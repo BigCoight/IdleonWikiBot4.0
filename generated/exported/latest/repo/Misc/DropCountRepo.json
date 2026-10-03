@@ -1,0 +1,20 @@
+{
+  "0.5:1": {"chance": 0.5, "dropRate": 1, "expected": 0.5},
+  "0.5:1.5": {"chance": 0.5, "dropRate": 1.5, "expected": 0.75},
+  "0.5:2": {"chance": 0.5, "dropRate": 2, "expected": 1},
+  "0.5:4": {"chance": 0.5, "dropRate": 4, "expected": 1},
+  "0.5:5": {"chance": 0.5, "dropRate": 5, "expected": 3},
+  "0.5:7": {"chance": 0.5, "dropRate": 7, "expected": 4},
+  "0.5:9": {"chance": 0.5, "dropRate": 9, "expected": 5},
+  "0.5:11": {"chance": 0.5, "dropRate": 11, "expected": 6},
+  "0.5:13": {"chance": 0.5, "dropRate": 13, "expected": 7},
+  "1:1": {"chance": 1, "dropRate": 1, "expected": 1},
+  "1:1.5": {"chance": 1, "dropRate": 1.5, "expected": 1},
+  "1:2": {"chance": 1, "dropRate": 2, "expected": 1},
+  "1:4": {"chance": 1, "dropRate": 4, "expected": 4},
+  "1:5": {"chance": 1, "dropRate": 5, "expected": 5},
+  "1:7": {"chance": 1, "dropRate": 7, "expected": 7},
+  "1:9": {"chance": 1, "dropRate": 9, "expected": 9},
+  "1:11": {"chance": 1, "dropRate": 11, "expected": 11},
+  "1:13": {"chance": 1, "dropRate": 13, "expected": 13}
+}

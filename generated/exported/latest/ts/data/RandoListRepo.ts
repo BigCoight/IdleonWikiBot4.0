@@ -2502,7 +2502,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(87, <RandoListModel>{
             "index": 87,
-            "name": "",
+            "name": "animation_list_w5",
             "elements": [
                 "w5a1",
                 "w5a2",
@@ -2578,7 +2578,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(88, <RandoListModel>{
             "index": 88,
-            "name": "",
+            "name": "alchemy_description_x_offsets",
             "elements": [
                 "6",
                 "7",
@@ -2658,7 +2658,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(89, <RandoListModel>{
             "index": 89,
-            "name": "",
+            "name": "alchemy_description_y_offsets",
             "elements": [
                 "7",
                 "6",
@@ -2878,7 +2878,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(93, <RandoListModel>{
             "index": 93,
-            "name": "",
+            "name": "layers_removed_with_a_buff",
             "elements": [
                 "test2",
                 "test2 Copy",
@@ -2892,7 +2892,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(94, <RandoListModel>{
             "index": 94,
-            "name": "",
+            "name": "talent_icon_order",
             "elements": [
                 "42",
                 "318",
@@ -2908,7 +2908,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(95, <RandoListModel>{
             "index": 95,
-            "name": "",
+            "name": "equinox_bar_x_offsets",
             "elements": [
                 "30",
                 "185",
@@ -2940,7 +2940,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(96, <RandoListModel>{
             "index": 96,
-            "name": "",
+            "name": "equinox_bar_y_offsets",
             "elements": [
                 "113",
                 "208",
@@ -3028,7 +3028,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(100, <RandoListModel>{
             "index": 100,
-            "name": "",
+            "name": "glyphs_by_account_option",
             "elements": [
                 "Â",
                 "â",
@@ -3400,7 +3400,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(110, <RandoListModel>{
             "index": 110,
-            "name": "",
+            "name": "tempest_weapon_glyphs",
             "elements": [
                 "拳",
                 "拖",
@@ -3411,7 +3411,7 @@ export const initRandoListRepo = () => {
         }),
         new RandoListBase(111, <RandoListModel>{
             "index": 111,
-            "name": "",
+            "name": "tempest_ring_glyphs",
             "elements": [
                 "抢",
                 "抠",

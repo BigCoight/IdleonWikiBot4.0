@@ -7,5 +7,6 @@ export interface TaskModel {
     pointsBase: number,
     secondLine: GameText,
     thresholds?: number[],
-    group?: number
+    group?: number,
+    targets?: string[]
 }

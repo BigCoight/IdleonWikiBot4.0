@@ -14,7 +14,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": 2,
             "angle": -10,
             "x": 20,
-            "y": 34
+            "y": 34,
+            "researchLevel": 10
         }),
         new ResearchPostyNoteBase(1, <ResearchPostyNoteModel>{
             "index": 1,
@@ -23,7 +24,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -129,
             "angle": 13,
             "x": 125,
-            "y": 69
+            "y": 69,
+            "researchLevel": 20
         }),
         new ResearchPostyNoteBase(2, <ResearchPostyNoteModel>{
             "index": 2,
@@ -32,7 +34,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -127,
             "angle": 3,
             "x": 244,
-            "y": 29
+            "y": 29,
+            "researchLevel": 30
         }),
         new ResearchPostyNoteBase(3, <ResearchPostyNoteModel>{
             "index": 3,
@@ -41,7 +44,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": 86,
             "angle": 5,
             "x": 46,
-            "y": 158
+            "y": 158,
+            "researchLevel": 40
         }),
         new ResearchPostyNoteBase(4, <ResearchPostyNoteModel>{
             "index": 4,
@@ -50,7 +54,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": 114,
             "angle": -2,
             "x": 181,
-            "y": 180
+            "y": 180,
+            "researchLevel": 50
         }),
         new ResearchPostyNoteBase(5, <ResearchPostyNoteModel>{
             "index": 5,
@@ -59,7 +64,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -131,
             "angle": -5,
             "x": 362,
-            "y": 50
+            "y": 50,
+            "researchLevel": 60
         }),
         new ResearchPostyNoteBase(6, <ResearchPostyNoteModel>{
             "index": 6,
@@ -68,7 +74,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -135,
             "angle": 10,
             "x": 294,
-            "y": 142
+            "y": 142,
+            "researchLevel": 70
         }),
         new ResearchPostyNoteBase(7, <ResearchPostyNoteModel>{
             "index": 7,
@@ -77,7 +84,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": 190,
             "angle": -3,
             "x": 22,
-            "y": 267
+            "y": 267,
+            "researchLevel": 80
         }),
         new ResearchPostyNoteBase(8, <ResearchPostyNoteModel>{
             "index": 8,
@@ -86,7 +94,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -128,
             "angle": 8,
             "x": 473,
-            "y": 24
+            "y": 24,
+            "researchLevel": 90
         }),
         new ResearchPostyNoteBase(9, <ResearchPostyNoteModel>{
             "index": 9,
@@ -95,7 +104,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -128,
             "angle": 2,
             "x": 435,
-            "y": 144
+            "y": 144,
+            "researchLevel": 100
         }),
         new ResearchPostyNoteBase(10, <ResearchPostyNoteModel>{
             "index": 10,
@@ -104,7 +114,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": 230,
             "angle": 3,
             "x": 136,
-            "y": 271
+            "y": 271,
+            "researchLevel": 110
         }),
         new ResearchPostyNoteBase(11, <ResearchPostyNoteModel>{
             "index": 11,
@@ -113,7 +124,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": 240,
             "angle": -3,
             "x": 273,
-            "y": 267
+            "y": 267,
+            "researchLevel": 120
         }),
         new ResearchPostyNoteBase(12, <ResearchPostyNoteModel>{
             "index": 12,
@@ -122,7 +134,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -132,
             "angle": 4,
             "x": 382,
-            "y": 244
+            "y": 244,
+            "researchLevel": 130
         }),
         new ResearchPostyNoteBase(13, <ResearchPostyNoteModel>{
             "index": 13,
@@ -131,7 +144,8 @@ export const initResearchPostyNoteRepo = () => {
             "startY": -138,
             "angle": -11,
             "x": 496,
-            "y": 260
+            "y": 260,
+            "researchLevel": 140
         })    
 ]
 }

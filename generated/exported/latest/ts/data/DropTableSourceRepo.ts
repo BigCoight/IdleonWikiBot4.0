@@ -1449,25 +1449,7 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable30"
                 },
                 {
-                    "name": "Boss6",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable30"
-                },
-                {
                     "name": "Boss6A",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable30"
-                },
-                {
-                    "name": "Boss6B",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable30"
-                },
-                {
-                    "name": "Boss6C",
                     "chance": 1,
                     "rolls": 2,
                     "through": "DropTable30"
@@ -1496,25 +1478,7 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable31"
                 },
                 {
-                    "name": "Boss6",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable31"
-                },
-                {
                     "name": "Boss6A",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable31"
-                },
-                {
-                    "name": "Boss6B",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable31"
-                },
-                {
-                    "name": "Boss6C",
                     "chance": 1,
                     "rolls": 2,
                     "through": "DropTable31"
@@ -1549,25 +1513,7 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable32"
                 },
                 {
-                    "name": "Boss6",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable32"
-                },
-                {
                     "name": "Boss6A",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable32"
-                },
-                {
-                    "name": "Boss6B",
-                    "chance": 1,
-                    "rolls": 2,
-                    "through": "DropTable32"
-                },
-                {
-                    "name": "Boss6C",
                     "chance": 1,
                     "rolls": 2,
                     "through": "DropTable32"
@@ -3353,25 +3299,7 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable30"
                 },
                 {
-                    "name": "Boss6",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable30"
-                },
-                {
                     "name": "Boss6A",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable30"
-                },
-                {
-                    "name": "Boss6B",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable30"
-                },
-                {
-                    "name": "Boss6C",
                     "chance": 0.005,
                     "rolls": 2,
                     "through": "DropTable30"
@@ -3395,25 +3323,7 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable31"
                 },
                 {
-                    "name": "Boss6",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable31"
-                },
-                {
                     "name": "Boss6A",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable31"
-                },
-                {
-                    "name": "Boss6B",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable31"
-                },
-                {
-                    "name": "Boss6C",
                     "chance": 0.005,
                     "rolls": 2,
                     "through": "DropTable31"
@@ -3443,25 +3353,7 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable32"
                 },
                 {
-                    "name": "Boss6",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable32"
-                },
-                {
                     "name": "Boss6A",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable32"
-                },
-                {
-                    "name": "Boss6B",
-                    "chance": 0.005,
-                    "rolls": 2,
-                    "through": "DropTable32"
-                },
-                {
-                    "name": "Boss6C",
                     "chance": 0.005,
                     "rolls": 2,
                     "through": "DropTable32"

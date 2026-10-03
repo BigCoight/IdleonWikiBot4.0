@@ -21,7 +21,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ForgeA",
@@ -64,7 +65,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ForgeB",
@@ -103,7 +105,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bandit_Bob",
@@ -152,7 +155,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard1",
@@ -192,7 +196,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard2",
@@ -232,7 +237,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard3",
@@ -272,7 +278,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard4",
@@ -312,7 +319,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard5",
@@ -352,7 +360,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard6",
@@ -392,7 +401,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard7",
@@ -432,7 +442,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SoulCard8",
@@ -472,7 +483,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard1",
@@ -509,7 +521,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard2",
@@ -546,7 +559,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard3",
@@ -583,7 +597,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard4",
@@ -620,7 +635,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard5",
@@ -657,7 +673,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard6",
@@ -694,7 +711,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard7",
@@ -731,7 +749,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard8",
@@ -768,7 +787,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard9",
@@ -805,7 +825,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard10",
@@ -842,7 +863,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "CritterCard11",
@@ -879,7 +901,8 @@
       "expType": 10,
       "defence": 100,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -908,7 +931,8 @@
       "expType": 12,
       "defence": 100,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -937,7 +961,8 @@
       "expType": 12,
       "defence": 100,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -966,7 +991,8 @@
       "expType": 0,
       "defence": 2,
       "moveSpeed": 4,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "riftAll",
@@ -1008,7 +1034,8 @@
       "expType": 0,
       "defence": 2,
       "moveSpeed": 4,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rift1",
@@ -1044,7 +1071,8 @@
       "expType": 0,
       "defence": 2,
       "moveSpeed": 4,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rift2",
@@ -1080,7 +1108,8 @@
       "expType": 0,
       "defence": 2,
       "moveSpeed": 4,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rift3",
@@ -1116,7 +1145,8 @@
       "expType": 0,
       "defence": 2,
       "moveSpeed": 4,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rift4",
@@ -1152,7 +1182,8 @@
       "expType": 0,
       "defence": 2,
       "moveSpeed": 3,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rift5",
@@ -1188,7 +1219,8 @@
       "expType": 0,
       "defence": 2,
       "moveSpeed": 4,
-      "damages": [5, 1]
+      "damages": [5, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogP",
@@ -1225,7 +1257,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [50, 1]
+      "damages": [50, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogNest",
@@ -1260,7 +1293,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogD",
@@ -1297,7 +1331,8 @@
       "expType": 0,
       "defence": 110,
       "moveSpeed": 3,
-      "damages": [45, 1]
+      "damages": [45, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogY",
@@ -1334,7 +1369,8 @@
       "expType": 0,
       "defence": 110,
       "moveSpeed": 3,
-      "damages": [45, 1]
+      "damages": [45, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogR",
@@ -1371,7 +1407,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 0,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogW",
@@ -1408,7 +1445,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 6,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogGG",
@@ -1445,7 +1483,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "frogGR",
@@ -1482,7 +1521,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "frogGR2",
@@ -1519,7 +1559,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "frogGR3",
@@ -1556,7 +1597,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogGR4",
@@ -1593,7 +1635,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "Meteor",
@@ -1628,7 +1671,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 0,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rocky",
@@ -1665,7 +1709,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "cactus",
@@ -1702,7 +1747,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "totem",
@@ -1739,7 +1785,8 @@
       "expType": 0,
       "defence": 260,
       "moveSpeed": 2,
-      "damages": [125, 1]
+      "damages": [125, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "target",
@@ -1776,7 +1823,8 @@
       "expType": 0,
       "defence": 300,
       "moveSpeed": 5,
-      "damages": [150, 1]
+      "damages": [150, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "steakR",
@@ -1813,7 +1861,8 @@
       "expType": 0,
       "defence": 260,
       "moveSpeed": 4,
-      "damages": [125, 1]
+      "damages": [125, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "potatoB",
@@ -1850,7 +1899,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "snakeZ",
@@ -1887,7 +1937,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "snakeZ2",
@@ -1924,7 +1975,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "snakeZ3",
@@ -1961,7 +2013,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [50, 1]
+      "damages": [50, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "iceknight",
@@ -1998,7 +2051,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "iceBossZ",
@@ -2036,7 +2090,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "iceBossZ2",
@@ -2074,7 +2129,8 @@
       "expType": 0,
       "defence": 3400,
       "moveSpeed": 4,
-      "damages": [2000, 1]
+      "damages": [2000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "iceBossZ3",
@@ -2112,7 +2168,8 @@
       "expType": 0,
       "defence": 150,
       "moveSpeed": 4,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Crystal0",
@@ -2170,7 +2227,8 @@
       "expType": 0,
       "defence": 180,
       "moveSpeed": 4,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Crystal1",
@@ -2228,7 +2286,8 @@
       "expType": 0,
       "defence": 180,
       "moveSpeed": 5,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Crystal2",
@@ -2286,7 +2345,8 @@
       "expType": 0,
       "defence": 180,
       "moveSpeed": 5,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Crystal3",
@@ -2342,7 +2402,8 @@
       "expType": 0,
       "defence": 180,
       "moveSpeed": 5,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Crystal4",
@@ -2391,7 +2452,8 @@
       "expType": 0,
       "defence": 180,
       "moveSpeed": 5,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Crystal5",
@@ -2441,7 +2503,8 @@
       "expType": 0,
       "defence": 180,
       "moveSpeed": 5,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Crystal6",
@@ -2487,7 +2550,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mushG",
@@ -2555,7 +2619,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogG",
@@ -2631,7 +2696,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "beanG",
@@ -2692,7 +2758,8 @@
       "expType": 0,
       "defence": 4,
       "moveSpeed": 4,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "slimeG",
@@ -2766,7 +2833,8 @@
       "expType": 0,
       "defence": 5,
       "moveSpeed": 7,
-      "damages": [5, 1]
+      "damages": [5, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "snakeG",
@@ -2836,7 +2904,8 @@
       "expType": 0,
       "defence": 6,
       "moveSpeed": 6,
-      "damages": [9, 1]
+      "damages": [9, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "carrotO",
@@ -2889,7 +2958,8 @@
       "expType": 0,
       "defence": 7,
       "moveSpeed": 4,
-      "damages": [13, 1]
+      "damages": [13, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "goblinG",
@@ -2949,7 +3019,8 @@
       "expType": 0,
       "defence": 6,
       "moveSpeed": 3,
-      "damages": [15, 1]
+      "damages": [15, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "plank",
@@ -3011,7 +3082,8 @@
       "expType": 0,
       "defence": 60,
       "moveSpeed": 3,
-      "damages": [45, 1]
+      "damages": [45, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "frogBIG",
@@ -3074,7 +3146,8 @@
       "expType": 0,
       "defence": 150,
       "moveSpeed": 4,
-      "damages": [20, 1]
+      "damages": [20, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "branch",
@@ -3134,7 +3207,8 @@
       "expType": 0,
       "defence": 200,
       "moveSpeed": 5,
-      "damages": [40, 1]
+      "damages": [40, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "acorn",
@@ -3186,7 +3260,8 @@
       "expType": 0,
       "defence": 500,
       "moveSpeed": 4,
-      "damages": [75, 1]
+      "damages": [75, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mushW",
@@ -3240,7 +3315,8 @@
       "expType": 0,
       "defence": 100,
       "moveSpeed": 4,
-      "damages": [150, 1]
+      "damages": [150, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "poopSmall",
@@ -3303,7 +3379,8 @@
       "expType": 0,
       "defence": 180,
       "moveSpeed": 8,
-      "damages": [220, 1]
+      "damages": [220, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ratB",
@@ -3358,7 +3435,8 @@
       "expType": 0,
       "defence": 120,
       "moveSpeed": 3,
-      "damages": [250, 1]
+      "damages": [250, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "poopD",
@@ -3409,7 +3487,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [50, 1]
+      "damages": [50, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rockG",
@@ -3444,7 +3523,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [50, 1]
+      "damages": [50, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rockB",
@@ -3479,7 +3559,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [50, 1]
+      "damages": [50, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "rockS",
@@ -3514,7 +3595,8 @@
       "expType": 0,
       "defence": 20,
       "moveSpeed": 5,
-      "damages": [15, 1]
+      "damages": [15, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "jarSand",
@@ -3568,7 +3650,8 @@
       "expType": 0,
       "defence": 25,
       "moveSpeed": 4,
-      "damages": [22, 1]
+      "damages": [22, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mimicA",
@@ -3629,7 +3712,8 @@
       "expType": 0,
       "defence": 30,
       "moveSpeed": 4,
-      "damages": [28, 1]
+      "damages": [28, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "crabcake",
@@ -3689,7 +3773,8 @@
       "expType": 0,
       "defence": 45,
       "moveSpeed": 4,
-      "damages": [38, 1]
+      "damages": [38, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "coconut",
@@ -3749,7 +3834,8 @@
       "expType": 0,
       "defence": 60,
       "moveSpeed": 3,
-      "damages": [52, 1]
+      "damages": [52, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "sandcastle",
@@ -3809,7 +3895,8 @@
       "expType": 0,
       "defence": 80,
       "moveSpeed": 5,
-      "damages": [60, 1]
+      "damages": [60, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "pincermin",
@@ -3868,7 +3955,8 @@
       "expType": 0,
       "defence": 100,
       "moveSpeed": 6,
-      "damages": [70, 1]
+      "damages": [70, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "potato",
@@ -3920,7 +4008,8 @@
       "expType": 0,
       "defence": 150,
       "moveSpeed": 5,
-      "damages": [100, 1]
+      "damages": [100, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "steak",
@@ -3979,7 +4068,8 @@
       "expType": 0,
       "defence": 185,
       "moveSpeed": 4,
-      "damages": [120, 1]
+      "damages": [120, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "moonman",
@@ -4034,7 +4124,8 @@
       "expType": 0,
       "defence": 230,
       "moveSpeed": 3,
-      "damages": [140, 1]
+      "damages": [140, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "sandgiant",
@@ -4093,7 +4184,8 @@
       "expType": 0,
       "defence": 250,
       "moveSpeed": 4,
-      "damages": [155, 1]
+      "damages": [155, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "snailZ",
@@ -4152,7 +4244,8 @@
       "expType": 0,
       "defence": 290,
       "moveSpeed": 4,
-      "damages": [155, 1]
+      "damages": [155, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "sheep",
@@ -4212,7 +4305,8 @@
       "expType": 0,
       "defence": 330,
       "moveSpeed": 4,
-      "damages": [170, 1]
+      "damages": [170, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "flake",
@@ -4266,7 +4360,8 @@
       "expType": 0,
       "defence": 360,
       "moveSpeed": 4,
-      "damages": [195, 1]
+      "damages": [195, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "stache",
@@ -4326,7 +4421,8 @@
       "expType": 0,
       "defence": 2500,
       "moveSpeed": 6,
-      "damages": [2500, 1]
+      "damages": [2500, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ram",
@@ -4380,7 +4476,8 @@
       "expType": 0,
       "defence": 425,
       "moveSpeed": 4,
-      "damages": [220, 1]
+      "damages": [220, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "bloque",
@@ -4440,7 +4537,8 @@
       "expType": 0,
       "defence": 550,
       "moveSpeed": 3,
-      "damages": [260, 1]
+      "damages": [260, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mamoth",
@@ -4495,7 +4593,8 @@
       "expType": 0,
       "defence": 750,
       "moveSpeed": 6,
-      "damages": [300, 1]
+      "damages": [300, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "snowball",
@@ -4550,7 +4649,8 @@
       "expType": 0,
       "defence": 950,
       "moveSpeed": 4,
-      "damages": [340, 1]
+      "damages": [340, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "penguin",
@@ -4609,7 +4709,8 @@
       "expType": 0,
       "defence": 1100,
       "moveSpeed": 4,
-      "damages": [380, 1]
+      "damages": [380, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "thermostat",
@@ -4670,7 +4771,8 @@
       "expType": 0,
       "defence": 1250,
       "moveSpeed": 4,
-      "damages": [450, 1]
+      "damages": [450, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "glass",
@@ -4729,7 +4831,8 @@
       "expType": 0,
       "defence": 1500,
       "moveSpeed": 6,
-      "damages": [550, 1]
+      "damages": [550, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "snakeB",
@@ -4788,7 +4891,8 @@
       "expType": 0,
       "defence": 1800,
       "moveSpeed": 4,
-      "damages": [650, 1]
+      "damages": [650, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "speaker",
@@ -4841,7 +4945,8 @@
       "expType": 0,
       "defence": 2400,
       "moveSpeed": 4,
-      "damages": [800, 1]
+      "damages": [800, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "eye",
@@ -4894,7 +4999,8 @@
       "expType": 0,
       "defence": 100,
       "moveSpeed": 0,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Iceball",
@@ -4929,7 +5035,8 @@
       "expType": 0,
       "defence": 2000,
       "moveSpeed": 4,
-      "damages": [1250, 1]
+      "damages": [1250, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mushP",
@@ -4982,7 +5089,8 @@
       "expType": 0,
       "defence": 2700,
       "moveSpeed": 4,
-      "damages": [1500, 1]
+      "damages": [1500, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4a2",
@@ -5037,7 +5145,8 @@
       "expType": 0,
       "defence": 3600,
       "moveSpeed": 4,
-      "damages": [1750, 1]
+      "damages": [1750, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4a3",
@@ -5090,7 +5199,8 @@
       "expType": 0,
       "defence": 4225,
       "moveSpeed": 3,
-      "damages": [2200, 1]
+      "damages": [2200, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "demonP",
@@ -5143,7 +5253,8 @@
       "expType": 0,
       "defence": 5150,
       "moveSpeed": 6,
-      "damages": [2600, 1]
+      "damages": [2600, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4b2",
@@ -5196,7 +5307,8 @@
       "expType": 0,
       "defence": 5650,
       "moveSpeed": 7,
-      "damages": [3000, 1]
+      "damages": [3000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4b1",
@@ -5249,7 +5361,8 @@
       "expType": 0,
       "defence": 6200,
       "moveSpeed": 4,
-      "damages": [3500, 1]
+      "damages": [3500, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4b3",
@@ -5303,7 +5416,8 @@
       "expType": 0,
       "defence": 6900,
       "moveSpeed": 4,
-      "damages": [4300, 1]
+      "damages": [4300, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4b4",
@@ -5356,7 +5470,8 @@
       "expType": 0,
       "defence": 7700,
       "moveSpeed": 6,
-      "damages": [5000, 1]
+      "damages": [5000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4b5",
@@ -5409,7 +5524,8 @@
       "expType": 0,
       "defence": 8700,
       "moveSpeed": 4,
-      "damages": [5800, 1]
+      "damages": [5800, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4c1",
@@ -5462,7 +5578,8 @@
       "expType": 0,
       "defence": 9600,
       "moveSpeed": 4,
-      "damages": [6700, 1]
+      "damages": [6700, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4c2",
@@ -5521,7 +5638,8 @@
       "expType": 0,
       "defence": 10500,
       "moveSpeed": 4,
-      "damages": [7500, 1]
+      "damages": [7500, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4c3",
@@ -5574,7 +5692,8 @@
       "expType": 0,
       "defence": 11000,
       "moveSpeed": 6,
-      "damages": [8000, 1]
+      "damages": [8000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w4c4",
@@ -5627,7 +5746,8 @@
       "expType": 0,
       "defence": 12000,
       "moveSpeed": 3,
-      "damages": [10000, 1]
+      "damages": [10000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5a1",
@@ -5687,7 +5807,8 @@
       "expType": 0,
       "defence": 12000,
       "moveSpeed": 4,
-      "damages": [12000, 1]
+      "damages": [12000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5a2",
@@ -5747,7 +5868,8 @@
       "expType": 0,
       "defence": 12000,
       "moveSpeed": 4,
-      "damages": [12000, 1]
+      "damages": [12000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5a3",
@@ -5806,7 +5928,8 @@
       "expType": 0,
       "defence": 17000,
       "moveSpeed": 5,
-      "damages": [14000, 1]
+      "damages": [14000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5a4",
@@ -5866,7 +5989,8 @@
       "expType": 0,
       "defence": 17000,
       "moveSpeed": 3,
-      "damages": [16000, 1]
+      "damages": [16000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5a5",
@@ -5926,7 +6050,8 @@
       "expType": 0,
       "defence": 17000,
       "moveSpeed": 3,
-      "damages": [18000, 1]
+      "damages": [18000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5b1",
@@ -5985,7 +6110,8 @@
       "expType": 0,
       "defence": 17000,
       "moveSpeed": 3,
-      "damages": [18000, 1]
+      "damages": [18000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5b2",
@@ -6044,7 +6170,8 @@
       "expType": 0,
       "defence": 26000,
       "moveSpeed": 3,
-      "damages": [20000, 1]
+      "damages": [20000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5b3",
@@ -6104,7 +6231,8 @@
       "expType": 0,
       "defence": 26000,
       "moveSpeed": 3,
-      "damages": [20000, 1]
+      "damages": [20000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5b4",
@@ -6164,7 +6292,8 @@
       "expType": 0,
       "defence": 26000,
       "moveSpeed": 4,
-      "damages": [20000, 1]
+      "damages": [20000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5b5",
@@ -6223,7 +6352,8 @@
       "expType": 0,
       "defence": 36000,
       "moveSpeed": 3,
-      "damages": [25000, 1]
+      "damages": [25000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5b6",
@@ -6283,7 +6413,8 @@
       "expType": 0,
       "defence": 45000,
       "moveSpeed": 4,
-      "damages": [25000, 1]
+      "damages": [25000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5c1",
@@ -6336,7 +6467,8 @@
       "expType": 0,
       "defence": 50000,
       "moveSpeed": 2,
-      "damages": [200000, 1]
+      "damages": [200000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w5c2",
@@ -6390,7 +6522,8 @@
       "expType": 0,
       "defence": 50000,
       "moveSpeed": 5,
-      "damages": [30000, 1]
+      "damages": [30000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6a1",
@@ -6404,6 +6537,20 @@
           "quantity": 4,
           "kind": "Recipe",
           "questLink": null
+        },
+        {
+          "item": "EquipmentHats90",
+          "chance": 5e-07,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Straw Hat found in the Ninja Castle)"
+        },
+        {
+          "item": "EquipmentHats91",
+          "chance": 3.4000000000000003e-07,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Wig Bandana found in the Ninja Castle)"
         },
         {"item": "DropTable29", "chance": 0.0025, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
@@ -6449,7 +6596,8 @@
       "expType": 0,
       "defence": 60000,
       "moveSpeed": 4,
-      "damages": [40000, 1]
+      "damages": [40000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6a2",
@@ -6465,6 +6613,13 @@
           "questLink": null
         },
         {"item": "CardsI2", "chance": 2e-05, "quantity": 1, "kind": "Card", "questLink": null},
+        {
+          "item": "EquipmentHats104",
+          "chance": 4e-07,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Charcoal Hat found in the Ninja Castle)"
+        },
         {"item": "DropTable29", "chance": 0.0028, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
       "displayName": "Ricecake"
@@ -6509,7 +6664,8 @@
       "expType": 0,
       "defence": 75000,
       "moveSpeed": 4,
-      "damages": [50000, 1]
+      "damages": [50000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6a3",
@@ -6523,6 +6679,13 @@
           "quantity": 6,
           "kind": "Recipe",
           "questLink": null
+        },
+        {
+          "item": "EquipmentHats92",
+          "chance": 2.3120000000000003e-07,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Funky Hat found in the Ninja Castle)"
         },
         {"item": "DropTable29", "chance": 0.0031, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
@@ -6568,7 +6731,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 6,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6a4",
@@ -6582,6 +6746,20 @@
           "quantity": 7,
           "kind": "Recipe",
           "questLink": null
+        },
+        {
+          "item": "EquipmentHats93",
+          "chance": 1.5721600000000002e-07,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Reinforced Headband found in the Ninja Castle)"
+        },
+        {
+          "item": "EquipmentHats94",
+          "chance": 1.0690688000000003e-07,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Shogun Helmet found in the Ninja Castle)"
         },
         {"item": "DropTable29", "chance": 0.0034, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
@@ -6627,7 +6805,8 @@
       "expType": 0,
       "defence": 130000,
       "moveSpeed": 3,
-      "damages": [90000, 1]
+      "damages": [90000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6a5",
@@ -6636,6 +6815,13 @@
         {"item": "SpiA5", "chance": 0.14, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "InvStorageD", "chance": 5e-07, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsI5", "chance": 8e-06, "quantity": 1, "kind": "Card", "questLink": null},
+        {
+          "item": "EquipmentHats95",
+          "chance": 7.269667840000002e-08,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Gilded Headband found in the Ninja Castle)"
+        },
         {"item": "DropTable29", "chance": 0.0037, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
       "displayName": "Woodlin Spirit"
@@ -6680,7 +6866,8 @@
       "expType": 0,
       "defence": 200000,
       "moveSpeed": 5,
-      "damages": [100000, 1]
+      "damages": [100000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6b1",
@@ -6688,6 +6875,13 @@
         {"item": "COIN", "chance": 0.5, "quantity": 130000, "kind": "Coin", "questLink": null},
         {"item": "SpiB1", "chance": 0.14, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsI6", "chance": 6e-06, "quantity": 1, "kind": "Card", "questLink": null},
+        {
+          "item": "EquipmentHats96",
+          "chance": 4.943374131200002e-08,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Bamboo Hat found in the Ninja Castle)"
+        },
         {"item": "DropTable30", "chance": 0.0025, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
       "displayName": "Bamboo Spirit"
@@ -6732,7 +6926,8 @@
       "expType": 0,
       "defence": 300000,
       "moveSpeed": 6,
-      "damages": [120000, 1]
+      "damages": [120000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6b2",
@@ -6748,6 +6943,13 @@
           "questLink": null
         },
         {"item": "CardsI7", "chance": 5e-06, "quantity": 1, "kind": "Card", "questLink": null},
+        {
+          "item": "EquipmentHats97",
+          "chance": 3.361494409216001e-08,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Festive Beast Mask found in the Ninja Castle)"
+        },
         {"item": "DropTable30", "chance": 0.0025, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
       "displayName": "Lantern Spirit"
@@ -6792,7 +6994,8 @@
       "expType": 0,
       "defence": 400000,
       "moveSpeed": 5,
-      "damages": [140000, 1]
+      "damages": [140000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6b3",
@@ -6806,6 +7009,13 @@
           "quantity": 27,
           "kind": "Recipe",
           "questLink": null
+        },
+        {
+          "item": "EquipmentHats98",
+          "chance": 2.2858161982668813e-08,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Heiress Headdress found in the Ninja Castle)"
         },
         {"item": "DropTable30", "chance": 0.0029, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
@@ -6851,7 +7061,8 @@
       "expType": 0,
       "defence": 500000,
       "moveSpeed": 3,
-      "damages": [170000, 1]
+      "damages": [170000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6b4",
@@ -6865,6 +7076,13 @@
           "quantity": 26,
           "kind": "Recipe",
           "questLink": null
+        },
+        {
+          "item": "EquipmentHats99",
+          "chance": 1.5543550148214793e-08,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Spirited Mane found in the Ninja Castle)"
         },
         {"item": "DropTable30", "chance": 0.0031, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
@@ -6910,7 +7128,8 @@
       "expType": 0,
       "defence": 650000,
       "moveSpeed": 3,
-      "damages": [250000, 1]
+      "damages": [250000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6c1",
@@ -6924,6 +7143,13 @@
           "quantity": 25,
           "kind": "Recipe",
           "questLink": null
+        },
+        {
+          "item": "EquipmentHats100",
+          "chance": 1.056961410078606e-08,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Fiery Mane found in the Ninja Castle)"
         },
         {"item": "DropTable31", "chance": 0.0033, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
@@ -6969,7 +7195,8 @@
       "expType": 0,
       "defence": 800000,
       "moveSpeed": 4,
-      "damages": [300000, 1]
+      "damages": [300000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6c2",
@@ -7045,7 +7272,8 @@
       "expType": 0,
       "defence": 1000000,
       "moveSpeed": 3,
-      "damages": [400000, 1]
+      "damages": [400000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6d1",
@@ -7053,6 +7281,13 @@
         {"item": "COIN", "chance": 0.5, "quantity": 350000, "kind": "Coin", "questLink": null},
         {"item": "SpiD1", "chance": 0.11, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsI12", "chance": 6e-07, "quantity": 1, "kind": "Card", "questLink": null},
+        {
+          "item": "EquipmentHats102",
+          "chance": 4.887389560203475e-09,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Fanned Blossomage found in the Ninja Castle)"
+        },
         {"item": "DropTable32", "chance": 0.0028, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
       "displayName": "Royal Egg"
@@ -7097,7 +7332,8 @@
       "expType": 0,
       "defence": 1500000,
       "moveSpeed": 5,
-      "damages": [500000, 1]
+      "damages": [500000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6d2",
@@ -7111,6 +7347,13 @@
           "quantity": 24,
           "kind": "Recipe",
           "questLink": null
+        },
+        {
+          "item": "EquipmentHats103",
+          "chance": 3.323424900938363e-09,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Dainty Brim found in the Ninja Castle)"
         },
         {"item": "DropTable32", "chance": 0.0035, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
@@ -7156,7 +7399,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w6d3",
@@ -7166,6 +7410,13 @@
         {"item": "CardsI14", "chance": 4e-07, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "Line14", "chance": 3.3e-09, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "Quest95", "chance": 0.0001, "quantity": 1, "kind": "Item", "questLink": null},
+        {
+          "item": "EquipmentHats101",
+          "chance": 7.187337588534522e-09,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Mob Cosplay Craze, and the Guardian Mane found in the Ninja Castle)"
+        },
         {"item": "DropTable32", "chance": 0.0035, "quantity": 1, "kind": "SubTable", "questLink": null}
       ],
       "displayName": "Samurai Guardian"
@@ -7210,7 +7461,8 @@
       "expType": 0,
       "defence": 10,
       "moveSpeed": 6,
-      "damages": [100000, 1]
+      "damages": [100000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "caveA",
@@ -7246,7 +7498,8 @@
       "expType": 0,
       "defence": 10,
       "moveSpeed": 3,
-      "damages": [10000, 1]
+      "damages": [10000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "caveB",
@@ -7297,7 +7550,8 @@
       "expType": 0,
       "defence": 1000000000,
       "moveSpeed": 4,
-      "damages": [500000, 1]
+      "damages": [500000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "caveC",
@@ -7351,7 +7605,8 @@
       "expType": 0,
       "defence": 10,
       "moveSpeed": 3,
-      "damages": [100000, 1]
+      "damages": [100000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "caveD",
@@ -7402,7 +7657,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 5,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "reindeer",
@@ -7438,7 +7694,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a1",
@@ -7497,7 +7754,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a2",
@@ -7556,7 +7814,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a3",
@@ -7615,7 +7874,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a4",
@@ -7675,7 +7935,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a5",
@@ -7734,7 +7995,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a6",
@@ -7786,7 +8048,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a7",
@@ -7846,7 +8109,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a8",
@@ -7898,7 +8162,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a10",
@@ -7950,7 +8215,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 2,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a9",
@@ -8002,7 +8268,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a11",
@@ -8062,7 +8329,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7a12",
@@ -8121,7 +8389,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b1",
@@ -8181,7 +8450,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b2",
@@ -8240,7 +8510,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b3",
@@ -8299,7 +8570,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b4",
@@ -8359,7 +8631,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b5",
@@ -8418,7 +8691,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b6",
@@ -8477,7 +8751,8 @@
       "expType": 0,
       "defence": 8000000000000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b7",
@@ -8536,7 +8811,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b8",
@@ -8595,7 +8871,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b9",
@@ -8655,7 +8932,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b10",
@@ -8714,7 +8992,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b11",
@@ -8774,7 +9053,8 @@
       "expType": 0,
       "defence": 1000000000,
       "moveSpeed": 4,
-      "damages": [600000000, 1]
+      "damages": [600000000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7b12",
@@ -8834,7 +9114,8 @@
       "expType": 0,
       "defence": 5,
       "moveSpeed": 4,
-      "damages": [100, 1]
+      "damages": [100, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -8863,7 +9144,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "w7d1",
@@ -8901,7 +9183,8 @@
       "expType": 0,
       "defence": 25,
       "moveSpeed": 4,
-      "damages": [30, 1]
+      "damages": [30, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mushR",
@@ -8953,7 +9236,8 @@
       "expType": 0,
       "defence": 228,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "shovelR",
@@ -8998,7 +9282,8 @@
       "expType": 0,
       "defence": 100,
       "moveSpeed": 4,
-      "damages": [200, 1]
+      "damages": [200, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "skele",
@@ -9043,7 +9328,8 @@
       "expType": 0,
       "defence": 2600,
       "moveSpeed": 4,
-      "damages": [3000, 1]
+      "damages": [3000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "skele2",
@@ -9096,7 +9382,8 @@
       "expType": 0,
       "defence": 105,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "wolfA",
@@ -9110,7 +9397,21 @@
         {"item": "Quest17", "chance": 0.3, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable1", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable2", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable3", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable3", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key1",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Amarok"
     },
@@ -9164,7 +9465,8 @@
       "expType": 0,
       "defence": 1750,
       "moveSpeed": 3,
-      "damages": [1200, 1]
+      "damages": [1200, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "wolfB",
@@ -9179,7 +9481,21 @@
         {"item": "Quest29", "chance": 0.2, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable1", "chance": 1, "quantity": 4, "kind": "SubTable", "questLink": null},
         {"item": "DropTable2", "chance": 1, "quantity": 4, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable3", "chance": 1, "quantity": 4, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable3", "chance": 1, "quantity": 4, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key1",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Chaotic Amarok"
     },
@@ -9233,7 +9549,8 @@
       "expType": 0,
       "defence": 8000,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "wolfC",
@@ -9248,7 +9565,21 @@
         {"item": "StoneZ1", "chance": 0.25, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "Quest17", "chance": 0.5, "quantity": 6, "kind": "Item", "questLink": null},
         {"item": "Quest29", "chance": 0.5, "quantity": 2, "kind": "Item", "questLink": null},
-        {"item": "DropTable3", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable3", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key1",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Radiant Amarok"
     },
@@ -9302,7 +9633,8 @@
       "expType": 0,
       "defence": 550,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss2A",
@@ -9323,7 +9655,21 @@
         {"item": "EfauntDrop1", "chance": 0.3, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable6", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable7", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable8", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable8", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key2",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Efaunt"
     },
@@ -9377,7 +9723,8 @@
       "expType": 0,
       "defence": 3500,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss2B",
@@ -9391,7 +9738,21 @@
         {"item": "EfauntDrop1", "chance": 0.4, "quantity": 3, "kind": "Item", "questLink": null},
         {"item": "EfauntDrop2", "chance": 0.2, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable7", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable8", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable8", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key2",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Chaotic Efaunt"
     },
@@ -9445,7 +9806,8 @@
       "expType": 0,
       "defence": 15000,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss2C",
@@ -9459,7 +9821,21 @@
         {"item": "EfauntDrop1", "chance": 0.9, "quantity": 12, "kind": "Item", "questLink": null},
         {"item": "EfauntDrop2", "chance": 0.5, "quantity": 4, "kind": "Item", "questLink": null},
         {"item": "EquipmentCape4", "chance": 0.0007, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "DropTable8", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable8", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key2",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Gilded Efaunt"
     },
@@ -9513,11 +9889,13 @@
       "expType": 0,
       "defence": 2250,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss3A",
       "drops": [
+        {"item": "Crystal3", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 4000, "kind": "Coin", "questLink": null},
         {"item": "CardsZ8", "chance": 0.007, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "ObolChizoarA", "chance": 0.0008, "quantity": 1, "kind": "Item", "questLink": null},
@@ -9531,7 +9909,21 @@
         {"item": "Chiz0", "chance": 0.3, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable14", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable15", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable16", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable16", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key3",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Chizoar"
     },
@@ -9583,11 +9975,13 @@
       "expType": 0,
       "defence": 7500,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss3B",
       "drops": [
+        {"item": "Crystal3", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 4000, "kind": "Coin", "questLink": null},
         {"item": "CardsZ9", "chance": 0.004, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "ObolChizoarA", "chance": 0.002, "quantity": 1, "kind": "Item", "questLink": null},
@@ -9601,7 +9995,21 @@
         {"item": "Chiz0", "chance": 0.4, "quantity": 3, "kind": "Item", "questLink": null},
         {"item": "Chiz1", "chance": 0.2, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable15", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable16", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable16", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key3",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Chaotic Chizoar"
     },
@@ -9653,11 +10061,13 @@
       "expType": 0,
       "defence": 25000,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss3C",
       "drops": [
+        {"item": "Crystal3", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 4000, "kind": "Coin", "questLink": null},
         {"item": "CardsZ16", "chance": 0.002, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "ObolChizoarA", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
@@ -9672,7 +10082,21 @@
         {"item": "Chiz0", "chance": 0.5, "quantity": 7, "kind": "Item", "questLink": null},
         {"item": "Chiz1", "chance": 0.5, "quantity": 2, "kind": "Item", "questLink": null},
         {"item": "StoneZ2", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "DropTable16", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable16", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key3",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Blighted Chizoar"
     },
@@ -9726,18 +10150,34 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss4A",
       "drops": [
+        {"item": "Crystal4", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 1000000, "kind": "Coin", "questLink": null},
         {"item": "CardsZ10", "chance": 0.004, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "ObolTroll", "chance": 0.0002, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "TrollPart", "chance": 0.13, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable19", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable20", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable21", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable21", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key4",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Massive Troll"
     },
@@ -9791,18 +10231,34 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss4B",
       "drops": [
+        {"item": "Crystal4", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 5000000, "kind": "Coin", "questLink": null},
         {"item": "CardsZ11", "chance": 0.002, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "ObolTroll", "chance": 0.0008, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "TrollPart", "chance": 0.3, "quantity": 2, "kind": "Item", "questLink": null},
         {"item": "DropTable19", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable20", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable21", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable21", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key4",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Chaotic Troll"
     },
@@ -9856,11 +10312,13 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss4C",
       "drops": [
+        {"item": "Crystal4", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 20000000, "kind": "Coin", "questLink": null},
         {"item": "CardsZ17", "chance": 0.003, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "ObolTroll", "chance": 0.007, "quantity": 1, "kind": "Item", "questLink": null},
@@ -9869,7 +10327,21 @@
         {"item": "StoneZ2", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable19", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable20", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable21", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable21", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key4",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Blitzkrieg Troll"
     },
@@ -9923,11 +10395,13 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss5A",
       "drops": [
+        {"item": "Crystal5", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 1000000, "kind": "Coin", "questLink": null},
         {"item": "KrukPart", "chance": 0.04, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsZ18", "chance": 0.0008, "quantity": 1, "kind": "Card", "questLink": null},
@@ -9942,7 +10416,21 @@
         {"item": "StoneA6", "chance": 0.05, "quantity": 3, "kind": "Item", "questLink": null},
         {"item": "DropTable25", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable26", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable27", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable27", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key5",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Kattlekruk"
     },
@@ -9996,11 +10484,13 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss5B",
       "drops": [
+        {"item": "Crystal5", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 5000000, "kind": "Coin", "questLink": null},
         {"item": "KrukPart", "chance": 0.1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "KrukPart2", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
@@ -10016,7 +10506,21 @@
         {"item": "CardsZ19", "chance": 0.0008, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "DropTable25", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable26", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable27", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable27", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key5",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Chaotic Kattlekruk"
     },
@@ -10070,11 +10574,13 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss5C",
       "drops": [
+        {"item": "Crystal5", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 20000000, "kind": "Coin", "questLink": null},
         {"item": "KrukPart", "chance": 0.4, "quantity": 2, "kind": "Item", "questLink": null},
         {"item": "KrukPart2", "chance": 0.08, "quantity": 1, "kind": "Item", "questLink": null},
@@ -10090,7 +10596,21 @@
         {"item": "StoneHelm7", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsZ20", "chance": 0.0008, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "EquipmentCape13", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "DropTable25", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable25", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        },
+        {
+          "item": "Key5",
+          "chance": 0.04,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: Bosses can now drop Boss Keys, 1/25 per level)"
+        }
       ],
       "displayName": "Sacrilegious Kattlekruk"
     },
@@ -10144,21 +10664,30 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Boss6A",
       "drops": [
+        {"item": "Crystal6", "chance": 1, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "COIN", "chance": 1, "quantity": 1000000, "kind": "Coin", "questLink": null},
         {"item": "EmpPart", "chance": 0.04, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsZ21", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "CardsZ22", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "CardsZ23", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "CardsZ22", "chance": 0.0005, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "CardsZ23", "chance": 0.0001, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "EquipmentCape17", "chance": 2.5e-05, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "ObolEmp", "chance": 4e-05, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "DropTable30", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
         {"item": "DropTable31", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable32", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
+        {"item": "DropTable32", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
+        {
+          "item": "PremiumGem",
+          "chance": 0.08333333333333333,
+          "quantity": 1,
+          "kind": "Item",
+          "questLink": "(Merit: World bosses can now drop gems, 1/12 per level; the first 150 boss fights)"
+        }
       ],
       "displayName": "Emperor"
     },
@@ -10212,24 +10741,10 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
-    "drops": {
-      "monster": "Boss6B",
-      "drops": [
-        {"item": "COIN", "chance": 1, "quantity": 1000000, "kind": "Coin", "questLink": null},
-        {"item": "EmpPart", "chance": 0.04, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "CardsZ21", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "CardsZ22", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "CardsZ23", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "EquipmentCape17", "chance": 2.5e-05, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "ObolEmp", "chance": 4e-05, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "DropTable30", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable31", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable32", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
-      ],
-      "displayName": "Chaotic Emperor"
-    },
+    "drops": null,
     "mapData": null,
     "navigation": {
       "internalName": "Boss6B",
@@ -10280,24 +10795,10 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
-    "drops": {
-      "monster": "Boss6C",
-      "drops": [
-        {"item": "COIN", "chance": 1, "quantity": 1000000, "kind": "Coin", "questLink": null},
-        {"item": "EmpPart", "chance": 0.04, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "CardsZ21", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "CardsZ22", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "CardsZ23", "chance": 0.001, "quantity": 1, "kind": "Card", "questLink": null},
-        {"item": "EquipmentCape17", "chance": 2.5e-05, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "ObolEmp", "chance": 4e-05, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "DropTable30", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable31", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null},
-        {"item": "DropTable32", "chance": 1, "quantity": 2, "kind": "SubTable", "questLink": null}
-      ],
-      "displayName": "Sovereign Emperor"
-    },
+    "drops": null,
     "mapData": null,
     "navigation": {
       "internalName": "Boss6C",
@@ -10348,7 +10849,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "poopBig",
@@ -10411,7 +10913,8 @@
       "expType": 0,
       "defence": 300,
       "moveSpeed": 6,
-      "damages": [400, 20]
+      "damages": [400, 20],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "babayaga",
@@ -10467,7 +10970,8 @@
       "expType": 0,
       "defence": 5,
       "moveSpeed": 3,
-      "damages": [100, 1]
+      "damages": [100, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "slimeB",
@@ -10515,7 +11019,8 @@
       "expType": 0,
       "defence": 5,
       "moveSpeed": 3,
-      "damages": [100, 1]
+      "damages": [100, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -10544,7 +11049,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 5,
-      "damages": [500, 20]
+      "damages": [500, 20],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "babaHour",
@@ -10607,7 +11113,8 @@
       "expType": 0,
       "defence": 1000,
       "moveSpeed": 4,
-      "damages": [800, 450]
+      "damages": [800, 450],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "babaMummy",
@@ -10665,7 +11172,8 @@
       "expType": 0,
       "defence": 2000,
       "moveSpeed": 0,
-      "damages": [20000, 450]
+      "damages": [20000, 450],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "mini3a",
@@ -10722,7 +11230,8 @@
       "expType": 0,
       "defence": 4500,
       "moveSpeed": 3,
-      "damages": [3000, 450]
+      "damages": [3000, 450],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "mini4a",
@@ -10785,7 +11294,8 @@
       "expType": 0,
       "defence": 4500,
       "moveSpeed": 3,
-      "damages": [150000, 450]
+      "damages": [150000, 450],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mini5a",
@@ -10854,7 +11364,8 @@
       "expType": 0,
       "defence": 4500,
       "moveSpeed": 3,
-      "damages": [1000000, 450]
+      "damages": [1000000, 450],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mini6a",
@@ -10921,7 +11432,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "xmasEvent",
@@ -10962,7 +11474,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "xmasEvent2",
@@ -11003,7 +11516,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "xmasEvent3",
@@ -11044,7 +11558,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "xmasEvent4",
@@ -11100,7 +11615,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "loveEvent",
@@ -11141,7 +11657,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "loveEvent2",
@@ -11183,7 +11700,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "loveEvent3",
@@ -11228,7 +11746,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "EasterEvent1",
@@ -11269,7 +11788,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "EasterEvent2",
@@ -11311,7 +11831,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SummerEvent1",
@@ -11349,7 +11870,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SummerEvent2",
@@ -11398,7 +11920,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "springEvent1",
@@ -11436,7 +11959,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "springEvent2",
@@ -11480,7 +12004,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "fallEvent1",
@@ -11524,7 +12049,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "anni4Event1",
@@ -11567,7 +12093,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "cropfallEvent1",
@@ -11616,7 +12143,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "luckEvent1",
@@ -11658,7 +12186,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "luckEvent2",
@@ -11710,7 +12239,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "anni5Event1",
@@ -11754,7 +12284,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -11783,7 +12314,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 5,
-      "damages": [5, 5]
+      "damages": [5, 5],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ghost",
@@ -11824,7 +12356,8 @@
       "expType": 0,
       "defence": 9,
       "moveSpeed": 4,
-      "damages": [1, 1]
+      "damages": [1, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "slimeR",
@@ -11864,7 +12397,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 5,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "sheepB",
@@ -11906,7 +12440,8 @@
       "expType": 0,
       "defence": 18,
       "moveSpeed": 8,
-      "damages": [22, 1]
+      "damages": [22, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "snakeY",
@@ -11947,7 +12482,8 @@
       "expType": 0,
       "defence": 18,
       "moveSpeed": 5,
-      "damages": [22, 1]
+      "damages": [22, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -11976,7 +12512,8 @@
       "expType": 0,
       "defence": 800000,
       "moveSpeed": 4,
-      "damages": [300000, 1]
+      "damages": [300000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12005,7 +12542,8 @@
       "expType": 0,
       "defence": 6900,
       "moveSpeed": 5,
-      "damages": [4300, 1]
+      "damages": [4300, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12034,7 +12572,8 @@
       "expType": 0,
       "defence": 300000,
       "moveSpeed": 6,
-      "damages": [120000, 1]
+      "damages": [120000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12063,7 +12602,8 @@
       "expType": 0,
       "defence": 26000,
       "moveSpeed": 4,
-      "damages": [20000, 1]
+      "damages": [20000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12092,7 +12632,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12121,7 +12662,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12150,7 +12692,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12179,7 +12722,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12208,7 +12752,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 3,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12237,7 +12782,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [22, 1]
+      "damages": [22, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "crabcakeB",
@@ -12276,7 +12822,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "shovelY",
@@ -12315,7 +12862,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 7,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12344,7 +12892,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12373,7 +12922,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12402,7 +12952,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 5,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12431,7 +12982,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12460,7 +13012,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12489,7 +13042,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12518,7 +13072,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12547,7 +13102,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 5,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12576,7 +13132,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12605,7 +13162,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12634,7 +13192,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12663,7 +13222,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12692,7 +13252,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 3,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12721,7 +13282,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12750,7 +13312,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12779,7 +13342,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 5,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12808,7 +13372,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12837,7 +13402,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12866,7 +13432,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [2, 1]
+      "damages": [2, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "fm_rat",
@@ -12911,7 +13478,8 @@
       "expType": 0,
       "defence": 2500,
       "moveSpeed": 6,
-      "damages": [2500, 1]
+      "damages": [2500, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12940,7 +13508,8 @@
       "expType": 0,
       "defence": 2500,
       "moveSpeed": 6,
-      "damages": [2500, 1]
+      "damages": [2500, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12969,7 +13538,8 @@
       "expType": 0,
       "defence": 2500,
       "moveSpeed": 6,
-      "damages": [2500, 1]
+      "damages": [2500, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -12998,7 +13568,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 6,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13027,7 +13598,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 6,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13056,7 +13628,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 6,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13085,7 +13658,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13114,7 +13688,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13143,7 +13718,8 @@
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 5,
-      "damages": [600000, 1]
+      "damages": [600000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13172,7 +13748,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 4,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13201,7 +13778,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 4,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13230,7 +13808,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 3,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13259,7 +13838,8 @@
       "expType": 0,
       "defence": 90000,
       "moveSpeed": 3,
-      "damages": [80000, 1]
+      "damages": [80000, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -13288,7 +13868,8 @@
       "expType": 1,
       "defence": 25,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Copper",
@@ -13331,7 +13912,8 @@
       "expType": 1,
       "defence": 140,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Iron",
@@ -13374,7 +13956,8 @@
       "expType": 1,
       "defence": 1000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Gold",
@@ -13418,7 +14001,8 @@
       "expType": 1,
       "defence": 7500,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Plat",
@@ -13461,7 +14045,8 @@
       "expType": 1,
       "defence": 40000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Dementia",
@@ -13498,7 +14083,8 @@
       "expType": 1,
       "defence": 100000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Void",
@@ -13541,7 +14127,8 @@
       "expType": 1,
       "defence": 250000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Lustre",
@@ -13578,7 +14165,8 @@
       "expType": 1,
       "defence": 1000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Starfire",
@@ -13621,7 +14209,8 @@
       "expType": 1,
       "defence": 5000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Dreadlo",
@@ -13658,7 +14247,8 @@
       "expType": 1,
       "defence": 40000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Godshard",
@@ -13701,7 +14291,8 @@
       "expType": 1,
       "defence": 1200000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Prehistrium",
@@ -13738,7 +14329,8 @@
       "expType": 1,
       "defence": 2000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Marble",
@@ -13775,7 +14367,8 @@
       "expType": 1,
       "defence": 30000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Motherlode",
@@ -13812,7 +14405,8 @@
       "expType": 3,
       "defence": 10,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "OakTree",
@@ -13849,7 +14443,8 @@
       "expType": 3,
       "defence": 40,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BirchTree",
@@ -13886,7 +14481,8 @@
       "expType": 3,
       "defence": 120,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "JungleTree",
@@ -13923,7 +14519,8 @@
       "expType": 3,
       "defence": 400,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ForestTree",
@@ -13960,7 +14557,8 @@
       "expType": 3,
       "defence": 1000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "PalmTree",
@@ -13997,7 +14595,8 @@
       "expType": 3,
       "defence": 3500,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ToiletTree",
@@ -14034,7 +14633,8 @@
       "expType": 3,
       "defence": 10000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "StumpTree",
@@ -14071,7 +14671,8 @@
       "expType": 3,
       "defence": 15000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SaharanFoal",
@@ -14108,7 +14709,8 @@
       "expType": 3,
       "defence": 30000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree7",
@@ -14145,7 +14747,8 @@
       "expType": 3,
       "defence": 70000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "AlienTree",
@@ -14182,7 +14785,8 @@
       "expType": 3,
       "defence": 150000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree8",
@@ -14219,7 +14823,8 @@
       "expType": 3,
       "defence": 600000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree9",
@@ -14256,7 +14861,8 @@
       "expType": 3,
       "defence": 2500000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree10",
@@ -14293,7 +14899,8 @@
       "expType": 3,
       "defence": 4200000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree11",
@@ -14330,7 +14937,8 @@
       "expType": 3,
       "defence": 25000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree12",
@@ -14367,7 +14975,8 @@
       "expType": 3,
       "defence": 125000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree13",
@@ -14404,7 +15013,8 @@
       "expType": 3,
       "defence": 2000000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Tree14",
@@ -14441,7 +15051,8 @@
       "expType": 3,
       "defence": 30000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "MotherlodeTREE",
@@ -14478,7 +15089,8 @@
       "expType": 4,
       "defence": 40,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "FishSmall",
@@ -14520,7 +15132,8 @@
       "expType": 4,
       "defence": 20000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "FishMed",
@@ -14562,7 +15175,8 @@
       "expType": 4,
       "defence": 2000000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "FishBig",
@@ -14598,7 +15212,8 @@
       "expType": 4,
       "defence": 1000000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "FishEquinox",
@@ -14634,7 +15249,8 @@
       "expType": 4,
       "defence": 30000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "MotherlodeFISH",
@@ -14671,7 +15287,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish1",
@@ -14707,7 +15324,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish2",
@@ -14743,7 +15361,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish3",
@@ -14779,7 +15398,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish4",
@@ -14815,7 +15435,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish5",
@@ -14851,7 +15472,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish6",
@@ -14887,7 +15509,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish7",
@@ -14923,7 +15546,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish8",
@@ -14959,7 +15583,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish9",
@@ -14995,7 +15620,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish10",
@@ -15031,7 +15657,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish11",
@@ -15067,7 +15694,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish12",
@@ -15103,7 +15731,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish13",
@@ -15139,7 +15768,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Fish14",
@@ -15175,7 +15805,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest1",
@@ -15211,7 +15842,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest2",
@@ -15247,7 +15879,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest3",
@@ -15283,7 +15916,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest4",
@@ -15319,7 +15953,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest5",
@@ -15355,7 +15990,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest6",
@@ -15391,7 +16027,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest7",
@@ -15427,7 +16064,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest8",
@@ -15463,7 +16101,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest9",
@@ -15499,7 +16138,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest10",
@@ -15535,7 +16175,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest11",
@@ -15571,7 +16212,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest12",
@@ -15607,7 +16249,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest13",
@@ -15643,7 +16286,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest14",
@@ -15679,7 +16323,8 @@
       "expType": 6,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BugNest15",
@@ -15715,7 +16360,8 @@
       "expType": 6,
       "defence": 10,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug1",
@@ -15752,7 +16398,8 @@
       "expType": 6,
       "defence": 80,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug2",
@@ -15803,7 +16450,8 @@
       "expType": 6,
       "defence": 400,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug3",
@@ -15840,7 +16488,8 @@
       "expType": 6,
       "defence": 2000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug4",
@@ -15877,7 +16526,8 @@
       "expType": 6,
       "defence": 7500,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug5",
@@ -15914,7 +16564,8 @@
       "expType": 6,
       "defence": 15000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug6",
@@ -15951,7 +16602,8 @@
       "expType": 6,
       "defence": 30000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug7",
@@ -15988,7 +16640,8 @@
       "expType": 6,
       "defence": 100000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug8",
@@ -16025,7 +16678,8 @@
       "expType": 6,
       "defence": 300000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug9",
@@ -16062,7 +16716,8 @@
       "expType": 6,
       "defence": 2000000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug10",
@@ -16099,7 +16754,8 @@
       "expType": 6,
       "defence": 6000000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug11",
@@ -16136,7 +16792,8 @@
       "expType": 6,
       "defence": 25000000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug12",
@@ -16173,7 +16830,8 @@
       "expType": 6,
       "defence": 150000000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug13",
@@ -16210,7 +16868,8 @@
       "expType": 6,
       "defence": 2000000000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug15",
@@ -16247,7 +16906,8 @@
       "expType": 6,
       "defence": 30000,
       "moveSpeed": 0,
-      "damages": [6, 1]
+      "damages": [6, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Bug14",
@@ -16284,7 +16944,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [20, 1]
+      "damages": [20, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "BossPart",
@@ -16319,7 +16980,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [20, 1]
+      "damages": [20, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "EfauntArm",
@@ -16355,7 +17017,8 @@
       "expType": 19,
       "defence": 100,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Spelunking0",
@@ -16392,7 +17055,8 @@
       "expType": 19,
       "defence": 2500,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Spelunking1",
@@ -16429,7 +17093,8 @@
       "expType": 19,
       "defence": 100000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Spelunking2",
@@ -16466,7 +17131,8 @@
       "expType": 19,
       "defence": 2000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Spelunking3",
@@ -16503,7 +17169,8 @@
       "expType": 19,
       "defence": 15000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Spelunking4",
@@ -16540,7 +17207,8 @@
       "expType": 19,
       "defence": 500000000,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Spelunking5",
@@ -16577,7 +17245,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SpelunkingCard0",
@@ -16614,7 +17283,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SpelunkingCard1",
@@ -16651,7 +17321,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SpelunkingCard2",
@@ -16688,7 +17359,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SpelunkingCard3",
@@ -16725,7 +17397,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SpelunkingCard4",
@@ -16762,7 +17435,8 @@
       "expType": 0,
       "defence": 600,
       "moveSpeed": 3,
-      "damages": [1000, 1]
+      "damages": [1000, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "SpelunkingCard5",
@@ -16799,7 +17473,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestA1",
@@ -16842,7 +17517,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestB1",
@@ -16888,7 +17564,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestC1",
@@ -16933,7 +17610,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestD1",
@@ -16968,7 +17646,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestA2",
@@ -17013,7 +17692,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestB2",
@@ -17060,7 +17740,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestC2",
@@ -17104,7 +17785,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestD2",
@@ -17139,7 +17821,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestA3",
@@ -17184,7 +17867,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestB3",
@@ -17230,7 +17914,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestC3",
@@ -17274,7 +17959,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestD3",
@@ -17309,7 +17995,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestA4",
@@ -17353,7 +18040,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestB4",
@@ -17398,7 +18086,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestC4",
@@ -17440,7 +18129,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestD4",
@@ -17475,7 +18165,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestA5",
@@ -17518,7 +18209,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestB5",
@@ -17562,7 +18254,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestC5",
@@ -17605,7 +18298,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestD5",
@@ -17640,7 +18334,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestA6",
@@ -17684,7 +18379,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestB6",
@@ -17727,7 +18423,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestC6",
@@ -17770,7 +18467,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "ChestD6",
@@ -17805,7 +18503,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -17834,7 +18533,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -17863,7 +18563,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -17892,7 +18593,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -17921,7 +18623,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -17950,7 +18653,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -17979,7 +18683,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -18008,7 +18713,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -18037,7 +18743,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 4,
-      "damages": [5, 1]
+      "damages": [5, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "mushPtutorial",
@@ -18072,7 +18779,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 3,
-      "damages": [150, 1]
+      "damages": [150, 1],
+      "bossHpBar": true
     },
     "drops": {
       "monster": "demonPtutorial",
@@ -18107,7 +18815,8 @@
       "expType": 3,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "AlienTreetutorial",
@@ -18142,7 +18851,8 @@
       "expType": 1,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "Starlight",
@@ -18177,7 +18887,8 @@
       "expType": 0,
       "defence": 20,
       "moveSpeed": 0,
-      "damages": [0, 1]
+      "damages": [0, 1],
+      "bossHpBar": false
     },
     "drops": {
       "monster": "behemoth",
@@ -18212,7 +18923,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 0]
+      "damages": [0, 0],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -18241,7 +18953,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 0]
+      "damages": [0, 0],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -18270,7 +18983,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 0]
+      "damages": [0, 0],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,
@@ -18299,7 +19013,8 @@
       "expType": 0,
       "defence": 1,
       "moveSpeed": 0,
-      "damages": [0, 0]
+      "damages": [0, 0],
+      "bossHpBar": false
     },
     "drops": null,
     "mapData": null,

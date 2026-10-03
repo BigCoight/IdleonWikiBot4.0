@@ -2381,7 +2381,7 @@
   },
   {
     "index": 87,
-    "name": "",
+    "name": "animation_list_w5",
     "elements": [
       "w5a1",
       "w5a2",
@@ -2457,7 +2457,7 @@
   },
   {
     "index": 88,
-    "name": "",
+    "name": "alchemy_description_x_offsets",
     "elements": [
       "6",
       "7",
@@ -2537,7 +2537,7 @@
   },
   {
     "index": 89,
-    "name": "",
+    "name": "alchemy_description_y_offsets",
     "elements": [
       "7",
       "6",
@@ -2757,12 +2757,12 @@
   },
   {
     "index": 93,
-    "name": "",
+    "name": "layers_removed_with_a_buff",
     "elements": ["test2", "test2 Copy", "dez", "Beach", "testi", "testorama", "des", "Beach2"]
   },
   {
     "index": 94,
-    "name": "",
+    "name": "talent_icon_order",
     "elements": [
       "42",
       "318",
@@ -2778,7 +2778,7 @@
   },
   {
     "index": 95,
-    "name": "",
+    "name": "equinox_bar_x_offsets",
     "elements": [
       "30",
       "185",
@@ -2810,7 +2810,7 @@
   },
   {
     "index": 96,
-    "name": "",
+    "name": "equinox_bar_y_offsets",
     "elements": [
       "113",
       "208",
@@ -2898,7 +2898,7 @@
   },
   {
     "index": 100,
-    "name": "",
+    "name": "glyphs_by_account_option",
     "elements": [
       "Â",
       "â",
@@ -3270,12 +3270,12 @@
   },
   {
     "index": 110,
-    "name": "",
+    "name": "tempest_weapon_glyphs",
     "elements": ["拳", "拖", "拒", "拇", "担"]
   },
   {
     "index": 111,
-    "name": "",
+    "name": "tempest_ring_glyphs",
     "elements": [
       "抢",
       "抠",

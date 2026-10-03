@@ -1,0 +1,3769 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": {
+   "Summer Break 2025": "1.00",
+   "Cropfall 2025": "1.02",
+   "Giftmas 2025": "1.04c",
+   "Valenslimes Day 2026": "1.07",
+   "Goldrush 2026": "1.09a",
+   "Anniversary 2026": "1.14a",
+   "Summer Break 2026": "1.19b",
+   "Cropfall 2026": "1.22"
+  },
+  "names": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
+  "editions": 8,
+  "notDrawn": [
+   "Giftmas 2025 tier 0: a.engine.getGameAttribute(\"OptionsListAccount\")[337]=1",
+   "Giftmas 2025 tier 1: a.engine.getGameAttribute(\"OptionsListAccount\")[337]=1"
+  ]
+ },
+ "currencies": [
+  {
+   "slot": "310",
+   "name": "Event Points",
+   "icon": "Event Point",
+   "item": "Event Point"
+  },
+  {
+   "slot": "324",
+   "name": "Cosmic Balls",
+   "icon": "Cosmic Ball",
+   "link": "Arcade"
+  },
+  {
+   "slot": "75",
+   "name": "Gold Balls",
+   "icon": "Arcade Gold Ball",
+   "link": "Arcade"
+  },
+  {
+   "slot": "74",
+   "name": "Arcade Balls",
+   "icon": "Smol Arcade Balls",
+   "link": "Arcade"
+  },
+  {
+   "slot": "383",
+   "name": "Prisma Bubbles",
+   "icon": "Prisma Bubble",
+   "link": "Prisma Bubble"
+  }
+ ],
+ "editions": [
+  {
+   "key": "Summer Break 2025",
+   "event": "Summer Break",
+   "year": 2025,
+   "build": "1.00",
+   "ends": "2025-06-26 08:01 UTC",
+   "minigame": {
+    "name": null,
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.01108,
+      "shown": "1.108%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 15
+       },
+       {
+        "slot": "383",
+        "quantity": 20
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag20",
+        "name": "Deadbones Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.01712,
+      "shown": "1.712%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 7
+       },
+       {
+        "slot": "383",
+        "quantity": 8
+       }
+      ],
+      "items": [
+       {
+        "id": "InvStorageZ",
+        "name": "Buried Treasure Chest",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.05354,
+      "shown": "5.354%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 4
+       },
+       {
+        "slot": "383",
+        "quantity": 4
+       }
+      ],
+      "items": [
+       {
+        "id": "GemP36",
+        "name": "Funny 2hr Fishy",
+        "quantity": 30
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.1559,
+      "shown": "15.590%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       },
+       {
+        "slot": "75",
+        "quantity": 4000
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 5,
+      "chance": 0.36634,
+      "shown": "36.634%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       }
+      ],
+      "items": [
+       {
+        "id": "Gfoodcoupon",
+        "name": "Gold Food Coupon",
+        "quantity": 200
+       }
+      ]
+     },
+     {
+      "tier": 6,
+      "chance": 0.39602,
+      "shown": "39.602%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       }
+      ],
+      "items": [
+       {
+        "id": "GemP36",
+        "name": "Funny 2hr Fishy",
+        "quantity": 4
+       }
+      ]
+     }
+    ]
+   },
+   "boxes": [],
+   "uses": []
+  },
+  {
+   "key": "Cropfall 2025",
+   "event": "Cropfall",
+   "year": 2025,
+   "build": "1.02",
+   "ends": "2025-11-24 07:59 UTC",
+   "minigame": {
+    "name": null,
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.017,
+      "shown": "1.70%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 10
+       },
+       {
+        "slot": "324",
+        "quantity": 10
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag30",
+        "name": "Cropfall Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.0317,
+      "shown": "3.17%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 4
+       },
+       {
+        "slot": "324",
+        "quantity": 4
+       },
+       {
+        "slot": "74",
+        "quantity": 500
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 3,
+      "chance": 0.0574,
+      "shown": "5.74%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 3
+       },
+       {
+        "slot": "324",
+        "quantity": 2
+       }
+      ],
+      "items": [
+       {
+        "id": "GemP37",
+        "name": "Funny 2hr Feather",
+        "quantity": 30
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.1425,
+      "shown": "14.25%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       },
+       {
+        "slot": "324",
+        "quantity": 1
+       },
+       {
+        "slot": "74",
+        "quantity": 150
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 5,
+      "chance": 0.3406,
+      "shown": "34.06%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       }
+      ],
+      "items": [
+       {
+        "id": "GemP37",
+        "name": "Funny 2hr Feather",
+        "quantity": 5
+       }
+      ]
+     },
+     {
+      "tier": 6,
+      "chance": 0.4108,
+      "shown": "41.08%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       },
+       {
+        "slot": "74",
+        "quantity": 30
+       }
+      ],
+      "items": []
+     }
+    ]
+   },
+   "shop": [
+    {
+     "page": 1,
+     "index": 24,
+     "name": "Bonus Points",
+     "description": "You now earn 1.5x PTS for the Hoops and Darts shops!",
+     "price": 20
+    },
+    {
+     "page": 1,
+     "index": 5,
+     "name": "Sleepy Joe Armstrong",
+     "description": "+20% AFK Gains for all things IdleOn related",
+     "price": 25
+    },
+    {
+     "page": 1,
+     "index": 9,
+     "name": "Coin Stacking",
+     "description": "Get a 1.50x multiplier to ALL coin gain, and profit big time!",
+     "price": 15
+    },
+    {
+     "page": 1,
+     "index": 22,
+     "name": "Friendly Slot",
+     "description": "Adds +1 more slot for your Friend Bonuses in Codex!",
+     "price": 12
+    },
+    {
+     "page": 2,
+     "index": 23,
+     "name": "Fossil Meritocracy",
+     "description": "Get +20% higher Meritocracy Bonus in World 7",
+     "price": 45
+    },
+    {
+     "page": 2,
+     "index": 4,
+     "name": "Supreme Wiring",
+     "description": "+2% Printer Output per day, taking new sample resets this",
+     "price": 45
+    },
+    {
+     "page": 2,
+     "index": 25,
+     "name": "Coolral",
+     "description": "Boosts daily gain for the Coral Reef in W7 by 1.30x",
+     "price": 30
+    },
+    {
+     "page": 2,
+     "index": 26,
+     "name": "Plain Showcase",
+     "description": "Get +1 more trophy slot for the Gallery in World 7",
+     "price": 35
+    }
+   ],
+   "boxes": [
+    {
+     "box": "Cropfall Basket",
+     "boxId": "Quest109",
+     "milestones": [
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag9",
+         "name": "Falloween Nametag"
+        }
+       ],
+       "quantity": 1,
+       "from": 400,
+       "to": 799,
+       "once": true
+      }
+     ],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "PremiumGem",
+         "name": "Gem"
+        }
+       ],
+       "chance": 0.1919191919191919,
+       "low": 1,
+       "high": 3,
+       "byCount": [
+        {
+         "counts": [
+          {
+           "from": 1,
+           "to": 150
+          }
+         ],
+         "low": 12,
+         "high": 14
+        },
+        {
+         "counts": [
+          {
+           "from": 151,
+           "to": 399
+          }
+         ],
+         "low": 3,
+         "high": 4
+        },
+        {
+         "counts": [
+          {
+           "after": 400,
+           "to": null
+          }
+         ],
+         "low": 1,
+         "high": 3
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.35353535353535354,
+       "low": 1,
+       "high": 3
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy1",
+         "name": "1 HR Time Candy"
+        }
+       ],
+       "chance": 0.010101010101010102,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy2",
+         "name": "2 HR Time Candy"
+        }
+       ],
+       "chance": 0.006060606060606075,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy3",
+         "name": "4 HR Time Candy"
+        }
+       ],
+       "chance": 0.0020202020202019773,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy4",
+         "name": "12 HR Time Candy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy5",
+         "name": "24 HR Time Candy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "ExpBalloon1",
+         "name": "Small Experience Balloon"
+        }
+       ],
+       "chance": 0.030303030303030304,
+       "quantity": 2
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats86",
+         "name": "Carrotman Mask"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats117",
+         "name": "Orange Beanie"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag12",
+         "name": "Megafeather Nametag"
+        }
+       ],
+       "chance": 0.0010101010101009526,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag9",
+         "name": "Falloween Nametag"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats73",
+         "name": "Real Civil Engineer Helmet"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.045454545454545456,
+       "quantity": 2
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 5
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY0",
+         "name": "Ghost (Event) Card"
+        },
+        {
+         "id": "CardsY1",
+         "name": "Giftmas Blobulyte Card"
+        },
+        {
+         "id": "CardsY2",
+         "name": "Meaning of Giftmas Card"
+        },
+        {
+         "id": "CardsY3",
+         "name": "Valenslime Card"
+        },
+        {
+         "id": "CardsY4",
+         "name": "Loveulyte Card"
+        },
+        {
+         "id": "CardsY5",
+         "name": "Chocco Box Card"
+        },
+        {
+         "id": "CardsY6",
+         "name": "Floofie Card"
+        }
+       ],
+       "chance": 0.10101010101010101,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY18",
+         "name": "Falloween Pumpkin Card"
+        }
+       ],
+       "chance": 0.020202020202020204,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY20",
+         "name": "Bort The Cornhusk Card"
+        }
+       ],
+       "chance": 0.0707070707070707,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.1111111111111111,
+       "quantity": 3
+      }
+     ]
+    }
+   ],
+   "uses": []
+  },
+  {
+   "key": "Giftmas 2025",
+   "event": "Giftmas",
+   "year": 2025,
+   "build": "1.04c",
+   "ends": "2025-12-31 14:47 UTC",
+   "minigame": {
+    "name": null,
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.025,
+      "shown": "2.50%",
+      "ribbons": [
+       15
+      ],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 15
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag31",
+        "name": "Gingerbread Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.0265,
+      "shown": "2.65%",
+      "ribbons": [
+       13
+      ],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 8
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentHats124",
+        "name": "Alpine Beanie",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.0585,
+      "shown": "5.85%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 5
+       }
+      ],
+      "items": [
+       {
+        "id": "GfoodcouponS",
+        "name": "Statue Coupon",
+        "quantity": 2500
+       },
+       {
+        "id": "Quest112",
+        "name": "Funny 2hr Slice",
+        "quantity": 30
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.143,
+      "shown": "14.30%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 3
+       }
+      ],
+      "items": [
+       {
+        "id": "GfoodcouponS",
+        "name": "Statue Coupon",
+        "quantity": 1000
+       },
+       {
+        "id": "Quest112",
+        "name": "Funny 2hr Slice",
+        "quantity": 12
+       }
+      ]
+     },
+     {
+      "tier": 5,
+      "chance": 0.345,
+      "shown": "34.50%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       }
+      ],
+      "items": [
+       {
+        "id": "Quest112",
+        "name": "Funny 2hr Slice",
+        "quantity": 6
+       }
+      ]
+     },
+     {
+      "tier": 6,
+      "chance": 0.402,
+      "shown": "40.20%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       }
+      ],
+      "items": [
+       {
+        "id": "GfoodcouponS",
+        "name": "Statue Coupon",
+        "quantity": 200
+       }
+      ]
+     }
+    ]
+   },
+   "shop": [
+    {
+     "page": 1,
+     "index": 3,
+     "name": "Equinox Enhancement",
+     "description": "Get 1.5x faster Bar Fill Rate in Equinox Valley in World 3",
+     "price": 15
+    },
+    {
+     "page": 1,
+     "index": 14,
+     "name": "Golden Square",
+     "description": "Get +1 Trimmed Construction slot, which has 3x speed!",
+     "price": 23
+    },
+    {
+     "page": 1,
+     "index": 12,
+     "name": "Secret Pouch",
+     "description": "Get +3 Inventory slots for your Items Backpack",
+     "price": 27
+    },
+    {
+     "page": 1,
+     "index": 7,
+     "name": "Gilded Vote Button",
+     "description": "Get +17% higher Ballot Bonus Multi from Voting",
+     "price": 35
+    },
+    {
+     "page": 2,
+     "index": 15,
+     "name": "Summoning Star",
+     "description": "Get +10 Summoning Doublers, used on Summoning Upgrades!",
+     "price": 30
+    },
+    {
+     "page": 2,
+     "index": 16,
+     "name": "Royal Vote Button",
+     "description": "Get +30% higher Ballot Bonus Multi instead of +17%",
+     "price": 25
+    },
+    {
+     "page": 2,
+     "index": 30,
+     "name": "King of the Rack",
+     "description": "+10% Hat Rack Bonus Multi",
+     "price": 30
+    },
+    {
+     "page": 2,
+     "index": 32,
+     "name": "Plain Showcase",
+     "description": "Get +2 more Legend Talent PTS for World 7",
+     "price": 25
+    },
+    {
+     "page": 3,
+     "index": 27,
+     "name": "Singed Tome",
+     "description": "Adds a new Drop Rate Multi bonus to the Tome in World 4",
+     "price": 125
+    },
+    {
+     "page": 3,
+     "index": 28,
+     "name": "Higgs Boson",
+     "description": "All atoms have a +20 higher Max LV",
+     "price": 150
+    },
+    {
+     "page": 3,
+     "index": 29,
+     "name": "Worldclass Showcase",
+     "description": "Turns a Gallery Slot in World 7 to Grade 4",
+     "price": 180
+    },
+    {
+     "page": 3,
+     "index": 31,
+     "name": "Omega Bubble",
+     "description": "Kattlekruk divinity gives 1.50x more daily bubbles",
+     "price": 75
+    }
+   ],
+   "boxes": [
+    {
+     "box": "Giftmas Gift",
+     "boxId": "Quest113",
+     "milestones": [
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag15",
+         "name": "Frostyman Nametag"
+        }
+       ],
+       "quantity": 1,
+       "from": 500,
+       "to": 799,
+       "once": true
+      }
+     ],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "PremiumGem",
+         "name": "Gem"
+        }
+       ],
+       "chance": 0.1919191919191919,
+       "low": 1,
+       "high": 3,
+       "byCount": [
+        {
+         "counts": [
+          {
+           "from": 1,
+           "to": 150
+          }
+         ],
+         "low": 15,
+         "high": 20
+        },
+        {
+         "counts": [
+          {
+           "from": 151,
+           "to": 499
+          }
+         ],
+         "low": 3,
+         "high": 4
+        },
+        {
+         "counts": [
+          {
+           "after": 500,
+           "to": null
+          }
+         ],
+         "low": 1,
+         "high": 3
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "id": "GfoodcouponS",
+         "name": "Statue Coupon"
+        }
+       ],
+       "chance": 0.35353535353535354,
+       "low": 5,
+       "high": 50
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy1",
+         "name": "1 HR Time Candy"
+        }
+       ],
+       "chance": 0.010101010101010102,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy2",
+         "name": "2 HR Time Candy"
+        }
+       ],
+       "chance": 0.006060606060606075,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy3",
+         "name": "4 HR Time Candy"
+        }
+       ],
+       "chance": 0.0020202020202019773,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy4",
+         "name": "12 HR Time Candy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy5",
+         "name": "24 HR Time Candy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "ExpBalloon3",
+         "name": "Large Experience Balloon"
+        }
+       ],
+       "chance": 0.030303030303030304,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag11",
+         "name": "Nightshade Nametag"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag14",
+         "name": "Snowflake Nametag"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats125",
+         "name": "Rudolph Antlers"
+        }
+       ],
+       "chance": 0.0010101010101009526,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats126",
+         "name": "Helper Elf Hat"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats42",
+         "name": "Santa Hat"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats88",
+         "name": "Bloque Mask"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats85",
+         "name": "Bedsheet with Holes"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats111",
+         "name": "Epic Santa Hat"
+        }
+       ],
+       "chance": 0.0010101010101009526,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.042424242424242455,
+       "quantity": 2
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 5
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY0",
+         "name": "Ghost (Event) Card"
+        },
+        {
+         "id": "CardsY1",
+         "name": "Giftmas Blobulyte Card"
+        },
+        {
+         "id": "CardsY2",
+         "name": "Meaning of Giftmas Card"
+        }
+       ],
+       "chance": 0.10101010101010101,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY21",
+         "name": "Big Ol Giftmas Box Card"
+        }
+       ],
+       "chance": 0.09090909090909091,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.1111111111111111,
+       "quantity": 3
+      }
+     ]
+    }
+   ],
+   "uses": []
+  },
+  {
+   "key": "Valenslimes Day 2026",
+   "event": "Valenslimes Day",
+   "year": 2026,
+   "build": "1.07",
+   "ends": "2026-03-09 17:00 UTC",
+   "minigame": {
+    "name": null,
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.01962,
+      "shown": "1.962%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 10
+       },
+       {
+        "slot": "324",
+        "quantity": 6
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag16",
+        "name": "Lovely Day Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.02974,
+      "shown": "2.974%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 7
+       },
+       {
+        "slot": "324",
+        "quantity": 2
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag32",
+        "name": "Sweet Chocolate Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.08311,
+      "shown": "8.311%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 4
+       },
+       {
+        "slot": "324",
+        "quantity": 1
+       },
+       {
+        "slot": "75",
+        "quantity": 6000
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 4,
+      "chance": 0.20177,
+      "shown": "20.177%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 3
+       },
+       {
+        "slot": "75",
+        "quantity": 4000
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 5,
+      "chance": 0.36885,
+      "shown": "36.885%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       },
+       {
+        "slot": "75",
+        "quantity": 2000
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 6,
+      "chance": 0.29691,
+      "shown": "29.691%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       },
+       {
+        "slot": "75",
+        "quantity": 1000
+       }
+      ],
+      "items": []
+     }
+    ]
+   },
+   "shop": [
+    {
+     "page": 1,
+     "index": 0,
+     "name": "Golden Tome",
+     "description": "Adds a new DMG Multi bonus type to the Tome in World 4",
+     "price": 25
+    },
+    {
+     "page": 1,
+     "index": 34,
+     "name": "Magnifying Glass",
+     "description": "Gives you 1 more Magnifier for Research in World 7",
+     "price": 25
+    },
+    {
+     "page": 1,
+     "index": 21,
+     "name": "Automated Mail",
+     "description": "Get +5 Boxes at the Post Office every day you play!",
+     "price": 15
+    },
+    {
+     "page": 1,
+     "index": 10,
+     "name": "Storage Chest",
+     "description": "Get +12 storage slots for your storage chest",
+     "price": 15
+    },
+    {
+     "page": 2,
+     "index": 35,
+     "name": "Keen Observations",
+     "description": "Get +3 more Daily Attempts at finding Observations!",
+     "price": 33
+    },
+    {
+     "page": 2,
+     "index": 33,
+     "name": "Kaleidoscope",
+     "description": "Gives you 1 more Kaleidoscope for Research in World 7",
+     "price": 35
+    },
+    {
+     "page": 2,
+     "index": 37,
+     "name": "Rift Guy Sticker",
+     "description": "Increases all Sticker Bonuses by +30%",
+     "price": 75
+    },
+    {
+     "page": 2,
+     "index": 38,
+     "name": "Glimbo Coupon",
+     "description": "Lowers the cost of all Glimbo Trades in World 7 by 25%",
+     "price": 60
+    },
+    {
+     "page": 3,
+     "index": 39,
+     "name": "Tiny Cog Twins",
+     "description": "Daily producion of Tiny Cogs is now double!",
+     "price": 175
+    },
+    {
+     "page": 3,
+     "index": 36,
+     "name": "Shape Obsession",
+     "description": "Get +1 more Shape for your Research Grid in World 7",
+     "price": 200
+    },
+    {
+     "page": 3,
+     "index": 31,
+     "name": "Omega Bubble",
+     "description": "Kattlekruk divinity gives 1.50x more daily bubbles",
+     "price": 75
+    },
+    {
+     "page": 3,
+     "index": 28,
+     "name": "Higgs Boson",
+     "description": "All atoms have a +20 higher Max LV",
+     "price": 150
+    }
+   ],
+   "boxes": [
+    {
+     "box": "Choco Box",
+     "boxId": "Quest40",
+     "milestones": [
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag32",
+         "name": "Sweet Chocolate Nametag"
+        }
+       ],
+       "quantity": 1,
+       "from": 500,
+       "to": 500,
+       "once": false
+      }
+     ],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "PremiumGem",
+         "name": "Gem"
+        }
+       ],
+       "chance": 0.18811881188118812,
+       "low": 7,
+       "high": 11,
+       "byCount": [
+        {
+         "counts": [
+          {
+           "from": 1,
+           "to": 499
+          }
+         ],
+         "low": 7,
+         "high": 11
+        },
+        {
+         "counts": [
+          {
+           "after": 500,
+           "to": null
+          }
+         ],
+         "low": 2,
+         "high": 4
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl2",
+         "name": "Stained Pearl"
+        }
+       ],
+       "chance": 0.06930693069306931,
+       "quantity": 25
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl1",
+         "name": "Aqua Pearl"
+        }
+       ],
+       "chance": 0.07920792079207921,
+       "quantity": 25
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy1",
+         "name": "1 HR Time Candy"
+        }
+       ],
+       "chance": 0.1188118811881188,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy2",
+         "name": "2 HR Time Candy"
+        }
+       ],
+       "chance": 0.039603960396039604,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy3",
+         "name": "4 HR Time Candy"
+        }
+       ],
+       "chance": 0.034653465346534656,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy4",
+         "name": "12 HR Time Candy"
+        }
+       ],
+       "chance": 0.0069306930693069585,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy5",
+         "name": "24 HR Time Candy"
+        }
+       ],
+       "chance": 0.002970297029702942,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats51",
+         "name": "Big Pretty Bow"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats128",
+         "name": "Lovely Top Hat"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats129",
+         "name": "Polkadot Beanie"
+        }
+       ],
+       "chance": 0.0009900990099009337,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats47",
+         "name": "Pop Cat"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats48",
+         "name": "Dairy Dunk"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl4",
+         "name": "Black Pearl"
+        }
+       ],
+       "chance": 0.10891089108910891,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl6",
+         "name": "Divinity Pearl"
+        }
+       ],
+       "chance": 0.009900990099009901,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl6",
+         "name": "Divinity Pearl"
+        }
+       ],
+       "chance": 0.12871287128712872,
+       "quantity": 10
+      },
+      {
+       "items": [
+        {
+         "id": "Quest71",
+         "name": "Gem Envelope"
+        }
+       ],
+       "chance": 0.009900990099009901,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "FoodEvent5",
+         "name": "Cherry Choco"
+        },
+        {
+         "id": "FoodEvent6",
+         "name": "Lemony Choco"
+        },
+        {
+         "id": "FoodEvent7",
+         "name": "Minto Choco"
+        },
+        {
+         "id": "FoodEvent8",
+         "name": "Milk Choco"
+        }
+       ],
+       "chance": 0.10891089108910891,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY4",
+         "name": "Loveulyte Card"
+        }
+       ],
+       "chance": 0.019801980198019802,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY15",
+         "name": "Giant Rose Card"
+        }
+       ],
+       "chance": 0.0297029702970297,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY5",
+         "name": "Chocco Box Card"
+        }
+       ],
+       "chance": 0.039603960396039604,
+       "quantity": 1
+      }
+     ]
+    }
+   ],
+   "uses": []
+  },
+  {
+   "key": "Goldrush 2026",
+   "event": "Goldrush",
+   "year": 2026,
+   "build": "1.09a",
+   "ends": "2026-03-27 07:00 UTC",
+   "minigame": {
+    "name": "Pots o Gold",
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.01804,
+      "shown": "1.804%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 10
+       },
+       {
+        "slot": "75",
+        "quantity": 25000
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag33",
+        "name": "Pot of Gold Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.0336,
+      "shown": "3.360%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 7
+       },
+       {
+        "slot": "75",
+        "quantity": 12500
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag34",
+        "name": "Emerald Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.12264,
+      "shown": "12.264%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 4
+       }
+      ],
+      "items": [
+       {
+        "id": "GfoodcouponS",
+        "name": "Statue Coupon",
+        "quantity": 3000
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.21445,
+      "shown": "21.445%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 3
+       },
+       {
+        "slot": "75",
+        "quantity": 5000
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 5,
+      "chance": 0.26757,
+      "shown": "26.757%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       }
+      ],
+      "items": [
+       {
+        "id": "GfoodcouponS",
+        "name": "Statue Coupon",
+        "quantity": 500
+       }
+      ]
+     },
+     {
+      "tier": 6,
+      "chance": 0.3437,
+      "shown": "34.370%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       },
+       {
+        "slot": "75",
+        "quantity": 1000
+       }
+      ],
+      "items": []
+     }
+    ]
+   },
+   "shop": [
+    {
+     "page": 1,
+     "index": 2,
+     "name": "Bubble Broth",
+     "description": "Get +5 LVs for a random Alchemy Bubble every day",
+     "price": 20
+    },
+    {
+     "page": 1,
+     "index": 8,
+     "name": "Extra Page",
+     "description": "Get +1 more Filter Page. Find it on the left side of Cards",
+     "price": 20
+    },
+    {
+     "page": 1,
+     "index": 20,
+     "name": "Government Subsidy",
+     "description": "Get 1.60x more coins from defeating monsters!",
+     "price": 17
+    },
+    {
+     "page": 1,
+     "index": 41,
+     "name": "Golden Registrant",
+     "description": "Registering for the Grand Tourny gives 1000 Gold Balls",
+     "price": 15
+    },
+    {
+     "page": 2,
+     "index": 11,
+     "name": "Storage Vault",
+     "description": "Get +16 storage slots for your storage chest",
+     "price": 40
+    },
+    {
+     "page": 2,
+     "index": 13,
+     "name": "Ribbon Connoisseur",
+     "description": "Get +3 more ribbons every day for your Ribbon Shelf",
+     "price": 55
+    },
+    {
+     "page": 2,
+     "index": 19,
+     "name": "Smiley Statue",
+     "description": "All statues give 1.30x higher bonuses, forever!",
+     "price": 70
+    },
+    {
+     "page": 2,
+     "index": 42,
+     "name": "Glass Dice",
+     "description": "+50% total Crystal Mob Spawn Chance",
+     "price": 35
+    },
+    {
+     "page": 3,
+     "index": 27,
+     "name": "Singed Tome",
+     "description": "Adds a new Drop Rate Multi bonus to the Tome in World 4",
+     "price": 125
+    },
+    {
+     "page": 3,
+     "index": 29,
+     "name": "Worldclass Showcase",
+     "description": "Turns a Gallery Slot in World 7 to Grade 4",
+     "price": 180
+    },
+    {
+     "page": 3,
+     "index": 40,
+     "name": "Glimbo VIP Pass",
+     "description": "Each Glimbo Trade boosts Vault Max LV by +2 not +1",
+     "price": 199
+    },
+    {
+     "page": 3,
+     "index": 43,
+     "name": "Magnate Exotica",
+     "description": "+8 weekly Exotic Market purchases and +30% are free",
+     "price": 170
+    }
+   ],
+   "boxes": [
+    {
+     "box": "Edible Coin",
+     "boxId": "Quest117",
+     "milestones": [
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag34",
+         "name": "Emerald Nametag"
+        }
+       ],
+       "quantity": 1,
+       "from": 500,
+       "to": 500,
+       "once": false
+      }
+     ],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "PremiumGem",
+         "name": "Gem"
+        }
+       ],
+       "chance": 0.18811881188118812,
+       "low": 8,
+       "high": 11,
+       "byCount": [
+        {
+         "counts": [
+          {
+           "from": 1,
+           "to": 499
+          }
+         ],
+         "low": 8,
+         "high": 11
+        },
+        {
+         "counts": [
+          {
+           "after": 500,
+           "to": null
+          }
+         ],
+         "low": 2,
+         "high": 3
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "id": "Quest112",
+         "name": "Funny 2hr Slice"
+        }
+       ],
+       "chance": 0.10891089108910891,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Quest76",
+         "name": "Silver Pocketwatch"
+        }
+       ],
+       "chance": 0.0049504950495049506,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy1",
+         "name": "1 HR Time Candy"
+        }
+       ],
+       "chance": 0.15346534653465346,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy2",
+         "name": "2 HR Time Candy"
+        }
+       ],
+       "chance": 0.039603960396039604,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy3",
+         "name": "4 HR Time Candy"
+        }
+       ],
+       "chance": 0.034653465346534656,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy4",
+         "name": "12 HR Time Candy"
+        }
+       ],
+       "chance": 0.0069306930693069585,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy5",
+         "name": "24 HR Time Candy"
+        }
+       ],
+       "chance": 0.002970297029702942,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats50",
+         "name": "Green Beanie"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats96",
+         "name": "Bamboo Hat"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats130",
+         "name": "Leprechaun Hat"
+        }
+       ],
+       "chance": 0.0009900990099009337,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats131",
+         "name": "Lucky Ducky Brim"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats87",
+         "name": "Glublin Mask"
+        }
+       ],
+       "chance": 0.0009900990099010042,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl4",
+         "name": "Black Pearl"
+        }
+       ],
+       "chance": 0.10891089108910891,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl6",
+         "name": "Divinity Pearl"
+        }
+       ],
+       "chance": 0.009900990099009901,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl6",
+         "name": "Divinity Pearl"
+        }
+       ],
+       "chance": 0.12871287128712872,
+       "quantity": 10
+      },
+      {
+       "items": [
+        {
+         "id": "Quest71",
+         "name": "Gem Envelope"
+        }
+       ],
+       "chance": 0.009900990099009901,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "FoodG1",
+         "name": "Golden Jam"
+        },
+        {
+         "id": "FoodG2",
+         "name": "Golden Kebabs"
+        },
+        {
+         "id": "FoodG3",
+         "name": "Golden Meat Pie"
+        },
+        {
+         "id": "FoodG4",
+         "name": "Golden Nomwich"
+        },
+        {
+         "id": "FoodG5",
+         "name": "Golden Ham"
+        },
+        {
+         "id": "FoodG6",
+         "name": "Golden Bread"
+        }
+       ],
+       "chance": 0.10891089108910891,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY22",
+         "name": "Luckulyte Card"
+        }
+       ],
+       "chance": 0.0297029702970297,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY23",
+         "name": "Potluck Card"
+        }
+       ],
+       "chance": 0.0594059405940594,
+       "quantity": 1
+      }
+     ]
+    }
+   ],
+   "uses": []
+  },
+  {
+   "key": "Anniversary 2026",
+   "event": "Anniversary",
+   "year": 2026,
+   "build": "1.14a",
+   "ends": "2026-05-04 07:00 UTC",
+   "minigame": {
+    "name": "Birthday Ticket",
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.02037,
+      "shown": "2.037%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 10
+       },
+       {
+        "slot": "324",
+        "quantity": 5
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag36",
+        "name": "Wonderful 5th Year Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.03015,
+      "shown": "3.015%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 7
+       },
+       {
+        "slot": "324",
+        "quantity": 3
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag35",
+        "name": "5th Anniversary IdleOn Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.10008,
+      "shown": "10.008%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 4
+       },
+       {
+        "slot": "324",
+        "quantity": 2
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag18",
+        "name": "4th Anniversary IdleOn Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.17336,
+      "shown": "17.336%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 3
+       },
+       {
+        "slot": "324",
+        "quantity": 1
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag10",
+        "name": "3rd Anniversary IdleOn Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 5,
+      "chance": 0.28168,
+      "shown": "28.168%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       },
+       {
+        "slot": "75",
+        "quantity": 4000
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 6,
+      "chance": 0.39436,
+      "shown": "39.436%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       },
+       {
+        "slot": "75",
+        "quantity": 2000
+       }
+      ],
+      "items": []
+     }
+    ]
+   },
+   "shop": [
+    {
+     "page": 1,
+     "index": 9,
+     "name": "Coin Stacking",
+     "description": "Get a 1.50x multiplier to ALL coin gain, and profit big time!",
+     "price": 15
+    },
+    {
+     "page": 1,
+     "index": 22,
+     "name": "Friendly Slot",
+     "description": "Adds +1 more slot for your Friend Bonuses in Codex!",
+     "price": 12
+    },
+    {
+     "page": 1,
+     "index": 24,
+     "name": "Bonus Points",
+     "description": "You now earn 1.5x PTS for the Hoops and Darts shops!",
+     "price": 20
+    },
+    {
+     "page": 1,
+     "index": 45,
+     "name": "Sushi Stackz",
+     "description": "Earn 2x more currency for World 7's Sushi Station",
+     "price": 20
+    },
+    {
+     "page": 2,
+     "index": 4,
+     "name": "Supreme Wiring",
+     "description": "+2% Printer Output per day, taking new sample resets this",
+     "price": 45
+    },
+    {
+     "page": 2,
+     "index": 17,
+     "name": "Another Page",
+     "description": "Get +1 more Filter Page. Find it on the left side of Cards",
+     "price": 50
+    },
+    {
+     "page": 2,
+     "index": 18,
+     "name": "Extra Exaltedness",
+     "description": "Get +1 Exalted Stamp use, and +20% Exalt Bonus.",
+     "price": 35
+    },
+    {
+     "page": 2,
+     "index": 44,
+     "name": "Minehead Money",
+     "description": "Earn 2x more currency for World 7's Depth Charge",
+     "price": 35
+    },
+    {
+     "page": 3,
+     "index": 36,
+     "name": "Shape Obsession",
+     "description": "Get +1 more Shape for your Research Grid in World 7",
+     "price": 200
+    },
+    {
+     "page": 3,
+     "index": 39,
+     "name": "Tiny Cog Twins",
+     "description": "Daily producion of Tiny Cogs is now double!",
+     "price": 175
+    },
+    {
+     "page": 3,
+     "index": 46,
+     "name": "Research Registrant",
+     "description": "Registering for Tournament gives 12hrs Research gains",
+     "price": 150
+    },
+    {
+     "page": 3,
+     "index": 47,
+     "name": "Monumental Reverence",
+     "description": "+100 LVs for all Monument bonuses every day forever",
+     "price": 100
+    }
+   ],
+   "boxes": [
+    {
+     "box": "Anniversary Box",
+     "boxId": "Quest85",
+     "milestones": [
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag35",
+         "name": "5th Anniversary IdleOn Nametag"
+        }
+       ],
+       "quantity": 1,
+       "from": 500,
+       "to": 599,
+       "once": true
+      }
+     ],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "PremiumGem",
+         "name": "Gem"
+        }
+       ],
+       "chance": 0.1919191919191919,
+       "low": 1,
+       "high": 3,
+       "byCount": [
+        {
+         "counts": [
+          {
+           "from": 1,
+           "to": 499
+          }
+         ],
+         "low": 1,
+         "high": 15
+        },
+        {
+         "counts": [
+          {
+           "after": 500,
+           "to": null
+          }
+         ],
+         "low": 1,
+         "high": 3
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "id": "FoodG13",
+         "name": "Golden Cake"
+        }
+       ],
+       "chance": 0.10101010101010101,
+       "low": 1,
+       "high": 5
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy6",
+         "name": "72 HR Time Candy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy1",
+         "name": "1 HR Time Candy"
+        }
+       ],
+       "chance": 0.1505050505050505,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy2",
+         "name": "2 HR Time Candy"
+        }
+       ],
+       "chance": 0.06060606060606061,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy3",
+         "name": "4 HR Time Candy"
+        }
+       ],
+       "chance": 0.03535353535353535,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy4",
+         "name": "12 HR Time Candy"
+        }
+       ],
+       "chance": 0.0070707070707071,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy5",
+         "name": "24 HR Time Candy"
+        }
+       ],
+       "chance": 0.0030303030303030017,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "ExpBalloon1",
+         "name": "Small Experience Balloon"
+        },
+        {
+         "id": "ExpBalloon2",
+         "name": "Medium Experience Balloon"
+        },
+        {
+         "id": "ExpBalloon3",
+         "name": "Large Experience Balloon"
+        }
+       ],
+       "chance": 0.026262626262626276,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats135",
+         "name": "Blonde Hairpiece"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats108",
+         "name": "3rd Anniversary Ice Cream Topper"
+        }
+       ],
+       "chance": 0.0010101010101009526,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats133",
+         "name": "Native Headdress"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats134",
+         "name": "Starry Hairpins"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats117",
+         "name": "Orange Beanie"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats115",
+         "name": "Celebration Mane"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats116",
+         "name": "Goldberry"
+        }
+       ],
+       "chance": 0.0010101010101009526,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats109",
+         "name": "Husky Hat"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats80",
+         "name": "Corgi Topper"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.06060606060606061,
+       "quantity": 2
+      },
+      {
+       "items": [
+        {
+         "id": "FoodEvent4",
+         "name": "Mistleberries"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 10
+      },
+      {
+       "items": [
+        {
+         "id": "FoodEvent2",
+         "name": "Chogg Nog"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 10
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl1",
+         "name": "Aqua Pearl"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 10
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl4",
+         "name": "Black Pearl"
+        },
+        {
+         "id": "Pearl5",
+         "name": "Holy Pearl"
+        }
+       ],
+       "chance": 0.020202020202020204,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY19",
+         "name": "IdleOn 4th Anniversary Card"
+        }
+       ],
+       "chance": 0.030303030303030304,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY24",
+         "name": "IdleOn 5th Anniversary Card"
+        }
+       ],
+       "chance": 0.0707070707070707,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY6",
+         "name": "Floofie Card"
+        },
+        {
+         "id": "CardsY7",
+         "name": "Shell Snake Card"
+        },
+        {
+         "id": "CardsY8",
+         "name": "Egggulyte Card"
+        },
+        {
+         "id": "CardsY9",
+         "name": "Egg Capsule Card"
+        }
+       ],
+       "chance": 0.045454545454545456,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY24",
+         "name": "IdleOn 5th Anniversary Card"
+        }
+       ],
+       "chance": 0.03535353535353535,
+       "quantity": 1
+      }
+     ]
+    }
+   ],
+   "uses": []
+  },
+  {
+   "key": "Summer Break 2026",
+   "event": "Summer Break",
+   "year": 2026,
+   "build": "1.19b",
+   "ends": "2026-07-08 19:00 UTC",
+   "minigame": {
+    "name": "Buried Treasure",
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.01776,
+      "shown": "1.776%",
+      "ribbons": [
+       16
+      ],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 10
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag41",
+        "name": "All That Glitters Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.03306,
+      "shown": "3.306%",
+      "ribbons": [
+       14
+      ],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 7
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag21",
+        "name": "Treasure Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.0954,
+      "shown": "9.540%",
+      "ribbons": [
+       13
+      ],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 4
+       }
+      ],
+      "items": [
+       {
+        "id": "Quest120",
+        "name": "Skeleton Key",
+        "quantity": 2
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.22315,
+      "shown": "22.315%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 3
+       }
+      ],
+      "items": [
+       {
+        "id": "Quest120",
+        "name": "Skeleton Key",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 5,
+      "chance": 0.37079,
+      "shown": "37.079%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       },
+       {
+        "slot": "75",
+        "quantity": 2000
+       }
+      ],
+      "items": []
+     },
+     {
+      "tier": 6,
+      "chance": 0.25981,
+      "shown": "25.981%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       }
+      ],
+      "items": []
+     }
+    ]
+   },
+   "shop": [
+    {
+     "page": 1,
+     "index": 0,
+     "name": "Golden Tome",
+     "description": "Adds a new DMG Multi bonus type to the Tome in World 4",
+     "price": 35
+    },
+    {
+     "page": 1,
+     "index": 1,
+     "name": "Stamp Stack",
+     "description": "Get +3 Stamp LVs every day for a random Stamp",
+     "price": 30
+    },
+    {
+     "page": 1,
+     "index": 6,
+     "name": "Village Encouragement",
+     "description": "All Villagers in World 5 Camp get 1.25x EXP Gain",
+     "price": 40
+    },
+    {
+     "page": 1,
+     "index": 12,
+     "name": "Secret Pouch",
+     "description": "Get +3 Inventory slots for your Items Backpack",
+     "price": 30
+    },
+    {
+     "page": 2,
+     "index": 15,
+     "name": "Summoning Star",
+     "description": "Get +10 Summoning Doublers, used on Summoning Upgrades!",
+     "price": 50
+    },
+    {
+     "page": 2,
+     "index": 23,
+     "name": "Fossil Meritocracy",
+     "description": "Get +20% higher Meritocracy Bonus in World 7",
+     "price": 45
+    },
+    {
+     "page": 2,
+     "index": 26,
+     "name": "Plain Showcase",
+     "description": "Get +1 more trophy slot for the Gallery in World 7",
+     "price": 35
+    },
+    {
+     "page": 2,
+     "index": 48,
+     "name": "Noble Sluggo",
+     "description": "Roams your dock, giving 1.50x Artifact Find chance",
+     "price": 90
+    },
+    {
+     "page": 3,
+     "index": 28,
+     "name": "Higgs Boson",
+     "description": "All atoms have a +20 higher Max LV",
+     "price": 150
+    },
+    {
+     "page": 3,
+     "index": 31,
+     "name": "Omega Bubble",
+     "description": "Kattlekruk divinity gives 1.50x more daily bubbles",
+     "price": 90
+    },
+    {
+     "page": 3,
+     "index": 49,
+     "name": "Doggie Sticker",
+     "description": "Boosts Sticker odds by 2x daily, resets when finding one",
+     "price": 250
+    },
+    {
+     "page": 3,
+     "index": 50,
+     "name": "6 Star Cardifiers",
+     "description": "Gives you EIGHT usable 6star cardifiers!",
+     "price": 200
+    }
+   ],
+   "boxes": [
+    {
+     "box": "Summer Cooler",
+     "boxId": "Quest49",
+     "milestones": [
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag21",
+         "name": "Treasure Nametag"
+        }
+       ],
+       "quantity": 1,
+       "from": 500,
+       "to": 799,
+       "once": true
+      }
+     ],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "PremiumGem",
+         "name": "Gem"
+        }
+       ],
+       "chance": 0.1919191919191919,
+       "low": 5,
+       "high": 9,
+       "byCount": [
+        {
+         "counts": [
+          {
+           "from": 1,
+           "to": 499
+          }
+         ],
+         "low": 5,
+         "high": 9
+        },
+        {
+         "counts": [
+          {
+           "after": 500,
+           "to": null
+          }
+         ],
+         "low": 3,
+         "high": 5
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "id": "FoodG13",
+         "name": "Golden Cake"
+        }
+       ],
+       "chance": 0.10101010101010101,
+       "low": 1,
+       "high": 3
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy1",
+         "name": "1 HR Time Candy"
+        }
+       ],
+       "chance": 0.15151515151515152,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy2",
+         "name": "2 HR Time Candy"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy3",
+         "name": "4 HR Time Candy"
+        }
+       ],
+       "chance": 0.04040404040404041,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy4",
+         "name": "12 HR Time Candy"
+        }
+       ],
+       "chance": 0.010101010101010102,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy5",
+         "name": "24 HR Time Candy"
+        }
+       ],
+       "chance": 0.005050505050505051,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Quest71",
+         "name": "Gem Envelope"
+        }
+       ],
+       "chance": 0.027272727272727303,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Ht",
+         "name": "Hat Premiumifier"
+        }
+       ],
+       "chance": 0.0,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats63",
+         "name": "Summer Shell"
+        }
+       ],
+       "chance": 0.0010101010101009526,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats46",
+         "name": "Strawbiggy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats120",
+         "name": "Umbrella Brim"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats110",
+         "name": "Yellow Beanie"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag8",
+         "name": "Summer Shovel Nametag"
+        }
+       ],
+       "chance": 0.00020202020202016182,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats121",
+         "name": "Bloo Creamer"
+        }
+       ],
+       "chance": 0.0018181818181818154,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats139",
+         "name": "Sun Hat"
+        }
+       ],
+       "chance": 0.002020202020202049,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.06060606060606061,
+       "quantity": 2
+      },
+      {
+       "items": [
+        {
+         "id": "Quest50",
+         "name": "Beach Oyster"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl1",
+         "name": "Aqua Pearl"
+        },
+        {
+         "id": "Pearl2",
+         "name": "Stained Pearl"
+        },
+        {
+         "id": "Pearl3",
+         "name": "Shiny Pearl"
+        }
+       ],
+       "chance": 0.10101010101010101,
+       "quantity": 10
+      },
+      {
+       "items": [
+        {
+         "id": "Pearl4",
+         "name": "Black Pearl"
+        },
+        {
+         "id": "Pearl5",
+         "name": "Holy Pearl"
+        }
+       ],
+       "chance": 0.020202020202020204,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "FoodG1",
+         "name": "Golden Jam"
+        },
+        {
+         "id": "FoodG2",
+         "name": "Golden Kebabs"
+        },
+        {
+         "id": "FoodG3",
+         "name": "Golden Meat Pie"
+        },
+        {
+         "id": "FoodG4",
+         "name": "Golden Nomwich"
+        },
+        {
+         "id": "FoodG5",
+         "name": "Golden Ham"
+        },
+        {
+         "id": "FoodG6",
+         "name": "Golden Bread"
+        }
+       ],
+       "chance": 0.10101010101010101,
+       "low": 3,
+       "high": 5
+      },
+      {
+       "items": [
+        {
+         "id": "StoneAeB",
+         "name": "Summer Armor Stone"
+        }
+       ],
+       "chance": 0.030303030303030304,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY11",
+         "name": "Coastiolyte Card"
+        },
+        {
+         "id": "CardsY12",
+         "name": "Summer Spirit Card"
+        }
+       ],
+       "chance": 0.030303030303030304,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "StoneT1eb",
+         "name": "Summer Tool Upgrade Stone"
+        }
+       ],
+       "chance": 0.0,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "StoneWeb",
+         "name": "Summer Weapon Stone"
+        }
+       ],
+       "chance": 0.020202020202020204,
+       "quantity": 1
+      }
+     ]
+    },
+    {
+     "box": "Golden Oyster",
+     "boxId": "Quest88",
+     "milestones": [],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "Quest89",
+         "name": "Event Point"
+        }
+       ],
+       "chance": 1.0,
+       "quantity": 1
+      }
+     ]
+    }
+   ],
+   "uses": [
+    {
+     "item": "Skeleton Key",
+     "itemId": "Quest120",
+     "rows": [
+      {
+       "chance": 0.22,
+       "slot": "383",
+       "quantity": 1
+      },
+      {
+       "chance": 0.12480000000000001,
+       "slot": "324",
+       "quantity": 1
+      },
+      {
+       "chance": 0.6552,
+       "slot": "75",
+       "computed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "Cropfall 2026",
+   "event": "Cropfall",
+   "year": 2026,
+   "build": "1.22",
+   "ends": "2026-09-21 07:00 UTC",
+   "minigame": {
+    "name": "Singed Cards",
+    "tiers": [
+     {
+      "tier": 1,
+      "chance": 0.01318,
+      "shown": "1.318%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 10
+       },
+       {
+        "slot": "324",
+        "quantity": 5
+       }
+      ],
+      "items": [
+       {
+        "id": "EquipmentNametag42",
+        "name": "Singed Nametag",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 2,
+      "chance": 0.02561,
+      "shown": "2.561%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 7
+       },
+       {
+        "slot": "324",
+        "quantity": 2
+       }
+      ],
+      "items": [
+       {
+        "id": "Quest120",
+        "name": "Skeleton Key",
+        "quantity": 2
+       }
+      ]
+     },
+     {
+      "tier": 3,
+      "chance": 0.08992,
+      "shown": "8.992%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 4
+       },
+       {
+        "slot": "324",
+        "quantity": 1
+       }
+      ],
+      "items": [
+       {
+        "id": "Quest120",
+        "name": "Skeleton Key",
+        "quantity": 1
+       }
+      ]
+     },
+     {
+      "tier": 4,
+      "chance": 0.2205,
+      "shown": "22.050%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 3
+       }
+      ],
+      "items": [
+       {
+        "id": "Quest112",
+        "name": "Funny 2hr Slice",
+        "quantity": 12
+       }
+      ]
+     },
+     {
+      "tier": 5,
+      "chance": 0.32918,
+      "shown": "32.918%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 2
+       }
+      ],
+      "items": [
+       {
+        "id": "GfoodcouponS",
+        "name": "Statue Coupon",
+        "quantity": 2500
+       }
+      ]
+     },
+     {
+      "tier": 6,
+      "chance": 0.32161,
+      "shown": "32.161%",
+      "ribbons": [],
+      "currencies": [
+       {
+        "slot": "310",
+        "quantity": 1
+       }
+      ],
+      "items": [
+       {
+        "id": "GfoodcouponS",
+        "name": "Statue Coupon",
+        "quantity": 1000
+       }
+      ]
+     }
+    ]
+   },
+   "shop": [
+    {
+     "page": 1,
+     "index": 10,
+     "name": "Storage Chest",
+     "description": "Get +12 storage slots for your storage chest",
+     "price": 20
+    },
+    {
+     "page": 1,
+     "index": 7,
+     "name": "Gilded Vote Button",
+     "description": "Get +17% higher Ballot Bonus Multi from Voting",
+     "price": 35
+    },
+    {
+     "page": 1,
+     "index": 53,
+     "name": "Dough Roller",
+     "description": "2x Cooking Speed",
+     "price": 50
+    },
+    {
+     "page": 1,
+     "index": 30,
+     "name": "King of the Rack",
+     "description": "+10% Hat Rack Bonus Multi",
+     "price": 35
+    },
+    {
+     "page": 2,
+     "index": 19,
+     "name": "Smiley Statue",
+     "description": "All statues give 1.30x higher bonuses, forever!",
+     "price": 90
+    },
+    {
+     "page": 2,
+     "index": 13,
+     "name": "Ribbon Connoisseur",
+     "description": "Get +3 more ribbons every day for your Ribbon Shelf",
+     "price": 60
+    },
+    {
+     "page": 2,
+     "index": 55,
+     "name": "Boat Discount",
+     "description": "All sailing boat upgrades are 30% cheaper",
+     "price": 100
+    },
+    {
+     "page": 2,
+     "index": 37,
+     "name": "Rift Guy Sticker",
+     "description": "Increases all Sticker Bonuses by +30%",
+     "price": 75
+    },
+    {
+     "page": 3,
+     "index": 51,
+     "name": "Elegant Ribbons",
+     "description": "New ribbons have 25% chance to be +1 Tier higher!",
+     "price": 190
+    },
+    {
+     "page": 3,
+     "index": 43,
+     "name": "Magnate Exotica",
+     "description": "+8 weekly Exotic Market purchases and +30% are free",
+     "price": 170
+    },
+    {
+     "page": 3,
+     "index": 54,
+     "name": "Bejeweled Ladle",
+     "description": "+5 Purple and Yellow PTS for Cooking Mastery!",
+     "price": 250
+    },
+    {
+     "page": 3,
+     "index": 52,
+     "name": "Fishmaxxing",
+     "description": "5x Fish and 75% cheaper upgrades for Poppy!",
+     "price": 275
+    }
+   ],
+   "boxes": [
+    {
+     "box": "Cropfall Basket",
+     "boxId": "Quest109",
+     "milestones": [
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag9",
+         "name": "Falloween Nametag"
+        }
+       ],
+       "quantity": 1,
+       "from": 400,
+       "to": 799,
+       "once": true
+      }
+     ],
+     "rows": [
+      {
+       "items": [
+        {
+         "id": "PremiumGem",
+         "name": "Gem"
+        }
+       ],
+       "chance": 0.1919191919191919,
+       "low": 1,
+       "high": 2,
+       "byCount": [
+        {
+         "counts": [
+          {
+           "from": 1,
+           "to": 100
+          }
+         ],
+         "low": 12,
+         "high": 15
+        },
+        {
+         "counts": [
+          {
+           "from": 101,
+           "to": 399
+          }
+         ],
+         "low": 3,
+         "high": 4
+        },
+        {
+         "counts": [
+          {
+           "after": 400,
+           "to": null
+          }
+         ],
+         "low": 1,
+         "high": 2
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.35353535353535354,
+       "low": 1,
+       "high": 3
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy1",
+         "name": "1 HR Time Candy"
+        }
+       ],
+       "chance": 0.010101010101010102,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy2",
+         "name": "2 HR Time Candy"
+        }
+       ],
+       "chance": 0.006060606060606075,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy3",
+         "name": "4 HR Time Candy"
+        }
+       ],
+       "chance": 0.0020202020202019773,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy4",
+         "name": "12 HR Time Candy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Timecandy5",
+         "name": "24 HR Time Candy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "ExpBalloon1",
+         "name": "Small Experience Balloon"
+        }
+       ],
+       "chance": 0.030303030303030304,
+       "quantity": 2
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats141",
+         "name": "Fudd Hat"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats117",
+         "name": "Orange Beanie"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentNametag12",
+         "name": "Megafeather Nametag"
+        }
+       ],
+       "chance": 0.0010101010101009526,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats46",
+         "name": "Strawbiggy"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "EquipmentHats37",
+         "name": "Hotdog Hero"
+        }
+       ],
+       "chance": 0.0010101010101010244,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.045454545454545456,
+       "quantity": 2
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.050505050505050504,
+       "quantity": 5
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY0",
+         "name": "Ghost (Event) Card"
+        },
+        {
+         "id": "CardsY1",
+         "name": "Giftmas Blobulyte Card"
+        },
+        {
+         "id": "CardsY2",
+         "name": "Meaning of Giftmas Card"
+        },
+        {
+         "id": "CardsY3",
+         "name": "Valenslime Card"
+        },
+        {
+         "id": "CardsY4",
+         "name": "Loveulyte Card"
+        },
+        {
+         "id": "CardsY5",
+         "name": "Chocco Box Card"
+        },
+        {
+         "id": "CardsY6",
+         "name": "Floofie Card"
+        }
+       ],
+       "chance": 0.10101010101010101,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY18",
+         "name": "Falloween Pumpkin Card"
+        }
+       ],
+       "chance": 0.020202020202020204,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "CardsY20",
+         "name": "Bort The Cornhusk Card"
+        }
+       ],
+       "chance": 0.0707070707070707,
+       "quantity": 1
+      },
+      {
+       "items": [
+        {
+         "id": "Gfoodcoupon",
+         "name": "Gold Food Coupon"
+        }
+       ],
+       "chance": 0.1111111111111111,
+       "quantity": 3
+      }
+     ]
+    }
+   ],
+   "uses": []
+  }
+ ]
+}

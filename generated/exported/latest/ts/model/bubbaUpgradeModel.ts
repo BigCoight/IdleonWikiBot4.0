@@ -8,5 +8,6 @@ export interface BubbaUpgradeModel {
     maxLevel: number,
     unreadColumn5: number,
     unreadColumn6: number,
-    description: GameText
+    description: GameText,
+    discount?: boolean
 }

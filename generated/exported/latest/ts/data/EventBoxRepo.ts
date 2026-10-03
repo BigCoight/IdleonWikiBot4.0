@@ -1,3 +1,7 @@
+import { SlotComparisonEnum } from '../enum/slotComparisonEnum';
+import { AccountSettingModel } from '../model/accountSettingModel';
+import { AccountTestModel } from '../model/accountTestModel';
+import { BoxCounterModel } from '../model/boxCounterModel';
 import { EventBoxOutcomeModel } from '../model/eventBoxOutcomeModel';
 import { RollRangeModel } from '../model/rollRangeModel';
 
@@ -34,9 +38,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(1, <EventBoxOutcomeModel>{
             "index": 1,
@@ -65,9 +72,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(2, <EventBoxOutcomeModel>{
             "index": 2,
@@ -96,9 +106,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(3, <EventBoxOutcomeModel>{
             "index": 3,
@@ -127,9 +140,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(4, <EventBoxOutcomeModel>{
             "index": 4,
@@ -158,9 +174,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(5, <EventBoxOutcomeModel>{
             "index": 5,
@@ -189,9 +208,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(6, <EventBoxOutcomeModel>{
             "index": 6,
@@ -220,9 +242,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(7, <EventBoxOutcomeModel>{
             "index": 7,
@@ -251,9 +276,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(8, <EventBoxOutcomeModel>{
             "index": 8,
@@ -282,9 +310,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(9, <EventBoxOutcomeModel>{
             "index": 9,
@@ -313,9 +344,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(10, <EventBoxOutcomeModel>{
             "index": 10,
@@ -344,9 +378,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(11, <EventBoxOutcomeModel>{
             "index": 0,
@@ -378,9 +415,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(12, <EventBoxOutcomeModel>{
             "index": 1,
@@ -413,9 +472,31 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(13, <EventBoxOutcomeModel>{
             "index": 2,
@@ -447,9 +528,26 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(14, <EventBoxOutcomeModel>{
             "index": 3,
@@ -482,9 +580,31 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(15, <EventBoxOutcomeModel>{
             "index": 4,
@@ -516,9 +636,26 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(16, <EventBoxOutcomeModel>{
             "index": 5,
@@ -550,9 +687,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(17, <EventBoxOutcomeModel>{
             "index": 6,
@@ -584,9 +743,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(18, <EventBoxOutcomeModel>{
             "index": 7,
@@ -617,9 +793,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(19, <EventBoxOutcomeModel>{
             "index": 8,
@@ -651,9 +839,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(20, <EventBoxOutcomeModel>{
             "index": 9,
@@ -685,9 +895,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(21, <EventBoxOutcomeModel>{
             "index": 10,
@@ -718,9 +945,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(22, <EventBoxOutcomeModel>{
             "index": 11,
@@ -752,9 +991,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(23, <EventBoxOutcomeModel>{
             "index": 12,
@@ -786,9 +1047,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(24, <EventBoxOutcomeModel>{
             "index": 13,
@@ -819,9 +1097,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(25, <EventBoxOutcomeModel>{
             "index": 14,
@@ -853,9 +1143,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(26, <EventBoxOutcomeModel>{
             "index": 15,
@@ -887,9 +1199,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(27, <EventBoxOutcomeModel>{
             "index": 16,
@@ -920,9 +1249,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(28, <EventBoxOutcomeModel>{
             "index": 17,
@@ -954,9 +1295,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(29, <EventBoxOutcomeModel>{
             "index": 18,
@@ -988,9 +1351,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(30, <EventBoxOutcomeModel>{
             "index": 19,
@@ -1021,9 +1401,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(31, <EventBoxOutcomeModel>{
             "index": 20,
@@ -1055,9 +1447,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(32, <EventBoxOutcomeModel>{
             "index": 21,
@@ -1089,9 +1503,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(33, <EventBoxOutcomeModel>{
             "index": 22,
@@ -1122,9 +1553,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(34, <EventBoxOutcomeModel>{
             "index": 23,
@@ -1156,9 +1599,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(35, <EventBoxOutcomeModel>{
             "index": 24,
@@ -1190,9 +1655,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(36, <EventBoxOutcomeModel>{
             "index": 25,
@@ -1223,9 +1705,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(37, <EventBoxOutcomeModel>{
             "index": 26,
@@ -1257,9 +1751,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(38, <EventBoxOutcomeModel>{
             "index": 27,
@@ -1291,9 +1807,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(39, <EventBoxOutcomeModel>{
             "index": 28,
@@ -1324,9 +1857,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(40, <EventBoxOutcomeModel>{
             "index": 29,
@@ -1358,9 +1903,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(41, <EventBoxOutcomeModel>{
             "index": 30,
@@ -1392,9 +1959,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(42, <EventBoxOutcomeModel>{
             "index": 31,
@@ -1425,9 +2009,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(43, <EventBoxOutcomeModel>{
             "index": 32,
@@ -1459,9 +2055,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(44, <EventBoxOutcomeModel>{
             "index": 33,
@@ -1493,9 +2111,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(45, <EventBoxOutcomeModel>{
             "index": 34,
@@ -1526,9 +2161,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(46, <EventBoxOutcomeModel>{
             "index": 35,
@@ -1560,9 +2207,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(47, <EventBoxOutcomeModel>{
             "index": 36,
@@ -1594,9 +2263,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(48, <EventBoxOutcomeModel>{
             "index": 37,
@@ -1627,9 +2313,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(49, <EventBoxOutcomeModel>{
             "index": 38,
@@ -1661,9 +2359,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(50, <EventBoxOutcomeModel>{
             "index": 39,
@@ -1695,9 +2415,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(51, <EventBoxOutcomeModel>{
             "index": 40,
@@ -1728,9 +2465,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(52, <EventBoxOutcomeModel>{
             "index": 41,
@@ -1762,9 +2511,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(53, <EventBoxOutcomeModel>{
             "index": 42,
@@ -1796,9 +2567,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(54, <EventBoxOutcomeModel>{
             "index": 43,
@@ -1829,9 +2617,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(55, <EventBoxOutcomeModel>{
             "index": 44,
@@ -1863,9 +2663,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(56, <EventBoxOutcomeModel>{
             "index": 45,
@@ -1897,9 +2719,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(57, <EventBoxOutcomeModel>{
             "index": 46,
@@ -1930,9 +2769,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(58, <EventBoxOutcomeModel>{
             "index": 47,
@@ -1964,9 +2815,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(59, <EventBoxOutcomeModel>{
             "index": 48,
@@ -1998,9 +2871,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(60, <EventBoxOutcomeModel>{
             "index": 49,
@@ -2031,9 +2921,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(61, <EventBoxOutcomeModel>{
             "index": 50,
@@ -2065,9 +2967,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(62, <EventBoxOutcomeModel>{
             "index": 51,
@@ -2099,9 +3023,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(63, <EventBoxOutcomeModel>{
             "index": 52,
@@ -2132,9 +3073,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(64, <EventBoxOutcomeModel>{
             "index": 53,
@@ -2166,9 +3119,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(65, <EventBoxOutcomeModel>{
             "index": 54,
@@ -2200,9 +3175,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(66, <EventBoxOutcomeModel>{
             "index": 55,
@@ -2233,9 +3225,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(67, <EventBoxOutcomeModel>{
             "index": 56,
@@ -2267,9 +3271,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(68, <EventBoxOutcomeModel>{
             "index": 57,
@@ -2301,9 +3327,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(69, <EventBoxOutcomeModel>{
             "index": 58,
@@ -2334,9 +3377,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(70, <EventBoxOutcomeModel>{
             "index": 59,
@@ -2368,9 +3423,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(71, <EventBoxOutcomeModel>{
             "index": 60,
@@ -2402,9 +3479,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(72, <EventBoxOutcomeModel>{
             "index": 61,
@@ -2435,9 +3529,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(73, <EventBoxOutcomeModel>{
             "index": 62,
@@ -2469,9 +3575,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(74, <EventBoxOutcomeModel>{
             "index": 63,
@@ -2503,9 +3631,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(75, <EventBoxOutcomeModel>{
             "index": 64,
@@ -2536,9 +3681,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(76, <EventBoxOutcomeModel>{
             "index": 65,
@@ -2570,9 +3727,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(77, <EventBoxOutcomeModel>{
             "index": 66,
@@ -2604,9 +3783,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(78, <EventBoxOutcomeModel>{
             "index": 67,
@@ -2637,9 +3833,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(79, <EventBoxOutcomeModel>{
             "index": 68,
@@ -2671,9 +3879,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(80, <EventBoxOutcomeModel>{
             "index": 69,
@@ -2705,9 +3935,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(81, <EventBoxOutcomeModel>{
             "index": 70,
@@ -2738,9 +3985,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(82, <EventBoxOutcomeModel>{
             "index": 71,
@@ -2772,9 +4031,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(83, <EventBoxOutcomeModel>{
             "index": 72,
@@ -2806,9 +4087,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(84, <EventBoxOutcomeModel>{
             "index": 73,
@@ -2839,9 +4137,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(85, <EventBoxOutcomeModel>{
             "index": 74,
@@ -2873,9 +4183,31 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(86, <EventBoxOutcomeModel>{
             "index": 75,
@@ -2907,9 +4239,26 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(87, <EventBoxOutcomeModel>{
             "index": 76,
@@ -2940,9 +4289,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(88, <EventBoxOutcomeModel>{
             "index": 0,
@@ -2977,9 +4338,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest50",
             "trigger": "OpenSummerOyster",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(89, <EventBoxOutcomeModel>{
             "index": 1,
@@ -3014,9 +4378,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest50",
             "trigger": "OpenSummerOyster",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(90, <EventBoxOutcomeModel>{
             "index": 0,
@@ -3051,9 +4418,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest43",
             "trigger": "EasterCandyBunny",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(91, <EventBoxOutcomeModel>{
             "index": 1,
@@ -3088,9 +4458,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest43",
             "trigger": "EasterCandyBunny",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(92, <EventBoxOutcomeModel>{
             "index": 0,
@@ -3131,9 +4504,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(93, <EventBoxOutcomeModel>{
             "index": 1,
@@ -3174,9 +4550,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(94, <EventBoxOutcomeModel>{
             "index": 2,
@@ -3217,9 +4596,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(95, <EventBoxOutcomeModel>{
             "index": 3,
@@ -3260,9 +4642,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(96, <EventBoxOutcomeModel>{
             "index": 4,
@@ -3303,9 +4688,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(97, <EventBoxOutcomeModel>{
             "index": 5,
@@ -3346,9 +4734,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(98, <EventBoxOutcomeModel>{
             "index": 0,
@@ -3385,9 +4776,12 @@ export const initEventBoxRepo = () => {
                 "1<=c.asNumber(a.engine.getGameAttribute(\"ItemQuantity\")[0|this._ItemDragID])"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest39",
             "trigger": "OpenLoveLetter",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(99, <EventBoxOutcomeModel>{
             "index": 0,
@@ -3418,9 +4812,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(100, <EventBoxOutcomeModel>{
             "index": 1,
@@ -3452,9 +4858,26 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(101, <EventBoxOutcomeModel>{
             "index": 2,
@@ -3486,9 +4909,26 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(102, <EventBoxOutcomeModel>{
             "index": 3,
@@ -3519,9 +4959,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(103, <EventBoxOutcomeModel>{
             "index": 4,
@@ -3552,9 +5004,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(104, <EventBoxOutcomeModel>{
             "index": 5,
@@ -3585,9 +5049,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(105, <EventBoxOutcomeModel>{
             "index": 6,
@@ -3618,9 +5094,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(106, <EventBoxOutcomeModel>{
             "index": 7,
@@ -3651,9 +5139,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(107, <EventBoxOutcomeModel>{
             "index": 8,
@@ -3684,9 +5184,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(108, <EventBoxOutcomeModel>{
             "index": 9,
@@ -3717,9 +5229,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(109, <EventBoxOutcomeModel>{
             "index": 10,
@@ -3750,9 +5274,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(110, <EventBoxOutcomeModel>{
             "index": 11,
@@ -3783,9 +5319,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(111, <EventBoxOutcomeModel>{
             "index": 12,
@@ -3816,9 +5364,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(112, <EventBoxOutcomeModel>{
             "index": 13,
@@ -3849,9 +5409,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(113, <EventBoxOutcomeModel>{
             "index": 14,
@@ -3882,9 +5454,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(114, <EventBoxOutcomeModel>{
             "index": 15,
@@ -3915,9 +5499,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(115, <EventBoxOutcomeModel>{
             "index": 16,
@@ -3948,9 +5544,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(116, <EventBoxOutcomeModel>{
             "index": 17,
@@ -3981,9 +5589,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(117, <EventBoxOutcomeModel>{
             "index": 18,
@@ -4014,9 +5634,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(118, <EventBoxOutcomeModel>{
             "index": 19,
@@ -4047,9 +5679,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(119, <EventBoxOutcomeModel>{
             "index": 20,
@@ -4080,9 +5724,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(120, <EventBoxOutcomeModel>{
             "index": 21,
@@ -4113,9 +5769,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(121, <EventBoxOutcomeModel>{
             "index": 22,
@@ -4146,9 +5814,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(122, <EventBoxOutcomeModel>{
             "index": 23,
@@ -4179,9 +5859,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(123, <EventBoxOutcomeModel>{
             "index": 24,
@@ -4212,9 +5904,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(124, <EventBoxOutcomeModel>{
             "index": 25,
@@ -4245,9 +5949,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(125, <EventBoxOutcomeModel>{
             "index": 26,
@@ -4278,9 +5994,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(126, <EventBoxOutcomeModel>{
             "index": 27,
@@ -4311,9 +6039,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(127, <EventBoxOutcomeModel>{
             "index": 28,
@@ -4344,9 +6084,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(128, <EventBoxOutcomeModel>{
             "index": 29,
@@ -4377,9 +6129,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(129, <EventBoxOutcomeModel>{
             "index": 30,
@@ -4410,9 +6174,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(130, <EventBoxOutcomeModel>{
             "index": 31,
@@ -4443,9 +6219,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(131, <EventBoxOutcomeModel>{
             "index": 32,
@@ -4476,9 +6264,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(132, <EventBoxOutcomeModel>{
             "index": 33,
@@ -4509,9 +6309,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(133, <EventBoxOutcomeModel>{
             "index": 34,
@@ -4542,9 +6354,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(134, <EventBoxOutcomeModel>{
             "index": 35,
@@ -4575,9 +6399,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(135, <EventBoxOutcomeModel>{
             "index": 36,
@@ -4608,9 +6444,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(136, <EventBoxOutcomeModel>{
             "index": 37,
@@ -4641,9 +6489,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(137, <EventBoxOutcomeModel>{
             "index": 38,
@@ -4674,9 +6534,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(138, <EventBoxOutcomeModel>{
             "index": 39,
@@ -4707,9 +6579,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(139, <EventBoxOutcomeModel>{
             "index": 40,
@@ -4740,9 +6624,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(140, <EventBoxOutcomeModel>{
             "index": 41,
@@ -4773,9 +6669,21 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(141, <EventBoxOutcomeModel>{
             "index": 42,
@@ -4806,9 +6714,21 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(142, <EventBoxOutcomeModel>{
             "index": 0,
@@ -4840,9 +6760,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(143, <EventBoxOutcomeModel>{
             "index": 1,
@@ -4874,9 +6808,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(144, <EventBoxOutcomeModel>{
             "index": 2,
@@ -4907,9 +6850,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(145, <EventBoxOutcomeModel>{
             "index": 3,
@@ -4941,9 +6887,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(146, <EventBoxOutcomeModel>{
             "index": 4,
@@ -4975,9 +6935,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(147, <EventBoxOutcomeModel>{
             "index": 5,
@@ -5008,9 +6977,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(148, <EventBoxOutcomeModel>{
             "index": 6,
@@ -5042,9 +7014,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(149, <EventBoxOutcomeModel>{
             "index": 7,
@@ -5076,9 +7062,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(150, <EventBoxOutcomeModel>{
             "index": 8,
@@ -5109,9 +7104,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(151, <EventBoxOutcomeModel>{
             "index": 9,
@@ -5143,9 +7141,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(152, <EventBoxOutcomeModel>{
             "index": 10,
@@ -5177,9 +7189,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(153, <EventBoxOutcomeModel>{
             "index": 11,
@@ -5210,9 +7231,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(154, <EventBoxOutcomeModel>{
             "index": 12,
@@ -5244,9 +7268,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(155, <EventBoxOutcomeModel>{
             "index": 13,
@@ -5278,9 +7316,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(156, <EventBoxOutcomeModel>{
             "index": 14,
@@ -5311,9 +7358,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(157, <EventBoxOutcomeModel>{
             "index": 15,
@@ -5345,9 +7395,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(158, <EventBoxOutcomeModel>{
             "index": 16,
@@ -5379,9 +7443,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(159, <EventBoxOutcomeModel>{
             "index": 17,
@@ -5412,9 +7485,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(160, <EventBoxOutcomeModel>{
             "index": 18,
@@ -5446,9 +7522,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(161, <EventBoxOutcomeModel>{
             "index": 19,
@@ -5480,9 +7570,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(162, <EventBoxOutcomeModel>{
             "index": 20,
@@ -5513,9 +7612,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(163, <EventBoxOutcomeModel>{
             "index": 21,
@@ -5547,9 +7649,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(164, <EventBoxOutcomeModel>{
             "index": 22,
@@ -5581,9 +7697,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(165, <EventBoxOutcomeModel>{
             "index": 23,
@@ -5614,9 +7739,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(166, <EventBoxOutcomeModel>{
             "index": 24,
@@ -5648,9 +7776,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(167, <EventBoxOutcomeModel>{
             "index": 25,
@@ -5682,9 +7824,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(168, <EventBoxOutcomeModel>{
             "index": 26,
@@ -5715,9 +7866,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(169, <EventBoxOutcomeModel>{
             "index": 27,
@@ -5749,9 +7903,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(170, <EventBoxOutcomeModel>{
             "index": 28,
@@ -5783,9 +7951,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(171, <EventBoxOutcomeModel>{
             "index": 29,
@@ -5816,9 +7993,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(172, <EventBoxOutcomeModel>{
             "index": 30,
@@ -5850,9 +8030,23 @@ export const initEventBoxRepo = () => {
                 ".5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 67,
+                    "value": 2
+                }
+            ],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(173, <EventBoxOutcomeModel>{
             "index": 31,
@@ -5884,9 +8078,18 @@ export const initEventBoxRepo = () => {
                 "!(.5>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[67]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 67,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 0.5
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(174, <EventBoxOutcomeModel>{
             "index": 32,
@@ -5917,9 +8120,12 @@ export const initEventBoxRepo = () => {
                 "!(\"On\"==\"\"+p._customBlock_eventStatus())"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(175, <EventBoxOutcomeModel>{
             "index": 0,
@@ -5948,9 +8154,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(176, <EventBoxOutcomeModel>{
             "index": 1,
@@ -5979,9 +8188,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(177, <EventBoxOutcomeModel>{
             "index": 2,
@@ -6010,9 +8222,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(178, <EventBoxOutcomeModel>{
             "index": 3,
@@ -6041,9 +8256,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(179, <EventBoxOutcomeModel>{
             "index": 4,
@@ -6072,9 +8290,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(180, <EventBoxOutcomeModel>{
             "index": 5,
@@ -6103,9 +8324,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(181, <EventBoxOutcomeModel>{
             "index": 6,
@@ -6134,9 +8358,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(182, <EventBoxOutcomeModel>{
             "index": 7,
@@ -6165,9 +8392,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(183, <EventBoxOutcomeModel>{
             "index": 8,
@@ -6196,9 +8426,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(184, <EventBoxOutcomeModel>{
             "index": 9,
@@ -6227,9 +8460,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(185, <EventBoxOutcomeModel>{
             "index": 0,
@@ -6261,9 +8497,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(186, <EventBoxOutcomeModel>{
             "index": 1,
@@ -6296,9 +8554,31 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(187, <EventBoxOutcomeModel>{
             "index": 2,
@@ -6330,9 +8610,26 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(188, <EventBoxOutcomeModel>{
             "index": 3,
@@ -6366,9 +8663,36 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(189, <EventBoxOutcomeModel>{
             "index": 4,
@@ -6401,9 +8725,31 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(190, <EventBoxOutcomeModel>{
             "index": 5,
@@ -6437,9 +8783,36 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(191, <EventBoxOutcomeModel>{
             "index": 6,
@@ -6472,9 +8845,31 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(192, <EventBoxOutcomeModel>{
             "index": 7,
@@ -6506,9 +8901,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(193, <EventBoxOutcomeModel>{
             "index": 8,
@@ -6540,9 +8957,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(194, <EventBoxOutcomeModel>{
             "index": 9,
@@ -6573,9 +9007,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(195, <EventBoxOutcomeModel>{
             "index": 10,
@@ -6607,9 +9053,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(196, <EventBoxOutcomeModel>{
             "index": 11,
@@ -6641,9 +9109,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(197, <EventBoxOutcomeModel>{
             "index": 12,
@@ -6674,9 +9159,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(198, <EventBoxOutcomeModel>{
             "index": 13,
@@ -6708,9 +9205,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(199, <EventBoxOutcomeModel>{
             "index": 14,
@@ -6742,9 +9261,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(200, <EventBoxOutcomeModel>{
             "index": 15,
@@ -6775,9 +9311,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(201, <EventBoxOutcomeModel>{
             "index": 16,
@@ -6809,9 +9357,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(202, <EventBoxOutcomeModel>{
             "index": 17,
@@ -6843,9 +9413,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(203, <EventBoxOutcomeModel>{
             "index": 18,
@@ -6876,9 +9463,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(204, <EventBoxOutcomeModel>{
             "index": 19,
@@ -6910,9 +9509,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(205, <EventBoxOutcomeModel>{
             "index": 20,
@@ -6944,9 +9565,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(206, <EventBoxOutcomeModel>{
             "index": 21,
@@ -6977,9 +9615,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(207, <EventBoxOutcomeModel>{
             "index": 22,
@@ -7011,9 +9661,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(208, <EventBoxOutcomeModel>{
             "index": 23,
@@ -7045,9 +9717,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(209, <EventBoxOutcomeModel>{
             "index": 24,
@@ -7078,9 +9767,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(210, <EventBoxOutcomeModel>{
             "index": 25,
@@ -7112,9 +9813,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(211, <EventBoxOutcomeModel>{
             "index": 26,
@@ -7146,9 +9869,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(212, <EventBoxOutcomeModel>{
             "index": 27,
@@ -7179,9 +9919,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(213, <EventBoxOutcomeModel>{
             "index": 28,
@@ -7213,9 +9965,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(214, <EventBoxOutcomeModel>{
             "index": 29,
@@ -7247,9 +10021,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(215, <EventBoxOutcomeModel>{
             "index": 30,
@@ -7280,9 +10071,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(216, <EventBoxOutcomeModel>{
             "index": 31,
@@ -7314,9 +10117,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(217, <EventBoxOutcomeModel>{
             "index": 32,
@@ -7348,9 +10173,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(218, <EventBoxOutcomeModel>{
             "index": 33,
@@ -7381,9 +10223,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(219, <EventBoxOutcomeModel>{
             "index": 34,
@@ -7415,9 +10269,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(220, <EventBoxOutcomeModel>{
             "index": 35,
@@ -7449,9 +10325,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(221, <EventBoxOutcomeModel>{
             "index": 36,
@@ -7482,9 +10375,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(222, <EventBoxOutcomeModel>{
             "index": 37,
@@ -7516,9 +10421,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(223, <EventBoxOutcomeModel>{
             "index": 38,
@@ -7550,9 +10477,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(224, <EventBoxOutcomeModel>{
             "index": 39,
@@ -7583,9 +10527,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(225, <EventBoxOutcomeModel>{
             "index": 40,
@@ -7617,9 +10573,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(226, <EventBoxOutcomeModel>{
             "index": 41,
@@ -7651,9 +10629,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(227, <EventBoxOutcomeModel>{
             "index": 42,
@@ -7684,9 +10679,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(228, <EventBoxOutcomeModel>{
             "index": 43,
@@ -7718,9 +10725,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(229, <EventBoxOutcomeModel>{
             "index": 44,
@@ -7752,9 +10781,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(230, <EventBoxOutcomeModel>{
             "index": 45,
@@ -7785,9 +10831,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(231, <EventBoxOutcomeModel>{
             "index": 46,
@@ -7819,9 +10877,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(232, <EventBoxOutcomeModel>{
             "index": 47,
@@ -7853,9 +10933,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(233, <EventBoxOutcomeModel>{
             "index": 48,
@@ -7886,9 +10983,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(234, <EventBoxOutcomeModel>{
             "index": 49,
@@ -7920,9 +11029,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(235, <EventBoxOutcomeModel>{
             "index": 50,
@@ -7954,9 +11085,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(236, <EventBoxOutcomeModel>{
             "index": 51,
@@ -7987,9 +11135,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(237, <EventBoxOutcomeModel>{
             "index": 52,
@@ -8021,9 +11181,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(238, <EventBoxOutcomeModel>{
             "index": 53,
@@ -8055,9 +11237,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(239, <EventBoxOutcomeModel>{
             "index": 54,
@@ -8088,9 +11287,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(240, <EventBoxOutcomeModel>{
             "index": 55,
@@ -8122,9 +11333,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(241, <EventBoxOutcomeModel>{
             "index": 56,
@@ -8156,9 +11389,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(242, <EventBoxOutcomeModel>{
             "index": 57,
@@ -8189,9 +11439,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(243, <EventBoxOutcomeModel>{
             "index": 58,
@@ -8223,9 +11485,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(244, <EventBoxOutcomeModel>{
             "index": 59,
@@ -8257,9 +11541,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(245, <EventBoxOutcomeModel>{
             "index": 60,
@@ -8290,9 +11591,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(246, <EventBoxOutcomeModel>{
             "index": 61,
@@ -8324,9 +11637,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(247, <EventBoxOutcomeModel>{
             "index": 62,
@@ -8358,9 +11693,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(248, <EventBoxOutcomeModel>{
             "index": 63,
@@ -8391,9 +11743,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(249, <EventBoxOutcomeModel>{
             "index": 64,
@@ -8425,9 +11789,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(250, <EventBoxOutcomeModel>{
             "index": 65,
@@ -8459,9 +11845,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(251, <EventBoxOutcomeModel>{
             "index": 66,
@@ -8492,9 +11895,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(252, <EventBoxOutcomeModel>{
             "index": 67,
@@ -8526,9 +11941,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(253, <EventBoxOutcomeModel>{
             "index": 68,
@@ -8560,9 +11997,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(254, <EventBoxOutcomeModel>{
             "index": 69,
@@ -8593,9 +12047,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(255, <EventBoxOutcomeModel>{
             "index": 0,
@@ -8627,9 +12093,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(256, <EventBoxOutcomeModel>{
             "index": 1,
@@ -8662,9 +12150,31 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(257, <EventBoxOutcomeModel>{
             "index": 2,
@@ -8696,9 +12206,26 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(258, <EventBoxOutcomeModel>{
             "index": 3,
@@ -8732,9 +12259,36 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(259, <EventBoxOutcomeModel>{
             "index": 4,
@@ -8767,9 +12321,31 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(260, <EventBoxOutcomeModel>{
             "index": 5,
@@ -8803,9 +12379,36 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(261, <EventBoxOutcomeModel>{
             "index": 6,
@@ -8838,9 +12441,31 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(262, <EventBoxOutcomeModel>{
             "index": 7,
@@ -8872,9 +12497,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(263, <EventBoxOutcomeModel>{
             "index": 8,
@@ -8906,9 +12553,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(264, <EventBoxOutcomeModel>{
             "index": 9,
@@ -8939,9 +12603,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(265, <EventBoxOutcomeModel>{
             "index": 10,
@@ -8973,9 +12649,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(266, <EventBoxOutcomeModel>{
             "index": 11,
@@ -9007,9 +12705,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(267, <EventBoxOutcomeModel>{
             "index": 12,
@@ -9040,9 +12755,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(268, <EventBoxOutcomeModel>{
             "index": 13,
@@ -9074,9 +12801,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(269, <EventBoxOutcomeModel>{
             "index": 14,
@@ -9108,9 +12857,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(270, <EventBoxOutcomeModel>{
             "index": 15,
@@ -9141,9 +12907,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(271, <EventBoxOutcomeModel>{
             "index": 16,
@@ -9175,9 +12953,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(272, <EventBoxOutcomeModel>{
             "index": 17,
@@ -9209,9 +13009,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(273, <EventBoxOutcomeModel>{
             "index": 18,
@@ -9242,9 +13059,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(274, <EventBoxOutcomeModel>{
             "index": 19,
@@ -9276,9 +13105,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(275, <EventBoxOutcomeModel>{
             "index": 20,
@@ -9310,9 +13161,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(276, <EventBoxOutcomeModel>{
             "index": 21,
@@ -9343,9 +13211,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(277, <EventBoxOutcomeModel>{
             "index": 22,
@@ -9377,9 +13257,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(278, <EventBoxOutcomeModel>{
             "index": 23,
@@ -9411,9 +13313,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(279, <EventBoxOutcomeModel>{
             "index": 24,
@@ -9444,9 +13363,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(280, <EventBoxOutcomeModel>{
             "index": 25,
@@ -9478,9 +13409,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(281, <EventBoxOutcomeModel>{
             "index": 26,
@@ -9512,9 +13465,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(282, <EventBoxOutcomeModel>{
             "index": 27,
@@ -9545,9 +13515,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(283, <EventBoxOutcomeModel>{
             "index": 28,
@@ -9579,9 +13561,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(284, <EventBoxOutcomeModel>{
             "index": 29,
@@ -9613,9 +13617,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(285, <EventBoxOutcomeModel>{
             "index": 30,
@@ -9646,9 +13667,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(286, <EventBoxOutcomeModel>{
             "index": 31,
@@ -9680,9 +13713,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(287, <EventBoxOutcomeModel>{
             "index": 32,
@@ -9714,9 +13769,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(288, <EventBoxOutcomeModel>{
             "index": 33,
@@ -9747,9 +13819,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(289, <EventBoxOutcomeModel>{
             "index": 34,
@@ -9781,9 +13865,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(290, <EventBoxOutcomeModel>{
             "index": 35,
@@ -9815,9 +13921,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(291, <EventBoxOutcomeModel>{
             "index": 36,
@@ -9848,9 +13971,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(292, <EventBoxOutcomeModel>{
             "index": 37,
@@ -9882,9 +14017,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(293, <EventBoxOutcomeModel>{
             "index": 38,
@@ -9916,9 +14073,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(294, <EventBoxOutcomeModel>{
             "index": 39,
@@ -9949,9 +14123,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(295, <EventBoxOutcomeModel>{
             "index": 40,
@@ -9983,9 +14169,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(296, <EventBoxOutcomeModel>{
             "index": 41,
@@ -10017,9 +14225,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(297, <EventBoxOutcomeModel>{
             "index": 42,
@@ -10050,9 +14275,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(298, <EventBoxOutcomeModel>{
             "index": 43,
@@ -10084,9 +14321,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(299, <EventBoxOutcomeModel>{
             "index": 44,
@@ -10118,9 +14377,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(300, <EventBoxOutcomeModel>{
             "index": 45,
@@ -10151,9 +14427,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(301, <EventBoxOutcomeModel>{
             "index": 46,
@@ -10185,9 +14473,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(302, <EventBoxOutcomeModel>{
             "index": 47,
@@ -10219,9 +14529,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(303, <EventBoxOutcomeModel>{
             "index": 48,
@@ -10252,9 +14579,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(304, <EventBoxOutcomeModel>{
             "index": 49,
@@ -10286,9 +14625,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(305, <EventBoxOutcomeModel>{
             "index": 50,
@@ -10320,9 +14681,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(306, <EventBoxOutcomeModel>{
             "index": 51,
@@ -10353,9 +14731,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(307, <EventBoxOutcomeModel>{
             "index": 52,
@@ -10387,9 +14777,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(308, <EventBoxOutcomeModel>{
             "index": 53,
@@ -10421,9 +14833,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(309, <EventBoxOutcomeModel>{
             "index": 54,
@@ -10454,9 +14883,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(310, <EventBoxOutcomeModel>{
             "index": 55,
@@ -10488,9 +14929,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(311, <EventBoxOutcomeModel>{
             "index": 56,
@@ -10522,9 +14985,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(312, <EventBoxOutcomeModel>{
             "index": 57,
@@ -10555,9 +15035,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(313, <EventBoxOutcomeModel>{
             "index": 58,
@@ -10589,9 +15081,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(314, <EventBoxOutcomeModel>{
             "index": 59,
@@ -10623,9 +15137,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(315, <EventBoxOutcomeModel>{
             "index": 60,
@@ -10656,9 +15187,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(316, <EventBoxOutcomeModel>{
             "index": 61,
@@ -10690,9 +15233,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(317, <EventBoxOutcomeModel>{
             "index": 62,
@@ -10724,9 +15289,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(318, <EventBoxOutcomeModel>{
             "index": 63,
@@ -10757,9 +15339,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(319, <EventBoxOutcomeModel>{
             "index": 64,
@@ -10791,9 +15385,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(320, <EventBoxOutcomeModel>{
             "index": 65,
@@ -10825,9 +15441,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(321, <EventBoxOutcomeModel>{
             "index": 66,
@@ -10858,9 +15491,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(322, <EventBoxOutcomeModel>{
             "index": 67,
@@ -10892,9 +15537,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(323, <EventBoxOutcomeModel>{
             "index": 68,
@@ -10926,9 +15593,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(324, <EventBoxOutcomeModel>{
             "index": 69,
@@ -10959,9 +15643,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(325, <EventBoxOutcomeModel>{
             "index": 0,
@@ -10993,9 +15689,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(326, <EventBoxOutcomeModel>{
             "index": 1,
@@ -11028,9 +15746,31 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(327, <EventBoxOutcomeModel>{
             "index": 2,
@@ -11062,9 +15802,26 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(328, <EventBoxOutcomeModel>{
             "index": 3,
@@ -11097,9 +15854,31 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(329, <EventBoxOutcomeModel>{
             "index": 4,
@@ -11131,9 +15910,26 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(330, <EventBoxOutcomeModel>{
             "index": 5,
@@ -11165,9 +15961,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(331, <EventBoxOutcomeModel>{
             "index": 6,
@@ -11199,9 +16017,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(332, <EventBoxOutcomeModel>{
             "index": 7,
@@ -11232,9 +16067,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(333, <EventBoxOutcomeModel>{
             "index": 8,
@@ -11266,9 +16113,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(334, <EventBoxOutcomeModel>{
             "index": 9,
@@ -11300,9 +16169,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(335, <EventBoxOutcomeModel>{
             "index": 10,
@@ -11333,9 +16219,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(336, <EventBoxOutcomeModel>{
             "index": 11,
@@ -11367,9 +16265,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(337, <EventBoxOutcomeModel>{
             "index": 12,
@@ -11401,9 +16321,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(338, <EventBoxOutcomeModel>{
             "index": 13,
@@ -11434,9 +16371,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(339, <EventBoxOutcomeModel>{
             "index": 14,
@@ -11468,9 +16417,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(340, <EventBoxOutcomeModel>{
             "index": 15,
@@ -11502,9 +16473,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(341, <EventBoxOutcomeModel>{
             "index": 16,
@@ -11535,9 +16523,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(342, <EventBoxOutcomeModel>{
             "index": 17,
@@ -11569,9 +16569,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(343, <EventBoxOutcomeModel>{
             "index": 18,
@@ -11603,9 +16625,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(344, <EventBoxOutcomeModel>{
             "index": 19,
@@ -11636,9 +16675,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(345, <EventBoxOutcomeModel>{
             "index": 20,
@@ -11670,9 +16721,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(346, <EventBoxOutcomeModel>{
             "index": 21,
@@ -11704,9 +16777,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(347, <EventBoxOutcomeModel>{
             "index": 22,
@@ -11737,9 +16827,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(348, <EventBoxOutcomeModel>{
             "index": 23,
@@ -11771,9 +16873,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(349, <EventBoxOutcomeModel>{
             "index": 24,
@@ -11805,9 +16929,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(350, <EventBoxOutcomeModel>{
             "index": 25,
@@ -11838,9 +16979,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(351, <EventBoxOutcomeModel>{
             "index": 26,
@@ -11872,9 +17025,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(352, <EventBoxOutcomeModel>{
             "index": 27,
@@ -11906,9 +17081,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(353, <EventBoxOutcomeModel>{
             "index": 28,
@@ -11939,9 +17131,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(354, <EventBoxOutcomeModel>{
             "index": 29,
@@ -11973,9 +17177,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(355, <EventBoxOutcomeModel>{
             "index": 30,
@@ -12007,9 +17233,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(356, <EventBoxOutcomeModel>{
             "index": 31,
@@ -12040,9 +17283,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(357, <EventBoxOutcomeModel>{
             "index": 32,
@@ -12074,9 +17329,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(358, <EventBoxOutcomeModel>{
             "index": 33,
@@ -12108,9 +17385,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(359, <EventBoxOutcomeModel>{
             "index": 34,
@@ -12141,9 +17435,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(360, <EventBoxOutcomeModel>{
             "index": 35,
@@ -12175,9 +17481,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(361, <EventBoxOutcomeModel>{
             "index": 36,
@@ -12209,9 +17537,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(362, <EventBoxOutcomeModel>{
             "index": 37,
@@ -12242,9 +17587,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(363, <EventBoxOutcomeModel>{
             "index": 38,
@@ -12276,9 +17633,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(364, <EventBoxOutcomeModel>{
             "index": 39,
@@ -12310,9 +17689,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(365, <EventBoxOutcomeModel>{
             "index": 40,
@@ -12343,9 +17739,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(366, <EventBoxOutcomeModel>{
             "index": 41,
@@ -12377,9 +17785,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(367, <EventBoxOutcomeModel>{
             "index": 42,
@@ -12411,9 +17841,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(368, <EventBoxOutcomeModel>{
             "index": 43,
@@ -12444,9 +17891,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(369, <EventBoxOutcomeModel>{
             "index": 44,
@@ -12478,9 +17937,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(370, <EventBoxOutcomeModel>{
             "index": 45,
@@ -12512,9 +17993,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(371, <EventBoxOutcomeModel>{
             "index": 46,
@@ -12545,9 +18043,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(372, <EventBoxOutcomeModel>{
             "index": 47,
@@ -12579,9 +18089,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(373, <EventBoxOutcomeModel>{
             "index": 48,
@@ -12613,9 +18145,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(374, <EventBoxOutcomeModel>{
             "index": 49,
@@ -12646,9 +18195,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(375, <EventBoxOutcomeModel>{
             "index": 50,
@@ -12680,9 +18241,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(376, <EventBoxOutcomeModel>{
             "index": 51,
@@ -12714,9 +18297,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(377, <EventBoxOutcomeModel>{
             "index": 52,
@@ -12747,9 +18347,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(378, <EventBoxOutcomeModel>{
             "index": 53,
@@ -12781,9 +18393,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(379, <EventBoxOutcomeModel>{
             "index": 54,
@@ -12815,9 +18449,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(380, <EventBoxOutcomeModel>{
             "index": 55,
@@ -12848,9 +18499,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(381, <EventBoxOutcomeModel>{
             "index": 56,
@@ -12882,9 +18545,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(382, <EventBoxOutcomeModel>{
             "index": 57,
@@ -12916,9 +18601,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(383, <EventBoxOutcomeModel>{
             "index": 58,
@@ -12949,9 +18651,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(384, <EventBoxOutcomeModel>{
             "index": 59,
@@ -12983,9 +18697,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(385, <EventBoxOutcomeModel>{
             "index": 60,
@@ -13017,9 +18753,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(386, <EventBoxOutcomeModel>{
             "index": 61,
@@ -13050,9 +18803,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(387, <EventBoxOutcomeModel>{
             "index": 62,
@@ -13084,9 +18849,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(388, <EventBoxOutcomeModel>{
             "index": 63,
@@ -13118,9 +18905,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(389, <EventBoxOutcomeModel>{
             "index": 64,
@@ -13151,9 +18955,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(390, <EventBoxOutcomeModel>{
             "index": 65,
@@ -13185,9 +19001,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(391, <EventBoxOutcomeModel>{
             "index": 66,
@@ -13219,9 +19057,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(392, <EventBoxOutcomeModel>{
             "index": 67,
@@ -13252,9 +19107,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(393, <EventBoxOutcomeModel>{
             "index": 68,
@@ -13286,9 +19153,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(394, <EventBoxOutcomeModel>{
             "index": 69,
@@ -13320,9 +19209,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(395, <EventBoxOutcomeModel>{
             "index": 70,
@@ -13353,9 +19259,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(396, <EventBoxOutcomeModel>{
             "index": 71,
@@ -13387,9 +19305,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(397, <EventBoxOutcomeModel>{
             "index": 72,
@@ -13421,9 +19361,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(398, <EventBoxOutcomeModel>{
             "index": 73,
@@ -13454,9 +19411,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(399, <EventBoxOutcomeModel>{
             "index": 74,
@@ -13488,9 +19457,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(400, <EventBoxOutcomeModel>{
             "index": 75,
@@ -13522,9 +19513,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(401, <EventBoxOutcomeModel>{
             "index": 76,
@@ -13555,9 +19563,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(402, <EventBoxOutcomeModel>{
             "index": 77,
@@ -13589,9 +19609,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(403, <EventBoxOutcomeModel>{
             "index": 78,
@@ -13623,9 +19665,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(404, <EventBoxOutcomeModel>{
             "index": 79,
@@ -13656,9 +19715,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(405, <EventBoxOutcomeModel>{
             "index": 80,
@@ -13690,9 +19761,31 @@ export const initEventBoxRepo = () => {
                 "600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(406, <EventBoxOutcomeModel>{
             "index": 81,
@@ -13724,9 +19817,26 @@ export const initEventBoxRepo = () => {
                 "!(600>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(407, <EventBoxOutcomeModel>{
             "index": 82,
@@ -13757,9 +19867,21 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(408, <EventBoxOutcomeModel>{
             "index": 0,
@@ -13788,9 +19910,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(409, <EventBoxOutcomeModel>{
             "index": 1,
@@ -13819,9 +19944,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(410, <EventBoxOutcomeModel>{
             "index": 2,
@@ -13850,9 +19978,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(411, <EventBoxOutcomeModel>{
             "index": 3,
@@ -13881,9 +20012,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(412, <EventBoxOutcomeModel>{
             "index": 4,
@@ -13912,9 +20046,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(413, <EventBoxOutcomeModel>{
             "index": 5,
@@ -13943,9 +20080,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(414, <EventBoxOutcomeModel>{
             "index": 6,
@@ -13974,9 +20114,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(415, <EventBoxOutcomeModel>{
             "index": 7,
@@ -14005,9 +20148,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(416, <EventBoxOutcomeModel>{
             "index": 8,
@@ -14036,9 +20182,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(417, <EventBoxOutcomeModel>{
             "index": 9,
@@ -14067,9 +20216,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(418, <EventBoxOutcomeModel>{
             "index": 10,
@@ -14098,9 +20250,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(419, <EventBoxOutcomeModel>{
             "index": 11,
@@ -14129,9 +20284,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(420, <EventBoxOutcomeModel>{
             "index": 12,
@@ -14160,9 +20318,12 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(421, <EventBoxOutcomeModel>{
             "index": 0,
@@ -14193,9 +20354,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(422, <EventBoxOutcomeModel>{
             "index": 1,
@@ -14228,9 +20395,21 @@ export const initEventBoxRepo = () => {
                 "600<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 600
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(423, <EventBoxOutcomeModel>{
             "index": 2,
@@ -14264,9 +20443,26 @@ export const initEventBoxRepo = () => {
                 "300<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 300
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(424, <EventBoxOutcomeModel>{
             "index": 3,
@@ -14300,9 +20496,26 @@ export const initEventBoxRepo = () => {
                 "!(300<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 600
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 300
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(425, <EventBoxOutcomeModel>{
             "index": 4,
@@ -14334,9 +20547,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(426, <EventBoxOutcomeModel>{
             "index": 5,
@@ -14368,9 +20587,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(427, <EventBoxOutcomeModel>{
             "index": 6,
@@ -14402,9 +20627,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(428, <EventBoxOutcomeModel>{
             "index": 7,
@@ -14436,9 +20667,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(429, <EventBoxOutcomeModel>{
             "index": 8,
@@ -14469,9 +20706,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(430, <EventBoxOutcomeModel>{
             "index": 9,
@@ -14502,9 +20745,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(431, <EventBoxOutcomeModel>{
             "index": 10,
@@ -14535,9 +20784,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(432, <EventBoxOutcomeModel>{
             "index": 11,
@@ -14568,9 +20823,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(433, <EventBoxOutcomeModel>{
             "index": 12,
@@ -14601,9 +20862,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(434, <EventBoxOutcomeModel>{
             "index": 13,
@@ -14634,9 +20901,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(435, <EventBoxOutcomeModel>{
             "index": 14,
@@ -14667,9 +20940,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(436, <EventBoxOutcomeModel>{
             "index": 15,
@@ -14700,9 +20979,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(437, <EventBoxOutcomeModel>{
             "index": 16,
@@ -14733,9 +21018,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(438, <EventBoxOutcomeModel>{
             "index": 17,
@@ -14766,9 +21057,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(439, <EventBoxOutcomeModel>{
             "index": 18,
@@ -14799,9 +21096,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(440, <EventBoxOutcomeModel>{
             "index": 19,
@@ -14832,9 +21135,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(441, <EventBoxOutcomeModel>{
             "index": 20,
@@ -14865,9 +21174,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(442, <EventBoxOutcomeModel>{
             "index": 21,
@@ -14898,9 +21213,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(443, <EventBoxOutcomeModel>{
             "index": 22,
@@ -14931,9 +21252,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(444, <EventBoxOutcomeModel>{
             "index": 23,
@@ -14964,9 +21291,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(445, <EventBoxOutcomeModel>{
             "index": 24,
@@ -14997,9 +21330,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(446, <EventBoxOutcomeModel>{
             "index": 25,
@@ -15030,9 +21369,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(447, <EventBoxOutcomeModel>{
             "index": 26,
@@ -15063,9 +21408,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(448, <EventBoxOutcomeModel>{
             "index": 27,
@@ -15096,9 +21447,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(449, <EventBoxOutcomeModel>{
             "index": 28,
@@ -15129,9 +21486,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(450, <EventBoxOutcomeModel>{
             "index": 29,
@@ -15162,9 +21525,15 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(451, <EventBoxOutcomeModel>{
             "index": 30,
@@ -15193,11 +21562,30 @@ export const initEventBoxRepo = () => {
             "picks": [
                 ".99<c.randomFloat()"
             ],
-            "states": [],
+            "states": [
+                "1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1500
+                }
+            ],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(452, <EventBoxOutcomeModel>{
             "index": 31,
@@ -15230,12 +21618,76 @@ export const initEventBoxRepo = () => {
                 "1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1500
+                }
+            ],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
         new EventBoxOutcomeBase(453, <EventBoxOutcomeModel>{
             "index": 32,
+            "item": "Quest91",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 2.020202020201979e-05,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 58.6,
+                    "stop": 58.8
+                }
+            ],
+            "picks": [
+                ".99<c.randomFloat()"
+            ],
+            "states": [
+                "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
+            "box": "Quest92",
+            "trigger": "OpenGiftmasPresent24",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
+        }),
+        new EventBoxOutcomeBase(454, <EventBoxOutcomeModel>{
+            "index": 33,
             "item": "Gfoodcoupon",
             "family": undefined,
             "familyLow": undefined,
@@ -15265,12 +21717,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(454, <EventBoxOutcomeModel>{
-            "index": 33,
+        new EventBoxOutcomeBase(455, <EventBoxOutcomeModel>{
+            "index": 34,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15300,12 +21764,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(455, <EventBoxOutcomeModel>{
-            "index": 34,
+        new EventBoxOutcomeBase(456, <EventBoxOutcomeModel>{
+            "index": 35,
             "item": "Gfoodcoupon",
             "family": undefined,
             "familyLow": undefined,
@@ -15335,12 +21811,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(456, <EventBoxOutcomeModel>{
-            "index": 35,
+        new EventBoxOutcomeBase(457, <EventBoxOutcomeModel>{
+            "index": 36,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15370,12 +21858,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(457, <EventBoxOutcomeModel>{
-            "index": 36,
+        new EventBoxOutcomeBase(458, <EventBoxOutcomeModel>{
+            "index": 37,
             "item": undefined,
             "family": "CardsY",
             "familyLow": 0,
@@ -15405,12 +21905,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(458, <EventBoxOutcomeModel>{
-            "index": 37,
+        new EventBoxOutcomeBase(459, <EventBoxOutcomeModel>{
+            "index": 38,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15440,12 +21952,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(459, <EventBoxOutcomeModel>{
-            "index": 38,
+        new EventBoxOutcomeBase(460, <EventBoxOutcomeModel>{
+            "index": 39,
             "item": "CardsY14",
             "family": undefined,
             "familyLow": undefined,
@@ -15475,12 +21999,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(460, <EventBoxOutcomeModel>{
-            "index": 39,
+        new EventBoxOutcomeBase(461, <EventBoxOutcomeModel>{
+            "index": 40,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15510,12 +22046,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(461, <EventBoxOutcomeModel>{
-            "index": 40,
+        new EventBoxOutcomeBase(462, <EventBoxOutcomeModel>{
+            "index": 41,
             "item": undefined,
             "family": "FoodEvent",
             "familyLow": 1,
@@ -15545,12 +22093,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(462, <EventBoxOutcomeModel>{
-            "index": 41,
+        new EventBoxOutcomeBase(463, <EventBoxOutcomeModel>{
+            "index": 42,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15580,12 +22140,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(463, <EventBoxOutcomeModel>{
-            "index": 42,
+        new EventBoxOutcomeBase(464, <EventBoxOutcomeModel>{
+            "index": 43,
             "item": "StoneHelm1b",
             "family": undefined,
             "familyLow": undefined,
@@ -15615,12 +22187,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(464, <EventBoxOutcomeModel>{
-            "index": 43,
+        new EventBoxOutcomeBase(465, <EventBoxOutcomeModel>{
+            "index": 44,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15650,12 +22234,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(465, <EventBoxOutcomeModel>{
-            "index": 44,
+        new EventBoxOutcomeBase(466, <EventBoxOutcomeModel>{
+            "index": 45,
             "item": "StoneT1e",
             "family": undefined,
             "familyLow": undefined,
@@ -15685,12 +22281,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(466, <EventBoxOutcomeModel>{
-            "index": 45,
+        new EventBoxOutcomeBase(467, <EventBoxOutcomeModel>{
+            "index": 46,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15720,12 +22328,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(467, <EventBoxOutcomeModel>{
-            "index": 46,
+        new EventBoxOutcomeBase(468, <EventBoxOutcomeModel>{
+            "index": 47,
             "item": "StoneZ4",
             "family": undefined,
             "familyLow": undefined,
@@ -15755,12 +22375,24 @@ export const initEventBoxRepo = () => {
                 "!(1400>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 1400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(468, <EventBoxOutcomeModel>{
-            "index": 47,
+        new EventBoxOutcomeBase(469, <EventBoxOutcomeModel>{
+            "index": 48,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15788,12 +22420,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(469, <EventBoxOutcomeModel>{
-            "index": 48,
+        new EventBoxOutcomeBase(470, <EventBoxOutcomeModel>{
+            "index": 49,
             "item": "Gfoodcoupon",
             "family": undefined,
             "familyLow": undefined,
@@ -15821,12 +22459,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(470, <EventBoxOutcomeModel>{
-            "index": 49,
+        new EventBoxOutcomeBase(471, <EventBoxOutcomeModel>{
+            "index": 50,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15854,12 +22498,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(471, <EventBoxOutcomeModel>{
-            "index": 50,
+        new EventBoxOutcomeBase(472, <EventBoxOutcomeModel>{
+            "index": 51,
             "item": "Gfoodcoupon",
             "family": undefined,
             "familyLow": undefined,
@@ -15887,12 +22537,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(472, <EventBoxOutcomeModel>{
-            "index": 51,
+        new EventBoxOutcomeBase(473, <EventBoxOutcomeModel>{
+            "index": 52,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15920,12 +22576,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(473, <EventBoxOutcomeModel>{
-            "index": 52,
+        new EventBoxOutcomeBase(474, <EventBoxOutcomeModel>{
+            "index": 53,
             "item": undefined,
             "family": "CardsY",
             "familyLow": 0,
@@ -15953,12 +22615,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(474, <EventBoxOutcomeModel>{
-            "index": 53,
+        new EventBoxOutcomeBase(475, <EventBoxOutcomeModel>{
+            "index": 54,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -15986,12 +22654,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(475, <EventBoxOutcomeModel>{
-            "index": 54,
+        new EventBoxOutcomeBase(476, <EventBoxOutcomeModel>{
+            "index": 55,
             "item": "CardsY14",
             "family": undefined,
             "familyLow": undefined,
@@ -16019,12 +22693,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(476, <EventBoxOutcomeModel>{
-            "index": 55,
+        new EventBoxOutcomeBase(477, <EventBoxOutcomeModel>{
+            "index": 56,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -16052,12 +22732,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(477, <EventBoxOutcomeModel>{
-            "index": 56,
+        new EventBoxOutcomeBase(478, <EventBoxOutcomeModel>{
+            "index": 57,
             "item": undefined,
             "family": "FoodEvent",
             "familyLow": 1,
@@ -16085,12 +22771,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(478, <EventBoxOutcomeModel>{
-            "index": 57,
+        new EventBoxOutcomeBase(479, <EventBoxOutcomeModel>{
+            "index": 58,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -16118,12 +22810,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(479, <EventBoxOutcomeModel>{
-            "index": 58,
+        new EventBoxOutcomeBase(480, <EventBoxOutcomeModel>{
+            "index": 59,
             "item": "StoneHelm1b",
             "family": undefined,
             "familyLow": undefined,
@@ -16151,12 +22849,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(480, <EventBoxOutcomeModel>{
-            "index": 59,
+        new EventBoxOutcomeBase(481, <EventBoxOutcomeModel>{
+            "index": 60,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -16184,12 +22888,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(481, <EventBoxOutcomeModel>{
-            "index": 60,
+        new EventBoxOutcomeBase(482, <EventBoxOutcomeModel>{
+            "index": 61,
             "item": "StoneT1e",
             "family": undefined,
             "familyLow": undefined,
@@ -16217,12 +22927,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(482, <EventBoxOutcomeModel>{
-            "index": 61,
+        new EventBoxOutcomeBase(483, <EventBoxOutcomeModel>{
+            "index": 62,
             "item": "Quest91",
             "family": undefined,
             "familyLow": undefined,
@@ -16250,12 +22966,18 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(483, <EventBoxOutcomeModel>{
-            "index": 62,
+        new EventBoxOutcomeBase(484, <EventBoxOutcomeModel>{
+            "index": 63,
             "item": "StoneZ4",
             "family": undefined,
             "familyLow": undefined,
@@ -16283,11 +23005,17 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(484, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(485, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "Quest89",
             "family": undefined,
@@ -16306,45 +23034,70 @@ export const initEventBoxRepo = () => {
             "picks": [],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "Quest88",
             "trigger": "OpenSummerGoldenOyster",
-            "opensWith": "_customEvent_OpenEventBox2"
-        }),
-        new EventBoxOutcomeBase(485, <EventBoxOutcomeModel>{
-            "index": 0,
-            "item": "EquipmentNametag9",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
-            "familyExcept": [],
-            "itemComputed": undefined,
-            "monster": undefined,
-            "spawns": false,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
-            "quantityComputed": undefined,
-            "chance": 0.1919191919191919,
-            "ranges": [
-                {
-                    "drawLow": 1,
-                    "drawHigh": 100,
-                    "whole": false,
-                    "start": 1,
-                    "stop": 20
-                }
-            ],
-            "picks": [],
-            "states": [
-                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
-                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
-            ],
-            "grants": [],
-            "box": "Quest109",
-            "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": undefined
         }),
         new EventBoxOutcomeBase(486, <EventBoxOutcomeModel>{
+            "index": 0,
+            "item": "EquipmentNametag9",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.1919191919191919,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 1,
+                    "stop": 20
+                }
+            ],
+            "picks": [],
+            "states": [
+                "400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest109",
+            "trigger": "OpenCropfallBasket",
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
+        }),
+        new EventBoxOutcomeBase(487, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -16375,11 +23128,33 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(487, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(488, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -16409,11 +23184,28 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(488, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(489, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -16445,11 +23237,38 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 100
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(489, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(490, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "PremiumGem",
             "family": undefined,
@@ -16480,11 +23299,33 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 100
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(490, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(491, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "PremiumGem",
             "family": undefined,
@@ -16516,11 +23357,38 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 100
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(491, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(492, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "PremiumGem",
             "family": undefined,
@@ -16551,11 +23419,33 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 100
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(492, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(493, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16585,11 +23475,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(493, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(494, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -16619,11 +23531,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(494, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(495, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -16652,11 +23581,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(495, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(496, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16686,11 +23627,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(496, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(497, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "Timecandy1",
             "family": undefined,
@@ -16720,11 +23683,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(497, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(498, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy1",
             "family": undefined,
@@ -16753,11 +23733,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(498, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(499, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16787,11 +23779,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(499, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(500, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy2",
             "family": undefined,
@@ -16821,11 +23835,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(500, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(501, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy2",
             "family": undefined,
@@ -16854,11 +23885,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(501, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(502, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16888,11 +23931,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(502, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(503, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy3",
             "family": undefined,
@@ -16922,11 +23987,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(503, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(504, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy3",
             "family": undefined,
@@ -16955,11 +24037,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(504, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(505, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -16989,11 +24083,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(505, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(506, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Timecandy4",
             "family": undefined,
@@ -17023,11 +24139,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(506, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(507, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy4",
             "family": undefined,
@@ -17056,11 +24189,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(507, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(508, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17090,11 +24235,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(508, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(509, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Timecandy5",
             "family": undefined,
@@ -17124,11 +24291,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(509, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(510, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Timecandy5",
             "family": undefined,
@@ -17157,11 +24341,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(510, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(511, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17191,11 +24387,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(511, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(512, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "ExpBalloon1",
             "family": undefined,
@@ -17225,11 +24443,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(512, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(513, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "ExpBalloon1",
             "family": undefined,
@@ -17258,11 +24493,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(513, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(514, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17292,11 +24539,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(514, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(515, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentHats141",
             "family": undefined,
@@ -17326,11 +24595,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(515, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(516, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "EquipmentHats141",
             "family": undefined,
@@ -17359,11 +24645,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(516, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(517, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17393,11 +24691,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(517, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(518, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "EquipmentHats117",
             "family": undefined,
@@ -17427,11 +24747,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(518, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(519, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentHats117",
             "family": undefined,
@@ -17460,11 +24797,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(519, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(520, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17494,11 +24843,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(520, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(521, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag12",
             "family": undefined,
@@ -17528,11 +24899,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(521, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(522, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "EquipmentNametag12",
             "family": undefined,
@@ -17561,11 +24949,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(522, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(523, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17595,11 +24995,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(523, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(524, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "EquipmentHats46",
             "family": undefined,
@@ -17629,11 +25051,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(524, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(525, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentHats46",
             "family": undefined,
@@ -17662,11 +25101,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(525, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(526, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17696,11 +25147,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(526, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(527, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "EquipmentHats37",
             "family": undefined,
@@ -17730,11 +25203,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(527, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(528, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "EquipmentHats37",
             "family": undefined,
@@ -17763,11 +25253,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(528, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(529, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17797,11 +25299,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(529, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(530, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -17831,11 +25355,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(530, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(531, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -17864,11 +25405,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(531, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(532, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17898,11 +25451,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(532, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(533, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -17932,11 +25507,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(533, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(534, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -17965,11 +25557,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(534, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(535, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -17999,11 +25603,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(535, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(536, <EventBoxOutcomeModel>{
             "index": 50,
             "item": undefined,
             "family": "CardsY",
@@ -18033,11 +25659,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(536, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(537, <EventBoxOutcomeModel>{
             "index": 51,
             "item": undefined,
             "family": "CardsY",
@@ -18066,11 +25709,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(537, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(538, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -18100,11 +25755,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(538, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(539, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "CardsY18",
             "family": undefined,
@@ -18134,11 +25811,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(539, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(540, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "CardsY18",
             "family": undefined,
@@ -18167,11 +25861,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(540, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(541, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -18201,11 +25907,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(541, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(542, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "CardsY20",
             "family": undefined,
@@ -18235,11 +25963,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(542, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(543, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "CardsY20",
             "family": undefined,
@@ -18268,11 +26013,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(543, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(544, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "EquipmentNametag9",
             "family": undefined,
@@ -18302,11 +26059,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(544, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(545, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -18336,11 +26115,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 400
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(545, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(546, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -18369,11 +26165,23 @@ export const initEventBoxRepo = () => {
                 "!(400<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 400
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
-            "opensWith": "_customEvent_OpenEventBox2"
+            "opensWith": "_customEvent_OpenEventBox2",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(546, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(547, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -18403,11 +26211,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(547, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(548, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -18438,11 +26268,33 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(548, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(549, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -18472,11 +26324,28 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(549, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(550, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -18508,11 +26377,38 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 150
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(550, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(551, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "PremiumGem",
             "family": undefined,
@@ -18543,11 +26439,33 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Above,
+                    "value": 150
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(551, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(552, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "PremiumGem",
             "family": undefined,
@@ -18579,11 +26497,38 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 150
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(552, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(553, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "PremiumGem",
             "family": undefined,
@@ -18614,11 +26559,33 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "value": 150
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(553, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(554, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -18648,11 +26615,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(554, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(555, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "GfoodcouponS",
             "family": undefined,
@@ -18682,11 +26671,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(555, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(556, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "GfoodcouponS",
             "family": undefined,
@@ -18715,11 +26721,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(556, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(557, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -18749,11 +26767,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(557, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(558, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "Timecandy1",
             "family": undefined,
@@ -18783,11 +26823,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(558, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(559, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy1",
             "family": undefined,
@@ -18816,11 +26873,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(559, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(560, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -18850,11 +26919,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(560, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(561, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy2",
             "family": undefined,
@@ -18884,11 +26975,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(561, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(562, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "Timecandy2",
             "family": undefined,
@@ -18917,11 +27025,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(562, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(563, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -18951,11 +27071,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(563, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(564, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "Timecandy3",
             "family": undefined,
@@ -18985,11 +27127,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(564, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(565, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "Timecandy3",
             "family": undefined,
@@ -19018,11 +27177,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(565, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(566, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19052,11 +27223,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(566, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(567, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "Timecandy4",
             "family": undefined,
@@ -19086,11 +27279,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(567, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(568, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "Timecandy4",
             "family": undefined,
@@ -19119,11 +27329,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(568, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(569, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19153,11 +27375,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(569, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(570, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "Timecandy5",
             "family": undefined,
@@ -19187,11 +27431,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(570, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(571, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "Timecandy5",
             "family": undefined,
@@ -19220,11 +27481,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(571, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(572, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19254,11 +27527,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(572, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(573, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "ExpBalloon3",
             "family": undefined,
@@ -19288,11 +27583,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(573, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(574, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "ExpBalloon3",
             "family": undefined,
@@ -19321,11 +27633,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(574, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(575, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19355,11 +27679,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(575, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(576, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag11",
             "family": undefined,
@@ -19389,11 +27735,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(576, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(577, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "EquipmentNametag11",
             "family": undefined,
@@ -19422,11 +27785,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(577, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(578, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19456,11 +27831,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(578, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(579, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "EquipmentNametag14",
             "family": undefined,
@@ -19490,11 +27887,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(579, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(580, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentNametag14",
             "family": undefined,
@@ -19523,11 +27937,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(580, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(581, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19557,11 +27983,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(581, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(582, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentHats125",
             "family": undefined,
@@ -19591,11 +28039,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(582, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(583, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "EquipmentHats125",
             "family": undefined,
@@ -19624,11 +28089,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(583, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(584, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19658,11 +28135,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(584, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(585, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "EquipmentHats126",
             "family": undefined,
@@ -19692,11 +28191,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(585, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(586, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentHats126",
             "family": undefined,
@@ -19725,11 +28241,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(586, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(587, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19759,11 +28287,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(587, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(588, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "EquipmentHats42",
             "family": undefined,
@@ -19793,11 +28343,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(588, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(589, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "EquipmentHats42",
             "family": undefined,
@@ -19826,11 +28393,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(589, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(590, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19860,11 +28439,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(590, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(591, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "EquipmentHats88",
             "family": undefined,
@@ -19894,11 +28495,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(591, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(592, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "EquipmentHats88",
             "family": undefined,
@@ -19927,11 +28545,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(592, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(593, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -19961,11 +28591,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(593, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(594, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "EquipmentHats85",
             "family": undefined,
@@ -19995,11 +28647,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(594, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(595, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "EquipmentHats85",
             "family": undefined,
@@ -20028,11 +28697,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(595, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(596, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -20062,11 +28743,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(596, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(597, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "EquipmentHats111",
             "family": undefined,
@@ -20096,11 +28799,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(597, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(598, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "EquipmentHats111",
             "family": undefined,
@@ -20129,11 +28849,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(598, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(599, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -20163,11 +28895,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(599, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(600, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -20197,11 +28951,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(600, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(601, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -20230,11 +29001,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(601, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(602, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -20264,11 +29047,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(602, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(603, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -20298,11 +29103,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(603, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(604, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -20331,11 +29153,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(604, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(605, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -20365,11 +29199,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(605, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(606, <EventBoxOutcomeModel>{
             "index": 59,
             "item": undefined,
             "family": "CardsY",
@@ -20399,11 +29255,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(606, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(607, <EventBoxOutcomeModel>{
             "index": 60,
             "item": undefined,
             "family": "CardsY",
@@ -20432,11 +29305,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(607, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(608, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -20466,11 +29351,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(608, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(609, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "CardsY21",
             "family": undefined,
@@ -20500,11 +29407,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(609, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(610, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "CardsY21",
             "family": undefined,
@@ -20533,11 +29457,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(610, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(611, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "EquipmentNametag15",
             "family": undefined,
@@ -20567,11 +29503,33 @@ export const initEventBoxRepo = () => {
                 "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(611, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(612, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -20601,11 +29559,28 @@ export const initEventBoxRepo = () => {
                 "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(612, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(613, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "Gfoodcoupon",
             "family": undefined,
@@ -20634,11 +29609,23 @@ export const initEventBoxRepo = () => {
                 "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(613, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(614, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -20667,11 +29654,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(614, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(615, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -20701,11 +29700,28 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(615, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(616, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -20735,11 +29751,28 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(616, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(617, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -20768,11 +29801,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(617, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(618, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "Quest112",
             "family": undefined,
@@ -20801,11 +29846,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(618, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(619, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -20834,11 +29891,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(619, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(620, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "Quest76",
             "family": undefined,
@@ -20867,11 +29936,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(620, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(621, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -20900,11 +29981,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(621, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(622, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Timecandy1",
             "family": undefined,
@@ -20933,11 +30026,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(622, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(623, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -20966,11 +30071,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(623, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(624, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "Timecandy2",
             "family": undefined,
@@ -20999,11 +30116,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(624, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(625, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21032,11 +30161,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(625, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(626, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy3",
             "family": undefined,
@@ -21065,11 +30206,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(626, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(627, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21098,11 +30251,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(627, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(628, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy4",
             "family": undefined,
@@ -21131,11 +30296,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(628, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(629, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21164,11 +30341,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(629, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(630, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Timecandy5",
             "family": undefined,
@@ -21197,11 +30386,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(630, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(631, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21230,11 +30431,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(631, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(632, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "EquipmentHats50",
             "family": undefined,
@@ -21263,11 +30476,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(632, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(633, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21296,11 +30521,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(633, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(634, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "EquipmentHats96",
             "family": undefined,
@@ -21329,11 +30566,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(634, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(635, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21362,11 +30611,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(635, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(636, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentHats130",
             "family": undefined,
@@ -21395,11 +30656,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(636, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(637, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21428,11 +30701,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(637, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(638, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "EquipmentHats131",
             "family": undefined,
@@ -21461,11 +30746,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(638, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(639, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21494,11 +30791,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(639, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(640, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "EquipmentHats87",
             "family": undefined,
@@ -21527,11 +30836,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(640, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(641, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21560,11 +30881,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(641, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(642, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "Pearl4",
             "family": undefined,
@@ -21593,11 +30926,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(642, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(643, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21626,11 +30971,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(643, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(644, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "Pearl6",
             "family": undefined,
@@ -21659,11 +31016,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(644, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(645, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21692,11 +31061,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(645, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(646, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "Pearl6",
             "family": undefined,
@@ -21725,11 +31106,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(646, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(647, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21758,11 +31151,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(647, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(648, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "Quest71",
             "family": undefined,
@@ -21791,11 +31196,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(648, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(649, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21824,11 +31241,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(649, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(650, <EventBoxOutcomeModel>{
             "index": 36,
             "item": undefined,
             "family": "FoodG",
@@ -21857,11 +31286,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(650, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(651, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21890,11 +31331,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(651, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(652, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "CardsY22",
             "family": undefined,
@@ -21923,11 +31376,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(652, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(653, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -21956,11 +31421,23 @@ export const initEventBoxRepo = () => {
                 "500==a.engine.getGameAttribute(\"OptionsListAccount\")[25]"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Equal,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(653, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(654, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "CardsY23",
             "family": undefined,
@@ -21989,11 +31466,23 @@ export const initEventBoxRepo = () => {
                 "!(500==a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
             ],
             "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.NotEqual,
+                    "value": 500
+                }
+            ],
+            "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
-            "opensWith": "_customEvent_OpenEventBox3"
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            }
         }),
-        new EventBoxOutcomeBase(654, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(655, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": "CardsH",
@@ -22031,11 +31520,14 @@ export const initEventBoxRepo = () => {
                 "3!=u"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(655, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(656, <EventBoxOutcomeModel>{
             "index": 1,
             "item": undefined,
             "family": "CardsH",
@@ -22073,11 +31565,14 @@ export const initEventBoxRepo = () => {
                 "3!=u"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(656, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(657, <EventBoxOutcomeModel>{
             "index": 2,
             "item": undefined,
             "family": "CardsH",
@@ -22115,11 +31610,14 @@ export const initEventBoxRepo = () => {
                 "3!=u"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(657, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(658, <EventBoxOutcomeModel>{
             "index": 3,
             "item": undefined,
             "family": "CardsF",
@@ -22157,11 +31655,14 @@ export const initEventBoxRepo = () => {
                 "3!=u"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(658, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(659, <EventBoxOutcomeModel>{
             "index": 4,
             "item": undefined,
             "family": "CardsF",
@@ -22199,11 +31700,14 @@ export const initEventBoxRepo = () => {
                 "3!=u"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(659, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(660, <EventBoxOutcomeModel>{
             "index": 5,
             "item": undefined,
             "family": "CardsF",
@@ -22241,11 +31745,14 @@ export const initEventBoxRepo = () => {
                 "3!=u"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(660, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(661, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "CardsA15",
             "family": undefined,
@@ -22283,11 +31790,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(661, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(662, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "CardsA15",
             "family": undefined,
@@ -22325,11 +31835,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(662, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(663, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "CardsA15",
             "family": undefined,
@@ -22367,11 +31880,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(663, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(664, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "CardsZ15",
             "family": undefined,
@@ -22409,11 +31925,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(664, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(665, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "CardsZ15",
             "family": undefined,
@@ -22451,11 +31970,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(665, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(666, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "CardsZ15",
             "family": undefined,
@@ -22493,11 +32015,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(666, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(667, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "CardsZ9",
             "family": undefined,
@@ -22535,11 +32060,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(667, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(668, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "CardsZ9",
             "family": undefined,
@@ -22577,11 +32105,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(668, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(669, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "CardsZ9",
             "family": undefined,
@@ -22619,11 +32150,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(669, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(670, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "CardsZ16",
             "family": undefined,
@@ -22661,11 +32195,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(670, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(671, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "CardsZ16",
             "family": undefined,
@@ -22703,11 +32240,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(671, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(672, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "CardsZ16",
             "family": undefined,
@@ -22745,11 +32285,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(672, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(673, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "CardsZ10",
             "family": undefined,
@@ -22787,11 +32330,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(673, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(674, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "CardsZ10",
             "family": undefined,
@@ -22829,11 +32375,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(674, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(675, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "CardsZ10",
             "family": undefined,
@@ -22871,11 +32420,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(675, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(676, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "CardsZ13",
             "family": undefined,
@@ -22913,11 +32465,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(676, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(677, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "CardsZ13",
             "family": undefined,
@@ -22955,11 +32510,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(677, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(678, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "CardsZ13",
             "family": undefined,
@@ -22997,11 +32555,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(678, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(679, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "CardsZ17",
             "family": undefined,
@@ -23039,11 +32600,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(679, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(680, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "CardsZ17",
             "family": undefined,
@@ -23081,11 +32645,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(680, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(681, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "CardsZ17",
             "family": undefined,
@@ -23123,11 +32690,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(681, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(682, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "CardsZ11",
             "family": undefined,
@@ -23165,11 +32735,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(682, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(683, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "CardsZ11",
             "family": undefined,
@@ -23207,11 +32780,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(683, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(684, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "CardsZ11",
             "family": undefined,
@@ -23249,11 +32825,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(684, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(685, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "CardsZ18",
             "family": undefined,
@@ -23291,11 +32870,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(685, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(686, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "CardsZ18",
             "family": undefined,
@@ -23333,11 +32915,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(686, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(687, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "CardsZ18",
             "family": undefined,
@@ -23375,11 +32960,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(687, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(688, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "CardsZ19",
             "family": undefined,
@@ -23417,11 +33005,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(688, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(689, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "CardsZ19",
             "family": undefined,
@@ -23459,11 +33050,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(689, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(690, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "CardsZ19",
             "family": undefined,
@@ -23501,11 +33095,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(690, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(691, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "CardsZ20",
             "family": undefined,
@@ -23543,11 +33140,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(691, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(692, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "CardsZ20",
             "family": undefined,
@@ -23585,11 +33185,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(692, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(693, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "CardsZ20",
             "family": undefined,
@@ -23627,11 +33230,14 @@ export const initEventBoxRepo = () => {
                 "!(3!=u)"
             ],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(693, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(694, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "CardsA15",
             "family": undefined,
@@ -23667,11 +33273,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(694, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(695, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "CardsA15",
             "family": undefined,
@@ -23707,11 +33316,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(695, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(696, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "CardsA15",
             "family": undefined,
@@ -23747,11 +33359,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(696, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(697, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "CardsZ15",
             "family": undefined,
@@ -23787,11 +33402,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(697, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(698, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "CardsZ15",
             "family": undefined,
@@ -23827,11 +33445,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(698, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(699, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "CardsZ15",
             "family": undefined,
@@ -23867,11 +33488,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(699, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(700, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "CardsZ9",
             "family": undefined,
@@ -23907,11 +33531,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(700, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(701, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "CardsZ9",
             "family": undefined,
@@ -23947,11 +33574,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(701, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(702, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "CardsZ9",
             "family": undefined,
@@ -23987,11 +33617,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(702, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(703, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "CardsZ16",
             "family": undefined,
@@ -24027,11 +33660,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(703, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(704, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "CardsZ16",
             "family": undefined,
@@ -24067,11 +33703,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(704, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(705, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "CardsZ16",
             "family": undefined,
@@ -24107,11 +33746,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(705, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(706, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "CardsZ10",
             "family": undefined,
@@ -24147,11 +33789,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(706, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(707, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "CardsZ10",
             "family": undefined,
@@ -24187,11 +33832,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(707, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(708, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "CardsZ10",
             "family": undefined,
@@ -24227,11 +33875,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(708, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(709, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "CardsZ13",
             "family": undefined,
@@ -24267,11 +33918,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(709, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(710, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "CardsZ13",
             "family": undefined,
@@ -24307,11 +33961,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(710, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(711, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "CardsZ13",
             "family": undefined,
@@ -24347,11 +34004,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(711, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(712, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "CardsZ17",
             "family": undefined,
@@ -24387,11 +34047,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(712, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(713, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "CardsZ17",
             "family": undefined,
@@ -24427,11 +34090,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(713, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(714, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "CardsZ17",
             "family": undefined,
@@ -24467,11 +34133,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(714, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(715, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "CardsZ11",
             "family": undefined,
@@ -24507,11 +34176,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(715, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(716, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "CardsZ11",
             "family": undefined,
@@ -24547,11 +34219,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(716, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(717, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "CardsZ11",
             "family": undefined,
@@ -24587,11 +34262,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(717, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(718, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "CardsZ18",
             "family": undefined,
@@ -24627,11 +34305,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(718, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(719, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "CardsZ18",
             "family": undefined,
@@ -24667,11 +34348,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(719, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(720, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "CardsZ18",
             "family": undefined,
@@ -24707,11 +34391,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(720, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(721, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "CardsZ19",
             "family": undefined,
@@ -24747,11 +34434,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(721, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(722, <EventBoxOutcomeModel>{
             "index": 67,
             "item": "CardsZ19",
             "family": undefined,
@@ -24787,11 +34477,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(722, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(723, <EventBoxOutcomeModel>{
             "index": 68,
             "item": "CardsZ19",
             "family": undefined,
@@ -24827,11 +34520,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(723, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(724, <EventBoxOutcomeModel>{
             "index": 69,
             "item": "CardsZ20",
             "family": undefined,
@@ -24867,11 +34563,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(724, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(725, <EventBoxOutcomeModel>{
             "index": 70,
             "item": "CardsZ20",
             "family": undefined,
@@ -24907,11 +34606,14 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         }),
-        new EventBoxOutcomeBase(725, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(726, <EventBoxOutcomeModel>{
             "index": 71,
             "item": "CardsZ20",
             "family": undefined,
@@ -24947,9 +34649,12 @@ export const initEventBoxRepo = () => {
             ],
             "states": [],
             "grants": [],
+            "accountTests": [],
+            "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
-            "opensWith": "_customEvent_OpenEventBox"
+            "opensWith": "_customEvent_OpenEventBox",
+            "counter": undefined
         })    
 ]
 }

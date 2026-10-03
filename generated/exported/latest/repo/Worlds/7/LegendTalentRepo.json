@@ -5,7 +5,8 @@
     "bonusValue": 30,
     "unreadColumn3": "filler",
     "bonus": "+{% Daily Coral gain",
-    "description": "+{% more Daily Coral gained each and every day!"
+    "description": "+{% more Daily Coral gained each and every day!",
+    "position": 19
   },
   "Greatest Drop Party Ever": {
     "name": "Greatest Drop Party Ever",
@@ -13,7 +14,8 @@
     "bonusValue": 500,
     "unreadColumn3": "filler",
     "bonus": "+{% Drop Rate",
-    "description": "+{% Drop Rate for all players! @ This bonus is additive, not a multiplier."
+    "description": "+{% Drop Rate for all players! @ This bonus is additive, not a multiplier.",
+    "position": 15
   },
   "Double Aint Enough": {
     "name": "Double Aint Enough",
@@ -21,7 +23,8 @@
     "bonusValue": 100,
     "unreadColumn3": "filler",
     "bonus": "$x Statue and Gold Food drops",
-    "description": "''2x Statue and Gold Food drops'' now drop in bundles of $x instead!"
+    "description": "''2x Statue and Gold Food drops'' now drop in bundles of $x instead!",
+    "position": 5
   },
   "Extended Database": {
     "name": "Extended Database",
@@ -29,7 +32,8 @@
     "bonusValue": 10,
     "unreadColumn3": "filler",
     "bonus": "+{ Max LV for 5th column",
-    "description": "+{ Max LV for 5th column of Farming Land Rank Database"
+    "description": "+{ Max LV for 5th column of Farming Land Rank Database",
+    "position": 7
   },
   "Familiar Firesale": {
     "name": "Familiar Firesale",
@@ -37,7 +41,8 @@
     "bonusValue": 40,
     "unreadColumn3": "filler",
     "bonus": "{% chance for no Familiar cost increase",
-    "description": "Whenever you buy a Summoning Familiar, there's a {% chance for the cost to not go up at all... almost like it's free!)"
+    "description": "Whenever you buy a Summoning Familiar, there's a {% chance for the cost to not go up at all... almost like it's free!)",
+    "position": 10
   },
   "Kruk be Bubblin'": {
     "name": "Kruk be Bubblin'",
@@ -45,7 +50,8 @@
     "bonusValue": 10,
     "unreadColumn3": "filler",
     "bonus": "+{ LVs per day from Kattlekruk",
-    "description": "Kattlekruk gives +{ more Bubble LVs per day for each of his bubbles"
+    "description": "Kattlekruk gives +{ more Bubble LVs per day for each of his bubbles",
+    "position": 9
   },
   "The Charms got Rizz": {
     "name": "The Charms got Rizz",
@@ -53,7 +59,8 @@
     "bonusValue": 25,
     "unreadColumn3": "filler",
     "bonus": "}x higher bonuses",
-    "description": "All of your Gold Charms in Sneaking give }x higher bonuses"
+    "description": "All of your Gold Charms in Sneaking give }x higher bonuses",
+    "position": 30
   },
   "Super Duper Talents": {
     "name": "Super Duper Talents",
@@ -61,7 +68,8 @@
     "bonusValue": 10,
     "unreadColumn3": "filler",
     "bonus": "+{ LVs",
-    "description": "Super Talent PTS give +{ more LVs to talents than they normally do"
+    "description": "Super Talent PTS give +{ more LVs to talents than they normally do",
+    "position": 1
   },
   "Buy One Get One Free": {
     "name": "Buy One Get One Free",
@@ -69,7 +77,8 @@
     "bonusValue": 100,
     "unreadColumn3": "filler",
     "bonus": "}x more LVs",
-    "description": "Get }x more LVs when buying Exotic Market upgrades"
+    "description": "Get }x more LVs when buying Exotic Market upgrades",
+    "position": 29
   },
   "Superb Gallerium": {
     "name": "Superb Gallerium",
@@ -77,7 +86,8 @@
     "bonusValue": 2,
     "unreadColumn3": "filler",
     "bonus": "{ showcase slots are 1 grade higher",
-    "description": "The first { normal showcase slots in your Gallery are 1 grade higher (i.e. they become Featured, and give 150% bonuses)"
+    "description": "The first { normal showcase slots in your Gallery are 1 grade higher (i.e. they become Featured, and give 150% bonuses)",
+    "position": 11
   },
   "Picasso Gaming": {
     "name": "Picasso Gaming",
@@ -85,7 +95,8 @@
     "bonusValue": 25,
     "unreadColumn3": "filler",
     "bonus": "}x higher Palette bonuses",
-    "description": "All the bonuses from your Gaming Palette colours are }x higher"
+    "description": "All the bonuses from your Gaming Palette colours are }x higher",
+    "position": 35
   },
   "Davey Jones Returns": {
     "name": "Davey Jones Returns",
@@ -93,7 +104,8 @@
     "bonusValue": 15,
     "unreadColumn3": "filler",
     "bonus": "}x higher bonuses, and {% less minimum time",
-    "description": "}x bonus to all the same stats that 'Davey Jones Training' gives, check it in W5 Gemshop. Also, -{% Minimum Travel Time"
+    "description": "}x bonus to all the same stats that 'Davey Jones Training' gives, check it in W5 Gemshop. Also, -{% Minimum Travel Time",
+    "position": 26
   },
   "Opa Opal Style": {
     "name": "Opa Opal Style",
@@ -101,7 +113,8 @@
     "bonusValue": 100,
     "unreadColumn3": "filler",
     "bonus": "}x Villager EXP gains",
-    "description": "Villagers at the Hole in World 5 gain }x more EXP"
+    "description": "Villagers at the Hole in World 5 gain }x more EXP",
+    "position": 27
   },
   "Blue Ribbon Certification": {
     "name": "Blue Ribbon Certification",
@@ -109,7 +122,8 @@
     "bonusValue": 1,
     "unreadColumn3": "filler",
     "bonus": "+{ more daily Ribbons",
-    "description": "Get +{ more Ribbons every day for your Ribbon Shelf in Cooking"
+    "description": "Get +{ more Ribbons every day for your Ribbon Shelf in Cooking",
+    "position": 6
   },
   "Recycled Particle Upgrades": {
     "name": "Recycled Particle Upgrades",
@@ -117,7 +131,8 @@
     "bonusValue": 100,
     "unreadColumn3": "filler",
     "bonus": "{% of unspent upgrades are spent",
-    "description": "{% of Unspent 'Alternate Particle Upgrades' each day are spent equally across the 1st bubbles of each colour, for free!"
+    "description": "{% of Unspent 'Alternate Particle Upgrades' each day are spent equally across the 1st bubbles of each colour, for free!",
+    "position": 3
   },
   "Reduced Jail Sentence": {
     "name": "Reduced Jail Sentence",
@@ -125,7 +140,8 @@
     "bonusValue": 150,
     "unreadColumn3": "filler",
     "bonus": "}x Lab and Divinity EXP gain",
-    "description": "}x higher EXP gain for both Laboratory and Divinity"
+    "description": "}x higher EXP gain for both Laboratory and Divinity",
+    "position": 24
   },
   "Thanatos's Teachings": {
     "name": "Thanatos's Teachings",
@@ -133,7 +149,8 @@
     "bonusValue": 200,
     "unreadColumn3": "filler",
     "bonus": "+{% extra kills",
-    "description": "+{% extra kills, for opening portals and Deathnote. @ This bonus is additive, not a multiplier."
+    "description": "+{% extra kills, for opening portals and Deathnote. @ This bonus is additive, not a multiplier.",
+    "position": 16
   },
   "Yet Another Printer Multi": {
     "name": "Yet Another Printer Multi",
@@ -141,7 +158,8 @@
     "bonusValue": 5,
     "unreadColumn3": "filler",
     "bonus": "+{% daily printer output, maxed out at 20 days",
-    "description": "+{% printer output every day for 20 days, resets when taking a new sample!"
+    "description": "+{% printer output every day for 20 days, resets when taking a new sample!",
+    "position": 23
   },
   "Cog Lover": {
     "name": "Cog Lover",
@@ -149,7 +167,8 @@
     "bonusValue": 2,
     "unreadColumn3": "filler",
     "bonus": "+{ daily Jeweled Cog claims",
-    "description": "You can claim +{ more Jeweled Cogs every day, if you have them unlocked..."
+    "description": "You can claim +{ more Jeweled Cogs every day, if you have them unlocked...",
+    "position": 8
   },
   "More Soot More Salt": {
     "name": "More Soot More Salt",
@@ -157,7 +176,8 @@
     "bonusValue": 75,
     "unreadColumn3": "filler",
     "bonus": "}x faster Refinery cycles",
-    "description": "Refinery cycles are }x faster"
+    "description": "Refinery cycles are }x faster",
+    "position": 22
   },
   "Skillium Fancyson": {
     "name": "Skillium Fancyson",
@@ -165,7 +185,8 @@
     "bonusValue": 75,
     "unreadColumn3": "filler",
     "bonus": "}x Skill EXP gain",
-    "description": "}x higher EXP gain for all skills, except Research and W7 Skill 3!"
+    "description": "}x higher EXP gain for all skills, except Research and W7 Skill 3!",
+    "position": 20
   },
   "Flopping a Full House": {
     "name": "Flopping a Full House",
@@ -173,7 +194,8 @@
     "bonusValue": 15,
     "unreadColumn3": "filler",
     "bonus": "}x Active Card bonuses",
-    "description": "Actively equipped cards give }x higher bonuses, and this stacks with Lab chips!"
+    "description": "Actively equipped cards give }x higher bonuses, and this stacks with Lab chips!",
+    "position": 34
   },
   "Democracy FTW": {
     "name": "Democracy FTW",
@@ -181,7 +203,8 @@
     "bonusValue": 25,
     "unreadColumn3": "filler",
     "bonus": "+{% higher Ballot Bonus",
-    "description": "The Bonus Ballot gives a +{% higher bonus for the winning bonus of the week"
+    "description": "The Bonus Ballot gives a +{% higher bonus for the winning bonus of the week",
+    "position": 38
   },
   "Daily Shopping Spree": {
     "name": "Daily Shopping Spree",
@@ -189,7 +212,8 @@
     "bonusValue": 8,
     "unreadColumn3": "filler",
     "bonus": "+{ daily cheap upgrades",
-    "description": "The first { upgrades you buy each day for Masterclasses are 80% cheaper"
+    "description": "The first { upgrades you buy each day for Masterclasses are 80% cheaper",
+    "position": 12
   },
   "May the Best Man Win": {
     "name": "May the Best Man Win",
@@ -197,7 +221,8 @@
     "bonusValue": 20,
     "unreadColumn3": "filler",
     "bonus": "+{% higher Meritocracy Multi",
-    "description": "The Multi Meritocracy gives a +{% higher multiplier for the winning bonus of the week"
+    "description": "The Multi Meritocracy gives a +{% higher multiplier for the winning bonus of the week",
+    "position": 39
   },
   "Midusian Appetite": {
     "name": "Midusian Appetite",
@@ -205,7 +230,8 @@
     "bonusValue": 500,
     "unreadColumn3": "filler",
     "bonus": "+{% Golden Food bonus",
-    "description": "+{% total Golden Food bonus. @ This bonus is additive, not a multiplier."
+    "description": "+{% total Golden Food bonus. @ This bonus is additive, not a multiplier.",
+    "position": 17
   },
   "Furry Friends Forever": {
     "name": "Furry Friends Forever",
@@ -213,7 +239,8 @@
     "bonusValue": 200,
     "unreadColumn3": "filler",
     "bonus": "}x bigger 'rest-of-the-game' bonuses",
-    "description": "The 'rest-of-the-game' bonuses from your friends Orion and Poppy are all }x bigger"
+    "description": "The 'rest-of-the-game' bonuses from your friends Orion and Poppy are all }x bigger",
+    "position": 33
   },
   "Best Story Ever Told": {
     "name": "Best Story Ever Told",
@@ -221,7 +248,8 @@
     "bonusValue": 50,
     "unreadColumn3": "filler",
     "bonus": "}x higher Reward Multi",
-    "description": "}x higher Reward Multi for all Monument Stories in the W5 caverns. Also, reward multi's build up for an extra +{ hours!"
+    "description": "}x higher Reward Multi for all Monument Stories in the W5 caverns. Also, reward multi's build up for an extra +{ hours!",
+    "position": 28
   },
   "+1 Slab": {
     "name": "+1 Slab",
@@ -229,7 +257,8 @@
     "bonusValue": 15,
     "unreadColumn3": "filler",
     "bonus": "}x bigger Slab bonuses",
-    "description": "The Slab in World 5 gives }x bigger bonuses"
+    "description": "The Slab in World 5 gives }x bigger bonuses",
+    "position": 36
   },
   "Whats in your Jar?": {
     "name": "Whats in your Jar?",
@@ -237,7 +266,8 @@
     "bonusValue": 20,
     "unreadColumn3": "filler",
     "bonus": "}x collectible bonuses",
-    "description": "}x higher bonuses from all of your Jar Collectibles in Cavern 11"
+    "description": "}x higher bonuses from all of your Jar Collectibles in Cavern 11",
+    "position": 37
   },
   "Lightning Fast Naps": {
     "name": "Lightning Fast Naps",
@@ -245,7 +275,8 @@
     "bonusValue": 25,
     "unreadColumn3": "filler",
     "bonus": "}x faster Stamina Regen",
-    "description": "}x faster Stamina regeneration for Spelunking"
+    "description": "}x faster Stamina regeneration for Spelunking",
+    "position": 32
   },
   "Big Sig Fig": {
     "name": "Big Sig Fig",
@@ -253,7 +284,8 @@
     "bonusValue": 150,
     "unreadColumn3": "filler",
     "bonus": "}x Sigil level up speed",
-    "description": "All your Sigils in Alchemy level up }x faster than normal"
+    "description": "All your Sigils in Alchemy level up }x faster than normal",
+    "position": 21
   },
   "Purebred Eggs": {
     "name": "Purebred Eggs",
@@ -261,7 +293,8 @@
     "bonusValue": 900,
     "unreadColumn3": "filler",
     "bonus": "}x Breeding Egg luck",
-    "description": "The chance for eggs in Breeding to rank up, which remember gives higher Mob Power, is }x higher than normal!"
+    "description": "The chance for eggs in Breeding to rank up, which remember gives higher Mob Power, is }x higher than normal!",
+    "position": 25
   },
   "Inevitable Builder": {
     "name": "Inevitable Builder",
@@ -269,7 +302,8 @@
     "bonusValue": 75,
     "unreadColumn3": "filler",
     "bonus": "}x Trimmed slot build speed",
-    "description": "Gives 1 additional Trimmed Construction Slot, and makes them }x faster for a total bonus speed of $x!"
+    "description": "Gives 1 additional Trimmed Construction Slot, and makes them }x faster for a total bonus speed of $x!",
+    "position": 13
   },
   "Blessed Be Thy Luck": {
     "name": "Blessed Be Thy Luck",
@@ -277,7 +311,8 @@
     "bonusValue": 100,
     "unreadColumn3": "filler",
     "bonus": "}x better Blessing luck",
-    "description": "}x better luck when using Blessings in your Sneaking inventory"
+    "description": "}x better luck when using Blessings in your Sneaking inventory",
+    "position": 31
   },
   "Obsolete No More": {
     "name": "Obsolete No More",
@@ -285,7 +320,8 @@
     "bonusValue": 1,
     "unreadColumn3": "filler",
     "bonus": "All them big words above will become true",
-    "description": "The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget"
+    "description": "The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget",
+    "position": 4
   },
   "Wowa Woowa": {
     "name": "Wowa Woowa",
@@ -293,7 +329,8 @@
     "bonusValue": 3,
     "unreadColumn3": "filler",
     "bonus": "+{% higher Prisma and Exalted bonuses",
-    "description": "The bonus from Prisma Bubbles and Exalted Stamps is +{% higher"
+    "description": "The bonus from Prisma Bubbles and Exalted Stamps is +{% higher",
+    "position": 18
   },
   "6 O'Clock Crystals": {
     "name": "6 O'Clock Crystals",
@@ -301,7 +338,8 @@
     "bonusValue": 300,
     "unreadColumn3": "filler",
     "bonus": "}x more Daily Guaranteed Crystal Mobs",
-    "description": "}x more Guaranteed Crystal Mobs every day. You currently get $ daily guaranteed."
+    "description": "}x more Guaranteed Crystal Mobs every day. You currently get $ daily guaranteed.",
+    "position": 14
   },
   "Shrine World Order Bill": {
     "name": "Shrine World Order Bill",
@@ -309,7 +347,8 @@
     "bonusValue": 1,
     "unreadColumn3": "filler",
     "bonus": "All 7 Worlds will ratify this bill into the IdleOn constitution",
-    "description": "Introduces a bill to congress that will make Shrines gain EXP from AFK gains no matter what world you're in!"
+    "description": "Introduces a bill to congress that will make Shrines gain EXP from AFK gains no matter what world you're in!",
+    "position": 2
   },
   "Super Talent Points": {
     "name": "Super Talent Points",
@@ -317,6 +356,7 @@
     "bonusValue": 1,
     "unreadColumn3": "filler",
     "bonus": "Unlocks this system for all characters!",
-    "description": "You get +1 Super Talent Point at Class LV 500, LV 600, LV 700 and so on. Spend these on Talents to give them +$ LV!"
+    "description": "You get +1 Super Talent Point at Class LV 500, LV 600, LV 700 and so on. Spend these on Talents to give them +$ LV!",
+    "position": 0
   }
 }

@@ -2,5 +2,6 @@ import { GameText } from './gameText';
 
 export interface PoppyBonusModel {
     index: number,
-    bonus: GameText
+    bonus: GameText,
+    amount?: number
 }

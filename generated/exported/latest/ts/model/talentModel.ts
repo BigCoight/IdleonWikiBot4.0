@@ -7,5 +7,7 @@ export interface TalentModel {
     name: string,
     detail: TalentDetailModel,
     active?: ActiveTalentModel,
-    enhancement?: GameText
+    enhancement?: GameText,
+    libraryBook?: boolean,
+    usableInDungeons?: boolean
 }

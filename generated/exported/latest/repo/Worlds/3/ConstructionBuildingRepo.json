@@ -9,7 +9,9 @@
     "maxLevel": 11,
     "costIncrement": 1,
     "bonusIncrement": [1, 30],
-    "misc": 10
+    "misc": 10,
+    "buildRequirementBase": 3,
+    "unbuiltDescription": "Build this space to unlock the 3D Printer."
   },
   "Talent Book Library": {
     "name": "Talent Book Library",
@@ -21,7 +23,9 @@
     "maxLevel": 101,
     "costIncrement": 1.18,
     "bonusIncrement": [5, 30],
-    "misc": 201
+    "misc": 201,
+    "buildRequirementBase": 200,
+    "unbuiltDescription": "Build this space to unlock the Library. Wow! What a game changer!"
   },
   "Death Note": {
     "name": "Death Note",
@@ -33,7 +37,9 @@
     "maxLevel": 51,
     "costIncrement": 1.23,
     "bonusIncrement": [2, 50],
-    "misc": 51
+    "misc": 51,
+    "buildRequirementBase": 2250,
+    "unbuiltDescription": "Build this space to get your very own Death Note thingy. Anime doesn't actually exist around here, so wipe that smirk off your face!"
   },
   "Salt Lick": {
     "name": "Salt Lick",
@@ -45,7 +51,9 @@
     "maxLevel": 11,
     "costIncrement": 2,
     "bonusIncrement": [1, 30],
-    "misc": 10
+    "misc": 10,
+    "buildRequirementBase": 12000,
+    "unbuiltDescription": "Build this space to unlock a way to unlock other bonuses using Salt! Its almost like you're Summoning more bonuses with Salt, so you can speedrun the game faster!"
   },
   "Chest Space": {
     "name": "Chest Space",
@@ -57,7 +65,9 @@
     "maxLevel": 25,
     "costIncrement": 1.27,
     "bonusIncrement": [2, 30],
-    "misc": 25
+    "misc": 25,
+    "buildRequirementBase": 25000,
+    "unbuiltDescription": "Build this space to get more Storage Chest slots! I KNOW RIGHT? It's about time!!"
   },
   "Cost Cruncher": {
     "name": "Cost Cruncher",
@@ -69,7 +79,9 @@
     "maxLevel": 60,
     "costIncrement": 1.106,
     "bonusIncrement": [1, 30],
-    "misc": 60
+    "misc": 60,
+    "buildRequirementBase": 60000,
+    "unbuiltDescription": "Build this space to make upgrading other Buildings way easier. Ok, maybe just easier, not 'way easier'."
   },
   "Trapper Drone": {
     "name": "Trapper Drone",
@@ -81,7 +93,9 @@
     "maxLevel": 15,
     "costIncrement": 1.95,
     "bonusIncrement": [10, 1],
-    "misc": 50
+    "misc": 50,
+    "buildRequirementBase": 100000,
+    "unbuiltDescription": "Build this space to remotely place, collect and remove Critter Traps to and from any location! This done changin' the Trap Game fo' real yo!"
   },
   "Automation Arm": {
     "name": "Automation Arm",
@@ -93,7 +107,9 @@
     "maxLevel": 5,
     "costIncrement": 4,
     "bonusIncrement": [1, 1],
-    "misc": 5
+    "misc": 5,
+    "buildRequirementBase": 150000,
+    "unbuiltDescription": "Build this space to harness the power of Automation! Good thing you're a gamer, thats a job that robots will never replace."
   },
   "Atom Collider": {
     "name": "Atom Collider",
@@ -105,7 +121,9 @@
     "maxLevel": 200,
     "costIncrement": 1.14,
     "bonusIncrement": [0.1, 0.1],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 50000000,
+    "unbuiltDescription": "Build this space because it's the last one... I mean what else are you gonna do?"
   },
   "Pulse Mage": {
     "name": "Pulse Mage",
@@ -117,7 +135,9 @@
     "maxLevel": 50,
     "costIncrement": 1.365,
     "bonusIncrement": [15, 1.4],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 5,
+    "unbuiltDescription": "Build this space to get your first Wizard Defender. This one will zap nearby monsters as they run by!"
   },
   "Fireball Lobber": {
     "name": "Fireball Lobber",
@@ -129,7 +149,9 @@
     "maxLevel": 50,
     "costIncrement": 1.33,
     "bonusIncrement": [20, 1.5],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 100,
+    "unbuiltDescription": "Build this space to get your second Wizard Defender. This one will throw exploding fireballs toward monsters, which explode! Did I mention the fireballs EXPLODE!"
   },
   "Boulder Roller": {
     "name": "Boulder Roller",
@@ -141,7 +163,9 @@
     "maxLevel": 50,
     "costIncrement": 1.276,
     "bonusIncrement": [25, 1.6],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 700,
+    "unbuiltDescription": "Build this space to get your third Wizard Defender. This one will roll a boulder at the monsters, squashing them into inedible pancakes!"
   },
   "Frozone Malone": {
     "name": "Frozone Malone",
@@ -153,7 +177,9 @@
     "maxLevel": 50,
     "costIncrement": 1.246,
     "bonusIncrement": [1.5, 1.6],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 5000,
+    "unbuiltDescription": "Build this space to get your fourth Wizard Defender. This one will freeze monsters... pretty cool, right?"
   },
   "Stormcaller": {
     "name": "Stormcaller",
@@ -165,7 +191,9 @@
     "maxLevel": 50,
     "costIncrement": 1.23,
     "bonusIncrement": [30, 1.7],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 40000,
+    "unbuiltDescription": "Build this space to get your fifth Wizard Defender. This one will smite the monsters for their sins! I mean, sure, you're the one murdering them, but they're monsters!"
   },
   "Party Starter": {
     "name": "Party Starter",
@@ -177,7 +205,9 @@
     "maxLevel": 50,
     "costIncrement": 1.222,
     "bonusIncrement": [4, 1.7],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 125000,
+    "unbuiltDescription": "Build this space to get your sixth Wizard Defender. This one will rock and roll all night, and party every day! I don't know how he got his wizarding license, but he did and now that's your problem!"
   },
   "Kraken Cosplayer": {
     "name": "Kraken Cosplayer",
@@ -189,7 +219,9 @@
     "maxLevel": 50,
     "costIncrement": 1.22,
     "bonusIncrement": [3, 1.6],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 400000,
+    "unbuiltDescription": "Build this space to get your seventh Wizard Defender. This one will summon giant eyeballs, which boop into enemies! Eye think you're gonna love this one!"
   },
   "Poisonic Elder": {
     "name": "Poisonic Elder",
@@ -201,7 +233,9 @@
     "maxLevel": 50,
     "costIncrement": 1.21,
     "bonusIncrement": [15, 1.6],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 1000000,
+    "unbuiltDescription": "Build this space to get your eigth Wizard Defender. This one is real smelly. That's his thing, he stinks."
   },
   "Voidinator": {
     "name": "Voidinator",
@@ -213,7 +247,9 @@
     "maxLevel": 50,
     "costIncrement": 1.4,
     "bonusIncrement": [0.7, 0.8],
-    "misc": 130
+    "misc": 130,
+    "buildRequirementBase": 3500000,
+    "unbuiltDescription": "Build this space to get your last Wizard Defender. This one is crazy good... kinda makes all the other tower wizards pointless."
   },
   "Woodular Shrine": {
     "name": "Woodular Shrine",
@@ -225,7 +261,9 @@
     "maxLevel": 100,
     "costIncrement": 1.16,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 10,
+    "unbuiltDescription": "Build this space to get your first Shrine. You can place it anywhere in the game, and it will boost all characters in that map! This one boosts damage!"
   },
   "Isaccian Shrine": {
     "name": "Isaccian Shrine",
@@ -237,7 +275,9 @@
     "maxLevel": 100,
     "costIncrement": 1.15,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 250,
+    "unbuiltDescription": "Build this space to get your second Shrine. This one is full of life, as well as pulmonary veins and arteries."
   },
   "Crystal Shrine": {
     "name": "Crystal Shrine",
@@ -249,7 +289,9 @@
     "maxLevel": 100,
     "costIncrement": 1.13,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 1000,
+    "unbuiltDescription": "Build this space to get your third Shrine! This one is a bit of a brain bender, it's kinda like a shrine for shrines."
   },
   "Pantheon Shrine": {
     "name": "Pantheon Shrine",
@@ -261,7 +303,9 @@
     "maxLevel": 100,
     "costIncrement": 1.115,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 7500,
+    "unbuiltDescription": "Build this space to get your fourth Shrine. This one's for all you institutional bankers out there! I'm sure I speak for everyone born after 2008 when I say, you're the best!"
   },
   "Clover Shrine": {
     "name": "Clover Shrine",
@@ -273,7 +317,9 @@
     "maxLevel": 100,
     "costIncrement": 1.11,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 40000,
+    "unbuiltDescription": "Build this space to get your fifth Shrine. This one is green."
   },
   "Summereading Shrine": {
     "name": "Summereading Shrine",
@@ -285,7 +331,9 @@
     "maxLevel": 100,
     "costIncrement": 1.106,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 200000,
+    "unbuiltDescription": "Build this space to get your sixth Shrine. This one is a pile of books, which will somehow give you a boost even though we both know you don't read."
   },
   "Crescent Shrine": {
     "name": "Crescent Shrine",
@@ -297,7 +345,9 @@
     "maxLevel": 100,
     "costIncrement": 1.106,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 2000000,
+    "unbuiltDescription": "Build this space to get your seventh Shrine. This one is practically worthless, and will be forgotten about within a week of being unlocked."
   },
   "Undead Shrine": {
     "name": "Undead Shrine",
@@ -309,7 +359,9 @@
     "maxLevel": 100,
     "costIncrement": 1.1,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 7000000,
+    "unbuiltDescription": "Build this space to get your eigth Shrine! Dang, we're close to the end, I'm gonna miss vaguely describing upcoming shrines to you! Anyway, this one's spooky and scary."
   },
   "Primordial Shrine": {
     "name": "Primordial Shrine",
@@ -321,6 +373,8 @@
     "maxLevel": 100,
     "costIncrement": 1.09,
     "bonusIncrement": [10, 30],
-    "misc": 200
+    "misc": 200,
+    "buildRequirementBase": 60000000,
+    "unbuiltDescription": "Build this space to get your last Shrine. Yep, definitely the last one. No need to look for a 10th shrine anywhere... yet..."
   }
 }

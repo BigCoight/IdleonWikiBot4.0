@@ -12,5 +12,9 @@ export interface VaultUpgradeModel {
     filler1: number,
     filler2: number,
     filler3: number,
-    description2: GameText
+    description2: GameText,
+    mastery?: number,
+    extraLevels?: number[][],
+    everyLevels?: number[],
+    costMultiplier?: number
 }

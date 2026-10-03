@@ -1,0 +1,8 @@
+{
+  "0": {"index": 0, "name": "Hustle", "description": "}x", "bonus": 10},
+  "1": {"index": 1, "name": "Rizz", "description": "-$% Costs", "bonus": 2},
+  "2": {"index": 2, "name": "Joy", "description": "}x Happiness", "bonus": 5},
+  "3": {"index": 3, "name": "Courage", "description": "+{% Dice luk", "bonus": 1},
+  "4": {"index": 4, "name": "Mindful", "description": "+{% 2x LVs", "bonus": 0.1},
+  "5": {"index": 5, "name": "Savvy", "description": "+{% Coins", "bonus": 1}
+}

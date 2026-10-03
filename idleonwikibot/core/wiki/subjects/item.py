@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.item import misc_2_shown
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -91,6 +92,8 @@ def item_data(source: Source, version: str) -> DataPage:
         if one.slab_order is not None:
             row["slabOrder"] = int(one.slab_order)
         held = one.specific.model_dump(by_alias=True) if one.specific else {}
+        if "misc2" in held:
+            held["misc2"] = misc_2_shown(held["misc2"], held.get("secondBonusRolled"))
         for field in ITEM_FIELDS:
             row.update(item_field(field, held.get(field)))
         rows.append(row)

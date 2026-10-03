@@ -1,0 +1,35 @@
+{
+  "0": {
+    "stage": 0,
+    "ingredients": [
+      {"part": 1, "item": "DungeonA1", "count": 15},
+      {"part": 2, "item": "DungeonA2", "count": 5},
+      {"part": 3, "item": "DungeonA3", "count": 1}
+    ]
+  },
+  "1": {
+    "stage": 1,
+    "ingredients": [
+      {"part": 2, "item": "DungeonA2", "count": 12},
+      {"part": 3, "item": "DungeonA3", "count": 5},
+      {"part": 4, "item": "DungeonA4", "count": 2},
+      {"part": 5, "item": "DungeonA5", "count": 1}
+    ]
+  },
+  "2": {
+    "stage": 2,
+    "ingredients": [
+      {"part": 3, "item": "DungeonA3", "count": 8},
+      {"part": 4, "item": "DungeonA4", "count": 7},
+      {"part": 5, "item": "DungeonA5", "count": 4},
+      {"part": 6, "item": "DungeonA6", "count": 3},
+      {"part": 7, "item": "DungeonA7", "count": 1}
+    ]
+  },
+  "3": {
+    "stage": 3,
+    "ingredients": [
+      {"part": 8, "item": "DungeonA8", "count": 30}
+    ]
+  }
+}

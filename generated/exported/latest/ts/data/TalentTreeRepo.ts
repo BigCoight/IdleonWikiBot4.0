@@ -28,7 +28,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 1,
@@ -46,7 +48,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 8,
@@ -64,7 +68,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 9,
@@ -86,7 +92,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 5,
@@ -108,7 +116,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 10,
@@ -126,7 +136,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 11,
@@ -144,7 +156,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 12,
@@ -162,7 +176,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 13,
@@ -180,7 +196,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 6,
@@ -202,7 +220,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 75,
@@ -220,7 +240,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 76,
@@ -238,7 +260,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 77,
@@ -256,7 +280,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 78,
@@ -274,7 +300,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 79,
@@ -292,7 +320,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains.")
+                    "enhancement": new GameText("Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains."),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -332,7 +362,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 16,
@@ -362,7 +394,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 17,
@@ -380,7 +414,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 18,
@@ -402,7 +438,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 19,
@@ -436,7 +474,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 20,
@@ -454,7 +494,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 21,
@@ -472,7 +514,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 22,
@@ -490,7 +534,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 23,
@@ -508,7 +554,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 24,
@@ -530,7 +578,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 25,
@@ -560,7 +610,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 26,
@@ -578,7 +630,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 27,
@@ -596,7 +650,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 28,
@@ -614,7 +670,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 29,
@@ -632,7 +690,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -668,7 +728,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "projectile",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 31,
@@ -686,7 +748,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 32,
@@ -720,7 +784,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 33,
@@ -742,7 +808,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 34,
@@ -760,7 +828,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 35,
@@ -778,7 +848,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%")
+                    "enhancement": new GameText("Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%"),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 36,
@@ -796,7 +868,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 37,
@@ -814,7 +888,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 38,
@@ -836,7 +912,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 39,
@@ -854,7 +932,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 40,
@@ -888,7 +968,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 41,
@@ -910,7 +992,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 42,
@@ -928,7 +1012,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("Left Hand of Learning also applies for you, and gives double its bonus to you specifically.")
+                    "enhancement": new GameText("Left Hand of Learning also applies for you, and gives double its bonus to you specifically."),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 43,
@@ -946,7 +1032,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("Right Hand of Action also applies for you, and gives double its bonus to you specifically.")
+                    "enhancement": new GameText("Right Hand of Action also applies for you, and gives double its bonus to you specifically."),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 44,
@@ -964,7 +1052,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -1004,7 +1094,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 46,
@@ -1038,7 +1130,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 47,
@@ -1060,7 +1154,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 48,
@@ -1082,7 +1178,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 49,
@@ -1100,7 +1198,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText(">")
+                    "enhancement": new GameText(">"),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 50,
@@ -1118,7 +1218,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 51,
@@ -1140,7 +1242,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 52,
@@ -1162,7 +1266,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 53,
@@ -1184,7 +1290,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 54,
@@ -1206,7 +1314,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 55,
@@ -1224,7 +1334,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 56,
@@ -1242,7 +1354,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 57,
@@ -1260,7 +1374,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 58,
@@ -1278,7 +1394,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 59,
@@ -1296,7 +1414,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -1316,7 +1436,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 61,
@@ -1330,7 +1452,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 62,
@@ -1344,7 +1468,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 63,
@@ -1358,7 +1484,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 64,
@@ -1372,7 +1500,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 65,
@@ -1386,7 +1516,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 66,
@@ -1400,7 +1532,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 67,
@@ -1414,7 +1548,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 68,
@@ -1428,7 +1564,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 69,
@@ -1442,7 +1580,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 70,
@@ -1456,7 +1596,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 71,
@@ -1470,7 +1612,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 72,
@@ -1484,7 +1628,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 73,
@@ -1498,7 +1644,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 74,
@@ -1512,7 +1660,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -1536,7 +1686,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 1,
@@ -1554,7 +1706,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 8,
@@ -1572,7 +1726,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 9,
@@ -1594,7 +1750,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 5,
@@ -1616,7 +1774,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 10,
@@ -1634,7 +1794,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 11,
@@ -1652,7 +1814,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 12,
@@ -1670,7 +1834,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 13,
@@ -1688,7 +1854,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 6,
@@ -1710,7 +1878,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 85,
@@ -1728,7 +1898,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 86,
@@ -1746,7 +1918,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 87,
@@ -1764,7 +1938,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 88,
@@ -1782,7 +1958,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 89,
@@ -1800,7 +1978,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -1836,7 +2016,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 91,
@@ -1870,7 +2052,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 92,
@@ -1888,7 +2072,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 93,
@@ -1906,7 +2092,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 94,
@@ -1940,7 +2128,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -1
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 95,
@@ -1958,7 +2148,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 96,
@@ -1976,7 +2168,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 97,
@@ -1994,7 +2188,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 98,
@@ -2012,7 +2208,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 99,
@@ -2030,7 +2228,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 100,
@@ -2060,7 +2260,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 1
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 101,
@@ -2078,7 +2280,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 102,
@@ -2096,7 +2300,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 103,
@@ -2114,7 +2320,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 104,
@@ -2132,7 +2340,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -2172,7 +2382,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 106,
@@ -2206,7 +2418,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 107,
@@ -2240,7 +2454,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 108,
@@ -2274,7 +2490,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 109,
@@ -2292,7 +2510,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 110,
@@ -2314,7 +2534,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 111,
@@ -2332,7 +2554,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 112,
@@ -2350,7 +2574,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 81,
@@ -2368,7 +2594,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 114,
@@ -2386,7 +2614,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 115,
@@ -2416,7 +2646,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 4
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 116,
@@ -2438,7 +2670,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 117,
@@ -2456,7 +2690,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 118,
@@ -2474,7 +2710,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 119,
@@ -2492,7 +2730,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -2532,7 +2772,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 121,
@@ -2566,7 +2808,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 122,
@@ -2600,7 +2844,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 123,
@@ -2618,7 +2864,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 124,
@@ -2652,7 +2900,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 125,
@@ -2670,7 +2920,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 111,
@@ -2688,7 +2940,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 127,
@@ -2706,7 +2960,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 81,
@@ -2724,7 +2980,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 129,
@@ -2742,7 +3000,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 130,
@@ -2772,7 +3032,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 131,
@@ -2790,7 +3052,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 132,
@@ -2808,7 +3072,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 133,
@@ -2826,7 +3092,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 119,
@@ -2844,7 +3112,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -2880,7 +3150,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 136,
@@ -2914,7 +3186,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 137,
@@ -2948,7 +3222,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 138,
@@ -2966,7 +3242,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 139,
@@ -2984,7 +3262,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 140,
@@ -3002,7 +3282,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 141,
@@ -3020,7 +3302,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 142,
@@ -3042,7 +3326,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 143,
@@ -3064,7 +3350,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 144,
@@ -3082,7 +3370,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 145,
@@ -3112,7 +3402,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 146,
@@ -3134,7 +3426,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {")
+                    "enhancement": new GameText("Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {"),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 147,
@@ -3152,7 +3446,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 148,
@@ -3170,7 +3466,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 149,
@@ -3188,7 +3486,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -3208,7 +3508,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 151,
@@ -3222,7 +3524,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 152,
@@ -3236,7 +3540,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 153,
@@ -3250,7 +3556,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 154,
@@ -3264,7 +3572,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 155,
@@ -3278,7 +3588,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 156,
@@ -3292,7 +3604,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 157,
@@ -3306,7 +3620,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 158,
@@ -3320,7 +3636,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 159,
@@ -3334,7 +3652,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 160,
@@ -3348,7 +3668,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 161,
@@ -3362,7 +3684,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 162,
@@ -3376,7 +3700,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 163,
@@ -3390,7 +3716,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 164,
@@ -3404,7 +3732,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -3440,7 +3770,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("Knightly Disciple lasts 20 sec longer than normal.")
+                    "enhancement": new GameText("Knightly Disciple lasts 20 sec longer than normal."),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 166,
@@ -3462,7 +3794,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 167,
@@ -3492,7 +3826,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 168,
@@ -3522,7 +3858,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 169,
@@ -3540,7 +3878,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 170,
@@ -3558,7 +3898,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 141,
@@ -3576,7 +3918,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 142,
@@ -3598,7 +3942,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 143,
@@ -3620,7 +3966,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 144,
@@ -3638,7 +3986,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 175,
@@ -3656,7 +4006,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 176,
@@ -3674,7 +4026,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 177,
@@ -3692,7 +4046,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 178,
@@ -3710,7 +4066,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 149,
@@ -3728,7 +4086,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -3748,7 +4108,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 181,
@@ -3762,7 +4124,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 182,
@@ -3776,7 +4140,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 183,
@@ -3790,7 +4156,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 184,
@@ -3804,7 +4172,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 185,
@@ -3818,7 +4188,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 186,
@@ -3832,7 +4204,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 187,
@@ -3846,7 +4220,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 188,
@@ -3860,7 +4236,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 189,
@@ -3874,7 +4252,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 190,
@@ -3888,7 +4268,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 191,
@@ -3902,7 +4284,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 192,
@@ -3916,7 +4300,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 193,
@@ -3930,7 +4316,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 194,
@@ -3944,7 +4332,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -3980,7 +4370,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 196,
@@ -4010,7 +4402,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 197,
@@ -4032,7 +4426,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 198,
@@ -4066,7 +4462,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 199,
@@ -4088,7 +4486,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 200,
@@ -4106,7 +4506,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 201,
@@ -4124,7 +4526,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 202,
@@ -4146,7 +4550,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 203,
@@ -4164,7 +4570,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 204,
@@ -4182,7 +4590,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 205,
@@ -4200,7 +4610,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 206,
@@ -4218,7 +4630,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 207,
@@ -4236,7 +4650,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 208,
@@ -4254,7 +4670,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 209,
@@ -4272,7 +4690,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -4292,7 +4712,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 211,
@@ -4306,7 +4728,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 212,
@@ -4320,7 +4744,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 213,
@@ -4334,7 +4760,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 214,
@@ -4348,7 +4776,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 215,
@@ -4362,7 +4792,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 216,
@@ -4376,7 +4808,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 217,
@@ -4390,7 +4824,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 218,
@@ -4404,7 +4840,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 219,
@@ -4418,7 +4856,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 220,
@@ -4432,7 +4872,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 221,
@@ -4446,7 +4888,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 222,
@@ -4460,7 +4904,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 223,
@@ -4474,7 +4920,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 224,
@@ -4488,7 +4936,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -4524,7 +4974,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 226,
@@ -4554,7 +5006,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 227,
@@ -4584,7 +5038,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 229,
@@ -4606,7 +5062,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 228,
@@ -4624,7 +5082,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 230,
@@ -4642,7 +5102,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 231,
@@ -4660,7 +5122,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 232,
@@ -4678,7 +5142,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 203,
@@ -4696,7 +5162,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 234,
@@ -4726,7 +5194,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 235,
@@ -4744,7 +5214,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 236,
@@ -4766,7 +5238,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 237,
@@ -4788,7 +5262,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 238,
@@ -4806,7 +5282,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 239,
@@ -4824,7 +5302,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -4844,7 +5324,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 241,
@@ -4858,7 +5340,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 242,
@@ -4872,7 +5356,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 243,
@@ -4886,7 +5372,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 244,
@@ -4900,7 +5388,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 245,
@@ -4914,7 +5404,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 246,
@@ -4928,7 +5420,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 247,
@@ -4942,7 +5436,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 248,
@@ -4956,7 +5452,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 249,
@@ -4970,7 +5468,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 250,
@@ -4984,7 +5484,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 251,
@@ -4998,7 +5500,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 252,
@@ -5012,7 +5516,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 253,
@@ -5026,7 +5532,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 254,
@@ -5040,7 +5548,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -5064,7 +5574,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 1,
@@ -5082,7 +5594,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 8,
@@ -5100,7 +5614,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 9,
@@ -5122,7 +5638,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 5,
@@ -5144,7 +5662,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 10,
@@ -5162,7 +5682,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 11,
@@ -5180,7 +5702,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 12,
@@ -5198,7 +5722,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 13,
@@ -5216,7 +5742,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 6,
@@ -5238,7 +5766,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 263,
@@ -5256,7 +5786,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 266,
@@ -5274,7 +5806,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 267,
@@ -5292,7 +5826,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 268,
@@ -5310,7 +5846,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 269,
@@ -5328,7 +5866,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -5368,7 +5908,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 271,
@@ -5402,7 +5944,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 272,
@@ -5420,7 +5964,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 273,
@@ -5454,7 +6000,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -1
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 274,
@@ -5472,7 +6020,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 284,
@@ -5490,7 +6040,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 276,
@@ -5508,7 +6060,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 277,
@@ -5526,7 +6080,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 278,
@@ -5544,7 +6100,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 279,
@@ -5562,7 +6120,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 280,
@@ -5584,7 +6144,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 281,
@@ -5602,7 +6164,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 282,
@@ -5624,7 +6188,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 283,
@@ -5642,7 +6208,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 265,
@@ -5660,7 +6228,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -5700,7 +6270,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "circle",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 286,
@@ -5734,7 +6306,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "target",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 287,
@@ -5752,7 +6326,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 288,
@@ -5786,7 +6362,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 289,
@@ -5804,7 +6382,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 290,
@@ -5822,7 +6402,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 291,
@@ -5840,7 +6422,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 292,
@@ -5858,7 +6442,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 293,
@@ -5876,7 +6462,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 294,
@@ -5894,7 +6482,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 295,
@@ -5912,7 +6502,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 296,
@@ -5930,7 +6522,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 297,
@@ -5948,7 +6542,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 298,
@@ -5966,7 +6562,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 299,
@@ -5984,7 +6582,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -6020,7 +6620,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 301,
@@ -6054,7 +6656,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 302,
@@ -6084,7 +6688,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 303,
@@ -6118,7 +6724,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 304,
@@ -6136,7 +6744,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 305,
@@ -6154,7 +6764,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 291,
@@ -6172,7 +6784,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 307,
@@ -6190,7 +6804,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 293,
@@ -6208,7 +6824,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 309,
@@ -6226,7 +6844,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 310,
@@ -6260,7 +6880,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 311,
@@ -6278,7 +6900,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 312,
@@ -6296,7 +6920,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 313,
@@ -6314,7 +6940,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 299,
@@ -6332,7 +6960,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -6368,7 +6998,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 316,
@@ -6402,7 +7034,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 317,
@@ -6436,7 +7070,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 318,
@@ -6470,7 +7106,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins.")
+                    "enhancement": new GameText("Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins."),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 319,
@@ -6488,7 +7126,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 320,
@@ -6506,7 +7146,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 366,
@@ -6524,7 +7166,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 367,
@@ -6546,7 +7190,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 368,
@@ -6568,7 +7214,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 144,
@@ -6586,7 +7234,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 325,
@@ -6604,7 +7254,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 326,
@@ -6622,7 +7274,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 327,
@@ -6640,7 +7294,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 328,
@@ -6658,7 +7314,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 374,
@@ -6676,7 +7334,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -6696,7 +7356,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 331,
@@ -6710,7 +7372,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 332,
@@ -6724,7 +7388,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 333,
@@ -6738,7 +7404,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 334,
@@ -6752,7 +7420,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 335,
@@ -6766,7 +7436,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 336,
@@ -6780,7 +7452,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 337,
@@ -6794,7 +7468,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 338,
@@ -6808,7 +7484,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 339,
@@ -6822,7 +7500,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 340,
@@ -6836,7 +7516,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 341,
@@ -6850,7 +7532,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 342,
@@ -6864,7 +7548,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 343,
@@ -6878,7 +7564,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 344,
@@ -6892,7 +7580,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -6912,7 +7602,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 346,
@@ -6926,7 +7618,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 347,
@@ -6940,7 +7634,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 348,
@@ -6954,7 +7650,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 349,
@@ -6968,7 +7666,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 350,
@@ -6982,7 +7682,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 351,
@@ -6996,7 +7698,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 352,
@@ -7010,7 +7714,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 353,
@@ -7024,7 +7730,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 354,
@@ -7038,7 +7746,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 355,
@@ -7052,7 +7762,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 356,
@@ -7066,7 +7778,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 357,
@@ -7080,7 +7794,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 358,
@@ -7094,7 +7810,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 359,
@@ -7108,7 +7826,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -7148,7 +7868,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 361,
@@ -7182,7 +7904,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 362,
@@ -7216,7 +7940,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec.")
+                    "enhancement": new GameText("+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec."),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 363,
@@ -7250,7 +7976,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 364,
@@ -7268,7 +7996,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 365,
@@ -7286,7 +8016,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 366,
@@ -7304,7 +8036,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 367,
@@ -7326,7 +8060,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 368,
@@ -7348,7 +8084,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 144,
@@ -7366,7 +8104,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 370,
@@ -7400,7 +8140,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 371,
@@ -7418,7 +8160,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 372,
@@ -7436,7 +8180,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 373,
@@ -7454,7 +8200,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 374,
@@ -7472,7 +8220,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -7492,7 +8242,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 376,
@@ -7506,7 +8258,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 377,
@@ -7520,7 +8274,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 378,
@@ -7534,7 +8290,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 379,
@@ -7548,7 +8306,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 380,
@@ -7562,7 +8322,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 381,
@@ -7576,7 +8338,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 382,
@@ -7590,7 +8354,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 383,
@@ -7604,7 +8370,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 384,
@@ -7618,7 +8386,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 385,
@@ -7632,7 +8402,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 386,
@@ -7646,7 +8418,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 387,
@@ -7660,7 +8434,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 388,
@@ -7674,7 +8450,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 389,
@@ -7688,7 +8466,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -7708,7 +8488,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 391,
@@ -7722,7 +8504,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 392,
@@ -7736,7 +8520,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 393,
@@ -7750,7 +8536,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 394,
@@ -7764,7 +8552,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 395,
@@ -7778,7 +8568,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 396,
@@ -7792,7 +8584,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 397,
@@ -7806,7 +8600,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 398,
@@ -7820,7 +8616,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 399,
@@ -7834,7 +8632,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 400,
@@ -7848,7 +8648,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 401,
@@ -7862,7 +8664,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 402,
@@ -7876,7 +8680,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 403,
@@ -7890,7 +8696,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 404,
@@ -7904,7 +8712,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -7924,7 +8734,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 406,
@@ -7938,7 +8750,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 407,
@@ -7952,7 +8766,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 408,
@@ -7966,7 +8782,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 409,
@@ -7980,7 +8798,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 410,
@@ -7994,7 +8814,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 411,
@@ -8008,7 +8830,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 412,
@@ -8022,7 +8846,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 413,
@@ -8036,7 +8862,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 414,
@@ -8050,7 +8878,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 415,
@@ -8064,7 +8894,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 416,
@@ -8078,7 +8910,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 417,
@@ -8092,7 +8926,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 418,
@@ -8106,7 +8942,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 419,
@@ -8120,7 +8958,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -8156,7 +8996,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 421,
@@ -8186,7 +9028,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 422,
@@ -8204,7 +9048,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 423,
@@ -8234,7 +9080,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 424,
@@ -8256,7 +9104,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 425,
@@ -8274,7 +9124,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 426,
@@ -8296,7 +9148,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 427,
@@ -8314,7 +9168,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 428,
@@ -8332,7 +9188,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 429,
@@ -8362,7 +9220,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 430,
@@ -8380,7 +9240,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 431,
@@ -8402,7 +9264,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 432,
@@ -8420,7 +9284,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 433,
@@ -8438,7 +9304,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 434,
@@ -8456,7 +9324,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -8480,7 +9350,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 1,
@@ -8498,7 +9370,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 8,
@@ -8516,7 +9390,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 9,
@@ -8538,7 +9414,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 5,
@@ -8560,7 +9438,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 10,
@@ -8578,7 +9458,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 11,
@@ -8596,7 +9478,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 12,
@@ -8614,7 +9498,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 13,
@@ -8632,7 +9518,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 6,
@@ -8654,7 +9542,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 445,
@@ -8672,7 +9562,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 446,
@@ -8690,7 +9582,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 447,
@@ -8712,7 +9606,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": false,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 448,
@@ -8730,7 +9626,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 449,
@@ -8748,7 +9646,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -8784,7 +9684,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 451,
@@ -8814,7 +9716,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 452,
@@ -8832,7 +9736,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 453,
@@ -8862,7 +9768,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 454,
@@ -8884,7 +9792,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 455,
@@ -8902,7 +9812,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 456,
@@ -8920,7 +9832,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 457,
@@ -8938,7 +9852,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 458,
@@ -8956,7 +9872,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 459,
@@ -8974,7 +9892,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 460,
@@ -9008,7 +9928,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 3
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 461,
@@ -9026,7 +9948,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 462,
@@ -9044,7 +9968,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 464,
@@ -9062,7 +9988,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 463,
@@ -9084,7 +10012,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -9120,7 +10050,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 466,
@@ -9154,7 +10086,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 467,
@@ -9188,7 +10122,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 468,
@@ -9222,7 +10158,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 469,
@@ -9256,7 +10194,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 470,
@@ -9274,7 +10214,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 486,
@@ -9292,7 +10234,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 472,
@@ -9310,7 +10254,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 488,
@@ -9328,7 +10274,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 474,
@@ -9346,7 +10294,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 475,
@@ -9380,7 +10330,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 476,
@@ -9398,7 +10350,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 477,
@@ -9416,7 +10370,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 478,
@@ -9434,7 +10390,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 494,
@@ -9452,7 +10410,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -9488,7 +10448,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 481,
@@ -9522,7 +10484,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 482,
@@ -9556,7 +10520,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 483,
@@ -9578,7 +10544,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 484,
@@ -9596,7 +10564,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 485,
@@ -9614,7 +10584,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 486,
@@ -9632,7 +10604,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 487,
@@ -9650,7 +10624,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 488,
@@ -9668,7 +10644,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 489,
@@ -9686,7 +10664,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 490,
@@ -9720,7 +10700,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 491,
@@ -9738,7 +10720,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 492,
@@ -9760,7 +10744,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 493,
@@ -9778,7 +10764,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 494,
@@ -9796,7 +10784,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -9836,7 +10826,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 496,
@@ -9870,7 +10862,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "line",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 497,
@@ -9904,7 +10898,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce.")
+                    "enhancement": new GameText("Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce."),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 498,
@@ -9938,7 +10934,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 499,
@@ -9956,7 +10954,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 500,
@@ -9974,7 +10974,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 531,
@@ -9992,7 +10994,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 532,
@@ -10014,7 +11018,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 533,
@@ -10036,7 +11042,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 144,
@@ -10054,7 +11062,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 505,
@@ -10072,7 +11082,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 506,
@@ -10090,7 +11102,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 507,
@@ -10108,7 +11122,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 508,
@@ -10126,7 +11142,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 539,
@@ -10144,7 +11162,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -10164,7 +11184,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 511,
@@ -10178,7 +11200,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 512,
@@ -10192,7 +11216,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 513,
@@ -10206,7 +11232,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 514,
@@ -10220,7 +11248,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 515,
@@ -10234,7 +11264,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 516,
@@ -10248,7 +11280,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 517,
@@ -10262,7 +11296,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 518,
@@ -10276,7 +11312,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 519,
@@ -10290,7 +11328,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 520,
@@ -10304,7 +11344,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 521,
@@ -10318,7 +11360,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 522,
@@ -10332,7 +11376,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 523,
@@ -10346,7 +11392,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 524,
@@ -10360,7 +11408,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -10400,7 +11450,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 526,
@@ -10434,7 +11486,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 527,
@@ -10464,7 +11518,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": true
                 },
                 {
                     "id": 528,
@@ -10482,7 +11538,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 529,
@@ -10512,7 +11570,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "auto",
                         "afkActivity": 0
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 530,
@@ -10530,7 +11590,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 531,
@@ -10548,7 +11610,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 532,
@@ -10570,7 +11634,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 533,
@@ -10592,7 +11658,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 144,
@@ -10610,7 +11678,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 535,
@@ -10628,7 +11698,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 536,
@@ -10646,7 +11718,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left.")
+                    "enhancement": new GameText("Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left."),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 537,
@@ -10664,7 +11738,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 538,
@@ -10682,7 +11758,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 539,
@@ -10700,7 +11778,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -10720,7 +11800,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 541,
@@ -10734,7 +11816,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 542,
@@ -10748,7 +11832,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 543,
@@ -10762,7 +11848,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 544,
@@ -10776,7 +11864,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 545,
@@ -10790,7 +11880,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 546,
@@ -10804,7 +11896,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 547,
@@ -10818,7 +11912,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 548,
@@ -10832,7 +11928,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 549,
@@ -10846,7 +11944,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 550,
@@ -10860,7 +11960,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 551,
@@ -10874,7 +11976,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 552,
@@ -10888,7 +11992,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 553,
@@ -10902,7 +12008,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 554,
@@ -10916,7 +12024,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -10936,7 +12046,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 556,
@@ -10950,7 +12062,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 557,
@@ -10964,7 +12078,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 558,
@@ -10978,7 +12094,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 559,
@@ -10992,7 +12110,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 560,
@@ -11006,7 +12126,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 561,
@@ -11020,7 +12142,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 562,
@@ -11034,7 +12158,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 563,
@@ -11048,7 +12174,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 564,
@@ -11062,7 +12190,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 565,
@@ -11076,7 +12206,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 566,
@@ -11090,7 +12222,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 567,
@@ -11104,7 +12238,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 568,
@@ -11118,7 +12254,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 569,
@@ -11132,7 +12270,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -11152,7 +12292,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 571,
@@ -11166,7 +12308,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 572,
@@ -11180,7 +12324,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 573,
@@ -11194,7 +12340,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 574,
@@ -11208,7 +12356,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 575,
@@ -11222,7 +12372,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 576,
@@ -11236,7 +12388,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 577,
@@ -11250,7 +12404,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 578,
@@ -11264,7 +12420,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 579,
@@ -11278,7 +12436,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 580,
@@ -11292,7 +12452,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 581,
@@ -11306,7 +12468,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 582,
@@ -11320,7 +12484,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 583,
@@ -11334,7 +12500,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 584,
@@ -11348,7 +12516,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -11384,7 +12554,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 586,
@@ -11414,7 +12586,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 587,
@@ -11432,7 +12606,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 588,
@@ -11462,7 +12638,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 589,
@@ -11480,7 +12658,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 590,
@@ -11502,7 +12682,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 591,
@@ -11524,7 +12706,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 592,
@@ -11542,7 +12726,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 593,
@@ -11560,7 +12746,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 594,
@@ -11578,7 +12766,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 595,
@@ -11596,7 +12786,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 596,
@@ -11618,7 +12810,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 597,
@@ -11636,7 +12830,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 598,
@@ -11654,7 +12850,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 599,
@@ -11676,7 +12874,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -11696,7 +12896,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 601,
@@ -11710,7 +12912,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 602,
@@ -11724,7 +12928,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 603,
@@ -11738,7 +12944,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 604,
@@ -11752,7 +12960,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 605,
@@ -11766,7 +12976,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 606,
@@ -11780,7 +12992,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 607,
@@ -11794,7 +13008,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 608,
@@ -11808,7 +13024,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 609,
@@ -11822,7 +13040,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 610,
@@ -11836,7 +13056,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 611,
@@ -11850,7 +13072,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 612,
@@ -11864,7 +13088,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 613,
@@ -11878,7 +13104,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 614,
@@ -11892,7 +13120,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -11916,7 +13146,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 658,
@@ -11934,7 +13166,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 617,
@@ -11952,7 +13186,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 618,
@@ -11970,7 +13206,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 619,
@@ -11988,7 +13226,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 620,
@@ -12006,7 +13246,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 621,
@@ -12024,7 +13266,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 622,
@@ -12042,7 +13286,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 623,
@@ -12072,7 +13318,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -1
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 624,
@@ -12090,7 +13338,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 616,
@@ -12108,7 +13358,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 626,
@@ -12138,7 +13390,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 627,
@@ -12156,7 +13410,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -12180,7 +13436,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 631,
@@ -12198,7 +13456,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 630,
@@ -12216,7 +13476,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 629,
@@ -12234,7 +13496,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 628,
@@ -12252,7 +13516,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 633,
@@ -12270,7 +13536,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 634,
@@ -12300,7 +13568,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 635,
@@ -12330,7 +13600,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 636,
@@ -12348,7 +13620,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 637,
@@ -12366,7 +13640,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 638,
@@ -12384,7 +13660,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 639,
@@ -12414,7 +13692,9 @@ export const initTalentTreeRepo = () => {
                         "afkType": "buff",
                         "afkActivity": -2
                     },
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": false
                 },
                 {
                     "id": 640,
@@ -12436,7 +13716,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -12464,7 +13746,9 @@ export const initTalentTreeRepo = () => {
                         }
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 642,
@@ -12482,7 +13766,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 643,
@@ -12500,7 +13786,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 644,
@@ -12518,7 +13806,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 645,
@@ -12536,7 +13826,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 646,
@@ -12554,7 +13846,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 647,
@@ -12572,7 +13866,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 625,
@@ -12590,7 +13886,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 649,
@@ -12608,7 +13906,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 650,
@@ -12626,7 +13926,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 651,
@@ -12644,7 +13946,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 652,
@@ -12662,7 +13966,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 653,
@@ -12680,7 +13986,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -12704,7 +14012,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 655,
@@ -12722,7 +14032,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 656,
@@ -12740,7 +14052,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 615,
@@ -12758,7 +14072,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 648,
@@ -12772,7 +14088,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 659,
@@ -12786,7 +14104,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 660,
@@ -12800,7 +14120,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 661,
@@ -12814,7 +14136,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 662,
@@ -12828,7 +14152,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 663,
@@ -12842,7 +14168,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 664,
@@ -12856,7 +14184,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 665,
@@ -12870,7 +14200,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 666,
@@ -12884,7 +14216,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         }),
@@ -12904,7 +14238,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 668,
@@ -12918,7 +14254,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 669,
@@ -12932,7 +14270,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 670,
@@ -12946,7 +14286,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 671,
@@ -12960,7 +14302,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 672,
@@ -12974,7 +14318,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 673,
@@ -12988,7 +14334,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 674,
@@ -13002,7 +14350,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 675,
@@ -13016,7 +14366,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 676,
@@ -13030,7 +14382,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 677,
@@ -13044,7 +14398,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 678,
@@ -13058,7 +14414,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 },
                 {
                     "id": 679,
@@ -13072,7 +14430,9 @@ export const initTalentTreeRepo = () => {
                         "second": undefined
                     },
                     "active": undefined,
-                    "enhancement": new GameText("")
+                    "enhancement": new GameText(""),
+                    "libraryBook": true,
+                    "usableInDungeons": undefined
                 }
             ]
         })    

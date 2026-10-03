@@ -5,5 +5,7 @@ export interface FarmingLandRankUpgradeModel {
     name: GameText,
     description: GameText,
     value: number,
-    rankRequired: number
+    rankRequired: number,
+    curveMost?: number,
+    curveHalf?: number
 }

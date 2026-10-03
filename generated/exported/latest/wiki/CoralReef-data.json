@@ -1,0 +1,207 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "fish": [
+  {
+   "index": 0,
+   "pow": 5000.0,
+   "mapId": 301,
+   "place": "Refraction Bend"
+  },
+  {
+   "index": 2,
+   "pow": 40000000.0,
+   "mapId": 305,
+   "place": "Balloon Bay"
+  },
+  {
+   "index": 3,
+   "pow": 900000.0,
+   "mapId": 303,
+   "place": "Seaweed Street"
+  },
+  {
+   "index": 4,
+   "pow": 800000000000.0,
+   "mapId": 311,
+   "place": "Coralcave Outskirts"
+  }
+ ],
+ "kid": [
+  {
+   "index": 0,
+   "text": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, +{% Divinity EXP gain for all!",
+   "cost": 10000000.0,
+   "costGrowth": 1.1,
+   "bonus": {
+    "kind": "linear",
+    "per": 10.0
+   },
+   "unlockLevel": null,
+   "unlockCost": 20000000.0,
+   "unlockChance": 0.1
+  },
+  {
+   "index": 1,
+   "text": "The Max Level of the ''Blessing'' upgrade for each @ Divinity is +{ levels higher!",
+   "cost": 60000000.0,
+   "costGrowth": 1.25,
+   "bonus": {
+    "kind": "linear",
+    "per": 2.0
+   },
+   "unlockLevel": 600.0,
+   "unlockCost": null,
+   "unlockChance": null
+  },
+  {
+   "index": 2,
+   "text": "God Rank now also gives }x Class EXP to all players! @ Total Bonus:$x Class EXP",
+   "cost": 360000000.0,
+   "costGrowth": 1.1,
+   "bonus": {
+    "kind": "curve",
+    "most": 20.0,
+    "half": 25.0
+   },
+   "unlockLevel": 900.0,
+   "unlockCost": null,
+   "unlockChance": null
+  },
+  {
+   "index": 3,
+   "text": "Divinity Skill Lv boosts Minor Link Bonuses a bit more! @ (Your Divinity LV of $ boosts Minor Link Bonuses by ^x)",
+   "cost": 2160000000.0,
+   "costGrowth": 1.1,
+   "bonus": {
+    "kind": "linear",
+    "per": 1.0
+   },
+   "unlockLevel": 1250.0,
+   "unlockCost": null,
+   "unlockChance": null
+  },
+  {
+   "index": 4,
+   "text": "Boosts Divinity PTS gain by +{% per Coral Reef upgrade! Total Bonus:+$% Divinity PTS",
+   "cost": 12960000000.0,
+   "costGrowth": 1.1,
+   "bonus": {
+    "kind": "linear",
+    "per": 2.0
+   },
+   "unlockLevel": 1700.0,
+   "unlockCost": null,
+   "unlockChance": null
+  },
+  {
+   "index": 5,
+   "text": "You now generate {% more Daily Coral for the Coral Reef back in W7 town!",
+   "cost": 77760000000.0,
+   "costGrowth": 1.1,
+   "bonus": {
+    "kind": "curve",
+    "most": 100.0,
+    "half": 40.0
+   },
+   "unlockLevel": 2200.0,
+   "unlockCost": null,
+   "unlockChance": null
+  }
+ ],
+ "dancing": [
+  {
+   "index": 0,
+   "cost": 20.0,
+   "text": "+{% Daily Reef Coral",
+   "perLevel": 2.0,
+   "shrine": "Woodular Shrine",
+   "currency": "Reef Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 1,
+   "cost": 100.0,
+   "text": "+{% Spelunking POW",
+   "perLevel": 5.0,
+   "shrine": "Isaccian Shrine",
+   "currency": "Vibrant Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 2,
+   "cost": 250.0,
+   "text": "+{% Spelunking Amber gain",
+   "perLevel": 3.0,
+   "shrine": "Crystal Shrine",
+   "currency": "Glowing Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 3,
+   "cost": 1000.0,
+   "text": "}x Class EXP gain",
+   "perLevel": 4.0,
+   "shrine": "Pantheon Shrine",
+   "currency": "Char Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 4,
+   "cost": 3000.0,
+   "text": "+{% Research EXP",
+   "perLevel": 3.0,
+   "shrine": "Clover Shrine",
+   "currency": "Neon Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 5,
+   "cost": 25000.0,
+   "text": "+{% Minehead DMG潤Money",
+   "perLevel": 5.0,
+   "shrine": "Summereading Shrine",
+   "currency": "Aegean Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 6,
+   "cost": 500000.0,
+   "text": "+{% who knows",
+   "perLevel": 1.0,
+   "shrine": "Crescent Shrine",
+   "currency": "Gilded Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 7,
+   "cost": 10000000.0,
+   "text": "+{% who knows",
+   "perLevel": 1.0,
+   "shrine": "Undead Shrine",
+   "currency": "Twisted Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  },
+  {
+   "index": 8,
+   "cost": 250000000.0,
+   "text": "+{% who knows",
+   "perLevel": 1.0,
+   "shrine": "Primordial Shrine",
+   "currency": "Eternal Coral",
+   "shrineLevels": 100.0,
+   "bonusFrom": 200.0
+  }
+ ]
+}
