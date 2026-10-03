@@ -427,9 +427,12 @@ local function drawUpgrades(frame, spec, role, title, filled)
             end
             local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
                 (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '')
-            local text = body ~= '' and ('<div class="gt-body">\n' .. body .. '\n</div>') or ''
-            if #more > 0 then
-                text = text .. '<div class="gt-body">' .. table.concat(more, '') .. '</div>'
+            -- The text and any further text lines in one block: on a wide screen
+            -- the block fills one grid cell, and two blocks there overlap.
+            local text = ''
+            if body ~= '' or #more > 0 then
+                text = '<div class="gt-body">' .. (body ~= '' and ('\n' .. body .. '\n') or '') ..
+                    table.concat(more, '') .. '</div>'
             end
             out[#out + 1] = '<div class="gt-item"' .. line .. '>' ..
                 (head ~= '' and ('<div class="gt-head">' .. head .. '</div>') or '') ..
