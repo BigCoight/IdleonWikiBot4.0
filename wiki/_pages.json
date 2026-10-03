@@ -316,6 +316,14 @@
   "title": "Module:DungeonItems"
  },
  {
+  "file": "Module_EventShop.lua",
+  "title": "Module:EventShop"
+ },
+ {
+  "file": "Data_Event_Shop_Notes.wiki",
+  "title": "Data:Event Shop Notes"
+ },
+ {
   "file": "Module_Events.lua",
   "title": "Module:Events"
  },
