@@ -2,8 +2,10 @@
 A statue's bonus per level, as a calculator a reader types a level into. Drawn
 by [[Template:ItemSections]] on a statue's page.
 
-The arithmetic is the wiki's own script, which reads the amount off this block's
-<code>data-amount</code>.
+The GameCalculator gadget computes it (fields written by
+[[Template:GameCalculator]]): the bonus at a level, the statues that level
+needs, and the level a target bonus needs; the level and the target fill each
+other in.
 
 === Parameters ===
 {| class="wikitable"
@@ -19,10 +21,10 @@ The arithmetic is the wiki's own script, which reads the amount off this block's
 === Usage ===
 <pre>{{ItemStatueBonus|0.3|@ Base Damage}}</pre>
 </noinclude><includeonly><!--
-  --><div class="statueDiv bonusDiv" data-amount="{{{1|0}}}"><!--
+  --><div class="bonusDiv gtc-container"><!--
     --><div class="bonusHead">{{{name|{{PAGENAME}}}}} Bonus</div><!--
-    -->{{#vardefine:ItemStatueBonus|{{#replace:{{{2|}}}|@ |<span class="result1"></span>&nbsp;}}}}<!--
-    --><p>[[File:{{{name|{{PAGENAME}}}}}.png|36px]]<br><span class="valInput"></span></p><!--
+    -->{{#vardefine:ItemStatueBonus|{{#replace:{{{2|}}}|@ |{{GameCalculator|type=plain|formula=round(lvl * {{{1|0}}}, 0)|default=0}}&nbsp;}}}}<!--
+    --><p>[[File:{{{name|{{PAGENAME}}}}}.png|36px]]<br>{{GameCalculator|id=lvl|placeholder=Level|size=6|min=0|step=1|formula=ceil(target / {{{1|0}}})}} <span class="tooltip" style="border-bottom: 0;">{{GameCalculator|id=target|placeholder=Target Bonus|size=8|min=0|step=0.01|formula=round(lvl * {{{1|0}}}, 0)}}<span style="min-width: 100px;">Desired Bonus Value</span></span></p><!--
     --><p>{{#var:ItemStatueBonus}}<!--
-    --><br><span class="result2"></span> Statues required to level this bonus.</p><!--
+    --><br>{{GameCalculator|type=plain|format=full|formula=statuecost(lvl)|default=0}} Statues required to level this bonus.</p><!--
   --></div></includeonly>

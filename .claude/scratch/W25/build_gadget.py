@@ -198,10 +198,19 @@ FORMAT_NEW = """\t\t} else if ( elm.dataset.calculatorType !== 'passthru' ) {
 \t\t\t\t// idleon.wiki: no level typed, so the fill reads as its notation again.
 \t\t\t\telm.textContent = elm.dataset.calculatorNote;
 \t\t\t\telm.removeAttribute( 'title' );
-\t\t\t} else if ( elm.dataset.calculatorFormat && typeof res === 'number' && !isNaN( res ) ) {
-\t\t\t\tgameFormat( elm, res );
+\t\t\t} else if ( elm.dataset.calculatorFormat ) {
+\t\t\t\t// idleon.wiki: a formatted field with no value shows its NaN text, or nothing.
+\t\t\t\tif ( typeof res === 'number' && !isNaN( res ) ) {
+\t\t\t\t\tgameFormat( elm, res );
+\t\t\t\t} else {
+\t\t\t\t\telm.textContent = elm.dataset.calculatorNanText || '';
+\t\t\t\t}
 \t\t\t} else {
 \t\t\t\telm.textContent = format( res, elm.dataset, mappingOut );
+\t\t\t}
+\t\t\t// idleon.wiki: data-calculator-suffix follows a value, and only a value.
+\t\t\tif ( elm.dataset.calculatorSuffix && typeof res === 'number' && !isNaN( res ) ) {
+\t\t\t\telm.appendChild( document.createTextNode( elm.dataset.calculatorSuffix ) );
 \t\t\t}
 \t\t}"""
 

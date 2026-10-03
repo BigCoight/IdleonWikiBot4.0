@@ -2060,10 +2060,19 @@
 				// idleon.wiki: no level typed, so the fill reads as its notation again.
 				elm.textContent = elm.dataset.calculatorNote;
 				elm.removeAttribute( 'title' );
-			} else if ( elm.dataset.calculatorFormat && typeof res === 'number' && !isNaN( res ) ) {
-				gameFormat( elm, res );
+			} else if ( elm.dataset.calculatorFormat ) {
+				// idleon.wiki: a formatted field with no value shows its NaN text, or nothing.
+				if ( typeof res === 'number' && !isNaN( res ) ) {
+					gameFormat( elm, res );
+				} else {
+					elm.textContent = elm.dataset.calculatorNanText || '';
+				}
 			} else {
 				elm.textContent = format( res, elm.dataset, mappingOut );
+			}
+			// idleon.wiki: data-calculator-suffix follows a value, and only a value.
+			if ( elm.dataset.calculatorSuffix && typeof res === 'number' && !isNaN( res ) ) {
+				elm.appendChild( document.createTextNode( elm.dataset.calculatorSuffix ) );
 			}
 		}
 	}
