@@ -130,3 +130,37 @@ Module:Research (99684-99686, then 99692-99694 for the compact board) and
 `form = 'table'` in Alchemy, Breeding, JellyOperator and Spelunking
 (99687-99690). The phone rule for `MediaWiki:Mobile.css` is with the
 maintainer.
+
+**22. Every bot table through Module:GameTable.** A bot module draws each
+table with `T.draw` (or `p.cards` for a board), rows and columns unchanged.
+Exceptions: Summoning's `raw=1` listing of template calls (a check, not a
+reader's table), and the editors' own modules (BubbleQuickLook, Emperor
+Bonuses Table, HoleVillagers, Summoning Endless Table). Modules of running
+tasks (W16: Anvil, Colosseum, Obols, PostOffice; W20: LimitedSpecials) move
+with their owners.
+
+**23. Spec options added during the migration.** `attrs` (the table tag's
+own attributes, such as an id), `title` (the column naming a row; `false`
+for none), a row's `attrs` per cell and `line` for its `|-` line, and
+`T.templateCells(frame, title, args)`, which reads the cells of an editors'
+row template, wikitext or HTML (option A: the template stays the source of
+what it computes).
+
+**24. Cards keep a table's behaviour.** A folding table's cards fold
+(`mw-collapsible-content` on the list); a picture takes the table's fixed
+box (32, 48, 64 or 80 px) so names align; a card's text and its further
+lines share one block; a picture-only column counts as filled.
+
+**25. A group's heading row is `|- class="gt-group"`.** On number cards it
+spans the grid; on upgrade cards it is a heading across the cards.
+
+**26. A table inside a card is a table.** A nested table (CoralReef's level
+lists) takes `form = 'table'`: no cards inside a card.
+
+**27. Publishing.** One batch per go, each page guarded by its revision and
+base text, merged onto the live text where another task moved it, then
+purged and scanned. Batches 1-4: 99818-99827, 99828/99829, 99834/99835,
+99854-99858, 99859-99861, 100098-100103.
+
+**28. A template in a TableNote keeps its own pipes** (`|`, never `{{!}}`);
+Template:TableNote says so (100124).
