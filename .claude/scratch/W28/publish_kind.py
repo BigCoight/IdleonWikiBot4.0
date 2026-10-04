@@ -94,10 +94,19 @@ def patched(live: dict[str, Any], new: dict[str, Any], lists: tuple[str, ...], a
     wrong: list[str] = []
     changed = 0
     for key in lists:
-        old_rows, new_rows = out.get(key) or [], new.get(key) or []
+        # `outer.inner`: the rows of each outer row's inner list, outer rows paired in order.
+        outer, _, inner = key.partition(".")
+        old_rows, new_rows = out.get(outer) or [], new.get(outer) or []
         if len(old_rows) != len(new_rows):
-            wrong.append(f"{key}: {len(old_rows)} rows live, {len(new_rows)} new")
+            wrong.append(f"{outer}: {len(old_rows)} rows live, {len(new_rows)} new")
             continue
+        if inner:
+            pairs = [(a.get(inner) or [], b.get(inner) or []) for a, b in zip(old_rows, new_rows, strict=True)]
+            if any(len(a) != len(b) for a, b in pairs):
+                wrong.append(f"{key}: inner row counts differ")
+                continue
+            old_rows = [row for a, _ in pairs for row in a]
+            new_rows = [row for _, b in pairs for row in b]
         for at, (old, one) in enumerate(zip(old_rows, new_rows, strict=True)):
             for field in (match if match is not None else (set(old) | set(one))) - added - changing:
                 if not same(old.get(field), one.get(field)):
@@ -204,7 +213,9 @@ def articles(kind: Any, wiki: Wiki) -> list[tuple[str, int, str, str]]:
             if text.count(old) != 1:
                 raise SystemExit(f"{title} {base} does not hold this exactly once:\n{old}")
             text = text.replace(old, new, 1)
-        out.append((title, base, text, f"{len(replacements)} hand-written tables replaced by their module's calls"))
+        what = getattr(kind, "ARTICLE_NOTES", {}).get(title) or \
+            f"{len(replacements)} hand-written tables replaced by their module's calls"
+        out.append((title, base, text, what))
     return out
 
 
@@ -227,7 +238,7 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
     import re
 
     pages = []
-    for article in kind.PAGES:
+    for article in [*kind.PAGES, *getattr(kind, "SANDBOX_EXTRA", [])]:
         text = (HERE / "sandbox" / f"{article.replace('/', ' - ')}.wiki").read_text(encoding="utf-8")
         pages.append((f"{ROOT}/{article}", re.sub(r"\[\[\s*Category\s*:[^\]]*\]\]", "", text, flags=re.I)))
     parts = [f"Calculators, set {number}: what a later go would write. Nothing here changes a live page.", "== Modules =="]
@@ -242,7 +253,7 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
         parts += [diff_table(title, "", text, what) for title, text, what in created]
     parts.append("== Data pages ==")
     parts += [f"* [[{title}]] ({base}): {line}" for title, base, _text, line in data_pages(kind, wiki)]
-    parts.append("== Drafts ==\n" + "\n".join(f"* [[{ROOT}/{one}]]" for one in kind.PAGES))
+    parts.append("== Drafts ==\n" + "\n".join(f"* [[{ROOT}/{one}]]" for one in [*kind.PAGES, *getattr(kind, "SANDBOX_EXTRA", [])]))
     pages.append((f"{ROOT}/Changes {number}", "\n\n".join(parts)))
     for title, text in pages:
         base, user = revision(wiki, title)

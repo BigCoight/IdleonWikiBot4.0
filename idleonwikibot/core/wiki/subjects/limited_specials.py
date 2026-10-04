@@ -7,7 +7,8 @@ any note on a row are the wiki's and live in `Module:LimitedSpecials`.
 
 Each offer carries its whole price ladder, by the shop's rule: the n-th purchase
 costs ``cost + (n - 1) * increment`` (`GemShopItem.purchase_index`). ``final`` is
-the last purchase's price and ``total`` the price of buying every one.
+the last purchase's price and ``total`` the price of buying every one. An offer
+whose price climbs carries ``costFormula``, the gem shop's, for a calculator.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ import string
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.gemshop import PLACEHOLDER_IDS, UNLIMITED
+from idleonwikibot.core.wiki.subjects.gemshop import PLACEHOLDER_IDS, UNLIMITED, cost_formula
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.limited_specials_period import LimitedSpecialsOffer
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
@@ -58,6 +59,8 @@ def _offer(source: Source, one: LimitedSpecialsOffer) -> dict[str, Any]:
         "cost": cost,
         "increment": step,
     }
+    if step:
+        out["costFormula"] = cost_formula(float(cost), float(step))
     if not unlimited and most > 1:
         out["final"] = cost + (most - 1) * step
         out["total"] = most * cost + step * most * (most - 1) // 2
