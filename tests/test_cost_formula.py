@@ -20,6 +20,7 @@ from idleonwikibot.core.wiki.subjects import (
     arcade,
     atom_collider,
     boss,
+    breeding_tables,
     bubba,
     clamworks,
     dungeon_items,
@@ -27,6 +28,7 @@ from idleonwikibot.core.wiki.subjects import (
     orion,
     poppy,
     royal_armory,
+    sneaking,
     tesseract,
     upgrade_vault,
     zenith_market,
@@ -48,6 +50,8 @@ from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUp
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
+from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
+from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
@@ -452,3 +456,40 @@ def test_every_dungeon_item_cost_formula_is_the_games_rule(v122: Version) -> Non
                 "DungUpg": {0: {position: level}},
                 "CustomMaps": {"h": {"DungItems": {"h": {str(position): {3: rarity}}}}}})
             assert cost_formula.at(formula, level) == game, (str(one.name), level)
+
+
+def test_every_sneaking_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # JadeUpgCost prices position 0 and every position past 16 higher; running
+    # it for every row catches a step put on the wrong position.
+    repo = SneakingUpgradeRepo.load(v122)
+    rules = game_rules(repo, "sneaking_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate sneaking_cost_rule: extract --facts-only --version 1.22")
+    for position, (_key, one) in enumerate(repo.items()):
+        base, growth = float(one.cost_base), float(one.cost_exponent)
+        formula = sneaking.cost_formula(position, base, growth)
+        for level in (0, 10, 25):
+            game = rules["JadeUpgCost"].run(position, 0, bindings={
+                **{f'Ninja("NLbonuses",{at},0)': 0 for at in (0, 1, 18, 24, 25, 26)},
+                'Ninja("NinjaBonus",11,-1)': 0, 'Ninja("GemstoneBonus",6,0)': 0, "TalentCalc(430)": 0,
+                "DNSM": {"h": {"AlchBubbles": {"h": {"Y10": 0}}}},
+                "Ninja": {103: {position: level}},
+                "CustomLists": {"h": {"NinjaUpg": {position: {7: base, 8: growth}}}}})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
+
+
+def test_every_breeding_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # Two currencies a level: DNA (the rule's s = 0) and the meal (s = 1).
+    repo = BreedingUpgradeRepo.load(v122)
+    rules = game_rules(repo, "breeding_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate breeding_cost_rule: extract --facts-only --version 1.22")
+    for index, one in enumerate(repo.as_list):
+        row = {4: float(one.base_mat_cost), 5: float(one.cost_mat_scale), 6: float(one.base_cost),
+               7: float(one.cost_scale)}
+        formulas = (breeding_tables.cost_formula(row[4], row[5]), breeding_tables.cost_formula(row[6], row[7]))
+        for currency, formula in enumerate(formulas):
+            for level in (0, 10, 25):
+                game = rules["PetUpgCostREAL"].run(0, index, currency, bindings={
+                    "Breeding": {2: {index: level}}, "CustomLists": {"h": {"PetUpgradeINFO": {index: row}}}})
+                assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (index, currency, level)

@@ -20,6 +20,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import figure, per_level
 from idleonwikibot.models.types import GameText
@@ -94,6 +95,12 @@ def total_cost(base: float, scale: float, most: int) -> float:
     return sum(base * (1 + level) * scale**level for level in range(most))
 
 
+def cost_formula(base: float, scale: float) -> str:
+    """The cost of the next level at level ``L``, in one currency: the game's
+    ``PetUpgCostREAL``, ``base × (1 + L) × scale^L``, in the calculator gadget's language."""
+    return check(f"{number(base)} * (1 + L) * pow({number(scale)}, L)")
+
+
 def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list[str],
                 achievements: dict[int, str]) -> dict[str, Any]:
     most = int(one.max_level)
@@ -106,10 +113,12 @@ def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list
         "effect": said(one.boost_effect).strip().replace("}", bonus_text(effect)),
         "atMax": bonus_at(effect, most),
         "dna": total_cost(float(one.base_mat_cost), float(one.cost_mat_scale), most),
+        "dnaCostFormula": cost_formula(float(one.base_mat_cost), float(one.cost_mat_scale)),
     }
     if meal_index is not None:
         row["meal"] = meals[meal_index]
         row["mealCost"] = total_cost(float(one.base_cost), float(one.cost_scale), most)
+        row["mealCostFormula"] = cost_formula(float(one.base_cost), float(one.cost_scale))
     if effect.achievement is not None:
         times = min(effect.most or 1, 1 + (effect.step or 0))
         row["achievement"] = {"name": achievements.get(effect.achievement, ""), "times": times,

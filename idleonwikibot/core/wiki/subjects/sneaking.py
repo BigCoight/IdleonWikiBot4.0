@@ -7,7 +7,10 @@
 - **Twins** (`SneakingTwinRepo`): the floor each character's twin starts on and
   the untie count it needs.
 - **Upgrades** (`SneakingUpgradeRepo`): the Ninja Knowledge upgrades, their text,
-  amount per level and cost.
+  amount per level and cost, and the cost of a level as a formula on ``L`` in the
+  calculator gadget's language (``costFormula``): the game's ``JadeUpgCost``
+  before the player's discounts, ``K × base × growth^L``, where ``K`` is
+  ``10^⌊2 × (t − 15)⌋`` past position 16, ``10^45`` at position 0 and 1 elsewhere.
 - **Emporium** (`JadeEmporiumOrderRepo`, `JadeEmporiumUpgradeRepo`): the Jade Emporium's
   upgrades in the order the Emporium shows them, placeholders left out.
 - **Items** (`SneakingItemRepo`): helmets, weapons and gloves, charms, gemstones,
@@ -19,8 +22,10 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -123,6 +128,20 @@ def _floors(source: Source, gear: dict[str, SneakingItem]) -> list[dict[str, Any
 #: The `RANDOlist` entry holding the gemstones' labels.
 GEM_LABELS = "ninja_upgrade_bonus_desc"
 
+#: ``JadeUpgCost``'s price step for the positions it prices higher.
+FIRST_STEP, LATE_FROM = 1e45, 16
+
+
+def cost_formula(position: int, base: float, growth: float) -> str:
+    """The cost of the upgrade at ``position``'s next level at level ``L``: ``JadeUpgCost``."""
+    if position > LATE_FROM:
+        step = 10.0 ** math.floor(2 * (position - 15))
+    elif position == 0:
+        step = FIRST_STEP
+    else:
+        step = 1.0
+    return geometric(step * base, growth)
+
 def sneaking_data(source: Source, version: str) -> DataPage:
     """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
     drops = _drops(source)
@@ -161,8 +180,9 @@ def sneaking_data(source: Source, version: str) -> DataPage:
                 "perLevel": one.bonus_per_level,
                 "costBase": one.cost_base,
                 "costExponent": one.cost_exponent,
+                "costFormula": cost_formula(position, float(one.cost_base), float(one.cost_exponent)),
             }
-            for _key, one in source.repo(SneakingUpgradeRepo).items()
+            for position, (_key, one) in enumerate(source.repo(SneakingUpgradeRepo).items())
         ],
         "emporium": [
             {

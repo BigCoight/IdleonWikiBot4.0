@@ -28,7 +28,7 @@ def main() -> None:
         print(f"### {block}.{key} inputs={rule.get('inputs')} statements={len(rule.get('statements') or [])}")
         for one in rule.get("statements") or []:
             print("  stmt:", one[:600])
-        print("  expr:", rule["expression"][:2500])
+        print("  expr:", rule["expression"])
 
 
 if __name__ == "__main__":
