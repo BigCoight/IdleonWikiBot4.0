@@ -200,10 +200,6 @@
 	background-color: var(--base-2);
 }
 
-.gt-item:hover {
-	background-image: linear-gradient(var(--accent-3), var(--accent-3));
-}
-
 /* A further text column: a labelled line under the text. */
 .gt-more {
 	margin-top: 4px;
@@ -235,8 +231,6 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	border-radius: 3px;
-	background-color: var(--accent-2);
 }
 
 .gt-name > span[typeof="mw:File"]:first-child {

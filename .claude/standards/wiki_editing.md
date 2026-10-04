@@ -325,8 +325,10 @@ applied to every table of its kind.
   1fr))`, 4 to a row at 1920 px, 3 at 1440 px, 1 on a phone. The list sits
   below its [Collapse] toggle (`clear: both`), or the toggle narrows the grid.
 - **Every card carries the Main Page's frame**, through the skin's variables:
-  `var(--accent-1)` border, `var(--base-2)` background, 3 px corners, the
-  picture on a `var(--accent-2)` square, `var(--accent-3)` on hover.
+  `var(--accent-1)` border, `var(--base-2)` background, 3 px corners. The
+  picture sits in its box with nothing behind it (a square behind it read
+  badly where the picture overflowed), and a card has **no hover effect**:
+  nothing on it is clickable.
   **No per-card shadow**: a blurred shadow on every card is repainted while a
   long page scrolls (laggy on Fisticuffs). **No see-through paint on repeated
   parts**: translucent chips and labels at `opacity` made desktop scrolling slow

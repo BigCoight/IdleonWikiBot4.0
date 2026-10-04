@@ -138,3 +138,8 @@ greys moved: key-line highlight `--accent-1`, group tint `--base-1`, foot
 rule `--contrast-3`). Chips 12 px again (100471). Themes beyond light and
 dark (skin-variable sets and switcher entries for `MediaWiki:Timeless.css`,
 an interface admin's page) are a new task, filed by the architect.
+
+**13. No picture square, no hover (the maintainer, 2026-10-04).** The purple
+square behind a card's picture read badly (Research's shapes overflowed it)
+and the hover tint suggested something to click; both removed, the picture
+keeping its box so names line up (100474).
