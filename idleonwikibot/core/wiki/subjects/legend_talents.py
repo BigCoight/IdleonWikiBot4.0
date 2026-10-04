@@ -9,7 +9,9 @@ that raises a talent's most levels (`ResearchGridFillsRepo.legend_talents`):
 its label as the Research page writes it (column letter, row counted from the
 bottom: ``L6``), its name and its own most levels. The talent's Max LV rises
 by the square's level (the square's text writes it ``|``), so ``extra``, the
-most it adds, is the square's most levels.
+most it adds, is the square's most levels. ``anchor`` is the square's place on
+the Research page: `Module:Research` draws the named squares in square order
+and `Module:GameTable` anchors the n-th as ``research-grid-<n>``.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.research import UNUSED_SQUARE
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
@@ -53,6 +56,9 @@ def _dollar(fill: LegendTalentFill | None) -> dict[str, Any]:
 #: The Research Grid's column letters, as its page labels a square.
 COLUMNS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
+#: The anchor of the Research page's grid board (`Module:Research`'s ``id``).
+GRID_ANCHOR = "research-grid"
+
 
 def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
     """Each talent a Research Grid square raises, by the talent's place in the game's list."""
@@ -60,6 +66,7 @@ def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
     if grid is None:
         return {}
     squares = {int(one.square): one for one in source.repo(ResearchGridBonusRepo).as_list}
+    drawn = sorted(number for number, one in squares.items() if said(one.name) != UNUSED_SQUARE)
     rows = grid.size // grid.width
     out: dict[int, dict[str, Any]] = {}
     for key, talents in grid.legend_talents.items():
@@ -69,7 +76,8 @@ def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
         number = int(key)
         most = int(float(square.max_level))
         raised = {"square": f"{COLUMNS[number % grid.width]}{rows - number // grid.width}", "name": said(square.name),
-                  "perLevel": 1, "maxLevel": most, "extra": most}
+                  "perLevel": 1, "maxLevel": most, "extra": most,
+                  "anchor": f"{GRID_ANCHOR}-{drawn.index(number) + 1}"}
         for at in talents:
             out[int(at)] = raised
     return out

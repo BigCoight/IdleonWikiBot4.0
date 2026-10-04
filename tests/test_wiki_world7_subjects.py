@@ -82,8 +82,10 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     # Research Grid L6, Legendary Red Fever, raises Superb Gallerium by its level, to +3.
     raised = {one["name"]: one["raisedBy"] for one in talents if "raisedBy" in one}
     assert len(raised) == 20
+    # Its anchor is the square's place among the grid's drawn squares, as the Research page numbers them.
     assert raised["Superb Gallerium"] == {"square": "L6", "name": "Legendary Red Fever", "perLevel": 1,
-                                          "maxLevel": 3, "extra": 3}
+                                          "maxLevel": 3, "extra": 3, "anchor": "research-grid-37"}
+    assert raised["Whats in your Jar?"]["anchor"] == "research-grid-45"
     assert len(_page(zenith_market.zenith_market_data, version)["purchases"]) == 11
     assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
     lab = _page(research.research_data, version)

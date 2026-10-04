@@ -19,8 +19,7 @@ local function figure(value)
 end
 
 -- A Research Grid square's extra levels: `(+3)` with what adds them on hover,
--- linking to the Grid on the Research page (its section: the board's square
--- anchors are numbered in drawing order, which moves when a square is added).
+-- linking to the square on the Research page's grid (its anchor, from the data).
 -- The span is Template:Tooltip's, written here with `vertical-align: baseline`:
 -- GameTable centres every span in a chip's value (it is meant for icons), which
 -- would sit the text below the figure beside it.
@@ -29,7 +28,7 @@ local function extra(raised)
         ', +' .. figure(raised.perLevel) .. ' per level, max level ' .. figure(raised.maxLevel) .. ')'
     return ' <span class="simple-tooltip simple-tooltip-inline tooltipstered" ' ..
         'style="border-bottom: 0; vertical-align: baseline;" data-simple-tooltip="' ..
-        mw.text.encode(hover) .. '">[[Research#The Grid|(+' .. figure(raised.extra) .. ')]]</span>'
+        mw.text.encode(hover) .. '">[[Research#' .. (raised.anchor or 'The Grid') .. '|(+' .. figure(raised.extra) .. ')]]</span>'
 end
 
 -- The notes reader as the table reads it, without the description of a row
