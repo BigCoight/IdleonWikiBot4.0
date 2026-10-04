@@ -354,3 +354,12 @@ none at the most levels. `Module:Farming`: the Exotic Market's bonuses are
 test; a default is `coalesce(x, 0)`. Gadget build 7f11c695: the mark's
 wrapper is a `label`, because the site's `.tooltip > span` rules hid and moved
 it inside Template:Bubble's percent tooltip (reported by W26).
+
+**35. Step 3 published (the maintainer's go, 2026-10-04).** Gadget build
+7f11c695 installed by the maintainer (101014). `Module:GameTable` 101009 (on
+W29's 100980), `Module:Tesseract` 101010, `Data:Tesseract Notes` 101011 (a
+one-off edit), `Module:CoralReef` 101012, `Module:Farming` 101013, each on its
+base revision and read back identical; W24 took Farming and CoralReef into its
+copies. 24 articles with level boxes purged: 717 boxes, 0 errors, 0
+Calculator-gadget fields. All 2,827 pages that use `Module:GameTable` render
+without a module error. `Template:Calculator` is used only on two sandbox pages.
