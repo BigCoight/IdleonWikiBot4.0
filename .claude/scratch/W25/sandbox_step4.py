@@ -24,7 +24,7 @@ from sandbox_levelboxes import (  # noqa: E402
 )
 
 ROOT = "User:BigCoight/sandbox/W25/Placement"
-BASE, DRAFT = HERE / "step3" / "Module_GameTable.live-101009.txt", HERE / "step3" / "Module_GameTable.step4.txt"
+BASE, DRAFT = HERE / "step3" / "Module_GameTable.live-101057.txt", HERE / "step3" / "Module_GameTable.step5.txt"
 
 
 def main() -> None:
@@ -40,7 +40,7 @@ def main() -> None:
         page = (f"''W25 sandbox: [[{article}]] (revision {rid}) with the draft of Module:GameTable; static text. "
                 f"Every change: [[{ROOT}/Changes]].''\n\n" + without_categories(body) + "\n" + GADGET_CATEGORY + "\n")
         print("saved", put(wiki, f"{ROOT}/{article}", page), article)
-    changes = ("''W25: the level box in a table cell moves to the cell's top right.''\n\n" +
+    changes = ("''W25: the level box sits on the title's line.''\n\n" +
                diff_table("Module:GameTable", text, draft, f"Live revision {revid}; the draft is the green lines.") +
                f"\n\n* [[{ROOT}/Farming]]\n* [[{ROOT}/Alchemy/Power Cauldron]]\n")
     print("saved", put(wiki, f"{ROOT}/Changes", changes), "Changes")
