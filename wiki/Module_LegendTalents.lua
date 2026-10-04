@@ -71,7 +71,8 @@ function p.talents(frame)
                 description = note.description
                 written[one.name] = true
             end
-            description = description .. '<br>Max Level increased by Research Grid ' .. one.raisedBy.square
+            description = description .. '<br>Max Level increased by [[Research#' ..
+                (one.raisedBy.anchor or 'The Grid') .. '|Research Grid ' .. one.raisedBy.square .. ']]'
         end
         rows[#rows + 1] = { key = one.name, cells = {
             -- Pictures are numbered by the talent's place on the screen.
