@@ -196,12 +196,16 @@ function p.all(frame)
             local effect = one.curve and tostring(one.effect or ''):gsub('{', function()
                 return PerLevel.text(one.curve)
             end, 1) or ''
+            -- Typed a level, the costs show under the bonus, so a narrow screen reads
+            -- the box, the bonus and its costs without scrolling the table sideways.
+            if one.costFormula then
+                effect = effect .. T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'full',
+                    note = 'Before the Gold Ball Stamp.' })
+            end
             drawn[#drawn + 1] = { key = tostring(row.Ordering), maxLevel = one.maxLevel, cells = {
                 bonus = '{{Icons|Gold Ball Shop ' .. tostring(row.Ordering) .. '|text=' .. tostring(row.Bonus or '') .. '}}',
                 effect = effect,
-                most = most,
-                cost = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'full',
-                    today = commas(row.CostToMax), note = 'Before the Gold Ball Stamp.' }) or commas(row.CostToMax),
+                most = most, cost = commas(row.CostToMax),
                 buying = buying[tonumber(row.Ordering)] and 'Purchasable' or '',
             } }
         end

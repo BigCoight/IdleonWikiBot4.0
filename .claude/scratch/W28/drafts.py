@@ -74,17 +74,19 @@ end
 ---            'pick'), choices (pick: the texts by index) }
 function p.atLevel(spec)
     local box = 'at' .. tostring(spec.name):gsub('[^%w_]', '_')
+    -- Each part an inline block, so a narrow screen wraps between parts, never inside one.
+    local part = '<span style="display:inline-block;margin:0 1em 0.25em 0">'
     local out = { '<div class="gt-at gtc-container" style="margin:0.5em 0">',
-        "<span class=\\"gt-level\\">'''" .. spec.label .. "''' <span class=\\"gtc-field\\" id=\\"gtc-field-" .. box ..
+        part .. "<span class=\\"gt-level\\">'''" .. spec.label .. "''' <span class=\\"gtc-field\\" id=\\"gtc-field-" .. box ..
         '" data-calculator-type="number" data-calculator-placeholder="N" data-calculator-min="' ..
         string.format('%d', spec.min or 1) .. '" data-calculator-size="6"' ..
         ' style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
-        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span>' }
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></span>' }
     for at, output in ipairs(spec.outputs) do
         local choices = output.choices and (' data-calculator-choices="' .. attribute(mw.text.jsonEncode(output.choices)) .. '"') or ''
-        out[#out + 1] = " &nbsp;'''" .. output.label .. ":''' <span class=\\"gtc-field\\" id=\\"gtc-field-" .. box .. '_' .. at ..
+        out[#out + 1] = part .. "'''" .. output.label .. ":''' <span class=\\"gtc-field\\" id=\\"gtc-field-" .. box .. '_' .. at ..
             '" data-calculator-type="plain" data-calculator-formula="atlevel(' .. box .. ', ' .. attribute(output.formula) ..
-            ')" data-calculator-format="' .. (output.format or 'game') .. '"' .. choices .. '></span>'
+            ')" data-calculator-format="' .. (output.format or 'game') .. '"' .. choices .. '></span></span>'
     end
     out[#out + 1] = '</div>[[Category:Pages using gadget GameCalculator]]'
     return table.concat(out)
@@ -134,12 +136,16 @@ AR_CELLS_NEW = """            local one = byOrder[tonumber(row.Ordering)] or {}
             local effect = one.curve and tostring(one.effect or ''):gsub('{', function()
                 return PerLevel.text(one.curve)
             end, 1) or ''
+            -- Typed a level, the costs show under the bonus, so a narrow screen reads
+            -- the box, the bonus and its costs without scrolling the table sideways.
+            if one.costFormula then
+                effect = effect .. T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'full',
+                    note = 'Before the Gold Ball Stamp.' })
+            end
             drawn[#drawn + 1] = { key = tostring(row.Ordering), maxLevel = one.maxLevel, cells = {
                 bonus = '{{Icons|Gold Ball Shop ' .. tostring(row.Ordering) .. '|text=' .. tostring(row.Bonus or '') .. '}}',
                 effect = effect,
-                most = most,
-                cost = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'full',
-                    today = commas(row.CostToMax), note = 'Before the Gold Ball Stamp.' }) or commas(row.CostToMax),
+                most = most, cost = commas(row.CostToMax),
                 buying = buying[tonumber(row.Ordering)] and 'Purchasable' or '',
             } }
 """
