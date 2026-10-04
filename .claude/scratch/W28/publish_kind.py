@@ -175,6 +175,39 @@ def diff_table(title: str, old: str, new: str, note: str) -> str:
     return "\n".join(out)
 
 
+def new_pages(kind: Any, wiki: Wiki) -> list[tuple[str, str, str]]:
+    """Pages the kind creates: (title, text, what). A new data page is built on
+    1.22; a new module or notes page is its draft under wiki/. Each title must be free."""
+    out = []
+    source = Source.for_version(Version("1.22", sections_root=SECTIONS))
+    for title, (subject, builder) in getattr(kind, "NEW_DATA", {}).items():
+        built = getattr(importlib.import_module(f"idleonwikibot.core.wiki.subjects.{subject}"), builder)(source, "1.22")
+        out.append((title, built.text, "new, built on 1.22"))
+    for title, path in getattr(kind, "NEW_PAGES", {}).items():
+        out.append((title, path.read_text(encoding="utf-8"), "new"))
+    for title, _text, _what in out:
+        if revision(wiki, title)[0] is not None:
+            raise SystemExit(f"{title} exists: a new page is created only on a free title")
+    return out
+
+
+def articles(kind: Any, wiki: Wiki) -> list[tuple[str, int, str, str]]:
+    """Articles the kind edits: (title, base revid, text, what), each the live text
+    with every replacement made once, on a revision last edited by the bot's account."""
+    out = []
+    for title, replacements in getattr(kind, "ARTICLES", {}).items():
+        base, user = revision(wiki, title)
+        if base is None or user != ACCOUNT:
+            raise SystemExit(f"{title} is at {base} by {user}: shown to the maintainer first")
+        text = wiki.read(title) or ""
+        for old, new in replacements:
+            if text.count(old) != 1:
+                raise SystemExit(f"{title} {base} does not hold this exactly once:\n{old}")
+            text = text.replace(old, new, 1)
+        out.append((title, base, text, f"{len(replacements)} hand-written tables replaced by their module's calls"))
+    return out
+
+
 def put(wiki: Wiki, title: str, text: str, base: int | None, summary: str) -> int:
     payload = {"action": "edit", "title": title, "text": text, "summary": summary, "bot": "1",
                "token": wiki._token or ""}
@@ -182,6 +215,8 @@ def put(wiki: Wiki, title: str, text: str, base: int | None, summary: str) -> in
         payload["baserevid"] = str(base)
     else:
         payload["createonly"] = "1"
+        if title.endswith(".json"):
+            payload["contentmodel"] = "json"
     got = wiki._call(payload, post=True)
     if got.get("edit", {}).get("result") != "Success":
         raise SystemExit(f"refused: {title}: {got}")
@@ -199,6 +234,12 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
     for title, base, text, what in modules(kind, wiki):
         live = newest(HERE / "live", title, "txt")[1].read_text(encoding="utf-8")
         parts.append(diff_table(title, live, text, f"On {base}: {what}"))
+    for title, base, text, what in articles(kind, wiki):
+        parts.append(diff_table(title, wiki.read(title) or "", text, f"On {base}: {what}"))
+    created = new_pages(kind, wiki)
+    if created:
+        parts.append("== New pages ==")
+        parts += [diff_table(title, "", text, what) for title, text, what in created]
     parts.append("== Data pages ==")
     parts += [f"* [[{title}]] ({base}): {line}" for title, base, _text, line in data_pages(kind, wiki)]
     parts.append("== Drafts ==\n" + "\n".join(f"* [[{ROOT}/{one}]]" for one in kind.PAGES))
@@ -219,11 +260,28 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
 def publish(kind: Any, wiki: Wiki, write: bool) -> None:
     data = data_pages(kind, wiki)
     mods = modules(kind, wiki)
+    created = new_pages(kind, wiki)
+    edited = articles(kind, wiki)
     for title, base, _text, line in data + mods:
+        print(f"{title} {base}: {line}")
+    for title, text, what in created:
+        print(f"{title}: {what}, {len(text.encode('utf-8'))} bytes")
+    for title, base, _text, line in edited:
         print(f"{title} {base}: {line}")
     if not write:
         return
     wiki.log_in(*upload.credentials(None, None))
+    # New pages first (data, module, notes), so an article never calls a missing one.
+    for title, text, _what in created:
+        put(wiki, title, text, None, "W28: calculators for costs -- " +
+            ("the data the module reads" if title.endswith(".json") else "new page drawn from the bot's data"))
+        saved = wiki.read(title) or ""
+        if not (same(json.loads(saved), json.loads(text)) if title.endswith(".json") else norm(saved) == norm(text)):
+            raise SystemExit(f"{title}: saved text differs from the draft")
+        if not title.endswith(".json"):
+            (WIKI / f"{stem(title)}.{'lua' if title.startswith('Module:') else 'wiki'}").write_text(
+                norm(saved) + "\n", encoding="utf-8", newline="\n")
+        print(title, revision(wiki, title)[0])
     for title, base, text, line in data + mods:
         if revision(wiki, title)[0] != base:
             raise SystemExit(f"{title} moved while publishing; stopped before it")
@@ -237,6 +295,12 @@ def publish(kind: Any, wiki: Wiki, write: bool) -> None:
             if norm(saved) != norm(text):
                 raise SystemExit(f"{title}: saved text differs from the draft")
             (WIKI / f"{stem(title)}.lua").write_text(norm(saved) + "\n", encoding="utf-8", newline="\n")
+        print(title, revision(wiki, title)[0])
+    # Articles last: every page they call is in place.
+    for title, base, text, line in edited:
+        put(wiki, title, text, base, f"W28: calculators for costs -- {line}")
+        if norm(wiki.read(title) or "") != norm(text):
+            raise SystemExit(f"{title}: saved text differs from the draft")
         print(title, revision(wiki, title)[0])
 
 

@@ -75,8 +75,116 @@ PAGES = {
     "Minigames": ("Module:Minigames", minigames.minigames_data),
 }
 
-MODULES = [
-    ("Module:Minigames", "New: the Hoops and Darts bonus tables, each row with a level box, its bonus and its costs."),
-]
+#: Module:Minigames is new: its draft is under NEW_PAGES, and its data is built whole.
+MODULES: list[tuple[str, str]] = []
+NEW_DATA = {"Module:Minigames/data.json": ("minigames", "minigames_data")}
 DataEntry = tuple[str, ...] | tuple[object, ...]
 DATA: dict[str, DataEntry] = {}
+
+# --- Gaming's Palette: a level box on each colour (GitHub issue #3) -------------
+
+from idleonwikibot.core.wiki.subjects import gaming  # noqa: E402
+
+GT_COSTS_DOC_OLD = """---   from     the least level, had without buying it: spent counts from it
+function p.costs(spec)"""
+GT_COSTS_DOC_NEW = """---   from     the least level, had without buying it: spent counts from it
+---   lines    in place of the three: a list of { label, what }, what one of
+---            'next', 'spent' and 'tomax' ({ { 'Lvl Up Chance', 'next' } })
+---   prefix   before each figure: '1 in ' for a chance written as tries
+function p.costs(spec)"""
+GT_COSTS_OLD = """            ' data-cost-format="' .. (spec.format or 'game') .. '"></span>' .. (spec.unit or '') .. '</span>'
+    end
+    local lines = { line('Next Level', 'next'), line('Spent', 'spent') }
+    if spec.max then lines[#lines + 1] = line('To Max', 'tomax') end
+"""
+GT_COSTS_NEW = """            ' data-cost-format="' .. (spec.format or 'game') .. '"></span>' .. (spec.unit or '') .. '</span>'
+    end
+    local lines = {}
+    if spec.lines then
+        for _, one in ipairs(spec.lines) do lines[#lines + 1] = line(one[1], one[2]) end
+    else
+        lines = { line('Next Level', 'next'), line('Spent', 'spent') }
+        if spec.max then lines[#lines + 1] = line('To Max', 'tomax') end
+    end
+"""
+GT_PREFIX_OLD = """        return "<span class=\\"gt-calc-line\\" style=\\"display:block\\">'''" .. label .. ":''' " ..
+            '<span class="gt-calc-cost" style="display:inline" data-cost-what="' .."""
+GT_PREFIX_NEW = """        return "<span class=\\"gt-calc-line\\" style=\\"display:block\\">'''" .. label .. ":''' " .. (spec.prefix or '') ..
+            '<span class="gt-calc-cost" style="display:inline" data-cost-what="' .."""
+
+GA_REQUIRE_OLD = """local T = require('Module:GameTable')
+"""
+GA_REQUIRE_NEW = """local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
+"""
+GA_PALETTE_OLD = """function p.palette(frame)
+    local cards, columns = {}, 0
+    for _, one in ipairs(data.palette) do
+        columns = math.max(columns, one.column + 1)
+        cards[#cards + 1] = { row = one.row, column = one.column, half = not one.shifted,
+            style = ' background-color: rgba(' .. table.concat({ one.rgb[1], one.rgb[2], one.rgb[3] }, ', ') ..
+                ', 0.5);',
+            body = "'''" .. one.name .. "'''<br>''" .. said(one.text) .. "''<br><small>" ..
+                "'''Unlock Chance:''' " .. T.chance(one.unlock) ..
+                "<br>'''Lvl Up Chance:''' " .. T.chance(one.levelUp) ..
+                "<br>'''Lvl Up Chance Scale:''' " .. T.amount(one.levelUpScale) .. 'x per level</small>' }
+    end"""
+GA_PALETTE_NEW = """-- A colour's text with each mark filled from its curve, in bold: { and # the
+-- bonus, } one plus it in hundredths. Module:PerLevel's spans, so a level box
+-- around them computes them.
+local function filled(one)
+    local fills = { ['{'] = PerLevel.text(one.curve), ['#'] = PerLevel.text(one.curve),
+        ['}'] = PerLevel.text(one.curve, 'multi') }
+    local out = one.effect:gsub('[{}#]', function(mark) return "'''" .. fills[mark] .. "'''" end)
+    out = out:gsub('₣', ' Bits'):gsub('%s*@%s*', '<br>'):gsub('%s+', ' ')
+    return mw.text.trim(out)
+end
+
+function p.palette(frame)
+    local cards, columns = {}, 0
+    for _, one in ipairs(data.palette) do
+        columns = math.max(columns, one.column + 1)
+        local chances = "'''Lvl Up Chance:''' " .. T.chance(one.levelUp) ..
+            "<br>'''Lvl Up Chance Scale:''' " .. T.amount(one.levelUpScale) .. 'x per level'
+        local body = "'''" .. one.name .. "'''<br>''" .. said(one.text) .. "''<br><small>" ..
+            "'''Unlock Chance:''' " .. T.chance(one.unlock) .. '<br>' .. chances .. '</small>'
+        -- Typed a level, the colour's bonus and its chance to level up there:
+        -- the bot's curve and formula, before Palette Luck.
+        if one.curve and one.levelUpFormula then
+            body = T.levelGroup({ name = 'palette' .. one.index, minLevel = 0,
+                body = "<br>'''" .. one.name .. "'''<br>''" .. filled(one) .. "''<br><small>" ..
+                    "'''Unlock Chance:''' " .. T.chance(one.unlock) .. '<br>' ..
+                    T.costs({ formula = one.levelUpFormula, prefix = '1 in ', today = chances,
+                        lines = { { 'Lvl Up Chance', 'next' } }, note = 'Before Palette Luck.' }) .. '</small>' })
+        end
+        cards[#cards + 1] = { row = one.row, column = one.column, half = not one.shifted,
+            style = ' background-color: rgba(' .. table.concat({ one.rgb[1], one.rgb[2], one.rgb[3] }, ', ') ..
+                ', 0.5);',
+            body = body }
+    end"""
+
+DRAFTS_BY_TITLE["Module:GameTable"] = [(GT_COSTS_DOC_OLD, GT_COSTS_DOC_NEW), (GT_PREFIX_OLD, GT_PREFIX_NEW),
+                                       (GT_COSTS_OLD, GT_COSTS_NEW)]
+DRAFTS_BY_TITLE["Module:Gaming"] = [(GA_REQUIRE_OLD, GA_REQUIRE_NEW), (GA_PALETTE_OLD, GA_PALETTE_NEW)]
+PAGES["Gaming"] = ("Module:Gaming", gaming.gaming_data)
+MODULES += [
+    ("Module:GameTable", "costs: `lines` (which lines, by label) and `prefix` (before each figure)."),
+    ("Module:Gaming", "A level box on each Palette colour: its bonus and its chance to level up at that level."),
+]
+DATA["Module:Gaming/data.json"] = ("gaming", "gaming_data", "palette", {"effect", "curve", "levelUpFormula"}, set())
+
+# A card's body is drawn twice, on the board and in the phone key: the key's
+# copy of a level group gets its own box name, so the two ids never clash.
+GT_CARDS_OLD = """        key[#key + 1] = '<div class="gt-cards-line" id="' .. anchor .. '" style="' .. style .. '">' ..
+            '<div class="gt-cards-line-number">[[#' .. spec.id .. '|' .. (card.label or tostring(number)) .. ']]</div>' ..
+            '<div>\\n' .. card.body .. '\\n</div></div>'"""
+GT_CARDS_NEW = """        -- The key's copy of a level group (p.levelGroup) gets its own box: a field
+        -- id is drawn once on a page.
+        local keyBody = card.body:gsub('data%-gt%-level="lvl', 'data-gt-level="keylvl')
+            :gsub('id="gtc%-field%-lvl', 'id="gtc-field-keylvl')
+        key[#key + 1] = '<div class="gt-cards-line" id="' .. anchor .. '" style="' .. style .. '">' ..
+            '<div class="gt-cards-line-number">[[#' .. spec.id .. '|' .. (card.label or tostring(number)) .. ']]</div>' ..
+            '<div>\\n' .. keyBody .. '\\n</div></div>'"""
+DRAFTS_BY_TITLE["Module:GameTable"].append((GT_CARDS_OLD, GT_CARDS_NEW))
+MODULES[-2] = ("Module:GameTable", "costs: `lines` (which lines, by label) and `prefix` (before each figure); "
+               "cards: the phone key's copy of a level box gets its own name.")
