@@ -17,7 +17,9 @@
 - **World bosses** (`BossRulesRepo`'s ``spawns``): the first day each number of
   spawns is reached, up to the cap.
 - **Showdowns** (`BossRulesRepo`, `EmperorBonusRepo`): the Emperor's health and
-  reward for each of the first two cycles of rewards.
+  reward for each of the first two cycles of rewards, and for any showdown ``L``
+  as formulas in the calculator gadget's language: ``healthFormula``, and
+  ``rewardFormula``, the position in ``rewards`` (one cycle) of its reward.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -183,10 +186,16 @@ def _showdowns(rules: BossRules, source: Source) -> dict[str, Any] | None:
     if fight is None or not at:
         return None
     cycle = max(at) + 1
+    base, ratio = float(fight.health.base or 0), float(fight.health.ratio or 1)
     return {
-        "base": float(fight.health.base or 0),
-        "ratio": float(fight.health.ratio or 1),
+        "base": base,
+        "ratio": ratio,
         "cycle": cycle,
+        "healthFormula": cost_formula.check(
+            f"{cost_formula.number(base)} * pow({cost_formula.number(ratio)}, L - 1)"
+        ),
+        "rewardFormula": cost_formula.check(f"(L - 1) % {cycle}"),
+        "rewards": [at.get(won) for won in range(cycle)],
         "rows": [
             {"showdown": won + 1, "health": fight.health.after(won), "reward": at.get(won % cycle)}
             for won in range(cycle * CYCLES)

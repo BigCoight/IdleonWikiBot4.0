@@ -1,0 +1,148 @@
+"""Cost formulas in the GameCalculator gadget's formula language.
+
+A data-page row that the wiki's calculators price publishes its cost rule as one
+expression over ``L``, the level being bought from:
+``"L + (8 + L) * pow(1.025, L)"`` for an Upgrade Vault upgrade. The gadget
+evaluates it at a reader's level (``atlevel``) and sums it over levels
+(``sumlevels``). This module writes such an expression and evaluates it the
+same way, so a total the bot publishes is that expression summed: a table and
+its calculator cannot disagree.
+
+The language is the gadget's, and only this much of it:
+
+- numbers written out in full -- the gadget reads no exponent, so ``1e7`` is
+  ``10000000`` -- and a negative one as ``(0 - x)``;
+- ``+ - * / %``, parentheses and ``L``;
+- ``pow``, ``floor``, ``ceil``, ``max``, ``min`` and ``jsround``, which is the
+  game's ``Math.round``: halves go up. The gadget's ``round`` takes halves away
+  from zero, which differs below zero, so a formula from the game's code uses
+  ``jsround``.
+
+Anything else is refused when the formula is read, not when it is evaluated:
+a formula that fails here would fail on every page that prices from it.
+"""
+
+from __future__ import annotations
+
+import ast
+import math
+from collections.abc import Callable
+
+#: The gadget's functions a cost formula may call, as Python evaluates them.
+_FUNCTIONS: dict[str, Callable[..., float]] = {
+    "pow": lambda a, b: _power(a, b),
+    "floor": math.floor,
+    "ceil": math.ceil,
+    "max": max,
+    "min": min,
+    "jsround": lambda x: math.floor(x + 0.5),
+}
+
+#: Sums longer than this are refused, as the gadget refuses them (NaN).
+MOST_LEVELS = 1_000_000
+
+
+def _power(base: float, exponent: float) -> float:
+    """``Math.pow``: an overflow is infinity, as JavaScript gives, not an error."""
+    try:
+        return math.pow(base, exponent)
+    except OverflowError:
+        return math.inf
+
+
+def number(value: float) -> str:
+    """``value`` as the gadget reads a number: in full, a negative in brackets.
+
+    ``1e7`` is written ``10000000`` and ``2.5e-05`` ``0.000025``; a whole float
+    loses its ``.0``.
+    """
+    if not math.isfinite(value):
+        raise ValueError(f"a cost formula holds no {value}")
+    text = repr(float(value))
+    if "e" in text or "E" in text:
+        text = format(float(value), "f") if abs(value) >= 1 else format(float(value), ".20f")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return f"(0 - {text[1:]})" if text.startswith("-") else text
+
+
+def _checked(formula: str) -> ast.expr:
+    """The parsed formula, or ``ValueError`` naming what the gadget would not read."""
+    tree = ast.parse(formula, mode="eval").body
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            if not isinstance(node.func, ast.Name) or node.func.id not in _FUNCTIONS or node.keywords:
+                raise ValueError(f"{formula!r}: the gadget has no function {ast.unparse(node.func)}")
+        elif isinstance(node, ast.Name):
+            if node.id != "L" and node.id not in _FUNCTIONS:
+                raise ValueError(f"{formula!r}: {node.id} is not L")
+        elif isinstance(node, ast.Constant):
+            if not isinstance(node.value, (int, float)) or isinstance(node.value, bool):
+                raise ValueError(f"{formula!r}: {node.value!r} is not a number")
+            if "e" in ast.get_source_segment(formula, node).lower():  # type: ignore[union-attr]
+                raise ValueError(f"{formula!r}: the gadget reads no exponent")
+        elif isinstance(node, ast.BinOp):
+            if not isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Mod)):
+                raise ValueError(f"{formula!r}: the gadget has no {type(node.op).__name__}")
+        elif isinstance(node, ast.UnaryOp):
+            if not isinstance(node.op, ast.USub):
+                raise ValueError(f"{formula!r}: the gadget has no {type(node.op).__name__}")
+        elif not isinstance(node, (ast.Load, ast.operator, ast.unaryop)):
+            raise ValueError(f"{formula!r}: the gadget does not read {type(node).__name__}")
+    return tree
+
+
+def _value(node: ast.expr, level: float) -> float:
+    if isinstance(node, ast.Constant):
+        assert isinstance(node.value, int | float)
+        return float(node.value)
+    if isinstance(node, ast.Name):
+        return level
+    if isinstance(node, ast.UnaryOp):
+        return -_value(node.operand, level)
+    if isinstance(node, ast.Call):
+        assert isinstance(node.func, ast.Name)
+        return float(_FUNCTIONS[node.func.id](*(_value(arg, level) for arg in node.args)))
+    assert isinstance(node, ast.BinOp)
+    left, right = _value(node.left, level), _value(node.right, level)
+    if isinstance(node.op, ast.Add):
+        return left + right
+    if isinstance(node.op, ast.Sub):
+        return left - right
+    if isinstance(node.op, ast.Mult):
+        return left * right
+    if isinstance(node.op, ast.Div):
+        return left / right if right else math.copysign(math.inf, left) if left else math.nan
+    return math.fmod(left, right) if right else math.nan
+
+
+def check(formula: str) -> str:
+    """``formula`` unchanged, once the gadget is known to read every part of it.
+
+    Raises:
+        ValueError: a function, name, number form or operator the gadget lacks.
+    """
+    _checked(formula)
+    return formula
+
+
+def at(formula: str, level: float) -> float:
+    """The formula with ``L`` at ``level``: the gadget's ``atlevel``."""
+    return _value(_checked(formula), level)
+
+
+def total(formula: str, start: int, stop: int) -> float:
+    """The formula summed with ``L`` from ``start`` to ``stop - 1``: the gadget's ``sumlevels``.
+
+    Summed level by level in order, as the gadget sums, so the two agree to the last bit.
+
+    Raises:
+        ValueError: more than :data:`MOST_LEVELS` levels, which the gadget refuses.
+    """
+    if stop - start > MOST_LEVELS:
+        raise ValueError(f"{stop - start} levels is more than the gadget sums")
+    tree = _checked(formula)
+    summed = 0.0
+    for level in range(start, stop):
+        summed += _value(tree, level)
+    return summed

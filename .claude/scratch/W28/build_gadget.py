@@ -1,0 +1,229 @@
+"""Build idleon.wiki's GameCalculator gadget with W28's additions on W25's build.
+
+W25's `build_gadget.py` builds the gadget from mediawiki.org's revision 8138392
+with the wiki's additions; this script runs that build and applies W28's
+additions to its output, each an exact replacement that must match once. The
+output is `.claude/context/state/mediawiki/Gadget-GameCalculator.js`, which the
+maintainer installs as `MediaWiki:Gadget-GameCalculator.js`; the bot never
+writes it.
+
+    python .claude/scratch/W28/build_gadget.py            # writes the gadget
+    python .claude/scratch/W28/build_gadget.py --patches  # prints the replacements as JSON
+
+The additions (decisions 1, 2, 4, 5 and 7 in `context/decisions/calculators_w28.md`):
+
+- `atlevel(level, expr)`: `expr` with `L` standing for `level`.
+  `sumlevels(from, to, expr)`: `expr` summed with `L` from `from` to `to - 1`,
+  whole levels; more than 1,000,000 levels gives NaN. `L` is bound only inside
+  these two, and is not a dependency.
+- A cost line (`<span class="gt-cost" data-cost-what data-cost-formula
+  data-cost-max data-cost-format>` from `Module:GameTable`'s `costs`) in a row
+  naming its level box becomes a formula field on that box: `next` is the cost at
+  the level, `spent` the sum from 0 to it, `tomax` the sum from it to the max.
+  Its block (`.gt-cost-block`) shows the row's own text until a level is typed,
+  and the cost lines after.
+- `data-calculator-format="pick"` writes the entry of `data-calculator-choices`
+  (a JSON list) at the value's index, as text: a per-level table's text column
+  (the Emperor's reward by showdown).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+W25 = HERE.parent / "W25" / "build_gadget.py"
+OUT = HERE.parents[2] / ".claude" / "context" / "state" / "mediawiki" / "Gadget-GameCalculator.js"
+
+HEADER_OLD = """ *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
+ *    (data-gt-level) becomes a formula field reading that box, and the box keeps to
+ *    whole levels within its min and max.
+ */"""
+HEADER_NEW = """ *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
+ *    (data-gt-level) becomes a formula field reading that box, and the box keeps to
+ *    whole levels within its min and max;
+ *  - atlevel(level, expr) and sumlevels(from, to, expr): expr with L bound to a level,
+ *    and summed over whole levels from `from` to `to` - 1 (the bot's cost formulas);
+ *  - a cost line (span.gt-cost from Module:GameTable's costs) in a row naming its level
+ *    box becomes the next level's cost, the cost spent to reach the level, or the cost
+ *    from it to the max; its block shows the row's own text until a level is typed;
+ *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
+ *    value's index.
+ * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
+ */"""
+
+FUNCS_OLD = "'timer', 'timeriterations', 'timertime'\n\t];\n"
+FUNCS_NEW = "'timer', 'timeriterations', 'timertime', 'atlevel', 'sumlevels'\n\t];\n"
+
+IDENT_OLD = "\t\t\telm = elmList[ast.value];\n"
+IDENT_NEW = """\t\t\t// idleon.wiki: L is the level atlevel() and sumlevels() bind.
+\t\t\tif ( ast.value === 'L' && this.boundLevel !== undefined ) {
+\t\t\t\treturn this.boundLevel;
+\t\t\t}
+\t\t\telm = elmList[ast.value];
+"""
+
+LEVELS_AT = "\t\t\t// Special case, index() does not directly eval first arg\n"
+LEVELS = """\t\t\t// idleon.wiki: atlevel(level, expr) and sumlevels(from, to, expr) evaluate expr
+\t\t\t// with L bound to each whole level; a sum over more than 1,000,000 levels is NaN.
+\t\t\tif ( ast.op === 'atlevel' || ast.op === 'sumlevels' ) {
+\t\t\t\tvar body = ast.args[ast.args.length - 1];
+\t\t\t\tvar outer = this.boundLevel, total = 0, at, from, to;
+\t\t\t\tif ( ast.op === 'atlevel' ) {
+\t\t\t\t\tif ( ast.args.length !== 2 ) {
+\t\t\t\t\t\treturn NaN;
+\t\t\t\t\t}
+\t\t\t\t\tthis.boundLevel = this.evaluate( ast.args[0] );
+\t\t\t\t\ttotal = isNaN( this.boundLevel ) ? NaN : this.evaluate( body );
+\t\t\t\t\tthis.boundLevel = outer;
+\t\t\t\t\treturn total;
+\t\t\t\t}
+\t\t\t\tif ( ast.args.length !== 3 ) {
+\t\t\t\t\treturn NaN;
+\t\t\t\t}
+\t\t\t\tfrom = Math.ceil( this.evaluate( ast.args[0] ) );
+\t\t\t\tto = Math.ceil( this.evaluate( ast.args[1] ) );
+\t\t\t\tif ( isNaN( from ) || isNaN( to ) || to - from > 1000000 ) {
+\t\t\t\t\treturn NaN;
+\t\t\t\t}
+\t\t\t\tfor ( at = from; at < to; at++ ) {
+\t\t\t\t\tthis.boundLevel = at;
+\t\t\t\t\ttotal += this.evaluate( body );
+\t\t\t\t}
+\t\t\t\tthis.boundLevel = outer;
+\t\t\t\treturn total;
+\t\t\t}
+"""
+
+DEPS_AT = "\t\t\tif ( tree.op === 'index' && tree.args.length > 0 ) {\n"
+DEPS = """\t\t\t// idleon.wiki: the L that atlevel() and sumlevels() bind is not a field.
+\t\t\tif ( tree.op === 'atlevel' || tree.op === 'sumlevels' ) {
+\t\t\t\ttree.args.forEach( function ( arg, at ) {
+\t\t\t\t\tgetIdentifiers( arg ).forEach( function ( x ) {
+\t\t\t\t\t\tif ( x !== 'L' || at < tree.args.length - 1 ) {
+\t\t\t\t\t\t\tres.add( x );
+\t\t\t\t\t\t}
+\t\t\t\t\t} );
+\t\t\t\t} );
+\t\t\t\treturn res;
+\t\t\t}
+"""
+
+PICK_OLD = "\tvar gameFormat = function ( elm, res ) {\n"
+PICK_NEW = """\tvar gameFormat = function ( elm, res ) {
+\t\t// idleon.wiki: "pick" writes the entry of data-calculator-choices at the value.
+\t\tif ( elm.dataset.calculatorFormat === 'pick' ) {
+\t\t\tvar choices = [];
+\t\t\ttry {
+\t\t\t\tchoices = JSON.parse( elm.dataset.calculatorChoices || '[]' );
+\t\t\t} catch ( e ) {}
+\t\t\tvar choice = choices[Math.floor( res )];
+\t\t\telm.textContent = typeof choice === 'string' ? choice : '';
+\t\t\treturn;
+\t\t}
+"""
+
+COSTS_OLD = """\t\t\tthis.classList.add( 'gtc-field' );
+\t\t} );
+\t};
+"""
+COSTS_NEW = """\t\t\tthis.classList.add( 'gtc-field' );
+\t\t} );
+\t\t// idleon.wiki: each cost line becomes a field on its row's level box: the next
+\t\t// level's cost, the cost spent from 0, or the cost from the level to the max.
+\t\t$content.find( '[data-gt-level] .gt-cost' ).each( function () {
+\t\t\tvar level = this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-level' );
+\t\t\tvar cost = this.dataset.costFormula, max = parseFloat( this.dataset.costMax ), formula;
+\t\t\tif ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || !cost || this.classList.contains( 'gtc-field' ) ) {
+\t\t\t\treturn;
+\t\t\t}
+\t\t\tswitch ( this.dataset.costWhat ) {
+\t\t\t\tcase 'next':
+\t\t\t\t\tformula = 'atlevel(' + level + ', ' + cost + ')';
+\t\t\t\t\tbreak;
+\t\t\t\tcase 'spent':
+\t\t\t\t\tformula = 'sumlevels(0, ' + level + ', ' + cost + ')';
+\t\t\t\t\tbreak;
+\t\t\t\tcase 'tomax':
+\t\t\t\t\tif ( isNaN( max ) ) {
+\t\t\t\t\t\treturn;
+\t\t\t\t\t}
+\t\t\t\t\tformula = 'sumlevels(' + level + ', ' + literal( max ) + ', ' + cost + ')';
+\t\t\t\t\tbreak;
+\t\t\t\tdefault:
+\t\t\t\t\treturn;
+\t\t\t}
+\t\t\tthis.dataset.calculatorType = 'plain';
+\t\t\tthis.dataset.calculatorFormula = formula;
+\t\t\tthis.dataset.calculatorFormat = this.dataset.costFormat || 'game';
+\t\t\tthis.classList.add( 'gtc-field' );
+\t\t} );
+\t};
+"""
+
+SHOW_AT = "\t\t\t// idleon.wiki: data-calculator-suffix follows a value, and only a value.\n"
+SHOW = """\t\t\t// idleon.wiki: a cost block shows its row's own text until a level is typed.
+\t\t\tif ( elm.classList.contains( 'gt-cost' ) && elm.closest( '.gt-cost-block' ) ) {
+\t\t\t\tvar block = elm.closest( '.gt-cost-block' ), typed = typeof res === 'number' && !isNaN( res );
+\t\t\t\tArray.prototype.forEach.call( block.querySelectorAll( '.gt-cost-today' ), function ( part ) {
+\t\t\t\t\tpart.style.display = typed ? 'none' : '';
+\t\t\t\t} );
+\t\t\t\tArray.prototype.forEach.call( block.querySelectorAll( '.gt-costs' ), function ( part ) {
+\t\t\t\t\tpart.style.display = typed ? '' : 'none';
+\t\t\t\t} );
+\t\t\t}
+"""
+
+
+def patches() -> list[tuple[str, str]]:
+    """Each W28 addition as (text in W25's build, its replacement)."""
+    return [
+        (HEADER_OLD, HEADER_NEW),
+        (FUNCS_OLD, FUNCS_NEW),
+        (IDENT_OLD, IDENT_NEW),
+        (LEVELS_AT, LEVELS + LEVELS_AT),
+        (DEPS_AT, DEPS + DEPS_AT),
+        (PICK_OLD, PICK_NEW),
+        (COSTS_OLD, COSTS_NEW),
+        (SHOW_AT, SHOW + SHOW_AT),
+    ]
+
+
+def w25():
+    """W25's build script as a module."""
+    spec = importlib.util.spec_from_file_location("w25_build_gadget", W25)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def build(base: str) -> str:
+    """W25's gadget from `base`, then every W28 addition, each matched exactly once."""
+    out = w25().build(base)
+    for old, new in patches():
+        if out.count(old) != 1:
+            raise SystemExit(f"W25's build does not hold this exactly once:\n{old}")
+        out = out.replace(old, new, 1)
+    return out
+
+
+def main() -> None:
+    earlier = w25()
+    raw = earlier.BASE.read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(raw).hexdigest()[:16] != earlier.BASE_SHA256:
+        raise SystemExit(f"{earlier.BASE.name} is not revision 8138392")
+    if "--patches" in sys.argv:
+        print(json.dumps(patches()))
+        return
+    out = build(raw.decode("utf-8"))
+    OUT.write_bytes(out.encode("utf-8"))
+    print(OUT, len(out), hashlib.sha256(out.encode("utf-8")).hexdigest()[:8])
+
+
+if __name__ == "__main__":
+    main()

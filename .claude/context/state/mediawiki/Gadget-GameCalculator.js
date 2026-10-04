@@ -29,7 +29,15 @@
  *    thousands separators; the wiki's hover (SimpleTooltip) holds the formula and full figure;
  *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
  *    (data-gt-level) becomes a formula field reading that box, and the box keeps to
- *    whole levels within its min and max.
+ *    whole levels within its min and max;
+ *  - atlevel(level, expr) and sumlevels(from, to, expr): expr with L bound to a level,
+ *    and summed over whole levels from `from` to `to` - 1 (the bot's cost formulas);
+ *  - a cost line (span.gt-cost from Module:GameTable's costs) in a row naming its level
+ *    box becomes the next level's cost, the cost spent to reach the level, or the cost
+ *    from it to the max; its block shows the row's own text until a level is typed;
+ *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
+ *    value's index.
+ * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
  */
 (function () {
 
@@ -37,7 +45,7 @@
 		'log', 'log10', 'log2', 'log1p', 'max', 'min', 'pow', 'random', 'sign', 'sin', 'sinh', 'sqrt', 'tan', 'tanh', 'trunc', 'clz32' ];
 	var otherFuncs = [
 		'ifzero', 'coalesce', 'iffinite', 'ifnan', 'ifpositive', 'ifequal', 'round', 'jsround', 'not', 'and', 'or', 'bool', 'ifless', 'iflessorequal', 'ifgreater', 'ifgreaterorequal', 'ifbetween', 'xor',
-		'index', 'switch', 'radiogroup', 'bitand', 'bitor', 'bitxor', 'bitnot', 'bitleftshift', 'bitlogicrightshift', 'bitarithrightshift', 'if', 'getclick', 'timer', 'timeriterations', 'timertime'
+		'index', 'switch', 'radiogroup', 'bitand', 'bitor', 'bitxor', 'bitnot', 'bitleftshift', 'bitlogicrightshift', 'bitarithrightshift', 'if', 'getclick', 'timer', 'timeriterations', 'timertime', 'atlevel', 'sumlevels'
 	];
 	var allFuncs = mathFuncs.concat(otherFuncs);
 	// idleon.wiki: the game's formula kinds, (level, x1, x2), as MediaWiki:Common.js's
@@ -431,6 +439,10 @@
 			return ast.value;
 		}
 		if ( ast instanceof Ident ) {
+			// idleon.wiki: L is the level atlevel() and sumlevels() bind.
+			if ( ast.value === 'L' && this.boundLevel !== undefined ) {
+				return this.boundLevel;
+			}
 			elm = elmList[ast.value];
 			// idleon.wiki: a name this scope does not define is read from the page fields.
 			if ( elm === undefined && pageScope && pageScope !== this && pageScope.elmList[ast.value] !== undefined ) {
@@ -443,6 +455,35 @@
 			return getValueOfElm( elm, this.mappingInput[elm.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' )] );
 		}
 		if ( ast instanceof Operator ) {
+			// idleon.wiki: atlevel(level, expr) and sumlevels(from, to, expr) evaluate expr
+			// with L bound to each whole level; a sum over more than 1,000,000 levels is NaN.
+			if ( ast.op === 'atlevel' || ast.op === 'sumlevels' ) {
+				var body = ast.args[ast.args.length - 1];
+				var outer = this.boundLevel, total = 0, at, from, to;
+				if ( ast.op === 'atlevel' ) {
+					if ( ast.args.length !== 2 ) {
+						return NaN;
+					}
+					this.boundLevel = this.evaluate( ast.args[0] );
+					total = isNaN( this.boundLevel ) ? NaN : this.evaluate( body );
+					this.boundLevel = outer;
+					return total;
+				}
+				if ( ast.args.length !== 3 ) {
+					return NaN;
+				}
+				from = Math.ceil( this.evaluate( ast.args[0] ) );
+				to = Math.ceil( this.evaluate( ast.args[1] ) );
+				if ( isNaN( from ) || isNaN( to ) || to - from > 1000000 ) {
+					return NaN;
+				}
+				for ( at = from; at < to; at++ ) {
+					this.boundLevel = at;
+					total += this.evaluate( body );
+				}
+				this.boundLevel = outer;
+				return total;
+			}
 			// Special case, index() does not directly eval first arg
 			// index() is like an array index operator (sort of)
 			// It evaluates its second argument and concats that to the first identifier
@@ -808,6 +849,17 @@
 		if ( tree instanceof Operator ) {
 			var res = new Set([]);
 			var i = 0;
+			// idleon.wiki: the L that atlevel() and sumlevels() bind is not a field.
+			if ( tree.op === 'atlevel' || tree.op === 'sumlevels' ) {
+				tree.args.forEach( function ( arg, at ) {
+					getIdentifiers( arg ).forEach( function ( x ) {
+						if ( x !== 'L' || at < tree.args.length - 1 ) {
+							res.add( x );
+						}
+					} );
+				} );
+				return res;
+			}
 			if ( tree.op === 'index' && tree.args.length > 0 ) {
 				// Special case - index allows indirect references decided at runtime
 				// A future version might handle this more dynamically.
@@ -1033,6 +1085,16 @@
 		elm.title = fullNumber( Math.floor( res ) );
 	};
 	var gameFormat = function ( elm, res ) {
+		// idleon.wiki: "pick" writes the entry of data-calculator-choices at the value.
+		if ( elm.dataset.calculatorFormat === 'pick' ) {
+			var choices = [];
+			try {
+				choices = JSON.parse( elm.dataset.calculatorChoices || '[]' );
+			} catch ( e ) {}
+			var choice = choices[Math.floor( res )];
+			elm.textContent = typeof choice === 'string' ? choice : '';
+			return;
+		}
 		if ( elm.dataset.calculatorFormat === 'coins' ) {
 			coins( elm, res );
 			return;
@@ -1161,6 +1223,35 @@
 			if ( !this.dataset.calculatorFormat ) {
 				this.dataset.calculatorFormat = 'game';
 			}
+			this.classList.add( 'gtc-field' );
+		} );
+		// idleon.wiki: each cost line becomes a field on its row's level box: the next
+		// level's cost, the cost spent from 0, or the cost from the level to the max.
+		$content.find( '[data-gt-level] .gt-cost' ).each( function () {
+			var level = this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-level' );
+			var cost = this.dataset.costFormula, max = parseFloat( this.dataset.costMax ), formula;
+			if ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || !cost || this.classList.contains( 'gtc-field' ) ) {
+				return;
+			}
+			switch ( this.dataset.costWhat ) {
+				case 'next':
+					formula = 'atlevel(' + level + ', ' + cost + ')';
+					break;
+				case 'spent':
+					formula = 'sumlevels(0, ' + level + ', ' + cost + ')';
+					break;
+				case 'tomax':
+					if ( isNaN( max ) ) {
+						return;
+					}
+					formula = 'sumlevels(' + level + ', ' + literal( max ) + ', ' + cost + ')';
+					break;
+				default:
+					return;
+			}
+			this.dataset.calculatorType = 'plain';
+			this.dataset.calculatorFormula = formula;
+			this.dataset.calculatorFormat = this.dataset.costFormat || 'game';
 			this.classList.add( 'gtc-field' );
 		} );
 	};
@@ -2205,6 +2296,16 @@
 				}
 			} else {
 				elm.textContent = format( res, elm.dataset, mappingOut );
+			}
+			// idleon.wiki: a cost block shows its row's own text until a level is typed.
+			if ( elm.classList.contains( 'gt-cost' ) && elm.closest( '.gt-cost-block' ) ) {
+				var block = elm.closest( '.gt-cost-block' ), typed = typeof res === 'number' && !isNaN( res );
+				Array.prototype.forEach.call( block.querySelectorAll( '.gt-cost-today' ), function ( part ) {
+					part.style.display = typed ? 'none' : '';
+				} );
+				Array.prototype.forEach.call( block.querySelectorAll( '.gt-costs' ), function ( part ) {
+					part.style.display = typed ? '' : 'none';
+				} );
 			}
 			// idleon.wiki: data-calculator-suffix follows a value, and only a value.
 			if ( elm.dataset.calculatorSuffix && typeof res === 'number' && !isNaN( res ) ) {

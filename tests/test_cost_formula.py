@@ -1,0 +1,94 @@
+"""Cost formulas in the calculator gadget's language, and the subjects that publish them.
+
+A formula a data page publishes is what the wiki's calculators evaluate at a
+reader's level; these tests hold each one to the game's own rule, run from the
+game's code, at three levels.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.core.wiki import cost_formula
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import arcade, boss
+from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
+    FACT,
+    RULE,
+    STAMP,
+    ArcadeBonusCostRepo,
+)
+from idleonwikibot.repos.code_rules import game_rules
+from idleonwikibot.repos.version import Version
+
+
+@pytest.fixture(scope="module")
+def v122(extracted: Callable[..., Version]) -> Version:
+    return extracted("1.22")
+
+
+def test_a_number_is_written_in_full_for_the_gadget() -> None:
+    # The gadget's tokenizer reads no exponent: `1e7` would be read as 1, then a
+    # stray name, and the whole formula would fail on the page.
+    assert cost_formula.number(1.35e14) == "135000000000000"
+    assert cost_formula.number(2.5e-05) == "0.000025"
+    assert cost_formula.number(1.025) == "1.025"
+    assert cost_formula.number(8.0) == "8"
+    assert cost_formula.number(-3.0) == "(0 - 3)"
+
+
+@pytest.mark.parametrize("formula", ["L ** 2", "x + 1", "1e7 * L", "round(L)", "L if L else 1", "-L < 2"])
+def test_what_the_gadget_cannot_read_is_refused(formula: str) -> None:
+    # `round` is refused on purpose: the gadget's takes halves away from zero,
+    # the game's `Math.round` takes them up; `jsround` is the game's.
+    with pytest.raises(ValueError):
+        cost_formula.check(formula)
+
+
+def test_at_and_total_are_the_gadgets_atlevel_and_sumlevels() -> None:
+    formula = "L + (8 + L) * pow(1.025, L)"
+    assert cost_formula.at(formula, 0) == 8
+    # Level by level, as the gadget's loop adds: Python's own `sum` compensates
+    # for rounding and so parts from the page in the last bits.
+    summed = 0.0
+    for level in range(3):
+        summed += cost_formula.at(formula, level)
+    assert cost_formula.total(formula, 0, 3) == summed
+    assert cost_formula.total(formula, 5, 5) == 0
+    assert cost_formula.at("jsround(L)", 2.5) == 3
+    assert cost_formula.at("jsround(L)", -2.5) == -2
+    assert cost_formula.at("pow(10, L)", 400) == math.inf
+
+
+def test_a_sum_the_gadget_refuses_is_refused() -> None:
+    with pytest.raises(ValueError):
+        cost_formula.total("L", 0, cost_formula.MOST_LEVELS + 1)
+
+
+def test_every_arcade_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # The formula is written from constants read off `ArcadeCost`; the rule
+    # itself runs here, so a constant read wrongly, or a row priced by the wrong
+    # branch, fails at the level where they part.
+    rules = game_rules(ArcadeBonusCostRepo.load(v122), FACT)
+    assert rules is not None
+    rows = arcade.arcade_shop_rows(Source.for_version(v122))
+    assert len(rows) == 73
+    for index, row in enumerate(rows):
+        for level in (0, 50, 99):
+            game = rules[RULE].run(index, bindings={"ArcadeUpg": {index: level}, STAMP: 0})
+            assert cost_formula.at(row["costFormula"], level) == game, (row["bonus"], level)
+        assert cost_formula.total(row["costFormula"], 0, 100) == row["costToMax"]
+
+
+def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:
+    payload = json.loads(boss.boss_data(Source.for_version(v122), "1.22").text)
+    showdowns = payload["showdowns"]
+    rows = showdowns["rows"]
+    for row in (rows[0], rows[47], rows[95]):
+        at = row["showdown"]
+        assert cost_formula.at(showdowns["healthFormula"], at) == pytest.approx(row["health"], rel=1e-12)
+        assert showdowns["rewards"][int(cost_formula.at(showdowns["rewardFormula"], at))] == row["reward"]
