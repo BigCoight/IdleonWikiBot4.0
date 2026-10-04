@@ -28,8 +28,9 @@
 -- drawn with no game text around it adds its own x.
 --
 -- `p.text` wraps the notation in a span carrying the curve as data- attributes
--- (class gt-per), which the Calculator gadget turns into the fill's value in a
--- row with a level box (data-gt-level); anywhere else the span is plain text.
+-- (class gt-per), which the GameCalculator gadget turns into the fill's value,
+-- read from its row's level box or from a box of its own outside a table, and
+-- adds the gadget's category, which is what loads it on the page.
 -- `p.plain` is the bare notation, for a place a span cannot go: an HTML
 -- attribute, a link label, a template argument that is itself markup.
 --
@@ -113,6 +114,8 @@ function p.text(curve, form)
     end
     if form and form ~= 'value' then attrs[#attrs + 1] = 'data-form="' .. form .. '"' end
     return '<span class="gt-per" ' .. table.concat(attrs, ' ') .. '>' .. notation .. '</span>'
+        -- The GameCalculator gadget loads only on pages in its category.
+        .. '[[Category:Pages using gadget GameCalculator]]'
 end
 
 function p.perLevel(per, base)
