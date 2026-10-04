@@ -12,10 +12,13 @@ The Bravery monument's foes and lines are `BraveryEnemyRepo` and
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
+from idleonwikibot.core.wiki.subjects.shared import curve
+from idleonwikibot.repos.world5.hole.amp_debuff_repo import AmpDebuffRepo
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
 from idleonwikibot.repos.world5.hole.bravery_overflow_name_repo import (
@@ -77,6 +80,19 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
 
 def _wave(found: Any) -> dict[str, int]:
     return {} if found is None else {"wave": int(found.wave)}
+
+
+#: A formula linear in the level: ``5 * L``, ``1 + L``, ``L / 10``, ``2 + 3 * L``.
+LINEAR = re.compile(r"^(?:(?P<base>[\d.]+) \+ )?(?:(?P<per>[\d.]+) \* )?L(?: / (?P<under>[\d.]+))?$")
+
+
+def _filled(formula: str) -> dict[str, Any]:
+    """An amplifier's fill: its ``curve`` where the formula is linear in the level, else the ``formula``."""
+    found = LINEAR.match(formula)
+    if found is None:
+        return {"formula": formula}
+    per = float(found.group("per") or 1) / float(found.group("under") or 1)
+    return {"curve": curve("add", per=per, base=float(found.group("base") or 0))}
 
 
 def bravery_lines(source: Source) -> dict[str, Any]:
@@ -152,14 +168,22 @@ def justice_case_rows(source: Source) -> list[dict[str, Any]]:
 
 
 def amplifier_rows(source: Source) -> list[dict[str, Any]]:
-    """The Dawg Den's amplifiers: name, effect, score multi per level, most levels."""
-    return [
-        {
+    """The Dawg Den's amplifiers: name, effect, score multi per level, most levels.
+
+    ``formula`` is what fills the effect's ``{``, on ``L`` the amplifier's level
+    (`AmpDebuffRepo`), where the game's rule was read; a formula that is linear
+    in the level is published as its ``curve`` instead (`_linear`).
+    """
+    formulas = source.repo(AmpDebuffRepo)
+    rows = []
+    for one in source.repo(DenAmplifierRepo).as_list:
+        found = formulas.get(str(one.index))
+        rows.append({
             "amplifier": one.index,
             "name": said(game(one.name)),
             "effect": said(game(one.description)),
             "scorePerLevel": AMP_SCORE[one.index] / 100,
             "maxLevel": AMP_MAX[one.index],
-        }
-        for one in source.repo(DenAmplifierRepo).as_list
-    ]
+            **(_filled(found.formula) if found is not None else {}),
+        })
+    return rows

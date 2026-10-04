@@ -16,6 +16,7 @@ from tree_sitter import Tree
 from idleonwikibot.core.extract.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
 from idleonwikibot.core.extract.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.core.extract.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
+from idleonwikibot.core.extract.amp_debuffs import AMP_DEBUFFS
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.core.extract.anvil_recipe_unlocks import ANVIL_RECIPE_UNLOCKS
 from idleonwikibot.core.extract.arcade_ball import ARCADE_BALL
@@ -199,6 +200,7 @@ FACTS: tuple[Fact, ...] = (
     LAMP_WISH_COSTS,
     BRAVERY_OVERFLOW_NAME,
     MONUMENT_REWARD_WAVES,
+    AMP_DEBUFFS,
     BASIC_COG_ROLL,
     SCENE_MONSTERS,
     SCENE_PICTURES,

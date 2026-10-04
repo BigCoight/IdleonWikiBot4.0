@@ -550,11 +550,23 @@ function p.studies(frame)
         { 'Cavern', 'Bonus' }, rows)
 end
 
+-- A formula on L (the bot's plain arithmetic with pow) as a written fill:
+-- (5000 + 800 * L) * pow(1.25, L) is {(5000 + 800 × level) × 1.25^level}.
+local function formulaFill(formula)
+    local text = tostring(formula):gsub('pow%(([^,()]+),%s*([^()]+)%)', '%1^%2')
+    text = text:gsub('%*', '×'):gsub('/', '÷'):gsub('%f[%w]L%f[%W]', 'level')
+    return '{' .. text .. '}'
+end
+
+-- The amplifiers: what each does to the hounds, its { the game's formula of
+-- the amplifier's level (a per-level fill where the formula is linear).
 function p.amplifiers(frame)
     local rows = {}
     for _, one in ipairs(data.amplifiers) do
+        local fill = (one.curve and PerLevel.text(one.curve)) or (one.formula and formulaFill(one.formula))
+        local effect = fill and said(one.effect, nil, false, { ['{'] = fill }) or said(one.effect)
         rows[#rows + 1] = {
-            picture('Den Amplifier ' .. one.amplifier), titled(one.name), said(one.effect),
+            picture('Den Amplifier ' .. one.amplifier), titled(one.name), effect,
             '+' .. string.format('%.2f', one.scorePerLevel) .. 'x', tostring(one.maxLevel),
         }
     end

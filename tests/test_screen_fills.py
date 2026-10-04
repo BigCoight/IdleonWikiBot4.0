@@ -312,3 +312,21 @@ def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> Non
     assert pieces('"a+b"+f(1+2)') == ['"a+b"', "f(1+2)"]
     assert list_entry(entry) == {"section": "Research", "index": 9, "row": 2, "next": True, "replace": (",", "x")}
     assert list_entry('"x"') is None
+
+
+def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
+    from idleonwikibot.core.extract.amp_debuffs import _read
+
+    level = 'c.asNumber(a.engine.getGameAttribute("Holes")[12][{}])'
+    code = ('"AmpDebuff"==e)return 0==t?(5e3+800*' + level.format(0) + ')*Math.pow(1.25,' + level.format(0) + '):1==t?5*'
+            + level.format(1) + ':' + level.format(2) + '/10;if(')
+    assert _read(code) == {"0": "(5000 + 800 * L) * pow(1.25, L)", "1": "5 * L", "2": "L / 10"}
+
+
+def test_build_122_amplifiers_fill_from_the_game(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.subjects.caverns.monuments import amplifier_rows
+
+    rows = amplifier_rows(Source.for_version(extracted("1.22")))
+    assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
+    assert rows[2]["curve"] == {"kind": "add", "per": 5} and rows[7]["curve"] == {"kind": "add", "per": 0.1}
+    assert rows[5]["curve"] == {"kind": "add", "per": 1, "base": 1}
