@@ -126,3 +126,15 @@ are the cost; the pre-W26 stylesheet (no pills on a desktop) gave 8.4 ms.
 Chips in the skin's colours (`var(--base-1)`, `var(--contrast-3)` border,
 3 px corners) with opaque labels: Fisticuffs 4.2 ms, Smithing Anvil Tab 2
 8.4 ms (16.7 live). At 375 px every variant gave 4.2 ms.
+
+**12. Theme-driven colours; chips back to 12 px (the maintainer, 2026-10-04).**
+Probed on the sandbox stylesheet: TemplateStyles takes `var()` only in colour
+positions (background, background-color, color, the colour in border,
+border-top or outline), a literal colour the only fallback; it refuses var()
+in border-color, box-shadow and every size, nested var(), and custom
+property definitions. So corner sizes cannot be theme variables; colours
+can, and every card colour now is a skin variable (the last three fixed
+greys moved: key-line highlight `--accent-1`, group tint `--base-1`, foot
+rule `--contrast-3`). Chips 12 px again (100471). Themes beyond light and
+dark (skin-variable sets and switcher entries for `MediaWiki:Timeless.css`,
+an interface admin's page) are a new task, filed by the architect.

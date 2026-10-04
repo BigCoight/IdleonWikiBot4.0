@@ -328,8 +328,20 @@ applied to every table of its kind.
   `var(--accent-1)` border, `var(--base-2)` background, 3 px corners, the
   picture on a `var(--accent-2)` square, `var(--accent-3)` on hover.
   **No per-card shadow**: a blurred shadow on every card is repainted while a
-  long page scrolls (laggy on Fisticuffs). TemplateStyles also refuses `var()`
-  in `box-shadow`.
+  long page scrolls (laggy on Fisticuffs). **No see-through paint on repeated
+  parts**: translucent chips and labels at `opacity` made desktop scrolling slow
+  (Fisticuffs' median frame 16.7-25 ms, 4.2 ms solid); chips are
+  `var(--base-1)` with a `var(--contrast-3)` border and 12 px corners, labels
+  opaque.
+- **Every colour comes from the skin's theme variables**, so the cards follow
+  light, dark and any theme that sets them; no fixed colour is written.
+  **TemplateStyles on this wiki takes `var()` only where a colour goes**
+  (`background`, `background-color`, `color`, and the colour inside `border`,
+  `border-top` or `outline`), with a literal colour as the only fallback. It
+  refuses `var()` in `border-color`, `box-shadow` and every size
+  (`border-radius`, `padding`, `font-size`, `gap`), a nested `var()`, and a
+  variable the stylesheet defines itself. A theme that reshapes cards does so
+  from the skin's own stylesheet, targeting the `gt-` classes.
 - **A card's name is the row's name, never its picture.** A picture drawn by a
   template (`{{Icons}}`) measures as text: give its column `role = 'image'`.
 - **A value never runs past its card**: a chip wraps and keeps its line breaks.
