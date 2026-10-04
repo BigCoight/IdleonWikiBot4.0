@@ -36,4 +36,15 @@ raise them again.
 {{AutolinkTerm|Kattle|target=Kattlekruk}}
 {{AutolinkTerm|Emperor}}
 {{AutolinkTerm|Obols}}
+{{AutolinkTerm|Statue|target=Statues}}
+{{AutolinkTerm|Gold Food|target=Food#Golden Food}}
+{{AutolinkTerm|Crystal Mobs}}
+{{AutolinkTerm|Laboratory}}
+{{AutolinkTerm|Divinity}}
+{{AutolinkTerm|Breeding}}
+{{AutolinkTerm|Villagers|target=The Caverns#Camp}}
+{{AutolinkTerm|Monument Stories|target=The Caverns#The Caverns}}
+{{AutolinkTerm|Gold Charms|target=Sneaking#Charms}}
+{{AutolinkTerm|Jar Collectibles|target=The Caverns/Underground Overgrowth}}
+{{AutolinkTerm|Sneaking}}
 |}

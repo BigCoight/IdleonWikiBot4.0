@@ -220,3 +220,24 @@ one `...` ("added to your... Storage Chest every week."). A second line that
 runs into a readout (Guild Gifts' timer) ends at its last full sentence.
 
 **676. The Guilds summary table keeps the game's order**; it stays sortable.
+
+**677. Cooking's meal levels run to the game's cap and draw as a board.**
+`CookingMealLevelCostRepo` runs to `CookingR("CookingMealMaxLVlol")` with
+everything that raises it at its most (160); `Module:Cooking` `p.levels` draws a
+plate per level, ten to a row (Module:GameTable's board). Plate names are the
+wiki's, on Data:Cooking Notes (table `plates`, row = the picture's number);
+plates the article never named are named for the game material whose design
+they match (Magma, Glacier, Emerald, Cobalt), numbered within the tier.
+
+**678. Legend Talents show the Research Grid's extra max level.** A raised
+talent's MaxLV carries `(+3)`, hover and link to its square's anchor on the
+Research page (`research-grid-<n>`, the square's place among the drawn squares,
+computed by the bot as Module:Research numbers them), and a line under its text
+linking the same square. The square raises Max LV by its level (`|`), to its
+own most levels.
+
+**679. A game sentence gets its links from Module:Autolink, not a note.** A
+note that rewrites a description to add links replaces the whole cell and goes
+stale; the module links Data:Autolink's terms in the game's text instead, and
+such notes are removed (decision 670). Legend Talents' 9 were removed with 11
+terms added.
