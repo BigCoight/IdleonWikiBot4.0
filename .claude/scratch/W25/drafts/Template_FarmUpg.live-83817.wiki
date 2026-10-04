@@ -1,0 +1,17 @@
+<includeonly><div class="farmMarketDiv GenericChild" data-markettype="{{{marketType|Normal}}}" data-cropid="{{{cropId}}}" data-cropidincrement="{{{cropIdIncrement}}}" data-cost="{{{cost}}}" data-costexponent="{{{costExponent}}}" data-bonusperlvl="{{{bonusPerLvl}}}" data-max="{{{max|500}}}">
+<h6>{{{name}}}</h6>
+<p>{{#replace:{{{textArr}}}|{|<span class="result1" style = "color:#358510;font-weight:bold;"></span>}}</p>
+<p><span class="valInput"></span></p>
+<p>'''Cost From Previous lvl:''' <span class="result2" style = "color:#358510;font-weight:bold;"></span>x <span class="imgContainer">[[File:FarmCrop{{#ifeq:{{{marketType}}}|Night|Bean|{{{cropId|0}}}}}.png|32px|link=]]</span></p>
+</div></includeonly>
+<noinclude>
+{{FarmUpg
+|name=Stronger Vines
+|textArr=+{% chance for +1 crop when fully grown
+|cropId=1
+|cropIdIncrement=0.18
+|cost=2
+|costExponent=1.13
+|bonusPerLvl=2
+}}
+</noinclude>

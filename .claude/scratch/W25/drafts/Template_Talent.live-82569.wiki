@@ -1,0 +1,15 @@
+<includeonly><div class='skillDiv GenericChild' data-x1='{{{x1}}}' data-x2='{{{x2}}}' data-y1='{{{y1}}}' data-y2='{{{y2}}}' data-func1='{{{form1}}}' data-func2='{{{form2}}}' data-max='9999'>
+<h3>{{{name}}}</h3>{{#vardefine:t1|{{#replace:{{{textArr}}}|(Table 1)|<span class='result1' style = 'color:#358510;font-weight:bold;'></span>}}}}{{#vardefine:t2|{{#replace:{{#var:t1}}|(Table 2)|<span class='result2' style ='color:#358510;font-weight:bold;'></span>}}}}
+[[File:{{{name}}}.png]] <span class='valInput'></span>
+<p>{{#var:t2}}</p>{{#if:{{{notes|}}}|<p>{{{notes}}}</p>}}
+{{#if:{{{source|}}}|<p><b>Source</b>: <small>{{{source}}}</small></p>}}
+{{#if:{{{max|}}}|<p><b>Max Lv.</b>: {{{max}}}</p>}}
+<p>{{#if:{{{manacost|}}}|<b style='color:#5595f6'>Mana Cost</b>: <span style='color:#358510;'>'''{{{manacost}}}'''</span> }}{{#if:{{{actiontime|}}}|<br /><b style='color:#ecc200'>Action Time</b>: <span style='color:#358510;'>'''{{{actiontime}}} '''</span>Seconds }}{{#if:{{{cooldown|}}}|<br /><b style='color:#fb5b5f'>Cooldown</b>: {{#vardefine:h|{{#expr:floor({{{cooldown}}} / 3600)}}}}{{#vardefine:m|{{#expr:floor(({{{cooldown}}} - {{#var:h}} * 3600) / 60)}}}}{{#vardefine:s|{{#expr:(({{{cooldown}}} - {{#var:h}} * 3600) - {{#var:m}} * 60)}}}}{{#ifexpr:{{#var:h}} > 0|<span style='color:#358510;'>'''{{#var:h}} '''</span>Hour{{#ifexpr:{{#var:h}} > 1|s}} }}{{#ifexpr:{{#var:m}} > 0|<span style='color:#358510;'>'''{{#var:m}} '''</span>Minute{{#ifexpr:{{#var:m}} > 1|s}} }}{{#ifexpr:{{#var:s}} > 0|<span style='color:#358510;'>'''{{#var:s}} '''</span>Second{{#ifexpr:{{#var:s}} > 1|s}}}}}}</p></div></includeonly>
+<noinclude><pre>
+{{Talent
+|name=
+|parentTab=
+|textArr=
+|form1=
+}}
+</pre></noinclude>

@@ -1,0 +1,33 @@
+{{TableNotes|Tesseract}}
+{{class
+|classPath=Savvy
+|mainStat=Wisdom
+|accuracyStat=Agility
+|specialization1=Choppin
+|specialization2=Alchemy
+|specialization3=Laboratory
+|specialization4=Summoning
+|currentClassStage=Master
+|previousClassStage=Bubonic Conjuror
+|talentsIcons= {{TalentIcon|Arcanist Form}} {{TalentIcon|Tesseract}} {{TalentIcon|Arcane Skulls}} {{TalentIcon|Arcane Crystals}} {{TalentIcon|Overwhelming Energy}} {{TalentIcon|Ghastly Power}} {{TalentIcon|Ghoulish Power}} {{TalentIcon|Labotomizer}} {{TalentIcon|Individuality}} {{TalentIcon|Primo Prisma}} {{TalentIcon|Essential Essence}} {{TalentIcon|Passion Of The Summon}} {{TalentIcon|Absolute Stardom}} {{TalentIcon|Tachyon Truth}} {{TalentIcon|Backup Energy}}
+}}
+
+Arcane Cultist is a {{ClassIcon|Bubonic Conjuror|y}} Master Class that specializes in {{Skillicon|Summoning|y}}, and can be obtained from [[Masterius]].
+
+{{FamilyBonus|x1=12|x2=800|form=decay|tier=4|textArr=+(Table 1)% Total DMG Multiplier}}
+
+{{TalentTable|class=Arcane Cultist}}
+
+[[Category:Talents]]
+__NOTOC__
+==Leveling Up Arcane Crystal's Bonus==
+{{#invoke:Classes|arcaneCrystal|caption=Required Kills To Level Up Bonus}}
+<!-- "ArcaneMapMulti" -->
+
+==The Tesseract==
+Similar to the {{ClassIcon|Death Bringer}} [[Grimoire]], gain Tachyons to spend on upgrades in the Tesseract.
+
+Characters must be active and in Arcane Form for tachyons and [[Arcane Fragment|Arcane Fragments]] to drop, once 1000 Arcane Fragments have been gathered, click on the stack to unlock AFK collecting. Once unlocked, every time a non-candy fighting AFK period is claimed (in or out of Arcane Form), 1 [[Arcane Rock]] will be granted per hour, dropping on the ground like normal loot (Arcane Rock drops are rounded down to the nearest hours for each AFK period, so 2h 45m of non-candy fighting AFK awards 2 Arcane Rocks).
+
+Each Arcane Rock gives one hour of tachyons when used, based on the estimated tachyons per hour in the AFK info at the moment it is used. Arcane Rocks are used one at a time but can be held down to quickly use multiple.
+{{#invoke:Tesseract|upgrades}}
