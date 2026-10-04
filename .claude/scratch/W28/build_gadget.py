@@ -24,6 +24,9 @@ The additions (decisions 1, 2, 4, 5 and 7 in `context/decisions/calculators_w28.
   and the cost lines after; an emptied box clears the lines' hover. Not
   `gt-cost`: that is the card foot's own class in `Template:GameTable/styles.css`.
 - `coins` writes a figure below one coin (a cost of 0) as the figure, not as nothing.
+- A per-level fill of kind `intervalAdd` (`x1 + 1 per x2 levels`) computes as
+  `intervaladd(level, x1, x2)`, and every kind counts from the level plus its
+  `data-offset` (`ceil` adds its own inside its rounding).
 - `data-calculator-format="pick"` writes the entry of `data-calculator-choices`
   (a JSON list) at the value's index, as text: a per-level table's text column
   (the Emperor's reward by showdown).
@@ -60,7 +63,9 @@ HEADER_NEW = """ *  - a per-level fill (span.gt-per from Module:PerLevel) in a r
  *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
  *    value's index;
  *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
- *  - coins writes a figure below one coin as the figure.
+ *  - coins writes a figure below one coin as the figure;
+ *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), and every kind
+ *    counts from the level plus data-offset.
  * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
  */"""
 
@@ -208,6 +213,24 @@ COINS_NEW = """\t\t// idleon.wiki: a figure below one coin (a cost of 0) is writ
 \t};
 """
 
+OFFSET_OLD = "\tvar curveFormula = function ( data, level ) {\n"
+OFFSET_NEW = """\tvar curveFormula = function ( data, level ) {
+\t\t// idleon.wiki: every kind counts from the level plus data-offset (Module:PerLevel's
+\t\t// offset); ceil adds its own inside its rounding.
+\t\tif ( data.kind !== 'ceil' && parseFloat( data.offset ) ) {
+\t\t\tlevel = '(' + level + ' + ' + literal( parseFloat( data.offset ) ) + ')';
+\t\t}
+"""
+
+INTERVAL_OLD = "\t\t\tdefault:\n\t\t\t\treturn null;\n"
+INTERVAL_NEW = """\t\t\tcase 'intervalAdd':
+\t\t\t\t// idleon.wiki: x1 + 1 per x2 levels, the game's intervalAdd.
+\t\t\t\tvalue = 'intervaladd(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 1 ) + ')';
+\t\t\t\tbreak;
+\t\t\tdefault:
+\t\t\t\treturn null;
+"""
+
 
 def patches() -> list[tuple[str, str]]:
     """Each W28 addition as (text in W25's build, its replacement)."""
@@ -222,6 +245,8 @@ def patches() -> list[tuple[str, str]]:
         (SHOW_AT, SHOW + SHOW_AT),
         (LIMIT_OLD, LIMIT_NEW),
         (COINS_OLD, COINS_NEW),
+        (OFFSET_OLD, OFFSET_NEW),
+        (INTERVAL_OLD, INTERVAL_NEW),
     ]
 
 

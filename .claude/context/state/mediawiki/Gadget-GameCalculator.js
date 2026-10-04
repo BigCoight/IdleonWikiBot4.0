@@ -38,7 +38,9 @@
  *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
  *    value's index;
  *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
- *  - coins writes a figure below one coin as the figure.
+ *  - coins writes a figure below one coin as the figure;
+ *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), and every kind
+ *    counts from the level plus data-offset.
  * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
  */
 (function () {
@@ -1127,6 +1129,11 @@
 		return value < 0 ? '(0 - ' + text.slice( 1 ) + ')' : text;
 	};
 	var curveFormula = function ( data, level ) {
+		// idleon.wiki: every kind counts from the level plus data-offset (Module:PerLevel's
+		// offset); ceil adds its own inside its rounding.
+		if ( data.kind !== 'ceil' && parseFloat( data.offset ) ) {
+			level = '(' + level + ' + ' + literal( parseFloat( data.offset ) ) + ')';
+		}
 		var number = function ( key, fallback ) {
 			var value = parseFloat( data[key] );
 			return literal( isNaN( value ) ? fallback : value );
@@ -1155,6 +1162,10 @@
 				break;
 			case 'ceil':
 				value = per + ' * ceil((' + level + ' + ' + number( 'offset', 0 ) + ') / ' + number( 'every', 1 ) + ')';
+				break;
+			case 'intervalAdd':
+				// idleon.wiki: x1 + 1 per x2 levels, the game's intervalAdd.
+				value = 'intervaladd(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 1 ) + ')';
 				break;
 			default:
 				return null;
