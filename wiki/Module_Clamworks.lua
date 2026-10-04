@@ -89,9 +89,14 @@ function p.upgrades(frame)
     local rows = {}
     for _, one in ipairs(data.upgrades) do
         local name = T.name(one.name or '')
-        rows[#rows + 1] = { key = name, cells = { name = name, effect = T.text(one.text, clamFill(one)) } }
+        -- Typed a level, its cost follows: the bot's formula, at the promotion typed
+        -- in the box above the table.
+        rows[#rows + 1] = { key = name, cells = { name = name, effect = T.text(one.text, clamFill(one)) ..
+            (one.costFormula and T.costs({ formula = one.costFormula,
+                note = 'At the promotion above; before discounts.' }) or '') } }
     end
-    return T.draw(frame, { name = 'upgrades', notes = T.notes('Data:Clamworks Notes'), caption = frame.args.caption,
+    return T.pageInput({ name = 'promotion', label = 'Promotion' }) ..
+        T.draw(frame, { name = 'upgrades', notes = T.notes('Data:Clamworks Notes'), caption = frame.args.caption,
         columns = { { id = 'name', head = 'Upgrade' }, { id = 'effect', head = 'Effect' } }, rows = rows })
 end
 

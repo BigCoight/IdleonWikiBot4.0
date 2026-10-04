@@ -169,11 +169,18 @@ end
 ---   note     a line under the costs ('Before discounts')
 ---   unit     what a cost is counted in, after each figure: 'x Femur' writes
 ---            1.38 Kx Femur, a quantity before its item
+---   from     the least level, had without buying it: spent counts from it
 function p.costs(spec)
+    -- Levels below `from` are had without buying them (an item found at level 1):
+    -- they cost nothing in what is spent.
+    local formula = spec.formula
+    if spec.from and spec.from > 0 then
+        formula = 'ifless(L, ' .. string.format('%d', spec.from) .. ', 0, ' .. formula .. ')'
+    end
     local function line(label, what)
         return "<span class=\"gt-calc-line\" style=\"display:block\">'''" .. label .. ":''' " ..
             '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
-            what .. '" data-cost-formula="' .. attribute(spec.formula) .. '"' ..
+            what .. '" data-cost-formula="' .. attribute(formula) .. '"' ..
             (spec.max and (' data-cost-max="' .. string.format('%d', spec.max) .. '"') or '') ..
             ' data-cost-format="' .. (spec.format or 'game') .. '"></span>' .. (spec.unit or '') .. '</span>'
     end
@@ -893,6 +900,33 @@ function p.cards(frame, spec)
     return frame:preprocess(frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
         (caption and ('\n<div class="gt-caption">' .. caption .. '</div>') or '') ..
         '\n' .. table.concat(board, '\n') .. '\n' .. table.concat(key, '\n'))
+end
+
+--- A page-wide input (the GameCalculator gadget's page field): every table's
+--- formulas on the page read it by name. It starts at its least value.
+---   name      the field's name, as the formulas read it ('promotion')
+---   label     shown before the box
+---   min, max  its limits (default 0, none)
+function p.pageInput(spec)
+    local least = string.format('%d', spec.min or 0)
+    return "<div class=\"gt-page-input\" style=\"margin:0.5em 0\"><span class=\"gt-level\">'''" .. spec.label ..
+        "''' <span class=\"gtc-field\" id=\"gtc-field-" .. spec.name .. '" data-calculator-type="number"' ..
+        ' data-calculator-min="' .. least .. '"' ..
+        (spec.max and (' data-calculator-max="' .. string.format('%d', spec.max) .. '"') or '') ..
+        ' data-calculator-size="4" style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4">' .. least ..
+        '</span></span></div>[[Category:Pages using gadget GameCalculator]]'
+end
+
+--- A level box with what it drives, for a value drawn outside a table (an item's
+--- box): its fills and cost lines compute at the box's level, as a row's do.
+---   name      the box's name, lvl<name>
+---   maxLevel, minLevel  its limits
+---   body      the text the box drives
+function p.levelGroup(spec)
+    local name = 'lvl' .. tostring(spec.name):gsub('[^%w_]', '_')
+    return '<span data-gt-level="' .. name .. '">' .. levelBox(name, spec) .. ' ' .. spec.body .. '</span>' ..
+        '[[Category:Pages using gadget GameCalculator]]'
 end
 
 return p

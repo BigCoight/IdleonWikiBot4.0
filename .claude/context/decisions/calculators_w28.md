@@ -156,3 +156,18 @@ lines. The hand-written per-level text of Classes, Spelunking, Tasks, Worship
 and Clamworks is now `Module:PerLevel`'s (the brief's hand-over from W25);
 Caverns' waits on W24. A fill passed to a template is named `1=`: its span's
 attributes hold `=`.
+
+**19. The fourth kind is published (the maintainer's go, 2026-10-04).** Data
+pages patched on live with `costFormula`: Clamworks 101276, DungeonItems
+101277. Modules on their read revisions, read back identical:
+`Module:GameTable` 101278 (`pageInput`, a page field every table reads by
+name; `levelGroup`, a level box with what it drives outside a table; `costs`'
+`from`, below which levels are had without buying and cost nothing in what is
+spent), Clamworks 101279 (a Promotion box over the upgrades), DungeonItems
+101280 (each item's value through `Module:PerLevel` with its own box from 1
+and cost lines in its infobox). 7 articles purged: 0 errors, 106 boxes, 306
+cost lines. All 2,766 `Module:GameTable` articles rendered without a module
+error after the third publish. Rules found: a category inside a portable
+infobox's data is dropped (the module adds the gadget's once outside); an
+expanded `<infobox>` reads no parameters, so a sandbox page keeps an infobox
+template's calls.

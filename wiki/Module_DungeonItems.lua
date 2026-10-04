@@ -24,11 +24,16 @@ function p.items(frame)
     local out = {}
     for _, one in ipairs(data.items) do
         if one.rarity == wanted then
+            -- { is the item's value: its level-1 value and what each level adds,
+            -- counted from level 1, computed by the item's own level box with its
+            -- cost lines (the bot's formula).
+            local value = require('Module:PerLevel').text({ kind = 'add', per = one.perLevel, base = one.base,
+                offset = -1 })
             local values = {
                 name = one.name,
-                -- { is the item's value at level 1, and the level text's { what
-                -- each level adds.
-                desc = T.text(one.text, { ['{'] = string.format('%.10g', one.base) }),
+                desc = T.levelGroup({ name = one.name, maxLevel = one.maxLevel, minLevel = 1,
+                    body = T.text(one.text, { ['{'] = value }) .. (one.costFormula and
+                        T.costs({ formula = one.costFormula, max = one.maxLevel, from = 1 }) or '') }),
                 increment = T.text((one.levelText:gsub('^%s*Next Lv:%s*', '')), { ['{'] = string.format('%.10g', one.perLevel) }),
                 rarity = one.rarity, maxlvl = string.format('%.0f', one.maxLevel),
             }
@@ -45,6 +50,9 @@ function p.items(frame)
     -- item is not a stray here.
     for _, one in ipairs(data.items) do notes.get('items', one.name) end
     for _, line in ipairs(notes.problems('items')) do out[#out + 1] = line end
+    -- The gadget loads on pages in its category; a category inside an item's
+    -- infobox is dropped, so it is added here, once.
+    if #out > 0 then out[#out + 1] = '[[Category:Pages using gadget GameCalculator]]' end
     local text = table.concat(out, '\n')
     if frame.args.raw == '1' then return text end
     return frame:preprocess(text)
