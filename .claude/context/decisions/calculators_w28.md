@@ -171,3 +171,21 @@ error after the third publish. Rules found: a category inside a portable
 infobox's data is dropped (the module adds the gadget's once outside); an
 expanded `<infobox>` reads no parameters, so a sandbox page keeps an infobox
 template's calls.
+
+## 20. Palette: bonus and level-up chance at a level (the maintainer, 2026-10-05)
+
+A Palette colour has no cost; the game levels it up by chance. Each colour's
+card gets a level box, centred above its name. The box gives the colour's
+bonus, filled from its curve (`curve`, Module:PerLevel), and its level-up
+chance at that level as "1 in N". That chance is `levelUpFormula`, base × scale^L,
+before Palette Luck, and matches the game's `LVupChance` for all 37 colours at
+levels 0, 9 and 60. A card's body is drawn twice, on the board and in the phone
+key. The key's copy of a level group gets its own box name (`keylvl…`), so no
+field id is drawn twice. `costs` takes `lines` (which lines, by label) and
+`prefix` (before each figure).
+
+## 21. Wiki text names no task (the maintainer, 2026-10-05)
+
+Edit summaries read "Calculators: …". Sandbox pages sit under
+`User:BigCoight/sandbox/Calculators/`. The gadget header names no repository
+path or task (build b5a19348).
