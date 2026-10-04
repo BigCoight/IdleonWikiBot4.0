@@ -64,8 +64,9 @@ end
 --- `['{'] = '+{10 per level}'`-style strings are the subject's to build. A mark
 --- with no fill that the game fills from a save is X. `@` is a line break,
 --- a run of them one, none at either end. A line with no Latin letter or digit
---- in it (the game's picture glyphs, 貴貯) is left out.
-function p.text(text, fill)
+--- in it (the game's picture glyphs, 貴貯) is left out. `screen`, where given,
+--- names the screen that writes the text, and its glyphs are drawn (p.glyphs).
+function p.text(text, fill, screen)
     fill = fill or {}
     -- One pass over the game's text, so a filled mark's own braces are never
     -- read as marks.
@@ -75,7 +76,35 @@ function p.text(text, fill)
         line = mw.text.trim(line)
         if line:find('[%w]') then lines[#lines + 1] = line end
     end
-    return (table.concat(lines, '<br>'):gsub('%s+', ' '))
+    return p.glyphs((table.concat(lines, '<br>'):gsub('%s+', ' ')), screen)
+end
+
+--- The game's picture glyphs in finished wikitext, drawn as the wiki draws
+--- them for a text the screen `screen` writes (Module:Glyphs/data.json names
+--- each screen's font). An icon is its picture at its own size, a letter
+--- glyph is its letter, and a text written wholly in glyphs is one picture. A
+--- character with no rule for the screen's font stays as it is. Call it last:
+--- it changes no ASCII, so a helper's marks and line breaks are done first and
+--- cannot reach into the [[File:]] links it writes.
+function p.glyphs(text, screen)
+    text = tostring(text or '')
+    if not text:find('[\227-\239]') then return text end
+    local map = mw.loadJsonData('Module:Glyphs/data.json')
+    local function picture(drawn)
+        return '[[File:' .. drawn.file .. '|middle|link=|alt=' .. drawn.alt .. ']]'
+    end
+    local whole = map.wholes[mw.text.trim(text)]
+    if whole then return picture(whole) end
+    -- A font's number is a key of `fonts`; JSON decoding makes it a number.
+    local number = map.screens[screen]
+    local font = number and (map.fonts[number] or map.fonts[tostring(number)])
+    if not font then return text end
+    return (text:gsub('[\227-\239][\128-\191][\128-\191]', function(character)
+        local drawn = font[character]
+        if not drawn then return character end
+        if drawn.file then return picture(drawn) end
+        return drawn.text
+    end))
 end
 
 --- The game's text without the lines that report the player's running total
@@ -383,7 +412,8 @@ end
 --- fill (Module:PerLevel's span.gt-per, counted by level) gets one level box;
 --- the gadget turns every fill in the row into its value at that level. The box
 --- is lvl<row key> (letters, digits and _), unique in its table, so a note's
---- GameCalculator formula can read it. A row's maxLevel caps it; it starts
+--- GameCalculator formula can read it; a row whose cell holds a formula naming
+--- its box gets the box too, fill or not. A row's maxLevel caps it; it starts
 --- at 0. `level = false` in the spec, or `|level=no` on the #invoke, draws none.
 local function levelNames(frame, spec)
     local wanted = spec.level ~= false
@@ -394,14 +424,16 @@ local function levelNames(frame, spec)
     for at, row in ipairs(spec.rows) do
         if not row.raw then
             local cells = noted(spec, row)
+            local name = 'lvl' .. tostring(row.key or at):gsub('[^%w_]', '_')
             local fill = false
             for _, column in ipairs(spec.columns) do
-                for span in tostring(cells[column.id] or ''):gmatch('<span class="gt%-per"[^>]*>') do
+                local cell = tostring(cells[column.id] or '')
+                for span in cell:gmatch('<span class="gt%-per"[^>]*>') do
                     if not span:find('data-counter=', 1, true) then fill = true end
                 end
+                if cell:find('formula', 1, true) and cell:find('%f[%w_]' .. name .. '%f[^%w_]') then fill = true end
             end
             if fill then
-                local name = 'lvl' .. tostring(row.key or at):gsub('[^%w_]', '_')
                 if used[name] then name = name .. '_' .. at end
                 used[name], names[row], any = true, name, true
             end
@@ -414,12 +446,12 @@ end
 -- colour and font size, the placeholder Lv while empty. It holds as many digits
 -- as the row's max level has (3 without a max), plus the room Chrome keeps for
 -- the number arrows; the gadget copies the field's style onto the input. On a
--- card it is pinned to the head's right end, and a long name wraps beside it.
+-- card it is pinned to the head's top right corner, and a long name wraps beside it.
 local function levelBox(name, row, pinned)
     local max = row.maxLevel and string.format('%d', row.maxLevel)
     local digits = math.max(2, max and #max or 3)
     return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
-        (pinned and ';margin-left:auto' or '') .. '">' ..
+        (pinned and ';margin-left:auto;align-self:flex-start' or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
         '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
