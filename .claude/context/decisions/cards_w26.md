@@ -154,3 +154,11 @@ Level 1 had two lines fewer and a gap). The sigils' cost column is headed
 "Points per Level" (it lists all five levels). Published 100525-100527;
 Module:Alchemy rebuilt on W24's 100353 after the revid guard refused the
 first attempt.
+
+**15. Vials as sprite and name; no tooltip text in chips (the maintainer,
+2026-10-04).** A chip's inline-flex reaches only its value's own pieces: it
+had reached {{Chancedisplay}}'s hidden text-only copy, so "1 in 3.34 K"
+showed "0.03%" beside it (65 chips on Alchemy, 0 after; the percentage
+stays on hover). A foot field whose column has no head draws its value
+alone; vials by level draw the vial with its colour's name to the right,
+no "Vial Color" label. Published 100528-100530.

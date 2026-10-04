@@ -544,8 +544,11 @@ local function drawUpgrades(frame, spec, role, title, filled)
                     more[#more + 1] = '<div class="gt-more"><span class="gt-label">' .. headText(column.head) ..
                         '</span>\n' .. cell .. '\n</div>'
                 elseif foot[column.id] then
-                    costs[#costs + 1] = '<div class="gt-cost"><span class="gt-label">' .. headText(column.head) ..
-                        '</span><span class="gt-value">' .. cell .. '</span></div>'
+                    -- A column with no head draws its value alone.
+                    local label = headText(column.head)
+                    costs[#costs + 1] = '<div class="gt-cost' .. (label == '' and ' gt-unlabelled' or '') .. '">' ..
+                        (label ~= '' and ('<span class="gt-label">' .. label .. '</span>') or '') ..
+                        '<span class="gt-value">' .. cell .. '</span></div>'
                 elseif filled[column.id] then
                     chips[#chips + 1] = '<span class="gt-chip"><span class="gt-label">' .. headText(column.head) ..
                         '</span><span class="gt-value">' .. cell .. '</span></span>'

@@ -238,7 +238,7 @@ function p.vialLevels(frame)
         rows[#rows + 1] = { key = key, cells = {
             level = 'Level ' .. key,
             -- The colour's name is the wiki's (colorName on the notes page).
-            color = '[[File:Vial-level-' .. key .. '.png|center|52px|link=]]' ..
+            color = '[[File:Vial-level-' .. key .. '.png|52px|link=]]' ..
                 (((reader().get('vialLevels', key) or {}).colorName or '') ~= '' and
                     (' ' .. reader().get('vialLevels', key).colorName) or ''),
             material = first and '&mdash;' or T.amount(one.material),
@@ -247,7 +247,7 @@ function p.vialLevels(frame)
         } }
     end
     return T.draw(frame, { name = 'vialLevels', notes = reader(), caption = frame.args.caption, form = 'upgrade',
-        columns = { { id = 'level', head = 'Vial Level' }, { id = 'color', head = 'Vial Color', align = 'center' },
+        columns = { { id = 'level', head = 'Vial Level' }, { id = 'color', head = '', align = 'center' },
             { id = 'material', head = 'Required Material', align = 'right' },
             { id = 'liquid', head = 'Required Liquid', align = 'right' },
             { id = 'totalMaterial', head = 'Total Materials', align = 'right' },

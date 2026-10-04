@@ -317,8 +317,10 @@
 	font-weight: bold;
 }
 
-.gt-chip .gt-value span,
-.gt-chip .gt-value a {
+/* The value's own pieces only: a tooltip's hidden copy ({{Chancedisplay}}'s
+   text-only percentage) stays hidden. */
+.gt-chip .gt-value > span,
+.gt-chip .gt-value > a {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -349,6 +351,11 @@
 	grid-template-columns: minmax(5.5em, max-content) minmax(0, 1fr);
 	gap: 2px 10px;
 	align-items: baseline;
+}
+
+/* A foot field with no label: its value takes the line. */
+.gt-cost.gt-unlabelled {
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .gt-cost .gt-label {
