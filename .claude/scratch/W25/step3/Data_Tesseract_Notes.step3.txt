@@ -1,0 +1,37 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Tesseract tables need that the game does not state. [[Module:Tesseract]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>upgrades</code>: row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>bonus</code>, <code>tachyon</code>, <code>requires</code>, <code>max</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|upgrades|Wand Drops|bonus=Mobs can drop Arcanist Weapons up to {{GameCalculator|id=bonus5|formula=round(lvlWand_Drops*5*max(1,bonus39))|type=plain|style=color: #358510; font-weight: bold|NaN-text={5 per level}|default={5 per level&#125;}}% Quality<br>
+'''Max Stats based on Quality:'''<br>
+'''Attack Speed: '''{{GameCalculator|formula=5 + round(-2 + 0 * bonus5)|type=plain|style=color: #358510; font-weight: bold}} ~ {{GameCalculator|formula=5 + round(min(6, 2 + floor(bonus5/300)))|type=plain|style=color: #358510; font-weight: bold}}<br>
+'''Weapon Power: '''{{GameCalculator|formula=20 + round(-5 + floor(bonus5/25))|type=plain|style=color: #358510; font-weight: bold}} ~ {{GameCalculator|formula=20 + round(15 + floor(bonus5/25))|type=plain|style=color: #358510; font-weight: bold}}<br>
+'''Arcanist Damage: '''{{GameCalculator|formula=10 + round(-10 + floor(bonus5/20))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{GameCalculator|formula=10 + round(50 + floor(bonus5/20))|type=plain|style=color: #358510; font-weight: bold}}%<br>
+'''Extra Tachyons: '''{{GameCalculator|formula=1 + round(-1 + floor(bonus5/15))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{GameCalculator|formula=1 + round(30 + floor(bonus5/15))|type=plain|style=color: #358510; font-weight: bold}}%}}
+{{TableNote|upgrades|Ring Drops|bonus=Mobs can drop Arcanist Rings up to {{GameCalculator|id=bonus23|formula=round(lvlRing_Drops*5*max(1,bonus39))|type=plain|style=color: #358510; font-weight: bold|NaN-text={5 per level}|default={5 per level&#125;}}% Quality<br>
+'''Max Stats based on Quality:'''<br>
+'''Arcanist Accuracy: '''{{GameCalculator|formula=5 + round(-5 + floor(bonus23/15))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{GameCalculator|formula=5 + round(40 + floor(bonus23/15))|type=plain|style=color: #358510; font-weight: bold}}%<br>
+'''Extra Tachyons: '''{{GameCalculator|formula=1 + round(-1 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{GameCalculator|formula=1 + round(30 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}%}}
+{{TableNote|upgrades|Fractal Tesseract|bonus=+{{GameCalculator|id=bonus39|formula=1+(ifnan(lvlFractal_Tesseract,0)*0.01)|type=plain|style=color: #358510; font-weight: bold|default=1.00|precision=3}}x higher bonuses from most Tesseract upgrades}}
+{{TableNote|upgrades|Arcanist of All Trades III|image=[[File:ArcaneUpg57.png|link=]]|max=5}}
+|}

@@ -1,0 +1,128 @@
+{{TableNotes|Skill Mastery|Farming|Sneaking}}
+
+{{InfoSkill
+|type=AFK
+|world=Spirited Valley
+|class=Death Bringer
+}}
+Farming is a semi-passive Skill for World 6 that can be found in the [[Worlds#VT - Spirit Village|Spirit Village]] area. There are three separate farming NPCs that the player can interact with: the [[Farming#Compost Bag|Compost Bag]], the [[Farming#Farmer's Market|Farmer's Market]] and the [[Farming#Scientist Blobulyte|Scientist Blobulyte]].
+
+The plots available to you are displayed on the upper platforms in the town and can be increased either by upgrading '''Land Plots''' from the Day Market upgrade or through the [[Gem Shop]]. The player can plant one of seven different seed types in each land plot and gather crops from them when the plants are fully grown. The crops can be used to unlock further farming features and upgrades.
+
+Farming provides account-wide bonuses from the [[Farming#Scientist Blobulyte|Scientist Blobulyte]], the [[Farming#Land Rank Database|Land Rank Database]], the [[Farming#Exotic Market|Exotic Market]] and the [[Farming#Sticker Depot|Sticker Depot]].
+
+==Compost Bag==
+
+The Compost Bag is the main farming interface for interacting with your land plots and crops. From here you can choose your seed type, plant seeds, collect all your crops at once, access the handyman tools and view information about your landplots, such as evolution chance, overgrowth chance, land rank and lock status.
+
+=== Planting & Harvesting ===
+
+To plant a seed, first select the seed type and then click an empty plot of land. Each seed planted grows into a crop and can be harvested when fully grown by clicking it. Harvested crops can be viewed by interacted with the Farmer's Market and selecting the [[Farming#Crop Depot|Crop Depot]] tab.
+
+Each crop has a chance to evolve into a different crop each growth cycle but will they always evolve in the same order.
+
+==== Handyman Tools ====
+[[File:Farming_Handyman_Tools.png|110px|left]]
+* Remove Seed: allows seed removal plot by plot
+* Remove All: removes all seeds
+* Plant All: plants choosen seed in all plots
+* Lock Crop: lock the plot so that the planted seed will no longer evolve. Useful for harvesting a specific crop that is needed in large quantities for upgrades
+* Insta Grow: Daily Insta Grows fully grows a crop immediately. They can be purchased from the [[Gem Shop]]
+* Land Ranks: Access the [[Farming#Land Rank Database|Land Rank Database]] to allocate earnt points
+<div style="clear: both"></div>
+==== Overgrowth ====
+Unlocked by finding at least 19 crops and purchasing the '''Overgrowth''' upgrade in the Night Market for 10 [[Farming#Magic Beans|Magic Beans]].
+
+Once a crop has grown, it has a chance to go up an "Overgrowth rank" every growth cycle.  Each Overgrowth (OG) rank will exponentially multiply by 2 that crop's gain in that specific plot. The OG rank will reset once you collect the plot.
+
+For example: a rank 3 OG on apples will make you get 8 (2³) times more apples when you collect that plot.
+
+=== List of Seeds ===
+{{#invoke:Farming|seeds}}
+
+===List of Crops===
+{{#invoke:Farming|crops}}
+
+=== Land Rank Database ===
+The Land Rank Database is unlocked via the Night Market and allow for each land plot to gain experience from collecting plants. Perks are unlocked at certain ranks and can be selected and upgraded for various bonuses.
+
+{{#invoke:Farming|landRanks}}
+Allocated points can be reset weekly to distribute them differently.
+
+Formula for calculating the bonus: 
+
+<math>
+\text{Bonus} = 
+\ \frac{\left(1.7\ *\ Value\ *\ level\right)}{(level\ +\ 80)}
+</math>
+
+==Scientist Blobulyte==
+Unlocked from the [[Jade Emporium]], they keep a Data Sheet of all the crops found, and gives bonuses based on it.
+{{#invoke:Sneaking|scientist}}
+
+==Farmer's Market==
+The Farmer's Market has five tabs: the [[Farming#Day Market|Day Market]], [[Farming#Night Market|Night Market]], Crop Depot, [[Farming#Exotic Market|Exotic Market]] and [[Farming#Sticker Depot|Sticker Depot]].
+
+'''Farming Upgrades Calculations can be found [[Farming/Market|HERE]].'''
+
+===Day Market===
+{{#invoke:Farming|market|market=day}}
+
+===Night Market===
+{{#invoke:Farming|market|market=night}}
+
+====Magic Beans====
+{{Icons|FarmCropBean|20}} Magic Beans are the Currency Crop of the Night Market. They can be obtained by droppin a {{ItemDisplay|Crop Transfer Ticket}} On [[Legumulyte|A Blobby Friend]] in [[Worlds#Troll Broodnest|Troll Broodnest]] and trading the '''entire''' crop inventory for the beans.
+
+Formula works as follows:
+
+SeedTypeIndex = Basic = 0, Earthy = 1, etc.
+
+CropTypeIndex = Starts from 0 for each category (Apple, Carrot, Daisy, etc. are all 0 for example)
+
+<!-- These are simple enough that they could've been done with just plain text and superscripts. -->
+<math alt="BeanCount = SUM_FOR_ALL_CROPS(NumberOfCropOwned * math.pow(2.5, SeedTypeIndex) * math.pow(1.08, CropTypeIndex))">
+\text{BeanCount} = \text{For Each Crop Do }(\text{Owned}*2.5^{\text{SeedTypeIndex}}*1.08^{\text{CropTypeIndex}})
+</math><br />
+<math alt="math.pow(BeanCount, 0.5) * (1 + (Day_Market_More_Beans * 2) / 100) * (1 + (25 * Deal_Sweetening_Jade_Emporium + 5 * Achievement_Crop_Flooding) / 100)">
+\text{BeanCount}^{0.5} * \text{Day Market→More Beans} * (\text{Jade Emporium→Deal Sweetening} + \text{Achievement→Crop Flooding})
+</math>
+
+Example:
+* A small inventory of '''42 Apples, 2 Oranges, 7 Lemons, and 25 Pears'''
+*7 levels in Day Market's More Beans upgrade (+14%)
+<math>
+\text{BeanCount} = 
+\begin{bmatrix}
+42*2.5^{0}*1.08^{0} & = & 42 \\
+2*2.5^{0}*1.08^{1} & = & 2.16 \\ 
+7*2.5^{0}*1.08^{2} & = & 8.1648 \\ 
+25*2.5^{0}*1.08^{3} & = & 31.4928
+\end{bmatrix} = 83.8176
+</math><br/>
+<math alt="math.pow(BeanCount, 0.5) * (1 + (" day_market_more_beans="" *="" 2)="" 100)*="" (1="" +="" (25="" deal_sweetening_jade_emporium)="" 100)"="">
+83.8176^{0.5}*1.14*1 \simeq 10.4369\text{ Magic Beans}
+</math>
+
+=== Crop Depot ===
+The Crop Depot tab shows you how many of each crop you have, organised by each seed type, as well as the order they evolve in. Crops that have yet to be found show as black circles until you havest a crop of that type.
+
+===Exotic Market===
+Unlocked from the {{Skillicon|Spelunking|y}} cavern 4 lore boss, the Exotic Market allows you to spend crops for further bonuses, including those not affecting farming. A selection of 8 bonuses are available to purchase each week and only a certain number of purchases may be made. The same bonus can be purchased multiple times in a week and levels persist through rotations (similar to [[Arcade]] bonuses). 
+
+{{#invoke:Farming|exotic}}
+
+===Sticker Depot===
+
+Stickers are earned by harvesting Megacrops! Every time a crop fully grows OR has an Overgrowth, it has a small chance to grow a Megacrop! The chance for a Megacrop is multiplied by the OG amount (For Example, a 64x Overgrowth has 64x odds of growing a Megacrop than normal). Each seed type has its own Megacrop and accompanying sticker to collect, and odds are not influenced by the evolution. For example, growing Apples with Basic Seeds has the same odds as growing Mangos with Basic Seeds. The more of a specific sticker you have, the higher the sticker's bonus will be, but the harder it'll be to get more of that specific sticker.
+
+{{#invoke:Farming|stickers}}
+
+
+
+==Farming Bonuses==
+{{Template:Skillingbonus/Farming}}
+
+== Skill Mastery ==
+Upon completing Rift 16 in World 4, Skill Mastery unlocks. Skill Mastery gives account wide bonuses based on the skill's total level across every player.
+{{SkillMasteryTable|Farming}}
