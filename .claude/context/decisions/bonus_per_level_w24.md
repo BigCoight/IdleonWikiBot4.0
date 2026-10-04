@@ -264,3 +264,21 @@ notes.** The game names a station only by its sprite (`Furnace`, `Anvil`,
 `Chest`, `GrassShopKeep`); the row exists when the map's layout places that
 sprite and Data:Worlds Notes names it (Forge, Anvil, Storage Chest). A sprite
 the notes do not name (decoration such as `ShopSmoke`) draws no row.
+
+**684. The Worlds rows the NPC data does not hold are read from the scenes' own
+code.** `scene_monsters` reads the monsters each map's behaviour spawns and those
+a quest item's drop calls up on a map (the minibosses, The Hole's enemies);
+`scene_pictures` the pictures a map's code gives the actors it places or makes
+(Doggy, the Island Expedition Board and Raft, the Toucans). Both place a call by
+which scene's prototype holds it (`extract.scene_code._scene_bodies`). A map's
+exit into another world is a portal row, drawn where a note names it. Four rows
+stay hand-written: Spirit Village's Farming and Dojo Tower and Shimmerfin Grove's
+Spelunking (their sprite cannot be told from the code without reading the click
+handlers), and Rift Ripper under The Rift (the game places him in The Untraveled
+Octopath, which lists him from the data).
+
+**685. A module a page calls many times reads its notes once per page.** A
+`Module:<Subject>/Notes` returns the parsed notes and the module loads it with
+`mw.loadData`; such a module is tested on a sandbox page that calls it as many
+times as the article does, its `scribunto-limitreport-timeusage` read before
+the article goes out.
