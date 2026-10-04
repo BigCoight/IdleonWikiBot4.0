@@ -5,7 +5,8 @@
 -- game's order, and how a tile and a table row look. It reads the JSON directly,
 -- so a page needs no Cargo table and one #invoke draws every box.
 --
--- p.boxes  the Bestiary's boxes of tiles (box= draws one box, by its key)
+-- p.boxes  the Bestiary's boxes of tiles (box= draws one box, by its key; entry= names
+--          the tile template to draw with, for a trial: Bestiary/entry by default)
 -- p.table  Bestiary/Table: one comparison table per box that has stats
 --
 -- A box holds the monsters with an article whose category (or area) it names,
@@ -197,11 +198,12 @@ end
 
 --- One tile: Template:Bestiary/entry, kept, with its hover given.
 local function tile(frame, one, name)
+    local entry = frame.args.entry or 'Bestiary/entry'
     if not one then
-        return frame:expandTemplate { title = 'Bestiary/entry', args = { Name = name } }
+        return frame:expandTemplate { title = entry, args = { Name = name } }
     end
     local suffix, extension = picture(one)
-    return frame:expandTemplate { title = 'Bestiary/entry', args = {
+    return frame:expandTemplate { title = entry, args = {
         Name = title(one), Idle = suffix, Gif = extension, Tooltip = hover(one),
         w7 = pictureless(one) and '1' or nil,
     } }
