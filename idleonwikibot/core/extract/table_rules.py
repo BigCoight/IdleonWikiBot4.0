@@ -228,6 +228,10 @@ GEM_COST = Fact(
     about="a gem shop purchase's price by how many were bought",
     read=read_gem_cost,
 )
+TOME_POINTS = rules_fact(
+    "tome_rules", "Summoning", ("TomePCT", "TomePTS"),
+    "a Tome line's share and points by the player's quantity",
+)
 PALETTE_LEVEL_UP = rules_fact(
     "palette_level_up_rule", "GamingStatType", ("LVupChance",),
     "a Palette colour's chance to level up by its level",
@@ -500,6 +504,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     MINIGAME_COSTS,
     PALETTE_LEVEL_UP,
     GEM_COST,
+    TOME_POINTS,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

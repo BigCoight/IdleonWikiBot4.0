@@ -36,6 +36,7 @@ from idleonwikibot.core.wiki.subjects import (
     royal_armory,
     sneaking,
     tesseract,
+    tome,
     upgrade_vault,
     zenith_market,
 )
@@ -54,6 +55,7 @@ from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepR
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
 from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
+from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
@@ -616,3 +618,28 @@ def test_every_gem_shop_cost_formula_is_the_games_rule(v122: Version) -> None:
                 "GemItemsPurchased": {0: bought},
                 "this": {"_PurchaseInfoList": {4: 0, 7: float(one.cost_increment), 3: float(one.cost)}}})
             assert cost_formula.at(formula, bought) == game, (one.shop_name, bought)
+
+
+def test_every_tome_points_formula_is_the_games_rule(v122: Version) -> None:
+    # TomePTS is ceil(TomePCT × Tome[t][3]); TomePCT reads the player's quantity
+    # from DNSM.TomeQTY[t] and the line's key quantity and shape from Tome[t].
+    repo = TomeLineRepo.load(v122)
+    rules, logs = game_rules(repo, "tome_rules"), game_rules(repo, "log_rules")
+    if rules is None:
+        pytest.skip("1.22's facts predate tome_rules: extract --facts-only --version 1.22")
+    assert logs is not None
+    lines = list(repo.as_list)
+    assert len(lines) > 100
+    for at, one in enumerate(lines):
+        key, points = float(one.key_quantity), float(one.total_value)
+        formula = tome.points_formula(int(one.scaling_id), key, points)
+        assert formula is not None, one.name
+        for quantity in (0, round(key / 3), round(key * 4)):
+            bindings: dict[str, Any] = {
+                "DNSM": {"h": {"TomeQTY": {at: quantity}}},
+                'Object.prototype.hasOwnProperty.call(i.h,"TomeQTY")': True,
+                'Summoning("isTomeUnlocked",t,0)': 1, "getLOG(...)": logs["getLOG"].run,
+                "CustomLists": {"h": {"Tome": {at: {1: key, 2: int(one.scaling_id), 3: points}}}}}
+            share = rules["TomePCT"].run(at, 0, bindings=bindings)
+            game = rules["TomePTS"].run(at, 0, bindings={**bindings, 'Summoning("TomePCT",t,0)': share})
+            assert cost_formula.at(formula, quantity) == game, (one.name, quantity)

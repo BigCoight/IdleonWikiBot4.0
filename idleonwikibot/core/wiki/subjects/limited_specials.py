@@ -18,7 +18,11 @@ import string
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.gemshop import PLACEHOLDER_IDS, UNLIMITED, cost_formula
+from idleonwikibot.core.wiki.subjects.gemshop import (
+    PLACEHOLDER_IDS,
+    UNLIMITED,
+    cost_formula,
+)
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.limited_specials_period import LimitedSpecialsOffer
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
