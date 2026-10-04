@@ -94,6 +94,15 @@ Lava" (Part 2, Killroy). The issue text is quoted below as given.
 3. **The tables**, drafted on the sandbox at 375 px and desktop; each page
    published with the maintainer's go.
 
+## Shared pages with W28 (agreed 2026-10-04)
+
+- **Minigames**: W28 replaces the two bonus tables; this task adds the Darts
+  table and touches nothing else.
+- **`Module:Killroy`**: W28 adds a Total Kills box over Killroy Prime; this
+  task's Killroy work is the room bonuses' multipliers.
+- Every edit is built on the live revision under a revision guard, so the
+  second writer rebuilds on the first's save.
+
 ## Open questions
 
 1. **Unreleased statues**: hidden by a rule (world above 4) kept in the
