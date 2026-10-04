@@ -32,11 +32,13 @@
  *    whole levels within its min and max;
  *  - atlevel(level, expr) and sumlevels(from, to, expr): expr with L bound to a level,
  *    and summed over whole levels from `from` to `to` - 1 (the bot's cost formulas);
- *  - a cost line (span.gt-cost from Module:GameTable's costs) in a row naming its level
+ *  - a cost line (span.gt-calc-cost from Module:GameTable's costs) in a row naming its level
  *    box becomes the next level's cost, the cost spent to reach the level, or the cost
  *    from it to the max; its block shows the row's own text until a level is typed;
  *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
- *    value's index.
+ *    value's index;
+ *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
+ *  - coins writes a figure below one coin as the figure.
  * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
  */
 (function () {
@@ -1082,6 +1084,10 @@
 				n = n % expo;
 			}
 		}
+		// idleon.wiki: a figure below one coin (a cost of 0) is written as the figure.
+		if ( !elm.firstChild ) {
+			elm.textContent = fullNumber( Math.floor( res ) );
+		}
 		elm.title = fullNumber( Math.floor( res ) );
 	};
 	var gameFormat = function ( elm, res ) {
@@ -1227,7 +1233,7 @@
 		} );
 		// idleon.wiki: each cost line becomes a field on its row's level box: the next
 		// level's cost, the cost spent from 0, or the cost from the level to the max.
-		$content.find( '[data-gt-level] .gt-cost' ).each( function () {
+		$content.find( '[data-gt-level] .gt-calc-cost' ).each( function () {
 			var level = this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-level' );
 			var cost = this.dataset.costFormula, max = parseFloat( this.dataset.costMax ), formula;
 			if ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || !cost || this.classList.contains( 'gtc-field' ) ) {
@@ -1405,7 +1411,8 @@
 		this.mappingOutput = Object.create(null);
 		this.repeatInfo = null;
 
-		if (elms.length > 200) {
+		// idleon.wiki: a table of upgrades with level boxes and cost lines holds hundreds.
+		if (elms.length > 2000) {
 			console.log( "Too many calculator widgets on page" );
 			return;
 		}
@@ -2298,14 +2305,17 @@
 				elm.textContent = format( res, elm.dataset, mappingOut );
 			}
 			// idleon.wiki: a cost block shows its row's own text until a level is typed.
-			if ( elm.classList.contains( 'gt-cost' ) && elm.closest( '.gt-cost-block' ) ) {
-				var block = elm.closest( '.gt-cost-block' ), typed = typeof res === 'number' && !isNaN( res );
-				Array.prototype.forEach.call( block.querySelectorAll( '.gt-cost-today' ), function ( part ) {
+			if ( elm.classList.contains( 'gt-calc-cost' ) && elm.closest( '.gt-calc-block' ) ) {
+				var block = elm.closest( '.gt-calc-block' ), typed = typeof res === 'number' && !isNaN( res );
+				Array.prototype.forEach.call( block.querySelectorAll( '.gt-calc-today' ), function ( part ) {
 					part.style.display = typed ? 'none' : '';
 				} );
-				Array.prototype.forEach.call( block.querySelectorAll( '.gt-costs' ), function ( part ) {
-					part.style.display = typed ? '' : 'none';
+				Array.prototype.forEach.call( block.querySelectorAll( '.gt-calc-lines' ), function ( part ) {
+					part.style.display = typed ? 'block' : 'none';
 				} );
+				if ( !typed ) {
+					elm.removeAttribute( 'title' );
+				}
 			}
 			// idleon.wiki: data-calculator-suffix follows a value, and only a value.
 			if ( elm.dataset.calculatorSuffix && typeof res === 'number' && !isNaN( res ) ) {

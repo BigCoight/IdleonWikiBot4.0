@@ -27,7 +27,7 @@ GT_LEVEL_OLD = """                for span in cell:gmatch('<span class="gt%-per"
 GT_LEVEL_NEW = """                for span in cell:gmatch('<span class="gt%-per"[^>]*>') do
                     if not span:find('data-counter=', 1, true) then fill = true end
                 end
-                if cell:find('<span class="gt-cost"', 1, true) then fill = true end
+                if cell:find('<span class="gt-calc-cost"', 1, true) then fill = true end
 """
 
 GT_FUNCS_AT = """--- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`, written by
@@ -50,16 +50,18 @@ end
 ---   note     a line under the costs ('Before discounts')
 function p.costs(spec)
     local function line(label, what)
-        return "<span class=\\"gt-cost-line\\">'''" .. label .. ":''' <span class=\\"gt-cost\\" data-cost-what=\\"" ..
+        return "<span class=\\"gt-calc-line\\" style=\\"display:block\\">'''" .. label .. ":''' " ..
+            '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
             what .. '" data-cost-formula="' .. attribute(spec.formula) .. '"' ..
             (spec.max and (' data-cost-max="' .. string.format('%d', spec.max) .. '"') or '') ..
             ' data-cost-format="' .. (spec.format or 'game') .. '"></span></span>'
     end
     local lines = { line('Next Level', 'next'), line('Spent', 'spent') }
     if spec.max then lines[#lines + 1] = line('To Max', 'tomax') end
-    if spec.note then lines[#lines + 1] = '<small>' .. spec.note .. '</small>' end
-    return '<span class="gt-cost-block"><span class="gt-cost-today">' .. (spec.today or '') .. '</span>' ..
-        '<span class="gt-costs" style="display:none">' .. table.concat(lines, '<br>') .. '</span></span>'
+    if spec.note then lines[#lines + 1] = '<small style="display:block">' .. spec.note .. '</small>' end
+    -- Not gt-cost or gt-costs: those are the card foot's own classes (Template:GameTable/styles.css).
+    return '<span class="gt-calc-block"><span class="gt-calc-today">' .. (spec.today or '') .. '</span>' ..
+        '<span class="gt-calc-lines" style="display:none">' .. table.concat(lines) .. '</span></span>'
 end
 
 --- A box over a per-level table (the GameCalculator gadget): a number N, and each

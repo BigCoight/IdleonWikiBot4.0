@@ -16,15 +16,21 @@ The additions (decisions 1, 2, 4, 5 and 7 in `context/decisions/calculators_w28.
   `sumlevels(from, to, expr)`: `expr` summed with `L` from `from` to `to - 1`,
   whole levels; more than 1,000,000 levels gives NaN. `L` is bound only inside
   these two, and is not a dependency.
-- A cost line (`<span class="gt-cost" data-cost-what data-cost-formula
+- A cost line (`<span class="gt-calc-cost" data-cost-what data-cost-formula
   data-cost-max data-cost-format>` from `Module:GameTable`'s `costs`) in a row
   naming its level box becomes a formula field on that box: `next` is the cost at
   the level, `spent` the sum from 0 to it, `tomax` the sum from it to the max.
-  Its block (`.gt-cost-block`) shows the row's own text until a level is typed,
-  and the cost lines after.
+  Its block (`.gt-calc-block`) shows the row's own text until a level is typed,
+  and the cost lines after; an emptied box clears the lines' hover. Not
+  `gt-cost`: that is the card foot's own class in `Template:GameTable/styles.css`.
+- `coins` writes a figure below one coin (a cost of 0) as the figure, not as nothing.
 - `data-calculator-format="pick"` writes the entry of `data-calculator-choices`
   (a JSON list) at the value's index, as text: a per-level table's text column
   (the Emperor's reward by showdown).
+- A scope holds up to 2,000 fields, not mediawiki.org's 200: a table of upgrades
+  with a level box, a fill and three cost lines a row passes 200 at 40 rows
+  (Upgrade Vault 445, Wind Walker's compass about 800). A formula still runs only
+  when a field it reads changes.
 """
 
 from __future__ import annotations
@@ -48,11 +54,13 @@ HEADER_NEW = """ *  - a per-level fill (span.gt-per from Module:PerLevel) in a r
  *    whole levels within its min and max;
  *  - atlevel(level, expr) and sumlevels(from, to, expr): expr with L bound to a level,
  *    and summed over whole levels from `from` to `to` - 1 (the bot's cost formulas);
- *  - a cost line (span.gt-cost from Module:GameTable's costs) in a row naming its level
+ *  - a cost line (span.gt-calc-cost from Module:GameTable's costs) in a row naming its level
  *    box becomes the next level's cost, the cost spent to reach the level, or the cost
  *    from it to the max; its block shows the row's own text until a level is typed;
  *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
- *    value's index.
+ *    value's index;
+ *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
+ *  - coins writes a figure below one coin as the figure.
  * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
  */"""
 
@@ -135,7 +143,7 @@ COSTS_NEW = """\t\t\tthis.classList.add( 'gtc-field' );
 \t\t} );
 \t\t// idleon.wiki: each cost line becomes a field on its row's level box: the next
 \t\t// level's cost, the cost spent from 0, or the cost from the level to the max.
-\t\t$content.find( '[data-gt-level] .gt-cost' ).each( function () {
+\t\t$content.find( '[data-gt-level] .gt-calc-cost' ).each( function () {
 \t\t\tvar level = this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-level' );
 \t\t\tvar cost = this.dataset.costFormula, max = parseFloat( this.dataset.costMax ), formula;
 \t\t\tif ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || !cost || this.classList.contains( 'gtc-field' ) ) {
@@ -165,17 +173,39 @@ COSTS_NEW = """\t\t\tthis.classList.add( 'gtc-field' );
 \t};
 """
 
+LIMIT_OLD = """		if (elms.length > 200) {
+			console.log( "Too many calculator widgets on page" );
+"""
+LIMIT_NEW = """		// idleon.wiki: a table of upgrades with level boxes and cost lines holds hundreds.
+		if (elms.length > 2000) {
+			console.log( "Too many calculator widgets on page" );
+"""
+
 SHOW_AT = "\t\t\t// idleon.wiki: data-calculator-suffix follows a value, and only a value.\n"
 SHOW = """\t\t\t// idleon.wiki: a cost block shows its row's own text until a level is typed.
-\t\t\tif ( elm.classList.contains( 'gt-cost' ) && elm.closest( '.gt-cost-block' ) ) {
-\t\t\t\tvar block = elm.closest( '.gt-cost-block' ), typed = typeof res === 'number' && !isNaN( res );
-\t\t\t\tArray.prototype.forEach.call( block.querySelectorAll( '.gt-cost-today' ), function ( part ) {
+\t\t\tif ( elm.classList.contains( 'gt-calc-cost' ) && elm.closest( '.gt-calc-block' ) ) {
+\t\t\t\tvar block = elm.closest( '.gt-calc-block' ), typed = typeof res === 'number' && !isNaN( res );
+\t\t\t\tArray.prototype.forEach.call( block.querySelectorAll( '.gt-calc-today' ), function ( part ) {
 \t\t\t\t\tpart.style.display = typed ? 'none' : '';
 \t\t\t\t} );
-\t\t\t\tArray.prototype.forEach.call( block.querySelectorAll( '.gt-costs' ), function ( part ) {
-\t\t\t\t\tpart.style.display = typed ? '' : 'none';
+\t\t\t\tArray.prototype.forEach.call( block.querySelectorAll( '.gt-calc-lines' ), function ( part ) {
+\t\t\t\t\tpart.style.display = typed ? 'block' : 'none';
 \t\t\t\t} );
+\t\t\t\tif ( !typed ) {
+\t\t\t\t\telm.removeAttribute( 'title' );
+\t\t\t\t}
 \t\t\t}
+"""
+
+COINS_OLD = """\t\telm.title = fullNumber( Math.floor( res ) );
+\t};
+"""
+COINS_NEW = """\t\t// idleon.wiki: a figure below one coin (a cost of 0) is written as the figure.
+\t\tif ( !elm.firstChild ) {
+\t\t\telm.textContent = fullNumber( Math.floor( res ) );
+\t\t}
+\t\telm.title = fullNumber( Math.floor( res ) );
+\t};
 """
 
 
@@ -190,6 +220,8 @@ def patches() -> list[tuple[str, str]]:
         (PICK_OLD, PICK_NEW),
         (COSTS_OLD, COSTS_NEW),
         (SHOW_AT, SHOW + SHOW_AT),
+        (LIMIT_OLD, LIMIT_NEW),
+        (COINS_OLD, COINS_NEW),
     ]
 
 

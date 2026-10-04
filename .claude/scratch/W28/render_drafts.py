@@ -91,7 +91,7 @@ def main() -> None:
             "errors": parsed.count('class="error"') + parsed.count("scribunto-error"),
             "leaked": len(re.findall(r"\{\{|\}\}|\|\*\}\}", body)),
             "level boxes": parsed.count('class="gt-level"'),
-            "cost lines": parsed.count('class="gt-cost"'),
+            "cost lines": parsed.count('class="gt-calc-cost"'),
             "fills": parsed.count("gt-per"),
             "at boxes": parsed.count('class="gt-at '),
             "gadget category": GADGET_CATEGORY in expanded,
