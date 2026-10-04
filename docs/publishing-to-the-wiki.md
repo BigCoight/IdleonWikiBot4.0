@@ -327,6 +327,7 @@ sends nothing.
 | `Module:Gallery/data.json` | none: drawn from the JSON |
 | `Module:Gaming/data.json` | none: drawn from the JSON |
 | `Module:Gemshop/data.json` | `GemShop` |
+| `Module:Glyphs/data.json` | none: read by Module:GameTable to draw the game's glyphs |
 | `Module:Grimoire/data.json` | none: drawn from the JSON |
 | `Module:Guilds/data.json` | none: drawn from the JSON |
 | `Module:Islands/data.json` | none: drawn from the JSON |

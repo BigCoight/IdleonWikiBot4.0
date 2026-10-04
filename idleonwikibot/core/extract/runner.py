@@ -32,6 +32,7 @@ from idleonwikibot.core.extract.assets_pass import (
 )
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts_pass import facts_pass
+from idleonwikibot.core.extract.font_pass import FONTS_SECTION, font_pass
 from idleonwikibot.core.extract.grant_pass import GRANTS_SECTION, grant_pass
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.mbs_pass import (
@@ -56,6 +57,7 @@ from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 #: to know which module actually writes the file.
 __all__ = [
     "ASSETS_SECTION",
+    "FONTS_SECTION",
     "BEHAVIOURS_SECTION",
     "DIGEST_LENGTH",
     "Extractor",
@@ -116,6 +118,7 @@ def extract_bundle(
 
     results = section_pass(extractor, destination, indent)
     results += asset_pass(bundle.data, destination, indent, pak)
+    results += font_pass(bundle.data, destination, indent, pak)
     results += scene_pass(bundle.data, destination, indent, pak)
     results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
     results += save_key_pass(extractor.tree, destination, indent)

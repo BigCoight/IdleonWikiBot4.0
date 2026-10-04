@@ -78,7 +78,7 @@ local function said(text, fill)
     out = (out:gsub('@$', ''))
     out = (out:gsub('@', '<br>'))
     out = (out:gsub('[{}%$%^~]', function(mark) return fill[mark] or 'X' end))
-    return out
+    return T.glyphs(out, 'Sushi Station')
 end
 
 -- The game's text without the lines that only report the station's own state

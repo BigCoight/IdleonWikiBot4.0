@@ -66,6 +66,7 @@ from idleonwikibot.core.wiki.subjects import (
     gallery,
     gaming,
     gemshop,
+    glyphs,
     grimoire,
     guilds,
     islands,
@@ -238,6 +239,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     gaming.gaming_data,
     killroy.killroy_data,
     dungeons.dungeons_data,
+    glyphs.glyphs_data,
 )
 
 
