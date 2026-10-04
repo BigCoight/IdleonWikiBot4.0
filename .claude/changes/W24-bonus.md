@@ -4,7 +4,7 @@ bump: minor
 format: true
 renderer: false
 ---
-- **One per-level notation** (decisions 666-667, 673): `shared.curve` in the
+- **One per-level notation**: `shared.curve` in the
   bot and `Module:PerLevel` on the wiki write every fill from the curve the
   data publishes, never from text. Kinds: `add` (and `addDecay`), `decay`
   (with a base, and falling from it), `decayMulti`, `double`, `ceil`,
@@ -23,8 +23,7 @@ renderer: false
   description's `{` beside a digit as a plus; Farming's market; the Caverns'
   Fountain, Cove and Dawg Den amplifiers (the amplifiers as the game's
   `AmpDebuff` formulas); the guild bonus screen; the Kaleidoscope's lens.
-- **Tables whose rows lived in calls or notes** (part 2, decisions 668-689),
-  each drawn by its module from the data, the call keeping only its options:
+- **Tables whose rows lived in calls or notes**, each drawn by its module from the data, the call keeping only its options:
   - Guilds' bonus table and summary; Cooking's meal levels to the game's cap
     (160) as a board, with the plate pictures; Legend Talents' Research Grid
     extra max level, linked to its square, and their descriptions through
@@ -34,7 +33,8 @@ renderer: false
     area's enemy, NPCs, nodes, bosses, critters, minibosses, vendor, portals
     and the pictures its map and its scene code place; the wiki's own words on
     `Data:Worlds Notes`, read once per page through `Module:Worlds/Notes`
-    (`mw.loadData`); 4 rows stay hand-written (decision 684);
+    (`mw.loadData`); 4 rows stay hand-written (their sprite cannot be told
+    from the code);
   - The Caverns' `lampWishes` (the game's text per wish, its costs by wishes
     made), `monumentRewards` (each reward's first wave from the game's roll),
     `braveryLines` (every foe the game's, the 25th in the foe font: `;]` is
@@ -42,11 +42,10 @@ renderer: false
   - the four Alchemy Chart pages, drawn by `Module:Alchemy` `chart` (each
     bubble's value at levels 25 to 250 and at 1,000 and 10,000):
     `Module:BubbleGraph`, which they called, no longer exists.
-- **Notes that stood in for the game's text** (decisions 670, 688, 689): 16
-  removed, 4 trimmed to the line they add (a note's `after`, drawn under the
+- **Notes that stood in for the game's text**: 16 removed, 4 trimmed to the line they add (a note's `after`, drawn under the
   game's text, in `Module:CoralReef` and `Module:Laboratory`); the three
   Tesseract jewels name the upgrade that unlocks them (`unlockedBy`).
-  Legend Talents' 9 description notes went with Autolink (decision 679).
+  Legend Talents' 9 description notes gave way to `Module:Autolink`.
 - **Code facts** (new): `alchemy_bubble_fills`, `amp_debuffs`,
   `basic_cog_roll`, `bravery_overflow_name`, `compass_fills`,
   `fountain_fills`, `guild_bonus_screen`, `jar_collectible_pages`,
@@ -62,11 +61,11 @@ renderer: false
   ResearchLensFill, SceneMonster, ScenePicture, SushiKnowledgeBonus,
   SushiUpgradeFills; `repos.screen_fill` reads a screen's fill (its number and
   unit, a list picked by level, the pieces of a joined text).
-- **The check stays**: `.claude/scratch/bonus_sweep.py` renders every article
+- **The per-level check stays**: `bonus_sweep.py` renders every article
   that draws from bot data and fails on a raw game mark, an `X` the bot could
-  fill, or a fill missing its counter; `.claude/context/state/bonus-sweep-allow.json`
+  fill, or a fill missing its counter; its allowlist (`bonus-sweep-allow.json`)
   lists the hits that are not the bot's to fill, each with its reason.
-  Over 2,838 articles: before W24, 2,621 pages with a hit (21,311 marks,
+  Over 2,838 articles: before, 2,621 pages with a hit (21,311 marks,
   most of them footers quoting template names, and 335 X); after, 2 hits,
   both held below, with 104 accepted by the list.
 - **Published** with the maintainer's go after a sandbox pass and a red/green
@@ -75,7 +74,7 @@ renderer: false
   changed module purged after its publish (`Module:PerLevel`: 2,417).
 - **Held**, for the owner of the module: the Orion and Poppy Megafeather and
   Megafish footnotes (their data holds the step; `Module:Orion` and
-  `Module:Poppy` are W28's while it runs), Tesseract's Beyond All Limits and
+  `Module:Poppy` are being changed by another task), Tesseract's Beyond All Limits and
   Spelunking's page reads (same). Pictures the wiki lacks: GrimoireUpg52-54,
   Emporium Depth Charge Disposal, Emporium Optimal Optometry.
 
@@ -84,9 +83,10 @@ renderer: false
 new fact. Not measured by a two-sided export. `renderer: false`: nothing under
 `core/logic` changed and no rendered rule text moved.
 
-Verified in `wt-W24`, which holds build 1.22 (`extract --version 1.22
+Verified in the branch's worktree, which holds build 1.22 (`extract --version 1.22
 --facts-only`: 150 records, 817 s, none refused). Touched test files and the
 tests importing the changed modules (20 files): 277 passed, 24 skipped (build
 1.20d, not in this checkout). The full suite was not run. `ruff` passes on the
 95 changed Python files; `mypy` reports 1 error there, in
-`repos/item/item_source_repo.py:131`, which W24 does not change (main's).
+`repos/item/item_source_repo.py:131`, which this branch does not change (it is
+`main`'s).
