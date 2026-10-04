@@ -14,6 +14,13 @@ whole before a wiki task.** A wiki task is numbered in series **W** on the board
   new task on the board; it is not built in the same session. No background
   agent or workflow writes code, files or wiki pages without the
   maintainer's explicit go.
+- **Nothing on the wiki names Claude, a task or a decision** (the maintainer,
+  2026-10-04). No "Claude", no `.claude/` path, no task number (`W28`,
+  `Task 8`), no decision number, in page text, notes, module and gadget
+  comments, or edit summaries. A summary says what changed in the wiki's terms
+  ("Wind Walker: compass costs drawn from the game"); a comment states the rule
+  itself, not where it was decided. The same holds for change fragments and
+  release notes. A game's own "W8" (World 8) is the game's text and stays.
 - **Only through `api.php`** (`https://idleon.wiki/api.php`). Never open the wiki
   in a browser, to read or to write.
 - **The credentials file is the maintainer's.** It sits beside the checkout
@@ -250,6 +257,13 @@ them.
   `frame:preprocess` its output (as `Module:CardTable` and `Module:ItemSources`
   do). Otherwise call `require('Module:NumberFormater')` directly.
 - A row template wraps its cell: `{{#if:{{{Chance|}}}|{{Chancedisplay|{{{Chance}}}}}|&mdash;}}`.
+- **Coins have one list: `Module:CoinDisplay/coins.json`**, the coin names
+  Copper first, each a hundred of the one before. `Module:CoinDisplay` reads it
+  with `mw.loadJsonData`; the calculator gadget and `Common.js`'s
+  `coindisplay` read it through `api.php` (`index.php?action=raw` serves a
+  Cloudflare challenge to scripts). No module, gadget or script holds a coin
+  list of its own; a coin price in Lua goes through `{{Coindisplay}}`. A new
+  coin is one line at the end of that page.
 
 ## Boards: `Module:GameTable`'s `p.cards`
 

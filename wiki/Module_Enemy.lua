@@ -497,7 +497,7 @@ local DROP_COLUMNS = { { id = 'icon', head = 'Icon', align = 'center' }, { id = 
 
 -- A droptable: its rows, with each shared table's rows under its heading.
 local function dropTable(frame, caption, drawn)
-    -- Always cards (the maintainer, W26), whatever the rows read like.
+    -- Always cards, whatever the rows read like.
     local out = T.draw(frame, { name = 'drops', form = 'upgrade', class = 'wikitable mw-collapsible CenterColumn1Image',
         style = 'min-width:60%', caption = caption, rows = drawn, columns = DROP_COLUMNS })
     if onArticle() then out = out .. '\n[[Category:Droptables]]' end
