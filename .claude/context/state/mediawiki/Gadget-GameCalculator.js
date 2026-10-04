@@ -38,7 +38,8 @@
  *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
  *    value's index;
  *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
- *  - coins writes a figure below one coin as the figure;
+ *  - coins reads its coins from Module:CoinDisplay/coins.json (the full number until it
+ *    arrives) and writes a figure below one coin as the figure;
  *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), and every kind
  *    counts from the level plus data-offset.
  * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
@@ -1070,12 +1071,20 @@
 		}
 		return img;
 	};
-	// Coins as Module:CoinDisplay lists them, Copper first: each coin is a
-	// hundred of the one below, and the highest takes whatever is left. A new
-	// coin is added to the end of both lists.
-	var COINS = [ 'Copper', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void', 'Lustre', 'Starfire', 'Dreadlo',
-		'Godshard', 'Sunder', 'Tydal', 'Marbiglass', 'Orberal', 'Eclipse', 'Neuro', 'Isometric', 'Cyber', 'Synthesis',
-		'Polarity', 'Solaris', 'Nebula', 'Aurora', 'Abyssal', 'Twilight' ];
+	// The coins in the game, ordered by value, from Module:CoinDisplay/coins.json:
+	// the one list every coin display on the wiki reads (Module:CoinDisplay and
+	// Common.js read it too). A new coin is added there, not here. Each coin is a
+	// hundred of the one below, and the highest takes whatever is left. Fetched
+	// once per page through the API (index.php?action=raw is behind a Cloudflare
+	// challenge for scripts); the browser keeps it for an hour.
+	var COINS = null;
+	var coinsLoaded = $.getJSON( mw.config.get( 'wgScriptPath' ) + '/api.php', {
+		action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main',
+		titles: 'Module:CoinDisplay/coins.json', format: 'json', formatversion: 2,
+		maxage: 3600, smaxage: 3600
+	} ).then( function ( answer ) {
+		COINS = JSON.parse( answer.query.pages[ 0 ].revisions[ 0 ].slots.main.content );
+	} );
 	// A whole number's decimal digits: the 15 a double holds, zeros below them,
 	// so a coin past the 15th digit shows nothing rather than rounding noise.
 	var digitsOf = function ( n ) {
@@ -1090,6 +1099,17 @@
 		return digits;
 	};
 	var coins = function ( elm, res ) {
+		// Before the list arrives: the full number, and the coins once it does, from
+		// the field's latest value (a field drawn at page load is drawn again).
+		if ( !COINS ) {
+			elm.gtCoinValue = res;
+			elm.textContent = fullNumber( Math.floor( res ) );
+			elm.title = fullNumber( Math.floor( res ) );
+			coinsLoaded.then( function () {
+				coins( elm, elm.gtCoinValue );
+			} );
+			return;
+		}
 		var digits = digitsOf( Math.floor( res ) );
 		elm.textContent = '';
 		for ( var coin = 0; digits.length > 0; coin++ ) {
