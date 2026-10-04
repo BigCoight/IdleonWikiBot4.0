@@ -4,14 +4,14 @@ One row of [[Template:TalentTable]]. Presentation only; safe to edit.
 Notes are looked up per row rather than joined: Cargo's <code>join on</code> is
 an inner join, and most tab slots have no note.
 
-Each lookup carries three guards:
-
-* <code>more results text=</code> — otherwise Cargo appends a '''More...''' link to the value.
-* <code>AND <Field> LIKE '_%'</code> — a row that exists with an empty field is not the same as no row. Without this the field's label renders with nothing after it.
-* Joins on <code>NameKey</code>, which the bot writes. An apostrophe cannot be carried into a Cargo query.
-
-<code>ORDER BY Page DESC</code> puts a row naming this page above the
-<code>*</code> row.
+The note, level cap and source come from <code>p.note</code> in
+[[Module:Talent]], which reads the TalentNotes row naming this page first, then
+the <code>*</code> row. It returns the text through the page's own parse, so a
+note may hold <code>&lt;math&gt;</code> or <code>&lt;ref&gt;</code>: a
+<code>#cargo_query</code> renders those apart, and they reach the page as
+<code>UNIQ--math</code> markers. A row with an empty field counts as no row.
+The lookup joins on <code>NameKey</code>, which the bot writes; an apostrophe
+cannot be carried into a Cargo query.
 
 </noinclude><includeonly>{{Talent
 |name={{{Name|}}}
@@ -25,7 +25,7 @@ Each lookup carries three guards:
 |cooldown={{{Cooldown|}}}
 |actiontime={{{ActionTime|}}}
 |manacost={{{ManaCost|}}}
-|notes={{#cargo_query:tables=TalentNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}
-|max={{#cargo_query:tables=TalentNotes|fields=Max|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Max LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}
-|source={{#cargo_query:tables=TalentNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}
+|notes={{#invoke:Talent|note|Note|{{{NameKey|}}}}}
+|max={{#invoke:Talent|note|Max|{{{NameKey|}}}}}
+|source={{#invoke:Talent|note|Source|{{{NameKey|}}}}}
 }}</includeonly>

@@ -66,13 +66,6 @@ local PICTURE = {
 --- Monsters that have an article and are in no box: Bandit Bob is the NPC's page.
 local NOT_DRAWN = { Bandit_Bob = true }
 
---- Monsters with no picture uploaded yet (World 7's second half): the entry
---- template draws its own placeholder for them.
-local function pictureless(one)
-    return one.id:match('^w7b%d+$') ~= nil
-end
-
-local PLACEHOLDER = 'World_7_Embargo.gif'
 local ICON = '40x40px'
 
 --- A number written out in full: Numdisplay refuses an exponent below one and a
@@ -168,11 +161,8 @@ local function hover(one)
             (mw.ustring.gsub(tostring(value), '"', '&quot;')))
     end
     local suffix, extension = picture(one)
-    local image = ''
-    if not pictureless(one) then
-        image = string.format("&lt;i class='HeaderImage'&gt;&lt;img src='{{filepath:%s%s.%s|nowiki}}'&gt;&lt;/i&gt;",
-            title(one), suffix, extension)
-    end
+    local image = string.format("&lt;i class='HeaderImage'&gt;&lt;img src='{{filepath:%s%s.%s|nowiki}}'&gt;&lt;/i&gt;",
+        title(one), suffix, extension)
     local accuracy = one.accuracy or {}
     local respawn = one.scaled ~= 'crystal' and one.respawn ~= nil and Numbers.formatnumber(positional(one.respawn)) or nil
     return table.concat({
@@ -206,7 +196,6 @@ local function tile(frame, one, name)
     local suffix, extension = picture(one)
     return frame:expandTemplate { title = entry, args = {
         Name = title(one), Idle = suffix, Gif = extension, Tooltip = hover(one), Flat = '1',
-        w7 = pictureless(one) and '1' or nil,
     } }
 end
 
@@ -281,8 +270,7 @@ local function row(one)
     local cells, sorts = {}, {}
     local suffix, extension = picture(one)
     cells.name = '[[' .. one.page .. ']]'
-    cells.image = pictureless(one) and string.format('[[File:%s|%s|link=%s]]', PLACEHOLDER, ICON, one.page)
-        or string.format('[[File:%s%s.%s|%s|link=%s]]', one.page, suffix, extension, ICON, one.page)
+    cells.image = string.format('[[File:%s%s.%s|%s|link=%s]]', one.page, suffix, extension, ICON, one.page)
     cells.attack, sorts.attack = stat(one, one.attack)
     cells.health, sorts.health = stat(one, one.health)
     cells.speed, sorts.speed = '{{Numdisplay|' .. positional(one.speed) .. '}}', positional(one.speed)
