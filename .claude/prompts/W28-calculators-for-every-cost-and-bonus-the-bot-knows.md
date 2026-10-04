@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **After W25 merges** (it uses W25's calculator gadget). The read-only grouping and three sandbox drafts are the first stop. |
+| **Status** | **Ready** (W25 merged 2026-10-04; it uses W25's calculator gadget and `Module:PerLevel`). The read-only grouping and three sandbox drafts are the first stop. |
 
 **Why this model.** Opus: formulas traced from the bot's rule-running repositories into calculators across some fifty data pages, each checked against the game at three levels.
 
@@ -85,9 +85,12 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      and the architect adds it to the guide on `main`.
 
 7. VERIFY. All pass and you paste the output:
-         python -m pytest -q
-         python -m ruff check idleonwikibot tests
-         python -m mypy
+         python -m pytest -q <the test files your change touches>
+         python -m ruff check <the files you changed>
+         python -m mypy <the files you changed>
+   - **Never run the whole suite** (`pytest -q` with no files): the
+     maintainer's rule. Run the test files for the modules and subjects you
+     changed, and any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.**
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 

@@ -61,9 +61,9 @@ local function meal(name)
 end
 
 local function cost(one)
-    return '{{ItemDisplay|' .. one.item .. '}} x' .. T.amount(one.itemAmount) ..
-        '<br>' .. meal(one.meal) .. ' x' .. T.amount(one.mealAmount) ..
-        '<br>' .. spice(one.spice, one.spiceTerritory) .. ' x' .. T.amount(one.spiceAmount)
+    return T.amount(one.itemAmount) .. 'x {{ItemDisplay|' .. one.item .. '}}' ..
+        '<br>' .. T.amount(one.mealAmount) .. 'x ' .. meal(one.meal) ..
+        '<br>' .. T.amount(one.spiceAmount) .. 'x ' .. spice(one.spice, one.spiceTerritory)
 end
 
 -- A jewel's effect with both its values where the game writes one: "}x" is
@@ -97,7 +97,7 @@ function p.jewels(frame)
     return T.draw(frame, { name = 'jewels', notes = T.notes('Data:Laboratory Notes'), class = 'wikitable mw-collapsible',
         caption = 'Jewel Table',
         rows = rows(data.jewels, 'Console Jewel ', function(one) return both(one.text, one.value, one.withNode) end),
-        columns = { { id = 'picture', head = 'Image' }, { id = 'name', head = "style='width: 20%;' |Name" },
+        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 20%;' |Name" },
             { id = 'effect', head = 'Effect (Base/' .. data.nodeForJewels .. ' Node)' },
             { id = 'cost', head = "style='width: 23%;' |Jewel Spinner Cost" }, { id = 'next', head = 'Next Available' } } })
 end
@@ -112,7 +112,7 @@ function p.chips(frame)
     return T.draw(frame, { name = 'chips', notes = notes, class = 'wikitable mw-collapsible',
         caption = 'Chip Table',
         rows = rows(data.chips, 'Lab - ', effect),
-        columns = { { id = 'picture', head = 'Image' }, { id = 'name', head = "style='width: 17%;' | Name" },
+        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 17%;' | Name" },
             { id = 'effect', head = 'Effect' }, { id = 'cost', head = "style='width: 23%;' |Repository Cost" },
             { id = 'next', head = 'Next Available' } } })
 end

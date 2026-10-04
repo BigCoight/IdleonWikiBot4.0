@@ -149,7 +149,7 @@ function p.grandfroggers(frame)
         local stage = string.format('%d', one.stage)
         local named = (notes.get('grandfroggers', stage) or {}).boss or ('Stage ' .. stage)
         local lines = {}
-        for _, part in ipairs(one.ingredients) do lines[#lines + 1] = '* ' .. part.item .. ' x' .. T.amount(part.count) end
+        for _, part in ipairs(one.ingredients) do lines[#lines + 1] = '* ' .. T.amount(part.count) .. 'x ' .. part.item end
         rows[#rows + 1] = { key = stage, cells = {
             image = '[[File:' .. named .. ' Idle.gif|72px]]', boss = '[[' .. named .. ']]', parts = '\n' .. table.concat(lines, '\n'),
         } }
@@ -165,7 +165,7 @@ function p.summonItems(frame)
     for _, one in ipairs(data.grandfroggers) do
         if one.stage == stage then
             for _, part in ipairs(one.ingredients) do
-                rows[#rows + 1] = { key = part.item, cells = { item = '{{ItemDisplay|' .. part.item .. '}} ' .. T.amount(part.count) .. 'x' } }
+                rows[#rows + 1] = { key = part.item, cells = { item = T.amount(part.count) .. 'x {{ItemDisplay|' .. part.item .. '}}' } }
             end
         end
     end

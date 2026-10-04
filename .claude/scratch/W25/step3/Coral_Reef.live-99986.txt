@@ -1,0 +1,49 @@
+{{TableNotes|Coral Reef}}
+{{FeatureInfobox
+|world   = Shimmerfin Deep
+|unlock  = Rescuing the fish trapped in cages across Shimmerfin Deep for [[Humble Hugh]]
+|summary = Generates Reef Coral each day, used to level up each type of coral.
+}}
+[[File:Daily Coral.png|right|100px]]
+The [[Coral Reef]] is unlocked by rescuing fish trapped in cages across [[Worlds|Shimmerfin Deep]] as requested by [[Humble Hugh]]. Each rescued fish unlockes a new Coral type in the [[Coral Reef]] which can be accessed by clicking on these fish in [[Worlds#DT - Shimmerfin Grove|Shimmerfin Grove]]. Each day the Coral Reef generates Reef Coral which is used to level up each type of coral. 
+
+== Fish ==
+
+{{#invoke:CoralReef|fish}}
+
+== Corals ==
+
+{{#invoke:CoralReef|corals}}
+
+==Bonuses==
+{{Skillingbonus/head|Daily Coral}}
+|-
+|[[File:Shellslug Idle.gif]] [[Pets|Shellslug Pet]]||[[Pets]]||1.75x Daily Reef Coral (World 7 feature)
+|-
+|[[File:Coolral.png|link=]] Coolral|| [[Event Shop]]||Boosts daily gain for the [[Coral Reef]] in W7 by 1.30x
+|-
+|[[File:Daily Coral.png|36px]] More coral||[[Gem Shop]]||Boosts the amount of coral you get for the [[Coral Reef]] every day by 1.20x! Buying all ten would thus give a total bonus of 3.00x coral!
+|-
+|Coral Kid upg 6||[[Coral Kid]]||You now generate +% more Daily Coral for the [[Coral Reef]] back in town!
+|-
+|{{ItemDisplay|Reef Coral Statue}}||[[Statues]]||+% Daily Coral
+|-
+|Dancing Coral 1||[[Dancing Coral]]||+% Daily Reef Coral
+|-
+|Clamworks 6||[[The Clamworks]]||+20% extra daily Coral
+|-
+|Billroy's shop||[[Killroy's Slaughterhouse]]||Permanently boosts Daily Coral gain by +% 
+|-
+|{{ItemDisplay|Corale Stamp}}||[[Stamps]]||+% Daily Coral gain for the [[Coral Reef]]
+|-
+|{{AlchemyIcon|vial|Scale on Ice|Scaled Fragment}}||[[Vials]]|| +% daily Coral for the [[Coral Reef]]! I'm a bit of a miserly vial, so you'll be lucky to get even a few percent from me!
+|-
+|[[File:Legend Talent 20.png|36px]] Coral Restoration (Red 10)||[[Legend Talents]]||+(30% per level) more Daily Coral gained each and every day!
+|-
+|{{Icons|Gold Ball Shop 58}} [[Arcade#Gold_Ball_Shop|Gold Ball Shop]]||[[Arcade#Gold_Ball_Shop|Arcade]]||+% Daily Coral
+|-
+|[[File:Emporium Coral Conservationism.png|link=|72px]] Coral Conservationism||[[Sneaking]]||Boosts daily coral gain at the [[Coral Reef]] in World 7 in [[Worlds|Shimmerfin Deep]] Town in the game [[Main Page|Idleon]] on the Left side of the map  by 20%
+|-
+|{{ItemDisplay|Demonblub Card}}||[[Cards]]||+% Daily Coral (Passive)
+|-
+|}

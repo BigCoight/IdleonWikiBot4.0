@@ -105,7 +105,7 @@ function p.forgeTimes(frame)
     local rows = {}
     for _, one in ipairs(data.forge.ores) do
         rows[#rows + 1] = { key = one.ore, cells = {
-            ore = '{{ItemDisplay|' .. one.ore .. '}} x' .. T.amount(one.ores),
+            ore = T.amount(one.ores) .. 'x {{ItemDisplay|' .. one.ore .. '}}',
             time = T.amount(one.seconds) .. ' Seconds ({{#invoke:SecondsToTime|Main|Time=' .. whole(one.seconds) .. '}})',
             bar = '{{ItemDisplay|' .. one.bar .. '}}' ..
                 '{{Sources/datarow|Item=' .. one.bar .. '|Link=Forging{{!}}Forged from Ore}}',

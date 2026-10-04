@@ -1,0 +1,25 @@
+<includeonly>
+<div class='boxDiv GenericChild'
+data-x1='{{{x1}}}' data-x2='{{{x2}}}' data-func1='{{{form1}}}'
+data-y1='{{{y1}}}' data-y2='{{{y2}}}' data-func2='{{{form2}}}' data-offset2='{{{offset2|25}}}'
+data-z1='{{{z1}}}' data-z2='{{{z2}}}' data-func3='{{{form3}}}' data-offset3='{{{offset3|100}}}'
+data-max='{{{max|400}}}'>
+<h3>{{{name}}}</h3>
+[[File:{{{fileName}}}.png]] <span class='valInput'></span>
+<p>+<span class='result1'></span> {{{textArr1}}}<br />
++<span class='result2'></span> {{{textArr2}}}<br />
++<span class='result3'></span> {{{textArr3}}}</p>
+</div></includeonly><noinclude>
+<pre>
+{{Box
+|name=
+|fileName=
+|textArr1=
+|form1=
+|textArr2=
+|form2=
+|textArr3=
+|form3= 
+}}
+</pre>
+</noinclude>

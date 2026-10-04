@@ -14,8 +14,9 @@
 .gt-card {
 	min-width: 0;
 	padding: 6px 8px;
-	border: 1px solid rgba(128, 128, 128, 0.35);
-	border-radius: 6px;
+	border: 1px solid var(--accent-1);
+	border-radius: 3px;
+	background-color: var(--base-2);
 	text-align: center;
 	overflow-wrap: break-word;
 	word-break: normal;
@@ -40,8 +41,9 @@
 	align-items: flex-start;
 	margin: 3px 0;
 	padding: 6px 8px;
-	border: 1px solid rgba(128, 128, 128, 0.35);
-	border-radius: 6px;
+	border: 1px solid var(--accent-1);
+	border-radius: 3px;
+	background-color: var(--base-2);
 	overflow-wrap: break-word;
 	break-inside: avoid;
 }
@@ -51,7 +53,7 @@
 }
 
 .gt-cards-line:target {
-	outline: 2px solid rgba(128, 128, 128, 0.9);
+	outline: 2px solid var(--accent-1);
 }
 
 .gt-cards-line-number {
@@ -168,53 +170,49 @@
 .gt-group {
 	padding: 4px 10px;
 	text-align: left;
-	background: rgba(128, 128, 128, 0.12);
+	background-color: var(--base-1);
 }
 
-/* Form upgrade, wider screen: a two-column list, name left, text and
-   fields right. */
+/* Form upgrade: a grid of cards at every width, about four on a wide
+   desktop and one on a phone; cards one height per row, content at the top.
+   A card reads name, fields, text, then any further text line. */
+/* Beside a page's floats (an infobox), so the pinned toggle is too. */
 .gt-up {
+	display: flow-root;
+	position: relative;
 	margin: 0.5em 0;
+}
+
+/* The [Collapse] toggle in the block's top right corner, on the caption's
+   line: floated, it would narrow the whole grid beside it. The list does
+   not clear floats, so cards sit beside a page's infobox. */
+.gt-up > .mw-collapsible-toggle {
+	position: absolute;
+	top: 0;
+	right: 0;
+	float: none;
+}
+
+.gt-up > .mw-collapsible-toggle + .gt-list {
+	margin-top: 1.6em;
 }
 
 /* The cards themselves, under the caption: the part that folds. */
 .gt-list {
-	border: 1px solid rgba(128, 128, 128, 0.45);
-	border-radius: 6px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	align-items: stretch;
+	gap: 8px;
 }
 
 .gt-item {
-	display: grid;
-	grid-template-columns: minmax(9em, 14em) 1fr;
-	grid-template-areas: "head body" "head chips";
-	align-items: start;
-	gap: 2px 12px;
-	padding: 6px 10px;
-	border-bottom: 1px solid rgba(128, 128, 128, 0.25);
-}
-
-.gt-item:last-child {
-	border-bottom: 0;
-}
-
-/* A card with no text: its fields beside the name, centred, in a grid of
-   columns that line up from row to row. */
-@media screen and (min-width: 851px) {
-	.gt-item.gt-bare {
-		grid-template-areas: "head chips";
-		align-items: center;
-	}
-
-	.gt-bare .gt-chips {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
-		gap: 2px 14px;
-	}
-}
-
-/* A list with no name column: the first column as wide as its picture. */
-.gt-up-untitled .gt-item {
-	grid-template-columns: max-content 1fr;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 8px 10px;
+	border: 1px solid var(--accent-1);
+	border-radius: 3px;
+	background-color: var(--base-2);
 }
 
 /* A further text column: a labelled line under the text. */
@@ -223,7 +221,6 @@
 }
 
 .gt-more .gt-label {
-	opacity: 0.75;
 	font-size: 0.85em;
 	margin-right: 6px;
 }
@@ -234,20 +231,30 @@
 }
 
 .gt-head {
-	grid-area: head;
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	margin-bottom: 6px;
 	font-weight: bold;
 }
 
 /* A picture in a box of the table's size (gt-pic-32 ... gt-pic-80), centred,
-   so the names beside the pictures line up. */
-.gt-pic {
+   so the names beside the pictures line up; a taller picture (a walking
+   sprite) makes its box taller rather than spilling out of it. */
+.gt-pic,
+.gt-name > span[typeof="mw:File"]:first-child {
 	flex: none;
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+
+.gt-name > span[typeof="mw:File"]:first-child {
+	display: inline-flex;
+	width: 48px;
+	min-height: 48px;
+	margin-right: 6px;
+	vertical-align: middle;
 }
 
 .gt-pic img {
@@ -260,26 +267,25 @@
 
 .gt-pic-32 .gt-pic {
 	width: 32px;
-	height: 32px;
+	min-height: 32px;
 }
 
 .gt-pic-48 .gt-pic {
 	width: 48px;
-	height: 48px;
+	min-height: 48px;
 }
 
 .gt-pic-64 .gt-pic {
 	width: 64px;
-	height: 64px;
+	min-height: 64px;
 }
 
 .gt-pic-80 .gt-pic {
 	width: 80px;
-	height: 80px;
+	min-height: 80px;
 }
 
 .gt-body {
-	grid-area: body;
 	line-height: 1.45;
 }
 
@@ -288,10 +294,10 @@
 }
 
 .gt-chips {
-	grid-area: chips;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 2px 14px;
+	gap: 6px;
+	margin: 0 0 6px;
 	font-size: 0.85em;
 }
 
@@ -300,20 +306,40 @@
 	align-items: center;
 	gap: 6px;
 	min-width: 0;
+	padding: 2px 10px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 12px;
+	background-color: var(--base-1);
 	line-height: 1.4;
 }
 
-.gt-chip .gt-label {
-	opacity: 0.75;
+/* A long value (a list of costs) wraps inside its chip, never past the card. */
+.gt-chip {
+	flex-wrap: wrap;
+	max-width: 100%;
 }
 
-.gt-chip .gt-value,
-.gt-chip .gt-value span,
-.gt-chip .gt-value a {
+/* A label holding a picture ([[File:Smithing.png]]LV) stays on one line. */
+.gt-chip .gt-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	white-space: nowrap;
+}
+
+.gt-chip .gt-value {
+	display: inline-block;
+	font-weight: bold;
+}
+
+/* The value's own pieces only: a tooltip's hidden copy ({{Chancedisplay}}'s
+   text-only percentage) stays hidden. */
+.gt-chip .gt-value > span,
+.gt-chip .gt-value > a {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
-	font-weight: bold;
+	vertical-align: middle;
 }
 
 .gt-chip img {
@@ -322,45 +348,54 @@
 	width: auto;
 }
 
+.gt-costs {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: auto;
+	padding-top: 6px;
+	border-top: 1px solid var(--contrast-3);
+}
+
+.gt-body {
+	padding-bottom: 6px;
+}
+
+.gt-cost {
+	display: grid;
+	grid-template-columns: minmax(5.5em, max-content) minmax(0, 1fr);
+	gap: 2px 10px;
+	align-items: baseline;
+}
+
+/* A foot field with no label: its value takes the line. */
+.gt-cost.gt-unlabelled {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.gt-cost .gt-label {
+	font-size: 0.85em;
+}
+
+.gt-cost .gt-value {
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.gt-cost .gt-value img {
+	vertical-align: middle;
+	max-height: 80px;
+	width: auto;
+}
+
 @media screen and (max-width: 850px) {
-	/* Form upgrade, narrow: a card per row, the fields as chips above the
-	   text; cards one height per row, content at the top. */
-	.gt-list {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-		align-items: stretch;
-		gap: 8px;
-		border: 0;
-	}
-
-	.gt-item {
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		padding: 8px 10px;
-		border: 1px solid rgba(128, 128, 128, 0.45);
-		border-radius: 6px;
-		background: rgba(128, 128, 128, 0.06);
-	}
-
-	.gt-item:last-child {
-		border-bottom: 1px solid rgba(128, 128, 128, 0.45);
-	}
-
-	.gt-head {
-		margin-bottom: 6px;
-	}
-
-	.gt-chips {
-		gap: 6px;
-		margin: 0 0 6px;
-	}
-
-	.gt-chip {
-		padding: 2px 10px;
-		border: 1px solid rgba(128, 128, 128, 0.45);
-		border-radius: 999px;
-		background: rgba(128, 128, 128, 0.12);
+	/* A table's caption wraps and stays in view while the table scrolls, so
+	   its [Collapse] is on the screen. */
+	.gt-scroll table.gt-table > caption {
+		position: sticky;
+		left: 0;
+		max-width: calc(100vw - 32px);
+		white-space: normal;
 	}
 
 	/* Form numbers, narrow: each row a card, each cell a label and value
@@ -388,7 +423,7 @@
 
 	.gt-ncards > tbody {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 		align-items: stretch;
 		gap: 8px;
 	}
@@ -399,9 +434,9 @@
 
 	.gt-ncards tr {
 		padding: 8px 10px;
-		border: 1px solid rgba(128, 128, 128, 0.45);
-		border-radius: 6px;
-		background: rgba(128, 128, 128, 0.06);
+		border: 1px solid var(--accent-1);
+		border-radius: 3px;
+		background-color: var(--base-2);
 	}
 
 	.gt-ncards td,
@@ -437,6 +472,7 @@
 		padding: 0;
 		border: 0;
 		background: transparent;
+		box-shadow: none;
 	}
 
 	.gt-ncards tr.gt-group > td,
@@ -451,7 +487,6 @@
 
 	.gt-ncards .gt-cell-label {
 		display: inline;
-		opacity: 0.75;
 		text-align: left;
 	}
 

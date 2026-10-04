@@ -1,0 +1,164 @@
+W25 sandbox test of the GameCalculator calculators: the draft of [[Template:FarmUpg]] (copy at [[User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg]]) with the arguments Module:Farming's marketCalc passes. Compare with [[Farming/Market]].
+
+<div class="GenericFlex">
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=1
+|cost=2
+|costExponent=2
+|cropId=0
+|cropIdIncrement=2
+|marketType=First
+|max=20
+|name=LAND PLOTS
+|textArr=You get { extra plots of land to plant crops in
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=2
+|cost=2
+|costExponent=1.13
+|cropId=1
+|cropIdIncrement=0.18
+|marketType=Normal
+|max=500
+|name=STRONGER VINES
+|textArr=+{% chance for +1 crop when fully grown
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=1
+|cost=3
+|costExponent=1.12
+|cropId=7
+|cropIdIncrement=0.15
+|marketType=Normal
+|max=500
+|name=NUTRITIOUS SOIL
+|textArr=+{% growth speed for all land
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=3
+|cost=6
+|costExponent=1.1
+|cropId=21
+|cropIdIncrement=0.14
+|marketType=Normal
+|max=500
+|name=SMARTER SEEDS
+|textArr=+{% farming EXP gain from all sources
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=15
+|cost=10
+|costExponent=1.1
+|cropId=46
+|cropIdIncrement=0.09
+|marketType=Normal
+|max=500
+|name=BIOLOGY BOOST
+|textArr=+{% chance of crop evolution, or 'next crop' chance
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=3
+|cost=15
+|costExponent=1.2
+|cropId=30
+|cropIdIncrement=0.12
+|marketType=Normal
+|max=500
+|name=PRODUCT DOUBLER
+|textArr=+{% chance for crops to be worth 2x when collected
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=2
+|cost=25
+|costExponent=1.15
+|cropId=61
+|cropIdIncrement=0.11
+|marketType=Normal
+|max=500
+|name=MORE BEENZ
+|textArr=+{% magic beans gained when trading in crops
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=3
+|cost=30
+|costExponent=1.2
+|cropId=84
+|cropIdIncrement=0.11
+|marketType=Normal
+|max=500
+|name=RANK BOOST
+|textArr=Plots earn +{% more Rank XP when a crop is collected
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=1
+|cost=10
+|costExponent=1.1
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=1
+|name=OVERGROWTH
+|textArr=Unlocks Overgrowth (OG). Each OG doubles crop value ~ EXP
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=0.8
+|cost=15
+|costExponent=1.08
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=500
+|name=EVOLUTION GMO
+|textArr=&#123;1 + 0.008 per level&#125;x crop evolution chance per crop you have 200 of
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=0.3
+|cost=25
+|costExponent=1.155
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=500
+|name=SPEED GMO
+|textArr=+{% growth speed per crop you have 1000 of
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=1
+|cost=40
+|costExponent=1.06
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=500
+|name=OG FERTILIZER
+|textArr=&#123;1 + 0.01 per level&#125;x higher chance for Overgrowth to occur
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=1
+|cost=60
+|costExponent=1.095
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=100
+|name=EXP GMO
+|textArr=+{% farming EXP gain crop you have 2500 of
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=1
+|cost=80
+|costExponent=1.05
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=1
+|name=LAND RANK
+|textArr=Each plot now gets Rank XP when a crop is collected.
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=0.02
+|cost=150
+|costExponent=1.125
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=500
+|name=VALUE GMO
+|textArr=+{% crop value per per crop you have 10000 of
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/FarmUpg|bonusPerLvl=0.5
+|cost=250
+|costExponent=1.2
+|cropId=2
+|cropIdIncrement=0.1
+|marketType=Night
+|max=50
+|name=SUPER GMO
+|textArr=+{% all 'GMO' bonuses per crop you have 100K
+}}
+</div>

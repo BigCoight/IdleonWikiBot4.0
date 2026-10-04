@@ -1,0 +1,213 @@
+W25 sandbox test of the GameCalculator calculators: the draft of [[Template:Prayer]] (copy at [[User:BigCoight/sandbox/W25 Calculators/Template/Prayer]]) with the arguments written on [[Prayers]]. Compare with [[Prayers]].
+
+<div class="GenericFlex">
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Big Brain Time
+|bonus=+(num1)% Class EXP
+|curse=+(num2)% Max HP for all monsters
+|var1=30
+|var2=250
+|id=0
+|mult=100
+|wave=10
+|zone=1
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Skilled Dimwit
+|bonus=+(num1)% Skill Efficiency
+|curse=-(num2)% Skill EXP Gain
+|var1=30
+|var2=20
+|id=1
+|mult=300
+|wave=25
+|zone=1
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Unending Energy
+|bonus=+(num1)% Class and Skill EXP
+|curse=Max AFK time is now 10 hours. Use with caution
+|var1=25
+|var2=10
+|id=2
+|mult=600
+|wave=51
+|zone=1
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Shiny Snitch
+|bonus=Shiny Critters drop in bundles of (num1) instead of 1.
+|curse=Your Shiny chance is now x(num2) lower.
+|var1=20
+|var2=15
+|id=3
+|mult=1000
+|wave=81
+|zone=1
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Zerg Rushogen
+|bonus=+(num1)% AFK Gain Rate
+|curse=-(num2)% Carry Capacity
+|var1=5
+|var2=12
+|id=4
+|mult=3000
+|wave=121
+|zone=1
+|max=20
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Tachion of the Titans
+|bonus=Giant Monsters can now spawn on Monster Kill
+|curse=Giant Monsters can now spawn...
+|var1=10
+|var2=10
+|id=5
+|mult=100
+|wave=11
+|zone=2
+|max=2
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Balance of Precision
+|bonus=+(num1)% Total Accuracy
+|curse=-(num2)% Total Damage
+|var1=30
+|var2=5
+|id=6
+|mult=250
+|wave=31
+|zone=2
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Midas Minded
+|bonus=+(num1)% Drop Rate
+|curse=+(num2)% Max HP for all monsters
+|var1=20
+|var2=250
+|id=7
+|mult=700
+|wave=71
+|zone=2
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Jawbreaker
+|bonus=+(num1)% Coins from Monsters
+|curse=+(num2)% Max HP for all monsters
+|var1=40
+|var2=200
+|id=8
+|mult=1500
+|wave=101
+|zone=2
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=The Royal Sampler
+|bonus=+(num1)% 3d Printer Sample Size
+|curse=-(num2)% All Exp Gain. Remove all samples to Unequip.
+|var1=15
+|var2=30
+|id=9
+|mult=100
+|wave=21
+|zone=3
+|max=20
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Antifun Spirit
+|bonus=+(num1)% Minigame Reward Multi
+|curse=Minigames cost (num2) plays per attempt.
+|var1=700
+|var2=9
+|id=10
+|mult=600
+|wave=41
+|zone=3
+|max=10
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Circular Criticals
+|bonus=+(num1)% Critical Hit Chance
+|curse=-(num2)% Critical Damage
+|var1=10
+|var2=15
+|id=11
+|mult=2000
+|wave=71
+|zone=3
+|max=20
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Ruck Sack
+|bonus=+(num1)% Carry Capacity
+|curse=-(num2)% AFK Gain Rate
+|var1=30
+|var2=15
+|id=12
+|mult=4500
+|wave=111
+|zone=3
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Fibers of Absence
+|bonus=+(num1)% Kills for Deathnote and opening portals
+|curse=-(num2)% Total Damage
+|var1=30
+|var2=15
+|id=13
+|mult=100
+|wave=21
+|zone=4
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Vacuous Tissue
+|bonus=+100% Dungeon Credits and Flurbos from Boosted Runs
+|curse=Use 2x Dungeon Passes per run.
+|var1=10
+|var2=10
+|id=14
+|mult=10
+|wave=51
+|zone=4
+|max=1
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Beefy For Real
+|bonus=+(num1)% Total Damage
+|curse=-(num2)% Total Defence and Accuracy
+|var1=20
+|var2=10
+|id=15
+|mult=5000
+|wave=121
+|zone=4
+|max=40
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Balance of Pain
+|bonus=+(num1)% Multikill per Damage Tier
+|curse=-(num2)% Total Defence and Accuracy
+|var1=8
+|var2=15
+|id=16
+|mult=100
+|wave=21
+|zone=5
+|max=30
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Balance of Proficiency
+|bonus=+(num1)% Skill EXP Gain
+|curse=-(num2)% Skill Efficiency
+|var1=30
+|var2=20
+|id=17
+|mult=1000
+|wave=51
+|zone=5
+|max=50
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Prayer|name=Glitterbug
+|bonus=+(num1)% chance for Giant Mobs to summon 2 Crystal Mobs
+|curse=Giant Mobs are (num2)% less likely to spawn.
+|var1=30
+|var2=20
+|id=18
+|mult=7000
+|wave=131
+|zone=5
+|max=30
+}}
+</div>

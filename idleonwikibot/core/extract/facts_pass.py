@@ -80,6 +80,7 @@ from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
 from idleonwikibot.core.extract.killroy_shop_rules import KILLROY_SHOP
 from idleonwikibot.core.extract.lab_board import LAB_BOARD
 from idleonwikibot.core.extract.lamp_wish_costs import LAMP_WISH_COSTS
+from idleonwikibot.core.extract.language_fonts import LANGUAGE_FONTS
 from idleonwikibot.core.extract.legend_talent_fills import LEGEND_TALENT_FILLS
 from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.core.extract.locate import parse
@@ -216,6 +217,7 @@ FACTS: tuple[Fact, ...] = (
     POST_OFFICE_REWARDS,
     COLOSSEUM_CHESTS,
     CLAMWORKS_NAMES,
+    LANGUAGE_FONTS,
     CORAL_FILLS,
     ARCADE_GRANTS,
     ARCADE_BALL,

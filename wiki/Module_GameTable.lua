@@ -13,6 +13,25 @@
 local Numbers = require('Module:NumberFormater')
 local Notes = require('Module:Notes')
 
+-- Default titles: "<module>|<table name>" (a board's id) to the title a table
+-- drawn without a caption takes; a `*` in a key matches any run of text
+-- ("Arcade|bucket*"). An article's |caption= stands over it.
+local TITLES = 'Module:GameTable/titles.json'
+
+local function defaultTitle(frame, name)
+    local ok, titles = pcall(mw.loadJsonData, TITLES)
+    if not ok or not titles or not frame then return nil end
+    local key = (frame:getTitle() or ''):gsub('^Module:', '') .. '|' .. tostring(name or '')
+    if titles[key] then return titles[key] end
+    for pattern, title in pairs(titles) do
+        if pattern:find('*', 1, true) then
+            local lua = '^' .. pattern:gsub('[%^%$%(%)%%%.%[%]%+%-%?]', '%%%0'):gsub('%*', '.*') .. '$'
+            if key:match(lua) then return title end
+        end
+    end
+    return nil
+end
+
 local p = {}
 
 --- An amount as {{Numdisplay}} draws it: the game's notation, the full figure
@@ -45,8 +64,9 @@ end
 --- `['{'] = '+{10 per level}'`-style strings are the subject's to build. A mark
 --- with no fill that the game fills from a save is X. `@` is a line break,
 --- a run of them one, none at either end. A line with no Latin letter or digit
---- in it (the game's picture glyphs, 貴貯) is left out.
-function p.text(text, fill)
+--- in it (the game's picture glyphs, 貴貯) is left out. `screen`, where given,
+--- names the screen that writes the text, and its glyphs are drawn (p.glyphs).
+function p.text(text, fill, screen)
     fill = fill or {}
     -- One pass over the game's text, so a filled mark's own braces are never
     -- read as marks.
@@ -56,7 +76,35 @@ function p.text(text, fill)
         line = mw.text.trim(line)
         if line:find('[%w]') then lines[#lines + 1] = line end
     end
-    return (table.concat(lines, '<br>'):gsub('%s+', ' '))
+    return p.glyphs((table.concat(lines, '<br>'):gsub('%s+', ' ')), screen)
+end
+
+--- The game's picture glyphs in finished wikitext, drawn as the wiki draws
+--- them for a text the screen `screen` writes (Module:Glyphs/data.json names
+--- each screen's font). An icon is its picture at its own size, a letter
+--- glyph is its letter, and a text written wholly in glyphs is one picture. A
+--- character with no rule for the screen's font stays as it is. Call it last:
+--- it changes no ASCII, so a helper's marks and line breaks are done first and
+--- cannot reach into the [[File:]] links it writes.
+function p.glyphs(text, screen)
+    text = tostring(text or '')
+    if not text:find('[\227-\239]') then return text end
+    local map = mw.loadJsonData('Module:Glyphs/data.json')
+    local function picture(drawn)
+        return '[[File:' .. drawn.file .. '|middle|link=|alt=' .. drawn.alt .. ']]'
+    end
+    local whole = map.wholes[mw.text.trim(text)]
+    if whole then return picture(whole) end
+    -- A font's number is a key of `fonts`; JSON decoding makes it a number.
+    local number = map.screens[screen]
+    local font = number and (map.fonts[number] or map.fonts[tostring(number)])
+    if not font then return text end
+    return (text:gsub('[\227-\239][\128-\191][\128-\191]', function(character)
+        local drawn = font[character]
+        if not drawn then return character end
+        if drawn.file then return picture(drawn) end
+        return drawn.text
+    end))
 end
 
 --- The game's text without the lines that report the player's running total
@@ -103,10 +151,12 @@ function p.area(name)
     return '{{Area|' .. name .. '}}'
 end
 
---- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`.
+--- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`, written by
+--- Module:PerLevel so the GameCalculator gadget can compute it from a level box.
 function p.perLevel(value)
-    return '{' .. (string.format('%.10g', value)) .. ' per level}'
+    return require('Module:PerLevel').text({ kind = 'add', per = value })
 end
+
 
 --- A reader of one subject's notes page. `get(table, row)` returns the note's
 --- arguments (and records the row as drawn); `problems(table)` returns error
@@ -179,6 +229,28 @@ local function headText(head)
     return mw.text.trim(rest or head)
 end
 
+-- Words in a field's head that mark it as a cost or a material.
+local COSTLY = { 'cost', 'price', 'currency', 'item', 'liquid', 'material', 'ingredient', 'recipe', 'requirement' }
+
+-- Whether an upgrade card's field is big (a cost, a material, a list),
+-- drawn at the card's foot, or small (a number, a level, a word), drawn as
+-- a chip under the name. A column's `chip = 'big'` or `'small'` decides
+-- where the rule reads it wrongly.
+local function bigField(column, cell)
+    if column.chip == 'big' then return true end
+    if column.chip == 'small' then return false end
+    local head = mw.ustring.lower(plain(headText(column.head)))
+    for _, word in ipairs(COSTLY) do
+        if head:find(word, 1, true) then return true end
+    end
+    local s = tostring(cell or '')
+    -- A list of lines, or a named thing: an item, or a picture with a name.
+    if s:find('<br', 1, true) or s:find('\n', 1, true) then return true end
+    if s:find('{{ItemDisplay', 1, true) or s:find('{{Icons|[^}]*text=') then return true end
+    local letters = plain(s):gsub('[^%a]', ''):gsub('^[KMBTQEx]+$', '')
+    return s:find('[[File:', 1, true) ~= nil and #letters >= 3
+end
+
 
 -- A row's cells with the editors' notes applied, and the note itself.
 local function noted(spec, row)
@@ -234,11 +306,65 @@ end
 
 local FORMS = { table = true, upgrade = true, numbers = true }
 
+-- Words that make a row's first cell a step, not a name (Level 3, Tier 2).
+local STEPS = { 'level', 'lv', 'lvl', 'tier', 'wave', 'rank', 'stage', 'floor', 'day', 'week', 'round' }
+
+-- The words a cell shows, a template read as the text it draws: its text=,
+-- or its last argument ({{ItemDisplay|Copper Ore}}, {{Numdisplay|1}}).
+local function shownText(cell)
+    local s = tostring(cell or ''):gsub('{{([^{}]*)}}', function(inner)
+        return inner:match('|%s*text%s*=%s*([^|]*)') or inner:match('|%s*([^|=]*)%s*$') or ''
+    end)
+    return plain(s)
+end
+
+-- Whether a table's rows lead with a name: the first headed column that is
+-- not a picture names the row, and its cells are short words, never a
+-- number, a quantity or a step.
+local function leadsWithName(spec, role, title)
+    local first
+    for _, column in ipairs(spec.columns) do
+        if column.head and role[column.id] ~= 'image' then first = column.id break end
+    end
+    if not first or first ~= title then return false end
+    -- Every row is read for a blank name (a row continuing the one above: a
+    -- grouped table); the first 12 for the name's form.
+    local seen = 0
+    for _, row in ipairs(spec.rows) do
+        if not row.raw then
+            local s = shownText(row.cells[title])
+            if s == '' then return false end
+            if seen < 12 then
+                -- An editor's note in brackets beside the name does not count.
+                local bare = mw.text.trim((s:gsub('%b()', '')))
+                if not mw.ustring.find(bare, '^%a') or mw.ustring.len(bare) > 40 then return false end
+                local word = mw.ustring.lower(mw.ustring.match(s, '^(%a+)') or '')
+                for _, step in ipairs(STEPS) do
+                    if word == step and mw.ustring.find(s, '^%a+%.?%s*%d') then return false end
+                end
+                seen = seen + 1
+            end
+        end
+    end
+    return seen > 0
+end
+
+-- Whether a raw row is data (cells of its own) rather than a group heading.
+local function rawData(spec)
+    for _, row in ipairs(spec.rows) do
+        if row.raw and (row.raw:find('||', 1, true) or select(2, row.raw:gsub('\n[|!]', '')) > 1) then
+            return true
+        end
+    end
+    return false
+end
+
 -- The form: the article's `style=` over the subject's `form` over the rule.
 -- The rule keeps a table where cards would not help: entries side by side,
--- columns without headings, one column, or three short columns or fewer; a
--- text column makes upgrade cards; names and numbers make number cards.
-local function formOf(frame, spec, role)
+-- columns without headings, one column, rows that are levels or steps, or
+-- two columns; a text column, or a row that leads with a name and has two
+-- fields or more, makes upgrade cards; numbers otherwise make number cards.
+local function formOf(frame, spec, role, title)
     local style = frame and frame.args and frame.args.style
     if style and FORMS[style] then return style end
     if spec.form and FORMS[spec.form] then return spec.form end
@@ -259,6 +385,7 @@ local function formOf(frame, spec, role)
     end
     if unnamed > 1 or columns <= 1 then return 'table' end
     if long then return 'upgrade' end
+    if columns >= 3 and title and leadsWithName(spec, role, title) and not rawData(spec) then return 'upgrade' end
     if columns <= 3 then return 'table' end
     return 'numbers'
 end
@@ -281,8 +408,62 @@ end
 
 -- A table (form table), or number cards (form numbers: the same table, each
 -- cell carrying its column's name, shown as a card on a narrow screen).
+--- Level boxes (the GameCalculator gadget). A row whose cells hold a per-level
+--- fill (Module:PerLevel's span.gt-per, counted by level) gets one level box;
+--- the gadget turns every fill in the row into its value at that level. The box
+--- is lvl<row key> (letters, digits and _), unique in its table, so a note's
+--- GameCalculator formula can read it; a row whose cell holds a formula naming
+--- its box gets the box too, fill or not. A row's maxLevel caps it; it starts
+--- at 0. `level = false` in the spec, or `|level=no` on the #invoke, draws none.
+local function levelNames(frame, spec)
+    local wanted = spec.level ~= false
+    local asked = frame and frame.args and frame.args.level
+    if asked == 'no' or asked == '0' or asked == 'false' then wanted = false end
+    local names, used, any = {}, {}, false
+    if not wanted then return names, false end
+    for at, row in ipairs(spec.rows) do
+        if not row.raw then
+            local cells = noted(spec, row)
+            local name = 'lvl' .. tostring(row.key or at):gsub('[^%w_]', '_')
+            local fill = false
+            for _, column in ipairs(spec.columns) do
+                local cell = tostring(cells[column.id] or '')
+                for span in cell:gmatch('<span class="gt%-per"[^>]*>') do
+                    if not span:find('data-counter=', 1, true) then fill = true end
+                end
+                if cell:find('formula', 1, true) and cell:find('%f[%w_]' .. name .. '%f[^%w_]') then fill = true end
+            end
+            if fill then
+                if used[name] then name = name .. '_' .. at end
+                used[name], names[row], any = true, name, true
+            end
+        end
+    end
+    return names, any
+end
+
+-- The box is an input shaped like a chip: the chip's border, radius, surface
+-- colour and font size, the placeholder Lv while empty. It holds as many digits
+-- as the row's max level has (3 without a max), plus the room Chrome keeps for
+-- the number arrows; the gadget copies the field's style onto the input. On a
+-- card it is pinned to the head's top right corner, and a long name wraps beside it.
+local function levelBox(name, row, pinned)
+    local max = row.maxLevel and string.format('%d', row.maxLevel)
+    local digits = math.max(2, max and #max or 3)
+    return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
+        (pinned and ';margin-left:auto;align-self:flex-start' or '') .. '">' ..
+        '<span class="gtc-field" id="gtc-field-' .. name ..
+        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' ..
+        (max and (' data-calculator-max="' .. max .. '"') or '') ..
+        ' style="width:calc(' .. digits .. 'ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;' ..
+        'color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;' ..
+        'padding:1px 4px 1px 8px;line-height:1.4"></span></span>'
+end
+
 local function drawTable(frame, spec, role, title, filled, cards)
-    local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') .. '"' ..
+    local levels, anyLevel = spec.levels or {}, spec.anyLevel
+    local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') ..
+        (anyLevel and ' gtc-container' or '') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') .. (spec.attrs and (' ' .. spec.attrs) or '') }
     -- A caption does not wrap (the site's caption.nowrap): a collapsed table hides
     -- what overflows it, and a wrapped caption pushes its [Expand] below the fold.
@@ -339,15 +520,24 @@ local function drawTable(frame, spec, role, title, filled, cards)
             -- row.line, or the editors' TableNote ...|row=style='...'.
             if row.line and row.line ~= '' then rowAttr = row.line end
             if note and note.row and note.row ~= '' then rowAttr = note.row end
+            local level = levels[row]
+            -- One entry a row marks the row; entries side by side (perRow) share a
+            -- row, so each entry's cells carry its mark.
+            local shared = (spec.perRow or 1) > 1
+            if level and not shared then rowAttr = (rowAttr or '') .. ' data-gt-level="' .. level .. '"' end
             local attrs = row.attrs or {}
-            for _, column in ipairs(spec.columns) do
+            for at, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
+                if level and (column.id == title or (not title and at == 1)) then
+                    cell = cell .. ' ' .. levelBox(level, row)
+                end
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
                 local class = cellClass(column, role, title)
                 if cards and not filled[column.id] then class = class .. ' gt-none' end
                 if class ~= '' and not (attr and attr:find('class=', 1, true)) then
                     attr = 'class="' .. mw.text.trim(class) .. '"' .. (attr and (' ' .. attr) or '')
                 end
+                if level and shared then attr = (attr and (attr .. ' ') or '') .. 'data-gt-level="' .. level .. '"' end
                 if cards and column.id ~= title and role[column.id] ~= 'image' then
                     if plain(cell) == '' then cell = '&mdash;' end
                     cell = '<span class="gt-cell-label">' .. labels[column.id] .. '</span>' ..
@@ -396,9 +586,24 @@ local function drawUpgrades(frame, spec, role, title, filled)
     local class = ' ' .. (spec.class or '') .. ' '
     local folds = class:find(' mw-collapsible ', 1, true) and
         (' mw-collapsible' .. (class:find(' mw-collapsed ', 1, true) and ' mw-collapsed' or '')) or ''
-    local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. folds .. '">' }
+    local levels = spec.levels or {}
+    local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. folds ..
+        (spec.anyLevel and ' gtc-container' or '') .. '">' }
     if spec.caption and spec.caption ~= '' then
         out[#out + 1] = '<div class="gt-caption">' .. spec.caption .. '</div>'
+    end
+    -- A column is a foot field when any row's value is big, so a field sits in
+    -- one place on every card.
+    local foot = {}
+    for _, column in ipairs(spec.columns) do
+        if column.id ~= title and role[column.id] ~= 'image' and role[column.id] ~= 'long' and filled[column.id] then
+            for _, row in ipairs(spec.rows) do
+                if not row.raw and not blank(row.cells[column.id]) and bigField(column, row.cells[column.id]) then
+                    foot[column.id] = true
+                    break
+                end
+            end
+        end
     end
     out[#out + 1] = '<div class="gt-list' .. (folds ~= '' and ' mw-collapsible-content' or '') .. '">'
     for _, row in ipairs(spec.rows) do
@@ -412,33 +617,45 @@ local function drawUpgrades(frame, spec, role, title, filled)
             local cells, note = noted(spec, row)
             local line = row.line or ''
             if note and note.row and note.row ~= '' then line = ' ' .. note.row end
+            if levels[row] then line = line .. ' data-gt-level="' .. levels[row] .. '"' end
             -- A cell's id (an anchor other pages link to) moves to the card.
             for _, attr in pairs(row.attrs or {}) do
                 local id = attr:match('id="([^"]*)"')
                 if id then line = line .. ' id="' .. id .. '"' end
             end
-            local image, body, chips, more = '', '', {}, {}
+            local image, body, chips, more, costs = '', '', {}, {}, {}
             for _, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
                 if column.id == title then
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
                     if image == '' and cell ~= '' then image = cell end
+                elseif blank(cell) and foot[column.id] then
+                    -- A foot field keeps its line, a dash, so cards list the same lines.
+                    costs[#costs + 1] = '<div class="gt-cost"><span class="gt-label">' .. headText(column.head) ..
+                        '</span><span class="gt-value">&mdash;</span></div>'
                 elseif blank(cell) then
-                    -- no chip or line for a field with no data
+                    -- no chip for a field with no data
                 elseif role[column.id] == 'long' and body == '' then
                     body = cell
                 elseif role[column.id] == 'long' then
                     -- A further text column: a labelled line under the text.
                     more[#more + 1] = '<div class="gt-more"><span class="gt-label">' .. headText(column.head) ..
                         '</span>\n' .. cell .. '\n</div>'
+                elseif foot[column.id] then
+                    -- A column with no head draws its value alone.
+                    local label = headText(column.head)
+                    costs[#costs + 1] = '<div class="gt-cost' .. (label == '' and ' gt-unlabelled' or '') .. '">' ..
+                        (label ~= '' and ('<span class="gt-label">' .. label .. '</span>') or '') ..
+                        '<span class="gt-value">' .. cell .. '</span></div>'
                 elseif filled[column.id] then
                     chips[#chips + 1] = '<span class="gt-chip"><span class="gt-label">' .. headText(column.head) ..
                         '</span><span class="gt-value">' .. cell .. '</span></span>'
                 end
             end
             local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
-                (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '')
+                (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '') ..
+                (levels[row] and levelBox(levels[row], row, true) or '')
             -- The text and any further text lines in one block: on a wide screen
             -- the block fills one grid cell, and two blocks there overlap.
             local text = ''
@@ -449,7 +666,8 @@ local function drawUpgrades(frame, spec, role, title, filled)
             -- A card with no text (gt-bare) is its fields alone, laid out as a grid.
             out[#out + 1] = '<div class="gt-item' .. (text == '' and ' gt-bare' or '') .. '"' .. line .. '>' ..
                 (head ~= '' and ('<div class="gt-head">' .. head .. '</div>') or '') ..
-                '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text .. '</div>'
+                '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text ..
+                (#costs > 0 and ('<div class="gt-costs">' .. table.concat(costs, '') .. '</div>') or '') .. '</div>'
         end
     end
     out[#out + 1] = '</div></div>'
@@ -472,7 +690,10 @@ end
 ---                       column with no head sits under the one before it (a
 ---                       head written `colspan="2" | Upgrade`); `role` ('long',
 ---                       'plain', 'number' or 'image') sets the column's role
----                       where measuring its text before expansion misreads it
+---                       where measuring its text before expansion misreads it;
+---                       `chip` ('big' or 'small') places an upgrade card's field
+---                       at the card's foot or under its name where the rule
+---                       (a cost, a material or a list is big) misreads it
 ---   rows               a list of { key = <row key>, cells = { effect = '...', ... } };
 ---                       a row's `attrs` maps a column id to that cell's attributes
 ---                       (`id="Quick_Ref_Access"`), and a row with `raw` is written
@@ -480,15 +701,20 @@ end
 ---   head                false leaves out the heading row (the rows' own `raw` heads)
 ---   perRow              entries drawn side by side in one row (default 1); the
 ---                       columns (and their heads, repeated) are one entry's
+---   level               false draws no level boxes (a row with a per-level fill
+---                       gets one, see levelNames); an article's `|level=no` does
+---                       the same; a row's `maxLevel` caps its box
 ---   notes, name         the notes reader and the table's name in it; a note on
 ---                       row `before <row>` with `raw=` draws that wikitext as a
 ---                       row of its own before <row>
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`; `row` is written on the row's own |- line.
 function p.draw(frame, spec)
+    if not spec.caption or spec.caption == '' then spec.caption = defaultTitle(frame, spec.name) end
     local role, title, filled = roles(spec)
     if spec.title == false then title = nil elseif spec.title then title = spec.title end
-    local form = formOf(frame, spec, role)
+    local form = formOf(frame, spec, role, title)
+    spec.levels, spec.anyLevel = levelNames(frame, spec)
     local drawn
     if form == 'upgrade' then
         drawn = drawUpgrades(frame, spec, role, title, filled)
@@ -496,6 +722,8 @@ function p.draw(frame, spec)
         drawn = drawTable(frame, spec, role, title, filled, form == 'numbers')
     end
     local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }), drawn }
+    -- The GameCalculator gadget loads only on pages in its category.
+    if spec.anyLevel then out[#out + 1] = '[[Category:Pages using gadget GameCalculator]]' end
     if spec.notes then
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
     end
@@ -536,6 +764,7 @@ end
 --- drawn below the board. Each card spans two of the board's half-columns, so a
 --- row the game draws half a card across sits half a column over. `spec` holds:
 ---   id        the board's anchor, unique on the page; key lines are id-1, id-2..
+---   caption   the board's title (else Module:GameTable/titles.json's, keyed by id)
 ---   columns   the board's width in cards
 ---   compact   true for tiles and a key at every width (a board too wide
 ---             for its full text on a desktop: the Research Grid)
@@ -565,7 +794,9 @@ function p.cards(frame, spec)
     end
     board[#board + 1] = '</div>'
     key[#key + 1] = '</div>'
+    local caption = (spec.caption and spec.caption ~= '') and spec.caption or defaultTitle(frame, spec.id)
     return frame:preprocess(frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        (caption and ('\n<div class="gt-caption">' .. caption .. '</div>') or '') ..
         '\n' .. table.concat(board, '\n') .. '\n' .. table.concat(key, '\n'))
 end
 

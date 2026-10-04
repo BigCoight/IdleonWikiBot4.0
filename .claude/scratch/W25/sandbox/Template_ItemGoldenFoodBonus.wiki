@@ -1,0 +1,28 @@
+<noinclude>
+A golden food's bonus, as a calculator a reader types an amount into. Drawn by
+[[Template:ItemSections]] on a golden food's page.
+
+The GameCalculator gadget computes it (fields written by
+[[Template:GameCalculator]]): the bonus for a stack of foods, and the smallest
+stack reaching a target bonus; the two fill each other in.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Fills !! Notes
+|-
+| <code>1</code> || <code>GoldenFoods.Amount</code> || What one food is worth.
+|-
+| <code>2</code> || <code>GoldenFoods.Effect</code> || The bonus sentence. Its <code>[</code> is where the figure goes.
+|-
+| <code>name</code> || the heading and the picture || Defaults to the page's name.
+|}
+
+=== Usage ===
+<pre>{{ItemGoldenFoodBonus|30|+[% Mining Efficiency}}</pre>
+</noinclude><includeonly><!--
+  --><div class="bonusDiv gtc-container"><!--
+    --><div class="bonusHead">{{{name|{{PAGENAME}}}}} Bonus</div><!--
+    -->{{#vardefine:ItemGoldenFoodBonus|{{#invoke:String|replace|source={{{2|}}}|pattern=[|replace={{GameCalculator|class=result|type=plain|formula=goldfood({{{1|0}}}, qty)|default=0}}|plain=true}}}}<!--
+    --><p>[[File:{{{name|{{PAGENAME}}}}}.png|36px]]<br>{{GameCalculator|id=qty|placeholder=Quantity|size=8|min=0|step=1|formula=goldfoodstack({{{1|0}}}, target)}} <span class="tooltip" style="border-bottom: 0;">{{GameCalculator|id=target|placeholder=Target Bonus|size=8|min=0|step=0.01|formula=goldfood({{{1|0}}}, qty)}}<span style="min-width: 100px;">Desired Bonus Value</span></span></p><!--
+    --><p>{{#var:ItemGoldenFoodBonus}}</p><!--
+  --></div></includeonly>

@@ -31,7 +31,7 @@ from pathlib import Path
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki import data_pages, glyphs
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import DataPage
 from idleonwikibot.repos.version import Version
@@ -108,6 +108,8 @@ def run_wiki_data(args: argparse.Namespace) -> int:
     for page in owned:
         print(f"  {len(page.text):8,} bytes  {page.title}")
     print(f"{len(owned)} pages -> {root}")
+    for line in glyphs.unmapped((page.title, page.text) for page in owned):
+        print(f"  glyph not drawn  {line}")
     print()
     print("nothing was sent. `wiki-update` puts these on the wiki.")
     return 0

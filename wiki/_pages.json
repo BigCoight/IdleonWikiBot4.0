@@ -1310,5 +1310,13 @@
  {
   "file": "Template_TrapBoxTierStore.wiki",
   "title": "Template:TrapBoxTierStore"
+ },
+ {
+  "file": "Module_GameTable_titles.json",
+  "title": "Module:GameTable/titles.json"
+ },
+ {
+  "file": "Template_GameCalculator.wiki",
+  "title": "Template:GameCalculator"
  }
 ]

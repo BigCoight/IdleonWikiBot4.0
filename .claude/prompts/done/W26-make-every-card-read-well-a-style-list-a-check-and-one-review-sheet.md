@@ -1,19 +1,19 @@
-# Dispatch prompt — Task W29
+# Dispatch prompt — Task W26
 
 | | |
 | --- | --- |
-| **Task** | W29 — Draw the game's font icons in place of their characters |
-| **Brief** | [`.claude/tasks/W29-draw-the-games-font-icons-in-place-of-their-characters.md`](../tasks/W29-draw-the-games-font-icons-in-place-of-their-characters.md) |
+| **Task** | W26 — Make every card read well: a style list, a check, and one review sheet |
+| **Brief** | [`.claude/tasks/W26-make-every-card-read-well-a-style-list-a-check-and-one-review-sheet.md`](../tasks/W26-make-every-card-read-well-a-style-list-a-check-and-one-review-sheet.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **M** |
-| **Status** | **Ready.** Locating and cutting the 15 characters from the game's fonts, read-only, is the first stop. |
+| **Status** | **Ready.** The review sheet with the seed rules applied on the sandbox is the first stop. |
 
-**Why this model.** Opus: glyphs traced from the game's bitmap fonts (BMFont `.fnt` maps) to the pictures they draw, told apart from layout characters, and a text helper every bot table uses.
+**Why this model.** Opus: a review of every bot table's cards against a style list, judged by eye at three widths, turned into rules that change one module and stylesheet every bot table depends on.
 
-**Why this effort.** `high`: uploads and a module every bot table uses; each glyph is shown beside the game's own screen text before anything is published.
+**Why this effort.** `high`: one stylesheet or module edit reaches every bot table at once; the check script and the review sheet prove each change before it is published.
 
-**Where it runs.** The worker branches from `main`, reads the guide (Files section) and the brief, and reads the game's fonts from the archived pak of 1.22.
+**Where it runs.** The worker branches from `main` (W19 merged), reads the guide and W19's decisions, and uses the built-in browser pane at the `mobile` and `desktop` presets (and 850 px).
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -24,8 +24,8 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W29 — Draw the game's font icons in place of their characters
-BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W29-draw-the-games-font-icons-in-place-of-their-characters.md
+TASK: W26 — Make every card read well: a style list, a check, and one review sheet
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W26-make-every-card-read-well-a-style-list-a-check-and-one-review-sheet.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
@@ -44,9 +44,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W29-glyphs main
+         git switch -c task-W26-cards main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W29-glyphs ../wt-W29 main
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W26-cards ../wt-W26 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -71,28 +71,39 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
      counts.
-   - **Part 1 is read-only and a stop**: each of the 15 characters located
-     in the game's fonts, cut, shown beside the game's screen text, judged
-     icon or layout, and matched against existing wiki files by SHA-1, with
-     the brief's questions.
-   - **Files**: wiki names, SHA-1 dedupe, no overwrite without a go.
-   - **The text helper reaches every bot table**: render before and after,
-     publish with the maintainer's go, then scan for any CJK character left.
-   - **Repositories**: whether this task may build the glyph map is the
-     brief's question 1; until answered, it goes to the Master Architect.
+   - **The maintainer reviews one page, not every table**: build the review
+     sheet (`User:<account>/sandbox/Card Review`, one sample card from every
+     bot table, through the live module), run a reviewer pass against the
+     style list first, and show what is left. Each comment becomes a rule
+     applied to every table of its kind.
+   - **The first stop**: the sheet with the seed rules (quantity first, recipe
+     source last, cards in a grid, the Main Page's frame) applied on the
+     sandbox, at 375 px, 850 px and desktop, before anything is published.
+   - **The skin's variables, not copied colours** (`var(--accent-1)`,
+     `var(--base-2)`, `var(--accent-2)`).
+   - **The check stays**: `.claude/scratch/card_check.py` flags what a script
+     can see, and is re-run at the end.
+   - **W24, W25 and W26 run at the same time.** Build every live edit on the
+     current page with its revision guard; merge `main` before touching a
+     module another of them has changed. W25 holds its `Module:GameTable`
+     changes until W26 merges.
+   - **Repositories**: this task builds none.
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 
 7. VERIFY. All pass and you paste the output:
-         python -m pytest -q
-         python -m ruff check idleonwikibot tests
-         python -m mypy
+         python -m pytest -q <the test files your change touches>
+         python -m ruff check <the files you changed>
+         python -m mypy <the files you changed>
+   - **Never run the whole suite** (`pytest -q` with no files): the
+     maintainer's rule. Run the test files for the modules and subjects you
+     changed, and any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.**
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 
 8. FINISH. Only if step 7 passed.
-   - **`git branch --show-current` must say `task-W29-glyphs`.**
-   - Write `.claude/changes/W29-glyphs.md` in the same commit:
+   - **`git branch --show-current` must say `task-W26-cards`.**
+   - Write `.claude/changes/W26-cards.md` in the same commit:
      `bump:` minor. `format:` true only if exported data's shape changed --
      export one capture with old code and new and compare the keys.
      `renderer:` true if rendered logic text moved. Say where the suite ran and

@@ -177,7 +177,7 @@ function p.cells(frame)
             attack = T.amount(one.attackEvery) .. ' s',
             dps = T.amount(one.dps),
             passive = one.passive and T.text(one.passive) or '&mdash;',
-            special = one.special and T.text(one.special) or '&mdash;',
+            special = one.special and T.text(one.special, nil, 'Jelly Operator Cells') or '&mdash;',
         } }
     end
     return T.draw(frame, { name = 'cells', notes = notes, caption = frame.args.caption,

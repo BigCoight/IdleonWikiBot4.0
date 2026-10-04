@@ -1,0 +1,641 @@
+W25 sandbox test of the GameCalculator calculators: the draft of [[Template:ItemStampBonus]] (copy at [[User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus]]) with the arguments Module:ItemSections passes on each item's page. Compare with each item's own page.
+
+=== [[Tomahawk Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=6|x2=40|interval=4|offset=3|materialBase=5|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={}% Total Damage|material=Copper Bar
+|name=Tomahawk Stamp
+}}
+
+=== [[Sword Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=3|materialBase=3|materialGrowth=5|coinBase=10|coinGrowth=1.2|text={} Base Damage|material=Spore Cap
+|name=Sword Stamp
+}}
+
+=== [[Heart Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=3|materialBase=5|materialGrowth=6|coinBase=15|coinGrowth=1.2|text={} Base HP|material=Oak Logs
+|name=Heart Stamp
+}}
+
+=== [[Mana Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=6|materialGrowth=6|coinBase=30|coinGrowth=1.2|text={} Base MP|material=Copper Ore
+|name=Mana Stamp
+}}
+
+=== [[Target Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=3|materialBase=5|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={} Base Accuracy|material=Thread
+|name=Target Stamp
+}}
+
+=== [[Shield Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=3|materialBase=5|materialGrowth=7|coinBase=50|coinGrowth=1.3|text={} Base Defence|material=Iron Ore
+|name=Shield Stamp
+}}
+
+=== [[Fist Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=20|materialGrowth=7|coinBase=50|coinGrowth=1.3|text={} STR|material=Bleach Logs
+|name=Fist Stamp
+}}
+
+=== [[Pickaxe Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=0|materialBase=5|materialGrowth=4|coinBase=10|coinGrowth=1.2|text={} Mining Efficiency|material=Oak Logs
+|name=Pickaxe Stamp
+}}
+
+=== [[Hatchet Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=0|materialBase=10|materialGrowth=4|coinBase=10|coinGrowth=1.2|text={} Choppin Efficiency|material=Thread
+|name=Hatchet Stamp
+}}
+
+=== [[Questin Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=70|x2=50|interval=10|offset=3|materialBase=30|materialGrowth=6|coinBase=500|coinGrowth=1.32|text={}% Quest EXP|material=Slime Sludge
+|name=Questin Stamp
+}}
+
+=== [[Manamoar Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=3|offset=2|materialBase=25|materialGrowth=6|coinBase=75|coinGrowth=1.32|text={} Base MP|material=Glublin Ear
+|name=Manamoar Stamp
+}}
+
+=== [[Kapow Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=8|x2=40|interval=3|offset=6|materialBase=20|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={}% Critical Damage|material=Trusty Nails
+|name=Kapow Stamp
+}}
+
+=== [[Vitality Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=4|offset=6|materialBase=25|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={} Base HP|material=Snake Skin
+|name=Vitality Stamp
+}}
+
+=== [[Choppin' Bag Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=0|materialBase=25|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={} Choppin Carry Cap|material=Carrot Cube
+|name=Choppin' Bag Stamp
+}}
+
+=== [[Anvil Zoomer Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=25|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={}% Anvil Production Spd|material=Copper Ore
+|name=Anvil Zoomer Stamp
+}}
+
+=== [[Fishing Rod Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=5|offset=0|materialBase=50|materialGrowth=6|coinBase=1000|coinGrowth=1.32|text={} Fishing Efficiency|material=Fly
+|name=Fishing Rod Stamp
+}}
+
+=== [[Longsword Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=4|offset=6|materialBase=10|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={} Base Damage|material=Bean Slices
+|name=Longsword Stamp
+}}
+
+=== [[Clover Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=6|materialBase=1|materialGrowth=2|coinBase=300|coinGrowth=1.38|text={} LUK|material=Iron Platebody
+|name=Clover Stamp
+}}
+
+=== [[Scimitar Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=3|x2=0|interval=4|offset=0|materialBase=75|materialGrowth=7|coinBase=2000|coinGrowth=1.33|text={} Base Damage|material=Goldfish
+|name=Scimitar Stamp
+}}
+
+=== [[Bullseye Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=5|offset=0|materialBase=100|materialGrowth=10|coinBase=5000|coinGrowth=1.36|text={} Base Accuracy|material=Sentient Cereal
+|name=Bullseye Stamp
+}}
+
+=== [[Feather Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=5|x2=50|interval=5|offset=0|materialBase=25|materialGrowth=6|coinBase=2500|coinGrowth=1.3|text={} Base Move Speed|material=Coconotnotto
+|name=Feather Stamp
+}}
+
+=== [[Polearm Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=16|x2=40|interval=6|offset=0|materialBase=1|materialGrowth=2|coinBase=3000|coinGrowth=1.3|text={}% Total Damage|material=Steel Axe
+|name=Polearm Stamp
+}}
+
+=== [[Violence Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=3|offset=0|materialBase=10|materialGrowth=7|coinBase=10000|coinGrowth=1.3|text={} STR|material=Dementia Ore
+|name=Violence Stamp
+}}
+
+=== [[Lil' Mining Baggy Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=0|materialBase=25|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={} Mining Carry Cap|material=Jungle Logs
+|name=Lil' Mining Baggy Stamp
+}}
+
+=== [[Twin Ores Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=15|x2=40|interval=5|offset=0|materialBase=1|materialGrowth=3|coinBase=10000|coinGrowth=1.3|text={}% Multi Ore Chance|material=Thief Hood
+|name=Twin Ores Stamp
+}}
+
+=== [[Duplogs Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=15|x2=40|interval=5|offset=0|materialBase=1|materialGrowth=3|coinBase=20000|coinGrowth=1.3|text={}% Multi Log Chance|material=Militia Helm
+|name=Duplogs Stamp
+}}
+
+=== [[Matty Bag Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=0|materialBase=1|materialGrowth=2|coinBase=50|coinGrowth=1.3|text={} Material Carry Cap|material=Cramped Material Pouch
+|name=Matty Bag Stamp
+}}
+
+=== [[Smart Dirt Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=25|materialGrowth=6|coinBase=80|coinGrowth=1.35|text={}% Mining Exp|material=Plank
+|name=Smart Dirt Stamp
+}}
+
+=== [[Cool Diggy Tool Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=10|offset=0|materialBase=1|materialGrowth=2|coinBase=35000|coinGrowth=1.4|text={} Mining Efficiency|material=Iron Hatchet
+|name=Cool Diggy Tool Stamp
+}}
+
+=== [[High IQ Lumber Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=25|materialGrowth=6|coinBase=80|coinGrowth=1.35|text={}% Choppin Exp|material=Bullfrog Horn
+|name=High IQ Lumber Stamp
+}}
+
+=== [[Swag Swingy Tool Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=10|offset=0|materialBase=1|materialGrowth=2|coinBase=50000|coinGrowth=1.36|text={} Choppin Efficiency|material=Copper Pickaxe
+|name=Swag Swingy Tool Stamp
+}}
+
+=== [[Book Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=20|materialGrowth=5|coinBase=50|coinGrowth=1.35|text={} WIS|material=Iron Bar
+|name=Book Stamp
+}}
+
+=== [[Battleaxe Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=10|x2=40|interval=4|offset=5|materialBase=15|materialGrowth=4|coinBase=50|coinGrowth=1.3|text={}% Total Damage|material=Grass Leaf
+|name=Battleaxe Stamp
+}}
+
+=== [[Crystallin]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=110|x2=50|interval=10|offset=3|materialBase=35|materialGrowth=8|coinBase=800|coinGrowth=1.31|text={}% Spawn Chance|material=Boring Brick
+|name=Crystallin
+}}
+
+=== [[Steve Sword]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=20|x2=60|interval=10|offset=0|materialBase=150|materialGrowth=5|coinBase=10000|coinGrowth=1.32|text={}% Total Damage|material=Fruitfly
+|name=Steve Sword
+}}
+
+=== [[Sukka Foo]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=20|x2=60|interval=10|offset=0|materialBase=3|materialGrowth=5|coinBase=10000|coinGrowth=1.34|text={}% Boss Damage|material=Amarok Slab
+|name=Sukka Foo
+}}
+
+=== [[Agile Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=0|materialBase=1|materialGrowth=4|coinBase=50|coinGrowth=1.3|text={} AGI|material=Copper Chopper
+|name=Agile Stamp
+}}
+
+=== [[Arcane Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=3|offset=0|materialBase=50|materialGrowth=7|coinBase=1550|coinGrowth=1.36|text={} Base WIS|material=Gold Bar
+|name=Arcane Stamp
+}}
+
+=== [[Blover Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=4|offset=0|materialBase=100|materialGrowth=7|coinBase=25000|coinGrowth=1.39|text={} Base LUK|material=Jellyfish
+|name=Blover Stamp
+}}
+
+=== [[Stat Graph Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=0|materialBase=2|materialGrowth=2|coinBase=2000|coinGrowth=1.36|text={} All Stats|material=Mystery Upgrade Stone I
+|name=Stat Graph Stamp
+}}
+
+=== [[Alch Go Brrr Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=4|offset=0|materialBase=40|materialGrowth=6|coinBase=800|coinGrowth=1.29|text={}% Alch Speed|material=Forest Fibres
+|name=Alch Go Brrr Stamp
+}}
+
+=== [[Brainstew Stamps]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=40|materialGrowth=6|coinBase=1250|coinGrowth=1.28|text={}% Alch Exp|material=Gold Ore
+|name=Brainstew Stamps
+}}
+
+=== [[Drippy Drop Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=60|materialGrowth=6|coinBase=1000|coinGrowth=1.3|text={}% Liquid Spd|material=Pocket Sand
+|name=Drippy Drop Stamp
+}}
+
+=== [[Droplots Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=0|materialBase=25|materialGrowth=4|coinBase=2500|coinGrowth=1.3|text={} Liquid Cap|material=Bloach
+|name=Droplots Stamp
+}}
+
+=== [[Fishhead Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=55|materialGrowth=9|coinBase=1500|coinGrowth=1.33|text={}% Fishing Exp|material=Megalodon Tooth
+|name=Fishhead Stamp
+}}
+
+=== [[Catch Net Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=5|offset=0|materialBase=50|materialGrowth=6|coinBase=1000|coinGrowth=1.3|text={} Catching Efficiency|material=Goldfish
+|name=Catch Net Stamp
+}}
+
+=== [[Fly Intel Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=40|materialGrowth=10|coinBase=1500|coinGrowth=1.33|text={}% Catching Exp|material=Crabby Cakey
+|name=Fly Intel Stamp
+}}
+
+=== [[Bag o Heads Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=8|offset=0|materialBase=35|materialGrowth=7|coinBase=1000|coinGrowth=1.3|text={}% Fish Carry Cap|material=Butterfly
+|name=Bag o Heads Stamp
+}}
+
+=== [[Holy Mackerel Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=20|x2=40|interval=5|offset=0|materialBase=30|materialGrowth=6|coinBase=1500|coinGrowth=1.3|text={}% Multifish Chance|material=Platinum Ore
+|name=Holy Mackerel Stamp
+}}
+
+=== [[Bugsack Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=8|offset=0|materialBase=35|materialGrowth=7|coinBase=1000|coinGrowth=1.3|text={}% Bug Carry Cap|material=Hermit Can
+|name=Bugsack Stamp
+}}
+
+=== [[Buzz Buzz Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=20|x2=40|interval=5|offset=0|materialBase=45|materialGrowth=6|coinBase=1500|coinGrowth=1.3|text={}% Multibug Chance|material=Potty Rolls
+|name=Buzz Buzz Stamp
+}}
+
+=== [[Mason Jar Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=4|offset=3|materialBase=1|materialGrowth=3|coinBase=4000|coinGrowth=1.28|text={}% All Carry Cap|material=Glass Shard
+|name=Mason Jar Stamp
+}}
+
+=== [[Potion Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=3|materialBase=50|materialGrowth=8|coinBase=1500|coinGrowth=1.305|text={}% Boost Food Effect|material=Icing Ironbite
+|name=Potion Stamp
+}}
+
+=== [[Golden Apple Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=4|offset=3|materialBase=2|materialGrowth=4|coinBase=3000|coinGrowth=1.3|text={}% Gold Food Effect|material=Golden Nomwich
+|name=Golden Apple Stamp
+}}
+
+=== [[Card Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=3|materialBase=25|materialGrowth=6|coinBase=1200|coinGrowth=1.31|text={}% Card Drop Rate|material=Furled Flag
+|name=Card Stamp
+}}
+
+=== [[Talent I Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=50|materialGrowth=10|coinBase=2000|coinGrowth=1.4|text={} Talent 1 Pts|material=Frog Leg
+|name=Talent I Stamp
+}}
+
+=== [[Talent II Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=200|materialGrowth=8|coinBase=4000|coinGrowth=1.35|text={} Talent 2 Pts|material=Pincer Arm
+|name=Talent II Stamp
+}}
+
+=== [[Talent III Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=20|materialGrowth=4|coinBase=40000|coinGrowth=1.35|text={} Talent 3 Pts|material=Arctic Leaf
+|name=Talent III Stamp
+}}
+
+=== [[Talent IV Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=2|materialGrowth=3|coinBase=300000000|coinGrowth=1.4|text={} Talent 4 Pts|material=Royal Suggma Urn
+|name=Talent IV Stamp
+}}
+
+=== [[Talent V Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=25|materialGrowth=6|coinBase=50|coinGrowth=1.3|text={} Talent 5 Pts|material=Copper Ore
+|name=Talent V Stamp
+}}
+
+=== [[Talent S Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=20|materialGrowth=4|coinBase=50|coinGrowth=1.3|text={} Star Talent Pts|material=Twisty Leaf
+|name=Talent S Stamp
+}}
+
+=== [[Buckler Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=7|offset=0|materialBase=25|materialGrowth=6|coinBase=2200|coinGrowth=1.305|text={} Base Defence|material=Platinum Bar
+|name=Buckler Stamp
+}}
+
+=== [[Hidey Box Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=10|offset=0|materialBase=100|materialGrowth=5|coinBase=7500|coinGrowth=1.3|text={} Trapping Efficiency|material=Crabbo
+|name=Hidey Box Stamp
+}}
+
+=== [[Purp Froge Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=125|materialGrowth=6|coinBase=10000|coinGrowth=1.3|text={}% Shiny Chance|material=Scorpie
+|name=Purp Froge Stamp
+}}
+
+=== [[Spikemouth Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=3|offset=0|materialBase=150|materialGrowth=6|coinBase=12500|coinGrowth=1.3|text={}% Trapping Exp|material=Mousey
+|name=Spikemouth Stamp
+}}
+
+=== [[Shiny Crab Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=3|offset=0|materialBase=200|materialGrowth=7|coinBase=15000|coinGrowth=1.3|text={}% Shiny Chance|material=Owlio
+|name=Shiny Crab Stamp
+}}
+
+=== [[Gear Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=3|offset=0|materialBase=100|materialGrowth=5|coinBase=10000|coinGrowth=1.3|text={}% Building Spd|material=Sticky Stick
+|name=Gear Stamp
+}}
+
+=== [[Stample Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=4|x2=30|interval=4|offset=0|materialBase=100|materialGrowth=6|coinBase=10000|coinGrowth=1.3|text={}% Sample Size|material=Floof Ploof
+|name=Stample Stamp
+}}
+
+=== [[Saw Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=3|offset=0|materialBase=20|materialGrowth=5|coinBase=15000|coinGrowth=1.3|text={}% Construction Exp|material=Dementia Bar
+|name=Saw Stamp
+}}
+
+=== [[SpoOoky Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=10|offset=0|materialBase=45|materialGrowth=6|coinBase=7500|coinGrowth=1.3|text={} Worship Efficiency|material=Forest Soul
+|name=SpoOoky Stamp
+}}
+
+=== [[Flowin Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=0|materialBase=2|materialGrowth=5|coinBase=15000|coinGrowth=1.3|text={}% Charging Speed|material=Redox Salts
+|name=Flowin Stamp
+}}
+
+=== [[Prayday Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=0|materialBase=150|materialGrowth=6|coinBase=10000|coinGrowth=1.3|text={}% Max Charge|material=Cracked Glass
+|name=Prayday Stamp
+}}
+
+=== [[Banked Pts Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=6|offset=0|materialBase=100|materialGrowth=3|coinBase=6000|coinGrowth=1.3|text={} Starting TD Pts|material=Dune Soul
+|name=Banked Pts Stamp
+}}
+
+=== [[Multikill Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=100|materialGrowth=3|coinBase=10000|coinGrowth=1.3|text={}% Base Overkill|material=Spore Cap
+|name=Multikill Stamp
+}}
+
+=== [[Biblio Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=2|offset=3|materialBase=125|materialGrowth=5|coinBase=12500|coinGrowth=1.3|text={}% Faster Books|material=Tundra Logs
+|name=Biblio Stamp
+}}
+
+=== [[Arcade Ball Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=50|x2=100|interval=10|offset=3|materialBase=30|materialGrowth=6|coinBase=1500|coinGrowth=1.33|text={}% ball gain rate|material=Copper Ore
+|name=Arcade Ball Stamp
+}}
+
+=== [[Gold Ball Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=40|x2=100|interval=10|offset=3|materialBase=50|materialGrowth=6.5|coinBase=1000|coinGrowth=1.33|text={}% HP Food Effect|material=Goldfish
+|name=Gold Ball Stamp
+}}
+
+=== [[Ball Timer Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=12|x2=30|interval=5|offset=3|materialBase=100|materialGrowth=15|coinBase=1000|coinGrowth=1.32|text={}hr Max Claim Time|material=Oak Logs
+|name=Ball Timer Stamp
+}}
+
+=== [[Hermes Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=3|offset=0|materialBase=30|materialGrowth=7|coinBase=10000|coinGrowth=1.3|text={} STR|material=Rooted Soul
+|name=Hermes Stamp
+}}
+
+=== [[Avast Yar Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=6|x2=0|interval=5|offset=0|materialBase=75|materialGrowth=7|coinBase=15000|coinGrowth=1.33|text={} Base Damage|material=Bunny
+|name=Avast Yar Stamp
+}}
+
+=== [[Gilded Axe Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=8|x2=0|interval=6|offset=0|materialBase=200|materialGrowth=6|coinBase=2000000|coinGrowth=1.43|text={} Base Damage|material=Thingymabob
+|name=Gilded Axe Stamp
+}}
+
+=== [[Diamond Axe Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=20|x2=60|interval=10|offset=0|materialBase=200|materialGrowth=6|coinBase=3000000|coinGrowth=1.47|text={}% Total Damage|material=PVC Pipe
+|name=Diamond Axe Stamp
+}}
+
+=== [[Tripleshot Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=3|x2=0|interval=10|offset=0|materialBase=200|materialGrowth=6|coinBase=1500000|coinGrowth=1.4|text={} Base Accuracy|material=Tangled Cords
+|name=Tripleshot Stamp
+}}
+
+=== [[Blackheart Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=10|x2=0|interval=15|offset=0|materialBase=200|materialGrowth=6|coinBase=1000000|coinGrowth=1.4|text={} Base HP|material=Purple Screw
+|name=Blackheart Stamp
+}}
+
+=== [[Cooked Meal Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=15|offset=0|materialBase=200|materialGrowth=5|coinBase=1000000|coinGrowth=1.35|text={}% Meal Cooking Spd|material=Skelefish
+|name=Cooked Meal Stamp
+}}
+
+=== [[Spice Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=15|offset=0|materialBase=200|materialGrowth=5|coinBase=1000000|coinGrowth=1.35|text={}% New Recipe Spd|material=Purple Mush Cap
+|name=Spice Stamp
+}}
+
+=== [[Ladle Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=25|x2=0|interval=10|offset=0|materialBase=200|materialGrowth=5|coinBase=1000000|coinGrowth=1.35|text={} Cooking Efficiency|material=Sand Shark
+|name=Ladle Stamp
+}}
+
+=== [[Nest Eggs Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=0|materialBase=200|materialGrowth=5|coinBase=1000000|coinGrowth=1.4|text={}% Breeding EXP|material=Alien Hive Chunk
+|name=Nest Eggs Stamp
+}}
+
+=== [[Egg Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=15|offset=0|materialBase=200|materialGrowth=5|coinBase=1000000|coinGrowth=1.4|text={}% New Mob Chance|material=Half Eaten Donut
+|name=Egg Stamp
+}}
+
+=== [[Lab Tube Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=10|offset=0|materialBase=200|materialGrowth=5|coinBase=1000000|coinGrowth=1.35|text={}% Lab EXP|material=Bottle Cap
+|name=Lab Tube Stamp
+}}
+
+=== [[DNA Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=3|offset=0|materialBase=200|materialGrowth=5|coinBase=1000000|coinGrowth=1.6|text={}% more DNA|material=Worker Bee
+|name=DNA Stamp
+}}
+
+=== [[Maxo Slappo Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=4|x2=0|interval=7|offset=0|materialBase=1000|materialGrowth=10|coinBase=100000000|coinGrowth=1.4|text={} Base STR|material=Maple Logs
+|name=Maxo Slappo Stamp
+}}
+
+=== [[Sashe Sidestamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=4|x2=0|interval=7|offset=0|materialBase=1000|materialGrowth=10|coinBase=100000000|coinGrowth=1.4|text={} Base AGI|material=Scarab
+|name=Sashe Sidestamp
+}}
+
+=== [[Intellectostampo]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=4|x2=0|interval=7|offset=0|materialBase=150|materialGrowth=7|coinBase=100000000|coinGrowth=1.4|text={} Base WIS|material=Oozie Soul
+|name=Intellectostampo
+}}
+
+=== [[Conjocharmo Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=4|x2=0|interval=10|offset=0|materialBase=1000|materialGrowth=10|coinBase=100000000|coinGrowth=1.4|text={} Base LUK|material=Suggma Ashes
+|name=Conjocharmo Stamp
+}}
+
+=== [[Dementia Sword Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=25|x2=80|interval=10|offset=0|materialBase=1000|materialGrowth=10|coinBase=200000000|coinGrowth=1.43|text={}% Total Damage|material=Dreadlo Ore
+|name=Dementia Sword Stamp
+}}
+
+=== [[Sailboat Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=1000|materialGrowth=5|coinBase=500000000|coinGrowth=1.35|text={}% Sailing Speed|material=Stilt Pole
+|name=Sailboat Stamp
+}}
+
+=== [[Gamejoy Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=500|materialGrowth=8|coinBase=500000000|coinGrowth=1.35|text={}% Gaming EXP|material=Dandielogs
+|name=Gamejoy Stamp
+}}
+
+=== [[Divine Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=8|offset=0|materialBase=1000|materialGrowth=10|coinBase=500000000|coinGrowth=1.35|text={}% Divinity EXP|material=Orange Slice
+|name=Divine Stamp
+}}
+
+=== [[Multitool Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=10|x2=0|interval=10|offset=0|materialBase=500|materialGrowth=8|coinBase=800000000|coinGrowth=1.35|text={} All Efficiency|material=Dust Mote
+|name=Multitool Stamp
+}}
+
+=== [[Refinery Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=0|materialBase=250|materialGrowth=5|coinBase=25000000|coinGrowth=1.52|text={}% faster refinery|material=Cheesy Crumbs
+|name=Refinery Stamp
+}}
+
+=== [[Amplestample Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=5|x2=30|interval=4|offset=0|materialBase=2500|materialGrowth=12|coinBase=50000|coinGrowth=1.5|text={}% Sample Size|material=Mosquisnow
+|name=Amplestample Stamp
+}}
+
+=== [[Skelefish Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=0.2|x2=20|interval=2|offset=0|materialBase=250|materialGrowth=10|coinBase=800000000|coinGrowth=1.35|text={}% Fishing Eff Per Fishing Lv|material=Skelefish
+|name=Skelefish Stamp
+}}
+
+=== [[Golden Sixes Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=20|x2=80|interval=10|offset=0|materialBase=250|materialGrowth=10|coinBase=10000000|coinGrowth=1.43|text={}% Drop Rate|material=Kraken
+|name=Golden Sixes Stamp
+}}
+
+=== [[Stat Wallstreet Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=2|x2=0|interval=2|offset=0|materialBase=5|materialGrowth=2|coinBase=25000000|coinGrowth=1.36|text={} All Stats|material=Mystery Upgrade Stone II
+|name=Stat Wallstreet Stamp
+}}
+
+=== [[Vendor Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=35|x2=100|interval=10|offset=3|materialBase=100|materialGrowth=10|coinBase=30000|coinGrowth=1.5|text={}% Higher Shop QTY|material=Cue Tape
+|name=Vendor Stamp
+}}
+
+=== [[Sigil Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=40|x2=150|interval=12|offset=0|materialBase=2000|materialGrowth=6|coinBase=1000000|coinGrowth=1.32|text={}% Sigil Charge rate|material=Ram Wool
+|name=Sigil Stamp
+}}
+
+=== [[Void Sword Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=12|x2=0|interval=10|offset=0|materialBase=20000|materialGrowth=10|coinBase=2500000000|coinGrowth=1.36|text={} Base Damage|material=Rice Cake
+|name=Void Sword Stamp
+}}
+
+=== [[Void Axe Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=35|x2=200|interval=15|offset=0|materialBase=25000|materialGrowth=10|coinBase=66000000000|coinGrowth=1.36|text={}% Total Damage|material=Bamboo Logs
+|name=Void Axe Stamp
+}}
+
+=== [[Captalist Stats Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=5|x2=100|interval=10|offset=0|materialBase=40000|materialGrowth=10|coinBase=2200000000000|coinGrowth=1.36|text={}% All Stats|material=Firefly
+|name=Captalist Stats Stamp
+}}
+
+=== [[Crop Evo Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=5|x2=0|interval=5|offset=0|materialBase=12000|materialGrowth=10|coinBase=100000000000|coinGrowth=1.37|text={}% Crop Evolution Chance|material=Icefish
+|name=Crop Evo Stamp
+}}
+
+=== [[Sneaky Peeky Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=50|x2=150|interval=8|offset=0|materialBase=20000|materialGrowth=10|coinBase=50000000000|coinGrowth=1.37|text={}% Sneaking EXP gain|material=Leafy Horn
+|name=Sneaky Peeky Stamp
+}}
+
+=== [[Jade Mint Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=0.5|x2=0|interval=10|offset=0|materialBase=15|materialGrowth=7|coinBase=20000000000|coinGrowth=1.37|text={}% Jade Coin gain|material=Stacked Rice Cake
+|name=Jade Mint Stamp
+}}
+
+=== [[Summoner Stone Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=50|x2=150|interval=8|offset=0|materialBase=8000|materialGrowth=10|coinBase=50000000000|coinGrowth=1.37|text={}% Summoning EXP gain|material=Breezy Soul
+|name=Summoner Stone Stamp
+}}
+
+=== [[White Essence Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=8|offset=0|materialBase=15000|materialGrowth=10|coinBase=60000000000|coinGrowth=1.37|text={}% White Essence Gain gain|material=Ladybug
+|name=White Essence Stamp
+}}
+
+=== [[Triad Essence Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=8|offset=0|materialBase=8000|materialGrowth=10|coinBase=800000000000|coinGrowth=1.37|text={}% G Y and B Essence gain|material=Caulifish
+|name=Triad Essence Stamp
+}}
+
+=== [[Dark Triad Essence Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=8|offset=0|materialBase=45000|materialGrowth=10|coinBase=12000000000000|coinGrowth=1.37|text={}% P R and C Essence gain|material=Effervescent Logs
+|name=Dark Triad Essence Stamp
+}}
+
+=== [[Forge Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=120|x2=250|interval=10|offset=0|materialBase=250|materialGrowth=8|coinBase=5000000000000|coinGrowth=1.3|text={}% Forge Capacity|material=Godshard Ore
+|name=Forge Stamp
+}}
+
+=== [[Atomic Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=20|x2=80|interval=8|offset=0|materialBase=2500|materialGrowth=5|coinBase=25000000|coinGrowth=1.52|text={}% lower Atom upgrade costs|material=Bamboo
+|name=Atomic Stamp
+}}
+
+=== [[Cavern Resource Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=100|x2=250|interval=20|offset=0|materialBase=10|materialGrowth=20|coinBase=2000000000|coinGrowth=1.72|text={}% more resources from caverns|material=Cooking Ladle
+|name=Cavern Resource Stamp
+}}
+
+=== [[Study Hall Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=30|x2=160|interval=15|offset=0|materialBase=30|materialGrowth=20|coinBase=2000000000|coinGrowth=1.72|text={}% faster Study Rate for Bolaia|material=Villager Statue
+|name=Study Hall Stamp
+}}
+
+=== [[Splosion Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=50|x2=200|interval=15|offset=0|materialBase=50000|materialGrowth=7|coinBase=660000000000000|coinGrowth=1.36|text={}% Total Damage|material=Earl Tail
+|name=Splosion Stamp
+}}
+
+=== [[Gud EXP Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=4|x2=200|interval=15|offset=0|materialBase=250000|materialGrowth=12|coinBase=6.6e16|coinGrowth=1.45|text={}% Class EXP Multi|material=Crabclaw
+|name=Gud EXP Stamp
+}}
+
+=== [[Amber Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=30|x2=150|interval=8|offset=0|materialBase=500|materialGrowth=10|coinBase=1.2e15|coinGrowth=1.37|text={}% Amber Gain|material=Chapter Two 'Decay Surrounds'
+|name=Amber Stamp
+}}
+
+=== [[Little Rock Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=200|x2=220|interval=8|offset=0|materialBase=100|materialGrowth=10|coinBase=1.2e15|coinGrowth=1.37|text={}% Spelunking Efficiency|material=Chapter One 'The Fear Within'
+|name=Little Rock Stamp
+}}
+
+=== [[Hardhat Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=50|x2=150|interval=8|offset=0|materialBase=100|materialGrowth=10|coinBase=1.2e15|coinGrowth=1.37|text={}% Spelunking EXP gain|material=Chapter Three 'This is Gospel'
+|name=Hardhat Stamp
+}}
+
+=== [[Kruker Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=add|x1=1|x2=0|interval=1|offset=0|materialBase=20000|materialGrowth=100|coinBase=2e18|coinGrowth=4.5|text={} daily Kattlekruk bubble LVs|material=Equinox Flesh
+|name=Kruker Stamp
+}}
+
+=== [[Corale Stamp]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStampBonus|func=decay|x1=10|x2=150|interval=15|offset=0|materialBase=2500|materialGrowth=10|coinBase=20000000000000|coinGrowth=1.72|text={}% extra daily Reef Coral|material=Demonflesh
+|name=Corale Stamp
+}}
