@@ -304,3 +304,10 @@ the article goes out.
   slash (the game's pictures `;_w.png`, `]_w.png`), so ":/ BORED GAMER 1";
   the maintainer's reading, confirmed from the pictures.
 - `Module:PerLevel` writes a counter's plural with `es` after s, sh, ch and x.
+
+**687. The Alchemy Chart pages are drawn by `Module:Alchemy` itself.**
+`Module:BubbleGraph` no longer exists on the wiki (the four Chart pages were
+script errors), so decision 668's call to it is replaced: a `chart` function
+draws each bubble of a cauldron from the data (picture, name, the game's
+description with its per-level fill, and its value every 25 levels from the
+game's curve). Maintainer's ruling of 2026-10-04.
