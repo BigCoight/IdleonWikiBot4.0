@@ -33,7 +33,7 @@ function p.items(frame)
                 name = one.name,
                 desc = T.levelGroup({ name = one.name, maxLevel = one.maxLevel, minLevel = 1,
                     body = T.text(one.text, { ['{'] = value }) .. (one.costFormula and
-                        T.costs({ formula = one.costFormula, max = one.maxLevel }) or '') }),
+                        T.costs({ formula = one.costFormula, max = one.maxLevel, from = 1 }) or '') }),
                 increment = T.text((one.levelText:gsub('^%s*Next Lv:%s*', '')), { ['{'] = string.format('%.10g', one.perLevel) }),
                 rarity = one.rarity, maxlvl = string.format('%.0f', one.maxLevel),
             }

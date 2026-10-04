@@ -75,7 +75,7 @@ DI_NEW = """            -- { is the item's value: its level-1 value and what eac
                 name = one.name,
                 desc = T.levelGroup({ name = one.name, maxLevel = one.maxLevel, minLevel = 1,
                     body = T.text(one.text, { ['{'] = value }) .. (one.costFormula and
-                        T.costs({ formula = one.costFormula, max = one.maxLevel }) or '') }),"""
+                        T.costs({ formula = one.costFormula, max = one.maxLevel, from = 1 }) or '') }),"""
 
 DRAFTS_BY_TITLE: dict[str, list[tuple[str, str]]] = {
     "Module:GameTable": [(GT_END_OLD, GT_END_NEW)],
@@ -111,3 +111,26 @@ DRAFTS_BY_TITLE["Module:DungeonItems"].append((DI_CAT_OLD, DI_CAT_NEW))
 #: Articles whose rows go through an infobox template: the sandbox keeps the calls,
 #: the module's own call here expanded with raw=1.
 RAW = {"RNG Items (Purple)": "{{#invoke:DungeonItems|items|rarity=Epic}}"}
+
+GT_FROM_OLD = """function p.costs(spec)
+    local function line(label, what)
+        return "<span class=\\"gt-calc-line\\" style=\\"display:block\\">'''" .. label .. ":''' " ..
+            '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
+            what .. '" data-cost-formula="' .. attribute(spec.formula) .. '"' .."""
+GT_FROM_NEW = """function p.costs(spec)
+    -- Levels below `from` are had without buying them (an item found at level 1):
+    -- they cost nothing in what is spent.
+    local formula = spec.formula
+    if spec.from and spec.from > 0 then
+        formula = 'ifless(L, ' .. string.format('%d', spec.from) .. ', 0, ' .. formula .. ')'
+    end
+    local function line(label, what)
+        return "<span class=\\"gt-calc-line\\" style=\\"display:block\\">'''" .. label .. ":''' " ..
+            '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
+            what .. '" data-cost-formula="' .. attribute(formula) .. '"' .."""
+GT_FROM_DOC_OLD = """---            1.38 Kx Femur, a quantity before its item
+function p.costs(spec)"""
+GT_FROM_DOC_NEW = """---            1.38 Kx Femur, a quantity before its item
+---   from     the least level, had without buying it: spent counts from it
+function p.costs(spec)"""
+DRAFTS_BY_TITLE["Module:GameTable"] += [(GT_FROM_DOC_OLD, GT_FROM_DOC_NEW), (GT_FROM_OLD, GT_FROM_NEW)]

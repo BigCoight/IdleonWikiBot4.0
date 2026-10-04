@@ -169,11 +169,18 @@ end
 ---   note     a line under the costs ('Before discounts')
 ---   unit     what a cost is counted in, after each figure: 'x Femur' writes
 ---            1.38 Kx Femur, a quantity before its item
+---   from     the least level, had without buying it: spent counts from it
 function p.costs(spec)
+    -- Levels below `from` are had without buying them (an item found at level 1):
+    -- they cost nothing in what is spent.
+    local formula = spec.formula
+    if spec.from and spec.from > 0 then
+        formula = 'ifless(L, ' .. string.format('%d', spec.from) .. ', 0, ' .. formula .. ')'
+    end
     local function line(label, what)
         return "<span class=\"gt-calc-line\" style=\"display:block\">'''" .. label .. ":''' " ..
             '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
-            what .. '" data-cost-formula="' .. attribute(spec.formula) .. '"' ..
+            what .. '" data-cost-formula="' .. attribute(formula) .. '"' ..
             (spec.max and (' data-cost-max="' .. string.format('%d', spec.max) .. '"') or '') ..
             ' data-cost-format="' .. (spec.format or 'game') .. '"></span>' .. (spec.unit or '') .. '</span>'
     end
