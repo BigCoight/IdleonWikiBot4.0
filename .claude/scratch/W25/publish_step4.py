@@ -19,10 +19,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from sandbox_levelboxes import ARTICLES, lf, live  # noqa: E402
 
-BASE = 101009
-DRAFT = HERE / "step3" / "Module_GameTable.step4.txt"
+BASE = 101057
+DRAFT = HERE / "step3" / "Module_GameTable.step5.txt"
 LOCAL = HERE.parents[2] / "wiki" / "Module_GameTable.lua"
-SUMMARY = "W25: a table's level box is its cell's first line, at the top right; a row with a box is top-aligned (one edit, on 101009)"
+SUMMARY = "W25: a table's level box sits on the title's line (a name cell a flex row, a card cell floated) (one edit, on 101057)"
 ARTICLE_LIST = ["Arcane Cultist"] + ARTICLES
 
 
@@ -52,7 +52,7 @@ def main() -> None:
         boxes = html.count('class="gt-level"')
         total += boxes
         errors = html.count('class="error"') + html.count("scribunto-error")
-        print(f"{article:32} boxes {boxes:>4} cell boxes {html.count('justify-content:flex-end;margin:0 0 2px 0'):>3} "
+        print(f"{article:32} boxes {boxes:>4} floated {html.count('float:right;margin:0 0 2px 6px'):>3} "
               f"errors {errors}", flush=True)
     print("level boxes", total, flush=True)
     users, cont = [], {}
