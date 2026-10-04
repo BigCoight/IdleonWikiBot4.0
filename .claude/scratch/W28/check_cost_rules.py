@@ -13,17 +13,24 @@ from __future__ import annotations
 import gzip
 from pathlib import Path
 
-import pytest
-
+from idleonwikibot.core.extract import table_rules
 from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.table_rules import VAULT_COST
 from idleonwikibot.repos import code_rules
 from idleonwikibot.repos.version import Version
 
 BUNDLE = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/archive/bundles/49a106e5ea60.js.gz")
 SECTIONS = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/generated/sections")
-FACTS = (VAULT_COST,)
+#: The rules facts this branch adds, which no extracted facts section holds yet.
+FACTS = (table_rules.VAULT_COST, table_rules.GRIMOIRE_COST, table_rules.ARCANE_COST)
+
+
+def cases(test: str) -> list[tuple[object, ...]]:
+    """A parametrized test's cases, as its decorator lists them."""
+    import tests.test_cost_formula as module
+
+    mark = next(one for one in getattr(module, test).pytestmark if one.name == "parametrize")
+    return [tuple(one) for one in mark.args[1]]
 
 
 def main() -> None:
@@ -43,12 +50,12 @@ def main() -> None:
     import tests.test_cost_formula as module
     module.game_rules = rules  # type: ignore[assignment]
     version = Version("1.22", sections_root=SECTIONS)
-    for name in ("test_every_vault_cost_formula_is_the_games_rule",):
-        try:
-            getattr(module, name)(version)
-        except pytest.skip.Exception as error:
-            raise SystemExit(f"skipped: {error}") from error
-        print("passed", name)
+    MASTERCLASS = cases("test_every_masterclass_cost_formula_is_the_games_rule")
+    module.test_every_vault_cost_formula_is_the_games_rule(version)
+    print("passed vault")
+    for case in MASTERCLASS:
+        module.test_every_masterclass_cost_formula_is_the_games_rule(version, *case)
+        print("passed", case[0])
 
 
 if __name__ == "__main__":

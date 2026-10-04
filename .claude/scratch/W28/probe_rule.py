@@ -1,6 +1,6 @@
-"""Print one cost branch's rule from the 1.22 bundle: inputs, expression, and the terms it reads.
+"""Print cost branches' rules from the 1.22 bundle: inputs and expression. Reads only.
 
-    python .claude/scratch/W28/probe_rule.py Summoning VaultUpgCost
+    python .claude/scratch/W28/probe_rule.py Summoning:VaultUpgCost ArcaneType:ArcaneUpgCost ...
 """
 
 from __future__ import annotations
@@ -12,30 +12,23 @@ from pathlib import Path
 from idleonwikibot.core.extract.facts import block_body, find_definitions
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 
 BUNDLE = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/archive/bundles/49a106e5ea60.js.gz")
 
 
 def main() -> None:
-    block, key = sys.argv[1], sys.argv[2]
     data = gzip.decompress(BUNDLE.read_bytes())
     tree = parse(data)
-    body = block_body(tree, data, block, find_definitions(tree))
-    assert body is not None
-    record = rules_fact("probe", block, (key,), "probe").read(body, data)
-    rule = record["rules"][key]
-    print("inputs:", rule.get("inputs"))
-    print("statements:", rule.get("statements"))
-    print("expression:", rule["expression"][:3000])
-    bindings: dict[str, object] = {}
-    for _ in range(40):
-        try:
-            print("value:", run_rule(rule["expression"], rule.get("inputs", ()), [0, 0], bindings))
-            break
-        except RuleRefused as error:
-            print("refused:", error)
-            break
+    definitions = find_definitions(tree)
+    for pair in sys.argv[1:]:
+        block, key = pair.split(":")
+        body = block_body(tree, data, block, definitions)
+        assert body is not None, block
+        rule = rules_fact("probe", block, (key,), "probe").read(body, data)["rules"][key]
+        print(f"### {block}.{key} inputs={rule.get('inputs')} statements={len(rule.get('statements') or [])}")
+        for one in rule.get("statements") or []:
+            print("  stmt:", one[:600])
+        print("  expr:", rule["expression"][:2500])
 
 
 if __name__ == "__main__":

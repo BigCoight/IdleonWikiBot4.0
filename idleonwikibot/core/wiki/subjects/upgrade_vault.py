@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 
-from idleonwikibot.core.wiki.cost_formula import check, number, total
+from idleonwikibot.core.wiki.cost_formula import level_plus, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
@@ -39,9 +39,7 @@ def cost_formula(one: VaultUpgrade) -> str | None:
     """
     if one.cost_multiplier is None:
         return None
-    rule = f"L + ({number(one.base_cost)} + L) * pow({number(one.cost_scaling)}, L)"
-    multiplier = float(one.cost_multiplier)
-    return check(rule if multiplier == 1 else f"({rule}) * {number(multiplier)}")
+    return level_plus(float(one.base_cost), float(one.cost_scaling), float(one.cost_multiplier))
 
 
 def total_cost(one: VaultUpgrade) -> float | None:

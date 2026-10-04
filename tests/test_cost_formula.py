@@ -10,12 +10,19 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Callable
+from typing import Any
 
 import pytest
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import arcade, boss, upgrade_vault
+from idleonwikibot.core.wiki.subjects import (
+    arcade,
+    boss,
+    grimoire,
+    tesseract,
+    upgrade_vault,
+)
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FACT,
     RULE,
@@ -23,7 +30,10 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     ArcadeBonusCostRepo,
 )
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import GameRule, game_rules
+from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
+from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
 
@@ -152,3 +162,46 @@ def test_every_arcade_curve_is_the_games_scaling(v122: Version) -> None:
         for level in (0, 50, 99):
             got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
             assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (row["bonus"], level)
+
+
+#: The masterclass discounts both books' costs read, at nothing.
+NO_MASTERCLASS_DISCOUNTS: dict[str, object] = {
+    'Summoning("First3MC_CostRedux",0,0)': 1,
+    'Summoning("AllMasterclassCostRedux",0,0)': 1,
+}
+
+
+@pytest.mark.parametrize(
+    ("fact", "rule", "repo", "levels", "table", "subject", "terms"),
+    [
+        ("grimoire_cost_rule", "GrimoireUpgCost", GrimoireUpgradeRepo, "Grimoire", "GrimoireUpg", grimoire, {}),
+        ("arcane_cost_rule", "ArcaneUpgCost", TesseractUpgradeRepo, "Arcane", "ArcaneUpg", tesseract,
+         {'ArcaneType("ArcaneUpgBonus",49,0)': 0, "getLOG(OptionsListAccount[392])": 0}),
+    ],
+)
+def test_every_masterclass_cost_formula_is_the_games_rule(
+    v122: Version,
+    fact: str,
+    rule: str,
+    repo: type[Repository[Any]],
+    levels: str,
+    table: str,
+    subject: object,
+    terms: dict[str, object],
+) -> None:
+    # The position multiplier (3 x 1.05^t, 3 x 1.04^t) is folded into the
+    # formula; running the rule for every row catches a row's position read
+    # from the published order rather than the game's.
+    loaded = repo.load(v122)
+    rules = game_rules(loaded, fact)
+    if rules is None:
+        pytest.skip(f"1.22's facts predate {fact}: extract --facts-only --version 1.22")
+    for position, one in enumerate(loaded.as_list):
+        formula = subject.cost_formula(position, one)  # type: ignore[attr-defined]
+        # Levels the upgrade has: a single purchase (most 1, growth 99999) is
+        # priced at 0 only, and its price past that overflows a float.
+        for level in sorted({0, min(10, int(one.max_level) - 1), min(25, int(one.max_level) - 1)}):
+            lists = {"h": {table: {position: {1: float(one.base_cost), 2: float(one.cost_scaling)}}}}
+            game = rules[rule].run(position, 0, bindings={
+                **NO_MASTERCLASS_DISCOUNTS, **terms, levels: {position: level}, "CustomLists": lists})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)

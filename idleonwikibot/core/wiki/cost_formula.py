@@ -116,6 +116,15 @@ def _value(node: ast.expr, level: float) -> float:
     return math.fmod(left, right) if right else math.nan
 
 
+def level_plus(base: float, growth: float, times: float = 1) -> str:
+    """``(L + (base + L) * growth^L) * times``: a level's price that grows with the
+    level and by ``growth`` a level, the shape of the Upgrade Vault's and the
+    masterclass books' (Grimoire, Tesseract) upgrades. ``times`` is left out at 1.
+    """
+    rule = f"L + ({number(base)} + L) * pow({number(growth)}, L)"
+    return check(rule if times == 1 else f"({rule}) * {number(times)}")
+
+
 def check(formula: str) -> str:
     """``formula`` unchanged, once the gadget is known to read every part of it.
 

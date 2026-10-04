@@ -167,6 +167,14 @@ VAULT_COST = rules_fact(
     "vault_cost_rule", "Summoning", ("VaultUpgCost",),
     "an Upgrade Vault upgrade's cost by its level and position",
 )
+GRIMOIRE_COST = rules_fact(
+    "grimoire_cost_rule", "Summoning", ("GrimoireUpgCost",),
+    "a Grimoire upgrade's cost by its level and position",
+)
+ARCANE_COST = rules_fact(
+    "arcane_cost_rule", "ArcaneType", ("ArcaneUpgCost",),
+    "a Tesseract upgrade's cost by its level and position",
+)
 FLAG_RULES = rules_fact(
     "flag_rules", "WorkbenchStuff", ("FlagReq",),
     "a Construction board slot's flag requirement by its slot",
@@ -420,6 +428,8 @@ TABLE_RULES: tuple[Fact, ...] = (
     DUNGEON_PARTY,
     ARCADE_COST,
     VAULT_COST,
+    GRIMOIRE_COST,
+    ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,
     RIFT_RULES,
