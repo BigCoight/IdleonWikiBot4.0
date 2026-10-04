@@ -329,3 +329,13 @@ width (a level box, a sized field) is drawn for its digits:
 past them it widens a digit at a time up to 6 digits; past 6 it scrolls. A box
 at its natural width (a template's field without a size) keeps it. Build
 8a6fc6ee; test copy `User:BigCoight/Calculator.js` 100944.
+
+**33. Level boxes published (the maintainer's go, 2026-10-04).** Gadget build
+8a6fc6ee installed by the maintainer (100945). `Module:GameTable` 100953 (on
+W26's 100919) and `Module:SushiStation` 100954 (on W24's 100312), each written
+only on its base revision and read back identical; W26 and W24 took both into
+their copies. The 19 articles that print a fill purged: 602 level boxes, 0
+errors, all in the gadget's category, Sushi without its base column. All 2,824
+pages that use `Module:GameTable` render without a module error. Sandbox pass:
+`User:BigCoight/sandbox/W25/Changes` and 19 article pages (100922-100941),
+`User:BigCoight/Calculator.js` 100944.
