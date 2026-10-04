@@ -101,6 +101,7 @@ from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.core.extract.ribbon_rules import RIBBON_RULES
 from idleonwikibot.core.extract.rift_screen import RIFT_SCREEN
+from idleonwikibot.core.extract.scene_monsters import SCENE_MONSTERS, SCENE_PICTURES
 from idleonwikibot.core.extract.scene_portals import SCENE_PORTALS
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.snail_ranks import SNAIL_RANKS
@@ -190,6 +191,8 @@ FACTS: tuple[Fact, ...] = (
     GUILD_BONUS_SCREEN,
     JUSTICE_ENDINGS,
     BASIC_COG_ROLL,
+    SCENE_MONSTERS,
+    SCENE_PICTURES,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,

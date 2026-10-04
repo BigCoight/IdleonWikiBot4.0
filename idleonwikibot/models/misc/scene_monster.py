@@ -1,0 +1,31 @@
+"""A monster a map's own code spawns."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count
+
+
+class SceneMonster(Model):
+    """One monster id one map's code spawns, and where the code says so.
+
+    ``how`` is ``scene`` for the map's own behaviour and ``drop`` for a quest
+    item's drop handler that tests the map (`core.extract.scene_monsters`).
+    """
+
+    map: Count
+    monster: str
+    how: str
+
+    def render(self) -> str:
+        return f"map {self.map}: {self.monster} ({self.how})"
+
+
+class ScenePicture(Model):
+    """One picture one map's code gives an actor (`core.extract.scene_monsters.read_scene_pictures`)."""
+
+    map: Count
+    picture: str
+
+    def render(self) -> str:
+        return f"map {self.map}: {self.picture}"

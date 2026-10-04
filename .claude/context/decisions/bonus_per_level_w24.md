@@ -247,3 +247,20 @@ game** (decision 665's attempt succeeded). `justice_endings` reads the judge's
 two end-of-run lines; `basic_cog_roll` reads each cog tier's starting level,
 its highest body suffix and each body's name. The pictures keep the wiki's file
 names; the Ending labels and "(Broken)" stay the article's.
+
+**681. A Worlds row follows a rule; notes hold only what differs.** An enemy is
+`[[File:<Name> Idle.gif]] [[<Name>]] Enemy`, an NPC `[[File:<Name>.gif]]
+[[<Name>]] NPC`, a skilling node `[[File:<Node>.png]] [[<Skill>|<Node>
+(<Skill>)]] Source for {{ItemDisplay|<drop>}}`, from the game's names. A row the
+wiki writes otherwise (Doggy's link to Pets, "NPC / Statues Interface") carries
+its own picture, link or description on Data:Worlds Notes.
+
+**682. A Worlds area lists what the game places there**, including NPCs the
+article did not list (Clown and Bort in Blunder Hills town); a row with no
+picture on the wiki shows its name without one until an editor adds it.
+
+**683. A station is drawn where the map places its sprite, named by the
+notes.** The game names a station only by its sprite (`Furnace`, `Anvil`,
+`Chest`, `GrassShopKeep`); the row exists when the map's layout places that
+sprite and Data:Worlds Notes names it (Forge, Anvil, Storage Chest). A sprite
+the notes do not name (decoration such as `ShopSmoke`) draws no row.
