@@ -25,6 +25,7 @@ from idleonwikibot.core.wiki.subjects import (
     clamworks,
     classes,
     dungeon_items,
+    gaming,
     grimoire,
     killroy,
     minigames,
@@ -59,6 +60,9 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.post_office_streak_repo import PostOfficeStreakRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
+from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
+from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
+from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
@@ -550,3 +554,23 @@ def test_every_minigame_cost_formula_is_the_games_rule(v122: Version) -> None:
             game = rules[f"{one.minigame}UpgCost"].run(int(one.index), 0, bindings={
                 "OptionsListAccount": {int(one.level_slot): level}})
             assert cost_formula.at(formula, level) == game, (one.minigame, one.index, level)
+
+
+def test_every_palette_level_up_formula_is_the_games_rule(v122: Version) -> None:
+    # LVupChance reads the colour's level from Spelunk[9][t] and its two columns
+    # from GamingPalette[t]; Palette Luck, a call of its own, is 1 (before it).
+    repo = GamingPaletteRepo.load(v122)
+    rules = game_rules(repo, "palette_level_up_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate palette_level_up_rule: extract --facts-only --version 1.22")
+    rule = GamingPaletteRuleRepo.load(v122).by_key[PALETTE_RULE]
+    rows = list(repo.as_list)
+    assert len(rows) == 37
+    for at, one in enumerate(rows):
+        formula = gaming.level_up_formula(one, rule)
+        columns = {6: float(one.level_up_base), 7: float(one.level_up_exponent)}
+        for level in (0, 9, 60):
+            game = rules["LVupChance"].run(at, 0, bindings={
+                'GamingStatType("PaletteLuck",0,0)': 1,
+                "CustomLists": {"h": {"GamingPalette": {at: columns}}}, "Spelunk": {9: {at: level}}})
+            assert 1 / cost_formula.at(formula, level) == game, (one.name, level)

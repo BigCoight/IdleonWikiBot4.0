@@ -44,7 +44,13 @@ PAGES = {
 }
 
 
+#: New pages of the kind named on the command line: title -> local draft.
+NEW_PAGES: dict[str, Path] = {}
+
+
 def draft(title: str) -> str:
+    if title in NEW_PAGES:
+        return NEW_PAGES[title].read_text(encoding="utf-8")
     stem = title.replace(":", "_")
     found = sorted(DRAFTS.glob(f"{stem}.*.lua"), key=lambda path: int(path.name.split(".")[1]))
     return found[-1].read_text(encoding="utf-8")
@@ -63,7 +69,15 @@ def combined(module: str, data_json: str) -> str:
     if text.count(load) != 1:
         raise SystemExit(f"{module} does not load its data once")
     text = text.replace(load, "mw.text.jsonDecode(DATA_DRAFT)")
-    return ("local DATA_DRAFT = [==[" + data_json + "]==]\n"
+    # A new notes page is read from its draft: mw.title.new answers its title
+    # with the draft's text (the page does not exist yet).
+    shim = ""
+    for title, path in NEW_PAGES.items():
+        if title.startswith("Data:"):
+            shim += ("do local new, notes = mw.title.new, [==[" + path.read_text(encoding="utf-8") + "]==]\n"
+                     "mw.title.new = function(name, ...) if name == '" + title + "' then\n"
+                     "return { getContent = function() return notes end } end return new(name, ...) end end\n")
+    return (shim + "local DATA_DRAFT = [==[" + data_json + "]==]\n"
             "local GAMETABLE_CACHE\nlocal function GAMETABLE_DRAFT()\n"
             "    if not GAMETABLE_CACHE then GAMETABLE_CACHE = (function()\n" + gametable +
             "\n    end)() end\n    return GAMETABLE_CACHE\nend\n" + text)
@@ -73,15 +87,21 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     wiki = Wiki(DEFAULT_API)
     source = Source.for_version(Version("1.22", sections_root=SECTIONS))
-    pages, raw = PAGES, {}
+    pages, raw, articles = PAGES, {}, {}
     if "--kind" in sys.argv:
         sys.path.insert(0, str(HERE))
         kind = importlib.import_module("kind" + sys.argv[sys.argv.index("--kind") + 1])
-        pages, raw = kind.PAGES, getattr(kind, "RAW", {})
+        pages, raw, articles = kind.PAGES, getattr(kind, "RAW", {}), getattr(kind, "ARTICLES", {})
+        NEW_PAGES.update(getattr(kind, "NEW_PAGES", {}))
     for article, (module, builder) in pages.items():
         data_json = builder(source, "1.22").text
         module_text = combined(module, data_json)
         live = wiki.read(article)
+        # An article given its calls: the live text with each replacement made once.
+        for old, new in articles.get(article, []):
+            if live.count(old) != 1:
+                raise SystemExit(f"{article} does not hold this exactly once:\n{old}")
+            live = live.replace(old, new, 1)
         got = wiki._call({"action": "expandtemplates", "formatversion": "2", "title": article, "text": live,
                           "prop": "wikitext", "templatesandboxtitle": module,
                           "templatesandboxtext": module_text, "templatesandboxcontentmodel": "Scribunto"},

@@ -17,7 +17,11 @@ Palette's instructions.
   `GamingPaletteRuleRepo`): each colour's place on the board, its colour, its
   text with the bonus filled per level, its chance to unlock, and its chance
   to level up at level 0 with the factor that chance shrinks by each level, as
-  the game computes them before Palette Luck.
+  the game computes them before Palette Luck. ``effect`` is the game's text with
+  its marks, ``curve`` its bonus by level (Module:PerLevel's shape: ``{`` and
+  ``#`` the value, ``}`` one plus it in hundredths) and ``levelUpFormula`` how
+  many tries a level-up takes at level ``L``, in the calculator gadget's
+  language.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -94,6 +99,22 @@ def palette_text(one: GamingPalette, rule: GamingPaletteRule) -> str:
     return text.replace("#", bonus).replace("\0", bonus).replace("\1", times)
 
 
+def palette_curve(one: GamingPalette, rule: GamingPaletteRule) -> dict[str, Any]:
+    """The colour's bonus by level as Module:PerLevel's curve: ``value × level``,
+    or ``value × level ÷ (decay_half + level)`` for a decay colour."""
+    value = float(one.bonus_value)
+    if int(one.uses_decay):
+        return {"kind": "decay", "x1": value, "x2": rule.decay_half}
+    return {"kind": "add", "per": value}
+
+
+def level_up_formula(one: GamingPalette, rule: GamingPaletteRule) -> str:
+    """How many tries a level-up takes at level ``L`` before Palette Luck (one
+    over ``LVupChance``): ``base × scale^L``."""
+    scale = max(rule.scale_least, float(one.level_up_exponent) - rule.scale_less)
+    return check(f"{number(float(one.level_up_base))} * pow({number(scale)}, L)")
+
+
 def palette(source: Source) -> list[dict[str, Any]]:
     rule = source.repo(GamingPaletteRuleRepo).by_key.get(ONLY)
     if rule is None:
@@ -106,6 +127,8 @@ def palette(source: Source) -> list[dict[str, Any]]:
             "index": at, "row": place.row, "column": place.column, "shifted": place.shifted,
             "name": said(one.name), "rgb": [int(one.red), int(one.green), int(one.blue)],
             "text": palette_text(one, rule),
+            "effect": said(one.bonus), "curve": palette_curve(one, rule),
+            "levelUpFormula": level_up_formula(one, rule),
             "unlock": 1 / float(one.unlock_chance_base),
             "levelUp": 1 / float(one.level_up_base),
             "levelUpScale": max(rule.scale_least, float(one.level_up_exponent) - rule.scale_less),
