@@ -323,6 +323,11 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
 
 ## Checking before and after
 
+- **Tests: the files your change touches, never the whole suite** (the
+  maintainer's rule). `pytest -q <files>` for the modules and subjects you
+  changed and any test that imports them; `ruff` and `mypy` on the files you
+  changed. The whole suite runs only when the maintainer asks.
+
 - **Render before handing over.** `action=parse` with `text=` renders against
   the live wiki and saves nothing. Reproduce the caller exactly: fill a
   template's parameters as the real call would, and join rows as Cargo does.
