@@ -22,6 +22,7 @@ from idleonwikibot.core.wiki.subjects import (
     boss,
     bubba,
     clamworks,
+    dungeon_items,
     grimoire,
     orion,
     poppy,
@@ -40,6 +41,7 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import GameRule, game_rules
+from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
@@ -435,3 +437,18 @@ def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
                     "CustomLists": {"h": {"Spelunky": {29: {position: growth}}}}})
                 got = cost_formula.at(formula, level, {"promotion": promotion})
                 assert got == pytest.approx(game, rel=1e-12), (str(one.name), promotion, level)
+
+
+def test_every_dungeon_item_cost_formula_is_the_games_rule(v122: Version) -> None:
+    repo = DungeonItemRepo.load(v122)
+    rules = game_rules(repo, "dungeon_item_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate dungeon_item_cost_rule: extract --facts-only --version 1.22")
+    for position, one in enumerate(repo.as_list):
+        rarity = RARITIES.index(str(one.rarity))
+        formula = dungeon_items.cost_formula(rarity)
+        for level in (1, 10, 25):
+            game = rules["RngUpgCost"].run(position, 0, bindings={
+                "DungUpg": {0: {position: level}},
+                "CustomMaps": {"h": {"DungItems": {"h": {str(position): {3: rarity}}}}}})
+            assert cost_formula.at(formula, level) == game, (str(one.name), level)

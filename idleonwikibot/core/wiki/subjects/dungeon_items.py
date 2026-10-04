@@ -2,17 +2,31 @@
 
 - **Items** (`DungeonItemRepo`): each item in the game's order, with its rarity,
   its description and next-level text, its starting value, what a level adds,
-  and its highest level.
+  its highest level, and the cost of a level as a formula on ``L`` in the
+  calculator gadget's language (``costFormula``): the game's ``RngUpgCost``,
+  ``floor((1 + 0.7 × L^(1.5 + 0.05L)) × (1 + (r + 1) × 4^((r + 2.348) ÷ 2.348)))``
+  for an item of rarity ``r`` (its place in `DungeonItemRepo`'s rarities).
 """
 
 from __future__ import annotations
 
 import json
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.dungeons.dungeon_item_repo import DungeonItemRepo
+from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
+
+#: ``RngUpgCost``'s rarity step: the price grows by 4 to the power of the rarity
+#: over this.
+RARITY_STEP = 2.348
+
+
+def cost_formula(rarity: int) -> str:
+    """The cost of an item's next level at level ``L``: ``RngUpgCost`` for rarity ``rarity``."""
+    factor = 1 + (rarity + 1) * 4 ** ((rarity + RARITY_STEP) / RARITY_STEP)
+    return check(f"floor((1 + 0.7 * pow(L, 1.5 + 0.05 * L)) * {number(factor)})")
 
 
 def said(text: object) -> str:
@@ -34,6 +48,7 @@ def dungeon_items_data(source: Source, version: str) -> DataPage:
                 "base": one.base_value,
                 "perLevel": one.increment,
                 "maxLevel": one.max_level,
+                "costFormula": cost_formula(RARITIES.index(str(one.rarity))),
             }
             for one in source.repo(DungeonItemRepo).as_list
         ],
