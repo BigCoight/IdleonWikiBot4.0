@@ -27,6 +27,7 @@ from idleonwikibot.core.wiki.subjects import (
     royal_armory,
     tesseract,
     upgrade_vault,
+    zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.spelunking import shop as spelunking_shop
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
@@ -51,6 +52,8 @@ from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )
+from idleonwikibot.repos.world7.zenith_market_cost_repo import ZenithMarketCostRepo
+from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"
@@ -393,3 +396,17 @@ def test_every_spelunking_cost_formula_is_the_games_rule(v122: Version) -> None:
                 "PlayerDATABASE": {"h": {"one": {"h": {"Lv0": {19: 0}}}}},
                 "Spelunk": {5: {at: level}}, "CustomLists": {"h": {"SpelunkUpg": {at: row}}}})
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
+
+
+def test_every_zenith_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # The rule is read from the game's code; the formula is written from its
+    # fields, so a floor line or growth read wrongly parts from it.
+    rule = ZenithMarketCostRepo.load(v122).get("zenith")
+    assert rule is not None
+    for _key, one in ZenithMarketUpgradeRepo.load(v122).items():
+        base, growth = float(one.unlock_cost), float(one.cost_exponent)
+        formula = zenith_market.cost_formula(rule, base, growth)
+        for level in levels_within(one.max_level):
+            assert cost_formula.at(formula, level) == pytest.approx(rule.level(base, growth, level), rel=1e-12)
+        assert cost_formula.total(formula, 0, int(one.max_level)) == pytest.approx(
+            rule.to_max(base, growth, int(one.max_level)), rel=1e-12)
