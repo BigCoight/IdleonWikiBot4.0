@@ -628,16 +628,19 @@ MARK_DEF = """\t// idleon.wiki: every box the gadget makes follows the skin: a t
 \t// mark: a small calculator drawn inside the box at its left, in the box's own text
 \t// colour so it follows the skin. The box gains the mark's room on its left; a box
 \t// given a width as a whole (border-box) grows by that room, so its digits keep
-\t// theirs; a box at its natural width takes the room outside it.
+\t// theirs; a box at its natural width takes the room outside it. The box and its
+\t// mark sit in a label, never a span: the site's `.tooltip > span` rules hide and
+\t// move a tooltip's span children, and a box can be one.
 \tvar MARK = '<svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true" focusable="false"' +
 \t\t' fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
 \t\t'<rect x="3" y="1.5" width="10" height="13" rx="2"/><rect x="5.2" y="3.6" width="5.6" height="2.6" rx=".6"/>' +
 \t\t'<g fill="currentColor" stroke="none"><circle cx="6.2" cy="9" r=".9"/><circle cx="9.8" cy="9" r=".9"/>' +
 \t\t'<circle cx="6.2" cy="12" r=".9"/><circle cx="9.8" cy="12" r=".9"/></g></svg>';
 \tvar calcMark = function ( elm, input ) {
-\t\tvar holder = document.createElement( 'span' );
+\t\tvar holder = document.createElement( 'label' );
 \t\tholder.className = 'gtc-mark';
-\t\tholder.style.cssText = 'position:relative;display:inline-block;max-width:100%';
+\t\tholder.style.cssText = 'position:relative;display:inline-block;max-width:100%;margin:0;padding:0;' +
+\t\t\t'font:inherit;cursor:auto';
 \t\tvar mark = document.createElement( 'span' );
 \t\tmark.className = 'gtc-mark-icon';
 \t\tmark.innerHTML = MARK;

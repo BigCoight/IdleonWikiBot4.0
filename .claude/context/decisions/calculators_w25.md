@@ -339,3 +339,18 @@ errors, all in the gadget's category, Sushi without its base column. All 2,824
 pages that use `Module:GameTable` render without a module error. Sandbox pass:
 `User:BigCoight/sandbox/W25/Changes` and 19 article pages (100922-100941),
 `User:BigCoight/Calculator.js` 100944.
+
+**34. Step 3 drafted; the box and its mark sit in a label; a card's box is
+pinned top right (the maintainer, 2026-10-04).** `Module:GameTable` (on W29's
+100980): a row also gets its level box when a cell's calculator formula names
+it (`lvl<key>`), and a card's box takes `align-self:flex-start`.
+`Module:Tesseract`: each row's box is capped at the upgrade's max level.
+`Data:Tesseract Notes`: Wand Drops, Ring Drops and Fractal Tesseract read
+their rows' boxes (`lvlWand_Drops`, `lvlRing_Drops`,
+`lvlFractal_Tesseract`); an empty box reads as the curve, Fractal as 1.
+`Module:CoralReef`: Level Cost is the next level's cost at the coral's box,
+none at the most levels. `Module:Farming`: the Exotic Market's bonuses are
+`Module:PerLevel` fills. In the formula language `ifnan(x, then, else)` is a
+test; a default is `coalesce(x, 0)`. Gadget build 7f11c695: the mark's
+wrapper is a `label`, because the site's `.tooltip > span` rules hid and moved
+it inside Template:Bubble's percent tooltip (reported by W26).

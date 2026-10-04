@@ -446,12 +446,12 @@ end
 -- colour and font size, the placeholder Lv while empty. It holds as many digits
 -- as the row's max level has (3 without a max), plus the room Chrome keeps for
 -- the number arrows; the gadget copies the field's style onto the input. On a
--- card it is pinned to the head's right end, and a long name wraps beside it.
+-- card it is pinned to the head's top right corner, and a long name wraps beside it.
 local function levelBox(name, row, pinned)
     local max = row.maxLevel and string.format('%d', row.maxLevel)
     local digits = math.max(2, max and #max or 3)
     return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
-        (pinned and ';margin-left:auto' or '') .. '">' ..
+        (pinned and ';margin-left:auto;align-self:flex-start' or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
         '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..

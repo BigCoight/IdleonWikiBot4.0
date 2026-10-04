@@ -32,6 +32,6 @@ A line that matches no row, or a call missing its closing
 '''Max Stats based on Quality:'''<br>
 '''Arcanist Accuracy: '''{{GameCalculator|formula=5 + round(-5 + floor(bonus23/15))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{GameCalculator|formula=5 + round(40 + floor(bonus23/15))|type=plain|style=color: #358510; font-weight: bold}}%<br>
 '''Extra Tachyons: '''{{GameCalculator|formula=1 + round(-1 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{GameCalculator|formula=1 + round(30 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}%}}
-{{TableNote|upgrades|Fractal Tesseract|bonus=+{{GameCalculator|id=bonus39|formula=1+(ifnan(lvlFractal_Tesseract,0)*0.01)|type=plain|style=color: #358510; font-weight: bold|default=1.00|precision=3}}x higher bonuses from most Tesseract upgrades}}
+{{TableNote|upgrades|Fractal Tesseract|bonus=+{{GameCalculator|id=bonus39|formula=1+(coalesce(lvlFractal_Tesseract,0)*0.01)|type=plain|style=color: #358510; font-weight: bold|default=1.00|precision=3}}x higher bonuses from most Tesseract upgrades}}
 {{TableNote|upgrades|Arcanist of All Trades III|image=[[File:ArcaneUpg57.png|link=]]|max=5}}
 |}

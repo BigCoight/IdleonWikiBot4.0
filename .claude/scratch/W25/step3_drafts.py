@@ -60,6 +60,13 @@ GAMETABLE = [
                 if used[name] then name = name .. '_' .. at end"""),
 ]
 
+GAMETABLE += [
+    ("""-- card it is pinned to the head's right end, and a long name wraps beside it.""",
+     """-- card it is pinned to the head's top right corner, and a long name wraps beside it."""),
+    ("""        (pinned and ';margin-left:auto' or '') .. '">' ..""",
+     """        (pinned and ';margin-left:auto;align-self:flex-start' or '') .. '">' .."""),
+]
+
 TESSERACT = [
     ("""            max = one.maxLevel and T.amount(one.maxLevel) or '',
         } }""",
@@ -86,7 +93,7 @@ def tesseract_notes(text: str) -> str:
          f"formula=round(lvlRing_Drops*5*max(1,bonus39))|type=plain|{STYLE}|NaN-text={{5 per level}}"
          f"|default={{5 per level&#125;}}}}"),
         # Fractal Tesseract's multiplier is 1 until its level is typed.
-        ("formula=1+(lvl39*0.01)|", "formula=1+(ifnan(lvlFractal_Tesseract,0)*0.01)|"),
+        ("formula=1+(lvl39*0.01)|", "formula=1+(coalesce(lvlFractal_Tesseract,0)*0.01)|"),
     ]
     for old, new in pairs:
         if text.count(old) != 1:
@@ -110,10 +117,13 @@ end""",
      """-- The next level's cost at the level in the coral's level box (lvl<index>,
 -- drawn by Module:GameTable because the formula names it): base x
 -- growth^(levels owned), rounded up, in full as the reef's screen shows it.
--- Before a level is typed it is the first level's cost.
+-- Before a level is typed it is the first level's cost; at the most levels
+-- there is none.
 local function nextCost(one)
-    return "Next level: '''{{GameCalculator|type=plain|format=full|formula=ceil(" .. figure(one.costBase) ..
-        ' * pow(' .. figure(one.costGrowth) .. ', ifnan(lvl' .. one.index .. ', 0)))|default=' ..
+    local level = 'coalesce(lvl' .. one.index .. ', 0)'
+    return "Next level: '''{{GameCalculator|type=plain|format=full|formula=ifless(" .. level .. ', ' ..
+        figure(one.maxLevel) .. ', ceil(' .. figure(one.costBase) .. ' * pow(' .. figure(one.costGrowth) ..
+        ', ' .. level .. ')), 0/0)|NaN-text=none (max level)|default=' ..
         T.amount(math.ceil(one.costBase)) .. "}}'''"
 end"""),
     ("""            growth = figure(one.costGrowth), costs = calculator(one),

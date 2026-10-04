@@ -138,10 +138,13 @@ end
 -- The next level's cost at the level in the coral's level box (lvl<index>,
 -- drawn by Module:GameTable because the formula names it): base x
 -- growth^(levels owned), rounded up, in full as the reef's screen shows it.
--- Before a level is typed it is the first level's cost.
+-- Before a level is typed it is the first level's cost; at the most levels
+-- there is none.
 local function nextCost(one)
-    return "Next level: '''{{GameCalculator|type=plain|format=full|formula=ceil(" .. figure(one.costBase) ..
-        ' * pow(' .. figure(one.costGrowth) .. ', ifnan(lvl' .. one.index .. ', 0)))|default=' ..
+    local level = 'coalesce(lvl' .. one.index .. ', 0)'
+    return "Next level: '''{{GameCalculator|type=plain|format=full|formula=ifless(" .. level .. ', ' ..
+        figure(one.maxLevel) .. ', ceil(' .. figure(one.costBase) .. ' * pow(' .. figure(one.costGrowth) ..
+        ', ' .. level .. ')), 0/0)|NaN-text=none (max level)|default=' ..
         T.amount(math.ceil(one.costBase)) .. "}}'''"
 end
 
