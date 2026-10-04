@@ -128,15 +128,13 @@ function p.sushi(frame)
                 image = '[[File:Sushi Station Sushi ' .. tostring(one.tier) .. '.png|link=]]',
                 name = "'''" .. tostring(one.name) .. "'''",
                 bonus = said(one.unlockBonus), knowledge = said(one.knowledge, marks(one.knowledgeCurve, true)),
-                base = amount(one.knowledgeBase),
             } }
             if one.perfectedTimes then times[tostring(one.perfectedTimes)] = true end
         end
     end
     local out = T.draw(frame, { name = 'sushi', rows = drawn, columns = {
         { id = 'tier', head = 'Tier' }, { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
-        { id = 'bonus', head = 'Bonus' }, { id = 'knowledge', head = 'Knowledge Bonus' },
-        { id = 'base', head = 'Base Value / Level' } } })
+        { id = 'bonus', head = 'Bonus' }, { id = 'knowledge', head = 'Knowledge Bonus' } } })
     local shared = next(times)
     if shared and next(times, shared) == nil then
         out = out .. "\n''A Knowledge Bonus is per knowledge level, and " .. shared ..
