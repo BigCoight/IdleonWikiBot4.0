@@ -7,7 +7,14 @@ renders `PAGES` with them. Nothing here is sent to the wiki.
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.subjects import grimoire, tesseract
+from idleonwikibot.core.wiki.subjects import (
+    bubba,
+    grimoire,
+    orion,
+    poppy,
+    summoning,
+    tesseract,
+)
 
 # --- Module:GameTable: a unit after each cost --------------------------------
 
@@ -54,14 +61,79 @@ TE_NEW = """            -- Typed a level, the tachyons it costs: the bot's formu
                 or '[[File:' .. one.cost.name .. '.png|32px|link=]] ' .. one.cost.name,
 """
 
+# --- Module:Summoning ---------------------------------------------------------
+
+SU_OLD = """            rows[#rows + 1] = { key = one.name, cells = {
+                image = '[[File:Summoning_Upgrade_' .. shown.letter .. ' ' .. count .. '.png|link=]]',"""
+SU_NEW = """            rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
+                image = '[[File:Summoning_Upgrade_' .. shown.letter .. ' ' .. count .. '.png|link=]]',"""
+SU_COST_OLD = '''                cost = "\'\'\'Base Cost:\'\'\' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
+                    ("<br>\'\'\'Increment:\'\'\' " .. string.format('%.10g', one.costExponent) .. 'x')),'''
+SU_COST_NEW = '''                cost = costs(one, "\'\'\'Base Cost:\'\'\' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
+                    ("<br>\'\'\'Increment:\'\'\' " .. string.format('%.10g', one.costExponent) .. 'x'))),'''
+SU_FN_AT = """function p.upgrades(frame)"""
+SU_FN = """-- Typed a level, the essence it costs: the bot's formula, before discounts.
+local function costs(one, today)
+    if not one.costFormula then return today end
+    return T.costs({ formula = one.costFormula, max = one.maxLevel, today = today, note = 'Before discounts.' })
+end
+
+function p.upgrades(frame)"""
+
+# --- Module:Orion, Module:Poppy, Module:Bubba: costs under the effect ----------
+
+OR_OLD = """            unlock = T.amount(one.unlock),
+            effect = T.text(one.text, fill),
+        } }"""
+OR_NEW = """            unlock = T.amount(one.unlock),
+            -- Typed a level, its cost follows: the bot's formula, before discounts.
+            effect = T.text(one.text, fill) .. (one.costFormula and
+                T.costs({ formula = one.costFormula, note = 'Before discounts.' }) or ''),
+        } }"""
+PO_OLD = """            image = '[[File:' .. picture .. at .. '.png|link=]]',
+            name = one.name,
+            effect = T.text(one.text, fill),
+        } }"""
+PO_NEW = """            image = '[[File:' .. picture .. at .. '.png|link=]]',
+            name = one.name,
+            -- Typed a level, its cost follows: the bot's formula, before discounts.
+            effect = T.text(one.text, fill) .. (one.costFormula and
+                T.costs({ formula = one.costFormula, note = 'Before discounts.' }) or ''),
+        } }"""
+BU_OLD = """        rows[#rows + 1] = { key = one.name, cells = {
+            image = '[[File:BubbaUpgrade' .. (one.index + 1) .. '.png|link=]]',
+            name = one.name,
+            -- { is the bonus, } the bonus as a multiplier.
+            effect = T.text(withoutTimers(one.text), { ['{'] = per,
+                ['}'] = '(1 + ' .. T.perLevel(one.bonus / 100) .. ')', ['$'] = dollar(one, per) }),
+        } }"""
+BU_NEW = """        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
+            image = '[[File:BubbaUpgrade' .. (one.index + 1) .. '.png|link=]]',
+            name = one.name,
+            -- { is the bonus, } the bonus as a multiplier; typed a level, its cost
+            -- follows: the bot's formula, before discounts.
+            effect = T.text(withoutTimers(one.text), { ['{'] = per,
+                ['}'] = '(1 + ' .. T.perLevel(one.bonus / 100) .. ')', ['$'] = dollar(one, per) }) ..
+                (one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                    note = 'Before discounts.' }) or ''),
+        } }"""
+
 DRAFTS_BY_TITLE: dict[str, list[tuple[str, str]]] = {
     "Module:GameTable": [(GT_DOC_OLD, GT_DOC_NEW), (GT_UNIT_OLD, GT_UNIT_NEW)],
     "Module:Grimoire": [(GR_OLD, GR_NEW), (GR_BONE_OLD, GR_BONE_NEW)],
     "Module:Tesseract": [(TE_OLD, TE_NEW)],
+    "Module:Summoning": [(SU_OLD, SU_NEW), (SU_COST_OLD, SU_COST_NEW), (SU_FN_AT, SU_FN)],
+    "Module:Orion": [(OR_OLD, OR_NEW)],
+    "Module:Poppy": [(PO_OLD, PO_NEW)],
+    "Module:Bubba": [(BU_OLD, BU_NEW)],
 }
 
 #: Article -> (module drafted for it, its data builder).
 PAGES = {
     "Death Bringer": ("Module:Grimoire", grimoire.grimoire_data),
     "Arcane Cultist": ("Module:Tesseract", tesseract.tesseract_data),
+    "Summoning": ("Module:Summoning", summoning.summoning_data),
+    "Orion the Great Horned Owl's Feather Enterprise": ("Module:Orion", orion.orion_data),
+    "Poppy the Kangaroo Mouse's Fish Pond": ("Module:Poppy", poppy.poppy_data),
+    "Bubba the Chonky Seal's Arctic Market of Meats": ("Module:Bubba", bubba.bubba_data),
 }
