@@ -21,6 +21,7 @@ from idleonwikibot.core.wiki.subjects import (
     atom_collider,
     boss,
     bubba,
+    clamworks,
     grimoire,
     orion,
     poppy,
@@ -47,6 +48,7 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
+from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
@@ -410,3 +412,26 @@ def test_every_zenith_cost_formula_is_the_games_rule(v122: Version) -> None:
             assert cost_formula.at(formula, level) == pytest.approx(rule.level(base, growth, level), rel=1e-12)
         assert cost_formula.total(formula, 0, int(one.max_level)) == pytest.approx(
             rule.to_max(base, growth, int(one.max_level)), rel=1e-12)
+
+
+def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # Every price but the first reads the promotion through Clam_PearlUpgReq,
+    # itself the game's rule: run at two promotions, a formula that dropped the
+    # promotion or its exponent would part at the second.
+    repo = ClamworksUpgradeRepo.load(v122)
+    rules = game_rules(repo, "clamworks_cost_rules")
+    if rules is None:
+        pytest.skip("1.22's facts predate clamworks_cost_rules: extract --facts-only --version 1.22")
+    for _key, one in repo.items():
+        position, growth = int(one.index), float(one.cost_growth)
+        formula = clamworks.cost_formula(position, growth)
+        for promotion in (0, 3):
+            requirement = rules["Clam_PearlUpgReq"].run(position, 0, bindings={"OptionsListAccount": {464: promotion}})
+            for level in (0, 10, 25):
+                game = rules["Clam_Cost"].run(position, 0, bindings={
+                    'Thingies("ClamBonuses",4,0)': 0, 'Thingies("ClamBonuses",8,0)': 0,
+                    'Thingies("Clam_PearlUpgReq",t,0)': requirement,
+                    "OptionsListAccount": {464: promotion, 455 + position: level},
+                    "CustomLists": {"h": {"Spelunky": {29: {position: growth}}}}})
+                got = cost_formula.at(formula, level, {"promotion": promotion})
+                assert got == pytest.approx(game, rel=1e-12), (str(one.name), promotion, level)

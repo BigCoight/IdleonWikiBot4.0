@@ -5,13 +5,19 @@ game's text, marks and all. `ClamworksClassExpRepo` holds the class EXP rule:
 each promotion past ``above`` adds ``per`` per cent (``classExp``); the last
 bonus's ``}`` is that multiplier, and promotions go on past the game's nine
 rows. `ClamworksUpgradeRepo` holds the upgrades: the name the screen draws,
-the game's text, marks and all, and the amount a level adds (``perLevel``).
+the game's text, marks and all, the amount a level adds (``perLevel``), and
+the cost of a level as a formula on ``L`` and the player's ``promotion`` (a page
+input) in the calculator gadget's language (``costFormula``): the game's
+``Clam_Cost`` before the Clamworks' own discounts, ``growth^L + 3L + L^2.5`` for
+the first upgrade and ``Clam_PearlUpgReq ÷ 5 × growth^L + 2L + L^1.5`` for the
+rest, where ``Clam_PearlUpgReq`` is ``20 × (10 + 3 × promotion)^(position − 1)``.
 """
 
 from __future__ import annotations
 
 import json
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -26,6 +32,14 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
+def cost_formula(position: int, growth: float) -> str:
+    """The cost of the upgrade at ``position``'s next level at level ``L``: ``Clam_Cost``."""
+    if position == 0:
+        return check(f"pow({number(growth)}, L) + 3 * L + pow(L, 2.5)")
+    return check(f"4 * pow(10 + 3 * promotion, {number(position - 1)}) * pow({number(growth)}, L)"
+                 " + 2 * L + pow(L, 1.5)")
+
+
 def clamworks_data(source: Source, version: str) -> DataPage:
     """The Clamworks' promotions and upgrades."""
     rule = source.repo(ClamworksClassExpRepo).get("clamworks")
@@ -38,7 +52,7 @@ def clamworks_data(source: Source, version: str) -> DataPage:
         "classExp": {"per": rule.per, "above": rule.above} if rule is not None else None,
         "upgrades": [
             {"index": one.index, "name": said(one.name) if one.name else None, "text": said(one.description),
-             "perLevel": one.bonus_per_level}
+             "perLevel": one.bonus_per_level, "costFormula": cost_formula(int(one.index), float(one.cost_growth))}
             for _key, one in source.repo(ClamworksUpgradeRepo).items()
         ],
     }

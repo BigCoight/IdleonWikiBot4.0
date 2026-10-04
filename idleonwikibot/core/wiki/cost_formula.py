@@ -12,7 +12,10 @@ The language is the gadget's, and only this much of it:
 
 - numbers written out in full -- the gadget reads no exponent, so ``1e7`` is
   ``10000000`` -- and a negative one as ``(0 - x)``;
-- ``+ - * / %``, parentheses and ``L``;
+- ``+ - * / %``, parentheses and ``L``, and the page inputs of
+  :data:`PAGE_INPUTS`: a value the player sets once for the page (the
+  Clamworks' promotion) in a page field of that name, which the gadget reads by
+  name from every table on the page;
 - ``pow``, ``floor``, ``ceil``, ``max``, ``min`` and ``jsround``, which is the
   game's ``Math.round``: halves go up. The gadget's ``round`` takes halves away
   from zero, which differs below zero, so a formula from the game's code uses
@@ -29,7 +32,7 @@ from __future__ import annotations
 
 import ast
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 
 #: The gadget's functions a cost formula may call, as Python evaluates them.
 _FUNCTIONS: dict[str, Callable[..., float]] = {
@@ -41,6 +44,10 @@ _FUNCTIONS: dict[str, Callable[..., float]] = {
     "jsround": lambda x: math.floor(x + 0.5),
     "ifless": lambda a, b, then=1.0, other=0.0: then if a < b and not math.isclose(a, b, rel_tol=2.3e-16) else other,
 }
+
+#: The page fields a formula may read besides ``L``, each a value a page asks the
+#: reader for once: a page that publishes a formula naming one draws its box.
+PAGE_INPUTS = ("promotion",)
 
 #: Sums longer than this are refused, as the gadget refuses them (NaN).
 MOST_LEVELS = 1_000_000
@@ -78,8 +85,8 @@ def _checked(formula: str) -> ast.expr:
             if not isinstance(node.func, ast.Name) or node.func.id not in _FUNCTIONS or node.keywords:
                 raise ValueError(f"{formula!r}: the gadget has no function {ast.unparse(node.func)}")
         elif isinstance(node, ast.Name):
-            if node.id != "L" and node.id not in _FUNCTIONS:
-                raise ValueError(f"{formula!r}: {node.id} is not L")
+            if node.id != "L" and node.id not in _FUNCTIONS and node.id not in PAGE_INPUTS:
+                raise ValueError(f"{formula!r}: {node.id} is neither L nor a page input")
         elif isinstance(node, ast.Constant):
             if not isinstance(node.value, (int, float)) or isinstance(node.value, bool):
                 raise ValueError(f"{formula!r}: {node.value!r} is not a number")
@@ -96,19 +103,21 @@ def _checked(formula: str) -> ast.expr:
     return tree
 
 
-def _value(node: ast.expr, level: float) -> float:
+def _value(node: ast.expr, names: Mapping[str, float]) -> float:
     if isinstance(node, ast.Constant):
         assert isinstance(node.value, int | float)
         return float(node.value)
     if isinstance(node, ast.Name):
-        return level
+        if node.id not in names:
+            raise ValueError(f"no value for the page input {node.id}")
+        return names[node.id]
     if isinstance(node, ast.UnaryOp):
-        return -_value(node.operand, level)
+        return -_value(node.operand, names)
     if isinstance(node, ast.Call):
         assert isinstance(node.func, ast.Name)
-        return float(_FUNCTIONS[node.func.id](*(_value(arg, level) for arg in node.args)))
+        return float(_FUNCTIONS[node.func.id](*(_value(arg, names) for arg in node.args)))
     assert isinstance(node, ast.BinOp)
-    left, right = _value(node.left, level), _value(node.right, level)
+    left, right = _value(node.left, names), _value(node.right, names)
     if isinstance(node.op, ast.Add):
         return left + right
     if isinstance(node.op, ast.Sub):
@@ -149,12 +158,16 @@ def check(formula: str) -> str:
     return formula
 
 
-def at(formula: str, level: float) -> float:
-    """The formula with ``L`` at ``level``: the gadget's ``atlevel``."""
-    return _value(_checked(formula), level)
+def at(formula: str, level: float, inputs: Mapping[str, float] | None = None) -> float:
+    """The formula with ``L`` at ``level`` and each page input at ``inputs``': the gadget's ``atlevel``.
+
+    Raises:
+        ValueError: The formula reads a page input ``inputs`` does not give.
+    """
+    return _value(_checked(formula), {**(inputs or {}), "L": level})
 
 
-def total(formula: str, start: int, stop: int) -> float:
+def total(formula: str, start: int, stop: int, inputs: Mapping[str, float] | None = None) -> float:
     """The formula summed with ``L`` from ``start`` to ``stop - 1``: the gadget's ``sumlevels``.
 
     Summed level by level in order, as the gadget sums, so the two agree to the last bit.
@@ -167,5 +180,5 @@ def total(formula: str, start: int, stop: int) -> float:
     tree = _checked(formula)
     summed = 0.0
     for level in range(start, stop):
-        summed += _value(tree, level)
+        summed += _value(tree, {**(inputs or {}), "L": level})
     return summed

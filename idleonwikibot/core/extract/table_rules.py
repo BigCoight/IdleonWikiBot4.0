@@ -184,6 +184,10 @@ SPELUNKING_COST = rules_fact(
     "spelunking_cost_rule", "Spelunk", ("ShopUpgCost",),
     "a spelunking shop upgrade's cost by its level and place",
 )
+CLAMWORKS_COST = rules_fact(
+    "clamworks_cost_rules", "Thingies", ("Clam_Cost", "Clam_PearlUpgReq"),
+    "a Clamworks upgrade's cost by its level and the promotion",
+)
 ARCANE_COST = rules_fact(
     "arcane_cost_rule", "ArcaneType", ("ArcaneUpgCost",),
     "a Tesseract upgrade's cost by its level and position",
@@ -445,6 +449,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     ATOM_COST,
     ARMORY_COST,
     SPELUNKING_COST,
+    CLAMWORKS_COST,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,
