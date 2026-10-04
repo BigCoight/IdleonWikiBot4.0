@@ -285,9 +285,9 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
   Table, HoleVillagers, Summoning Endless Table).
 - **Cards by default; `style` keeps a table.** A table with a text column (a
   bonus, effect or description) takes upgrade cards; one of names and numbers
-  only takes number cards. `style = 'table'`, `'upgrade'` or `'numbers'` in the
-  `T.draw` spec overrides it, and an article's `#invoke` may override that with
-  `|style=`. Set `style` only on a table that reads badly as cards, chosen with
+  only takes number cards. `form = 'table'`, `'upgrade'` or `'numbers'` in the `T.draw` spec overrides
+  it (the spec's key is `form`, not `style`), and an article's `#invoke` may
+  override that with `|style=`. Set it only on a table that reads badly as cards, chosen with
   the maintainer. A table nested in a card is `form = 'table'`.
 - **One copy of every cell.** A look that differs by width is one markup
   restyled by CSS, never two copies: the Calculator gadget finds its fields by
@@ -296,6 +296,23 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
   `mobile` preset) and desktop. The narrow layout starts at 850 px. No word
   breaks mid-word, no column squeezes.
 - **A template in a `TableNote` keeps its own pipes** (`|`, never `{{!}}`).
+
+## Calculators and template quirks (W25)
+
+- **Calculators are the wiki's own gadget** (W25): a field is found within its
+  own row or card, not by page-wide id, and a row with `{N per level}` gets a
+  level box from `Module:PerLevel`. No calculator carries a hand-written
+  formula. In the gadget's formula language `ifnan(x, then, else)` is a test;
+  a default is `coalesce(x, 0)`.
+- **`#replace` stops at 1,000 characters**; use `Module:String`'s replace.
+- **A template's named arguments are trimmed**: write a leading space as
+  `&nbsp;`.
+- **TemplateSandbox renders a draft without saving**: `action=parse` or
+  `expandtemplates` with `templatesandboxtitle` and `templatesandboxtext`; one
+  page at a time, and no module may be saved in user space.
+- `index.php?action=raw` answers 403; read pages through `api.php`.
+- **The site's `.tooltip > span` rules hide and move a tooltip's `span`
+  children**: put no `span` inside a tooltip's text.
 
 ## Files
 
