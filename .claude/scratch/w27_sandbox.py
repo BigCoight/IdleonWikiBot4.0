@@ -55,6 +55,14 @@ def console(lua: str, function: str, args: dict[str, str] | None = None) -> str:
     return str(got["print"] + got["return"])
 
 
+STYLES = re.compile("'\"`UNIQ--templatestyles-[0-9a-f]+-QINU`\"'")
+
+
+def static(text: str) -> str:
+    """A console result as wikitext: the TemplateStyles strip marker as the tag it stands for."""
+    return STYLES.sub('<templatestyles src="Template:GameTable/styles.css" />', text)
+
+
 def scan(html: str) -> dict[str, int]:
     return {"error": html.count('class="error"'), "scribunto": html.count("scribunto-error"),
             "bad number": html.count("BAD NUMBER"), "1 in INF": html.count("1 in INF"),
@@ -74,13 +82,12 @@ assert "[[Category:Enemies]]" in live["Bestiary/Table"]
 lua = MODULE.read_text(encoding="utf-8")
 assert lua.count("title = 'Bestiary/entry'") == 2
 sandbox_lua = lua.replace("title = 'Bestiary/entry'", f"title = '{BOX}Bestiary entry'")
-boxes = console(sandbox_lua, "boxes") if go else ""
-tables = console(lua, "table")
-tables_numbers = console(lua, "table", {"style": "numbers"})
+tables = static(console(lua, "table"))
+tables_numbers = static(console(lua, "table", {"style": "numbers"}))
 
 pages = {
     BOX + "Bestiary entry": entry,
-    BOX + "Bestiary": head + boxes,
+    BOX + "Bestiary": head,
     BOX + "Bestiary Table": tables + "\n",
     BOX + "Bestiary Table numbers": tables_numbers + "\n",
 }
@@ -126,9 +133,14 @@ if not go:
     raise SystemExit(0)
 
 w.log_in(*upload.credentials(None, None))
+# The tiles use the sandbox template, so it is written before the boxes are drawn.
+w.edit(BOX + "Bestiary entry", entry, SUMMARY)
+print("  wrote", BOX + "Bestiary entry")
+pages[BOX + "Bestiary"] = head + static(console(sandbox_lua, "boxes"))
 for title, text in pages.items():
-    w.edit(title, text, SUMMARY)
-    print("  wrote", title)
+    if title != BOX + "Bestiary entry":
+        w.edit(title, text, SUMMARY)
+        print("  wrote", title)
 for title in pages:
     html = w.rendered(title)
     hovers = html.count('data-simple-tooltip="<div class=') + html.count("data-simple-tooltip=\"&lt;div class=")

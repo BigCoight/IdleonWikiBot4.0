@@ -311,7 +311,7 @@ function p.table(frame)
         if spec.caption and (not only or only == spec.key) then
             local rows = {}
             for _, one in ipairs(monsters(spec)) do rows[#rows + 1] = row(one) end
-            out[#out + 1] = T.draw(frame, { name = spec.key, class = 'wikitable sortable mw-collapsible stickyHeader',
+            out[#out + 1] = T.draw(frame, { name = spec.key, form = 'upgrade', class = 'wikitable sortable mw-collapsible stickyHeader',
                 caption = string.format('<span id="%s">%s</span>', spec.caption, spec.caption),
                 rows = rows, columns = COLUMNS })
         end
