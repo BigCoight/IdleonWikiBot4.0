@@ -22,7 +22,10 @@ The language is the gadget's, and only this much of it:
   ``jsround``;
 - ``ifless(a, b, then, else)``: ``then`` where ``a`` is below ``b`` and not
   equal to it within the last bit, else ``else`` (the game floors a price below
-  a million and leaves a larger one whole).
+  a million and leaves a larger one whole); ``ifequal(a, b, then, else)``:
+  ``then`` where they are equal within the last bit;
+- ``log``, the natural logarithm, from which the game's own ``getLOG`` (÷
+  2.30259) and ``Log2`` are written out.
 
 Anything else is refused when the formula is read, not when it is evaluated:
 a formula that fails here would fail on every page that prices from it.
@@ -34,15 +37,18 @@ import ast
 import math
 from collections.abc import Callable, Mapping
 
-#: The gadget's functions a cost formula may call, as Python evaluates them.
+#: The gadget's functions a cost formula may call, as Python evaluates them: as
+#: JavaScript's ``Math`` does, a NaN or infinity passes through rather than raising.
 _FUNCTIONS: dict[str, Callable[..., float]] = {
     "pow": lambda a, b: _power(a, b),
-    "floor": math.floor,
-    "ceil": math.ceil,
+    "floor": lambda x: math.floor(x) if math.isfinite(x) else x,
+    "ceil": lambda x: math.ceil(x) if math.isfinite(x) else x,
     "max": max,
     "min": min,
     "jsround": lambda x: math.floor(x + 0.5),
     "ifless": lambda a, b, then=1.0, other=0.0: then if a < b and not math.isclose(a, b, rel_tol=2.3e-16) else other,
+    "ifequal": lambda a, b, then=1.0, other=0.0: then if math.isclose(a, b, rel_tol=2.3e-16, abs_tol=0) else other,
+    "log": lambda x: math.log(x) if x > 0 else (-math.inf if x == 0 else math.nan),
 }
 
 #: The page fields a formula may read besides ``L``, each a value a page asks the
@@ -54,11 +60,14 @@ MOST_LEVELS = 1_000_000
 
 
 def _power(base: float, exponent: float) -> float:
-    """``Math.pow``: an overflow is infinity, as JavaScript gives, not an error."""
+    """``Math.pow``: an overflow is infinity and a negative base to a fraction NaN, as
+    JavaScript gives, not an error."""
     try:
         return math.pow(base, exponent)
     except OverflowError:
         return math.inf
+    except ValueError:
+        return math.nan
 
 
 def number(value: float) -> str:

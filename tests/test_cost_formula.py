@@ -23,10 +23,13 @@ from idleonwikibot.core.wiki.subjects import (
     breeding_tables,
     bubba,
     clamworks,
+    classes,
     dungeon_items,
     grimoire,
+    killroy,
     orion,
     poppy,
+    post_office,
     royal_armory,
     sneaking,
     tesseract,
@@ -44,11 +47,14 @@ from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import GameRule, game_rules
 from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
+from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
+from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world2.post_office_streak_repo import PostOfficeStreakRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
@@ -493,3 +499,35 @@ def test_every_breeding_cost_formula_is_the_games_rule(v122: Version) -> None:
                 game = rules["PetUpgCostREAL"].run(0, index, currency, bindings={
                     "Breeding": {2: {index: level}}, "CustomLists": {"h": {"PetUpgradeINFO": {index: row}}}})
                 assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (index, currency, level)
+
+
+def test_the_arcane_crystal_formula_is_the_games_rule(v122: Version) -> None:
+    # Run against ArcaneMapMulti itself at kill counts across its whole range,
+    # and against each listed step: the least kills reach it, one fewer do not.
+    repo = ArcaneCrystalStepRepo.load(v122)
+    rules, logs = game_rules(repo, "arcane_rules"), game_rules(repo, "log_rules")
+    assert rules is not None and logs is not None
+    bindings = {"getLOG(...)": logs["getLOG"].run, "Log2(...)": logs["Log2"].run}
+    formula = classes.ARCANE_CRYSTAL_FORMULA
+    for kills in (0, 1, 999, 5000, 10**5, 10**7, 10**9, 10**12):
+        game = 1 + rules["ArcaneMapMulti"].run(kills, 0, bindings=bindings) / 100
+        assert cost_formula.at(formula, kills) == pytest.approx(game, rel=1e-12), kills
+    for step in repo.as_list:
+        assert cost_formula.at(formula, step.kills_required) >= step.multiplier
+        assert cost_formula.at(formula, step.kills_required - 1) < step.multiplier
+
+
+def test_the_killroy_prime_formulas_give_the_listed_rows(v122: Version) -> None:
+    for row in KillroyPrimeRepo.load(v122).as_list:
+        assert cost_formula.at(killroy.PRIME_FORMULA, row.kills_required) == row.percent
+        assert cost_formula.at(killroy.PRIME_FORMULA, row.kills_required - 1) < row.percent or row.percent == 0
+        assert cost_formula.at(killroy.PRIME_DAMAGE_FORMULA, row.kills_required) == pytest.approx(
+            min(2, row.percent / 100), rel=1e-12)
+
+
+def test_the_post_office_streak_formula_gives_the_listed_rows(v122: Version) -> None:
+    rows = PostOfficeStreakRepo.load(v122).as_list
+    assert len(rows) == 40
+    for row in rows:
+        assert cost_formula.at(post_office.STREAK_FORMULA, row.streak) == row.bonus_boxes, row.streak
+    assert cost_formula.at(post_office.STREAK_FORMULA, 301) == 0
