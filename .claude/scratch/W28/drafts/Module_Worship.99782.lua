@@ -38,7 +38,8 @@ function p.prayers(frame)
     local rows = {}
     for _, one in ipairs(data.prayers) do
         local anchor = 'Prayers#' .. one.name
-        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
+        -- A prayer is held at level 1 or more: its box starts there.
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, minLevel = 1, cells = {
             wave = '{{Icons|' .. one.soul .. '}} ' .. string.format('%.0f', one.wave),
             prayer = '[[File:' .. one.name .. '.png|30px|link=' .. anchor .. ']] [[' .. anchor .. '|' .. one.name .. ']]',
             bonus = T.text(one.bonus, { ['{'] = perLevel(one.bonusValue) }),

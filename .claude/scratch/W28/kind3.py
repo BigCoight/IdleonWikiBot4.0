@@ -247,7 +247,8 @@ local function perLevel(value)
 end"""
 WO_ROW_OLD = """        rows[#rows + 1] = { key = one.name, cells = {
             wave = '{{Icons|' .. one.soul .. '}} ' .. string.format('%.0f', one.wave),"""
-WO_ROW_NEW = """        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
+WO_ROW_NEW = """        -- A prayer is held at level 1 or more: its box starts there.
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, minLevel = 1, cells = {
             wave = '{{Icons|' .. one.soul .. '}} ' .. string.format('%.0f', one.wave),"""
 DRAFTS_BY_TITLE["Module:Classes"] = [(CA_OLD, CA_NEW)]
 DRAFTS_BY_TITLE["Module:Tasks"] = [(TA_OLD, TA_NEW), (TA_ROW_OLD, TA_ROW_NEW)]
@@ -276,3 +277,14 @@ DATA: dict[str, DataEntry] = {
                                     {"name", "costBase", "costIncrement", "maxLevel", "column", "tier"}),
     "Module:ZenithMarket/data.json": ("zenith_market", "zenith_market_data", "purchases", {"costFormula"}, set()),
 }
+
+# --- Module:GameTable: a row's least level (decision 17) -----------------------
+
+GT_MIN_OLD = """        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' .."""
+GT_MIN_NEW = """        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="' ..
+        string.format('%d', row.minLevel or 0) .. '"' .."""
+GT_MIN_DOC_OLD = """---                       the same; a row's `maxLevel` caps its box"""
+GT_MIN_DOC_NEW = """---                       the same; a row's `maxLevel` caps its box, and its
+---                       `minLevel` (default 0) is the least it takes"""
+DRAFTS_BY_TITLE["Module:GameTable"] = [(GT_MIN_OLD, GT_MIN_NEW), (GT_MIN_DOC_OLD, GT_MIN_DOC_NEW)]
+MODULES.insert(0, ("Module:GameTable", "A row's minLevel sets its level box's least level (default 0)."))
