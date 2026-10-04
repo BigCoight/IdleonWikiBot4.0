@@ -409,9 +409,10 @@ local function levelNames(frame, spec)
 end
 
 -- The box is a chip (the guide's card order puts it with the small fields): its
--- label Lv., its value the input the gadget makes of the field. The input is as
--- wide as the row's max level has digits (3 without a max), in the chip's font,
--- without the number arrows; the gadget copies the field's style onto it. On a
+-- label Lv., its value the input the gadget makes of the field. The input holds
+-- as many digits as the row's max level has (3 without a max), in the chip's
+-- font, plus the 16px Chrome keeps for the number arrows (Firefox shows none);
+-- the gadget copies the field's style onto it. On a
 -- card the chip is pinned to the head's right end on one line, and a long name
 -- wraps beside it.
 local function levelBox(name, row, pinned)
@@ -423,7 +424,7 @@ local function levelBox(name, row, pinned)
         '<span class="gtc-field" id="gtc-field-' .. name ..
         '" data-calculator-type="number" data-calculator-placeholder="0" data-calculator-min="0"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
-        ' style="width:calc(' .. digits .. 'ch + 6px);appearance:textfield;-moz-appearance:textfield;' ..
+        ' style="width:calc(' .. digits .. 'ch + 16px);appearance:textfield;-moz-appearance:textfield;' ..
         'font:inherit;padding:0 2px;border-width:1px;text-align:center"></span></span></span>'
 end
 
