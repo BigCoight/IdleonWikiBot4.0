@@ -91,3 +91,17 @@ agreed per publish.
 maintainer, then `Module:GameTable`, the Upgrade Vault, Arcade and Bosses data
 pages and modules, then purge and measure; each write with its own go. The
 other upgrade tables are the next kind.
+
+**13. The first kind is published (the maintainer's go, 2026-10-04).** Gadget
+build 3105392b installed by the maintainer (`MediaWiki:Gadget-GameCalculator.js`
+101066, byte-identical). `Module:UpgradeVault/data.json` 101067,
+`Module:Arcade/data.json` 101068, `Module:Bosses/data.json` 101069 (only the
+new fields changed, parsed values compared to 1e-12; the wiki stores two
+showdown healths as integers), `Module:GameTable` 101070 (on W25's 101065),
+`Module:UpgradeVault` 101071, `Module:Arcade` 101072, `Module:Bosses` 101073,
+each on its read revision and read back identical. 28 pages purged; the 15
+articles render with 0 errors: Upgrade Vault 90 boxes and 270 cost lines,
+Arcade 73 boxes, 73 fills and 219 cost lines, the Emperor's box and "The first
+96 showdowns". Live, logged out: the figures equal the sandbox's and the
+game's at three levels each. Arcade's Tab 1 Talent Pt fills from the
+`intervalAdd` kind (W24's `Module:PerLevel` 101060).
