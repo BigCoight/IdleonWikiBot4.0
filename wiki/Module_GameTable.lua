@@ -447,10 +447,10 @@ end
 -- as the row's max level has (3 without a max), plus the room Chrome keeps for
 -- the number arrows; the gadget copies the field's style onto the input. On a
 -- card it is pinned to the head's top right corner, and a long name wraps beside it;
--- in a table it is the title cell's first line, at the cell's top right.
+-- in a table it sits on the title's line at the cell's right (see titled).
 local PLACES = {
     card = ';margin-left:auto;align-self:flex-start',
-    cell = ';display:flex;justify-content:flex-end;margin:0 0 2px 0',
+    float = ';float:right;margin:0 0 2px 6px',
 }
 
 local function levelBox(name, row, place)
@@ -464,6 +464,18 @@ local function levelBox(name, row, place)
         ' style="width:calc(' .. digits .. 'ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;' ..
         'color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;' ..
         'padding:1px 4px 1px 8px;line-height:1.4"></span></span>'
+end
+
+-- A table's title cell with its row's box on the title's line. A cell of one
+-- line (a name) is a flex row, the name then the box, so the column widens to
+-- hold both; a cell of several lines (a whole card) has the box floated right
+-- before its text, beside its first line.
+local function titled(cell, level, row)
+    if cell:find('<br', 1, true) or cell:find('\n', 1, true) then
+        return levelBox(level, row, 'float') .. cell
+    end
+    return '<div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">' .. cell ..
+        '</div>' .. levelBox(level, row) .. '</div>'
 end
 
 local function drawTable(frame, spec, role, title, filled, cards)
@@ -547,7 +559,7 @@ local function drawTable(frame, spec, role, title, filled, cards)
             for at, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
                 if level and (column.id == title or (not title and at == 1)) then
-                    cell = levelBox(level, row, 'cell') .. cell
+                    cell = titled(cell, level, row)
                 end
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
                 local class = cellClass(column, role, title)

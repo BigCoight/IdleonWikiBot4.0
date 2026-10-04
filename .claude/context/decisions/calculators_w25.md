@@ -374,3 +374,12 @@ the 24 articles purged: 717 boxes, 0 errors, 165 in table cells. Modules that
 write per-level text themselves (Classes' family bonuses, Spelunking, Tasks,
 Worship, Clamworks, one Caverns line) are W28's, handed over through the wiki
 agent; `Module:PerLevel` lacks an `intervalAdd` kind for Classes.
+
+**37. A table's level box sits on the title's line (the maintainer,
+2026-10-04).** Replaces decision 36's own first line. A title cell of one line
+(a name) is a flex row, the name then the box, so the column widens to hold
+both and no word is clipped; a cell of several lines (a whole card) has the box
+floated right before its text, beside the card's title. Rows with a box stay
+top-aligned. `Module:GameTable` 101065 (on 101057), read back identical; the 24
+articles purged: 717 boxes, 0 errors (Farming 14 floated, 60 in a flex row;
+the cauldrons' Quick Look 32-33 each in a flex row).
