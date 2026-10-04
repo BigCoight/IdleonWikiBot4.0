@@ -1460,7 +1460,11 @@
 				}
 
 				input.id = id;
-				elm.replaceWith( input );
+				if ( type === 'number' || type === 'text' ) {
+					calcMark( elm, input );
+				} else {
+					elm.replaceWith( input );
+				}
 				elm = input;
 				input.addEventListener( 'input', this.changeHandler.bind(this) );
 			} else {
@@ -1502,6 +1506,46 @@
 
 	// MappingText is a json blob of {"some string": number}
 	// Used to map between numbers <-> strings during input/output.
+	// idleon.wiki: a box the reader types into (number or text) carries the calculator
+	// mark: a small calculator drawn inside the box at its left, in the box's own text
+	// colour so it follows the skin. The box gains the mark's room on its left; a box
+	// sized as a whole (border-box) grows by that room, so its digits keep theirs.
+	var MARK = '<svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true" focusable="false"' +
+		' fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+		'<rect x="3" y="1.5" width="10" height="13" rx="2"/><rect x="5.2" y="3.6" width="5.6" height="2.6" rx=".6"/>' +
+		'<g fill="currentColor" stroke="none"><circle cx="6.2" cy="9" r=".9"/><circle cx="9.8" cy="9" r=".9"/>' +
+		'<circle cx="6.2" cy="12" r=".9"/><circle cx="9.8" cy="12" r=".9"/></g></svg>';
+	var calcMark = function ( elm, input ) {
+		var holder = document.createElement( 'span' );
+		holder.className = 'gtc-mark';
+		holder.style.cssText = 'position:relative;display:inline-block;max-width:100%';
+		var mark = document.createElement( 'span' );
+		mark.className = 'gtc-mark-icon';
+		mark.innerHTML = MARK;
+		elm.replaceWith( holder );
+		holder.appendChild( mark );
+		holder.appendChild( input );
+		var style = getComputedStyle( input );
+		var size = Math.round( parseFloat( style.fontSize ) || 13 );
+		var left = parseFloat( style.borderLeftWidth ) || 0;
+		var room = size + 10 - ( parseFloat( style.paddingLeft ) || 0 );
+		mark.style.cssText = 'position:absolute;top:50%;display:flex;pointer-events:none;opacity:0.6;' +
+			'left:' + ( left + 6 ) + 'px;width:' + size + 'px;height:' + size + 'px;margin-top:' + ( -size / 2 ) + 'px;' +
+			'color:' + style.color;
+		if ( room <= 0 ) {
+			return;
+		}
+		var width = input.getBoundingClientRect().width;
+		if ( style.boxSizing === 'border-box' ) {
+			if ( width ) {
+				input.style.width = ( width + room ) + 'px';
+			} else if ( input.style.width ) {
+				input.style.width = 'calc(' + input.style.width + ' + ' + room + 'px)';
+			}
+		}
+		input.style.paddingLeft = ( size + 10 ) + 'px';
+	};
+
 	CalculatorWidgets.prototype.processMapping = function ( mappingText, itemId ) {
 		var mapping;
 		try {

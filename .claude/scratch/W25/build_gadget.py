@@ -609,6 +609,59 @@ CHANGE_NEW = """\tCalculatorWidgets.prototype.changeHandler = function(e) {
 """
 
 
+MARK_DEF_AT = "\tCalculatorWidgets.prototype.processMapping = function ( mappingText, itemId ) {\n"
+MARK_DEF = """\t// idleon.wiki: a box the reader types into (number or text) carries the calculator
+\t// mark: a small calculator drawn inside the box at its left, in the box's own text
+\t// colour so it follows the skin. The box gains the mark's room on its left; a box
+\t// sized as a whole (border-box) grows by that room, so its digits keep theirs.
+\tvar MARK = '<svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true" focusable="false"' +
+\t\t' fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+\t\t'<rect x="3" y="1.5" width="10" height="13" rx="2"/><rect x="5.2" y="3.6" width="5.6" height="2.6" rx=".6"/>' +
+\t\t'<g fill="currentColor" stroke="none"><circle cx="6.2" cy="9" r=".9"/><circle cx="9.8" cy="9" r=".9"/>' +
+\t\t'<circle cx="6.2" cy="12" r=".9"/><circle cx="9.8" cy="12" r=".9"/></g></svg>';
+\tvar calcMark = function ( elm, input ) {
+\t\tvar holder = document.createElement( 'span' );
+\t\tholder.className = 'gtc-mark';
+\t\tholder.style.cssText = 'position:relative;display:inline-block;max-width:100%';
+\t\tvar mark = document.createElement( 'span' );
+\t\tmark.className = 'gtc-mark-icon';
+\t\tmark.innerHTML = MARK;
+\t\telm.replaceWith( holder );
+\t\tholder.appendChild( mark );
+\t\tholder.appendChild( input );
+\t\tvar style = getComputedStyle( input );
+\t\tvar size = Math.round( parseFloat( style.fontSize ) || 13 );
+\t\tvar left = parseFloat( style.borderLeftWidth ) || 0;
+\t\tvar room = size + 10 - ( parseFloat( style.paddingLeft ) || 0 );
+\t\tmark.style.cssText = 'position:absolute;top:50%;display:flex;pointer-events:none;opacity:0.6;' +
+\t\t\t'left:' + ( left + 6 ) + 'px;width:' + size + 'px;height:' + size + 'px;margin-top:' + ( -size / 2 ) + 'px;' +
+\t\t\t'color:' + style.color;
+\t\tif ( room <= 0 ) {
+\t\t\treturn;
+\t\t}
+\t\tvar width = input.getBoundingClientRect().width;
+\t\tif ( style.boxSizing === 'border-box' ) {
+\t\t\tif ( width ) {
+\t\t\t\tinput.style.width = ( width + room ) + 'px';
+\t\t\t} else if ( input.style.width ) {
+\t\t\t\tinput.style.width = 'calc(' + input.style.width + ' + ' + room + 'px)';
+\t\t\t}
+\t\t}
+\t\tinput.style.paddingLeft = ( size + 10 ) + 'px';
+\t};
+
+"""
+
+MARK_OLD = "\t\t\t\tinput.id = id;\n\t\t\t\telm.replaceWith( input );\n"
+MARK_NEW = """\t\t\t\tinput.id = id;
+\t\t\t\tif ( type === 'number' || type === 'text' ) {
+\t\t\t\t\tcalcMark( elm, input );
+\t\t\t\t} else {
+\t\t\t\t\telm.replaceWith( input );
+\t\t\t\t}
+"""
+
+
 def patches() -> list[tuple[str, str]]:
     """Each addition as (text in the base, its replacement)."""
     return [
@@ -621,6 +674,8 @@ def patches() -> list[tuple[str, str]]:
         (IDENT_OLD, IDENT_NEW),
         (SCOPES_OLD, SCOPES_NEW),
         (READERS_OLD, READERS_NEW),
+        (MARK_DEF_AT, MARK_DEF + MARK_DEF_AT),
+        (MARK_OLD, MARK_NEW),
     ]
 
 

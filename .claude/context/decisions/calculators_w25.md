@@ -301,3 +301,14 @@ is trimmed, so a leading space is written `&nbsp;`).
 W26's styling is done and W26 is on fixes and touch-ups; W25 builds the row
 level boxes now, on the live module (100529, equal to W26's branch copy), and
 agrees the publishing order with W26 as it did with W24 for `Module:PerLevel`.
+
+**30. The level box and the calculator mark (the maintainer, 2026-10-04).**
+`Module:GameTable`'s level box is an input shaped like a chip: the chip's
+border (`--contrast-3`), radius 12px, surface (`--base-1`) and 0.85em font, the
+placeholder `Lv` in place of a label, as wide as the row's max level has digits
+(3 without a max) plus the room Chrome keeps for the number arrows; on a card it
+is pinned to the head's right end. Every box the reader types into (a number or
+text field, any page) carries the calculator mark: a small calculator drawn by
+the gadget inside the box at its left, in the box's text colour, at 60% opacity.
+Chosen over the + − × = grid, a dial and a double chevron (shown on live Sushi
+Station cards), and over an uploaded SVG file, which could not follow the skin.
