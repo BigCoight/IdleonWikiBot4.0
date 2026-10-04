@@ -409,14 +409,22 @@ local function levelNames(frame, spec)
 end
 
 -- The box is a chip (the guide's card order puts it with the small fields): its
--- label Lv., its value the input the gadget makes of the field.
-local function levelBox(name, row)
-    return '<span class="gt-chip gt-level"><span class="gt-label">Lv.</span><span class="gt-value">' ..
+-- label Lv., its value the input the gadget makes of the field. The input is as
+-- wide as the row's max level has digits (3 without a max), in the chip's font,
+-- without the number arrows; the gadget copies the field's style onto it. On a
+-- card the chip is pinned to the head's right end on one line, and a long name
+-- wraps beside it.
+local function levelBox(name, row, pinned)
+    local max = row.maxLevel and string.format('%d', row.maxLevel)
+    local digits = math.max(2, max and #max or 3)
+    return '<span class="gt-chip gt-level" style="padding:1px 6px;gap:3px' ..
+        (pinned and ';margin-left:auto;flex-shrink:0;white-space:nowrap' or '') ..
+        '"><span class="gt-label">Lv.</span><span class="gt-value">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
-        '" data-calculator-type="number" data-calculator-placeholder="0" data-calculator-size="4"' ..
-        ' data-calculator-min="0"' ..
-        (row.maxLevel and (' data-calculator-max="' .. string.format('%d', row.maxLevel) .. '"') or '') ..
-        '></span></span></span>'
+        '" data-calculator-type="number" data-calculator-placeholder="0" data-calculator-min="0"' ..
+        (max and (' data-calculator-max="' .. max .. '"') or '') ..
+        ' style="width:calc(' .. digits .. 'ch + 6px);appearance:textfield;-moz-appearance:textfield;' ..
+        'font:inherit;padding:0 2px;border-width:1px;text-align:center"></span></span></span>'
 end
 
 local function drawTable(frame, spec, role, title, filled, cards)
@@ -614,7 +622,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
             end
             local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
                 (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '') ..
-                (levels[row] and levelBox(levels[row], row) or '')
+                (levels[row] and levelBox(levels[row], row, true) or '')
             -- The text and any further text lines in one block: on a wide screen
             -- the block fills one grid cell, and two blocks there overlap.
             local text = ''
