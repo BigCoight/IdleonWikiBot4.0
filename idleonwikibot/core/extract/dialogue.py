@@ -70,7 +70,8 @@ def read_dialogue(root: Node, source: bytes) -> Record:
     lines: list[dict[str, Any]] = []
     computed: list[dict[str, Any]] = []
     spliced: list[dict[str, Any]] = []
-    lists = _line_lists(root, source, prototypes)
+    pushes = _placed_pushes(root, source, prototypes)
+    lists = _line_lists(source, pushes)
     speakers_of_lists: dict[tuple[str, str], str] = {}
     for call in calls:
         arguments = call["args"].named_children
@@ -91,7 +92,7 @@ def read_dialogue(root: Node, source: bytes) -> Record:
         parts = _parts(arguments[1], source)
         if isinstance(speaker, str) and parts is not None:
             spliced.append({"speaker": speaker, "group": place, "parts": parts})
-    lines += _listed(root, source, prototypes, lists, speakers_of_lists)
+    lines += _listed(source, pushes, lists, speakers_of_lists)
     return {"lines": lines, "computed": computed, "spliced": spliced}
 
 
@@ -106,11 +107,22 @@ def _pushes(root: Node, source: bytes) -> list[dict[str, Node]]:
     )
 
 
-def _line_lists(root: Node, source: bytes, prototypes: dict[str, Node]) -> dict[str, set[str]]:
+def _placed_pushes(
+    root: Node, source: bytes, prototypes: dict[str, Node]
+) -> list[tuple[str, dict[str, Node]]]:
+    """Every push with the behaviour that makes it, placed once."""
+    return [
+        (place_of(prototypes, push["line"], source).split(".")[0], push)
+        for push in _pushes(root, source)
+    ]
+
+
+def _line_lists(
+    source: bytes, pushes: list[tuple[str, dict[str, Node]]]
+) -> dict[str, set[str]]:
     """By behaviour, the lists it fills with literal strings and nothing else."""
     pushed: dict[tuple[str, str], bool] = {}
-    for push in _pushes(root, source):
-        behaviour = place_of(prototypes, push["line"], source).split(".")[0]
+    for behaviour, push in pushes:
         where = (behaviour, text_of(push["list"], source))
         pushed[where] = pushed.get(where, True) and push["line"].type == "string"
     found: dict[str, set[str]] = {}
@@ -121,16 +133,14 @@ def _line_lists(root: Node, source: bytes, prototypes: dict[str, Node]) -> dict[
 
 
 def _listed(
-    root: Node,
     source: bytes,
-    prototypes: dict[str, Node],
+    pushes: list[tuple[str, dict[str, Node]]],
     lists: dict[str, set[str]],
     speakers: dict[tuple[str, str], str],
 ) -> list[dict[str, Any]]:
     """Every line pushed onto a spoken list, said by the call that reads the list."""
     lines: list[dict[str, Any]] = []
-    for push in _pushes(root, source):
-        behaviour = place_of(prototypes, push["line"], source).split(".")[0]
+    for behaviour, push in pushes:
         name = text_of(push["list"], source)
         if name not in lists.get(behaviour, set()):
             continue

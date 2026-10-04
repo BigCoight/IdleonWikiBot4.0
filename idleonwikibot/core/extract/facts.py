@@ -24,7 +24,9 @@ It is for the narrow case: **a constant the game ships nowhere else.**
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+import time
+from collections.abc import Callable, Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
@@ -60,6 +62,38 @@ class Fact:
     read: Reader
 
 
+#: What readers have worked out so far in the facts pass running, or ``None``
+#: outside one. Its keys are byte spans, which name a node only within one tree.
+_memory: dict[tuple[Any, ...], Any] | None = None
+
+
+@contextmanager
+def remembering() -> Iterator[None]:
+    """Keep what :func:`remembered` is given until the block ends.
+
+    A pass reads one tree many times, and some readers ask the same question of
+    the same node thousands of times over. The memory is dropped at the end of
+    the pass, so no answer outlives the tree it was worked out on.
+    """
+    global _memory
+    outer = _memory
+    _memory = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _memory = outer
+
+
+def remembered[T](key: tuple[Any, ...], work: Callable[[], T]) -> T:
+    """``work()``, once per ``key`` while a pass is :func:`remembering`."""
+    if _memory is None:
+        return work()
+    if key not in _memory:
+        _memory[key] = work()
+    found: T = _memory[key]
+    return found
+
+
 def block_body(
     tree: Tree, source: bytes, block: str, definitions: list[Definition] | None = None
 ) -> Node | None:
@@ -81,9 +115,15 @@ def block_body(
 
 
 def read_facts(
-    tree: Tree, source: bytes, facts: tuple[Fact, ...]
+    tree: Tree,
+    source: bytes,
+    facts: tuple[Fact, ...],
+    seconds: dict[str, float] | None = None,
 ) -> tuple[dict[str, Record], dict[str, str]]:
     """Read every fact, keeping what failed apart from what did not.
+
+    Args:
+        seconds: Filled with the time each fact took to read, by name.
 
     Returns:
         The records by name, and the refusals by name. **A fact that could not
@@ -93,21 +133,25 @@ def read_facts(
     records: dict[str, Record] = {}
     refused: dict[str, str] = {}
     definitions: list[Definition] | None = None
-    for fact in facts:
-        if fact.block is None:
-            body = tree.root_node
-        else:
-            if definitions is None:
-                definitions = find_definitions(tree)
-            found = block_body(tree, source, fact.block, definitions)
-            if found is None:
-                refused[fact.name] = f"_customBlock_{fact.block} is not in this build"
-                continue
-            body = found
-        try:
-            records[fact.name] = fact.read(body, source)
-        except FactNotFound as error:
-            refused[fact.name] = str(error)
+    with remembering():
+        for fact in facts:
+            if fact.block is None:
+                body = tree.root_node
+            else:
+                if definitions is None:
+                    definitions = find_definitions(tree)
+                found = block_body(tree, source, fact.block, definitions)
+                if found is None:
+                    refused[fact.name] = f"_customBlock_{fact.block} is not in this build"
+                    continue
+                body = found
+            started = time.monotonic()
+            try:
+                records[fact.name] = fact.read(body, source)
+            except FactNotFound as error:
+                refused[fact.name] = str(error)
+            if seconds is not None:
+                seconds[fact.name] = time.monotonic() - started
     return records, refused
 
 

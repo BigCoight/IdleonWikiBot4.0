@@ -30,6 +30,10 @@ class SectionResult:
     entries: int = 0
     #: Why it failed, when it did. Always set for ``"failed"``.
     error: str | None = None
+    #: Seconds each code fact took to read, by fact name, on the section that
+    #: holds them; empty on every other. A fact that slows by a minute shows
+    #: here at the merge that caused it.
+    fact_seconds: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass
