@@ -11,7 +11,8 @@
 -- p.kid      Coral Kid's upgrades: number, effect, unlocked at, cost
 -- p.dancing  the Dancing Corals: coral, cost, bonus
 -- p.corals   the reef's corals: coral, bonus (Pillar's and Anemone's level lists
---            folded inside it), most levels, first cost, cost growth, a cost calculator
+--            folded inside it), most levels, first cost, cost growth, the next
+--            level's cost at the coral's level box
 
 local data = mw.loadJsonData('Module:CoralReef/data.json')
 local T = require('Module:GameTable')
@@ -99,7 +100,7 @@ end
 function p.dancing(frame)
     local rows = {}
     for _, one in ipairs(data.dancing) do
-        local bonus = T.text(one.text, marks(one.curve))
+        local bonus = T.text(one.text, marks(one.curve), 'Coral Reef Dancing')
         local lines
         if one.shrineLevels then
             lines = { '+' .. figure(one.shrineLevels) .. ' Max LV for ' .. one.shrine,
@@ -134,14 +135,17 @@ local function levelList(frame, one)
             { id = 'level', head = 'Level' }, { id = 'upgrade', head = pillar and 'Upgrade Unlocked' or 'Upgrade' } } })
 end
 
--- The {{calculator}} pair: a level, and that level's cost. A level costs
--- base x growth^(level - 1), rounded up, as the reef's screen shows it.
-local function calculator(one)
-    local id = 'coral' .. one.index
-    return 'Level: {{calculator|id=' .. id .. '_lvl|default=1|max=' .. figure(one.maxLevel) ..
-        '|min=1|size=10}}<br/>Cost: {{calculator|id=' .. id .. '_cost|formula=ceil(' ..
-        figure(one.costBase) .. '*(pow(' .. figure(one.costGrowth) .. ',' .. id .. '_lvl-1)))|default=' ..
-        figure(math.ceil(one.costBase)) .. '|type=plain}}'
+-- The next level's cost at the level in the coral's level box (lvl<index>,
+-- drawn by Module:GameTable because the formula names it): base x
+-- growth^(levels owned), rounded up, in full as the reef's screen shows it.
+-- Before a level is typed it is the first level's cost; at the most levels
+-- there is none.
+local function nextCost(one)
+    local level = 'coalesce(lvl' .. one.index .. ', 0)'
+    return "Next level: '''{{GameCalculator|type=plain|format=full|formula=ifless(" .. level .. ', ' ..
+        figure(one.maxLevel) .. ', ceil(' .. figure(one.costBase) .. ' * pow(' .. figure(one.costGrowth) ..
+        ', ' .. level .. ')), 0/0)|NaN-text=none (max level)|default=' ..
+        T.amount(math.ceil(one.costBase)) .. "}}'''"
 end
 
 function p.corals(frame)
@@ -159,13 +163,13 @@ function p.corals(frame)
         rows[#rows + 1] = { key = key, cells = {
             coral = (CORAL_FILES[one.index] and ('[[File:' .. CORAL_FILES[one.index] .. '|link=|40px]] ') or '') .. name,
             bonus = bonus, max = figure(one.maxLevel), cost = figure(one.costBase),
-            growth = figure(one.costGrowth), costs = calculator(one),
-        } }
+            growth = figure(one.costGrowth), costs = nextCost(one),
+        }, maxLevel = one.maxLevel }
     end
     return T.draw(frame, { name = 'corals', notes = reader(), caption = frame.args.caption,
         columns = { { id = 'coral', head = 'Coral' }, { id = 'bonus', head = 'Bonus' },
             { id = 'max', head = 'Max Level' }, { id = 'cost', head = 'Initial cost' },
-            { id = 'growth', head = 'Cost increase multi' }, { id = 'costs', head = 'Level Costs' } },
+            { id = 'growth', head = 'Cost increase multi' }, { id = 'costs', head = 'Level Cost' } },
         rows = rows })
 end
 
