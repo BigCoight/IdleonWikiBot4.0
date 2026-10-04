@@ -243,7 +243,8 @@ def facts_pass(
     if is_early(source):
         source = normalise(source)
         tree = parse(source)
-    records, refused = read_facts(tree, source, FACTS)
+    seconds: dict[str, float] = {}
+    records, refused = read_facts(tree, source, FACTS, seconds)
     results = [
         SectionResult(
             name=f"{FACTS_SECTION}.{name}",
@@ -261,6 +262,7 @@ def facts_pass(
         module=None,
         offset=0,
         status="extracted" if records else "failed",
+        fact_seconds=seconds,
     )
     if not records:
         result.error = "no fact could be read from any customBlock"

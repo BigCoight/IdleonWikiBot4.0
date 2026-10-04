@@ -144,6 +144,13 @@ def _facts_only(source: BundleSource, destination: Path) -> int:
     for result in results:
         said = result.error or f"{result.entries} records"
         print(f"  {result.name:<34}: {result.status}, {said}")
+    slowest = sorted(
+        (pair for result in results for pair in result.fact_seconds.items()),
+        key=lambda pair: pair[1],
+        reverse=True,
+    )[:5]
+    if slowest:
+        print("  slowest facts     : " + ", ".join(f"{name} {took:.1f}s" for name, took in slowest))
     print(f"  -> {destination}")
     print(f"  elapsed           : {time.monotonic() - started:.1f}s")
     return 0 if results and results[0].status == "extracted" else 1

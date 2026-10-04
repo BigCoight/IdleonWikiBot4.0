@@ -12,13 +12,15 @@ import pytest
 from idleonwikibot.core.extract.anvil_points import read_anvil_costs
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototypes,
+    place_of,
     pushed_lists,
+    strings_equal_to,
     threshold_chain,
 )
 from idleonwikibot.core.extract.cog_areas import read_cog_areas
 from idleonwikibot.core.extract.coral_unlocks import read_coral_unlocks
 from idleonwikibot.core.extract.dialogue import read_dialogue
-from idleonwikibot.core.extract.facts import FactNotFound, block_body
+from idleonwikibot.core.extract.facts import FactNotFound, block_body, remembering
 from idleonwikibot.core.extract.locate import parse
 
 
@@ -217,3 +219,31 @@ def test_a_line_joined_round_a_term_is_kept_as_its_parts() -> None:
     }]
     # Still counted as computed: its text is not a literal.
     assert found["computed"] == [{"speaker": "Mobile_Phone", "group": "ActorEvents_358.press"}]
+
+
+def test_two_behaviours_in_one_sequence_are_each_named_from_the_cache() -> None:
+    # `w` is named twice in one statement chain, as the minifier reuses its short
+    # names: a block belongs to the name set before it, and a cache that kept the
+    # last name would put the first block under the second behaviour.
+    source = (
+        b'w.__name__="scripts.ActorEvents_1",w._customBlock_First=function(){return"one"},'
+        b'w.__name__="scripts.ActorEvents_2",w._customBlock_Second=function(){return"two"},'
+        b'v.__name__="scripts.ActorEvents_3",v._customBlock_Third=function(){return"three"};'
+    )
+    tree = parse(source)
+
+    def places() -> list[str]:
+        return [
+            place_of({}, strings_equal_to(tree.root_node, word)[0], source)
+            for word in ("one", "two", "three")
+        ]
+
+    expected = [
+        "ActorEvents_1._customBlock_First",
+        "ActorEvents_2._customBlock_Second",
+        "ActorEvents_3._customBlock_Third",
+    ]
+    assert places() == expected
+    with remembering():
+        assert places() == expected
+        assert places() == expected
