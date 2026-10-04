@@ -107,6 +107,10 @@ def patched(live: dict[str, Any], new: dict[str, Any], lists: tuple[str, ...], a
                     changed += 1
                 if field in one:
                     old[field] = one[field]
+    # A new field beside the rows (a per-level table's formula) is the new build's.
+    for key in added:
+        if key in new and key not in lists:
+            out[key] = new[key]
     return out, wrong, changed
 
 
