@@ -28,6 +28,7 @@ from idleonwikibot.core.wiki.subjects import (
     tesseract,
     upgrade_vault,
 )
+from idleonwikibot.core.wiki.subjects.spelunking import shop as spelunking_shop
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FACT,
     RULE,
@@ -47,6 +48,9 @@ from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRe
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
+    SpelunkingUpgradeRepo,
+)
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"
@@ -367,3 +371,25 @@ def test_every_armory_cost_formula_is_the_games_rule(v122: Version) -> None:
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
             checked += 1
     assert checked >= 69 * 3
+
+
+def test_every_spelunking_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # The rule's statements compute the talent and meal discounts it then
+    # applies; they run here at nothing, as the published price is before them.
+    repo = SpelunkingUpgradeRepo.load(v122)
+    rules = game_rules(repo, "spelunking_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate spelunking_cost_rule: extract --facts-only --version 1.22")
+    for at, one in enumerate(repo.as_list):
+        formula = spelunking_shop.cost_formula(one, at)
+        row = {1: float(one.cost_base), 2: float(one.cost_increment), 7: int(one.column), 8: int(one.tier)}
+        for level in levels_within(one.max_level):
+            game = rules["ShopUpgCost"].run(at, 0, with_statements=True, bindings={
+                "getbonus2(1,235,-1)": 0,
+                'SushiStuff("RoG_BonusQTY",6,0)': 0, 'SushiStuff("RoG_BonusQTY",27,0)': 0,
+                'JellyOperation("RoG_BonusQTY",22,0)': 0,
+                "DNSM": {"h": {"CalcTalentMAP": {"h": {235: 0}}, "MealBonusesS": {"h": {"SplkUpg": 0}}}},
+                "GetPlayersUsernames": {0: "one"},
+                "PlayerDATABASE": {"h": {"one": {"h": {"Lv0": {19: 0}}}}},
+                "Spelunk": {5: {at: level}}, "CustomLists": {"h": {"SpelunkUpg": {at: row}}}})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)

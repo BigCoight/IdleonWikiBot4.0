@@ -7,6 +7,7 @@ from fractions import Fraction
 from typing import Any
 
 from idleonwikibot.core.bonuses import marks
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     name_key,
@@ -92,6 +93,19 @@ def _shop_cost(upgrade: Any, at: int) -> tuple[str, str]:
     return str(math.ceil(cost * 10)), str(math.ceil(cost * Fraction(5, 2)))
 
 
+def cost_formula(upgrade: Any, at: int) -> str:
+    """The cost of the next level at level ``L``, before discounts: ``ShopUpgCost`` for an
+    unlocked upgrade, ``0.25 × (10 + L) × K × increment^L + L² + 5L``, where ``K`` is
+    :func:`_shop_cost`'s ``costBase × 9.5^column × 6.3^tier`` with its jumps. A
+    formula in the calculator gadget's language."""
+    factor = float(upgrade.cost_base) * 9.5 ** int(upgrade.column) * 6.3 ** int(upgrade.tier)
+    for index, jump in _SHOP_JUMPS:
+        if at >= index:
+            factor *= jump
+    return check(f"0.25 * (10 + L) * {number(factor)} * pow({number(float(upgrade.cost_increment))}, L)"
+                 " + L * L + 5 * L")
+
+
 def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     """Every upgrade the spelunking shop sells, in the shop's own order.
 
@@ -100,7 +114,8 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     shop, which is what the wiki numbers its pictures by.
 
     ``unlockCost`` and ``levelCost`` are what it costs to open the upgrade and
-    what its first level costs, from :func:`_shop_cost`. They are the price with
+    what its first level costs, from :func:`_shop_cost`; ``costFormula`` is a
+    level's cost at level ``L`` (:func:`cost_formula`). They are the price with
     no player behind it -- a talent, a meal and a Sushi bonus all discount it,
     and none of them is a fact about the upgrade. ``costBase`` stays beside them
     because it is what the game's own row holds.
@@ -144,6 +159,7 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "tier": int(one.tier) + 1,
                 "unlockCost": unlock_cost,
                 "levelCost": level_cost,
+                "costFormula": cost_formula(one, at),
                 "description": said,
                 "filled": _filled(str(one.description), readouts, "SpelunkUpg", at),
                 "totalBonus": total,
