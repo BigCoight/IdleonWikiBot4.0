@@ -5,7 +5,7 @@
 
 `Module:Bestiary` is created (a new page nothing reads) if it is not on the wiki; one the bot made
 is updated from the local file, and one anyone else touched is refused. The sandbox pages call
-it. Pages written, all under `User:BigCoight/sandbox/W27/`: `Bestiary entry` (the tile template,
+it. Pages written, all under `User:BigCoight/sandbox/Bestiary/`: `Bestiary entry` (the tile template,
 with the `Tooltip` parameter and without the tile's purple square), `Bestiary`, `Bestiary Table`
 (cards), `Bestiary Table numbers` (`style=numbers`), and `Changes` (every changed line of every
 live page: removed red, added green).
@@ -23,8 +23,8 @@ sys.path.insert(0, ".")
 from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
-BOX = "User:BigCoight/sandbox/W27/"
-SUMMARY = "W27: the Bestiary and Bestiary/Table drawn from the enemy data (sandbox)"
+BOX = "User:BigCoight/sandbox/Bestiary/"
+SUMMARY = "Bestiary: tiles and table drawn from the enemy data (sandbox)"
 MODULE_TITLE = "Module:Bestiary"
 MODULE = pathlib.Path("wiki/Module_Bestiary.lua")
 
@@ -86,7 +86,7 @@ def change_block(title: str, old: str, new: str) -> str:
     return "\n".join(out)
 
 
-changes = ["Every change W27 would make to the live wiki. Red is removed, green is added.\n"]
+changes = ["Every change the Bestiary work would make to the live wiki. Red is removed, green is added.\n"]
 changes.append(change_block("Bestiary", live["Bestiary"], article))
 changes.append(change_block("Bestiary/Table", live["Bestiary/Table"], table_article))
 changes.append(change_block("Template:Bestiary/entry", live["Template:Bestiary/entry"], entry))
@@ -109,7 +109,7 @@ if not go:
 
 w.log_in(*upload.credentials(None, None))
 if module_now is None:
-    w.edit(MODULE_TITLE, lua, "W27: Module:Bestiary draws the Bestiary and its table from Module:Enemy/data.json")
+    w.edit(MODULE_TITLE, lua, "Module:Bestiary: the Bestiary and its table drawn from Module:Enemy/data.json")
     print("  created", MODULE_TITLE)
 elif (w.read(MODULE_TITLE) or "").strip() != lua.strip():
     raise SystemExit(f"{MODULE_TITLE} exists and differs from the local file: it was not touched")
