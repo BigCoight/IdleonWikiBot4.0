@@ -251,6 +251,7 @@ CURVES: dict[str, tuple[str, ...]] = {
     "ceil": ("every",),
     "cheaper": ("per",),
     "power": ("per",),
+    "intervalAdd": ("x1", "x2"),
 }
 
 #: The game's ``addDECAY`` is ``per`` a level up to this level, and slows after it.
@@ -274,7 +275,7 @@ def curve(
     it and the gadget that computes a level's value read the same fields.
     ``counter`` names what the value grows with where it is not the level
     (``tier``, ``rarity``); ``offset`` is added to the counter before it is
-    used (``ceil`` only). Fields left at their defaults are left out.
+    used, for every kind. Fields left at their defaults are left out.
 
     **Which mark a fill stands for is not part of the curve.** The game fills
     ``{``, ``}`` and ``$`` of one row from one curve (an Exotic Market bonus
@@ -363,16 +364,38 @@ def scaling_curve(func: str, x1: float, x2: float) -> dict[str, Any] | None:
 FORMS = ("value", "multi", "up")
 
 
-def _expression(one: dict[str, Any], scale: float = 1) -> str:
-    """The curve's value as an expression, its coefficients times ``scale``."""
+def _counters(one: dict[str, Any]) -> tuple[str, str]:
+    """The counter as a factor (``(level − 1)``) and as a term of a sum (``level − 1``).
+
+    The counter is ``level`` or the curve's own ``counter``, plus its ``offset``.
+    """
+    counter, offset = one.get("counter", "level"), one.get("offset", 0)
+    if not offset:
+        return counter, counter
+    term = f"{counter} {'−' if offset < 0 else '+'} {notation_figure(abs(offset))}"
+    return f"({term})", term
+
+
+def _expression(one: dict[str, Any], scale: float = 1, lead: float = 0) -> str:
+    """The curve's value as an expression, its coefficients times ``scale``.
+
+    ``lead`` is added to a constant part where the curve has one (a multiplier's
+    1 folded into ``intervalAdd``'s ``x1``).
+    """
     n, kind = notation_figure, one["kind"]
-    counter = one.get("counter", "level")
+    counter, term = _counters(one)
+    if kind == "intervalAdd":
+        start = lead + one["x1"] * scale
+        head = f"{n(start)} + " if start else ""
+        if one.get("offset", 0):
+            return f"{head}{n(scale)} × ⌊{counter} ÷ {n(one['x2'])}⌋" if scale != 1 else f"{head}⌊{counter} ÷ {n(one['x2'])}⌋"
+        return f"{head}{n(scale)} per {n(one['x2'])} {one.get('counter', 'level')}s"
     if kind in ("add", "addDecay"):
         per, base = one["per"] * scale, one.get("base", 0) * scale
         return f"{n(base)} + {n(per)} per {counter}" if base else f"{n(per)} per {counter}"
     if kind in ("decay", "decayMulti"):
         x1, base = one["x1"] * scale, one.get("base", 0) * scale
-        decay = f"{n(abs(x1))} × {counter} ÷ ({n(one['x2'])} + {counter})"
+        decay = f"{n(abs(x1))} × {counter} ÷ ({n(one['x2'])} + {term})"
         if base:
             return f"{n(base)} {'−' if x1 < 0 else '+'} {decay}"
         return f"−{decay}" if x1 < 0 else decay
@@ -383,9 +406,7 @@ def _expression(one: dict[str, Any], scale: float = 1) -> str:
     if kind == "cheaper":
         return f"100 × (1 − 1 ÷ (1 + {n(one['per'] * scale)} × {counter} ÷ 100))"
     if kind == "ceil":
-        offset = one.get("offset", 0)
-        inner = f"({counter} + {n(offset)})" if offset else counter
-        steps = f"⌈{inner} ÷ {n(one['every'])}⌉"
+        steps = f"⌈{counter} ÷ {n(one['every'])}⌉"
         per = one.get("per", 1) * scale
         return steps if per == 1 else f"{n(per)} × {steps}"
     raise ValueError(f"no per-level curve {kind!r}; the shapes are {sorted(CURVES)}")
@@ -416,6 +437,8 @@ def curve_text(one: dict[str, Any], form: str = "value") -> str:
     """
     if form not in FORMS:
         raise ValueError(f"no fill form {form!r}; the forms are {FORMS}")
+    if one["kind"] == "intervalAdd" and form == "multi":
+        return "{" + _expression(one, 0.01, lead=1) + "}"
     if one["kind"] == "decayMulti" or form == "multi":
         scale = 1 if one["kind"] == "decayMulti" else 0.01
         return "{1 + " + _expression(one, scale) + "}"

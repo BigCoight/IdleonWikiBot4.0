@@ -11,11 +11,13 @@
 --   { kind = 'ceil', every = 4 }                     {⌈level ÷ 4⌉}
 --   { kind = 'cheaper', per = 1 }                    {100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
 --   { kind = 'power', per = 3 }                      {3^level}
+--   { kind = 'intervalAdd', x1 = 1, x2 = 10 }        {1 + 1 per 10 levels}
 -- A decay with a base writes it first: {10 + 50 × level ÷ (10 + level)}; one
 -- that falls from its base has a negative x1: {100 − 200 × level ÷ (50 + level)}.
 -- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
 -- `counter` names what the value grows with where it is not the level
--- (`tier`, `rarity`), and `offset` is added to it first (`ceil` only).
+-- (`tier`, `rarity`), and `offset` is added to it first, for every kind:
+-- {20 × (level − 1) ÷ (350 + level − 1)}.
 --
 -- Which of the game's marks a fill stands for is chosen where it is written,
 -- not in the curve: one curve can fill `{` (form 'value'), `}` (form 'multi',
@@ -57,16 +59,36 @@ local function figure(value)
     return string.format('%.' .. math.max(4, whole) .. 'g', value)
 end
 
--- The curve's value as an expression, its coefficients times `scale`.
-local function expression(curve, scale)
-    local kind, counter = curve.kind, curve.counter or 'level'
-    if kind == 'add' or kind == 'addDecay' then
+-- The counter as a factor ((level − 1)) and as a term of a sum (level − 1):
+-- the level, or the curve's own counter, plus its offset.
+local function counters(curve)
+    local counter, offset = curve.counter or 'level', curve.offset or 0
+    if offset == 0 then return counter, counter end
+    local term = counter .. (offset < 0 and ' − ' or ' + ') .. figure(math.abs(offset))
+    return '(' .. term .. ')', term
+end
+
+-- The curve's value as an expression, its coefficients times `scale`; `lead`
+-- is added to a constant part where the curve has one (a multiplier's 1
+-- folded into intervalAdd's x1).
+local function expression(curve, scale, lead)
+    local kind = curve.kind
+    local counter, term = counters(curve)
+    if kind == 'intervalAdd' then
+        local start = (lead or 0) + curve.x1 * scale
+        local head = start ~= 0 and (figure(start) .. ' + ') or ''
+        if (curve.offset or 0) ~= 0 then
+            local steps = '⌊' .. counter .. ' ÷ ' .. figure(curve.x2) .. '⌋'
+            return head .. (scale ~= 1 and (figure(scale) .. ' × ' .. steps) or steps)
+        end
+        return head .. figure(scale) .. ' per ' .. figure(curve.x2) .. ' ' .. (curve.counter or 'level') .. 's'
+    elseif kind == 'add' or kind == 'addDecay' then
         local per, base = curve.per * scale, (curve.base or 0) * scale
         if base ~= 0 then return figure(base) .. ' + ' .. figure(per) .. ' per ' .. counter end
         return figure(per) .. ' per ' .. counter
     elseif kind == 'decay' or kind == 'decayMulti' then
         local x1, base = curve.x1 * scale, (curve.base or 0) * scale
-        local decay = figure(math.abs(x1)) .. ' × ' .. counter .. ' ÷ (' .. figure(curve.x2) .. ' + ' .. counter .. ')'
+        local decay = figure(math.abs(x1)) .. ' × ' .. counter .. ' ÷ (' .. figure(curve.x2) .. ' + ' .. term .. ')'
         if base ~= 0 then return figure(base) .. (x1 < 0 and ' − ' or ' + ') .. decay end
         return (x1 < 0 and '−' or '') .. decay
     elseif kind == 'power' then
@@ -76,9 +98,7 @@ local function expression(curve, scale)
     elseif kind == 'cheaper' then
         return '100 × (1 − 1 ÷ (1 + ' .. figure(curve.per * scale) .. ' × ' .. counter .. ' ÷ 100))'
     elseif kind == 'ceil' then
-        local inner = counter
-        if (curve.offset or 0) ~= 0 then inner = '(' .. counter .. ' + ' .. figure(curve.offset) .. ')' end
-        local steps = '⌈' .. inner .. ' ÷ ' .. figure(curve.every) .. '⌉'
+        local steps = '⌈' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌉'
         local per = (curve.per or 1) * scale
         if per == 1 then return steps end
         return figure(per) .. ' × ' .. steps
@@ -88,7 +108,9 @@ end
 
 function p.plain(curve, form)
     form = form or 'value'
-    if curve.kind == 'decayMulti' or form == 'multi' then
+    if curve.kind == 'intervalAdd' and form == 'multi' then
+        return '{' .. expression(curve, 0.01, 1) .. '}'
+    elseif curve.kind == 'decayMulti' or form == 'multi' then
         return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
     elseif form == 'up' then
         return '{⌈' .. expression(curve, 1) .. '⌉}'
