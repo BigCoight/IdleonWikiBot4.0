@@ -22,5 +22,4 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|upgrades|2|bonus=+4 Slots/Level<br />+8/type Max}}
 |}

@@ -3,7 +3,7 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The rows come from the '''SushiUpgrades''' Cargo table, which [[Data:Sushi Station]] fills from [[Module:SushiStation/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
+| content = The rows come from [[Module:SushiStation/data.json]], drawn by [[Module:SushiStation]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
 }}
 
 Every upgrade to the Sushi Station, in the order the game lists them, with the
@@ -17,6 +17,9 @@ Research level each needs.
 discounts that read a save. '''Cost Mult''' is what the price is multiplied by
 for each level already bought. An upgrade with a max of 9,999, which the game never stops, has no Cost to Max, shown as a dash.
 
-=== X in a bonus ===
-Stands for a number the game fills in from a save.
+=== Numbers in a bonus ===
+Written per level, the way the Upgrades screen computes them from the upgrade's
+own level ({15 per level}, {1 + 0.01 per level}x). A line that only reports the
+station's current state (its fuel rate, its sparks) is left out; an X that
+stays stands for a number the game fills in from a save.
 </noinclude><includeonly>{{#invoke:SushiStation|upgrades}}</includeonly>

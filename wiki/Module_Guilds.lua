@@ -10,11 +10,14 @@
 --             a calculator function in MediaWiki:Common.js; the game's own
 --             function is drawn, and a bonus the game computes another way
 --             (Bonus GP for small guilds, form=special1) keeps the wiki's.
+-- p.summary   every guild bonus as one row: picture, name, most levels, effect
+--             with its per-level fills, the bonus it needs first
 -- p.tasks     kind=daily or weekly: the guild's tasks, with the GP each pays
 -- p.giftbox   what a Guild Giftbox rolls; drawn on Guilds and on Guild Giftbox
 
 local data = mw.loadJsonData('Module:Guilds/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -49,6 +52,30 @@ function p.bonuses(frame)
     local text = table.concat(out, '\n')
     if frame.args.raw == '1' then return text end
     return frame:preprocess(text)
+end
+
+--- caption=: every guild bonus in the game's order. The effect is the text the
+--- screen shows, its second line joined where it cuts the first; { is the bonus,
+--- } the number the screen takes it from, ] the members it allows, each by level.
+function p.summary(frame)
+    local rows = {}
+    for _, one in ipairs(data.bonuses) do
+        local fill = {
+            ['{'] = one.curve and PerLevel.text(one.curve) or nil,
+            ['}'] = one.inverseCurve and PerLevel.text(one.inverseCurve) or nil,
+            [']'] = one.membersCurve and PerLevel.text(one.membersCurve) or nil,
+        }
+        rows[#rows + 1] = { key = one.name, cells = {
+            icon = '[[File:' .. one.name .. '.png|50px|link=]]', name = one.name, max = T.amount(one.maxLevel),
+            effect = T.text(one.screenText or one.text, fill),
+            needs = one.needs and (one.needs .. ', Level ' .. figure(one.needsLevel)) or 'None',
+        } }
+    end
+    return T.draw(frame, { name = 'summary', notes = T.notes('Data:Guilds Notes'),
+        class = 'wikitable sortable mw-collapsible', caption = frame.args.caption or 'Guild Bonuses', rows = rows,
+        columns = { { id = 'icon', head = 'Icon', align = 'center' }, { id = 'name', head = 'Bonus', align = 'center' },
+            { id = 'max', head = 'MaxLvl', align = 'center' }, { id = 'effect', head = 'Effect' },
+            { id = 'needs', head = 'Req', align = 'center' } } })
 end
 
 --- kind=daily or weekly, caption=: the guild's tasks of that kind: task,

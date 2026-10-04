@@ -79,6 +79,13 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert len(talents) == 40
     # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
     assert [one["name"] for one in talents[:2]] == ["Super Talent Points", "Super Duper Talents"]
+    # Research Grid L6, Legendary Red Fever, raises Superb Gallerium by its level, to +3.
+    raised = {one["name"]: one["raisedBy"] for one in talents if "raisedBy" in one}
+    assert len(raised) == 20
+    # Its anchor is the square's place among the grid's drawn squares, as the Research page numbers them.
+    assert raised["Superb Gallerium"] == {"square": "L6", "name": "Legendary Red Fever", "perLevel": 1,
+                                          "maxLevel": 3, "extra": 3, "anchor": "research-grid-37"}
+    assert raised["Whats in your Jar?"]["anchor"] == "research-grid-45"
     assert len(_page(zenith_market.zenith_market_data, version)["purchases"]) == 11
     assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
     lab = _page(research.research_data, version)
@@ -116,3 +123,15 @@ def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version])
     assert [one["label"] for one in page["bonuses"][:4]] == [
         "}x Res. XP", "}x Minehead", "}x Sushi", "}x Arti. Odds",
     ]
+
+
+def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], Version]) -> None:
+    page = _page(coral_reef.coral_reef_data, extracted("1.22"))
+    corals = {one["index"]: one for one in page["corals"]}
+    # Brain Coral's { is the coral's own 10 a level; the Clamworks, Minehead and
+    # Meritocracy shares the game adds read a save and are left out.
+    assert corals[0]["fills"]["{"] == {"kind": "add", "per": 10}
+    # The Gallery coral's } is a step, one slot every four levels.
+    assert corals[4]["fills"]["}"] == {"kind": "ceil", "per": 1, "every": 4}
+    kid = {one["index"]: one for one in page["kid"]}
+    assert kid[2]["curve"] == {"kind": "decay", "x1": 20, "x2": 25}

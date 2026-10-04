@@ -84,6 +84,17 @@ def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
     # Guild Gifts needs nothing; Stat Runes needs Guild Gifts at level 2.
     assert bonuses[0]["needs"] is None
     assert (bonuses[1]["needs"], bonuses[1]["needsLevel"]) == ("Guild Gifts", 2)
+    # Each { is the game's scaling; Wait A Minute's add is one a level.
+    assert bonuses[1]["curve"] == {"kind": "decay", "x1": 40, "x2": 50}
+    assert bonuses[17]["curve"] == {"kind": "add", "per": 1}
+    # Bonus GP: } is 100 less the decay, ] the level plus 10, and the cut text
+    # is finished with the screen's second line.
+    gp = next(one for one in bonuses if one["name"] == "Bonus GP for small guilds")
+    assert gp["inverseCurve"] == {"kind": "decay", "x1": -200, "x2": 50, "base": 100}
+    assert gp["membersCurve"] == {"kind": "add", "per": 1, "base": 10}
+    assert gp["screenText"].endswith("or less... Upgrading this DECREASES the bonus % GP, but raises the Cap")
+    assert bonuses[0]["screenText"].endswith("to your... Storage Chest every week.")
+    assert "screenText" not in bonuses[1] and "inverseCurve" not in bonuses[1]
 
 
 def test_upgrade_vault_on_build_122(extracted: Callable[[str], Version]) -> None:

@@ -12,12 +12,24 @@
   "title": "Data:Arcade Notes"
  },
  {
+  "file": "Data_Area_Notes.wiki",
+  "title": "Data:Area Notes"
+ },
+ {
+  "file": "Data_Atom_Collider_Notes.wiki",
+  "title": "Data:Atom Collider Notes"
+ },
+ {
   "file": "Data_Autolink.wiki",
   "title": "Data:Autolink"
  },
  {
   "file": "Data_Bonus_Ballot_Notes.wiki",
   "title": "Data:Bonus Ballot Notes"
+ },
+ {
+  "file": "Data_Boss_Notes.wiki",
+  "title": "Data:Boss Notes"
  },
  {
   "file": "Data_Breeding_Notes.wiki",
@@ -44,6 +56,10 @@
   "title": "Data:Clamworks Notes"
  },
  {
+  "file": "Data_Classes_Notes.wiki",
+  "title": "Data:Classes Notes"
+ },
+ {
   "file": "Data_Colosseum_Notes.wiki",
   "title": "Data:Colosseum Notes"
  },
@@ -54,6 +70,10 @@
  {
   "file": "Data_Companions.wiki",
   "title": "Data:Companions"
+ },
+ {
+  "file": "Data_Construction_Notes.wiki",
+  "title": "Data:Construction Notes"
  },
  {
   "file": "Data_Cooking_Notes.wiki",
@@ -72,12 +92,36 @@
   "title": "Data:Dungeon Notes"
  },
  {
+  "file": "Data_Dungeons_Notes.wiki",
+  "title": "Data:Dungeons Notes"
+ },
+ {
+  "file": "Data_Enemies.wiki",
+  "title": "Data:Enemies"
+ },
+ {
+  "file": "Data_Enemy_Drops.wiki",
+  "title": "Data:Enemy Drops"
+ },
+ {
   "file": "Data_Equinox_Notes.wiki",
   "title": "Data:Equinox Notes"
  },
  {
+  "file": "Data_Event_Shop_Notes.wiki",
+  "title": "Data:Event Shop Notes"
+ },
+ {
   "file": "Data_Farming_Notes.wiki",
   "title": "Data:Farming Notes"
+ },
+ {
+  "file": "Data_Gallery_Notes.wiki",
+  "title": "Data:Gallery Notes"
+ },
+ {
+  "file": "Data_Gaming_Notes.wiki",
+  "title": "Data:Gaming Notes"
  },
  {
   "file": "Data_Gem_shop.wiki",
@@ -144,6 +188,14 @@
   "title": "Data:Item 4"
  },
  {
+  "file": "Data_Jelly_Operator_Notes.wiki",
+  "title": "Data:Jelly Operator Notes"
+ },
+ {
+  "file": "Data_Killroy_Notes.wiki",
+  "title": "Data:Killroy Notes"
+ },
+ {
   "file": "Data_Laboratory_Notes.wiki",
   "title": "Data:Laboratory Notes"
  },
@@ -180,12 +232,20 @@
   "title": "Data:Poppy Notes"
  },
  {
+  "file": "Data_Portal_Requirements_Notes.wiki",
+  "title": "Data:Portal Requirements Notes"
+ },
+ {
   "file": "Data_Post_Office_Notes.wiki",
   "title": "Data:Post Office Notes"
  },
  {
   "file": "Data_Quests.wiki",
   "title": "Data:Quests"
+ },
+ {
+  "file": "Data_Random_Events_Notes.wiki",
+  "title": "Data:Random Events Notes"
  },
  {
   "file": "Data_Research_Notes.wiki",
@@ -200,8 +260,16 @@
   "title": "Data:Sailing Notes"
  },
  {
+  "file": "Data_Salt_Lick_Notes.wiki",
+  "title": "Data:Salt Lick Notes"
+ },
+ {
   "file": "Data_Skill_Mastery_Notes.wiki",
   "title": "Data:Skill Mastery Notes"
+ },
+ {
+  "file": "Data_Skilling_Notes.wiki",
+  "title": "Data:Skilling Notes"
  },
  {
   "file": "Data_Sneaking_Notes.wiki",
@@ -248,56 +316,16 @@
   "title": "Data:Tesseract Notes"
  },
  {
+  "file": "Data_The_Rift_Notes.wiki",
+  "title": "Data:The Rift Notes"
+ },
+ {
   "file": "Data_Tome.wiki",
   "title": "Data:Tome"
  },
  {
   "file": "Data_Tome_Bonus_Notes.wiki",
   "title": "Data:Tome Bonus Notes"
- },
- {
-  "file": "Data_Salt_Lick_Notes.wiki",
-  "title": "Data:Salt Lick Notes"
- },
- {
-  "file": "Data_Atom_Collider_Notes.wiki",
-  "title": "Data:Atom Collider Notes"
- },
- {
-  "file": "Data_The_Rift_Notes.wiki",
-  "title": "Data:The Rift Notes"
- },
- {
-  "file": "Data_Random_Events_Notes.wiki",
-  "title": "Data:Random Events Notes"
- },
- {
-  "file": "Data_Portal_Requirements_Notes.wiki",
-  "title": "Data:Portal Requirements Notes"
- },
- {
-  "file": "Data_Dungeons_Notes.wiki",
-  "title": "Data:Dungeons Notes"
- },
- {
-  "file": "Data_Gaming_Notes.wiki",
-  "title": "Data:Gaming Notes"
- },
- {
-  "file": "Data_Construction_Notes.wiki",
-  "title": "Data:Construction Notes"
- },
- {
-  "file": "Data_Gallery_Notes.wiki",
-  "title": "Data:Gallery Notes"
- },
- {
-  "file": "Data_Skilling_Notes.wiki",
-  "title": "Data:Skilling Notes"
- },
- {
-  "file": "Data_Classes_Notes.wiki",
-  "title": "Data:Classes Notes"
  },
  {
   "file": "Data_Tome_notes.wiki",
@@ -316,6 +344,10 @@
   "title": "Data:Wind Walker Notes"
  },
  {
+  "file": "Data_Worlds_Notes.wiki",
+  "title": "Data:Worlds Notes"
+ },
+ {
   "file": "Data_Worship_Notes.wiki",
   "title": "Data:Worship Notes"
  },
@@ -324,20 +356,68 @@
   "title": "Data:Zenith Market Notes"
  },
  {
+  "file": "Help_Bot_Data.wiki",
+  "title": "Help:Bot Data"
+ },
+ {
+  "file": "Help_Bot_Data_Notes.wiki",
+  "title": "Help:Bot Data/Notes"
+ },
+ {
+  "file": "Help_Bot_Data_Sources.wiki",
+  "title": "Help:Bot Data/Sources"
+ },
+ {
+  "file": "Help_Bot_Data_Tables.wiki",
+  "title": "Help:Bot Data/Tables"
+ },
+ {
   "file": "Module_Alchemy.lua",
   "title": "Module:Alchemy"
+ },
+ {
+  "file": "Module_Anvil.lua",
+  "title": "Module:Anvil"
  },
  {
   "file": "Module_Arcade.lua",
   "title": "Module:Arcade"
  },
  {
+  "file": "Module_Area.lua",
+  "title": "Module:Area"
+ },
+ {
+  "file": "Module_AreaMapDisplay.lua",
+  "title": "Module:AreaMapDisplay"
+ },
+ {
+  "file": "Module_Area_Notes.lua",
+  "title": "Module:Area/Notes"
+ },
+ {
+  "file": "Module_AtomCollider.lua",
+  "title": "Module:AtomCollider"
+ },
+ {
   "file": "Module_Autolink.lua",
   "title": "Module:Autolink"
  },
  {
+  "file": "Module_Beanstalk.lua",
+  "title": "Module:Beanstalk"
+ },
+ {
+  "file": "Module_BigFish.lua",
+  "title": "Module:BigFish"
+ },
+ {
   "file": "Module_BonusBallot.lua",
   "title": "Module:BonusBallot"
+ },
+ {
+  "file": "Module_Bosses.lua",
+  "title": "Module:Bosses"
  },
  {
   "file": "Module_Breeding.lua",
@@ -376,12 +456,20 @@
   "title": "Module:Clamworks"
  },
  {
+  "file": "Module_Classes.lua",
+  "title": "Module:Classes"
+ },
+ {
   "file": "Module_Colosseum.lua",
   "title": "Module:Colosseum"
  },
  {
   "file": "Module_Companion.lua",
   "title": "Module:Companion"
+ },
+ {
+  "file": "Module_Construction.lua",
+  "title": "Module:Construction"
  },
  {
   "file": "Module_Cooking.lua",
@@ -396,6 +484,10 @@
   "title": "Module:CurrencyIcon"
  },
  {
+  "file": "Module_Divinity.lua",
+  "title": "Module:Divinity"
+ },
+ {
   "file": "Module_Dungeon.lua",
   "title": "Module:Dungeon"
  },
@@ -404,20 +496,24 @@
   "title": "Module:DungeonItems"
  },
  {
-  "file": "Module_EventShop.lua",
-  "title": "Module:EventShop"
+  "file": "Module_Dungeons.lua",
+  "title": "Module:Dungeons"
  },
  {
-  "file": "Data_Event_Shop_Notes.wiki",
-  "title": "Data:Event Shop Notes"
- },
- {
-  "file": "Module_Events.lua",
-  "title": "Module:Events"
+  "file": "Module_Enemy.lua",
+  "title": "Module:Enemy"
  },
  {
   "file": "Module_Equinox.lua",
   "title": "Module:Equinox"
+ },
+ {
+  "file": "Module_EventShop.lua",
+  "title": "Module:EventShop"
+ },
+ {
+  "file": "Module_Events.lua",
+  "title": "Module:Events"
  },
  {
   "file": "Module_Farming.lua",
@@ -428,12 +524,16 @@
   "title": "Module:Forging"
  },
  {
+  "file": "Module_Gallery.lua",
+  "title": "Module:Gallery"
+ },
+ {
   "file": "Module_GameTable.lua",
   "title": "Module:GameTable"
  },
  {
-  "file": "Module_GameTable_titles.json",
-  "title": "Module:GameTable/titles.json"
+  "file": "Module_Gaming.lua",
+  "title": "Module:Gaming"
  },
  {
   "file": "Module_Gemshop.lua",
@@ -446,6 +546,10 @@
  {
   "file": "Module_Guilds.lua",
   "title": "Module:Guilds"
+ },
+ {
+  "file": "Module_Islands.lua",
+  "title": "Module:Islands"
  },
  {
   "file": "Module_Item.lua",
@@ -476,6 +580,10 @@
   "title": "Module:ItemRecipeTable"
  },
  {
+  "file": "Module_ItemRows.lua",
+  "title": "Module:ItemRows"
+ },
+ {
   "file": "Module_ItemSections.lua",
   "title": "Module:ItemSections"
  },
@@ -500,6 +608,14 @@
   "title": "Module:ItemUses"
  },
  {
+  "file": "Module_JellyOperator.lua",
+  "title": "Module:JellyOperator"
+ },
+ {
+  "file": "Module_Killroy.lua",
+  "title": "Module:Killroy"
+ },
+ {
   "file": "Module_Laboratory.lua",
   "title": "Module:Laboratory"
  },
@@ -510,6 +626,10 @@
  {
   "file": "Module_LimitedSpecials.lua",
   "title": "Module:LimitedSpecials"
+ },
+ {
+  "file": "Module_Mechanics.lua",
+  "title": "Module:Mechanics"
  },
  {
   "file": "Module_Minehead.lua",
@@ -536,12 +656,24 @@
   "title": "Module:NumberFormater"
  },
  {
+  "file": "Module_Obols.lua",
+  "title": "Module:Obols"
+ },
+ {
   "file": "Module_Orion.lua",
   "title": "Module:Orion"
  },
  {
+  "file": "Module_PerLevel.lua",
+  "title": "Module:PerLevel"
+ },
+ {
   "file": "Module_Poppy.lua",
   "title": "Module:Poppy"
+ },
+ {
+  "file": "Module_PortalRequirements.lua",
+  "title": "Module:PortalRequirements"
  },
  {
   "file": "Module_PostOffice.lua",
@@ -550,6 +682,14 @@
  {
   "file": "Module_Quest.lua",
   "title": "Module:Quest"
+ },
+ {
+  "file": "Module_QuestItems.lua",
+  "title": "Module:QuestItems"
+ },
+ {
+  "file": "Module_RandomEvents.lua",
+  "title": "Module:RandomEvents"
  },
  {
   "file": "Module_Research.lua",
@@ -564,12 +704,24 @@
   "title": "Module:SailingShips"
  },
  {
+  "file": "Module_SaltLick.lua",
+  "title": "Module:SaltLick"
+ },
+ {
+  "file": "Module_SetBonuses.lua",
+  "title": "Module:SetBonuses"
+ },
+ {
   "file": "Module_SetTable.lua",
   "title": "Module:SetTable"
  },
  {
   "file": "Module_SkillMastery.lua",
   "title": "Module:SkillMastery"
+ },
+ {
+  "file": "Module_Skilling.lua",
+  "title": "Module:Skilling"
  },
  {
   "file": "Module_Sneaking.lua",
@@ -612,88 +764,16 @@
   "title": "Module:Tesseract"
  },
  {
+  "file": "Module_TheRift.lua",
+  "title": "Module:TheRift"
+ },
+ {
   "file": "Module_Tome.lua",
   "title": "Module:Tome"
  },
  {
   "file": "Module_Trapping.lua",
   "title": "Module:Trapping"
- },
- {
-  "file": "Module_SaltLick.lua",
-  "title": "Module:SaltLick"
- },
- {
-  "file": "Module_AtomCollider.lua",
-  "title": "Module:AtomCollider"
- },
- {
-  "file": "Module_Construction.lua",
-  "title": "Module:Construction"
- },
- {
-  "file": "Module_TheRift.lua",
-  "title": "Module:TheRift"
- },
- {
-  "file": "Module_RandomEvents.lua",
-  "title": "Module:RandomEvents"
- },
- {
-  "file": "Module_BigFish.lua",
-  "title": "Module:BigFish"
- },
- {
-  "file": "Module_Obols.lua",
-  "title": "Module:Obols"
- },
- {
-  "file": "Module_PortalRequirements.lua",
-  "title": "Module:PortalRequirements"
- },
- {
-  "file": "Module_Anvil.lua",
-  "title": "Module:Anvil"
- },
- {
-  "file": "Module_QuestItems.lua",
-  "title": "Module:QuestItems"
- },
- {
-  "file": "Module_ItemRows.lua",
-  "title": "Module:ItemRows"
- },
- {
-  "file": "Module_Beanstalk.lua",
-  "title": "Module:Beanstalk"
- },
- {
-  "file": "Module_Gallery.lua",
-  "title": "Module:Gallery"
- },
- {
-  "file": "Module_Islands.lua",
-  "title": "Module:Islands"
- },
- {
-  "file": "Module_Skilling.lua",
-  "title": "Module:Skilling"
- },
- {
-  "file": "Module_Classes.lua",
-  "title": "Module:Classes"
- },
- {
-  "file": "Module_SetBonuses.lua",
-  "title": "Module:SetBonuses"
- },
- {
-  "file": "Module_Mechanics.lua",
-  "title": "Module:Mechanics"
- },
- {
-  "file": "Module_Divinity.lua",
-  "title": "Module:Divinity"
  },
  {
   "file": "Module_UpgradeVault.lua",
@@ -710,6 +790,14 @@
  {
   "file": "Module_WindWalker.lua",
   "title": "Module:WindWalker"
+ },
+ {
+  "file": "Module_Worlds.lua",
+  "title": "Module:Worlds"
+ },
+ {
+  "file": "Module_Worlds_Notes.lua",
+  "title": "Module:Worlds/Notes"
  },
  {
   "file": "Module_Worship.lua",
@@ -732,12 +820,32 @@
   "title": "Template:ArcadeShopTable"
  },
  {
+  "file": "Template_AreaMapDisplay_styles.css",
+  "title": "Template:AreaMapDisplay/styles.css"
+ },
+ {
+  "file": "Template_AreaSection.wiki",
+  "title": "Template:AreaSection"
+ },
+ {
   "file": "Template_Autolink.wiki",
   "title": "Template:Autolink"
  },
  {
   "file": "Template_AutolinkTerm.wiki",
   "title": "Template:AutolinkTerm"
+ },
+ {
+  "file": "Template_BossDropTable.wiki",
+  "title": "Template:BossDropTable"
+ },
+ {
+  "file": "Template_BossInfobox.wiki",
+  "title": "Template:BossInfobox"
+ },
+ {
+  "file": "Template_BossSpawnTable.wiki",
+  "title": "Template:BossSpawnTable"
  },
  {
   "file": "Template_CardDataStore.wiki",
@@ -788,8 +896,44 @@
   "title": "Template:DialogueStore"
  },
  {
+  "file": "Template_DungeonBanner.wiki",
+  "title": "Template:DungeonBanner"
+ },
+ {
+  "file": "Template_EmperorShowdowns.wiki",
+  "title": "Template:EmperorShowdowns"
+ },
+ {
+  "file": "Template_EnemyDropStore.wiki",
+  "title": "Template:EnemyDropStore"
+ },
+ {
+  "file": "Template_EnemyDropTable.wiki",
+  "title": "Template:EnemyDropTable"
+ },
+ {
+  "file": "Template_EnemyInfobox.wiki",
+  "title": "Template:EnemyInfobox"
+ },
+ {
+  "file": "Template_EnemyNote.wiki",
+  "title": "Template:EnemyNote"
+ },
+ {
+  "file": "Template_EnemyStore.wiki",
+  "title": "Template:EnemyStore"
+ },
+ {
+  "file": "Template_FeatureInfobox.wiki",
+  "title": "Template:FeatureInfobox"
+ },
+ {
   "file": "Template_FishingToolkitStore.wiki",
   "title": "Template:FishingToolkitStore"
+ },
+ {
+  "file": "Template_GameTable_styles.css",
+  "title": "Template:GameTable/styles.css"
  },
  {
   "file": "Template_GemShopNote.wiki",
@@ -936,18 +1080,6 @@
   "title": "Template:NPCInfobox/Box"
  },
  {
-  "file": "Template_NodeInfobox.wiki",
-  "title": "Template:NodeInfobox"
- },
- {
-  "file": "Template_FeatureInfobox.wiki",
-  "title": "Template:FeatureInfobox"
- },
- {
-  "file": "Template_DungeonBanner.wiki",
-  "title": "Template:DungeonBanner"
- },
- {
   "file": "Template_NPCNote.wiki",
   "title": "Template:NPCNote"
  },
@@ -966,6 +1098,10 @@
  {
   "file": "Template_NPCStore.wiki",
   "title": "Template:NPCStore"
+ },
+ {
+  "file": "Template_NodeInfobox.wiki",
+  "title": "Template:NodeInfobox"
  },
  {
   "file": "Template_QuestNote.wiki",
@@ -990,6 +1126,10 @@
  {
   "file": "Template_SetTable.wiki",
   "title": "Template:SetTable"
+ },
+ {
+  "file": "Template_SharedDropTable.wiki",
+  "title": "Template:SharedDropTable"
  },
  {
   "file": "Template_SkillMasteryNote.wiki",
@@ -1172,132 +1312,8 @@
   "title": "Template:TrapBoxTierStore"
  },
  {
-  "file": "Module_Area.lua",
-  "title": "Module:Area"
- },
- {
-  "file": "Module_Area_Notes.lua",
-  "title": "Module:Area/Notes"
- },
- {
-  "file": "Module_AreaMapDisplay.lua",
-  "title": "Module:AreaMapDisplay"
- },
- {
-  "file": "Module_JellyOperator.lua",
-  "title": "Module:JellyOperator"
- },
- {
-  "file": "Module_Killroy.lua",
-  "title": "Module:Killroy"
- },
- {
-  "file": "Template_AreaSection.wiki",
-  "title": "Template:AreaSection"
- },
- {
-  "file": "Data_Area_Notes.wiki",
-  "title": "Data:Area Notes"
- },
- {
-  "file": "Data_Jelly_Operator_Notes.wiki",
-  "title": "Data:Jelly Operator Notes"
- },
- {
-  "file": "Data_Killroy_Notes.wiki",
-  "title": "Data:Killroy Notes"
- },
- {
-  "file": "Template_AreaMapDisplay_styles.css",
-  "title": "Template:AreaMapDisplay/styles.css"
- },
- {
-  "file": "Help_Bot_Data.wiki",
-  "title": "Help:Bot Data"
- },
- {
-  "file": "Help_Bot_Data_Notes.wiki",
-  "title": "Help:Bot Data/Notes"
- },
- {
-  "file": "Help_Bot_Data_Sources.wiki",
-  "title": "Help:Bot Data/Sources"
- },
- {
-  "file": "Help_Bot_Data_Tables.wiki",
-  "title": "Help:Bot Data/Tables"
- },
- {
-  "file": "Module_Enemy.lua",
-  "title": "Module:Enemy"
- },
- {
-  "file": "Template_EnemyInfobox.wiki",
-  "title": "Template:EnemyInfobox"
- },
- {
-  "file": "Template_EnemyDropTable.wiki",
-  "title": "Template:EnemyDropTable"
- },
- {
-  "file": "Template_EnemyNote.wiki",
-  "title": "Template:EnemyNote"
- },
- {
-  "file": "Template_EnemyStore.wiki",
-  "title": "Template:EnemyStore"
- },
- {
-  "file": "Template_EnemyDropStore.wiki",
-  "title": "Template:EnemyDropStore"
- },
- {
-  "file": "Data_Enemies.wiki",
-  "title": "Data:Enemies"
- },
- {
-  "file": "Data_Enemy_Drops.wiki",
-  "title": "Data:Enemy Drops"
- },
- {
-  "file": "Template_SharedDropTable.wiki",
-  "title": "Template:SharedDropTable"
- },
- {
-  "file": "Module_Bosses.lua",
-  "title": "Module:Bosses"
- },
- {
-  "file": "Template_BossInfobox.wiki",
-  "title": "Template:BossInfobox"
- },
- {
-  "file": "Template_BossDropTable.wiki",
-  "title": "Template:BossDropTable"
- },
- {
-  "file": "Template_BossSpawnTable.wiki",
-  "title": "Template:BossSpawnTable"
- },
- {
-  "file": "Template_EmperorShowdowns.wiki",
-  "title": "Template:EmperorShowdowns"
- },
- {
-  "file": "Data_Boss_Notes.wiki",
-  "title": "Data:Boss Notes"
- },
- {
-  "file": "Module_Dungeons.lua",
-  "title": "Module:Dungeons"
- },
- {
-  "file": "Module_Gaming.lua",
-  "title": "Module:Gaming"
- },
- {
-  "file": "Template_GameTable_styles.css",
-  "title": "Template:GameTable/styles.css"
+  "file": "Module_GameTable_titles.json",
+  "title": "Module:GameTable/titles.json"
  },
  {
   "file": "Template_GameCalculator.wiki",

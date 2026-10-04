@@ -21,12 +21,14 @@ the game names no spice, the wiki names each after its territory.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 from idleonwikibot.core.wiki import lab_board
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
 from idleonwikibot.repos.world4.jewel_rules_repo import ONLY, JewelRulesRepo
@@ -66,7 +68,24 @@ def _node(source: Source) -> int:
     return int(rules.node)
 
 
+#: A Tesseract upgrade's text when it unlocks a jewel; the upgrade is named
+#: "Jewel of [the] <name>" for the jewel "<name> Jewel".
+UNLOCKS_JEWEL = "Permanently unlocks a new Jewel in the Lab"
+
+
+def _unlocked_by(source: Source) -> dict[str, str]:
+    """The jewels a Tesseract upgrade unlocks (not sold at the Jewel Spinner), by the jewel's name."""
+    out = {}
+    for one in source.repo(TesseractUpgradeRepo).as_list:
+        if said(one.description).strip() == UNLOCKS_JEWEL:
+            name = said(one.name)
+            out[re.sub(r"^Jewel of (?:the )?", "", name) + " Jewel"] = name
+    return out
+
+
 def _jewels(source: Source) -> list[dict[str, Any]]:
+    """Each jewel; ``unlockedBy`` names the Tesseract upgrade that unlocks one the spinner does not sell."""
+    unlocked = _unlocked_by(source)
     rules = source.repo(JewelRulesRepo).get(ONLY)
     assert rules is not None, "the jewel_rules code fact is missing: run extract --facts-only"
     node = source.repo(LabBonusRepo).as_list[rules.node]
@@ -77,6 +96,7 @@ def _jewels(source: Source) -> list[dict[str, Any]]:
             "name": said(one.name), "text": said(one.effect), "value": value,
             "withNode": value if at in rules.exempt else value * float(node.bonus_on),
             "cost": _cost(source, one.requirements),
+            **({"unlockedBy": unlocked[said(one.name)]} if said(one.name) in unlocked else {}),
         })
     return out
 

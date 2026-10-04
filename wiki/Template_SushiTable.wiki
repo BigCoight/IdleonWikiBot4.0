@@ -3,7 +3,7 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The rows come from the '''Sushi''' Cargo table, which [[Data:Sushi Station]] fills from [[Module:SushiStation/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
+| content = The rows come from [[Module:SushiStation/data.json]], drawn by [[Module:SushiStation]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
 }}
 
 Every sushi the Sushi Station can make, by tier: its unlock bonus, the
@@ -12,6 +12,9 @@ knowledge it builds, and that knowledge's value per level.
 === Usage ===
 <pre>{{SushiTable}}</pre>
 
-=== X in a knowledge bonus ===
-Stands for a number the game fills in from a save.
+=== A knowledge bonus ===
+Written per knowledge level, the way the game computes it: {20 per level} for a
+bonus, {1 + 0.1633 per level}x for a multiplier. A perfected sushi gives twice
+that, as the line under the table says. The Seared Knowledge multiplier the
+Bonus screen applies on top reads a save and is left out.
 </noinclude><includeonly>{{#invoke:SushiStation|sushi}}</includeonly>

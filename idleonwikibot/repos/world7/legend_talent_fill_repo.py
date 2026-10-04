@@ -1,0 +1,57 @@
+"""What each Legend Talent's ``$`` is, run from the screen's own expressions."""
+
+from __future__ import annotations
+
+from functools import partial
+
+from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.models.common.level_curve import fit_level_curve
+from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.screen_fill import FORMATTING, number_part
+
+FILLS = "legend_talent_fills"
+SECTION = "LegendTalents"
+
+#: The column of ``LegendTalents`` holding the bonus a level gives.
+PER_LEVEL = 2
+
+
+class LegendTalentFillRepo(Repository[LegendTalentFill]):
+    """One row per talent the screen fills ``$`` for, keyed by its index.
+
+    The screen's ``this._DN1`` is the talent's bonus: its bonus per level
+    (``LegendTalents[index][2]``) times its level. Each expression is run with
+    that bound at several levels and fitted; one that reads anything else is
+    refused, and its row holds no curve.
+    """
+
+    sections = (FACTS, SECTION)
+    category = "Worlds/7"
+
+    def build(self) -> None:
+        fills = code_fact(self, FILLS)
+        if fills is None:
+            return
+        talents = self.section(SECTION)
+        for index, expression in fills["dollar"].items():
+            at = int(index)
+            per = float(talents[at][PER_LEVEL]) if at < len(talents) else 0.0
+            try:
+                found = fit_level_curve(partial(_run, number_part(expression), per))
+            except RuleRefused:
+                found = None
+            self.add(index, LegendTalentFill(index=at, curve=found))
+
+
+def _run(expression: str, per: float, level: int) -> float:
+    """``expression`` with the talent's bonus at ``per * level``.
+
+    Raises:
+        RuleRefused: The expression reads the player, or returns no number.
+    """
+    value = run_rule(expression, bindings={"this._DN1": per * level, **FORMATTING})
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise RuleRefused(f"the fill is {value!r}, not a number")
+    return float(value)

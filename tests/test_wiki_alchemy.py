@@ -46,3 +46,29 @@ def test_build_122_draws_the_shop_vials_sigils_and_gift(extracted: Callable[[str
     assert gift["bands"][0]["when"] == {"class_level_above": 30.0}
     assert gift["also"]["name"] == "Pre Crime Box" and gift["quest"] == "Criminal Code of Conduct"
     assert any(band["when"].get("skill") == "Fishing" for band in gift["bands"])
+
+
+def test_build_122_gives_each_bubble_its_curve_and_settles_its_dollar(
+    extracted: Callable[[str], Version],
+) -> None:
+    page = json.loads(alchemy.alchemy_data(Source.for_version(extracted("1.22")), "1.22").text)
+    bubbles = {one["name"]: one for cauldron in page["cauldrons"].values() for one in cauldron}
+    # Every bubble's scaling has a notation: decay, decayMulti, addDECAY and bigBase.
+    assert all("curve" in one for one in bubbles.values())
+    assert bubbles["DROPPIN LOADS"]["curve"] == {"kind": "decay", "x1": 40, "x2": 70}
+    assert bubbles["CALL ME BOB"]["curve"] == {"kind": "add", "per": 2.5, "base": 25}
+    # The TOOLS bubbles' $ is a list the game writes in code; the HP and Max Cap
+    # bubbles' $ reads the player and stays a mark.
+    assert bubbles["STRONK TOOLS"]["dollar"] == "Pickaxes and Fishing Rods."
+    assert bubbles["BIG MEATY CLAWS"]["dollarReadsSave"] is True
+    assert sum("dollarReadsSave" in one for one in bubbles.values()) == 5
+
+
+def test_a_scaling_with_no_notation_has_no_curve() -> None:
+    from idleonwikibot.core.wiki.subjects.shared import scaling_curve
+
+    assert scaling_curve("addDECAY", 4, 0) == {"kind": "addDecay", "per": 4}
+    # `add` with an x2 grows by a rising amount each level, which the notation
+    # does not write; the mark stays for the page to say it cannot fill.
+    assert scaling_curve("add", 1, 2) is None
+    assert scaling_curve("intervalAdd", 1, 5) is None

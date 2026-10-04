@@ -99,6 +99,10 @@ def test_meal_level_costs(v122: Version) -> None:
     assert costs.require("1").cost == 15
     assert costs.require("2").cost == pytest.approx(27.04)
     assert costs.require("16").cost == pytest.approx(18_481_152, rel=1e-6)
+    # To the highest level, 160: 30 + Causticolumn 10 x 6 + 2 x 10 + 30 + 20.
+    assert len(costs.as_list) == 160
+    # The step at level 111 multiplies by 10^22 and a fresh power.
+    assert costs.require("111").cost / costs.require("110").cost > 1e30
 
 
 def test_divinity_offering_costs(v122: Version) -> None:
