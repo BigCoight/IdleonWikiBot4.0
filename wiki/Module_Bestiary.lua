@@ -196,15 +196,16 @@ end
 -- The Bestiary
 -- ---------------------------------------------------------------------------
 
---- One tile: Template:Bestiary/entry, kept, with its hover given.
+--- One tile: Template:Bestiary/entry, kept, with its hover given and no background of its own
+--- (Flat: other pages draw the tile with it).
 local function tile(frame, one, name)
     local entry = frame.args.entry or 'Bestiary/entry'
     if not one then
-        return frame:expandTemplate { title = entry, args = { Name = name } }
+        return frame:expandTemplate { title = entry, args = { Name = name, Flat = '1' } }
     end
     local suffix, extension = picture(one)
     return frame:expandTemplate { title = entry, args = {
-        Name = title(one), Idle = suffix, Gif = extension, Tooltip = hover(one),
+        Name = title(one), Idle = suffix, Gif = extension, Tooltip = hover(one), Flat = '1',
         w7 = pictureless(one) and '1' or nil,
     } }
 end

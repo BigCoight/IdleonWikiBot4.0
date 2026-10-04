@@ -31,7 +31,7 @@ MODULE = pathlib.Path("wiki/Module_Bestiary.lua")
 OLD_TOOLTIP = "{{#invoke:Area|getAreaTooltipHtml|{{{Area}}}}}"
 NEW_TOOLTIP = "{{{Tooltip|{{#invoke:Area|getAreaTooltipHtml|{{{Area|}}}}}}}}"
 OLD_TILE = '<div class="tile-halves">'
-NEW_TILE = '<div class="tile-halves" style="background: none;">'
+NEW_TILE = '<div class="tile-halves"{{#if:{{{Flat|}}}| style="background: none;"}}>'
 
 w = Wiki(DEFAULT_API)
 
@@ -112,7 +112,10 @@ if module_now is None:
     w.edit(MODULE_TITLE, lua, "Module:Bestiary: the Bestiary and its table drawn from Module:Enemy/data.json")
     print("  created", MODULE_TITLE)
 elif (w.read(MODULE_TITLE) or "").strip() != lua.strip():
-    raise SystemExit(f"{MODULE_TITLE} exists and differs from the local file: it was not touched")
+    if module_now["user"] != "BigCoight":
+        raise SystemExit(f"{MODULE_TITLE} was edited by {module_now['user']}: it was not touched")
+    w.edit(MODULE_TITLE, lua, "Module:Bestiary: a tile background option")
+    print("  updated", MODULE_TITLE)
 for title, text in pages.items():
     w.edit(title, text, SUMMARY)
     print("  wrote", title)
