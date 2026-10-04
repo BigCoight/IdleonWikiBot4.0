@@ -167,13 +167,15 @@ end
 ---            'coins' (the game's coins), as the row's own cost column writes it
 ---   today    the row's cost text while no level is typed
 ---   note     a line under the costs ('Before discounts')
+---   unit     what a cost is counted in, after each figure: 'x Femur' writes
+---            1.38 Kx Femur, a quantity before its item
 function p.costs(spec)
     local function line(label, what)
         return "<span class=\"gt-calc-line\" style=\"display:block\">'''" .. label .. ":''' " ..
             '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
             what .. '" data-cost-formula="' .. attribute(spec.formula) .. '"' ..
             (spec.max and (' data-cost-max="' .. string.format('%d', spec.max) .. '"') or '') ..
-            ' data-cost-format="' .. (spec.format or 'game') .. '"></span></span>'
+            ' data-cost-format="' .. (spec.format or 'game') .. '"></span>' .. (spec.unit or '') .. '</span>'
     end
     local lines = { line('Next Level', 'next'), line('Spent', 'spent') }
     if spec.max then lines[#lines + 1] = line('To Max', 'tomax') end

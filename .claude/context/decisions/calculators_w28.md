@@ -106,3 +106,18 @@ Arcade 73 boxes, 73 fills and 219 cost lines, the Emperor's box and "The first
 game's at three levels each. Arcade's Tab 1 Talent Pt fills from the
 `intervalAdd` kind (W24's `Module:PerLevel` 101060). All 2,762 articles using
 `Module:GameTable` render without a module error after the publish.
+
+**14. The second kind is published (the maintainer's go, 2026-10-04).** Data
+pages patched on live, each gaining `costFormula` only (Bubba also
+`maxLevel`; Atom Collider's `totalCost` takes the game's floored sum on 8
+atoms): Grimoire 101210, Tesseract 101211, Summoning 101212, Orion 101213,
+Poppy 101214, Bubba 101215, AtomCollider 101216, SaltLick 101217. Modules on
+their read revisions, read back identical: `Module:GameTable` 101218 (a unit
+after each cost), Grimoire 101219, Tesseract 101220, Summoning 101221, Orion
+101222, Poppy 101223, Bubba 101224, AtomCollider 101225, SaltLick 101226.
+The eight articles render with 0 errors: 279 boxes, 676 cost lines. Each
+formula equals the game's rule at three levels (Salt Lick's screen code as
+read); the sandbox's figures equal the formulas logged out at 1280 and 375 px.
+A data page is patched rather than regenerated: `Module:Summoning/data.json`
+holds 116 battles live where the code builds 114 (stone 7), which is not
+W28's to publish.

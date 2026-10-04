@@ -49,11 +49,15 @@ function p.atoms(frame)
         if note.after and note.after ~= '' then
             after = (note.after:sub(1, 1) == '{' and '\n' or '<br>') .. note.after
         end
-        rows[#rows + 1] = { key = one.name, cells = {
+        rows[#rows + 1] = { key = one.name, maxLevel = data.maxLevel, cells = {
             image = '[[File:' .. (note.file or (one.name .. '.png')) .. '|link=]]',
             name = one.name,
             effect = text(one) .. after,
-            cost = '{{Icons|Atoms}} ' .. T.amount(one.totalCost),
+            -- Typed a level, the atoms it costs: the bot's formula, before reductions.
+            cost = one.costFormula and T.costs({ formula = one.costFormula, max = data.maxLevel,
+                unit = 'x Atoms', note = 'Before reductions.',
+                today = '{{Icons|Atoms}} ' .. T.amount(one.totalCost) })
+                or '{{Icons|Atoms}} ' .. T.amount(one.totalCost),
         } }
     end
     return T.draw(frame, { name = 'atoms', notes = notes, class = 'wikitable Building', rows = rows, columns = {

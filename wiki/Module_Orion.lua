@@ -33,7 +33,9 @@ function p.upgrades(frame)
             image = '[[File:Orion Upgrade ' .. at .. '.png|link=]]',
             name = one.name,
             unlock = T.amount(one.unlock),
-            effect = T.text(one.text, fill),
+            -- Typed a level, its cost follows: the bot's formula, before discounts.
+            effect = T.text(one.text, fill) .. (one.costFormula and
+                T.costs({ formula = one.costFormula, note = 'Before discounts.' }) or ''),
         } }
     end
     return T.draw(frame, { name = 'upgrades', notes = notes, caption = frame.args.caption,

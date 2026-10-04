@@ -22,10 +22,12 @@ function p.upgrades(frame)
     for at, one in ipairs(data.upgrades) do
         -- The bonus's unit is the game's text's: "+{%" is a percentage.
         local unit = one.text:find('{%', 1, true) and '%' or ''
-        rows[#rows + 1] = { key = at, cells = {
+        rows[#rows + 1] = { key = at, maxLevel = one.maxLevel, cells = {
             text = T.text(one.text, { ['{'] = T.perLevel(one.perLevel) }),
             material = '{{ItemDisplay|' .. one.material .. '}}',
-            cost = T.amount(one.totalCost),
+            -- Typed a level, the salt it costs: the bot's formula.
+            cost = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                unit = 'x ' .. one.material, today = T.amount(one.totalCost) }) or T.amount(one.totalCost),
             bonus = '+' .. T.perLevel(one.perLevel) .. unit .. '<br />+' .. figure(one.perLevel * one.maxLevel) .. unit .. ' Max',
             max = T.amount(one.maxLevel),
         } }
