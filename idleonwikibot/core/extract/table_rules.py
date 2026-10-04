@@ -200,6 +200,10 @@ BREEDING_COST = rules_fact(
     "breeding_cost_rule", "Breeding", ("PetUpgCostREAL",),
     "a Breeding upgrade's cost in DNA or its meal by its level",
 )
+MINIGAME_COSTS = rules_fact(
+    "minigame_cost_rules", "Thingies", ("HoopsUpgCost", "DartsUpgCost"),
+    "a Hoops or Darts upgrade's cost in points by its level",
+)
 ARCANE_COST = rules_fact(
     "arcane_cost_rule", "ArcaneType", ("ArcaneUpgCost",),
     "a Tesseract upgrade's cost by its level and position",
@@ -465,6 +469,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     DUNGEON_ITEM_COST,
     SNEAKING_COST,
     BREEDING_COST,
+    MINIGAME_COSTS,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

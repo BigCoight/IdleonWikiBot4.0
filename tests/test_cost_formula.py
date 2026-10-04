@@ -27,6 +27,7 @@ from idleonwikibot.core.wiki.subjects import (
     dungeon_items,
     grimoire,
     killroy,
+    minigames,
     orion,
     poppy,
     post_office,
@@ -49,6 +50,7 @@ from idleonwikibot.repos.code_rules import GameRule, game_rules
 from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
 from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
+from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
@@ -531,3 +533,20 @@ def test_the_post_office_streak_formula_gives_the_listed_rows(v122: Version) -> 
     for row in rows:
         assert cost_formula.at(post_office.STREAK_FORMULA, row.streak) == row.bonus_boxes, row.streak
     assert cost_formula.at(post_office.STREAK_FORMULA, 301) == 0
+
+
+def test_every_minigame_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # The rules read the level from OptionsListAccount[419 + t] (Hoops) and
+    # [435 + t] (Darts), each upgrade's own slot.
+    repo = MinigameUpgradeRepo.load(v122)
+    rules = game_rules(repo, "minigame_cost_rules")
+    if rules is None:
+        pytest.skip("1.22's facts predate minigame_cost_rules: extract --facts-only --version 1.22")
+    rows = list(repo.as_list)
+    assert len(rows) == 8
+    for one in rows:
+        formula = minigames.cost_formula(one.minigame, int(one.index))
+        for level in (0, 7, 40):
+            game = rules[f"{one.minigame}UpgCost"].run(int(one.index), 0, bindings={
+                "OptionsListAccount": {int(one.level_slot): level}})
+            assert cost_formula.at(formula, level) == game, (one.minigame, one.index, level)
