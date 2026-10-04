@@ -258,9 +258,11 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
 
 
 def publish(kind: Any, wiki: Wiki, write: bool) -> None:
-    data = data_pages(kind, wiki)
-    mods = modules(kind, wiki)
-    created = new_pages(kind, wiki)
+    # --articles-only: the article edits alone, once the pages they call are live.
+    alone = "--articles-only" in sys.argv
+    data = [] if alone else data_pages(kind, wiki)
+    mods = [] if alone else modules(kind, wiki)
+    created = [] if alone else new_pages(kind, wiki)
     # --without-articles: the pages an article would call, ahead of the article's own go.
     edited = [] if "--without-articles" in sys.argv else articles(kind, wiki)
     for title, base, _text, line in data + mods:

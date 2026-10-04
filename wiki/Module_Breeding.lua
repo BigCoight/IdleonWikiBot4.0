@@ -21,6 +21,7 @@
 
 local data = mw.loadJsonData('Module:Breeding/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -178,13 +179,32 @@ function p.upgrades(frame)
         local picture = one.sprite and PICTURES[one.sprite]
         local costs = T.amount(one.dna) .. 'x [[File:PetDeadCell.png|32px|link=]] Dead DNA'
         if one.meal then costs = costs .. '<br/>' .. T.amount(one.mealCost) .. 'x ' .. meal(one.meal) end
-        local effect = one.effect ~= '' and ("'''(" .. one.effect .. ") Max: " .. T.amount(one.atMax) .. "'''") or ''
+        -- Typed a level, each currency's cost from it: the bot's formulas.
+        if one.dnaCostFormula then
+            local priced = T.costs({ formula = one.dnaCostFormula, max = one.max, unit = 'x Dead DNA', today = costs })
+            if one.meal and one.mealCostFormula then
+                priced = priced .. T.costs({ formula = one.mealCostFormula, max = one.max, unit = 'x ' .. one.meal })
+            end
+            costs = priced
+        end
+        -- The game's } filled from the bot's curve, so the row's level box computes
+        -- it; a bonus with no curve keeps its notation and gains a line at the
+        -- typed level, from its formula.
+        local bonus = one.effect
+        if one.curve and one.effectText then
+            bonus = (one.effectText:gsub('}', function() return PerLevel.text(one.curve) end))
+        end
+        local effect = bonus ~= '' and ("'''(" .. bonus .. ") Max: " .. T.amount(one.atMax) .. "'''") or ''
+        if one.bonusFormula then
+            effect = effect .. T.costs({ formula = one.bonusFormula, lines = { { 'Bonus', 'next' } },
+                unit = (one.effectText or ''):match('}(.*)$') })
+        end
         if one.achievement then
             effect = effect .. "<br/>''" .. T.amount(one.achievement.times) .. 'x with the ' ..
                 one.achievement.name .. ' achievement: Max ' .. T.amount(one.achievement.atMax) .. "''"
         end
         if one.mineheadMax then effect = effect .. "<br/>''Max level raised by a Minehead bonus.''" end
-        rows[#rows + 1] = { key = one.name, cells = {
+        rows[#rows + 1] = { key = one.name, maxLevel = one.max, cells = {
             level = T.amount(one.unlock),
             name = (picture and ('[[File:' .. picture .. '|48px|link=]] ') or '') .. one.name,
             max = T.amount(one.max), costs = costs,

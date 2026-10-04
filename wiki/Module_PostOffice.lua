@@ -44,7 +44,12 @@ function p.streaks(frame)
             cells[id] = '+' .. T.amount(one.boxes)
         end
     end
-    return T.draw(frame, { name = 'streaks', form = 'table', class = 'wikitable', style = 'text-align: center; min-width:50%',
+    -- Any streak, from the bot's formula: one box, over the call that starts at
+    -- the first listed streak (an article splits the streaks over several calls).
+    local first = data.streaks[1] and data.streaks[1].streak or 5
+    local box = (data.streakFormula and from <= first) and T.atLevel({ name = 'streaks', label = 'Streak', min = 0,
+        outputs = { { label = 'Extra Boxes', formula = data.streakFormula } } }) or ''
+    return box .. T.draw(frame, { name = 'streaks', form = 'table', class = 'wikitable', style = 'text-align: center; min-width:50%',
         rows = { { key = 'boxes', cells = cells } }, columns = columns })
 end
 

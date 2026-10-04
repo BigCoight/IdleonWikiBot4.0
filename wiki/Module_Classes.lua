@@ -87,7 +87,10 @@ function p.arcaneCrystal(frame)
         } }
         before = one.kills
     end
-    return T.draw(frame, { name = 'arcaneCrystal', notes = reader(), class = 'wikitable mw-collapsible',
+    -- Any kill count, past the listed steps too, from the bot's formula.
+    local box = data.arcaneCrystalFormula and T.atLevel({ name = 'arcaneCrystal', label = 'Kills', min = 0,
+        outputs = { { label = 'Bonus', formula = data.arcaneCrystalFormula } } }) or ''
+    return box .. T.draw(frame, { name = 'arcaneCrystal', notes = reader(), class = 'wikitable mw-collapsible',
         caption = frame.args.caption or 'Required Kills To Level Up Bonus', rows = rows, columns = {
             { id = 'bonus', head = 'Bonus' }, { id = 'diff', head = 'Kills Diff.' }, { id = 'total', head = 'Total Kills' } } })
 end
