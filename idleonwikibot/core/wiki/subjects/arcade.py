@@ -58,6 +58,20 @@ _ARCADE_COSTS: tuple[tuple[Container[int], float, float, float], ...] = (
 _ARCADE_STANDARD: tuple[float, float, float] = (5, 3, 1.3)
 
 
+def _arcade_curve(func: str, x1: object, x2: object) -> dict[str, Any] | None:
+    """The bonus at a level as a per-level curve, the shape ``Module:PerLevel`` fills from.
+
+    The game's ``add`` with no ``x2`` is ``x1`` a level and ``decay`` is
+    ``x1 × level ÷ (x2 + level)``; every shop bonus is one of the two but Tab 1
+    Talent Pt's ``intervalAdd``, which no curve kind writes yet and so has none.
+    """
+    if func == "add" and not x2:
+        return {"kind": "add", "per": x1}
+    if func == "decay":
+        return {"kind": "decay", "x1": x1, "x2": x2}
+    return None
+
+
 def _arcade_cost_formula(at: int) -> str:
     """What buying the next level of an arcade bonus costs at level ``L``, as a formula.
 
@@ -107,9 +121,10 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
     whole hundred levels. The Gold Ball Stamp discounts it by up to 40%,
     which reads a save and is left out.
 
-    The curve is published beside the value it produces, so a page wanting the
-    bonus at some other level has what it needs and cannot disagree with this
-    one.
+    ``curve`` is the bonus at a level as ``Module:PerLevel`` fills it (none for
+    a kind it has no curve for). The curve is published beside the value it
+    produces, so a page wanting the bonus at some other level has what it
+    needs and cannot disagree with this one.
     """
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(source.repo(ArcadeBonusRepo).as_list):
@@ -129,6 +144,7 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "func": str(curve.func) if curve else "",
                 "x1": whole(curve.x1) if curve else None,
                 "x2": whole(curve.x2) if curve else None,
+                "curve": _arcade_curve(str(curve.func), whole(curve.x1), whole(curve.x2)) if curve else None,
             }
         )
     return rows

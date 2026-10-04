@@ -1,0 +1,102 @@
+"""Render W28's three Part 1 drafts on their articles, saving nothing.
+
+For each draft (Upgrade Vault, Arcade, Emperor), the subject module's draft is
+sent through TemplateSandbox with `Module:GameTable`'s draft inline in place of
+its require and the subject's new `data.json` inline in place of its
+`mw.loadJsonData` (the wiki allows no module in user space, and TemplateSandbox
+takes one page). The article's live text is expanded with it
+(`expandtemplates`) and parsed (`parse`), and the parse is scanned for errors
+and leaked braces. Writes, under `sandbox/`:
+
+- `<Article>.wiki`: the expanded text, categories dropped but the gadget's --
+  what a sandbox page would hold;
+- `<Article>.html`: the parse.
+
+    python .claude/scratch/W28/render_drafts.py
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import arcade, boss, upgrade_vault
+from idleonwikibot.repos.version import Version
+
+HERE = Path(__file__).resolve().parent
+DRAFTS = HERE / "drafts"
+OUT = HERE / "sandbox"
+SECTIONS = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/generated/sections")
+GADGET_CATEGORY = "Pages using gadget GameCalculator"
+
+#: Article -> (module drafted for it, its data builder).
+PAGES = {
+    "Upgrade Vault": ("Module:UpgradeVault", upgrade_vault.upgrade_vault_data),
+    "Arcade": ("Module:Arcade", arcade.arcade_data),
+    "Emperor": ("Module:Bosses", boss.boss_data),
+}
+
+
+def draft(title: str) -> str:
+    stem = title.replace(":", "_")
+    found = sorted(DRAFTS.glob(f"{stem}.*.lua"), key=lambda path: int(path.name.split(".")[1]))
+    return found[-1].read_text(encoding="utf-8")
+
+
+def combined(module: str, data_json: str) -> str:
+    """The module's draft with GameTable's draft and its data inline."""
+    text = draft(module)
+    gametable = draft("Module:GameTable")
+    require = "require('Module:GameTable')"
+    count = text.count(require)
+    if count < 1:
+        raise SystemExit(f"{module} does not require Module:GameTable")
+    text = text.replace(require, "GAMETABLE_DRAFT()")
+    load = f"mw.loadJsonData('{module}/data.json')"
+    if text.count(load) != 1:
+        raise SystemExit(f"{module} does not load its data once")
+    text = text.replace(load, "mw.text.jsonDecode(DATA_DRAFT)")
+    return ("local DATA_DRAFT = [==[" + data_json + "]==]\n"
+            "local GAMETABLE_CACHE\nlocal function GAMETABLE_DRAFT()\n"
+            "    if not GAMETABLE_CACHE then GAMETABLE_CACHE = (function()\n" + gametable +
+            "\n    end)() end\n    return GAMETABLE_CACHE\nend\n" + text)
+
+
+def main() -> None:
+    OUT.mkdir(exist_ok=True)
+    wiki = Wiki(DEFAULT_API)
+    source = Source.for_version(Version("1.22", sections_root=SECTIONS))
+    for article, (module, builder) in PAGES.items():
+        data_json = builder(source, "1.22").text
+        module_text = combined(module, data_json)
+        live = wiki.read(article)
+        got = wiki._call({"action": "expandtemplates", "formatversion": "2", "title": article, "text": live,
+                          "prop": "wikitext", "templatesandboxtitle": module,
+                          "templatesandboxtext": module_text, "templatesandboxcontentmodel": "Scribunto"},
+                         post=True)
+        expanded = got["expandtemplates"]["wikitext"]
+        kept = re.sub(r"\[\[\s*Category\s*:(?!\s*" + re.escape(GADGET_CATEGORY) + r")[^\]]*\]\]", "", expanded)
+        (OUT / f"{article}.wiki").write_text(kept, encoding="utf-8", newline="\n")
+        parsed = wiki._call({"action": "parse", "formatversion": "2", "title": article, "text": live,
+                             "prop": "text", "disablelimitreport": "1", "templatesandboxtitle": module,
+                             "templatesandboxtext": module_text, "templatesandboxcontentmodel": "Scribunto"},
+                            post=True)["parse"]["text"]
+        (OUT / f"{article}.html").write_text(parsed, encoding="utf-8", newline="\n")
+        body = re.sub(r"<style[^>]*>.*?</style>", "", parsed, flags=re.S)
+        print(json.dumps({
+            "article": article,
+            "errors": parsed.count('class="error"') + parsed.count("scribunto-error"),
+            "leaked": len(re.findall(r"\{\{|\}\}|\|\*\}\}", body)),
+            "level boxes": parsed.count('class="gt-level"'),
+            "cost lines": parsed.count('class="gt-cost"'),
+            "fills": parsed.count("gt-per"),
+            "at boxes": parsed.count('class="gt-at '),
+            "gadget category": GADGET_CATEGORY in expanded,
+        }))
+
+
+if __name__ == "__main__":
+    main()
