@@ -74,6 +74,26 @@ which Classes needs; the gadget already computes it as
 `intervaladd(level, x1, x2)`. **W24 owns PerLevel's curve kinds**: agree the
 kind with W24 (through the wiki agent) before adding it.
 
+## Two calculators asked for in GitHub issue #3 (added 2026-10-04)
+
+From "Claude To-Do List (Part 2)" on `BigCoight/IdleonWikiBot4.0`, filed by
+tomxc:
+
+> Gaming#Palette calculator, maybe input centered on top of each color's cell
+>
+> Minigames page, the 2 bonuses tables, showing what the cost is to upgrade at
+> that level, maybe total cost up to that point, as well as that level's bonus
+> value
+
+- **Gaming, Palette**: a level box on each colour's cell, giving that colour's
+  bonus and cost at the level entered. `repos/world5/gaming_palette_repo.py`
+  and its rule, place and tip repositories exist; read them first.
+- **Minigames**: the two bonus tables are hand-written wikitables (the page has
+  four, no `#invoke`, measured 2026-10-04). Draw them from data first
+  (`repos/misc/minigame_upgrade_repo.py`), then give each row its cost at a
+  level, the total cost up to it, and its bonus. The Darts table on the same
+  page is W30's.
+
 ## How it runs
 
 1. **Read-only, a stop**: every candidate above, grouped by kind (upgrade,

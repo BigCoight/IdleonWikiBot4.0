@@ -40,7 +40,7 @@ renderer: false
 **Wiki writes, each with the maintainer's go,** read back identical:
 `Template:GameCalculator` 100363; step 1 and 2 templates 100478-100492,
 100523, 100524; `Module:PerLevel` 100531; `Module:GameTable` 100953, 101009;
-`Module:SushiStation` 100954; `Module:Tesseract` 101010;
+`Module:SushiStation` 100954; `Module:GameTable` 101057 and 101065 (a table's box on the title's line); `Module:Tesseract` 101010;
 `Data:Tesseract Notes` 101011; `Module:CoralReef` 101012; `Module:Farming`
 101013. The maintainer installed the gadget: last build 7f11c695, revision
 101014.
@@ -49,7 +49,8 @@ renderer: false
 - 24 articles with level boxes: 717 boxes, 0 errors, all in the gadget's
   category, 0 Calculator-gadget fields.
 - 216 pages with `Common.js`-replacement calculators: 3,177 fields, 0 errors.
-- All 2,827 pages that use `Module:GameTable` render without a module error.
+- All 2,827 pages that use `Module:GameTable` render without a module error
+  after step 3, and all 2,821 after the title-line placement (101065).
 
 **Tests:** run in `wt-W25` on the files the change touches:
 `tests/test_farming_crops.py`, `tests/test_farming_exotic.py` and

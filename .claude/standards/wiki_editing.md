@@ -250,6 +250,13 @@ them.
   `frame:preprocess` its output (as `Module:CardTable` and `Module:ItemSources`
   do). Otherwise call `require('Module:NumberFormater')` directly.
 - A row template wraps its cell: `{{#if:{{{Chance|}}}|{{Chancedisplay|{{{Chance}}}}}|&mdash;}}`.
+- **Coins have one list: `Module:CoinDisplay/coins.json`**, the coin names
+  Copper first, each a hundred of the one before. `Module:CoinDisplay` reads it
+  with `mw.loadJsonData`; the calculator gadget and `Common.js`'s
+  `coindisplay` read it through `api.php` (`index.php?action=raw` serves a
+  Cloudflare challenge to scripts). No module, gadget or script holds a coin
+  list of its own; a coin price in Lua goes through `{{Coindisplay}}`. A new
+  coin is one line at the end of that page.
 
 ## Boards: `Module:GameTable`'s `p.cards`
 
