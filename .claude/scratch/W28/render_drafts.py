@@ -73,10 +73,11 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     wiki = Wiki(DEFAULT_API)
     source = Source.for_version(Version("1.22", sections_root=SECTIONS))
-    pages = PAGES
+    pages, raw = PAGES, {}
     if "--kind" in sys.argv:
         sys.path.insert(0, str(HERE))
-        pages = importlib.import_module("kind" + sys.argv[sys.argv.index("--kind") + 1]).PAGES
+        kind = importlib.import_module("kind" + sys.argv[sys.argv.index("--kind") + 1])
+        pages, raw = kind.PAGES, getattr(kind, "RAW", {})
     for article, (module, builder) in pages.items():
         data_json = builder(source, "1.22").text
         module_text = combined(module, data_json)
@@ -86,6 +87,18 @@ def main() -> None:
                           "templatesandboxtext": module_text, "templatesandboxcontentmodel": "Scribunto"},
                          post=True)
         expanded = got["expandtemplates"]["wikitext"]
+        if article in raw:
+            # Rows drawn through an infobox template: the sandbox keeps the template
+            # calls (the module's raw=1 output), as an expanded <infobox> reads no
+            # parameters.
+            call = raw[article]
+            calls = wiki._call({"action": "expandtemplates", "formatversion": "2", "title": article,
+                                "text": call[:-2] + "|raw=1}}", "prop": "wikitext",
+                                "templatesandboxtitle": module, "templatesandboxtext": module_text,
+                                "templatesandboxcontentmodel": "Scribunto"}, post=True)["expandtemplates"]["wikitext"]
+            if live.count(call) != 1:
+                raise SystemExit(f"{article} does not call {call} once")
+            expanded = live.replace(call, calls)
         kept = re.sub(r"\[\[\s*Category\s*:(?!\s*" + re.escape(GADGET_CATEGORY) + r")[^\]]*\]\]", "", expanded)
         (OUT / f"{article.replace('/', ' - ')}.wiki").write_text(kept, encoding="utf-8", newline="\n")
         parsed = wiki._call({"action": "parse", "formatversion": "2", "title": article, "text": live,

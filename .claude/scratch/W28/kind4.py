@@ -107,3 +107,7 @@ DI_CAT_NEW = """    for _, line in ipairs(notes.problems('items')) do out[#out +
     -- infobox is dropped, so it is added here, once.
     if #out > 0 then out[#out + 1] = '[[Category:Pages using gadget GameCalculator]]' end"""
 DRAFTS_BY_TITLE["Module:DungeonItems"].append((DI_CAT_OLD, DI_CAT_NEW))
+
+#: Articles whose rows go through an infobox template: the sandbox keeps the calls,
+#: the module's own call here expanded with raw=1.
+RAW = {"RNG Items (Purple)": "{{#invoke:DungeonItems|items|rarity=Epic}}"}
