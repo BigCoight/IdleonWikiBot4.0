@@ -8,7 +8,7 @@ publish. Nothing here is sent to the wiki.
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.subjects import royal_armory
+from idleonwikibot.core.wiki.subjects import clamworks, royal_armory, zenith_market
 from idleonwikibot.core.wiki.subjects.spelunking.page import spelunking_data
 
 # --- Module:RoyalArmory ------------------------------------------------------
@@ -121,3 +121,75 @@ SP_EFFECT_NEW = """            -- Named 1=: a fill's span holds `=` in its attri
             -- argument would take for a parameter's name.
             effect = '{{Autolink|1=' .. said .. '}}',"""
 DRAFTS_BY_TITLE["Module:Spelunking"].append((SP_EFFECT_OLD, SP_EFFECT_NEW))
+
+# --- Module:ZenithMarket: the bonus filled per level; the costs on Cost to Max --
+
+ZE_OLD = """        local multi = string.format('%.10g', 1 + one.perLevel / 100)
+        rows[#rows + 1] = { key = T.name(one.name), cells = {
+            name = T.name(one.name),
+            bonus = T.text(one.text, { ['{'] = string.format('%.10g', one.perLevel), ['}'] = multi }),
+            max = T.amount(one.maxLevel),
+            cost = T.amount(one.unlockCost),
+            total = T.amount(one.costToMax),
+        } }"""
+ZE_NEW = """        -- { is the bonus per level, } the bonus as a multiplier, both computed by
+        -- the row's level box.
+        rows[#rows + 1] = { key = T.name(one.name), maxLevel = one.maxLevel, cells = {
+            name = T.name(one.name),
+            bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
+                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
+            max = T.amount(one.maxLevel),
+            cost = T.amount(one.unlockCost),
+            -- Typed a level, the cost from it: the bot's formula.
+            total = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                today = T.amount(one.costToMax) }) or T.amount(one.costToMax),
+        } }"""
+DRAFTS_BY_TITLE["Module:ZenithMarket"] = [(ZE_OLD, ZE_NEW)]
+PAGES["Zenith Market"] = ("Module:ZenithMarket", zenith_market.zenith_market_data)
+
+# --- Module:Clamworks: the fills through Module:PerLevel -------------------------
+
+CL_OLD = """local function clamFill(one)
+    local n = plainNumber(one.perLevel or 0)
+    local per = n .. ' × level'
+    if one.index == 3 then per = per .. ' × Multikill ÷ 1,000' end
+    local dollar = ({
+        [0] = '1 + ' .. n .. ' per level',
+        [1] = '2 + 1 per level, at most 25',
+        [2] = '100 × (1 − 1 ÷ (1 + ' .. per .. ' ÷ 100))',
+        [4] = '100 × (1 − 1 ÷ (1 + ' .. per .. ' ÷ 100))',
+        [5] = '50 + ' .. n .. ' per level',
+    })[one.index]
+    return {
+        ['}'] = "'''{1 + " .. per .. " ÷ 100}'''",
+        ['$'] = dollar and ("'''{" .. dollar .. "}'''") or nil,
+    }
+end"""
+CL_NEW = """--
+-- A fill Module:PerLevel writes is computed by the row's level box. MULTI-SCALPING's
+-- bonus also grows with Multikill and CLAM COMRADES' stops at 25, which no curve
+-- kind writes: those two stay as text.
+local PerLevel = require('Module:PerLevel')
+
+local function clamFill(one)
+    local amount = one.perLevel or 0
+    local n = plainNumber(amount)
+    local per = n .. ' × level'
+    local multikill = one.index == 3
+    if multikill then per = per .. ' × Multikill ÷ 1,000' end
+    local dollar = ({
+        [0] = PerLevel.text({ kind = 'add', per = amount, base = 1 }),
+        [1] = '{2 + 1 per level, at most 25}',
+        [2] = PerLevel.text({ kind = 'cheaper', per = amount }),
+        [4] = PerLevel.text({ kind = 'cheaper', per = amount }),
+        [5] = PerLevel.text({ kind = 'add', per = amount, base = 50 }),
+    })[one.index]
+    if multikill then dollar = nil end
+    return {
+        ['}'] = multikill and ("'''{1 + " .. per .. " ÷ 100}'''")
+            or ("'''" .. PerLevel.text({ kind = 'add', per = amount }, 'multi') .. "'''"),
+        ['$'] = dollar and ("'''" .. dollar .. "'''") or nil,
+    }
+end"""
+DRAFTS_BY_TITLE["Module:Clamworks"] = [(CL_OLD, CL_NEW)]
+PAGES["The Clamworks"] = ("Module:Clamworks", clamworks.clamworks_data)
