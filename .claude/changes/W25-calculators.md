@@ -40,7 +40,7 @@ renderer: false
 **Wiki writes, each with the maintainer's go,** read back identical:
 `Template:GameCalculator` 100363; step 1 and 2 templates 100478-100492,
 100523, 100524; `Module:PerLevel` 100531; `Module:GameTable` 100953, 101009;
-`Module:SushiStation` 100954; `Module:Tesseract` 101010;
+`Module:SushiStation` 100954; `Module:GameTable` 101057 (a table's box at its cell's top right); `Module:Tesseract` 101010;
 `Data:Tesseract Notes` 101011; `Module:CoralReef` 101012; `Module:Farming`
 101013. The maintainer installed the gadget: last build 7f11c695, revision
 101014.

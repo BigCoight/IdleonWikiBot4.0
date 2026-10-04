@@ -446,12 +446,18 @@ end
 -- colour and font size, the placeholder Lv while empty. It holds as many digits
 -- as the row's max level has (3 without a max), plus the room Chrome keeps for
 -- the number arrows; the gadget copies the field's style onto the input. On a
--- card it is pinned to the head's top right corner, and a long name wraps beside it.
-local function levelBox(name, row, pinned)
+-- card it is pinned to the head's top right corner, and a long name wraps beside it;
+-- in a table it is the title cell's first line, at the cell's top right.
+local PLACES = {
+    card = ';margin-left:auto;align-self:flex-start',
+    cell = ';display:flex;justify-content:flex-end;margin:0 0 2px 0',
+}
+
+local function levelBox(name, row, place)
     local max = row.maxLevel and string.format('%d', row.maxLevel)
     local digits = math.max(2, max and #max or 3)
     return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
-        (pinned and ';margin-left:auto;align-self:flex-start' or '') .. '">' ..
+        (PLACES[place] or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
         '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
@@ -480,14 +486,25 @@ local function drawTable(frame, spec, role, title, filled, cards)
         out[#out + 1] = '!' .. table.concat(heads, '!!')
     end
     local perRow = spec.perRow or 1
-    local waiting, count, rowAttr = {}, 0, nil
+    local waiting, count, rowAttr, boxed = {}, 0, nil, false
+    -- A row holding a level box is top-aligned: the box keeps to its cell's top
+    -- right, and entries side by side keep their names level.
+    local function top(attr)
+        attr = attr or ''
+        for _, quote in ipairs({ '"', "'" }) do
+            if attr:find('style=' .. quote, 1, true) then
+                return (attr:gsub('style=' .. quote, 'style=' .. quote .. 'vertical-align:top;', 1))
+            end
+        end
+        return attr .. ' style="vertical-align:top"'
+    end
     local function flush()
         if count == 0 then return end
         for _ = count + 1, perRow do
             for _ in ipairs(spec.columns) do waiting[#waiting + 1] = '' end
         end
-        out[#out + 1] = '|-' .. (rowAttr and (rowAttr) or '')
-        rowAttr = nil
+        out[#out + 1] = '|-' .. (boxed and top(rowAttr) or rowAttr or '')
+        rowAttr, boxed = nil, false
         -- A space after each bar: a cell opening with + or - would otherwise
         -- read as a caption (|+) or a row break (|-).
         out[#out + 1] = '| ' .. table.concat(waiting, '\n| ')
@@ -525,11 +542,12 @@ local function drawTable(frame, spec, role, title, filled, cards)
             -- row, so each entry's cells carry its mark.
             local shared = (spec.perRow or 1) > 1
             if level and not shared then rowAttr = (rowAttr or '') .. ' data-gt-level="' .. level .. '"' end
+            if level then boxed = true end
             local attrs = row.attrs or {}
             for at, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
                 if level and (column.id == title or (not title and at == 1)) then
-                    cell = cell .. ' ' .. levelBox(level, row)
+                    cell = levelBox(level, row, 'cell') .. cell
                 end
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
                 local class = cellClass(column, role, title)
@@ -655,7 +673,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
             end
             local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
                 (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '') ..
-                (levels[row] and levelBox(levels[row], row, true) or '')
+                (levels[row] and levelBox(levels[row], row, 'card') or '')
             -- The text and any further text lines in one block: on a wide screen
             -- the block fills one grid cell, and two blocks there overlap.
             local text = ''

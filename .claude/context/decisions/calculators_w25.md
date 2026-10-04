@@ -363,3 +363,14 @@ base revision and read back identical; W24 took Farming and CoralReef into its
 copies. 24 articles with level boxes purged: 717 boxes, 0 errors, 0
 Calculator-gadget fields. All 2,827 pages that use `Module:GameTable` render
 without a module error. `Template:Calculator` is used only on two sandbox pages.
+
+**36. A table's level box sits at its cell's top right (the maintainer,
+2026-10-04).** In a table the box is the title cell's first line, right-aligned
+(`display:flex;justify-content:flex-end`), and a row holding a box is
+top-aligned (`vertical-align:top`, merged into the row's own style). Floating
+the box beside the name was tried and left: in a narrow name column some names
+wrapped under it. `Module:GameTable` 101057 (on 101009), read back identical;
+the 24 articles purged: 717 boxes, 0 errors, 165 in table cells. Modules that
+write per-level text themselves (Classes' family bonuses, Spelunking, Tasks,
+Worship, Clamworks, one Caverns line) are W28's, handed over through the wiki
+agent; `Module:PerLevel` lacks an `intervalAdd` kind for Classes.
