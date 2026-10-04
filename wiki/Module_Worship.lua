@@ -27,16 +27,19 @@ end
 
 -- A prayer's value as its curve, in the per-level braces: its level-1 value, and
 -- a tenth of it for each level past the first.
+--
+-- Module:PerLevel's fill, counted from level 1, so the row's level box computes it.
 local function perLevel(value)
     if not value then return 'X' end
-    return "'''{" .. string.format('%.10g', value) .. ' + ' .. string.format('%.10g', value / 10) .. " per level past 1}'''"
+    return "'''" .. require('Module:PerLevel').text({ kind = 'add', per = value / 10, base = value, offset = -1 }) .. "'''"
 end
 
 function p.prayers(frame)
     local rows = {}
     for _, one in ipairs(data.prayers) do
         local anchor = 'Prayers#' .. one.name
-        rows[#rows + 1] = { key = one.name, cells = {
+        -- A prayer is held at level 1 or more: its box starts there.
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, minLevel = 1, cells = {
             wave = '{{Icons|' .. one.soul .. '}} ' .. string.format('%.0f', one.wave),
             prayer = '[[File:' .. one.name .. '.png|30px|link=' .. anchor .. ']] [[' .. anchor .. '|' .. one.name .. ']]',
             bonus = T.text(one.bonus, { ['{'] = perLevel(one.bonusValue) }),

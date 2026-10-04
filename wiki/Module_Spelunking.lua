@@ -294,6 +294,10 @@ function p.shop(frame)
     if not ok or not rows or #rows == 0 then return '' end
 
     local ladder = rungs()
+    -- The bot's own row for each upgrade, by name: the formula its costs are priced by.
+    local byName = {}
+    for _, one in ipairs(data.upgrades or {}) do byName[one.name] = one end
+    local PerLevel = require('Module:PerLevel')
     local drawn, seen = {}, nil
     for _, row in ipairs(rows) do
         -- Each shop column under a heading of its own.
@@ -316,17 +320,30 @@ function p.shop(frame)
         if sentence == nil or sentence == '' then
             sentence = (row.Description or ''):gsub('[%$#%^~%[%]}]', '?')
         end
+        -- The per-level bonus as Module:PerLevel's fill, so the row's level box computes it.
+        local per = tonumber(row.BonusPerLevel)
         local said = sentence
-            :gsub('{', "'''(" .. tostring(row.BonusPerLevel or '') .. "/Lvl)'''")
+            :gsub('{', function()
+                return per and ("'''" .. PerLevel.text({ kind = 'add', per = per }) .. "'''")
+                    or ("'''(" .. tostring(row.BonusPerLevel or '') .. "/Lvl)'''")
+            end)
             :gsub('@', '')
         local most = tonumber(row.MaxLevel) or 0
-        drawn[#drawn + 1] = { key = tostring(row.Name or ''), cells = {
+        local one = byName[tostring(row.Name or '')] or {}
+        local capped = most > 0 and most < 99999 and most or nil
+        drawn[#drawn + 1] = { key = tostring(row.Name or ''), maxLevel = capped, cells = {
             image = '[[File:SpelunkingShop' .. tostring(row.Ordering) .. '.png|link=]]',
             name = "'''" .. T.glyphs(row.Name, 'Spelunking Shop') .. "'''",
-            effect = '{{Autolink|' .. said .. '}}',
-            cost = "'''Base unlock: '''" .. priced(row.UnlockCost, ladder) ..
+            -- Named 1=: a fill's span holds `=` in its attributes, which a bare
+            -- argument would take for a parameter's name.
+            effect = '{{Autolink|1=' .. said .. '}}',
+            -- Typed a level, the amber it costs: the bot's formula, before discounts.
+            cost = (function(today)
+                if not one.costFormula then return today end
+                return T.costs({ formula = one.costFormula, max = capped, today = today, note = 'Before discounts.' })
+            end)("'''Base unlock: '''" .. priced(row.UnlockCost, ladder) ..
                 "<br>'''Base level 1: '''" .. priced(row.LevelCost, ladder) ..
-                "<br>'''Increment: ''' " .. tostring(row.CostIncrement or '') .. 'x',
+                "<br>'''Increment: ''' " .. tostring(row.CostIncrement or '') .. 'x'),
             max = most >= 99999 and '&mdash;' or ('{{Numdisplay|' .. tostring(row.MaxLevel or '') .. '}}'),
             unlock = tostring(row.UnlockedBy or ''),
         } }
@@ -361,13 +378,13 @@ local function curved(row)
         return (text:gsub('[{}]', '?'))
     end
     local x1, x2 = tostring(row.x1 or ''), tostring(row.x2 or '')
+    local PerLevel = require('Module:PerLevel')
     local written
-    if form == 'add' then
-        written = "'''{" .. x1 .. " per level}'''"
-    elseif form == 'decay' then
-        written = "'''{" .. x1 .. ' × level ÷ (' .. x2 .. " + level)}'''"
-    elseif form == 'decayMulti' then
-        written = "'''{1 + " .. x1 .. ' × level ÷ (' .. x2 .. " + level)}'''"
+    -- Module:PerLevel writes the three kinds, so the row's level box computes them.
+    if form == 'add' and tonumber(row.x1) then
+        written = "'''" .. PerLevel.text({ kind = 'add', per = tonumber(row.x1) }) .. "'''"
+    elseif (form == 'decay' or form == 'decayMulti') and tonumber(row.x1) and tonumber(row.x2) then
+        written = "'''" .. PerLevel.text({ kind = form, x1 = tonumber(row.x1), x2 = tonumber(row.x2) }) .. "'''"
     else
         written = "'''(" .. x1 .. '/' .. x2 .. ' ' .. form .. ")'''"
     end

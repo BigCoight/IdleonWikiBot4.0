@@ -33,14 +33,15 @@ end
 
 -- A family bonus's curve, as every generated table writes one, in the
 -- per-level braces. lv is the class level past the one the bonus counts from.
+--
+-- Module:PerLevel writes the three kinds, so the row's level box (the class
+-- level) computes them; the bonus counts the level less `from`, its offset.
+local PerLevel = require('Module:PerLevel')
+
 local function curve(one)
     local x1, x2 = plain(one.x1), plain(one.x2)
-    if one.form == 'decay' then
-        return "'''{" .. x1 .. ' × lv ÷ (' .. x2 .. " + lv)}'''"
-    elseif one.form == 'decayMulti' then
-        return "'''{1 + " .. x1 .. ' × lv ÷ (' .. x2 .. " + lv)}'''"
-    elseif one.form == 'intervalAdd' then
-        return "'''{" .. x1 .. ' + 1 per ' .. x2 .. " lv}'''"
+    if one.form == 'decay' or one.form == 'decayMulti' or one.form == 'intervalAdd' then
+        return "'''" .. PerLevel.text({ kind = one.form, x1 = one.x1, x2 = one.x2, offset = -(one.from or 0) }) .. "'''"
     end
     return "'''(" .. x1 .. '/' .. x2 .. ' ' .. one.form .. ")'''"
 end

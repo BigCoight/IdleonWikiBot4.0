@@ -522,7 +522,8 @@ local function levelBox(name, row, place)
     return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
         (PLACES[place] or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
-        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' ..
+        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="' ..
+        string.format('%d', row.minLevel or 0) .. '"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
         ' style="width:calc(' .. digits .. 'ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;' ..
         'color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;' ..
@@ -796,7 +797,8 @@ end
 ---                       columns (and their heads, repeated) are one entry's
 ---   level               false draws no level boxes (a row with a per-level fill
 ---                       gets one, see levelNames); an article's `|level=no` does
----                       the same; a row's `maxLevel` caps its box
+---                       the same; a row's `maxLevel` caps its box, and its
+---                       `minLevel` (default 0) is the least it takes
 ---   notes, name         the notes reader and the table's name in it; a note on
 ---                       row `before <row>` with `raw=` draws that wikitext as a
 ---                       row of its own before <row>

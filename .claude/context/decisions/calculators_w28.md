@@ -142,3 +142,17 @@ Worship's prayers are worth v × max(1, 1 + (L − 1) / 10); the box starts at 1
 so the curve (v + v/10 per level from 1) and the game agree wherever the box
 allows. `Module:GameTable` takes a row's `minLevel`. Rejected: a box from 0
 with a note.
+
+**18. The third kind is published (the maintainer's go, 2026-10-04).** Data
+pages patched on live with `costFormula`: RoyalArmory 101257 (1.22),
+Spelunking 101258 (stays on 1.21: its formulas are built from 1.21's rows and
+equal 1.21's `ShopUpgCost`; rows matched on the name and the cost inputs, the
+text the code now splits differently left as live), ZenithMarket 101259.
+Modules on their read revisions, read back identical: `Module:GameTable`
+101260 (a row's `minLevel`), RoyalArmory 101261, Spelunking 101262,
+ZenithMarket 101263, Clamworks 101264, Classes 101265, Tasks 101266, Worship
+101267. 18 articles purged and rendered: 0 errors, 329 level boxes, 545 cost
+lines. The hand-written per-level text of Classes, Spelunking, Tasks, Worship
+and Clamworks is now `Module:PerLevel`'s (the brief's hand-over from W25);
+Caverns' waits on W24. A fill passed to a template is named `1=`: its span's
+attributes hold `=`.

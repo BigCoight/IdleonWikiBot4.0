@@ -58,20 +58,30 @@ end
 -- $ is, by upgrade: PEARL VALUE 1 + the bonus; CLAM COMRADES 2 + the level, at
 -- most 25; LUCKY DAY and FRUGALITY 100 x (1 - 1 / (1 + bonus / 100)); PURE
 -- PEARLS 50 + the bonus.
+--
+-- A fill Module:PerLevel writes is computed by the row's level box. MULTI-SCALPING's
+-- bonus also grows with Multikill and CLAM COMRADES' stops at 25, which no curve
+-- kind writes: those two stay as text.
+local PerLevel = require('Module:PerLevel')
+
 local function clamFill(one)
-    local n = plainNumber(one.perLevel or 0)
+    local amount = one.perLevel or 0
+    local n = plainNumber(amount)
     local per = n .. ' × level'
-    if one.index == 3 then per = per .. ' × Multikill ÷ 1,000' end
+    local multikill = one.index == 3
+    if multikill then per = per .. ' × Multikill ÷ 1,000' end
     local dollar = ({
-        [0] = '1 + ' .. n .. ' per level',
-        [1] = '2 + 1 per level, at most 25',
-        [2] = '100 × (1 − 1 ÷ (1 + ' .. per .. ' ÷ 100))',
-        [4] = '100 × (1 − 1 ÷ (1 + ' .. per .. ' ÷ 100))',
-        [5] = '50 + ' .. n .. ' per level',
+        [0] = PerLevel.text({ kind = 'add', per = amount, base = 1 }),
+        [1] = '{2 + 1 per level, at most 25}',
+        [2] = PerLevel.text({ kind = 'cheaper', per = amount }),
+        [4] = PerLevel.text({ kind = 'cheaper', per = amount }),
+        [5] = PerLevel.text({ kind = 'add', per = amount, base = 50 }),
     })[one.index]
+    if multikill then dollar = nil end
     return {
-        ['}'] = "'''{1 + " .. per .. " ÷ 100}'''",
-        ['$'] = dollar and ("'''{" .. dollar .. "}'''") or nil,
+        ['}'] = multikill and ("'''{1 + " .. per .. " ÷ 100}'''")
+            or ("'''" .. PerLevel.text({ kind = 'add', per = amount }, 'multi') .. "'''"),
+        ['$'] = dollar and ("'''" .. dollar .. "'''") or nil,
     }
 end
 
