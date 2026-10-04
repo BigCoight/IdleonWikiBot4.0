@@ -4,7 +4,7 @@ Reads the base (the live text saved beside this file), applies exact,
 asserted replacements and writes the draft beside it. Nothing is written to the
 wiki.
 
-    python .claude/scratch/W25/gametable_levelbox.py Module_GameTable.live-100529.lua
+    python .claude/scratch/W25/gametable_levelbox.py Module_GameTable.live-100919.lua
 """
 
 from __future__ import annotations

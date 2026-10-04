@@ -610,10 +610,25 @@ CHANGE_NEW = """\tCalculatorWidgets.prototype.changeHandler = function(e) {
 
 
 MARK_DEF_AT = "\tCalculatorWidgets.prototype.processMapping = function ( mappingText, itemId ) {\n"
-MARK_DEF = """\t// idleon.wiki: a box the reader types into (number or text) carries the calculator
+MARK_DEF = """\t// idleon.wiki: every box the gadget makes follows the skin: a typed box or a list
+\t// takes the chip's surface, border and radius and the text's font and colour; a
+\t// tick box, a choice or a slider takes the accent colour. A page's own style on a
+\t// field (a width, a weight) still wins.
+\tvar THEME = 'input.gtc-field-live[type=number],input.gtc-field-live[type=text],select.gtc-field-live{' +
+\t\t'box-sizing:border-box;font:inherit;color:inherit;background-color:var(--base-1);' +
+\t\t'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 8px;line-height:1.4;max-width:100%}' +
+\t\t'input.gtc-field-live:focus,select.gtc-field-live:focus{outline:none;border-color:var(--accent-1)}' +
+\t\t'input.gtc-field-live::placeholder{color:inherit;opacity:0.5}' +
+\t\t'input.gtc-field-live[type=checkbox],input.gtc-field-live[type=radio],input.gtc-field-live[type=range]' +
+\t\t'{accent-color:var(--accent-1)}';
+\tvar theme = document.createElement( 'style' );
+\ttheme.textContent = THEME;
+\tdocument.head.appendChild( theme );
+\t// idleon.wiki: a box the reader types into (number or text) carries the calculator
 \t// mark: a small calculator drawn inside the box at its left, in the box's own text
 \t// colour so it follows the skin. The box gains the mark's room on its left; a box
-\t// sized as a whole (border-box) grows by that room, so its digits keep theirs.
+\t// given a width as a whole (border-box) grows by that room, so its digits keep
+\t// theirs; a box at its natural width takes the room outside it.
 \tvar MARK = '<svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true" focusable="false"' +
 \t\t' fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
 \t\t'<rect x="3" y="1.5" width="10" height="13" rx="2"/><rect x="5.2" y="3.6" width="5.6" height="2.6" rx=".6"/>' +
@@ -639,13 +654,8 @@ MARK_DEF = """\t// idleon.wiki: a box the reader types into (number or text) car
 \t\tif ( room <= 0 ) {
 \t\t\treturn;
 \t\t}
-\t\tvar width = input.getBoundingClientRect().width;
-\t\tif ( style.boxSizing === 'border-box' ) {
-\t\t\tif ( width ) {
-\t\t\t\tinput.style.width = ( width + room ) + 'px';
-\t\t\t} else if ( input.style.width ) {
-\t\t\t\tinput.style.width = 'calc(' + input.style.width + ' + ' + room + 'px)';
-\t\t\t}
+\t\tif ( style.boxSizing === 'border-box' && input.style.width ) {
+\t\t\tinput.style.width = 'calc(' + input.style.width + ' + ' + room + 'px)';
 \t\t}
 \t\tinput.style.paddingLeft = ( size + 10 ) + 'px';
 \t};
@@ -659,6 +669,12 @@ MARK_NEW = """\t\t\t\tinput.id = id;
 \t\t\t\t} else {
 \t\t\t\t\telm.replaceWith( input );
 \t\t\t\t}
+"""
+
+SIZE_OLD = "\t\t\t\t\tinput.style.width = type === 'number' ? \"calc( \" + size + 'ch' + ' + 20px)': size + 'ch';\n"
+SIZE_NEW = """\t\t\t\t\t// idleon.wiki: the theme draws boxes border-box, so a sized box also holds its
+\t\t\t\t\t// padding and border (18px).
+\t\t\t\t\tinput.style.width = 'calc(' + size + 'ch + ' + ( type === 'number' ? 38 : 18 ) + 'px)';
 """
 
 
@@ -676,6 +692,7 @@ def patches() -> list[tuple[str, str]]:
         (READERS_OLD, READERS_NEW),
         (MARK_DEF_AT, MARK_DEF + MARK_DEF_AT),
         (MARK_OLD, MARK_NEW),
+        (SIZE_OLD, SIZE_NEW),
     ]
 
 

@@ -1378,7 +1378,9 @@
 					// Browsers are pretty inconsistent so also set as css
 					// Firefox shows a number selector that seems to always be 20px wide regardless of font.
 					// Chrome shows the selector only on hover.
-					input.style.width = type === 'number' ? "calc( " + size + 'ch' + ' + 20px)': size + 'ch';
+					// idleon.wiki: the theme draws boxes border-box, so a sized box also holds its
+					// padding and border (18px).
+					input.style.width = 'calc(' + size + 'ch + ' + ( type === 'number' ? 38 : 18 ) + 'px)';
 				}
 				// Add css class, but only if the gadget is enabled.
 				if ( elm.dataset.calculatorClass ) input.className += ' ' + elm.dataset.calculatorClass;
@@ -1506,10 +1508,25 @@
 
 	// MappingText is a json blob of {"some string": number}
 	// Used to map between numbers <-> strings during input/output.
+	// idleon.wiki: every box the gadget makes follows the skin: a typed box or a list
+	// takes the chip's surface, border and radius and the text's font and colour; a
+	// tick box, a choice or a slider takes the accent colour. A page's own style on a
+	// field (a width, a weight) still wins.
+	var THEME = 'input.gtc-field-live[type=number],input.gtc-field-live[type=text],select.gtc-field-live{' +
+		'box-sizing:border-box;font:inherit;color:inherit;background-color:var(--base-1);' +
+		'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 8px;line-height:1.4;max-width:100%}' +
+		'input.gtc-field-live:focus,select.gtc-field-live:focus{outline:none;border-color:var(--accent-1)}' +
+		'input.gtc-field-live::placeholder{color:inherit;opacity:0.5}' +
+		'input.gtc-field-live[type=checkbox],input.gtc-field-live[type=radio],input.gtc-field-live[type=range]' +
+		'{accent-color:var(--accent-1)}';
+	var theme = document.createElement( 'style' );
+	theme.textContent = THEME;
+	document.head.appendChild( theme );
 	// idleon.wiki: a box the reader types into (number or text) carries the calculator
 	// mark: a small calculator drawn inside the box at its left, in the box's own text
 	// colour so it follows the skin. The box gains the mark's room on its left; a box
-	// sized as a whole (border-box) grows by that room, so its digits keep theirs.
+	// given a width as a whole (border-box) grows by that room, so its digits keep
+	// theirs; a box at its natural width takes the room outside it.
 	var MARK = '<svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true" focusable="false"' +
 		' fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
 		'<rect x="3" y="1.5" width="10" height="13" rx="2"/><rect x="5.2" y="3.6" width="5.6" height="2.6" rx=".6"/>' +
@@ -1535,13 +1552,8 @@
 		if ( room <= 0 ) {
 			return;
 		}
-		var width = input.getBoundingClientRect().width;
-		if ( style.boxSizing === 'border-box' ) {
-			if ( width ) {
-				input.style.width = ( width + room ) + 'px';
-			} else if ( input.style.width ) {
-				input.style.width = 'calc(' + input.style.width + ' + ' + room + 'px)';
-			}
+		if ( style.boxSizing === 'border-box' && input.style.width ) {
+			input.style.width = 'calc(' + input.style.width + ' + ' + room + 'px)';
 		}
 		input.style.paddingLeft = ( size + 10 ) + 'px';
 	};
