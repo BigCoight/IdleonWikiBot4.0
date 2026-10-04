@@ -98,8 +98,9 @@ def check_card(card: str) -> list[tuple[str, str]]:
     if head and not text(head.group(1)) and re.search(r'class="gt-label">[^<]*Name', body):
         found.append(("nameless", "the name is a chip; the card's name is a picture"))
     for value in CHIP.findall(body):
-        # A chip may hold a picture alone (a currency's icon); that is a value.
-        if text(value) in ("", "—", "-") and "<img" not in value:
+        # A chip may hold a picture alone (a currency's icon) or a calculator's
+        # level box (W25's .gtc-field, an input with no text); both are values.
+        if text(value) in ("", "—", "-") and "<img" not in value and "gtc-field" not in value:
             found.append(("empty", "chip without a value"))
     return found
 
