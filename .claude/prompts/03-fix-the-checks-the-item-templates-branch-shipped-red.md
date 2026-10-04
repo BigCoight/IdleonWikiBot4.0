@@ -60,13 +60,14 @@ BRIEF: .claude/tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md
      stash, clean or move them. Say in your report that they were there.
 
 6. VERIFY. All three pass and you paste the output:
-         .venv/Scripts/python.exe -m pytest -q
-         .venv/Scripts/python.exe -m ruff check .
-         .venv/Scripts/python.exe -m mypy
+         .venv/Scripts/python.exe -m pytest -q -n0 <the test files your change touches>
+         .venv/Scripts/python.exe -m ruff check <the files you changed>
+         .venv/Scripts/python.exe -m mypy <the files you changed>
+   - **Never run the whole suite** (`pytest -q` with no files): the
+     maintainer's rule. Run the test files for the modules you changed, and
+     any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.** Finishing
      with `main` red is not finishing.
-   - While iterating: `pytest tests/test_<what you touched>.py -n0`, or
-     `pytest -m "not archive and not slow"`.
    - **A worktree checks out almost no `generated/`**, so archive-dependent
      tests skip there. Verify against the main checkout and say how.
    - Touching extraction or export? Run the pipeline; report its counts.

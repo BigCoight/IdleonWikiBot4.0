@@ -23,7 +23,7 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 
 **Build state: working and clean.** Re-measured 2026-08-31 after Task A52: **165 repositories**, **41,919 rows**, **2,375 tests** all passing in **35 seconds**, `ruff` clean and `mypy --strict` clean over **683 source files**. Rows are counted the way `archive/<hash>/data.json` counts them -- the keyed export -- but off a fresh `export --version 1.20c`, because 1.20c's capture predates Task A47's 15 repositories and holds the earlier 150 and 41,354. The test count grows by one per capture because `test_export.py` parametrises over archived labels.
 
-**Running the tests.** Bare `pytest` is everything, across every core, and it is the merge gate. While iterating: `pytest tests/test_<what you touched>.py -n0` for one file, or `pytest -m "not archive and not slow"` for 2,350 of the 2,375 in ~15 seconds. Nothing is deselected by default.
+**Running the tests.** Never the whole suite: a worker runs the test files its change touches and any test that imports them (the maintainer, 2026-10-04). Bare `pytest` is everything, and only the maintainer starts it. While iterating: `pytest tests/test_<what you touched>.py -n0` for one file, or `pytest -m "not archive and not slow"` for 2,350 of the 2,375 in ~15 seconds. Nothing is deselected by default.
 
 **53 captures**, 1.00 to **1.22**, every one with its bundle and its pak. The archive was destroyed on 2026-08-28 and Task A32 recovered more than was lost by asking Steam for old manifests. It is tracked in git (decision 140) -- **372 files** -- with the paks in LFS. Every capture's manifest now records the directory it was extracted into under `extracted_as` rather than a field called `version` that held a hash 46 times out of 51 as it then stood (decision 218), and **53 of 53 resolve to a label through `versions.toml`**.
 
@@ -707,13 +707,14 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
      stash, clean or move them. Say in your report that they were there.
 
 6. VERIFY. All three pass and you paste the output:
-         .venv/Scripts/python.exe -m pytest -q
-         .venv/Scripts/python.exe -m ruff check .
-         .venv/Scripts/python.exe -m mypy
+         .venv/Scripts/python.exe -m pytest -q -n0 <the test files your change touches>
+         .venv/Scripts/python.exe -m ruff check <the files you changed>
+         .venv/Scripts/python.exe -m mypy <the files you changed>
+   - **Never run the whole suite** (`pytest -q` with no files): the
+     maintainer's rule. Run the test files for the modules you changed, and
+     any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.** Finishing
      with `main` red is not finishing.
-   - While iterating: `pytest tests/test_<what you touched>.py -n0`, or
-     `pytest -m "not archive and not slow"`.
    - **A worktree checks out almost no `generated/`**, so archive-dependent
      tests skip there. Verify against the main checkout and say how.
    - Touching extraction or export? Run the pipeline; report its counts.
