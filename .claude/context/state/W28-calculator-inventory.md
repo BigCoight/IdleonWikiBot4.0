@@ -127,3 +127,30 @@ Decision 6: formula-backed ones get a box over the table; listed ones are named.
   chapters remain.
 - Part 4: 7 formula-backed per-level tables (3 to read); 5 listed, named.
 - Part 5: 2 stepped (Gem Shop, Limited Specials), 1 to read (Tasks); 9 named.
+
+## Part 1 sandbox pass, measured 2026-10-04
+
+Pages (bot account): `User:BigCoight/sandbox/W28/Upgrade Vault` 101038,
+`/Arcade` 101039, `/Emperor` 101030, `/Changes` 101040, test gadget
+`User:BigCoight/Calculator.js` 101041 (build 835a2fe9). Categories stripped,
+so the installed gadget does not run there; the test copy was loaded by hand,
+logged out, in the browser pane (`api.php` revision content, `$.globalEval`,
+the content hook fired once).
+
+| Draft | Width | Fields | Measured |
+|---|---|---|---|
+| Upgrade Vault | 1280 | 90 boxes, 0 unclaimed | Bigger Damage at 0: next 8, spent 0, to max 4,298,553,191; at 100: 1,375 / 37,930 / 4,298,515,260; at 250: 124,011 / 4,196,208 / 4,294,356,982 (coins). Card 373 px before and after typing; 3 a row; no overflow |
+| Upgrade Vault | 375 | as above | card 361 px wide, 344 → 362 px tall typed; no overflow, no word broken, no sideways page scroll |
+| Arcade | 375 / 1280 | 73 boxes, 0 unclaimed | Base Damage at 0/50/99: +0/+50/+99, next 5/317/695 (the game's `ArcadeCost`), spent 7,359 and to max 25,098 at 50; Total Accuracy 0/20/29.8; Jelly Bloodcells next 20/2,348/7,796. Table 673 px at 375 (scrolls in its own box), 959 px at 1280 |
+| Emperor | 375 / 1280 | 1 box | showdown 1: 135 T, 1.30x Ninja Stealth; 48: 4.75 E22 (row 48's); 120: 5.88 E35, 20% cheaper Farming Upgrades; emptied: blank. Box 361 × 48 px at 375; caption "The first 96 showdowns" |
+
+Found and fixed in the drafts on the way: the gadget's limit of 200 fields a
+scope skipped the Vault table (445 fields; now 2,000); the cost lines took the
+card foot's own classes (`gt-cost`, `gt-costs` in `Template:GameTable/styles.css`)
+and doubled the card's height (now `gt-calc-*`); a cost of 0 in coins drew
+nothing (now 0).
+
+Checked against the game's own rule: Arcade, all 73 rows at levels 0, 50, 99
+(`ArcadeCost` run from the facts pass); the Emperor at showdowns 1, 48, 96
+(`BossRules`). Upgrade Vault's formula is the subject's transcription of
+`VaultUpgCost`; no facts entry runs that branch yet.

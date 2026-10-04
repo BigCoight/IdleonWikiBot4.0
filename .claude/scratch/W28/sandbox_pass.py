@@ -108,7 +108,8 @@ def changes(source: Source) -> str:
         out.append(diff_table(title, old, new, note))
     out.append(data_section(source))
     out.append("== Gadget ==\n`MediaWiki:Gadget-GameCalculator.js`, installed by the maintainer: build "
-               "c0dcb517 (W25's 7f11c695 with atlevel, sumlevels, cost lines and the pick format). "
+               "835a2fe9 (W25's 7f11c695 with atlevel, sumlevels, cost lines, the pick format, 2,000 fields a "
+               "scope and coins writing 0). "
                f"Test copy: [[{GADGET_PAGE}]].")
     out.append("== Drafts ==\n" + "\n".join(f"* [[{ROOT}/{one}]]" for one in ARTICLES))
     return "\n\n".join(out)
