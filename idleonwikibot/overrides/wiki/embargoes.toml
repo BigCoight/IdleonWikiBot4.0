@@ -23,11 +23,11 @@
 
 [[embargo]]
 page = "IdleOn:Embargoes/Emperor"
-lifted = false
+lifted = true
 assets = ["*Emperor*"]
 why = """The page asks for no non-minor edits about the Emperor until the \
 developer mentions it, and names no date. The pattern holds back every picture \
-named for the Emperor (18 on 1.22: the boss, its cards and its drops)."""
+named for the Emperor (18 on 1.22: the boss, its cards and its drops). Lifted by the maintainer on 2026-10-04 ("No more embargos, upload all embargos images"), abominations included."""
 
 [[embargo]]
 page = "IdleOn:Embargoes/Orion the Great Horned Owl's Feather Enterprise"
@@ -42,18 +42,18 @@ bonuses, the tar pool, fish upgrades), not pictures."""
 
 [[embargo]]
 page = "IdleOn:Embargoes/Wind Walker"
-lifted = false
+lifted = true
 assets = ["CompassUpg*"]
 why = """Expired April 29, 2025, but the page says pictures of the W3-W6 \
 abominations are never to be uploaded, and holds back the compass upgrade \
 pictures past the first few. `CompassUpg*` is the 120 upgrade pictures on 1.22; \
 editors have uploaded some as `Compass <name>.png`, which the bot leaves to \
 them. The abominations' own asset names are not yet identified, so no pattern \
-covers them: a file named for an abomination is to be refused by hand."""
+covers them: a file named for an abomination is to be refused by hand. Lifted by the maintainer on 2026-10-04 ("No more embargos, upload all embargos images"), abominations included."""
 
 [[embargo]]
 name = "Companions"
-lifted = false
+lifted = true
 assets = ["w7b*", "Ancientfish*", "Boomy Mine*", "Dreadnaught Captain*", "Eggroll*", "Glowfish*",
           "Jellofish*", "Kelpfish*", "Magni Pufferfin*", "Mantaray*", "Pirate Deckhand*", "Pirate Underling*",
           "Trench Fish*"]
@@ -64,4 +64,4 @@ monsters themselves are named: their sheets and cards have sprite and card \
 numbers for internal names, and a GIF cut from a sheet has only its exported \
 name, so the pattern is the monster's name. They are the 12 Shimmerfin Deep \
 monsters with a page and no picture of any kind on the wiki; the other 12 have \
-card, icon and all three animations."""
+card, icon and all three animations. Lifted by the maintainer on 2026-10-04 ("No more embargos, upload all embargos images"), abominations included."""
