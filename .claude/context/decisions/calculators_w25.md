@@ -287,3 +287,12 @@ fields, `cauldDiv` gone), then `Template:Bubble` 100492. `Common.js`'s eleven
 calculator blocks now run on nothing; the maintainer removes them. The old
 `Calculator` gadget still serves Arcane Cultist's notes, Coral Reef and
 Farming's Exotic Market until step 3.
+
+**28. The gadget loads where a fill is printed (the maintainer, 2026-10-04).**
+`Module:PerLevel` 100531 (on W24's 100423; W24 agreed): `p.text` adds
+`[[Category:Pages using gadget GameCalculator]]` after each fill. 19 articles
+print one (648 fills) of the 2,405 that load the module; all purged, 0 errors,
+all in the category. Also published that day: build 5cfa1f11 reinstalled by the
+maintainer (100515); the stamps' upgrades-left line given its space and capital
+(`Template:ItemStampBonus` 100523, `Template:Stampdata` 100524; a named argument
+is trimmed, so a leading space is written `&nbsp;`).
