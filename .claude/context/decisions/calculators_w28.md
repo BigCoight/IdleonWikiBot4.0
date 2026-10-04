@@ -68,3 +68,26 @@ skips them. Arcade is the curve draft. Real rows, measured: Arcade Base Damage
 25,098 (`ArcadeCost`, before the Gold Ball Stamp); Total Accuracy (`decay`, 60,
 100) at 50 gives +20%. Rejected: filing the fills to W24 and waiting, and cost
 lines with the bonus left as text.
+
+**9. W28 adds rules facts for the cost branches it publishes** (the
+maintainer, 2026-10-04): one `rules_fact` per branch in
+`core/extract/table_rules.py`, as `ARCADE_COST`, and each subject's cost formula
+is tested against the game's rule at three levels. Rejected: transcriptions
+checked by hand, and the facts as a task of their own.
+
+**10. Arcade's cost lines sit under its Effect.** At 375 px the five-column
+table is 673 px wide and the Cost column is off-screen; the lines move into
+the Effect cell under the bonus, and the Cost column keeps Cost to Max. The
+table stays a table for the rotation filter. Rejected: five columns scrolling
+sideways, and upgrade cards (they lose the filter).
+
+**11. The eight subjects in W24's change wait for W24's merge** (Wind Walker,
+Sushi Station, Jelly, Legend Talents, Minehead, Coral Reef, Caverns, Cooking):
+the other kinds publish first, and these are built on W24's code and the live
+modules once it is on `main`. Rejected: drafting on live now with the order
+agreed per publish.
+
+**12. The first publish is the three drafts**: gadget build installed by the
+maintainer, then `Module:GameTable`, the Upgrade Vault, Arcade and Bosses data
+pages and modules, then purge and measure; each write with its own go. The
+other upgrade tables are the next kind.
