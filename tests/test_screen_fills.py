@@ -164,6 +164,12 @@ def test_build_122_reads_each_minehead_dollar(extracted: Callable[[str], Version
     assert fills[26].curve == LevelCurve(kind="cheaper", per=1)
     # 1 in ceil(100 / (1 + level / 100)) lies on no curve the notation writes.
     assert not fills[23].readable
+    # Numbahs shows the next level's number: what each level gives, 1 to 19.
+    assert fills[1].words is not None and fills[1].words[:3] == ["1", "2", "3"] and fills[1].words[-1] == "19"
+    # The grid sentence is the game's up to the player's own figures; its sizes are Research[9].
+    assert fills[2].sentence == "Expands your grid to $ tiles"
+    assert fills[2].words is not None and fills[2].words[1] == "4x3" and fills[2].words[-1] == "12x6"
+    assert fills[28].sentence == "+{% Mine Currency per POW 10 of your best ever hit" and fills[28].words is None
 
 
 def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
@@ -295,3 +301,14 @@ def test_build_122_caverns_data_carries_the_wishes_waves_and_foes(extracted: Cal
     assert "costFill" not in wishes["Another Try"] and wishes["Another Try"]["base"] == 6
     assert [one["wave"] for one in monument_rows(source)[1]["rewards"]] == [1, 1, 1, 8, 17, 27, 33, 49, 52, 77]
     assert bravery_lines(source)["foes"][-1]["foe"] == ";] BORED GAMER 1"
+
+
+def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> None:
+    from idleonwikibot.repos.screen_fill import list_entry, pieces
+
+    entry = ('y.replace(""+h.string(a.engine.getGameAttribute("CustomLists").h.Research[9]'
+             '[c.asNumber(a.engine.getGameAttribute("Research")[8][2])+1|0]),",","x")')
+    assert pieces('"Expands_your_grid_to_"+' + entry + '+"_tiles"') == ['"Expands_your_grid_to_"', entry, '"_tiles"']
+    assert pieces('"a+b"+f(1+2)') == ['"a+b"', "f(1+2)"]
+    assert list_entry(entry) == {"section": "Research", "index": 9, "row": 2, "next": True, "replace": (",", "x")}
+    assert list_entry('"x"') is None

@@ -19,8 +19,11 @@ local T = require('Module:GameTable')
 local p = {}
 
 function p.nodes(frame)
+    local notes = T.notes('Data:Laboratory Notes')
     local rows = {}
     for _, one in ipairs(data.nodes) do
+        -- A note's `after` is a line under the game's text.
+        local after = (notes.get('nodes', one.name) or {}).after
         rows[#rows + 1] = {
             key = one.name,
             -- Other pages link to a node by this anchor (Laboratory#Animal_Farm).
@@ -28,11 +31,11 @@ function p.nodes(frame)
             cells = {
                 image = '[[File:' .. one.name .. ' Lab Bonus.png|link=]]',
                 name = '<b>' .. one.name .. '</b>',
-                effect = T.text(T.withoutTotals(one.text)),
+                effect = T.text(T.withoutTotals(one.text)) .. ((after and after ~= '') and ('<br>' .. after) or ''),
             },
         }
     end
-    return T.draw(frame, { name = 'nodes', notes = T.notes('Data:Laboratory Notes'), class = 'wikitable mw-collapsible',
+    return T.draw(frame, { name = 'nodes', notes = notes, class = 'wikitable mw-collapsible',
         columns = { { id = 'image', head = 'Image ' }, { id = 'name', head = 'Name' }, { id = 'effect', head = ' Effect' } },
         rows = rows })
 end

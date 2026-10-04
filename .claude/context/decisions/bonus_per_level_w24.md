@@ -311,3 +311,19 @@ script errors), so decision 668's call to it is replaced: a `chart` function
 draws each bubble of a cauldron from the data (picture, name, the game's
 description with its per-level fill, and its value every 25 levels from the
 game's curve). Maintainer's ruling of 2026-10-04.
+
+**688. Decision 670's notes, row by row** (maintainer: "Take all
+recommendations", 2026-10-04; review page `sandbox/W24/Notes 670`):
+- Removed where the note is an older wording of the game's text, corrects only
+  its spelling or capitals, or only adds a link Data:Autolink can make: Event
+  Shop Tiny Cog Twins; Grimoire Femur, Ribcage and Cranium Hoarding; Laboratory
+  Unadulterated Banking Fury and Sigils of Olden Alchemy; Multi Meritocracy's
+  Stamps and Statues; Poppy's tasty Fishbait and fishy discount; Sneaking's
+  Revenge of the Pickle description.
+- Trimmed to what the note adds, drawn after the game's text: Coral Kid
+  upgrade 1 (King Doot), No Bubble Left Behind, Fractal Megafeather and
+  Eclectic Megafish (their footnotes).
+- Kept until the table draws the game's value: Minehead's Numbahs, Grid
+  Expansion and Miney Damagey Synergy (their marks are filled from the game,
+  then the notes go); three Laboratory jewels and Salt Lick's Redox Salts wait
+  for a code read.

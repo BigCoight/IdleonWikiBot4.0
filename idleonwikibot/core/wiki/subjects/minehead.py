@@ -86,10 +86,14 @@ def _dollar(fill: MineheadUpgradeFill | None) -> dict[str, Any]:
     ``dollarCurve`` (and ``dollarUnit`` after it) where the screen computes it
     from the upgrade's level; ``dollarWords`` where it picks a word from a list
     by the level (from level 0); ``dollarUnread`` where it reads the player or
-    follows a curve the notation does not write.
+    follows a curve the notation does not write. A fill that writes the whole
+    description gives the row's ``text`` (`MineheadUpgradeFill.sentence`).
     """
     if fill is None:
         return {}
+    if fill.sentence is not None:
+        words = {"dollarWords": fill.words, "dollarUnit": fill.unit} if fill.words is not None else {}
+        return {"text": said(fill.sentence), **words}
     if fill.words is not None:
         return {"dollarWords": fill.words, "dollarUnit": fill.unit}
     drawn = fitted_curve(fill.curve)

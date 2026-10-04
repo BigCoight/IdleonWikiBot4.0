@@ -16,6 +16,10 @@ class MineheadUpgradeFill(Model):
     ``unit`` after each. Neither where the number reads the player (their best
     hit) or follows a curve the notation does not write; ``readable`` is then
     False.
+
+    ``sentence`` is the game's text where the screen writes the whole
+    description itself: the text up to the first part that reads the player,
+    ``$`` where ``words`` go and ``{`` where the upgrade's bonus goes.
     """
 
     #: The upgrade's own row in ``MineheadUPG``.
@@ -23,13 +27,14 @@ class MineheadUpgradeFill(Model):
     curve: LevelCurve | None = None
     words: list[str] | None = None
     unit: str = ""
+    sentence: str | None = None
 
     class Meta:
         match_on = "row"
 
     @property
     def readable(self) -> bool:
-        return self.curve is not None or self.words is not None
+        return self.curve is not None or self.words is not None or self.sentence is not None
 
     def render(self) -> str:
         shown = self.curve.render() if self.curve else (" ".join(self.words) if self.words else "unread")

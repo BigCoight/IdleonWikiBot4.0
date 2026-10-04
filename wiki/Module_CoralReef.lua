@@ -86,9 +86,11 @@ function p.kid(frame)
         if one.cost then
             cost = "'''Base: '''" .. T.amount(one.cost) .. "<br>'''Increment: ''' " .. figure(one.costGrowth) .. 'x'
         end
+        -- A note's `after` is a line under the game's text.
+        local after = (reader().get('kid', tostring(one.index + 1)) or {}).after
         rows[#rows + 1] = { key = tostring(one.index + 1), cells = {
             number = tostring(one.index + 1),
-            effect = T.text(withoutSaved(one.text), marks(one.curve)),
+            effect = T.text(withoutSaved(one.text), marks(one.curve)) .. ((after and after ~= '') and ('<br>' .. after) or ''),
             unlock = unlock, cost = cost,
         } }
     end

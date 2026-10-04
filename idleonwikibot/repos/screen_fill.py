@@ -13,6 +13,8 @@ curve: :func:`level_list` reads it.
 
 **A fill that writes words is not unwrapped**: ``"You have: " + ...`` and a
 choice between two texts stay as they are, and running them gives no number.
+Such a fill is cut into its pieces by :func:`pieces`, and a piece that names an
+entry of a list by an upgrade's level is read by :func:`list_entry`.
 """
 
 from __future__ import annotations
@@ -59,3 +61,49 @@ def level_list(expression: str) -> tuple[list[str], str, int] | None:
     if found is None:
         return None
     return found.group("words").split(" "), found.group("unit") or "", int(found.group("row"))
+
+
+#: An entry of a game list picked by an upgrade's level, its commas perhaps
+#: replaced: ``replace("" + h.string(CustomLists.h.Research[9][Research[8][2] + 1 | 0]), ",", "x")``.
+ENTRY = re.compile(
+    r'^(?:\w+\.replace\()?""\+h\.string\(a\.engine\.getGameAttribute\("CustomLists"\)\.h\.(?P<section>\w+)\[(?P<index>\d+)\]'
+    r'\[c\.asNumber\(a\.engine\.getGameAttribute\("Research"\)\[8\]\[(?P<row>\d+)\]\)(?P<next>\+1)?\|0\]\)'
+    r'(?:,"(?P<old>[^"]*)","(?P<new>[^"]*)"\))?$'
+)
+
+
+def pieces(expression: str) -> list[str]:
+    """``expression`` split at the ``+`` outside brackets and strings: the pieces a text is joined from."""
+    out, depth, start, quoted = [], 0, 0, False
+    for at, char in enumerate(expression):
+        if char == '"':
+            quoted = not quoted
+        elif not quoted:
+            if char in "([":
+                depth += 1
+            elif char in ")]":
+                depth -= 1
+            elif char == "+" and depth == 0:
+                out.append(expression[start:at])
+                start = at + 1
+    out.append(expression[start:])
+    return out
+
+
+def list_entry(piece: str) -> dict[str, Any] | None:
+    """The list a piece picks from by an upgrade's level; None if it picks from none.
+
+    ``section`` and ``index`` name the list, ``row`` the upgrade whose level
+    picks, ``next`` whether the entry is the next level's, and ``replace`` the
+    characters the screen swaps in it (``(",", "x")``).
+    """
+    found = ENTRY.match(piece)
+    if found is None:
+        return None
+    return {
+        "section": found.group("section"),
+        "index": int(found.group("index")),
+        "row": int(found.group("row")),
+        "next": found.group("next") is not None,
+        "replace": (found.group("old"), found.group("new")) if found.group("old") is not None else None,
+    }
