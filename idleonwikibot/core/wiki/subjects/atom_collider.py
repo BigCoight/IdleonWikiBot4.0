@@ -1,9 +1,10 @@
 """``Module:AtomCollider/data.json``: the Atom Collider's atoms.
 
 `AtomColliderRepo` holds each atom: its name, text, bonus per level and cost
-terms. **A level costs ``(base + growth * level) * exponent ** level``** before
-the player's reductions (``AtomCollider("AtomCost")``), so ``totalCost`` sums
-that from level 0 to the cap.
+terms. **A level costs ``(base + growth * level) * exponent ** level``**, floored
+below a million, before the player's reductions (``AtomCollider("AtomCost")``):
+``costFormula`` writes it on ``L`` in the calculator gadget's language, and
+``totalCost`` sums it from level 0 to the cap.
 
 `AtomRulesRepo` holds the cap and the order the atoms open in
 (``AtomCollider("AtomMaxLv")`` and ``("AtomsAvailableAtAll")``). The cap is a
@@ -18,6 +19,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import floored_below, number, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
@@ -57,6 +59,15 @@ def _opens(source: Source, one: AtomRuleSource) -> dict[str, Any]:
     return opened
 
 
+#: ``AtomCost`` floors a price below this and leaves a larger one whole.
+FLOOR_BELOW = 1e6
+
+
+def cost_formula(base: float, growth: float, exponent: float) -> str:
+    """The cost of an atom's next level at level ``L``, before reductions: ``AtomCost``."""
+    return floored_below(f"({number(base)} + {number(growth)} * L) * pow({number(exponent)}, L)", FLOOR_BELOW)
+
+
 def atom_collider_data(source: Source, version: str) -> DataPage:
     """The atoms, in the collider's order, and the rules that open and cap them."""
     rules = source.repo(AtomRulesRepo).get(ONLY)
@@ -68,7 +79,8 @@ def atom_collider_data(source: Source, version: str) -> DataPage:
         atoms.append({
             "name": _said(one.name), "text": _said(one.desc), "perLevel": one.bonus_per_lv,
             "baseCost": base, "costGrowth": growth, "costExponent": exponent,
-            "totalCost": sum((base + growth * level) * exponent**level for level in range(cap)),
+            "costFormula": cost_formula(base, growth, exponent),
+            "totalCost": total(cost_formula(base, growth, exponent), 0, cap),
         })
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},

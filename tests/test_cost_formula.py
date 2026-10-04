@@ -18,6 +18,7 @@ from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     arcade,
+    atom_collider,
     boss,
     bubba,
     grimoire,
@@ -39,6 +40,7 @@ from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgr
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
@@ -300,4 +302,36 @@ def test_every_bubba_cost_formula_is_the_games_rule(v122: Version) -> None:
                 'Minehead("BonusQTY",5,0)': 0, 'Bubbastuff("CharismaBonus",1,0)': 0,
                 **{f'Bubbastuff("TotUpgBonus",{at},0)': 0 for at in (4, 18, 26)},
                 "Bubba": {1: {position: level}}, "CustomLists": lists})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
+
+
+#: `AtomCost`'s reductions at nothing.
+NO_ATOM_REDUCTIONS: dict[str, object] = {
+    'GamingStatType("PaletteBonus",35,0)': 0,
+    'StampBonusOfTypeX("AtomCost")': 0,
+    'AtomCollider("AtomBonuses",9,0)': 0,
+    'GamingStatType("SuperBitType",21,0)': 0,
+    'Summoning("GrimoireUpgBonus",51,0)': 0,
+    'Windwalker("CompassBonus",50,0)': 0,
+    'Bubbastuff("BubbaRoG_Bonuses",7,0)': 0,
+    "TowerInfo": {8: 0},
+    "Tasks": {2: {4: {6: 0}}},
+}
+
+
+def test_every_atom_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # The price is floored below a million and left whole above it: levels on
+    # both sides of that line are checked.
+    repo = AtomColliderRepo.load(v122)
+    rules = game_rules(repo, "atom_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate atom_cost_rule: extract --facts-only --version 1.22")
+    for position, one in enumerate(repo.as_list):
+        base, growth, exponent = float(one.base_cost), float(one.growth_factor), float(one.base_exponent)
+        formula = atom_collider.cost_formula(base, growth, exponent)
+        for level in (0, 10, 25, 60):
+            game = rules["AtomCost"].run(position, 0, bindings={
+                **NO_ATOM_REDUCTIONS, "DNSM": {"h": {"AlchBubbles": {"h": {"Y5": 0}}}},
+                "Atoms": {position: level},
+                "CustomLists": {"h": {"AtomInfo": {position: {1: growth, 2: exponent, 3: base}}}}})
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)

@@ -16,7 +16,10 @@ The language is the gadget's, and only this much of it:
 - ``pow``, ``floor``, ``ceil``, ``max``, ``min`` and ``jsround``, which is the
   game's ``Math.round``: halves go up. The gadget's ``round`` takes halves away
   from zero, which differs below zero, so a formula from the game's code uses
-  ``jsround``.
+  ``jsround``;
+- ``ifless(a, b, then, else)``: ``then`` where ``a`` is below ``b`` and not
+  equal to it within the last bit, else ``else`` (the game floors a price below
+  a million and leaves a larger one whole).
 
 Anything else is refused when the formula is read, not when it is evaluated:
 a formula that fails here would fail on every page that prices from it.
@@ -36,6 +39,7 @@ _FUNCTIONS: dict[str, Callable[..., float]] = {
     "max": max,
     "min": min,
     "jsround": lambda x: math.floor(x + 0.5),
+    "ifless": lambda a, b, then=1.0, other=0.0: then if a < b and not math.isclose(a, b, rel_tol=2.3e-16) else other,
 }
 
 #: Sums longer than this are refused, as the gadget refuses them (NaN).
@@ -119,6 +123,11 @@ def _value(node: ast.expr, level: float) -> float:
 def geometric(first: float, growth: float) -> str:
     """``first * growth^L``: a price that grows by ``growth`` a level."""
     return check(f"{number(first)} * pow({number(growth)}, L)")
+
+
+def floored_below(rule: str, limit: float) -> str:
+    """``rule`` floored where it is below ``limit`` and whole above it, as the game prices."""
+    return check(f"ifless({rule}, {number(limit)}, floor({rule}), {rule})")
 
 
 def level_plus(base: float, growth: float, times: float = 1) -> str:

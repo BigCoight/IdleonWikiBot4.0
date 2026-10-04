@@ -172,6 +172,10 @@ BUBBA_COST = rules_fact(
     "bubba_cost_rule", "Bubbastuff", ("UpgCost",),
     "a Bubba upgrade's cost by its level and position",
 )
+ATOM_COST = rules_fact(
+    "atom_cost_rule", "AtomCollider", ("AtomCost",),
+    "an atom's cost by its level",
+)
 ARCANE_COST = rules_fact(
     "arcane_cost_rule", "ArcaneType", ("ArcaneUpgCost",),
     "a Tesseract upgrade's cost by its level and position",
@@ -430,6 +434,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     ARCADE_COST,
     SUMMONING_COSTS,
     BUBBA_COST,
+    ATOM_COST,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

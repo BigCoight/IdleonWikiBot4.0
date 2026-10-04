@@ -104,4 +104,5 @@ articles render with 0 errors: Upgrade Vault 90 boxes and 270 cost lines,
 Arcade 73 boxes, 73 fills and 219 cost lines, the Emperor's box and "The first
 96 showdowns". Live, logged out: the figures equal the sandbox's and the
 game's at three levels each. Arcade's Tab 1 Talent Pt fills from the
-`intervalAdd` kind (W24's `Module:PerLevel` 101060).
+`intervalAdd` kind (W24's `Module:PerLevel` 101060). All 2,762 articles using
+`Module:GameTable` render without a module error after the publish.
