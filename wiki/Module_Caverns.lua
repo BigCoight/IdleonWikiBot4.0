@@ -303,13 +303,6 @@ local function titled(text)
     end))
 end
 
--- Glyphs of the game's icon font inside its text, and what each stands for:
--- '&', a multiplication sign, and three icons with no word.
-local GLYPHS = {
-    ['\232\174\191'] = '&', ['\232\128\140'] = 'x',
-    ['\230\162\166'] = '', ['\229\176\172'] = '', ['\233\137\162'] = '',
-}
-
 -- A line of a description that reads the player's save back to them ("Total
 -- Bonus: +$%", "This will happen in #"): it holds no fact about the game.
 local function readout(line)
@@ -328,7 +321,6 @@ end
 -- bonus: $x") is left out wherever it sits.
 local function said(text, value, drop, fill)
     local raw = tostring(text or '')
-    for glyph, meant in pairs(GLYPHS) do raw = raw:gsub(glyph, meant) end
     local kept = {}
     for line in mw.text.gsplit(raw, '@', true) do
         if line:match('%S') and (#kept == 0 or not readout(line)) then
@@ -342,6 +334,8 @@ local function said(text, value, drop, fill)
     -- per-class tally "Beginner:!, Warrior:#, Archer:$, Mage:%".
     out = out:gsub('%s*You have [^.!<]-[%$#%^~][^.!<]-[.!]', '')
     out = out:gsub('%s*I see you currently have [^!<]-!', '')
+    -- The schematic's BESTS: label (a glyph, 尬) heads the tally and goes with it.
+    out = out:gsub('\229\176\172(%s*Beginner:)', '%1')
     out = out:gsub('%s*Beginner:[^<]-Mage:%%', '')
     out = out:gsub('{~}', 'MinDmg-MaxDmg')
     out = out:gsub('|', ' ')
@@ -473,7 +467,7 @@ function p.schematics(frame)
             "'''" .. one.name .. "'''",
             figure(one.cost) .. ((paid and (paid.plain or paid.file == nil)) and ' ' or '')
                 .. resource(one.currency),
-            said(one.description),
+            T.glyphs(said(one.description), 'Caverns Schematics'),
         }
         local level = one.level and tostring(one.level) or 'Never'
         row.header = '!' .. (level ~= last and level or '')
@@ -506,7 +500,7 @@ function p.fountain(frame)
         rows[#rows + 1] = {
             picture('HoleFountainUpg' .. number .. '_' .. one.index),
             one.name, resource(one.currency), figure(one.baseCost), figure(one.costScaling),
-            perLevel(one.description, one.perLevel, nil, one.dollarCurve),
+            T.glyphs(perLevel(one.description, one.perLevel, nil, one.dollarCurve), 'Caverns Fountain'),
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption,
@@ -538,7 +532,8 @@ function p.measurements(frame)
         local image = one.position == 0 and picture('Opal', 32)
             or (one.position < MEASURE_PICTURES and picture('Measure ' .. one.position .. ' Icon') or '')
         rows[#rows + 1] = {
-            tostring(one.position + 1), image, titled(said(one.bonus, nil, true)),
+            tostring(one.position + 1), image,
+            T.glyphs(titled(said(one.bonus, nil, true)), 'Caverns Measurements'),
             STATS[one.statIndex] or titled(one.stat), resource(one.currency),
         }
     end
@@ -735,7 +730,8 @@ end
 function p.gambitBonuses(frame)
     local rows = {}
     for _, one in ipairs(data.gambit) do
-        local text = one.grows and said(one.text, nil, true) or said(one.text, one.value)
+        local text = T.glyphs(one.grows and said(one.text, nil, true) or said(one.text, one.value),
+            'Caverns Gambit')
         rows[#rows + 1] = { figure(one.points), text, said(one.note) }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Points', 'Bonus', 'Note' }, rows)
