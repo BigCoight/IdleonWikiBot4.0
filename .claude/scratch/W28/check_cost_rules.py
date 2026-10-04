@@ -22,7 +22,7 @@ from idleonwikibot.repos.version import Version
 BUNDLE = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/archive/bundles/49a106e5ea60.js.gz")
 SECTIONS = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/generated/sections")
 #: The rules facts this branch adds, which no extracted facts section holds yet.
-FACTS = (table_rules.SUMMONING_COSTS, table_rules.BUBBA_COST, table_rules.ATOM_COST, table_rules.ARCANE_COST)
+FACTS = (table_rules.SUMMONING_COSTS, table_rules.BUBBA_COST, table_rules.ATOM_COST, table_rules.ARMORY_COST, table_rules.ARCANE_COST)
 
 
 def cases(test: str) -> list[tuple[object, ...]]:
@@ -55,7 +55,8 @@ def main() -> None:
     print("passed vault")
     for name in ("test_every_summoning_orion_and_poppy_cost_formula_is_the_games_rule",
                  "test_every_bubba_cost_formula_is_the_games_rule",
-                 "test_every_atom_cost_formula_is_the_games_rule"):
+                 "test_every_atom_cost_formula_is_the_games_rule",
+                 "test_every_armory_cost_formula_is_the_games_rule"):
         getattr(module, name)(version)
         print("passed", name)
     for case in MASTERCLASS:

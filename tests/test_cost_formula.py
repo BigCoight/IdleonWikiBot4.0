@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.subjects import (
     grimoire,
     orion,
     poppy,
+    royal_armory,
     tesseract,
     upgrade_vault,
 )
@@ -36,6 +37,7 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import GameRule, game_rules
+from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
@@ -335,3 +337,33 @@ def test_every_atom_cost_formula_is_the_games_rule(v122: Version) -> None:
                 "Atoms": {position: level},
                 "CustomLists": {"h": {"AtomInfo": {position: {1: growth, 2: exponent, 3: base}}}}})
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
+
+
+def test_every_armory_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # Two upgrades are priced flat for their first levels (rows 46 and 58), then
+    # by the shelf's factor; levels on both sides of the flat run are checked.
+    repo = ArmoryUpgradeRepo.load(v122)
+    rules = game_rules(repo, "armory_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate armory_cost_rule: extract --facts-only --version 1.22")
+    upgrades = repo.as_list
+    order: dict[int, int] = {int(one.shelf): row for row, one in enumerate(upgrades) if one.shelf is not None}
+    research = [order[shelf] for shelf in range(len(order))]
+    checked = 0
+    for row, one in enumerate(upgrades):
+        formula = royal_armory._armory_cost_formula(one, row)
+        if formula is None:
+            continue
+        shelf = int(one.shelf)
+        for level in levels_within(one.max_level) + [1, 2]:
+            game = rules["ArmoryUpgCost"].run(shelf, 0, bindings={
+                'Summoning("AllMasterclassCostRedux",0,0)': 1,
+                'JellyOperation("RoG_BonusQTY",11,0)': 0, 'JellyOperation("RoG_BonusQTY",26,0)': 0,
+                # Only the Jelly discounts on the first shelves read it, and they are at nothing.
+                'CustomLists.h.Research[43].indexOf(""+t)': -1,
+                "RoyalG": {2: {46: 99, 58: 99, row: level}},
+                "CustomLists": {"h": {"Research": {43: research},
+                                      "ArmoryUpg": {row: {1: float(one.base_cost), 2: float(one.cost_scaling)}}}}})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
+            checked += 1
+    assert checked >= 69 * 3

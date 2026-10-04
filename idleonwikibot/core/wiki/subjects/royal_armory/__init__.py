@@ -6,6 +6,7 @@ import json
 from fractions import Fraction
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.royal_armory.fills import Shelves, filled
 from idleonwikibot.core.wiki.subjects.shared import (
@@ -68,6 +69,21 @@ def _armory_costs(
     return price(first), price(total)
 
 
+def _armory_cost_formula(one: ArmoryUpgrade, row: int) -> str | None:
+    """The cost of the next level at level ``L``, before discounts, as a formula in the
+    calculator gadget's language: :func:`_armory_costs`' rule level by level, the
+    flat price for the levels it covers. None for an upgrade on no shelf."""
+    if one.shelf is None:
+        return None
+    shelf = int(one.shelf)
+    step = 25 * float(_ARMORY_SHELF_STEP) ** shelf * (3 + 5 * shelf) * float(one.base_cost)
+    rule = f"{number(step)} * pow({number(float(one.cost_scaling))}, L)"
+    flat_levels, flat_price = _ARMORY_FLAT.get(row, (0, 0))
+    if flat_levels:
+        rule = f"ifless(L, {number(flat_levels)}, {number(flat_price)}, {rule})"
+    return check(rule)
+
+
 def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     """Every upgrade the Armory holds: the 69 on shelves in shelf order, then the rest.
 
@@ -78,7 +94,8 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
 
     ``baseCost`` and ``costScaling`` are the table's own columns. ``firstCost``
     and ``costToMax`` are the game's prices from them, before discounts read
-    from a save (see :func:`_armory_costs`).
+    from a save (see :func:`_armory_costs`), and ``costFormula`` the price of the
+    next level at level ``L`` in the calculator gadget's language.
 
     ``maxLevel`` is the game's own number, 999999 included; such a row has no
     ``costToMax``.
@@ -114,6 +131,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
                 "maxLevel": most,
                 "firstCost": first,
                 "costToMax": total,
+                "costFormula": _armory_cost_formula(one, at),
                 **_filled(fills, shelves, at),
             }
         )
