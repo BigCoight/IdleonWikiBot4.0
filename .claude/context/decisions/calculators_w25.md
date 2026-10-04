@@ -312,3 +312,13 @@ text field, any page) carries the calculator mark: a small calculator drawn by
 the gadget inside the box at its left, in the box's text colour, at 60% opacity.
 Chosen over the + − × = grid, a dial and a double chevron (shown on live Sushi
 Station cards), and over an uploaded SVG file, which could not follow the skin.
+
+**31. Every gadget box follows the theme; Sushi loses its base column (the
+maintainer, 2026-10-04).** The gadget writes one stylesheet: a typed box or a
+list takes the chip's surface (`--base-1`), border (`--contrast-3`), radius
+12px and the text's font and colour, drawn border-box; a sized box
+(`data-calculator-size`) also holds its 18px of padding and border; a tick box,
+a choice or a slider takes `--accent-1`. A page's own style on a field still
+wins. `Module:SushiStation`'s sushi table drops `Base Value / Level` (the
+knowledge fill's box carries it). Build 11d25727 (the mark) installed as
+revision 100916; build fa25ee53 (the theme) is the next to install.
