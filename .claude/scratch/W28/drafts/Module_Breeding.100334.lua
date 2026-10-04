@@ -21,6 +21,7 @@
 
 local data = mw.loadJsonData('Module:Breeding/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -186,7 +187,18 @@ function p.upgrades(frame)
             end
             costs = priced
         end
-        local effect = one.effect ~= '' and ("'''(" .. one.effect .. ") Max: " .. T.amount(one.atMax) .. "'''") or ''
+        -- The game's } filled from the bot's curve, so the row's level box computes
+        -- it; a bonus with no curve keeps its notation and gains a line at the
+        -- typed level, from its formula.
+        local bonus = one.effect
+        if one.curve and one.effectText then
+            bonus = (one.effectText:gsub('}', function() return PerLevel.text(one.curve) end))
+        end
+        local effect = bonus ~= '' and ("'''(" .. bonus .. ") Max: " .. T.amount(one.atMax) .. "'''") or ''
+        if one.bonusFormula then
+            effect = effect .. T.costs({ formula = one.bonusFormula, lines = { { 'Bonus', 'next' } },
+                unit = (one.effectText or ''):match('}(.*)$') })
+        end
         if one.achievement then
             effect = effect .. "<br/>''" .. T.amount(one.achievement.times) .. 'x with the ' ..
                 one.achievement.name .. ' achievement: Max ' .. T.amount(one.achievement.atMax) .. "''"

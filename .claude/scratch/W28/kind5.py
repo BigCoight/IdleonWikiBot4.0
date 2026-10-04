@@ -100,3 +100,33 @@ MODULES += [
 DATA["Module:Classes/data.json"] = ("classes", "classes_data", (), {"arcaneCrystalFormula"}, set())
 DATA["Module:Killroy/data.json"] = ("killroy", "killroy_data", (), {"primeFormula", "primeDamageFormula"}, set())
 DATA["Module:PostOffice/data.json"] = ("post_office", "post_office_data", (), {"streakFormula"}, set())
+
+# --- Breeding's bonus per level, computed at the row's level ---------------------
+
+BR_REQUIRE_OLD = """local T = require('Module:GameTable')
+"""
+BR_REQUIRE_NEW = """local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
+"""
+BR_EFFECT_OLD = """        local effect = one.effect ~= '' and ("'''(" .. one.effect .. ") Max: " .. T.amount(one.atMax) .. "'''") or ''
+"""
+BR_EFFECT_NEW = """        -- The game's } filled from the bot's curve, so the row's level box computes
+        -- it; a bonus with no curve keeps its notation and gains a line at the
+        -- typed level, from its formula.
+        local bonus = one.effect
+        if one.curve and one.effectText then
+            bonus = (one.effectText:gsub('}', function() return PerLevel.text(one.curve) end))
+        end
+        local effect = bonus ~= '' and ("'''(" .. bonus .. ") Max: " .. T.amount(one.atMax) .. "'''") or ''
+        if one.bonusFormula then
+            effect = effect .. T.costs({ formula = one.bonusFormula, lines = { { 'Bonus', 'next' } },
+                unit = (one.effectText or ''):match('}(.*)$') })
+        end
+"""
+DRAFTS_BY_TITLE["Module:Breeding"] = [(BR_REQUIRE_OLD, BR_REQUIRE_NEW), (BR_OLD, BR_NEW), (BR_ROW_OLD, BR_ROW_NEW),
+                                      (BR_EFFECT_OLD, BR_EFFECT_NEW)]
+MODULES[1] = ("Module:Breeding", "Each upgrade's cost lines in Dead DNA and its meal, in its cost cell; its box capped; "
+              "its bonus computed at the typed level.")
+DATA["Module:Breeding/data.json"] = ("breeding", "breeding_data", "upgrades",
+                                     {"dnaCostFormula", "mealCostFormula", "effectText", "curve", "bonusFormula"},
+                                     set())

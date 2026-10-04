@@ -59,6 +59,9 @@ from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRep
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.post_office_streak_repo import PostOfficeStreakRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
+from idleonwikibot.repos.world4.breeding_upgrade_effect_repo import (
+    BreedingUpgradeEffectRepo,
+)
 from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
@@ -574,3 +577,22 @@ def test_every_palette_level_up_formula_is_the_games_rule(v122: Version) -> None
                 'GamingStatType("PaletteLuck",0,0)': 1,
                 "CustomLists": {"h": {"GamingPalette": {at: columns}}}, "Spelunk": {9: {at: level}}})
             assert 1 / cost_formula.at(formula, level) == game, (one.name, level)
+
+
+def _curve_at(curve: dict[str, Any], level: int) -> float:
+    """Module:PerLevel's ``add`` curve at a level, as the gadget computes it."""
+    assert curve["kind"] == "add"
+    return float(curve.get("base", 0)) + float(curve["per"]) * level
+
+
+def test_every_breeding_bonus_curve_and_formula_is_the_games_rule(v122: Version) -> None:
+    # PetUpgBONUS, read shape by shape into BreedingUpgradeEffect; bonus_at is that rule.
+    effects = BreedingUpgradeEffectRepo.load(v122).as_list
+    assert len(effects) == 13
+    for effect in effects:
+        curve, formula = breeding_tables.bonus_curve(effect), breeding_tables.bonus_formula(effect)
+        assert (curve is None) != (formula is None), effect.index
+        for level in (0, 7, 25):
+            want = breeding_tables.bonus_at(effect, level)
+            got = _curve_at(curve, level) if curve is not None else cost_formula.at(formula or "", level)
+            assert got == pytest.approx(want, rel=1e-12), (effect.index, level)
