@@ -261,7 +261,8 @@ def publish(kind: Any, wiki: Wiki, write: bool) -> None:
     data = data_pages(kind, wiki)
     mods = modules(kind, wiki)
     created = new_pages(kind, wiki)
-    edited = articles(kind, wiki)
+    # --without-articles: the pages an article would call, ahead of the article's own go.
+    edited = [] if "--without-articles" in sys.argv else articles(kind, wiki)
     for title, base, _text, line in data + mods:
         print(f"{title} {base}: {line}")
     for title, text, what in created:

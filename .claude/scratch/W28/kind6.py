@@ -186,5 +186,24 @@ GT_CARDS_NEW = """        -- The key's copy of a level group (p.levelGroup) gets
             '<div class="gt-cards-line-number">[[#' .. spec.id .. '|' .. (card.label or tostring(number)) .. ']]</div>' ..
             '<div>\\n' .. keyBody .. '\\n</div></div>'"""
 DRAFTS_BY_TITLE["Module:GameTable"].append((GT_CARDS_OLD, GT_CARDS_NEW))
+
+# A box can be widened for a narrow card: `digits`, the most digits it shows
+# without scrolling (the Palette's colours have no max level to size it by).
+GT_DIGITS_OLD = """    local digits = math.max(2, max and #max or 3)
+"""
+GT_DIGITS_NEW = """    local digits = row.digits or math.max(2, max and #max or 3)
+"""
+GT_GROUP_DOC_OLD = """---   maxLevel, minLevel  its limits
+---   body      the text the box drives
+function p.levelGroup(spec)"""
+GT_GROUP_DOC_NEW = """---   maxLevel, minLevel  its limits
+---   digits    how many digits the box shows (default: the max level's, else 3)
+---   body      the text the box drives
+function p.levelGroup(spec)"""
+DRAFTS_BY_TITLE["Module:GameTable"] += [(GT_DIGITS_OLD, GT_DIGITS_NEW), (GT_GROUP_DOC_OLD, GT_GROUP_DOC_NEW)]
+GA_DIGITS_OLD = """            body = T.levelGroup({ name = 'palette' .. one.index, minLevel = 0,"""
+GA_DIGITS_NEW = """            body = T.levelGroup({ name = 'palette' .. one.index, minLevel = 0, digits = 5,"""
+DRAFTS_BY_TITLE["Module:Gaming"] = [(GA_REQUIRE_OLD, GA_REQUIRE_NEW),
+                                    (GA_PALETTE_OLD, GA_PALETTE_NEW.replace(GA_DIGITS_OLD, GA_DIGITS_NEW))]
 MODULES[-2] = ("Module:GameTable", "costs: `lines` (which lines, by label) and `prefix` (before each figure); "
-               "cards: the phone key's copy of a level box gets its own name.")
+               "cards: the phone key's copy of a level box gets its own name; levelGroup: `digits`, the box's width.")
