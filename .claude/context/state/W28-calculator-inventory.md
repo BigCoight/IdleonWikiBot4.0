@@ -154,3 +154,19 @@ Checked against the game's own rule: Arcade, all 73 rows at levels 0, 50, 99
 (`ArcadeCost` run from the facts pass); the Emperor at showdowns 1, 48, 96
 (`BossRules`). Upgrade Vault's formula is the subject's transcription of
 `VaultUpgCost`; no facts entry runs that branch yet.
+
+## Status, 2026-10-05
+
+| Set | Tables | State |
+|---|---|---|
+| 5 | Sneaking, Breeding (costs and each bonus at the level), Arcane Crystal, Killroy Prime, Post Office streaks | live: 101348–101357; 11 articles, 0 errors, 294 boxes, 269 cost lines |
+| 6 | Gaming Palette (bonus and level-up chance per colour), Minigames (both bonus tables drawn from data) | live: 101339–101344, 101358; GameTable render check 2,768 pages, 0 errors |
+| 7 | Gem Shop (42 purchases whose price climbs), Limited Specials (offers whose price climbs) | drafted; Gem Shop 42 boxes / 126 cost lines, Limited Specials 8 / 24, 0 errors |
+| 8 | The Tome (a quantity box and the points at it, all 122 lines) | drafted; 122 boxes, 0 errors |
+
+- Tasks › merit shops: a fixed price per purchase (`TaskShopEntry.cost`); what
+  climbs is the task completions each level needs. Named: one price.
+- Formulas checked against the game's own rules at three inputs:
+  `gem_cost_rule` (`GemCost`, 42 purchases), `tome_rules` (`TomePCT`,
+  `TomePTS`, every line), `palette_level_up_rule` (`LVupChance`, 37 colours),
+  Breeding's `PetUpgBONUS` (13 upgrades).
