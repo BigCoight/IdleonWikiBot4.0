@@ -151,6 +151,66 @@ function p.area(name)
     return '{{Area|' .. name .. '}}'
 end
 
+--- A value for an HTML attribute: quotes, angle brackets and ampersands escaped.
+local function attribute(text)
+    return mw.text.encode(tostring(text), '<>&"')
+end
+
+--- Cost lines a row's level box drives (the GameCalculator gadget): the next
+--- level's cost, the cost spent to reach the level and the cost from it to the
+--- most levels, each from the row's cost formula on L (the bot's `costFormula`,
+--- in the gadget's language). Until a level is typed the block shows `today`,
+--- the row's own cost text; without the gadget the lines stay hidden.
+---   formula  the cost of the next level at level L (required)
+---   max      the most levels: no "To max" line without one
+---   format   how a cost is written: 'game' (the ladder), 'full' (commas) or
+---            'coins' (the game's coins), as the row's own cost column writes it
+---   today    the row's cost text while no level is typed
+---   note     a line under the costs ('Before discounts')
+function p.costs(spec)
+    local function line(label, what)
+        return "<span class=\"gt-calc-line\" style=\"display:block\">'''" .. label .. ":''' " ..
+            '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
+            what .. '" data-cost-formula="' .. attribute(spec.formula) .. '"' ..
+            (spec.max and (' data-cost-max="' .. string.format('%d', spec.max) .. '"') or '') ..
+            ' data-cost-format="' .. (spec.format or 'game') .. '"></span></span>'
+    end
+    local lines = { line('Next Level', 'next'), line('Spent', 'spent') }
+    if spec.max then lines[#lines + 1] = line('To Max', 'tomax') end
+    if spec.note then lines[#lines + 1] = '<small style="display:block">' .. spec.note .. '</small>' end
+    -- Not gt-cost or gt-costs: those are the card foot's own classes (Template:GameTable/styles.css).
+    return '<span class="gt-calc-block"><span class="gt-calc-today">' .. (spec.today or '') .. '</span>' ..
+        '<span class="gt-calc-lines" style="display:none">' .. table.concat(lines) .. '</span></span>'
+end
+
+--- A box over a per-level table (the GameCalculator gadget): a number N, and each
+--- output at N from its formula on L (the bot's, in the gadget's language), past
+--- the listed rows too. Adds the gadget's category, which loads it.
+---   name     the table's name: the box is at<name>, its outputs at<name>_<n>
+---   label    the box's label ('Showdown')
+---   min      the least N (default 1)
+---   outputs  a list of { label, formula, format ('game', 'full', 'coins' or
+---            'pick'), choices (pick: the texts by index) }
+function p.atLevel(spec)
+    local box = 'at' .. tostring(spec.name):gsub('[^%w_]', '_')
+    -- Each part an inline block, so a narrow screen wraps between parts, never inside one.
+    local part = '<span style="display:inline-block;margin:0 1em 0.25em 0">'
+    local out = { '<div class="gt-at gtc-container" style="margin:0.5em 0">',
+        part .. "<span class=\"gt-level\">'''" .. spec.label .. "''' <span class=\"gtc-field\" id=\"gtc-field-" .. box ..
+        '" data-calculator-type="number" data-calculator-placeholder="N" data-calculator-min="' ..
+        string.format('%d', spec.min or 1) .. '" data-calculator-size="6"' ..
+        ' style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span></span>' }
+    for at, output in ipairs(spec.outputs) do
+        local choices = output.choices and (' data-calculator-choices="' .. attribute(mw.text.jsonEncode(output.choices)) .. '"') or ''
+        out[#out + 1] = part .. "'''" .. output.label .. ":''' <span class=\"gtc-field\" id=\"gtc-field-" .. box .. '_' .. at ..
+            '" data-calculator-type="plain" data-calculator-formula="atlevel(' .. box .. ', ' .. attribute(output.formula) ..
+            ')" data-calculator-format="' .. (output.format or 'game') .. '"' .. choices .. '></span></span>'
+    end
+    out[#out + 1] = '</div>[[Category:Pages using gadget GameCalculator]]'
+    return table.concat(out)
+end
+
 --- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`, written by
 --- Module:PerLevel so the GameCalculator gadget can compute it from a level box.
 function p.perLevel(value)
@@ -431,6 +491,7 @@ local function levelNames(frame, spec)
                 for span in cell:gmatch('<span class="gt%-per"[^>]*>') do
                     if not span:find('data-counter=', 1, true) then fill = true end
                 end
+                if cell:find('<span class="gt-calc-cost"', 1, true) then fill = true end
                 if cell:find('formula', 1, true) and cell:find('%f[%w_]' .. name .. '%f[^%w_]') then fill = true end
             end
             if fill then
@@ -446,18 +507,36 @@ end
 -- colour and font size, the placeholder Lv while empty. It holds as many digits
 -- as the row's max level has (3 without a max), plus the room Chrome keeps for
 -- the number arrows; the gadget copies the field's style onto the input. On a
--- card it is pinned to the head's top right corner, and a long name wraps beside it.
-local function levelBox(name, row, pinned)
+-- card it is pinned to the head's top right corner, and a long name wraps beside it;
+-- in a table it sits on the title's line at the cell's right (see titled).
+local PLACES = {
+    card = ';margin-left:auto;align-self:flex-start',
+    float = ';float:right;margin:0 0 2px 6px',
+}
+
+local function levelBox(name, row, place)
     local max = row.maxLevel and string.format('%d', row.maxLevel)
     local digits = math.max(2, max and #max or 3)
     return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
-        (pinned and ';margin-left:auto;align-self:flex-start' or '') .. '">' ..
+        (PLACES[place] or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
         '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
         ' style="width:calc(' .. digits .. 'ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;' ..
         'color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;' ..
         'padding:1px 4px 1px 8px;line-height:1.4"></span></span>'
+end
+
+-- A table's title cell with its row's box on the title's line. A cell of one
+-- line (a name) is a flex row, the name then the box, so the column widens to
+-- hold both; a cell of several lines (a whole card) has the box floated right
+-- before its text, beside its first line.
+local function titled(cell, level, row)
+    if cell:find('<br', 1, true) or cell:find('\n', 1, true) then
+        return levelBox(level, row, 'float') .. cell
+    end
+    return '<div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">' .. cell ..
+        '</div>' .. levelBox(level, row) .. '</div>'
 end
 
 local function drawTable(frame, spec, role, title, filled, cards)
@@ -480,14 +559,25 @@ local function drawTable(frame, spec, role, title, filled, cards)
         out[#out + 1] = '!' .. table.concat(heads, '!!')
     end
     local perRow = spec.perRow or 1
-    local waiting, count, rowAttr = {}, 0, nil
+    local waiting, count, rowAttr, boxed = {}, 0, nil, false
+    -- A row holding a level box is top-aligned: the box keeps to its cell's top
+    -- right, and entries side by side keep their names level.
+    local function top(attr)
+        attr = attr or ''
+        for _, quote in ipairs({ '"', "'" }) do
+            if attr:find('style=' .. quote, 1, true) then
+                return (attr:gsub('style=' .. quote, 'style=' .. quote .. 'vertical-align:top;', 1))
+            end
+        end
+        return attr .. ' style="vertical-align:top"'
+    end
     local function flush()
         if count == 0 then return end
         for _ = count + 1, perRow do
             for _ in ipairs(spec.columns) do waiting[#waiting + 1] = '' end
         end
-        out[#out + 1] = '|-' .. (rowAttr and (rowAttr) or '')
-        rowAttr = nil
+        out[#out + 1] = '|-' .. (boxed and top(rowAttr) or rowAttr or '')
+        rowAttr, boxed = nil, false
         -- A space after each bar: a cell opening with + or - would otherwise
         -- read as a caption (|+) or a row break (|-).
         out[#out + 1] = '| ' .. table.concat(waiting, '\n| ')
@@ -525,11 +615,12 @@ local function drawTable(frame, spec, role, title, filled, cards)
             -- row, so each entry's cells carry its mark.
             local shared = (spec.perRow or 1) > 1
             if level and not shared then rowAttr = (rowAttr or '') .. ' data-gt-level="' .. level .. '"' end
+            if level then boxed = true end
             local attrs = row.attrs or {}
             for at, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
                 if level and (column.id == title or (not title and at == 1)) then
-                    cell = cell .. ' ' .. levelBox(level, row)
+                    cell = titled(cell, level, row)
                 end
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
                 local class = cellClass(column, role, title)
@@ -655,7 +746,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
             end
             local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
                 (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '') ..
-                (levels[row] and levelBox(levels[row], row, true) or '')
+                (levels[row] and levelBox(levels[row], row, 'card') or '')
             -- The text and any further text lines in one block: on a wide screen
             -- the block fills one grid cell, and two blocks there overlap.
             local text = ''
