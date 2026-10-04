@@ -241,3 +241,9 @@ note that rewrites a description to add links replaces the whole cell and goes
 stale; the module links Data:Autolink's terms in the game's text instead, and
 such notes are removed (decision 670). Legend Talents' 9 were removed with 11
 terms added.
+
+**680. The Justice monument's endings and the basic cogs are drawn from the
+game** (decision 665's attempt succeeded). `justice_endings` reads the judge's
+two end-of-run lines; `basic_cog_roll` reads each cog tier's starting level,
+its highest body suffix and each body's name. The pictures keep the wiki's file
+names; the Ending labels and "(Broken)" stay the article's.
