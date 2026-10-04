@@ -11,6 +11,7 @@
 local data = mw.loadJsonData('Module:LegendTalents/data.json')
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
+local Autolink = require('Module:Autolink')
 
 local p = {}
 
@@ -61,7 +62,8 @@ function p.talents(frame)
         if one.dollarReadsSave then
             text = text:gsub(' for a total bonus speed of %$x', ''):gsub('%s*You currently get %$ daily guaranteed%.', '')
         end
-        local description = T.text(text, fill)
+        -- The game's sentence with the wiki's links put in (Data:Autolink).
+        local description = Autolink.text({ args = { T.text(text, fill) } })
         if one.raisedBy then
             -- A note's description stands for the game's text; the line follows either.
             local note = notes.get('talents', one.name) or {}
