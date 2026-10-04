@@ -1224,6 +1224,10 @@
   "title": "Help:Bot Data/Tables"
  },
  {
+  "file": "Module_Bestiary.lua",
+  "title": "Module:Bestiary"
+ },
+ {
   "file": "Module_Enemy.lua",
   "title": "Module:Enemy"
  },
