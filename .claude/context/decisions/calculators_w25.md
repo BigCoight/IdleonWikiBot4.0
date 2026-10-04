@@ -296,3 +296,8 @@ all in the category. Also published that day: build 5cfa1f11 reinstalled by the
 maintainer (100515); the stamps' upgrades-left line given its space and capital
 (`Template:ItemStampBonus` 100523, `Template:Stampdata` 100524; a named argument
 is trimmed, so a leading space is written `&nbsp;`).
+
+**29. The hold on `Module:GameTable` is lifted (the maintainer, 2026-10-04).**
+W26's styling is done and W26 is on fixes and touch-ups; W25 builds the row
+level boxes now, on the live module (100529, equal to W26's branch copy), and
+agrees the publishing order with W26 as it did with W24 for `Module:PerLevel`.
