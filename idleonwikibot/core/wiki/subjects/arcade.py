@@ -61,14 +61,15 @@ _ARCADE_STANDARD: tuple[float, float, float] = (5, 3, 1.3)
 def _arcade_curve(func: str, x1: object, x2: object) -> dict[str, Any] | None:
     """The bonus at a level as a per-level curve, the shape ``Module:PerLevel`` fills from.
 
-    The game's ``add`` with no ``x2`` is ``x1`` a level and ``decay`` is
-    ``x1 × level ÷ (x2 + level)``; every shop bonus is one of the two but Tab 1
-    Talent Pt's ``intervalAdd``, which no curve kind writes yet and so has none.
+    The game's ``add`` with no ``x2`` is ``x1`` a level, ``decay`` is
+    ``x1 × level ÷ (x2 + level)`` and ``intervalAdd`` is ``x1 + ⌊level ÷ x2⌋``;
+    every shop bonus is one of the three. Any other kind has no curve, and its
+    bonus is drawn as the game's text alone.
     """
     if func == "add" and not x2:
         return {"kind": "add", "per": x1}
-    if func == "decay":
-        return {"kind": "decay", "x1": x1, "x2": x2}
+    if func in ("decay", "intervalAdd"):
+        return {"kind": func, "x1": x1, "x2": x2}
     return None
 
 

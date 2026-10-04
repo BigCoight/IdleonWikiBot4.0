@@ -1,0 +1,147 @@
+-- Writes a per-level fill: the notation every generated table uses where the
+-- game puts a number that grows with a level.
+--
+-- The bot publishes each fill as its curve, never as text, so this module and
+-- the Calculator gadget read the same fields:
+--   { kind = 'add', per = 20 }                       {20 per level}
+--   { kind = 'add', per = 2.5, base = 25 }           {25 + 2.5 per level}
+--   { kind = 'decay', x1 = 40, x2 = 70 }             {40 × level ÷ (70 + level)}
+--   { kind = 'decayMulti', x1 = 2.4, x2 = 70 }       {1 + 2.4 × level ÷ (70 + level)}
+--   { kind = 'double', per = 3, every = 50 }         {3 × level × 2^⌊level ÷ 50⌋}
+--   { kind = 'ceil', every = 4 }                     {⌈level ÷ 4⌉}
+--   { kind = 'cheaper', per = 1 }                    {100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
+--   { kind = 'power', per = 3 }                      {3^level}
+--   { kind = 'intervalAdd', x1 = 1, x2 = 10 }        {1 + 1 per 10 levels}
+-- A decay with a base writes it first: {10 + 50 × level ÷ (10 + level)}; one
+-- that falls from its base has a negative x1: {100 − 200 × level ÷ (50 + level)}.
+-- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
+-- `counter` names what the value grows with where it is not the level
+-- (`tier`, `rarity`), and `offset` is added to it first, for every kind:
+-- {20 × (level − 1) ÷ (350 + level − 1)}.
+--
+-- Which of the game's marks a fill stands for is chosen where it is written,
+-- not in the curve: one curve can fill `{` (form 'value'), `}` (form 'multi',
+-- 1 + value/100, written {1 + 0.01 per level}) and a value rounded up
+-- (form 'up', {⌈...⌉}).
+--
+-- A multiplier is written without its x: the game's own text carries it after
+-- the mark (}x higher Fuel Capacity, {x Worship Charge), so a fill reads
+-- {1 + 0.01 per level}x; one that wrote its own would read xx. A multiplier
+-- drawn with no game text around it adds its own x.
+--
+-- `p.text` wraps the notation in a span carrying the curve as data- attributes
+-- (class gt-per), which the GameCalculator gadget turns into the fill's value,
+-- read from its row's level box or from a box of its own outside a table, and
+-- adds the gadget's category, which is what loads it on the page.
+-- `p.plain` is the bare notation, for a place a span cannot go: an HTML
+-- attribute, a link label, a template argument that is itself markup.
+--
+-- The bot's own copy of these rules is `shared.curve_text` in
+-- idleonwikibot/core/wiki/subjects/shared.py (the mirror of `p.plain`); a shape
+-- is added to both, and to the gadget (MediaWiki:Gadget-Calculator.js), or to
+-- none.
+--
+-- p.text(curve, form)   the notation in its span, form defaulting to 'value'
+-- p.plain(curve, form)  the notation alone
+-- p.perLevel(per, base) {per per level}, or {base + per per level}, in its span
+
+local p = {}
+
+-- A number as a fill writes it: up to ten significant figures, so an exact
+-- coefficient is written in full; one with more than six is a repeating
+-- fraction of the game's arithmetic and is cut to four, never below its whole
+-- digits.
+local function figure(value)
+    local text = string.format('%.10g', value)
+    local mantissa = text:gsub('e.*$', ''):gsub('[-.]', ''):gsub('^0+', '')
+    if #mantissa <= 6 then return text end
+    local whole = math.abs(value) >= 1 and #string.format('%d', math.floor(math.abs(value))) or 0
+    return string.format('%.' .. math.max(4, whole) .. 'g', value)
+end
+
+-- The counter as a factor ((level − 1)) and as a term of a sum (level − 1):
+-- the level, or the curve's own counter, plus its offset.
+local function counters(curve)
+    local counter, offset = curve.counter or 'level', curve.offset or 0
+    if offset == 0 then return counter, counter end
+    local term = counter .. (offset < 0 and ' − ' or ' + ') .. figure(math.abs(offset))
+    return '(' .. term .. ')', term
+end
+
+-- The curve's value as an expression, its coefficients times `scale`; `lead`
+-- is added to a constant part where the curve has one (a multiplier's 1
+-- folded into intervalAdd's x1).
+local function expression(curve, scale, lead)
+    local kind = curve.kind
+    local counter, term = counters(curve)
+    if kind == 'intervalAdd' then
+        local start = (lead or 0) + curve.x1 * scale
+        local head = start ~= 0 and (figure(start) .. ' + ') or ''
+        if (curve.offset or 0) ~= 0 then
+            local steps = '⌊' .. counter .. ' ÷ ' .. figure(curve.x2) .. '⌋'
+            return head .. (scale ~= 1 and (figure(scale) .. ' × ' .. steps) or steps)
+        end
+        return head .. figure(scale) .. ' per ' .. figure(curve.x2) .. ' ' .. (curve.counter or 'level') .. 's'
+    elseif kind == 'add' or kind == 'addDecay' then
+        local per, base = curve.per * scale, (curve.base or 0) * scale
+        if base ~= 0 then return figure(base) .. ' + ' .. figure(per) .. ' per ' .. counter end
+        return figure(per) .. ' per ' .. counter
+    elseif kind == 'decay' or kind == 'decayMulti' then
+        local x1, base = curve.x1 * scale, (curve.base or 0) * scale
+        local decay = figure(math.abs(x1)) .. ' × ' .. counter .. ' ÷ (' .. figure(curve.x2) .. ' + ' .. term .. ')'
+        if base ~= 0 then return figure(base) .. (x1 < 0 and ' − ' or ' + ') .. decay end
+        return (x1 < 0 and '−' or '') .. decay
+    elseif kind == 'power' then
+        return figure(curve.per) .. '^' .. counter
+    elseif kind == 'double' then
+        return figure(curve.per * scale) .. ' × ' .. counter .. ' × 2^⌊' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌋'
+    elseif kind == 'cheaper' then
+        return '100 × (1 − 1 ÷ (1 + ' .. figure(curve.per * scale) .. ' × ' .. counter .. ' ÷ 100))'
+    elseif kind == 'ceil' then
+        local steps = '⌈' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌉'
+        local per = (curve.per or 1) * scale
+        if per == 1 then return steps end
+        return figure(per) .. ' × ' .. steps
+    end
+    error('Module:PerLevel: no per-level curve "' .. tostring(kind) .. '"')
+end
+
+function p.plain(curve, form)
+    form = form or 'value'
+    if curve.kind == 'intervalAdd' and form == 'multi' then
+        return '{' .. expression(curve, 0.01, 1) .. '}'
+    elseif curve.kind == 'decayMulti' or form == 'multi' then
+        return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
+    elseif form == 'up' then
+        return '{⌈' .. expression(curve, 1) .. '⌉}'
+    elseif form == 'value' then
+        return '{' .. expression(curve, 1) .. '}'
+    end
+    error('Module:PerLevel: no fill form "' .. tostring(form) .. '"')
+end
+
+-- The curve's fields as the span's data- attributes, in a fixed order; a number
+-- to 15 significant figures, so the gadget computes from the game's value.
+local FIELDS = { 'kind', 'per', 'base', 'x1', 'x2', 'every', 'offset', 'counter' }
+
+function p.text(curve, form)
+    local notation = p.plain(curve, form)
+    local attrs = {}
+    for _, key in ipairs(FIELDS) do
+        local value = curve[key]
+        if value ~= nil then
+            if type(value) == 'number' then value = string.format('%.15g', value) end
+            attrs[#attrs + 1] = 'data-' .. key .. '="' .. mw.text.encode(tostring(value)) .. '"'
+        end
+    end
+    if form and form ~= 'value' then attrs[#attrs + 1] = 'data-form="' .. form .. '"' end
+    return '<span class="gt-per" ' .. table.concat(attrs, ' ') .. '>' .. notation .. '</span>'
+        -- The GameCalculator gadget loads only on pages in its category.
+        .. '[[Category:Pages using gadget GameCalculator]]'
+end
+
+function p.perLevel(per, base)
+    return p.text({ kind = 'add', per = per, base = base })
+end
+
+return p

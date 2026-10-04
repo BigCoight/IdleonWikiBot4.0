@@ -22,6 +22,7 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     STAMP,
     ArcadeBonusCostRepo,
 )
+from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.code_rules import GameRule, game_rules
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
@@ -130,3 +131,24 @@ def test_every_vault_cost_formula_is_the_games_rule(v122: Version) -> None:
         for level in (0, 25, 100):
             game = vault_cost(rules[VAULT_RULE], position, level, float(one.base_cost), float(one.cost_scaling))
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (one.name, level)
+
+
+#: The value of each curve kind Arcade publishes, at a level, as Module:PerLevel
+#: and the gadget compute it.
+CURVE_VALUE = {
+    "add": lambda one, level: one["per"] * level,
+    "decay": lambda one, level: one["x1"] * level / (one["x2"] + level),
+    "intervalAdd": lambda one, level: one["x1"] + math.floor(level / one["x2"]),
+}
+
+
+def test_every_arcade_curve_is_the_games_scaling(v122: Version) -> None:
+    # The curve is mapped from the game's func by name; running the game's own
+    # scaling beside it catches a kind mapped to the wrong shape.
+    rows = arcade.arcade_shop_rows(Source.for_version(v122))
+    scalings = [one.scaling for one in ArcadeBonusRepo.load(v122).as_list]
+    assert sum(1 for row in rows if row["curve"]) == 73
+    for row, scaling in zip(rows, scalings, strict=True):
+        for level in (0, 50, 99):
+            got = CURVE_VALUE[row["curve"]["kind"]](row["curve"], level)
+            assert got == pytest.approx(float(scaling.at(level)), rel=1e-12), (row["bonus"], level)
