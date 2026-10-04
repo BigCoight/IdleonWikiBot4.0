@@ -1,0 +1,60 @@
+# W28: calculators for every cost and bonus the bot knows
+
+The maintainer's answers, 2026-10-04. Builds on W25's GameCalculator gadget
+(`calculators_w25.md`).
+
+**1. An upgrade's cost calculator sits in its card.** The row's existing level
+box (W25 decisions 5 and 26: one box per row) also drives cost lines at the
+card's foot. With the box empty the card reads as today. Rejected: one
+calculator per table above it, and both.
+
+**2. A card shows the next level's cost, the cost spent to reach the level, and
+the cost from it to max.** The box holds the reader's level L: next level is
+the cost at L, spent is the sum over levels 0 to L-1, to max is the sum over L
+to max-1. A row with no max shows next and spent only. Real row: Upgrade Vault
+Bigger Damage at 100: next 1,375.88, spent 37,930.76, to max 4,298,515,260.
+Rejected: a total from 0 only, and a second "to" box per card (it breaks one
+box per row).
+
+**3. Costs are the game's before the player's discounts**, said on the card,
+as the tables say today. Rejected: a page-wide reduction box, and an input per
+discount system.
+
+**4. A cost rule reaches the gadget as a formula in the data.** Each row
+publishes its cost expression in the gadget's formula language, written by
+the subject module; the bot computes its own published totals from the same
+expression, so a table and its calculator cannot disagree. The gadget gains
+one generic sum over levels, once; a new subject needs no gadget reinstall.
+Measured before choosing, 24 cost rules in the 1.22 code with discounts
+removed: `A·g^L` 8 (Coral Reef, Coral Kid, Royal Armory, Salt Lick, Poppy,
+Sushi Station, Wind Walker, Fountain type 0); `(a + b·L)·g^L` 4 (Atom
+Collider, Caverns Measurements, Fountain type 1, Orion); `L + (a + L)·g^L` 3
+(Upgrade Vault, Grimoire, Zenith Market); `a + b·L + L^p` 4 (Arcade, Clam,
+Hoops, Darts); unique 4-5 (Jelly Operator, Dungeon items, Jade Emporium, Wind
+Walker's surplus rows, Summoning unread). One general shape
+`(a + b·L)·g^L + c·L + d·L^p` covers about 20 of 24. Rejected: named cost kinds
+(one general kind plus 4-5 single-use ones, each a gadget rebuild the
+maintainer installs), and a published price per level (90 × 500 numbers on
+the Vault alone; impossible without a max).
+
+**5. A per-level table gets one box over it.** Any N, past the listed rows
+too, gives that row's values from the table's formula; the listed rows stay.
+Real table: Emperor showdowns, N = 120: health 135e12 × 1.52^119 = 5.88e35,
+reward row ((120 - 1) mod 48) + 1 = 24, "20% cheaper Farming Upgrades".
+Rejected: a box with one cycle listed, and a typed row inside the table.
+
+**6. Only formula-backed per-level tables get one.** A table of listed game
+data with no formula (Dungeon ranks 90, Gaming shell ranks 45, Breeding arena
+waves 50) is named in the report as "no formula: the table is the answer".
+Rejected: a lookup box on every per-level table.
+
+**7. A computed cost is written as its column is.** Each line takes the
+number template its field already uses (the guide's Numbers; W25 decision 4):
+a price the game draws in full (`ReefCost`'s commas) stays in full; otherwise
+the ladder, with the exact figure in the hover (W25 decision 6).
+
+**Out of this task:** Upgrade Vault's extra levels (`extraLevels`, "+1 more per
+level past level 25, 50, 100") are not in the row's `{1 per level}` fill, so
+its level box gives 100 at level 100 where the card's text adds more. A bonus
+fill is W24's (fill every bonus to the per-level standard); reported to W24,
+not changed here.
