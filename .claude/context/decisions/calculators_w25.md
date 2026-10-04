@@ -267,3 +267,12 @@ page in the gadget's category; red links only the live page's own
 (`Bubble N Chains.png`) and Stampdata's picture named after its page. On the
 Power Cauldron page, the installed gadget took all 214 fields, and a settings
 change (cost reduction 120, then SMRT) recomputed the bubbles' costs.
+
+**26. One level box per row; a fill outside any row gets its own (the
+maintainer, 2026-10-04).** In a table row or card drawn by `Module:GameTable`,
+one level box drives every fill in it (decision 5): Atom Collider's Neon, whose
+two fills come from one atom level, is typed once. A fill (`span.gt-per`) that
+sits outside every row and every `Module:GameTable` block (page text, a notes
+page, a paragraph) gets its own small level box, made by the gadget beside it.
+Hover on each value shows its formula (decision 6). The row boxes come with the
+`Module:GameTable` work after W26 merges; the per-fill box is the gadget's.

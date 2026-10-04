@@ -1101,7 +1101,34 @@
 	};
 	// Each fill in a row that names its level box (data-gt-level) becomes a formula
 	// field on it. A fill counted by something other than the level is left as text.
+	// A fill outside every row and every Module:GameTable block gets a level box of
+	// its own, placed before it; a fill in a table waits for its row's box.
+	var ownBoxes = 0;
+	var boxOfItsOwn = function ( $content ) {
+		$content.find( '.gt-per' ).each( function () {
+			if ( this.closest( '[data-gt-level], .gt-table, .gt-up, .gt-ncards, .gt-cards' ) ||
+				this.classList.contains( 'gtc-field' ) || this.dataset.gtBox ) {
+				return;
+			}
+			ownBoxes++;
+			var name = 'lvlfill' + ownBoxes;
+			var box = document.createElement( 'span' );
+			box.className = 'gtc-field';
+			box.id = 'gtc-field-' + name;
+			box.dataset.calculatorType = 'number';
+			box.dataset.calculatorPlaceholder = 'Level';
+			box.dataset.calculatorSize = '5';
+			var holder = document.createElement( 'span' );
+			holder.setAttribute( 'data-gt-level', name );
+			this.parentNode.insertBefore( holder, this );
+			holder.appendChild( box );
+			holder.appendChild( document.createTextNode( ' ' ) );
+			holder.appendChild( this );
+			this.dataset.gtBox = name;
+		} );
+	};
 	var levelFills = function ( $content ) {
+		boxOfItsOwn( $content );
 		// The row's level box: whole levels from 0 unless the page says otherwise,
 		// held to its limits by clampLevel.
 		$content.find( '[data-gt-level]' ).each( function () {

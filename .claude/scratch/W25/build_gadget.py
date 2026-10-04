@@ -464,7 +464,34 @@ SETUP_NEW = """\t// idleon.wiki: numbers as {{Numdisplay}} writes them (Module:N
 \t};
 \t// Each fill in a row that names its level box (data-gt-level) becomes a formula
 \t// field on it. A fill counted by something other than the level is left as text.
+\t// A fill outside every row and every Module:GameTable block gets a level box of
+\t// its own, placed before it; a fill in a table waits for its row's box.
+\tvar ownBoxes = 0;
+\tvar boxOfItsOwn = function ( $content ) {
+\t\t$content.find( '.gt-per' ).each( function () {
+\t\t\tif ( this.closest( '[data-gt-level], .gt-table, .gt-up, .gt-ncards, .gt-cards' ) ||
+\t\t\t\tthis.classList.contains( 'calculator-field' ) || this.dataset.gtBox ) {
+\t\t\t\treturn;
+\t\t\t}
+\t\t\townBoxes++;
+\t\t\tvar name = 'lvlfill' + ownBoxes;
+\t\t\tvar box = document.createElement( 'span' );
+\t\t\tbox.className = 'calculator-field';
+\t\t\tbox.id = 'calculator-field-' + name;
+\t\t\tbox.dataset.calculatorType = 'number';
+\t\t\tbox.dataset.calculatorPlaceholder = 'Level';
+\t\t\tbox.dataset.calculatorSize = '5';
+\t\t\tvar holder = document.createElement( 'span' );
+\t\t\tholder.setAttribute( 'data-gt-level', name );
+\t\t\tthis.parentNode.insertBefore( holder, this );
+\t\t\tholder.appendChild( box );
+\t\t\tholder.appendChild( document.createTextNode( ' ' ) );
+\t\t\tholder.appendChild( this );
+\t\t\tthis.dataset.gtBox = name;
+\t\t} );
+\t};
 \tvar levelFills = function ( $content ) {
+\t\tboxOfItsOwn( $content );
 \t\t// The row's level box: whole levels from 0 unless the page says otherwise,
 \t\t// held to its limits by clampLevel.
 \t\t$content.find( '[data-gt-level]' ).each( function () {
