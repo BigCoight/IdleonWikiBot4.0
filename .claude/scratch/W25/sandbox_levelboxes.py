@@ -46,7 +46,7 @@ WRITES = [
     ("Module:SushiStation", HERE / "Module_SushiStation.live-100312.lua", HERE / "Module_SushiStation.nobase.lua",
      "Sushi: the Base Value / Level column removed."),
 ]
-GADGET = ("MediaWiki:Gadget-GameCalculator.js", HERE.parents[2] / "wiki" / "MediaWiki_Gadget-GameCalculator.js")
+GADGET = ("MediaWiki:Gadget-GameCalculator.js", HERE.parents[2] / ".claude" / "context" / "state" / "mediawiki" / "Gadget-GameCalculator.js")
 ROW = {
     "-": 'style="background-color:rgba(220,40,40,0.22)"',
     "+": 'style="background-color:rgba(40,170,60,0.22)"',

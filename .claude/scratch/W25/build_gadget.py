@@ -4,7 +4,7 @@ The base is `MediaWiki:Gadget-Global-Calculator.js` revision 8138392
 (mediawiki.org, CC BY-SA 3.0/4.0, by Bawolff), kept beside this file. Each
 addition is an exact replacement that must match once, so a changed base
 stops the build instead of being patched blind. The output is
-`wiki/MediaWiki_Gadget-GameCalculator.js`, which the maintainer installs as
+`.claude/context/state/mediawiki/Gadget-GameCalculator.js`, which the maintainer installs as
 `MediaWiki:Gadget-GameCalculator.js`; the bot never writes it.
 
 The gadget runs beside the wiki's `Calculator` gadget (mediawiki.org's script,
@@ -44,7 +44,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "Global-Calculator-8138392.js"
 BASE_SHA256 = "db346e8487127f39"
-OUT = HERE.parents[2] / "wiki" / "MediaWiki_Gadget-GameCalculator.js"
+OUT = HERE.parents[2] / ".claude" / "context" / "state" / "mediawiki" / "Gadget-GameCalculator.js"
 
 HEADER_AT = "(function () {\n"
 HEADER = """/*
