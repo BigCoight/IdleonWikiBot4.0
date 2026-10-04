@@ -10,7 +10,8 @@
 --               raw=1 returns the calls unexpanded
 -- p.quickLook   one cauldron's bubbles at a glance: picture, name, materials, bonus
 -- p.chart       one cauldron's bubbles with their bonus every `step` levels (step=25,
---               to=250): what each bubble gives as it is levelled
+--               to=250), then at the levels in `also` (also=1000,10000): what each
+--               bubble gives as it is levelled
 -- p.charge      what a cauldron's next bubble needs, by bubbles unlocked
 -- p.shop        one Liquid Shop's purchases (shop=1 or 2)
 -- p.shopCosts   one purchase's price as it is bought again (item=<name>,
@@ -483,16 +484,24 @@ local function valueAt(curve, level)
 end
 
 -- One row a bubble: its picture, name and bonus (the game's text with its fill),
--- then the bonus every `step` levels up to `to`. A multiplier's value carries
--- its x. The game's placeholder bubbles (named Bubble) are left out.
+-- then the bonus every `step` levels up to `to` and at each level in `also`. A
+-- multiplier's value carries its x. The game's placeholder bubbles (named
+-- Bubble) are left out.
 function p.chart(frame)
     local wanted = frame.args.cauldron
     local colour = COLOURS[wanted] or 'Orange'
     local step = tonumber(frame.args.step) or 25
     local to = tonumber(frame.args.to) or 250
+    local levels = {}
+    for level = step, to, step do levels[#levels + 1] = level end
+    for one in mw.text.gsplit(frame.args.also or '1000,10000', ',', true) do
+        local level = tonumber(mw.text.trim(one))
+        if level and level > to then levels[#levels + 1] = level end
+    end
     local columns = { { id = 'icon', head = ' ' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Bonus' } }
-    for level = step, to, step do
-        columns[#columns + 1] = { id = 'lv' .. level, head = 'Lv ' .. level, align = 'right' }
+    for _, level in ipairs(levels) do
+        columns[#columns + 1] = { id = 'lv' .. level, head = 'Lv ' .. mw.language.getContentLanguage():formatNum(level),
+            align = 'right' }
     end
     local rows = {}
     for _, card in ipairs(cards(wanted)) do
@@ -508,7 +517,7 @@ function p.chart(frame)
                 effect = tostring(card.quick or ''):gsub('%s*@%s*', ' ')
                     :gsub('[{}%$]', function(mark) return fill[mark] or 'X' end),
             }
-            for level = step, to, step do
+            for _, level in ipairs(levels) do
                 local value = card.curve and valueAt(card.curve, level)
                 cells['lv' .. level] = value and (T.amount(math.floor(value * 1000 + 0.5) / 1000) ..
                     (card.curve.kind == 'decayMulti' and 'x' or '')) or ''
