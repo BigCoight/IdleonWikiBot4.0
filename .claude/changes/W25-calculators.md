@@ -49,7 +49,8 @@ renderer: false
 - 24 articles with level boxes: 717 boxes, 0 errors, all in the gadget's
   category, 0 Calculator-gadget fields.
 - 216 pages with `Common.js`-replacement calculators: 3,177 fields, 0 errors.
-- All 2,827 pages that use `Module:GameTable` render without a module error.
+- All 2,827 pages that use `Module:GameTable` render without a module error
+  after step 3, and all 2,821 after the title-line placement (101065).
 
 **Tests:** run in `wt-W25` on the files the change touches:
 `tests/test_farming_crops.py`, `tests/test_farming_exotic.py` and
