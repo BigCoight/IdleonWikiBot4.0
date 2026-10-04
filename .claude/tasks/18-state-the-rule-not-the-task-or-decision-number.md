@@ -2,7 +2,7 @@
 
 **Model:** Sonnet 5.5 · **Effort:** `medium` · **Size:** M · **Touches:**
 comments and strings across `idleonwikibot/`, `tests/`, `docs/`, `README.md`,
-`RELEASES.md`, `core/store/release.py`, `.claude/changes/README.md`
+`wiki/README.md`, `RELEASES.md`, `core/store/release.py`, `.claude/changes/README.md`
 
 ## What and why
 
@@ -38,6 +38,10 @@ Some examples:
 - `core/tools/reports/question_renderers.py`: a `\.claude` pattern, which may be
   a legitimate filter
 - `RELEASES.md`: "Decision 95", "decision 46", "Decision 96", "(decision 102)"
+- `wiki/README.md` lines 171 and 175: `.claude/scratch/w5_help_index.py` and
+  `w5_check_help.py`, which are task-numbered `.claude/` paths in a shipped doc.
+  If the scripts are still needed, they move out of `.claude/scratch/`. That
+  move is the wiki agent's, so ask it; otherwise the lines go.
 
 **False positives:**
 - A game world, `W1`–`W7` (`Bronze Chest(W1)`), is not a task.
