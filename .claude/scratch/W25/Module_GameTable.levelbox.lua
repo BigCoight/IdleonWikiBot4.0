@@ -408,24 +408,22 @@ local function levelNames(frame, spec)
     return names, any
 end
 
--- The box is a chip (the guide's card order puts it with the small fields): its
--- label Lv., its value the input the gadget makes of the field. The input holds
--- as many digits as the row's max level has (3 without a max), in the chip's
--- font, plus the 16px Chrome keeps for the number arrows (Firefox shows none);
--- the gadget copies the field's style onto it. On a
--- card the chip is pinned to the head's right end on one line, and a long name
--- wraps beside it.
+-- The box is an input shaped like a chip: the chip's border, radius, surface
+-- colour and font size, the placeholder Lv while empty. It holds as many digits
+-- as the row's max level has (3 without a max), plus the room Chrome keeps for
+-- the number arrows; the gadget copies the field's style onto the input. On a
+-- card it is pinned to the head's right end, and a long name wraps beside it.
 local function levelBox(name, row, pinned)
     local max = row.maxLevel and string.format('%d', row.maxLevel)
     local digits = math.max(2, max and #max or 3)
-    return '<span class="gt-chip gt-level" style="padding:1px 6px;gap:3px' ..
-        (pinned and ';margin-left:auto;flex-shrink:0;white-space:nowrap' or '') ..
-        '"><span class="gt-label">Lv.</span><span class="gt-value">' ..
+    return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
+        (pinned and ';margin-left:auto' or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
-        '" data-calculator-type="number" data-calculator-placeholder="0" data-calculator-min="0"' ..
+        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="0"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
-        ' style="width:calc(' .. digits .. 'ch + 16px);appearance:textfield;-moz-appearance:textfield;' ..
-        'font:inherit;padding:0 2px;border-width:1px;text-align:center"></span></span></span>'
+        ' style="width:calc(' .. digits .. 'ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;' ..
+        'color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);border-radius:12px;' ..
+        'padding:1px 4px 1px 8px;line-height:1.4"></span></span>'
 end
 
 local function drawTable(frame, spec, role, title, filled, cards)
