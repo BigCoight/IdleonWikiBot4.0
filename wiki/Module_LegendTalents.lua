@@ -32,8 +32,24 @@ local function extra(raised)
         mw.text.encode(hover) .. '">[[Research#The Grid|(+' .. figure(raised.extra) .. ')]]</span>'
 end
 
+-- The notes reader as the table reads it, without the description of a row
+-- the module writes from the note itself (a raised talent: the note's text with
+-- the Research Grid line after it).
+local function without(notes, written)
+    return { problems = notes.problems, get = function(name, key)
+        local note = notes.get(name, key)
+        if not (note and written[key]) then return note end
+        local kept = {}
+        for field, value in pairs(note) do
+            if field ~= 'description' then kept[field] = value end
+        end
+        return kept
+    end }
+end
+
 function p.talents(frame)
     local notes = T.notes('Data:Legend Talents Notes')
+    local written = {}
     local rows = {}
     for at, one in ipairs(data.talents) do
         -- { is the bonus, } the bonus as a multiplier, $ what the screen fills
@@ -46,16 +62,25 @@ function p.talents(frame)
         if one.dollarReadsSave then
             text = text:gsub(' for a total bonus speed of %$x', ''):gsub('%s*You currently get %$ daily guaranteed%.', '')
         end
+        local description = T.text(text, fill)
+        if one.raisedBy then
+            -- A note's description stands for the game's text; the line follows either.
+            local note = notes.get('talents', one.name) or {}
+            if note.description and note.description ~= '' then
+                description = note.description
+                written[one.name] = true
+            end
+            description = description .. '<br>Max Level increased by Research Grid ' .. one.raisedBy.square
+        end
         rows[#rows + 1] = { key = one.name, cells = {
             -- Pictures are numbered by the talent's place on the screen.
             image = '[[File:Legend Talent ' .. ((one.position or (at - 1)) + 1) .. '.png|link=]]',
             name = one.name,
-            description = T.text(text, fill) ..
-                (one.raisedBy and ('<br>Max Level increased by Research Grid ' .. one.raisedBy.square) or ''),
+            description = description,
             max = T.amount(one.maxLevel) .. (one.raisedBy and extra(one.raisedBy) or ''),
         } }
     end
-    return T.draw(frame, { name = 'talents', notes = notes, caption = frame.args.caption,
+    return T.draw(frame, { name = 'talents', notes = without(notes, written), caption = frame.args.caption,
         columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
             { id = 'description', head = 'Description' }, { id = 'max', head = 'MaxLV' } }, rows = rows })
 end
