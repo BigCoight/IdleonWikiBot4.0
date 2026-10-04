@@ -276,3 +276,14 @@ sits outside every row and every `Module:GameTable` block (page text, a notes
 page, a paragraph) gets its own small level box, made by the gadget beside it.
 Hover on each value shows its formula (decision 6). The row boxes come with the
 `Module:GameTable` work after W26 merges; the per-fill box is the gadget's.
+
+**27. Steps 1 and 2 published (the maintainer's go, 2026-10-04, after the
+sandbox test).** Each page written only on the revision its draft was built on
+and read back identical: `Template:ItemStampBonus` 100478, `ItemStatueBonus`
+100479, `ItemGoldenFoodBonus` 100480, `Boxdata` 100481, `Talent` 100482,
+`FamilyBonus` 100483, `Guildbonus` 100484, `Prayer` 100485, `Stampdata` 100486,
+`FarmUpg` 100487, the four cauldron articles 100488-100491 (settings box as page
+fields, `cauldDiv` gone), then `Template:Bubble` 100492. `Common.js`'s eleven
+calculator blocks now run on nothing; the maintainer removes them. The old
+`Calculator` gadget still serves Arcane Cultist's notes, Coral Reef and
+Farming's Exotic Market until step 3.
