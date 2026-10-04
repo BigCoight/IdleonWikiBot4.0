@@ -659,6 +659,26 @@ MARK_DEF = """\t// idleon.wiki: every box the gadget makes follows the skin: a t
 \t\t}
 \t\tinput.style.paddingLeft = ( size + 10 ) + 'px';
 \t};
+\t// idleon.wiki: a box given a width (a level box, a sized field) is drawn for its
+\t// digits: data-calculator-size, else as many as its max has, else 3. Typed past
+\t// them it widens a digit at a time, up to GROW_TO digits; past that it scrolls.
+\tvar GROW_TO = 6;
+\tvar growWithDigits = function ( elm, input ) {
+\t\tif ( !input.style.width ) {
+\t\t\treturn;
+\t\t}
+\t\tvar max = parseInt( elm.dataset.calculatorMax || '', 10 );
+\t\tvar digits = parseInt( elm.dataset.calculatorSize || '', 10 ) ||
+\t\t\tMath.max( 2, isNaN( max ) ? 3 : String( Math.abs( max ) ).length );
+\t\tvar cap = Math.max( GROW_TO, digits );
+\t\tvar width = input.style.width;
+\t\tvar fit = function () {
+\t\t\tvar extra = Math.min( input.value.length, cap ) - digits;
+\t\t\tinput.style.width = extra > 0 ? 'calc(' + width + ' + ' + extra + 'ch)' : width;
+\t\t};
+\t\tinput.addEventListener( 'input', fit );
+\t\tfit();
+\t};
 
 """
 
@@ -666,6 +686,7 @@ MARK_OLD = "\t\t\t\tinput.id = id;\n\t\t\t\telm.replaceWith( input );\n"
 MARK_NEW = """\t\t\t\tinput.id = id;
 \t\t\t\tif ( type === 'number' || type === 'text' ) {
 \t\t\t\t\tcalcMark( elm, input );
+\t\t\t\t\tgrowWithDigits( elm, input );
 \t\t\t\t} else {
 \t\t\t\t\telm.replaceWith( input );
 \t\t\t\t}

@@ -1464,6 +1464,7 @@
 				input.id = id;
 				if ( type === 'number' || type === 'text' ) {
 					calcMark( elm, input );
+					growWithDigits( elm, input );
 				} else {
 					elm.replaceWith( input );
 				}
@@ -1556,6 +1557,26 @@
 			input.style.width = 'calc(' + input.style.width + ' + ' + room + 'px)';
 		}
 		input.style.paddingLeft = ( size + 10 ) + 'px';
+	};
+	// idleon.wiki: a box given a width (a level box, a sized field) is drawn for its
+	// digits: data-calculator-size, else as many as its max has, else 3. Typed past
+	// them it widens a digit at a time, up to GROW_TO digits; past that it scrolls.
+	var GROW_TO = 6;
+	var growWithDigits = function ( elm, input ) {
+		if ( !input.style.width ) {
+			return;
+		}
+		var max = parseInt( elm.dataset.calculatorMax || '', 10 );
+		var digits = parseInt( elm.dataset.calculatorSize || '', 10 ) ||
+			Math.max( 2, isNaN( max ) ? 3 : String( Math.abs( max ) ).length );
+		var cap = Math.max( GROW_TO, digits );
+		var width = input.style.width;
+		var fit = function () {
+			var extra = Math.min( input.value.length, cap ) - digits;
+			input.style.width = extra > 0 ? 'calc(' + width + ' + ' + extra + 'ch)' : width;
+		};
+		input.addEventListener( 'input', fit );
+		fit();
 	};
 
 	CalculatorWidgets.prototype.processMapping = function ( mappingText, itemId ) {

@@ -322,3 +322,10 @@ a choice or a slider takes `--accent-1`. A page's own style on a field still
 wins. `Module:SushiStation`'s sushi table drops `Base Value / Level` (the
 knowledge fill's box carries it). Build 11d25727 (the mark) installed as
 revision 100916; build fa25ee53 (the theme) is the next to install.
+
+**32. A box widens with its digits (the maintainer, 2026-10-04).** A box given a
+width (a level box, a sized field) is drawn for its digits:
+`data-calculator-size`, else as many as its max has (at least 2), else 3. Typed
+past them it widens a digit at a time up to 6 digits; past 6 it scrolls. A box
+at its natural width (a template's field without a size) keeps it. Build
+8a6fc6ee; test copy `User:BigCoight/Calculator.js` 100944.
