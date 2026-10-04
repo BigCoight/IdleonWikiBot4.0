@@ -12,7 +12,7 @@ builder, row lists, new fields and fields that change on purpose).
 
     python .claude/scratch/W28/publish_kind.py 2 publish [--write]
         The data pages, then the modules. A data page is patched, not
-        regenerated: the live page (whose `_generated.from` must be 1.22) gains
+        regenerated, from the build it is on: the live page gains
         the kind's new fields, and its changing fields take their new values, row
         by row in the named lists; every other value of each row must equal the
         new build's (numbers to 1e-12), so the rows are known to line up. A part
@@ -86,9 +86,10 @@ def same(a: Any, b: Any) -> bool:
 
 
 def patched(live: dict[str, Any], new: dict[str, Any], lists: tuple[str, ...], added: set[str],
-            changing: set[str]) -> tuple[dict[str, Any], list[str], int]:
+            changing: set[str], match: set[str] | None = None) -> tuple[dict[str, Any], list[str], int]:
     """The live page with the new and changing fields of `new` in its rows; every row whose
-    other values do not equal the new build's, and how many values change on purpose."""
+    other values (or, given `match`, those fields alone: the name and what the new fields
+    are computed from) do not equal the new build's, and how many values change on purpose."""
     out = json.loads(json.dumps(live))
     wrong: list[str] = []
     changed = 0
@@ -98,7 +99,7 @@ def patched(live: dict[str, Any], new: dict[str, Any], lists: tuple[str, ...], a
             wrong.append(f"{key}: {len(old_rows)} rows live, {len(new_rows)} new")
             continue
         for at, (old, one) in enumerate(zip(old_rows, new_rows, strict=True)):
-            for field in (set(old) | set(one)) - added - changing:
+            for field in (match if match is not None else (set(old) | set(one))) - added - changing:
                 if not same(old.get(field), one.get(field)):
                     wrong.append(f"{key} row {at} {field}: {old.get(field)!r} -> {one.get(field)!r}")
             for field in added | changing:
@@ -110,24 +111,31 @@ def patched(live: dict[str, Any], new: dict[str, Any], lists: tuple[str, ...], a
 
 
 def data_pages(kind: Any, wiki: Wiki) -> list[tuple[str, int, str, str]]:
-    """Each data page's new text, after its guards: (title, base revid, text, summary line)."""
-    source = Source.for_version(Version("1.22", sections_root=SECTIONS))
+    """Each data page's new text, after its guards: (title, base revid, text, summary line).
+
+    A page is built from the build it is on (its live `_generated.from`), so a
+    subject still on an older build gains that build's formulas and does not
+    move: moving a subject to a new build is its own decision.
+    """
     out = []
-    for title, (subject, builder, lists, added, changing) in kind.DATA.items():
+    for title, (subject, builder, lists, added, changing, *rest) in kind.DATA.items():
+        match = set(rest[0]) if rest else None
         lists = (lists,) if isinstance(lists, str) else tuple(lists)
         base, user = revision(wiki, title)
         if base is None or user != ACCOUNT:
             raise SystemExit(f"{title} is at {base} by {user}: shown to the maintainer first")
         live = json.loads(wiki.read(title) or "{}")
-        if live.get("_generated", {}).get("from") != "1.22":
-            raise SystemExit(f"{title} is from {live.get('_generated')}, not 1.22; nothing written")
+        build = str(live.get("_generated", {}).get("from"))
+        if not (SECTIONS / build / "_manifest.json").is_file():
+            raise SystemExit(f"{title} is from {build}, whose sections are not here; nothing written")
+        source = Source.for_version(Version(build, sections_root=SECTIONS))
         built = getattr(importlib.import_module(f"idleonwikibot.core.wiki.subjects.{subject}"), builder)(
-            source, "1.22").text
-        page, wrong, changed = patched(live, json.loads(built), lists, set(added), set(changing))
+            source, build).text
+        page, wrong, changed = patched(live, json.loads(built), lists, set(added), set(changing), match)
         text = json.dumps(page, ensure_ascii=False, indent=1) + "\n"
         if wrong:
             raise SystemExit(f"{title}: changes beyond {sorted(added | changing)}:\n" + "\n".join(wrong[:20]))
-        line = f"adds {', '.join(sorted(added))}" + (f"; {changed} values of {', '.join(sorted(changing))} change"
+        line = f"on {build}, adds {', '.join(sorted(added))}" + (f"; {changed} values of {', '.join(sorted(changing))} change"
                                                     if changed else "")
         out.append((title, base, text, line))
     return out
@@ -181,7 +189,7 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
 
     pages = []
     for article in kind.PAGES:
-        text = (HERE / "sandbox" / f"{article}.wiki").read_text(encoding="utf-8")
+        text = (HERE / "sandbox" / f"{article.replace('/', ' - ')}.wiki").read_text(encoding="utf-8")
         pages.append((f"{ROOT}/{article}", re.sub(r"\[\[\s*Category\s*:[^\]]*\]\]", "", text, flags=re.I)))
     parts = [f"W28 kind {number}: what a later go would write. Nothing here changes a live page.", "== Modules =="]
     for title, base, text, what in modules(kind, wiki):

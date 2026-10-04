@@ -87,12 +87,12 @@ def main() -> None:
                          post=True)
         expanded = got["expandtemplates"]["wikitext"]
         kept = re.sub(r"\[\[\s*Category\s*:(?!\s*" + re.escape(GADGET_CATEGORY) + r")[^\]]*\]\]", "", expanded)
-        (OUT / f"{article}.wiki").write_text(kept, encoding="utf-8", newline="\n")
+        (OUT / f"{article.replace('/', ' - ')}.wiki").write_text(kept, encoding="utf-8", newline="\n")
         parsed = wiki._call({"action": "parse", "formatversion": "2", "title": article, "text": live,
                              "prop": "text", "disablelimitreport": "1", "templatesandboxtitle": module,
                              "templatesandboxtext": module_text, "templatesandboxcontentmodel": "Scribunto"},
                             post=True)["parse"]["text"]
-        (OUT / f"{article}.html").write_text(parsed, encoding="utf-8", newline="\n")
+        (OUT / f"{article.replace('/', ' - ')}.html").write_text(parsed, encoding="utf-8", newline="\n")
         body = re.sub(r"<style[^>]*>.*?</style>", "", parsed, flags=re.S)
         print(json.dumps({
             "article": article,

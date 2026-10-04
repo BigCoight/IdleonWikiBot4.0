@@ -8,7 +8,14 @@ publish. Nothing here is sent to the wiki.
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.subjects import clamworks, royal_armory, zenith_market
+from idleonwikibot.core.wiki.subjects import (
+    clamworks,
+    classes,
+    royal_armory,
+    tasks,
+    worship,
+    zenith_market,
+)
 from idleonwikibot.core.wiki.subjects.spelunking.page import spelunking_data
 
 # --- Module:RoyalArmory ------------------------------------------------------
@@ -193,3 +200,79 @@ local function clamFill(one)
 end"""
 DRAFTS_BY_TITLE["Module:Clamworks"] = [(CL_OLD, CL_NEW)]
 PAGES["The Clamworks"] = ("Module:Clamworks", clamworks.clamworks_data)
+
+# --- Module:Classes, Module:Tasks, Module:Worship: hand-written fills onto PerLevel
+
+CA_OLD = """local function curve(one)
+    local x1, x2 = plain(one.x1), plain(one.x2)
+    if one.form == 'decay' then
+        return "'''{" .. x1 .. ' × lv ÷ (' .. x2 .. " + lv)}'''"
+    elseif one.form == 'decayMulti' then
+        return "'''{1 + " .. x1 .. ' × lv ÷ (' .. x2 .. " + lv)}'''"
+    elseif one.form == 'intervalAdd' then
+        return "'''{" .. x1 .. ' + 1 per ' .. x2 .. " lv}'''"
+    end
+    return "'''(" .. x1 .. '/' .. x2 .. ' ' .. one.form .. ")'''"
+end"""
+CA_NEW = """--
+-- Module:PerLevel writes the three kinds, so the row's level box (the class
+-- level) computes them; the bonus counts the level less `from`, its offset.
+local PerLevel = require('Module:PerLevel')
+
+local function curve(one)
+    local x1, x2 = plain(one.x1), plain(one.x2)
+    if one.form == 'decay' or one.form == 'decayMulti' or one.form == 'intervalAdd' then
+        return "'''" .. PerLevel.text({ kind = one.form, x1 = one.x1, x2 = one.x2, offset = -(one.from or 0) }) .. "'''"
+    end
+    return "'''(" .. x1 .. '/' .. x2 .. ' ' .. one.form .. ")'''"
+end"""
+TA_OLD = """    text = text:gsub('{', function() return '{' .. per .. ' per level}' end)"""
+TA_NEW = """    -- Module:PerLevel's fill: the row's level box (purchases made) computes it.
+    text = text:gsub('{', function()
+        return require('Module:PerLevel').text({ kind = 'add', per = one.bonusPerPurchase })
+    end)"""
+TA_ROW_OLD = """        rows[#rows + 1] = { key = one.position + 1, cells = {
+            image = image ~= '' and ('[[File:' .. image .. '.png|50px|link=]]') or '',"""
+TA_ROW_NEW = """        rows[#rows + 1] = { key = one.position + 1, maxLevel = one.maxPurchases, cells = {
+            image = image ~= '' and ('[[File:' .. image .. '.png|50px|link=]]') or '',"""
+WO_OLD = """local function perLevel(value)
+    if not value then return 'X' end
+    return "'''{" .. string.format('%.10g', value) .. ' + ' .. string.format('%.10g', value / 10) .. " per level past 1}'''"
+end"""
+WO_NEW = """--
+-- Module:PerLevel's fill, counted from level 1, so the row's level box computes it.
+local function perLevel(value)
+    if not value then return 'X' end
+    return "'''" .. require('Module:PerLevel').text({ kind = 'add', per = value / 10, base = value, offset = -1 }) .. "'''"
+end"""
+WO_ROW_OLD = """        rows[#rows + 1] = { key = one.name, cells = {
+            wave = '{{Icons|' .. one.soul .. '}} ' .. string.format('%.0f', one.wave),"""
+WO_ROW_NEW = """        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
+            wave = '{{Icons|' .. one.soul .. '}} ' .. string.format('%.0f', one.wave),"""
+DRAFTS_BY_TITLE["Module:Classes"] = [(CA_OLD, CA_NEW)]
+DRAFTS_BY_TITLE["Module:Tasks"] = [(TA_OLD, TA_NEW), (TA_ROW_OLD, TA_ROW_NEW)]
+DRAFTS_BY_TITLE["Module:Worship"] = [(WO_OLD, WO_NEW), (WO_ROW_OLD, WO_ROW_NEW)]
+PAGES["Classes"] = ("Module:Classes", classes.classes_data)
+PAGES["Tasks/Blunder Hills"] = ("Module:Tasks", tasks.tasks_data)
+PAGES["Worship"] = ("Module:Worship", worship.worship_data)
+
+#: The sandbox pass and the publish: the pages a later go writes, and what changes.
+MODULES = [
+    ("Module:RoyalArmory", "Each upgrade's fills computed by its level box; its cost lines on Cost to Max."),
+    ("Module:Spelunking", "The shop's fills and cost lines (formula read by name); the chapters' curves through "
+     "Module:PerLevel; the effect passed to Autolink as 1=."),
+    ("Module:ZenithMarket", "Each purchase's fills computed by its level box; its cost lines on Cost to Max."),
+    ("Module:Clamworks", "The fills through Module:PerLevel (all but MULTI-SCALPING's and CLAM COMRADES' $)."),
+    ("Module:Classes", "The family bonuses through Module:PerLevel, counted from the class level less `from`."),
+    ("Module:Tasks", "Each Merit Shop purchase's bonus through Module:PerLevel; its box capped at the purchases."),
+    ("Module:Worship", "Each prayer's bonus and curse through Module:PerLevel, from level 1; its box capped."),
+]
+DataEntry = tuple[str, ...] | tuple[object, ...]
+DATA: dict[str, DataEntry] = {
+    "Module:RoyalArmory/data.json": ("royal_armory", "royal_armory_data", "upgrades", {"costFormula"}, set()),
+    # On 1.21 live, whose text fields the code now splits differently: rows are matched on
+    # the name and what the cost formula is computed from, and the rest stays as live.
+    "Module:Spelunking/data.json": ("spelunking.page", "spelunking_data", "upgrades", {"costFormula"}, set(),
+                                    {"name", "costBase", "costIncrement", "maxLevel", "column", "tier"}),
+    "Module:ZenithMarket/data.json": ("zenith_market", "zenith_market_data", "purchases", {"costFormula"}, set()),
+}
