@@ -1,0 +1,1437 @@
+{
+	"_generated": {
+		"by": "IdleonWikiBot",
+		"from": "1.22",
+		"notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
+		"lines": 122
+	},
+	"lines": [
+		{
+			"name": "Account LV",
+			"nameKey": "Account LV",
+			"position": 0,
+			"unlockLevel": 350,
+			"keyQuantity": 7000,
+			"totalValue": 1500,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Account Skills LV",
+			"nameKey": "Account Skills LV",
+			"position": 1,
+			"unlockLevel": 390,
+			"keyQuantity": 18000,
+			"totalValue": 1200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Talent Max LV (Tap for more info)",
+			"nameKey": "Total Talent Max LV (Tap for more info)",
+			"position": 2,
+			"unlockLevel": 430,
+			"keyQuantity": 12000,
+			"totalValue": 600,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Items Found",
+			"nameKey": "Items Found",
+			"position": 3,
+			"unlockLevel": 470,
+			"keyQuantity": 1800,
+			"totalValue": 1300,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Bubble LV",
+			"nameKey": "Total Bubble LV",
+			"position": 4,
+			"unlockLevel": 510,
+			"keyQuantity": 1000000,
+			"totalValue": 1750,
+			"scaling": "boundedDecay",
+			"scalingId": 4
+		},
+		{
+			"name": "Stamp Total LV",
+			"nameKey": "Stamp Total LV",
+			"position": 5,
+			"unlockLevel": 550,
+			"keyQuantity": 10000,
+			"totalValue": 1000,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Cards Total LV",
+			"nameKey": "Cards Total LV",
+			"position": 6,
+			"unlockLevel": 590,
+			"keyQuantity": 1344,
+			"totalValue": 1000,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Statue Total LV",
+			"nameKey": "Statue Total LV",
+			"position": 7,
+			"unlockLevel": 630,
+			"keyQuantity": 2300,
+			"totalValue": 600,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Achievements Completed",
+			"nameKey": "Total Achievements Completed",
+			"position": 8,
+			"unlockLevel": 670,
+			"keyQuantity": 266,
+			"totalValue": 850,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Unique Quests Completed",
+			"nameKey": "Unique Quests Completed",
+			"position": 9,
+			"unlockLevel": 710,
+			"keyQuantity": 323,
+			"totalValue": 500,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Tasks Completed",
+			"nameKey": "Total Tasks Completed",
+			"position": 10,
+			"unlockLevel": 750,
+			"keyQuantity": 470,
+			"totalValue": 470,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Vault Upgrade bonus LV",
+			"nameKey": "Vault Upgrade bonus LV",
+			"position": 11,
+			"unlockLevel": 790,
+			"keyQuantity": 1200,
+			"totalValue": 1200,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Most Money held in Storage",
+			"nameKey": "Most Money held in Storage",
+			"position": 12,
+			"unlockLevel": 830,
+			"keyQuantity": 25,
+			"totalValue": 500,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Most Spore Caps held in Inventory at once",
+			"nameKey": "Most Spore Caps held in Inventory at once",
+			"position": 13,
+			"unlockLevel": 870,
+			"keyQuantity": 9,
+			"totalValue": 200,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Total Colosseum Score",
+			"nameKey": "Total Colosseum Score",
+			"position": 14,
+			"unlockLevel": 910,
+			"keyQuantity": 10,
+			"totalValue": 200,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Trophies Found",
+			"nameKey": "Trophies Found",
+			"position": 15,
+			"unlockLevel": 950,
+			"keyQuantity": 22,
+			"totalValue": 700,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Nametags Found",
+			"nameKey": "Nametags Found",
+			"position": 16,
+			"unlockLevel": 990,
+			"keyQuantity": 20,
+			"totalValue": 700,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Premium Hats Found",
+			"nameKey": "Premium Hats Found",
+			"position": 17,
+			"unlockLevel": 1030,
+			"keyQuantity": 75,
+			"totalValue": 700,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Best Spiketrap Surprise round",
+			"nameKey": "Best Spiketrap Surprise round",
+			"position": 18,
+			"unlockLevel": 1070,
+			"keyQuantity": 13,
+			"totalValue": 100,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Tournaments Registrations",
+			"nameKey": "Tournaments Registrations",
+			"position": 19,
+			"unlockLevel": 1110,
+			"keyQuantity": 365,
+			"totalValue": 365,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Lava Dev Streams watched",
+			"nameKey": "Lava Dev Streams watched",
+			"position": 20,
+			"unlockLevel": 1150,
+			"keyQuantity": 20,
+			"totalValue": 250,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Minigame Highscore",
+			"nameKey": "Total Minigame Highscore",
+			"position": 21,
+			"unlockLevel": 1190,
+			"keyQuantity": 450,
+			"totalValue": 100,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total AFK Hours claimed",
+			"nameKey": "Total AFK Hours claimed",
+			"position": 22,
+			"unlockLevel": 1230,
+			"keyQuantity": 2000000,
+			"totalValue": 350,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "DPS Record on Shimmer Island",
+			"nameKey": "DPS Record on Shimmer Island",
+			"position": 23,
+			"unlockLevel": 1270,
+			"keyQuantity": 20,
+			"totalValue": 350,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Total Arcade Gold Ball Shop Upgrade LV",
+			"nameKey": "Total Arcade Gold Ball Shop Upgrade LV",
+			"position": 24,
+			"unlockLevel": 1310,
+			"keyQuantity": 6800,
+			"totalValue": 1200,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Most Balls earned from LBoFaF",
+			"nameKey": "Most Balls earned from LBoFaF",
+			"position": 25,
+			"unlockLevel": 1350,
+			"keyQuantity": 1000,
+			"totalValue": 150,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Jackpots Hit in Arcade",
+			"nameKey": "Jackpots Hit in Arcade",
+			"position": 26,
+			"unlockLevel": 1390,
+			"keyQuantity": 4,
+			"totalValue": 80,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Star Talent Points Owned",
+			"nameKey": "Star Talent Points Owned",
+			"position": 27,
+			"unlockLevel": 1430,
+			"keyQuantity": 2500,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Average kills for a Crystal Spawn",
+			"nameKey": "Average kills for a Crystal Spawn",
+			"position": 28,
+			"unlockLevel": 1470,
+			"keyQuantity": 30,
+			"totalValue": 350,
+			"scaling": "inverseDecay",
+			"scalingId": 3
+		},
+		{
+			"name": "Dungeon Rank",
+			"nameKey": "Dungeon Rank",
+			"position": 29,
+			"unlockLevel": 1510,
+			"keyQuantity": 30,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Highest Drop Rate Multi",
+			"nameKey": "Highest Drop Rate Multi",
+			"position": 30,
+			"unlockLevel": 1550,
+			"keyQuantity": 40,
+			"totalValue": 350,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Constellations Completed",
+			"nameKey": "Constellations Completed",
+			"position": 31,
+			"unlockLevel": 1590,
+			"keyQuantity": 49,
+			"totalValue": 300,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Unique Obols Found",
+			"nameKey": "Unique Obols Found",
+			"position": 32,
+			"unlockLevel": 1630,
+			"keyQuantity": 107,
+			"totalValue": 250,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Vial LV",
+			"nameKey": "Total Vial LV",
+			"position": 33,
+			"unlockLevel": 1670,
+			"keyQuantity": 962,
+			"totalValue": 600,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Sigil LV",
+			"nameKey": "Total Sigil LV",
+			"position": 34,
+			"unlockLevel": 1710,
+			"keyQuantity": 120,
+			"totalValue": 500,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Post Office PO Boxes Earned",
+			"nameKey": "Post Office PO Boxes Earned",
+			"position": 35,
+			"unlockLevel": 1750,
+			"keyQuantity": 20000,
+			"totalValue": 300,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Highest Killroy Score on a Warrior",
+			"nameKey": "Highest Killroy Score on a Warrior",
+			"position": 36,
+			"unlockLevel": 1795,
+			"keyQuantity": 3000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Highest Killroy Score on an Archer",
+			"nameKey": "Highest Killroy Score on an Archer",
+			"position": 37,
+			"unlockLevel": 1840,
+			"keyQuantity": 3000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Highest Killroy Score on a Mage",
+			"nameKey": "Highest Killroy Score on a Mage",
+			"position": 38,
+			"unlockLevel": 1885,
+			"keyQuantity": 3000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Megafeathers Earned from Orion",
+			"nameKey": "Megafeathers Earned from Orion",
+			"position": 39,
+			"unlockLevel": 1930,
+			"keyQuantity": 12,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Megafish Earned from Poppy",
+			"nameKey": "Megafish Earned from Poppy",
+			"position": 40,
+			"unlockLevel": 1975,
+			"keyQuantity": 12,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Megaflesh Earned from Bubba",
+			"nameKey": "Megaflesh Earned from Bubba",
+			"position": 41,
+			"unlockLevel": 2020,
+			"keyQuantity": 12,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Fastest Time to kill Chaotic Efaunt (in Seconds)",
+			"nameKey": "Fastest Time to kill Chaotic Efaunt (in Seconds)",
+			"position": 42,
+			"unlockLevel": 2065,
+			"keyQuantity": 10,
+			"totalValue": 200,
+			"scaling": "inverseDecay",
+			"scalingId": 3
+		},
+		{
+			"name": "Largest Oak Log Printer Sample",
+			"nameKey": "Largest Oak Log Printer Sample",
+			"position": 43,
+			"unlockLevel": 2110,
+			"keyQuantity": 9,
+			"totalValue": 400,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Largest Copper Ore Printer Sample",
+			"nameKey": "Largest Copper Ore Printer Sample",
+			"position": 44,
+			"unlockLevel": 2155,
+			"keyQuantity": 9,
+			"totalValue": 400,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Largest Spore Cap Printer Sample",
+			"nameKey": "Largest Spore Cap Printer Sample",
+			"position": 45,
+			"unlockLevel": 2200,
+			"keyQuantity": 9,
+			"totalValue": 300,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Largest Goldfish Printer Sample",
+			"nameKey": "Largest Goldfish Printer Sample",
+			"position": 46,
+			"unlockLevel": 2245,
+			"keyQuantity": 9,
+			"totalValue": 300,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Largest Fly Printer Sample",
+			"nameKey": "Largest Fly Printer Sample",
+			"position": 47,
+			"unlockLevel": 2290,
+			"keyQuantity": 9,
+			"totalValue": 300,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Total Best Wave in Worship",
+			"nameKey": "Total Best Wave in Worship",
+			"position": 48,
+			"unlockLevel": 2335,
+			"keyQuantity": 1000,
+			"totalValue": 300,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Best Non Duplicate Goblin Gorefest Wave",
+			"nameKey": "Best Non Duplicate Goblin Gorefest Wave",
+			"position": 49,
+			"unlockLevel": 2380,
+			"keyQuantity": 120,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Prayer Upgrade LV",
+			"nameKey": "Total Prayer Upgrade LV",
+			"position": 50,
+			"unlockLevel": 2425,
+			"keyQuantity": 673,
+			"totalValue": 200,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Digits of all Deathnote Kills",
+			"nameKey": "Total Digits of all Deathnote Kills",
+			"position": 51,
+			"unlockLevel": 2470,
+			"keyQuantity": 700,
+			"totalValue": 600,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Most Giants Killed in a Single Week",
+			"nameKey": "Most Giants Killed in a Single Week",
+			"position": 52,
+			"unlockLevel": 2515,
+			"keyQuantity": 25,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Refinery Rank",
+			"nameKey": "Total Refinery Rank",
+			"position": 53,
+			"unlockLevel": 2560,
+			"keyQuantity": 120,
+			"totalValue": 450,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Atom Upgrade LV",
+			"nameKey": "Total Atom Upgrade LV",
+			"position": 54,
+			"unlockLevel": 2605,
+			"keyQuantity": 150,
+			"totalValue": 400,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Construct Buildings LV",
+			"nameKey": "Total Construct Buildings LV",
+			"position": 55,
+			"unlockLevel": 2650,
+			"keyQuantity": 4000,
+			"totalValue": 900,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Equinox Clouds Completed",
+			"nameKey": "Equinox Clouds Completed",
+			"position": 56,
+			"unlockLevel": 2695,
+			"keyQuantity": 31,
+			"totalValue": 750,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Most Greenstacks in Storage",
+			"nameKey": "Most Greenstacks in Storage",
+			"position": 57,
+			"unlockLevel": 2740,
+			"keyQuantity": 150,
+			"totalValue": 600,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Cooking Meals LV",
+			"nameKey": "Total Cooking Meals LV",
+			"position": 58,
+			"unlockLevel": 2785,
+			"keyQuantity": 5400,
+			"totalValue": 750,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Kitchen Upgrade LV",
+			"nameKey": "Total Kitchen Upgrade LV",
+			"position": 59,
+			"unlockLevel": 2830,
+			"keyQuantity": 8000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Highest Power Mob",
+			"nameKey": "Highest Power Mob",
+			"position": 60,
+			"unlockLevel": 2875,
+			"keyQuantity": 5,
+			"totalValue": 150,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Fastest Time reaching Round 100 Arena (in Seconds)",
+			"nameKey": "Fastest Time reaching Round 100 Arena (in Seconds)",
+			"position": 61,
+			"unlockLevel": 2930,
+			"keyQuantity": 50,
+			"totalValue": 180,
+			"scaling": "inverseDecay",
+			"scalingId": 3
+		},
+		{
+			"name": "Total Shiny Mob LV",
+			"nameKey": "Total Shiny Mob LV",
+			"position": 62,
+			"unlockLevel": 2985,
+			"keyQuantity": 750,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Mob Breedability LV",
+			"nameKey": "Total Mob Breedability LV",
+			"position": 63,
+			"unlockLevel": 3040,
+			"keyQuantity": 500,
+			"totalValue": 200,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Lab Chips Owned",
+			"nameKey": "Total Lab Chips Owned",
+			"position": 64,
+			"unlockLevel": 3095,
+			"keyQuantity": 100,
+			"totalValue": 150,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Rift Levels Completed",
+			"nameKey": "Rift Levels Completed",
+			"position": 65,
+			"unlockLevel": 3150,
+			"keyQuantity": 49,
+			"totalValue": 500,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Onyx Statues",
+			"nameKey": "Total Onyx Statues",
+			"position": 66,
+			"unlockLevel": 3205,
+			"keyQuantity": 28,
+			"totalValue": 450,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Artifacts Found",
+			"nameKey": "Total Artifacts Found",
+			"position": 67,
+			"unlockLevel": 3260,
+			"keyQuantity": 185,
+			"totalValue": 1000,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Boat Upgrade LV",
+			"nameKey": "Total Boat Upgrade LV",
+			"position": 68,
+			"unlockLevel": 3315,
+			"keyQuantity": 10000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Gold Bar Sailing Treasure Owned",
+			"nameKey": "Gold Bar Sailing Treasure Owned",
+			"position": 69,
+			"unlockLevel": 3370,
+			"keyQuantity": 14,
+			"totalValue": 200,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Highest Captain LV",
+			"nameKey": "Highest Captain LV",
+			"position": 70,
+			"unlockLevel": 3425,
+			"keyQuantity": 25,
+			"totalValue": 150,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Most Gaming Bits Owned",
+			"nameKey": "Most Gaming Bits Owned",
+			"position": 71,
+			"unlockLevel": 3480,
+			"keyQuantity": 80,
+			"totalValue": 400,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Total Gaming Plants Evolved",
+			"nameKey": "Total Gaming Plants Evolved",
+			"position": 72,
+			"unlockLevel": 3535,
+			"keyQuantity": 100000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Best Gold Nugget",
+			"nameKey": "Best Gold Nugget",
+			"position": 73,
+			"unlockLevel": 3590,
+			"keyQuantity": 9,
+			"totalValue": 200,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Highest Immortal Snail LV",
+			"nameKey": "Highest Immortal Snail LV",
+			"position": 74,
+			"unlockLevel": 3645,
+			"keyQuantity": 50,
+			"totalValue": 300,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Rat King Crowns Reclaimed",
+			"nameKey": "Rat King Crowns Reclaimed",
+			"position": 75,
+			"unlockLevel": 3700,
+			"keyQuantity": 100,
+			"totalValue": 400,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "God Rank in Divinity",
+			"nameKey": "God Rank in Divinity",
+			"position": 76,
+			"unlockLevel": 3755,
+			"keyQuantity": 10,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Fastest Time to Kill 200 Tremor Wurms (in Seconds)",
+			"nameKey": "Fastest Time to Kill 200 Tremor Wurms (in Seconds)",
+			"position": 77,
+			"unlockLevel": 3810,
+			"keyQuantity": 30,
+			"totalValue": 150,
+			"scaling": "inverseDecay",
+			"scalingId": 3
+		},
+		{
+			"name": "Total Opals Found",
+			"nameKey": "Total Opals Found",
+			"position": 78,
+			"unlockLevel": 3865,
+			"keyQuantity": 500,
+			"totalValue": 400,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total LV of Cavern Villagers",
+			"nameKey": "Total LV of Cavern Villagers",
+			"position": 79,
+			"unlockLevel": 3920,
+			"keyQuantity": 200,
+			"totalValue": 350,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Digits of all Cavern Resources",
+			"nameKey": "Total Digits of all Cavern Resources",
+			"position": 80,
+			"unlockLevel": 3975,
+			"keyQuantity": 500,
+			"totalValue": 750,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Resource Layers Destroyed",
+			"nameKey": "Total Resource Layers Destroyed",
+			"position": 81,
+			"unlockLevel": 4040,
+			"keyQuantity": 150,
+			"totalValue": 350,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Best Dawg Den score",
+			"nameKey": "Best Dawg Den score",
+			"position": 82,
+			"unlockLevel": 4105,
+			"keyQuantity": 7,
+			"totalValue": 250,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Best Bravery Monument Round",
+			"nameKey": "Best Bravery Monument Round",
+			"position": 83,
+			"unlockLevel": 4170,
+			"keyQuantity": 50,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Best Justice Monument Round",
+			"nameKey": "Best Justice Monument Round",
+			"position": 84,
+			"unlockLevel": 4235,
+			"keyQuantity": 200,
+			"totalValue": 250,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Best Wisdom Monument Round",
+			"nameKey": "Best Wisdom Monument Round",
+			"position": 85,
+			"unlockLevel": 4300,
+			"keyQuantity": 18,
+			"totalValue": 250,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Gambit Time (in Seconds)",
+			"nameKey": "Total Gambit Time (in Seconds)",
+			"position": 86,
+			"unlockLevel": 4365,
+			"keyQuantity": 3600,
+			"totalValue": 400,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Best Pure Memory Round Reached",
+			"nameKey": "Best Pure Memory Round Reached",
+			"position": 87,
+			"unlockLevel": 4430,
+			"keyQuantity": 13,
+			"totalValue": 50,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Crops Discovered",
+			"nameKey": "Total Crops Discovered",
+			"position": 88,
+			"unlockLevel": 4495,
+			"keyQuantity": 120,
+			"totalValue": 350,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Golden Food Beanstacks",
+			"nameKey": "Total Golden Food Beanstacks",
+			"position": 89,
+			"unlockLevel": 4560,
+			"keyQuantity": 30,
+			"totalValue": 400,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Highest Crop OG",
+			"nameKey": "Highest Crop OG",
+			"position": 90,
+			"unlockLevel": 4625,
+			"keyQuantity": 6,
+			"totalValue": 200,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Total Land Rank",
+			"nameKey": "Total Land Rank",
+			"position": 91,
+			"unlockLevel": 4690,
+			"keyQuantity": 5000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Largest Magic Bean Trade",
+			"nameKey": "Largest Magic Bean Trade",
+			"position": 92,
+			"unlockLevel": 4755,
+			"keyQuantity": 1000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Farming Stickers Found",
+			"nameKey": "Farming Stickers Found",
+			"position": 93,
+			"unlockLevel": 4820,
+			"keyQuantity": 150,
+			"totalValue": 300,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Ninja Floors Unlocked",
+			"nameKey": "Ninja Floors Unlocked",
+			"position": 94,
+			"unlockLevel": 4885,
+			"keyQuantity": 12,
+			"totalValue": 250,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Jade Emporium Upgrades Purchased",
+			"nameKey": "Jade Emporium Upgrades Purchased",
+			"position": 95,
+			"unlockLevel": 4950,
+			"keyQuantity": 50,
+			"totalValue": 700,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Ninja Knowledge Upgrades LV",
+			"nameKey": "Total Ninja Knowledge Upgrades LV",
+			"position": 96,
+			"unlockLevel": 5015,
+			"keyQuantity": 5000,
+			"totalValue": 500,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Career Summoning Wins",
+			"nameKey": "Total Career Summoning Wins",
+			"position": 97,
+			"unlockLevel": 5080,
+			"keyQuantity": 160,
+			"totalValue": 500,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Summoning Upgrades LV",
+			"nameKey": "Total Summoning Upgrades LV",
+			"position": 98,
+			"unlockLevel": 5145,
+			"keyQuantity": 10000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Familiars Owned in Summoning",
+			"nameKey": "Familiars Owned in Summoning",
+			"position": 99,
+			"unlockLevel": 5210,
+			"keyQuantity": 600,
+			"totalValue": 150,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Summoning Boss Stone victories",
+			"nameKey": "Total Summoning Boss Stone victories",
+			"position": 100,
+			"unlockLevel": 5275,
+			"keyQuantity": 28,
+			"totalValue": 300,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Most DMG Dealt to Gravestone in a Weekly Battle",
+			"nameKey": "Most DMG Dealt to Gravestone in a Weekly Battle",
+			"position": 101,
+			"unlockLevel": 5355,
+			"keyQuantity": 300000,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Most Tottoise in Storage",
+			"nameKey": "Most Tottoise in Storage",
+			"position": 102,
+			"unlockLevel": 5435,
+			"keyQuantity": 5,
+			"totalValue": 150,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Best Deathbringer Max Damage in Wraith Mode",
+			"nameKey": "Best Deathbringer Max Damage in Wraith Mode",
+			"position": 103,
+			"unlockLevel": 5515,
+			"keyQuantity": 10,
+			"totalValue": 400,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Best Windwalker Max Damage in Tempest Mode",
+			"nameKey": "Best Windwalker Max Damage in Tempest Mode",
+			"position": 104,
+			"unlockLevel": 5595,
+			"keyQuantity": 10,
+			"totalValue": 400,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Best Arcane Cultist Max Damage in Arcanist Mode",
+			"nameKey": "Best Arcane Cultist Max Damage in Arcanist Mode",
+			"position": 105,
+			"unlockLevel": 5675,
+			"keyQuantity": 10,
+			"totalValue": 400,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Total Royal Statue LV",
+			"nameKey": "Total Royal Statue LV",
+			"position": 106,
+			"unlockLevel": 5755,
+			"keyQuantity": 100,
+			"totalValue": 600,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Royal Guardian Outposts Built",
+			"nameKey": "Royal Guardian Outposts Built",
+			"position": 107,
+			"unlockLevel": 5835,
+			"keyQuantity": 65,
+			"totalValue": 650,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Resource Grade",
+			"nameKey": "Total Resource Grade",
+			"position": 108,
+			"unlockLevel": 5915,
+			"keyQuantity": 1000,
+			"totalValue": 600,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Spirited Valley Emperor Boss Kills",
+			"nameKey": "Spirited Valley Emperor Boss Kills",
+			"position": 109,
+			"unlockLevel": 5995,
+			"keyQuantity": 100,
+			"totalValue": 400,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Coral Reef upgrades",
+			"nameKey": "Total Coral Reef upgrades",
+			"position": 110,
+			"unlockLevel": 6075,
+			"keyQuantity": 37,
+			"totalValue": 400,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Spelunk Shop Upgrades LV",
+			"nameKey": "Total Spelunk Shop Upgrades LV",
+			"position": 111,
+			"unlockLevel": 6155,
+			"keyQuantity": 2000,
+			"totalValue": 500,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Total Spelunk Discoveries made",
+			"nameKey": "Total Spelunk Discoveries made",
+			"position": 112,
+			"unlockLevel": 6235,
+			"keyQuantity": 90,
+			"totalValue": 300,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Deepest Depth reached in a single Delve",
+			"nameKey": "Deepest Depth reached in a single Delve",
+			"position": 113,
+			"unlockLevel": 6315,
+			"keyQuantity": 100,
+			"totalValue": 300,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Biggest Haul in a single Delve",
+			"nameKey": "Biggest Haul in a single Delve",
+			"position": 114,
+			"unlockLevel": 6395,
+			"keyQuantity": 25,
+			"totalValue": 300,
+			"scaling": "decayLog",
+			"scalingId": 1
+		},
+		{
+			"name": "Highest leveled Spelunker",
+			"nameKey": "Highest leveled Spelunker",
+			"position": 115,
+			"unlockLevel": 6475,
+			"keyQuantity": 200,
+			"totalValue": 200,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Minehead Opponents Defeated",
+			"nameKey": "Minehead Opponents Defeated",
+			"position": 116,
+			"unlockLevel": 6555,
+			"keyQuantity": 40,
+			"totalValue": 600,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Research Grid Upgrades",
+			"nameKey": "Total Research Grid Upgrades",
+			"position": 117,
+			"unlockLevel": 6635,
+			"keyQuantity": 109,
+			"totalValue": 750,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Total Glimbo Trades",
+			"nameKey": "Total Glimbo Trades",
+			"position": 118,
+			"unlockLevel": 6715,
+			"keyQuantity": 1500,
+			"totalValue": 400,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Unique Sushi Created",
+			"nameKey": "Unique Sushi Created",
+			"position": 119,
+			"unlockLevel": 6795,
+			"keyQuantity": 64,
+			"totalValue": 800,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		},
+		{
+			"name": "Button Presses",
+			"nameKey": "Button Presses",
+			"position": 120,
+			"unlockLevel": 6875,
+			"keyQuantity": 300,
+			"totalValue": 500,
+			"scaling": "decay",
+			"scalingId": 0
+		},
+		{
+			"name": "Successful Jelly Operations",
+			"nameKey": "Successful Jelly Operations",
+			"position": 121,
+			"unlockLevel": 6955,
+			"keyQuantity": 72,
+			"totalValue": 800,
+			"scaling": "linearToMax",
+			"scalingId": 2
+		}
+	],
+	"bonuses": {
+		"pages": [
+			{
+				"bonus": 0,
+				"text": "+{% DMG",
+				"beside": null,
+				"coefficient": 10,
+				"from": 0,
+				"step": 100,
+				"power": 0.7,
+				"slot": null,
+				"upgrade": null
+			},
+			{
+				"bonus": 1,
+				"text": "+{% Skill Eff",
+				"beside": null,
+				"coefficient": 4,
+				"from": 4000,
+				"step": 100,
+				"power": 0.7,
+				"slot": 196,
+				"upgrade": null
+			},
+			{
+				"bonus": 2,
+				"text": "+{% Drop Rate",
+				"beside": null,
+				"coefficient": 2,
+				"from": 8000,
+				"step": 100,
+				"power": 0.7,
+				"slot": 197,
+				"upgrade": null
+			},
+			{
+				"bonus": 6,
+				"text": "+{% DMG",
+				"beside": 0,
+				"coefficient": 4,
+				"from": 0,
+				"step": 1000,
+				"power": 0.4,
+				"slot": null,
+				"upgrade": "Golden Tome"
+			},
+			{
+				"bonus": 7,
+				"text": "+{% Drop Rate",
+				"beside": 2,
+				"coefficient": 3,
+				"from": 0,
+				"step": 1000,
+				"power": 0.3,
+				"slot": null,
+				"upgrade": "Singed Tome"
+			}
+		],
+		"bubbles": [
+			{
+				"name": "TOME STRENGTH",
+				"cauldron": "Power Cauldron",
+				"number": 28,
+				"text": "+{% STR for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+				"curve": "decay",
+				"x1": 2.5,
+				"x2": 60
+			},
+			{
+				"name": "TOME AGILITY",
+				"cauldron": "Quicc Cauldron",
+				"number": 29,
+				"text": "+{% AGI for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+				"curve": "decay",
+				"x1": 2.5,
+				"x2": 60
+			},
+			{
+				"name": "TOME WISDOM",
+				"cauldron": "High-IQ Cauldron",
+				"number": 29,
+				"text": "+{% WIS for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+				"curve": "decay",
+				"x1": 2.5,
+				"x2": 60
+			},
+			{
+				"name": "CROP CHAPTER",
+				"cauldron": "Power Cauldron",
+				"number": 30,
+				"text": "+{% Crop Evolution chance for every 2000 Tome Completion Points above 5000.",
+				"curve": "decay",
+				"x1": 12,
+				"x2": 50
+			},
+			{
+				"name": "STEALTH CHAPTER",
+				"cauldron": "Quicc Cauldron",
+				"number": 30,
+				"text": "+{% Stealth (the stat that lowers detection rate in Sneaking) for every 2000 Tome Completion Points above 5000.",
+				"curve": "decay",
+				"x1": 10,
+				"x2": 50
+			},
+			{
+				"name": "ESSENCE CHAPTER",
+				"cauldron": "High-IQ Cauldron",
+				"number": 30,
+				"text": "+{% All Essence Gain for every 2000 Tome Completion Points above 5000.",
+				"curve": "decay",
+				"x1": 15,
+				"x2": 50
+			}
+		],
+		"epilogue": [
+			{
+				"index": 0,
+				"text": "}x Bones",
+				"most": 420,
+				"from": 7000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 1,
+				"text": "}x Villager EXP",
+				"most": 150,
+				"from": 1000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 2,
+				"text": "}x Dust",
+				"most": 750,
+				"from": 6000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 3,
+				"text": "}x Artifact Find",
+				"most": 100,
+				"from": 3000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 4,
+				"text": "}x Amber",
+				"most": 400,
+				"from": 15000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 5,
+				"text": "+{% Palette Luck",
+				"most": 200,
+				"from": 12000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 6,
+				"text": "}x Tachyon",
+				"most": 600,
+				"from": 5000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 7,
+				"text": "+{% Research XP",
+				"most": 20,
+				"from": 16000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 8,
+				"text": "}x Equinox",
+				"most": 220,
+				"from": 5000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			},
+			{
+				"index": 9,
+				"text": "+{% W7 Skill 3",
+				"most": 100,
+				"from": 17000,
+				"step": 100,
+				"power": 0.7,
+				"half": 25
+			}
+		]
+	}
+}

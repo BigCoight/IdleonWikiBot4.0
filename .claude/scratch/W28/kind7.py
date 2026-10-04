@@ -1,6 +1,6 @@
 """Calculators, set 7: the gem shop's purchases whose price climbs.
 
-`drafts.py --kind 7`, `render_drafts.py --kind 7`, `render_gemshop.py` and
+`drafts.py --kind 7`, `render_drafts.py --kind 7`, `render_rows.py 7` and
 `publish_kind.py 7 ...` read this. Nothing here is sent to the wiki.
 
 Gem Shop is drawn from Cargo by Template:GemShopTable/row, so its cost lines
@@ -52,7 +52,7 @@ DRAFTS_BY_TITLE: dict[str, list[tuple[str, str]]] = {
 PAGES = {
     "Gem Shop/Limited Specials": ("Module:LimitedSpecials", limited_specials.limited_specials_data),
 }
-#: Sandbox pages rendered by their own script (render_gemshop.py), not render_drafts.py.
+#: Sandbox pages rendered by render_rows.py, not render_drafts.py.
 SANDBOX_EXTRA = ["Gem Shop"]
 
 MODULES = [
@@ -72,3 +72,11 @@ GR_COST_OLD = """{{#expr:({{{MaxPurchases}}} / 2) * ({{{Cost|0}}} * 2 + {{{CostI
 GR_COST_NEW = """{{#expr:({{{MaxPurchases}}} / 2) * ({{{Cost|0}}} * 2 + {{{CostIncrement|0}}} * ({{{MaxPurchases}}} - 1))}}}}}}{{#ifexpr:{{{CostIncrement|0}}} > 0|<br/>{{#invoke:Gemshop|costs|{{{NameKey|}}}|{{{Cost|}}}}}}}</td>"""
 ARTICLES = {"Template:GemShopTable/row": [(GR_COST_OLD, GR_COST_NEW)]}
 ARTICLE_NOTES = {"Template:GemShopTable/row": "each purchase whose price climbs gets its cost lines"}
+
+from idleonwikibot.core.wiki.subjects import gemshop  # noqa: E402
+
+#: render_rows.py: the article, its row template, the module the row calls and its data.
+ROW_RENDER = {
+    "article": "Gem Shop", "row": "Template:GemShopTable/row", "module": "Module:Gemshop",
+    "call": "{{#invoke:Gemshop|costs|{{{NameKey|}}}|{{{Cost|}}}}}", "builder": gemshop.gem_shop_data,
+}
