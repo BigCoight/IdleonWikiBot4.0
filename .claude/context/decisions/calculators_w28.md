@@ -58,3 +58,13 @@ level past level 25, 50, 100") are not in the row's `{1 per level}` fill, so
 its level box gives 100 at level 100 where the card's text adds more. A bonus
 fill is W24's (fill every bonus to the per-level standard); reported to W24,
 not changed here.
+
+**8. W28 writes the per-level fills the seven unfilled upgrade tables lack**
+(Arcade, Royal Armory, Spelunking, Dungeon Items, Zenith Market, Research's
+grid, Clamworks), through `Module:PerLevel` in their own modules, then their
+cost lines. None of the seven is in W24's change; W24 is told, so its sweep
+skips them. Arcade is the curve draft. Real rows, measured: Arcade Base Damage
+(`add`, x1 1) at level 50 gives +50, next level 317, spent 7,359, to max
+25,098 (`ArcadeCost`, before the Gold Ball Stamp); Total Accuracy (`decay`, 60,
+100) at 50 gives +20%. Rejected: filing the fills to W24 and waiting, and cost
+lines with the bonus left as text.
