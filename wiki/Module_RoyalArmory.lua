@@ -68,7 +68,7 @@ local function lines(text)
     out = (out:gsub('%s*@[%s@]*', '@'))
     out = (out:gsub('^@', ''))
     out = (out:gsub('@$', ''))
-    return (out:gsub('@', '<br>'))
+    return T.glyphs((out:gsub('@', '<br>')), 'Royal Armory')
 end
 
 -- A description the bot did not fill: every mark stands for a number the game

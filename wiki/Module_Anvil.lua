@@ -220,7 +220,7 @@ function p.tab(frame)
     for _, recipe in ipairs(tab.recipes) do
         local costs = {}
         for _, cost in ipairs(recipe.costs) do
-            costs[#costs + 1] = '{{ItemDisplay|' .. cost.item .. '}} ' .. T.amount(cost.quantity)
+            costs[#costs + 1] = T.amount(cost.quantity) .. 'x {{ItemDisplay|' .. cost.item .. '}}'
         end
         rows[#rows + 1] = { key = recipe.item, cells = {
             craft = string.format('%d', recipe.craft), item = '{{ItemDisplay|' .. recipe.item .. '}}',

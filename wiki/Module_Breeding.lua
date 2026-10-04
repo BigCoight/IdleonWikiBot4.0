@@ -176,8 +176,8 @@ function p.upgrades(frame)
       -- Slot 0 is the game's "No Upgrade Selected", not an upgrade.
       if one.index ~= 0 then
         local picture = one.sprite and PICTURES[one.sprite]
-        local costs = '[[File:PetDeadCell.png|32px|link=]] Dead DNA: ' .. T.amount(one.dna)
-        if one.meal then costs = costs .. '<br/>' .. meal(one.meal) .. ': ' .. T.amount(one.mealCost) end
+        local costs = T.amount(one.dna) .. 'x [[File:PetDeadCell.png|32px|link=]] Dead DNA'
+        if one.meal then costs = costs .. '<br/>' .. T.amount(one.mealCost) .. 'x ' .. meal(one.meal) end
         local effect = one.effect ~= '' and ("'''(" .. one.effect .. ") Max: " .. T.amount(one.atMax) .. "'''") or ''
         if one.achievement then
             effect = effect .. "<br/>''" .. T.amount(one.achievement.times) .. 'x with the ' ..

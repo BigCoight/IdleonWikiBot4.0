@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **After W25 merges** (it uses W25's calculator gadget). The read-only grouping and three sandbox drafts are the first stop. |
+| **Status** | **Ready** (W25 merged 2026-10-04; it uses W25's calculator gadget and `Module:PerLevel`). The read-only grouping and three sandbox drafts are the first stop. |
 
 **Why this model.** Opus: formulas traced from the bot's rule-running repositories into calculators across some fifty data pages, each checked against the game at three levels.
 

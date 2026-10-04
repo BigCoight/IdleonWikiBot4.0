@@ -612,3 +612,11 @@ multipliers (1.44x at 100 purchases). `AllMasterclassDropz` and `ResearchEXPmult
 `1 + v/100` and `SpelunkingExpMulti` adds `v` to a percentage sum, so 1.44x applies as x1.0143.
 Bonuses 0, 1 and 2 are read as `Math.max(1, v)`."""
 underived = "the code is unambiguous; whether the shop's figure or the readers' is the intended one is a question of intent"
+
+[[question]]
+about = "JellyOperation, font-472.fnt"
+ask = "In the Jelly Operator cell text \"Each 狙 multiplies all DMG by +0.1x\", what does the sparkle drawn for 狙 stand for?"
+known = """The text is drawn in font 472, where character 29401 (狙) is a 14x14 pink and white
+sparkle. It is the sixth of the eight cell-special texts the cell panel splits on `,`. No
+other text in the bundle uses the character, and nothing on the panel names the sparkle."""
+underived = "the glyph is a picture with no name, and no text says what it counts"

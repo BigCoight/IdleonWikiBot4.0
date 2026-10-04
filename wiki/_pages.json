@@ -432,6 +432,10 @@
   "title": "Module:GameTable"
  },
  {
+  "file": "Module_GameTable_titles.json",
+  "title": "Module:GameTable/titles.json"
+ },
+ {
   "file": "Module_Gemshop.lua",
   "title": "Module:Gemshop"
  },
@@ -1294,5 +1298,9 @@
  {
   "file": "Template_GameTable_styles.css",
   "title": "Template:GameTable/styles.css"
+ },
+ {
+  "file": "Template_GameCalculator.wiki",
+  "title": "Template:GameCalculator"
  }
 ]

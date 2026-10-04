@@ -52,6 +52,48 @@ largest:
 4. **The Emperor showdowns caption** ("The first 0 showdowns") fixed:
    `Template:EmperorShowdowns` / `Module:Bosses` (W18) fills the count.
 
+## Modules that write per-level text themselves (from W25, 2026-10-04)
+
+Handed over by W25 with the maintainer's agreement. These modules write their
+per-level text by hand instead of through `Module:PerLevel`, so their rows get
+no level box and no calculator (the maintainer found Classes' Family Bonuses
+without one). Move each onto `Module:PerLevel`:
+
+- **Module:Classes** `curve()` (live 100983): writes `{x1 × lv ÷ (x2 + lv)}`,
+  `{1 + …}` and `{x1 + 1 per x2 lv}`; its level counts from `one.from`, which
+  PerLevel's `offset` field can carry.
+- **Module:Spelunking** (line 366): `{x1 per level}`.
+- **Module:Tasks** (line 195): `{per per level}`.
+- **Module:Worship** (line 32): `{v + v/10 per level past 1}`.
+- **Module:Clamworks** (lines 66–70): `1 + n per level`, `2 + 1 per level, at
+  most 25`, `50 + n per level`.
+- **Module:Caverns** (line 638): `base (+per per level)`.
+
+**`Module:PerLevel` lacks an `intervalAdd` kind** (`x1 + 1 per x2 levels`),
+which Classes needs; the gadget already computes it as
+`intervaladd(level, x1, x2)`. **W24 owns PerLevel's curve kinds**: agree the
+kind with W24 (through the wiki agent) before adding it.
+
+## Two calculators asked for in GitHub issue #3 (added 2026-10-04)
+
+From "Claude To-Do List (Part 2)" on `BigCoight/IdleonWikiBot4.0`, filed by
+tomxc:
+
+> Gaming#Palette calculator, maybe input centered on top of each color's cell
+>
+> Minigames page, the 2 bonuses tables, showing what the cost is to upgrade at
+> that level, maybe total cost up to that point, as well as that level's bonus
+> value
+
+- **Gaming, Palette**: a level box on each colour's cell, giving that colour's
+  bonus and cost at the level entered. `repos/world5/gaming_palette_repo.py`
+  and its rule, place and tip repositories exist; read them first.
+- **Minigames**: the two bonus tables are hand-written wikitables (the page has
+  four, no `#invoke`, measured 2026-10-04). Draw them from data first
+  (`repos/misc/minigame_upgrade_repo.py`), then give each row its cost at a
+  level, the total cost up to it, and its bonus. The Darts table on the same
+  page is W30's.
+
 ## How it runs
 
 1. **Read-only, a stop**: every candidate above, grouped by kind (upgrade,
