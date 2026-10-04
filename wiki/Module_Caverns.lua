@@ -617,6 +617,17 @@ function p.braveryLines(frame)
     return drawn(frame, classOf(frame), frame.args.caption, head or {}, rows)
 end
 
+-- The Justice monument's end-of-run lines: the judge's when no chest was
+-- collected, then when one was.
+function p.justiceEndings(frame)
+    local endings = data.justiceEndings
+    local rows = {
+        { said(endings.none), 'No Retirement Chests' },
+        { said(endings.chests), 'Yes Retirement Chests' },
+    }
+    return drawn(frame, classOf(frame), frame.args.caption or 'Justice Monument Dialogue', { 'Dialogue', 'Ending' }, rows)
+end
+
 function p.harpStrings(frame)
     local rows = {}
     for _, one in ipairs(data.harp.strings) do

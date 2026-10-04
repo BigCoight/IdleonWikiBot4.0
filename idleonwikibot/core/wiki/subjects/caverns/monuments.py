@@ -7,7 +7,7 @@ is linear, that much per level; at 30 and above it decays toward a cap,
 ``0.1 * ceil(level / (250 + level) * 10 * value)``, so the value is the cap.
 
 The Bravery monument's foes and lines are `BraveryEnemyRepo` and
-`BraveryLineRepo`.
+`BraveryLineRepo`; the Justice monument's end-of-run lines `JusticeEndingRepo`.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
 from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
 from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
+from idleonwikibot.repos.world5.hole.justice_ending_repo import JusticeEndingRepo
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 
@@ -81,6 +82,11 @@ def bravery_lines(source: Source) -> dict[str, Any]:
         "defeat": [said(game(one.text)) for one in endings if one.kind == "defeat"],
         "fled": [said(game(one.text)) for one in endings if one.kind == "fled"],
     }
+
+
+def justice_endings(source: Source) -> dict[str, str]:
+    """The Justice monument's two end-of-run lines: ``none`` (no chest collected) and ``chests``."""
+    return {one.kind: said(game(one.text)) for one in source.repo(JusticeEndingRepo).as_list}
 
 
 def effects(field: str, scaled: str) -> list[dict[str, Any]]:

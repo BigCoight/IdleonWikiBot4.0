@@ -22,6 +22,7 @@ from idleonwikibot.core.extract.arcade_ball import ARCADE_BALL
 from idleonwikibot.core.extract.arcade_grants import ARCADE_GRANTS
 from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
 from idleonwikibot.core.extract.atom_rules import ATOM_RULES
+from idleonwikibot.core.extract.basic_cog_roll import BASIC_COG_ROLL
 from idleonwikibot.core.extract.beanstalk_bonus import BEANSTALK_BONUS
 from idleonwikibot.core.extract.boost_cog_roll import BOOST_COG_ROLL
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
@@ -72,6 +73,7 @@ from idleonwikibot.core.extract.jelly_screen import JELLY_SCREEN
 from idleonwikibot.core.extract.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
 from idleonwikibot.core.extract.jewel_cog_roll import JEWEL_COG_ROLL
 from idleonwikibot.core.extract.jewel_rules import JEWEL_RULES
+from idleonwikibot.core.extract.justice_endings import JUSTICE_ENDINGS
 from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
 from idleonwikibot.core.extract.killroy_shop_rules import KILLROY_SHOP
 from idleonwikibot.core.extract.lab_board import LAB_BOARD
@@ -186,6 +188,8 @@ FACTS: tuple[Fact, ...] = (
     LEGEND_TALENT_FILLS,
     FOUNTAIN_FILLS,
     GUILD_BONUS_SCREEN,
+    JUSTICE_ENDINGS,
+    BASIC_COG_ROLL,
     *TIER_CHAINS,
     SNAIL_RANKS,
     ISLAND_EXPEDITIONS,
