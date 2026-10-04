@@ -8,10 +8,12 @@ renders `PAGES` with them. Nothing here is sent to the wiki.
 from __future__ import annotations
 
 from idleonwikibot.core.wiki.subjects import (
+    atom_collider,
     bubba,
     grimoire,
     orion,
     poppy,
+    salt_lick,
     summoning,
     tesseract,
 )
@@ -118,7 +120,38 @@ BU_NEW = """        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel,
                     note = 'Before discounts.' }) or ''),
         } }"""
 
+# --- Module:AtomCollider, Module:SaltLick: the total cost cell gains the lines --
+
+AT_OLD = """        rows[#rows + 1] = { key = one.name, cells = {
+            image = '[[File:' .. (note.file or (one.name .. '.png')) .. '|link=]]',
+            name = one.name,
+            effect = text(one) .. after,
+            cost = '{{Icons|Atoms}} ' .. T.amount(one.totalCost),
+        } }"""
+AT_NEW = """        rows[#rows + 1] = { key = one.name, maxLevel = data.maxLevel, cells = {
+            image = '[[File:' .. (note.file or (one.name .. '.png')) .. '|link=]]',
+            name = one.name,
+            effect = text(one) .. after,
+            -- Typed a level, the atoms it costs: the bot's formula, before reductions.
+            cost = one.costFormula and T.costs({ formula = one.costFormula, max = data.maxLevel,
+                unit = 'x Atoms', note = 'Before reductions.',
+                today = '{{Icons|Atoms}} ' .. T.amount(one.totalCost) })
+                or '{{Icons|Atoms}} ' .. T.amount(one.totalCost),
+        } }"""
+SL_OLD = """        rows[#rows + 1] = { key = at, cells = {
+            text = T.text(one.text, { ['{'] = T.perLevel(one.perLevel) }),
+            material = '{{ItemDisplay|' .. one.material .. '}}',
+            cost = T.amount(one.totalCost),"""
+SL_NEW = """        rows[#rows + 1] = { key = at, maxLevel = one.maxLevel, cells = {
+            text = T.text(one.text, { ['{'] = T.perLevel(one.perLevel) }),
+            material = '{{ItemDisplay|' .. one.material .. '}}',
+            -- Typed a level, the salt it costs: the bot's formula.
+            cost = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                unit = 'x ' .. one.material, today = T.amount(one.totalCost) }) or T.amount(one.totalCost),"""
+
 DRAFTS_BY_TITLE: dict[str, list[tuple[str, str]]] = {
+    "Module:AtomCollider": [(AT_OLD, AT_NEW)],
+    "Module:SaltLick": [(SL_OLD, SL_NEW)],
     "Module:GameTable": [(GT_DOC_OLD, GT_DOC_NEW), (GT_UNIT_OLD, GT_UNIT_NEW)],
     "Module:Grimoire": [(GR_OLD, GR_NEW), (GR_BONE_OLD, GR_BONE_NEW)],
     "Module:Tesseract": [(TE_OLD, TE_NEW)],
@@ -136,4 +169,6 @@ PAGES = {
     "Orion the Great Horned Owl's Feather Enterprise": ("Module:Orion", orion.orion_data),
     "Poppy the Kangaroo Mouse's Fish Pond": ("Module:Poppy", poppy.poppy_data),
     "Bubba the Chonky Seal's Arctic Market of Meats": ("Module:Bubba", bubba.bubba_data),
+    "Atom Collider": ("Module:AtomCollider", atom_collider.atom_collider_data),
+    "Salt Lick": ("Module:SaltLick", salt_lick.salt_lick_data),
 }
