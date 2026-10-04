@@ -125,7 +125,7 @@ def stamp_data(live: str) -> str:
                 + ", floor(stampmaterial(lvl, " + i4 + ", {{{i6}}}, {{{i7}}})), 0/0)|default=0}}"
                 "{{GameCalculator|class=resultM|type=plain|format=full|formula=ifequal(lvl % " + i4 + ", " + off + ", 0/0, ifless(lvl, "
                 + off + ", " + off + " - lvl, " + i4 + " - ((lvl + " + off + ") % " + i4
-                + ")))|suffix= upgrades left before you need to increase the max level with}}")
+                + ")))|suffix=&nbsp;Upgrades left before you need to increase the max level with}}")
 
 
 def farm_upgrade(live: str) -> str:
