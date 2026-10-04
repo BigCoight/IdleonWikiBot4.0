@@ -5,10 +5,10 @@ it), `MODULES` (module -> what changes) and `DATA` (data page -> its subject,
 builder, row lists, new fields and fields that change on purpose).
 
     python .claude/scratch/W28/publish_kind.py 2 sandbox [--write]
-        The drafts on `User:BigCoight/sandbox/W28/<Article>` (each article's live
+        The drafts on `User:BigCoight/sandbox/Calculators/<Article>` (each article's live
         text expanded with them by `render_drafts.py --kind N`, every category
         dropped, so the installed gadget does not take the fields first) and a
-        red and green change list on `User:BigCoight/sandbox/W28/Changes <N>`.
+        red and green change list on `User:BigCoight/sandbox/Calculators/Changes <N>`.
 
     python .claude/scratch/W28/publish_kind.py 2 publish [--write]
         The data pages, then the modules. A data page is patched, not
@@ -43,7 +43,7 @@ from idleonwikibot.repos.version import Version
 HERE = Path(__file__).resolve().parent
 WIKI = HERE.parents[2] / "wiki"
 SECTIONS = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/generated/sections")
-ROOT = "User:BigCoight/sandbox/W28"
+ROOT = "User:BigCoight/sandbox/Calculators"
 ACCOUNT = "BigCoight"
 ROW = {
     "-": 'style="background-color:rgba(220,40,40,0.22)"',
@@ -230,7 +230,7 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
     for article in kind.PAGES:
         text = (HERE / "sandbox" / f"{article.replace('/', ' - ')}.wiki").read_text(encoding="utf-8")
         pages.append((f"{ROOT}/{article}", re.sub(r"\[\[\s*Category\s*:[^\]]*\]\]", "", text, flags=re.I)))
-    parts = [f"W28 kind {number}: what a later go would write. Nothing here changes a live page.", "== Modules =="]
+    parts = [f"Calculators, set {number}: what a later go would write. Nothing here changes a live page.", "== Modules =="]
     for title, base, text, what in modules(kind, wiki):
         live = newest(HERE / "live", title, "txt")[1].read_text(encoding="utf-8")
         parts.append(diff_table(title, live, text, f"On {base}: {what}"))
@@ -254,7 +254,7 @@ def sandbox(kind: Any, number: str, wiki: Wiki, write: bool) -> None:
     wiki.log_in(*upload.credentials(None, None))
     for title, text in pages:
         print(title, put(wiki, title, text, revision(wiki, title)[0],
-                         "W28 sandbox pass: calculators for costs (drafts, nothing live changes)"))
+                         "Calculator drafts for costs and bonuses (nothing live changes)"))
 
 
 def publish(kind: Any, wiki: Wiki, write: bool) -> None:
@@ -273,7 +273,7 @@ def publish(kind: Any, wiki: Wiki, write: bool) -> None:
     wiki.log_in(*upload.credentials(None, None))
     # New pages first (data, module, notes), so an article never calls a missing one.
     for title, text, _what in created:
-        put(wiki, title, text, None, "W28: calculators for costs -- " +
+        put(wiki, title, text, None, "Calculators: " +
             ("the data the module reads" if title.endswith(".json") else "new page drawn from the bot's data"))
         saved = wiki.read(title) or ""
         if not (same(json.loads(saved), json.loads(text)) if title.endswith(".json") else norm(saved) == norm(text)):
@@ -286,7 +286,7 @@ def publish(kind: Any, wiki: Wiki, write: bool) -> None:
         if revision(wiki, title)[0] != base:
             raise SystemExit(f"{title} moved while publishing; stopped before it")
         what = "the cost formulas the calculators read" if title.endswith("data.json") else line
-        wiki.edit(title, text, f"W28: calculators for costs -- {what}")
+        wiki.edit(title, text, f"Calculators: {what}")
         saved = wiki.read(title) or ""
         if title.endswith("data.json"):
             if not same(json.loads(saved), json.loads(text)):
@@ -298,7 +298,7 @@ def publish(kind: Any, wiki: Wiki, write: bool) -> None:
         print(title, revision(wiki, title)[0])
     # Articles last: every page they call is in place.
     for title, base, text, line in edited:
-        put(wiki, title, text, base, f"W28: calculators for costs -- {line}")
+        put(wiki, title, text, base, f"Calculators: {line}")
         if norm(wiki.read(title) or "") != norm(text):
             raise SystemExit(f"{title}: saved text differs from the draft")
         print(title, revision(wiki, title)[0])

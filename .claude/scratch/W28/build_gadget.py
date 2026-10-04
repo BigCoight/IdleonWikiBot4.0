@@ -67,8 +67,15 @@ HEADER_NEW = """ *  - a per-level fill (span.gt-per from Module:PerLevel) in a r
  *    arrives) and writes a figure below one coin as the figure;
  *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), and every kind
  *    counts from the level plus data-offset.
- * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
+ * Built by IdleonWikiBot from mediawiki.org's script and these additions; a change
+ * goes into that build, not here.
  */"""
+
+# The earlier build's own line names where it was built: the wiki's pages name no
+# repository path or task, so it says only who builds the file.
+BUILT_OLD = (" * script sees only its own fields. Built by IdleonWikiBot's .claude/scratch/W25/build_gadget.py;\n"
+             " * a change goes there, not here.\n")
+BUILT_NEW = " * script sees only its own fields.\n"
 
 FUNCS_OLD = "'timer', 'timeriterations', 'timertime'\n\t];\n"
 FUNCS_NEW = "'timer', 'timeriterations', 'timertime', 'atlevel', 'sumlevels'\n\t];\n"
@@ -244,6 +251,7 @@ def patches() -> list[tuple[str, str]]:
     """Each W28 addition as (text in W25's build, its replacement)."""
     return [
         (HEADER_OLD, HEADER_NEW),
+        (BUILT_OLD, BUILT_NEW),
         (FUNCS_OLD, FUNCS_NEW),
         (IDENT_OLD, IDENT_NEW),
         (LEVELS_AT, LEVELS + LEVELS_AT),

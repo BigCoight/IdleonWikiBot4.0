@@ -18,8 +18,7 @@
  * (revision 8138392, by Bawolff, CC BY-SA 3.0/4.0) with the wiki's additions, each
  * marked "idleon.wiki". It runs beside the Calculator gadget: its classes and ids
  * are gtc-field, gtc-container, ... (Template:GameCalculator writes them), so each
- * script sees only its own fields. Built by IdleonWikiBot's .claude/scratch/W25/build_gadget.py;
- * a change goes there, not here.
+ * script sees only its own fields.
  *
  * Additions:
  *  - the game's formula kinds as formula functions: add, decay, decaymulti, adddecay,
@@ -42,7 +41,8 @@
  *    arrives) and writes a figure below one coin as the figure;
  *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), and every kind
  *    counts from the level plus data-offset.
- * Built by IdleonWikiBot's .claude/scratch/W28/build_gadget.py on W25's build.
+ * Built by IdleonWikiBot from mediawiki.org's script and these additions; a change
+ * goes into that build, not here.
  */
 (function () {
 
