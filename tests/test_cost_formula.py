@@ -26,6 +26,7 @@ from idleonwikibot.core.wiki.subjects import (
     classes,
     dungeon_items,
     gaming,
+    gemshop,
     grimoire,
     killroy,
     minigames,
@@ -50,6 +51,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import GameRule, game_rules
 from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
+from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
 from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
@@ -596,3 +598,21 @@ def test_every_breeding_bonus_curve_and_formula_is_the_games_rule(v122: Version)
             want = breeding_tables.bonus_at(effect, level)
             got = _curve_at(curve, level) if curve is not None else cost_formula.at(formula or "", level)
             assert got == pytest.approx(want, rel=1e-12), (effect.index, level)
+
+
+def test_every_gem_shop_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # GemCost reads the count bought from GemItemsPurchased[info[4]] and the
+    # increment and base cost from the purchase's MTXinfo row (info[7], info[3]).
+    repo = GemShopItemRepo.load(v122)
+    rules = game_rules(repo, "gem_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate gem_cost_rule: extract --facts-only --version 1.22")
+    stepped = [one for one in repo.as_list if one.sold and gemshop.whole(one.cost_increment)]
+    assert len(stepped) == 42
+    for one in stepped:
+        formula = gemshop.cost_formula(float(one.cost), float(one.cost_increment))
+        for bought in (0, 1, int(one.max_purchases or 1) - 1):
+            game = rules["GemCost"].run(bindings={
+                "GemItemsPurchased": {0: bought},
+                "this": {"_PurchaseInfoList": {4: 0, 7: float(one.cost_increment), 3: float(one.cost)}}})
+            assert cost_formula.at(formula, bought) == game, (one.shop_name, bought)

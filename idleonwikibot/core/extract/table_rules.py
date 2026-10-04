@@ -204,6 +204,30 @@ MINIGAME_COSTS = rules_fact(
     "minigame_cost_rules", "Thingies", ("HoopsUpgCost", "DartsUpgCost"),
     "a Hoops or Darts upgrade's cost in points by its level",
 )
+def read_gem_cost(root: Node, source: bytes) -> Record:
+    """``GemCost``: a gem shop purchase's price, as the shop draws and charges it.
+
+    ``Math.round(GemItemsPurchased[info[4]] * info[7] + info[3])``, ``info``
+    the purchase's ``MTXinfo`` row (``this._PurchaseInfoList``): its count
+    slot, increment and base cost. The shop writes it three times, the same
+    expression each time.
+
+    Raises:
+        FactNotFound: If no expression, or two different ones, match.
+    """
+    cost = sub_expression(
+        root, source, "a gem purchase's price",
+        "^Math[.]round[(].*GemItemsPurchased.*_PurchaseInfoList.4.*_PurchaseInfoList.7.*_PurchaseInfoList.3",
+    )
+    return {"block": "", "rules": {"GemCost": {"inputs": [], "statements": [], "expression": cost}}}
+
+
+GEM_COST = Fact(
+    name="gem_cost_rule",
+    block=None,
+    about="a gem shop purchase's price by how many were bought",
+    read=read_gem_cost,
+)
 PALETTE_LEVEL_UP = rules_fact(
     "palette_level_up_rule", "GamingStatType", ("LVupChance",),
     "a Palette colour's chance to level up by its level",
@@ -475,6 +499,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     BREEDING_COST,
     MINIGAME_COSTS,
     PALETTE_LEVEL_UP,
+    GEM_COST,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,
