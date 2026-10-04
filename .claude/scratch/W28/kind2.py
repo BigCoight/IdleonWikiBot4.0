@@ -172,3 +172,29 @@ PAGES = {
     "Atom Collider": ("Module:AtomCollider", atom_collider.atom_collider_data),
     "Salt Lick": ("Module:SaltLick", salt_lick.salt_lick_data),
 }
+
+#: The sandbox pass and the publish: the pages a later go writes, and what changes.
+MODULES = [
+    ("Module:GameTable", "costs takes a unit, written after each figure (1.38 Kx Femur)."),
+    ("Module:Grimoire", "Each upgrade's cost lines in bones, in the Bone Type cell; each box capped at the max level."),
+    ("Module:Tesseract", "Each upgrade's cost lines in tachyons, in the Tachyon Type cell."),
+    ("Module:Summoning", "Each upgrade's cost lines in essence, in the cost cell; each box capped at the max level."),
+    ("Module:Orion", "Each upgrade's cost lines under its bonus."),
+    ("Module:Poppy", "Each pond and Tar Pit upgrade's cost lines under its effect."),
+    ("Module:Bubba", "Each upgrade's cost lines under its effect; each box capped at the max level."),
+    ("Module:AtomCollider", "Each atom's cost lines in the cost cell; each box capped at the cap."),
+    ("Module:SaltLick", "Each upgrade's cost lines in its salt, in the Total Cost cell; each box capped."),
+]
+#: Data page -> (subject module, builder, the row lists W28 adds to, fields new to them,
+#: fields whose value changes on purpose).
+DataEntry = tuple[str, str, "str | tuple[str, ...]", set[str], set[str]]
+DATA: dict[str, DataEntry] = {
+    "Module:Grimoire/data.json": ("grimoire", "grimoire_data", "upgrades", {"costFormula"}, set()),
+    "Module:Tesseract/data.json": ("tesseract", "tesseract_data", "upgrades", {"costFormula"}, set()),
+    "Module:Summoning/data.json": ("summoning", "summoning_data", "upgrades", {"costFormula"}, set()),
+    "Module:Orion/data.json": ("orion", "orion_data", "upgrades", {"costFormula"}, set()),
+    "Module:Poppy/data.json": ("poppy", "poppy_data", ("upgrades", "tarUpgrades"), {"costFormula"}, set()),
+    "Module:Bubba/data.json": ("bubba", "bubba_data", "upgrades", {"costFormula", "maxLevel"}, set()),
+    "Module:AtomCollider/data.json": ("atom_collider", "atom_collider_data", "atoms", {"costFormula"}, {"totalCost"}),
+    "Module:SaltLick/data.json": ("salt_lick", "salt_lick_data", "upgrades", {"costFormula"}, set()),
+}
