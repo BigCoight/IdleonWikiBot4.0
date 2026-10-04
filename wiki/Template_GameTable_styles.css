@@ -176,14 +176,29 @@
 /* Form upgrade: a grid of cards at every width, about four on a wide
    desktop and one on a phone; cards one height per row, content at the top.
    A card reads name, fields, text, then any further text line. */
+/* Beside a page's floats (an infobox), so the pinned toggle is too. */
 .gt-up {
+	display: flow-root;
+	position: relative;
 	margin: 0.5em 0;
 }
 
-/* The cards themselves, under the caption: the part that folds. Below the
-   [Collapse] toggle, which would otherwise narrow the grid beside it. */
+/* The [Collapse] toggle in the block's top right corner, on the caption's
+   line: floated, it would narrow the whole grid beside it. The list does
+   not clear floats, so cards sit beside a page's infobox. */
+.gt-up > .mw-collapsible-toggle {
+	position: absolute;
+	top: 0;
+	right: 0;
+	float: none;
+}
+
+.gt-up > .mw-collapsible-toggle + .gt-list {
+	margin-top: 1.6em;
+}
+
+/* The cards themselves, under the caption: the part that folds. */
 .gt-list {
-	clear: both;
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 	align-items: stretch;

@@ -162,3 +162,13 @@ showed "0.03%" beside it (65 chips on Alchemy, 0 after; the percentage
 stays on hover). A foot field whose column has no head draws its value
 alone; vials by level draw the vial with its colour's name to the right,
 no "Vial Color" label. Published 100528-100530.
+
+**16. Cards beside the infobox; every drop table cards (the maintainer,
+2026-10-04).** The list no longer clears floats (it pushed Equinox
+Broadbass' drop table below the infobox: y 986, now 491 beside it); the
+[Collapse] toggle is pinned to the card block's top right and the block is
+`display: flow-root`, so the toggle lands left of the infobox (100917,
+100918). A name's bracketed note is not measured (Bamboo Spirit's drops,
+100919). Module:Enemy's drop table asks for cards (100920): Bamboo Spirit
+13 cards, Amarok 58/59/28. Wind Walker's drop tables are drawn by hand in
+its module, outside Module:GameTable (listed for the architect).

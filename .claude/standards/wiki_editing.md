@@ -322,8 +322,13 @@ applied to every table of its kind.
   vial at 52 px, its size in the game), capped at 80 px; a chip's picture stays
   one line tall.
 - **Cards sit in a grid at every width**: `repeat(auto-fill, minmax(280px,
-  1fr))`, 4 to a row at 1920 px, 3 at 1440 px, 1 on a phone. The list sits
-  below its [Collapse] toggle (`clear: both`), or the toggle narrows the grid.
+  1fr))`, 4 to a row at 1920 px, 3 at 1440 px, 1 on a phone. **Cards sit
+  beside a page's infobox**: the card block is `display: flow-root` and the
+  list never clears floats; the [Collapse] toggle is pinned to the block's top
+  right corner, since floated it would narrow the whole grid. A list beside
+  an infobox keeps the narrower width for its whole length.
+- **Every drop table is cards** (`Module:Enemy`'s `form = 'upgrade'`). A
+  name's length is measured without an editor's bracketed note.
 - **Every card carries the Main Page's frame**, through the skin's variables:
   `var(--accent-1)` border, `var(--base-2)` background, 3 px corners. The
   picture sits in its box with nothing behind it (a square behind it read

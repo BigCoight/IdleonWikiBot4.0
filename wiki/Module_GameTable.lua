@@ -304,7 +304,9 @@ local function leadsWithName(spec, role, title)
             local s = shownText(row.cells[title])
             if s == '' then return false end
             if seen < 12 then
-                if not mw.ustring.find(s, '^%a') or mw.ustring.len(s) > 40 then return false end
+                -- An editor's note in brackets beside the name does not count.
+                local bare = mw.text.trim((s:gsub('%b()', '')))
+                if not mw.ustring.find(bare, '^%a') or mw.ustring.len(bare) > 40 then return false end
                 local word = mw.ustring.lower(mw.ustring.match(s, '^(%a+)') or '')
                 for _, step in ipairs(STEPS) do
                     if word == step and mw.ustring.find(s, '^%a+%.?%s*%d') then return false end
