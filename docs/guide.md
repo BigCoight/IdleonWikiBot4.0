@@ -512,6 +512,18 @@ export. Sends nothing; `wiki-files --generated` uploads what it writes.
 python -m idleonwikibot wiki-world-maps --version 1.22
 ```
 
+### `wiki-glyphs`
+
+Writes the pictures of the game's icon glyphs (the characters its text writes
+as icons, such as Sushi Station's flame) into the export, each cut from its
+font as `overrides/wiki/glyphs.toml` names it. Stops if a rule names a glyph
+the build's fonts lack. Sends nothing; `wiki-files --generated` uploads what
+it writes.
+
+```bash
+python -m idleonwikibot wiki-glyphs --version 1.22
+```
+
 ### `wiki-star-maps`
 
 Writes the star charts and the constellation maps into the export, in either

@@ -1,0 +1,142 @@
+# How the wiki draws the characters the game's text writes as pictures.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+#
+# WHAT A GLYPH IS. The game writes some icons, labels and pieces of layout as
+# characters of its bitmap fonts: `识` is a flame in font 109. The same
+# character is a different picture in every font that holds it (`千` is the word
+# "MISC" in font 109 and an `x` in font 33), so everything here is keyed by
+# font. Fonts 616, 621 and 622 are the language fonts, where the characters
+# are ordinary Chinese and Japanese; they never appear here.
+#
+# [screens] -- the font a screen writes a text in, by the screen's name. The
+# name is what a module passes to `Module:GameTable`'s `glyphs`, so it is
+# written as the wiki module calls it. EVIDENCE: the `getFont(n)` the screen
+# sets, or `_Fonto = getFont(n)`, immediately before the `drawString` that
+# draws the text. A wrong font draws the wrong picture without any error, and
+# the only check is that the font holds every character listed for it below.
+#
+# [[glyph]] -- one character of one font, written one of three ways:
+#
+#   text   the character draws an ordinary letter or word: write that text.
+#          `x`, `&`, `√`, a label. Text is searchable and reads on any
+#          background; font 109's light `&` all but vanishes on a white page.
+#          `text = ""` drops it: the screen never draws it.
+#   file   the character is an icon: the wiki file its picture is uploaded as,
+#          a descriptive name in the wiki's Title Case ending `Text Icon.png`.
+#   alt    with `file`: what the icon means, for a reader who cannot see it.
+#
+#   EVIDENCE for every entry: `seen`, the text it was read in and what the
+#   game draws there. Cut the glyph and look at it before writing an entry.
+#
+# [[whole]] -- a text written wholly in glyphs, with no Latin letter: it is
+# drawn as one picture, composed as the screen draws it, never glyph by glyph.
+# `text` is the game's text exactly; `file` and `alt` as above.
+#
+# A CHARACTER WITH NO ENTRY is not drawn as anything. It stays as the character
+# and `wiki-data` names it, so a new build's new icon is found and given an
+# entry here rather than a guessed picture being published.
+
+[screens]
+"Sushi Station" = 109
+"Caverns Gambit" = 652
+"Caverns Fountain" = 109
+"Caverns Schematics" = 109
+"Caverns Measurements" = 319
+"Classes Family" = 33
+"Coral Reef Dancing" = 109
+"Jelly Operator Cells" = 472
+"Royal Armory" = 109
+"Bubba Gifts" = 109
+"Spelunking Shop" = 360
+
+[[glyph]]
+font = 109
+character = "识"
+file = "Sushi Fuel Text Icon.png"
+alt = "Fuel"
+seen = "Sushi Station's Overtuned Fuel: 'you get +1 识' -- a flame"
+
+[[glyph]]
+font = 109
+character = "蒲"
+file = "Purple Fire Text Icon.png"
+alt = "Purple fire"
+seen = "Sushi Station's Potassium Firelighter: 'each give +1蒲/sec' -- a purple fire"
+
+[[glyph]]
+font = 109
+character = "膛"
+file = "Info Button Text Icon.png"
+alt = "?"
+seen = "Royal Armory's Purity Rank: 'Click the 膛 button' -- a round ? button"
+
+[[glyph]]
+font = 109
+character = "鉢"
+text = "√"
+seen = "Caverns Fountain's stacks: 'but only get 鉢(Total Currency Multi)' -- a square root"
+
+[[glyph]]
+font = 109
+character = "尬"
+text = "Bests:"
+seen = "Caverns Schematics' Hiring the Hounds: 'best runs of each class. 尬 Beginner:' -- the label BESTS: in yellow"
+
+[[glyph]]
+font = 109
+character = "潤"
+text = "&"
+seen = "Coral Reef's Dancing Coral: 'Minehead DMG潤Money' -- an ampersand"
+
+[[glyph]]
+font = 109
+character = "貴"
+text = ""
+seen = "Bubba's gifts: '@ 貴貯 @' -- the left half of a divider; the screen splits the gift on it and draws none"
+
+[[glyph]]
+font = 109
+character = "貯"
+text = ""
+seen = "Bubba's gifts: '@ 貴貯 @' -- the right half of the divider"
+
+[[glyph]]
+font = 652
+character = "梦"
+file = "Tap Me Button Text Icon.png"
+alt = "?"
+seen = "Caverns Gambit's bonuses: 'Summoning Doublers 梦(TAP ME)' -- a yellow ? button"
+
+[[glyph]]
+font = 652
+character = "而"
+text = "x"
+seen = "Caverns Gambit's bonuses: 'chance for 2而 ribbon combine' -- a multiplication x"
+
+[[glyph]]
+font = 319
+character = "访"
+text = "&"
+seen = "Caverns Measurements: 'BELL RING|访 PING RATE' -- an ampersand"
+
+[[glyph]]
+font = 33
+character = "千"
+text = "x"
+seen = "Classes' family bonuses: '{千 COINS FROM MOBS' -- a multiplication x"
+
+[[glyph]]
+font = 472
+character = "狙"
+file = "Sparkle Text Icon.png"
+alt = "Sparkle"
+seen = "Jelly Operator's cell specials: 'Each 狙 multiplies all DMG' -- a pink sparkle"
+
+[[whole]]
+font = 360
+text = "由[申由?-由申~[申"
+file = "Spelunking Glitched Upgrade Name.png"
+alt = "由[申由?-由申~[申"
+seen = "Spelunking shop upgrade index 30's name -- glitched letters, every character a glyph"

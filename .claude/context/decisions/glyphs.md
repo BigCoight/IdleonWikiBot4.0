@@ -82,8 +82,18 @@ maintainer's choice.)
 - `Module:Glyphs/data.json`, built by `subjects/glyphs.py`, holds each
   screen's font and, per font, each glyph's file and alt text or its text.
 - `Module:GameTable`'s `T.glyphs(text, screen)` replaces the characters. It
-  runs before the marks are filled: `p.text` treats `]` as a mark, which
-  would break a `[[File:]]` link written first.
-- `T.text` and every module helper that writes these fields call it, so a row
-  read from Cargo is drawn the same way. The Caverns module's own `GLYPHS`
-  table goes.
+  runs last, on a helper's finished wikitext: it changes no ASCII, so the
+  marks and line breaks are done first, and they cannot reach into the
+  `[[File:]]` links it writes (`p.text` fills `]` as a mark; Caverns' helper
+  makes `|` a space).
+- `T.text(text, fill, screen)` calls it, and so does every module helper that
+  writes these fields, with its screen's name, so a row read from Cargo is
+  drawn the same way. The Caverns module's own `GLYPHS` table and the Classes
+  module's own `千` replacement go.
+- An icon is `[[File:<file>|middle|link=|alt=<alt>]]`: its own size, centred
+  on the line, no link.
+- Scribunto's JSON decoding makes an integer-like key (`"109"`) a number, so
+  the font is looked up by number first.
+- The Caverns Schematics tally `Beginner:!, ... Mage:%` reads the player's
+  save and the module drops it; the `尬` label in front of it goes with it,
+  or "Bests:" would stand alone.
