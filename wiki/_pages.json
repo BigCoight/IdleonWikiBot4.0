@@ -1318,5 +1318,9 @@
  {
   "file": "Template_GameCalculator.wiki",
   "title": "Template:GameCalculator"
+ },
+ {
+  "file": "Module_Bestiary.lua",
+  "title": "Module:Bestiary"
  }
 ]
