@@ -1070,21 +1070,36 @@
 		}
 		return img;
 	};
-	// Coins as the game draws them, from Polarity down to Copper, as Common.js's
-	// coindisplay: each coin is a hundred of the one below.
+	// Coins as Module:CoinDisplay lists them, Copper first: each coin is a
+	// hundred of the one below, and the highest takes whatever is left. A new
+	// coin is added to the end of both lists.
 	var COINS = [ 'Copper', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void', 'Lustre', 'Starfire', 'Dreadlo',
 		'Godshard', 'Sunder', 'Tydal', 'Marbiglass', 'Orberal', 'Eclipse', 'Neuro', 'Isometric', 'Cyber', 'Synthesis',
-		'Polarity' ];
+		'Polarity', 'Solaris', 'Nebula', 'Aurora', 'Abyssal', 'Twilight' ];
+	// A whole number's decimal digits: the 15 a double holds, zeros below them,
+	// so a coin past the 15th digit shows nothing rather than rounding noise.
+	var digitsOf = function ( n ) {
+		if ( n < 1e15 ) {
+			return String( n );
+		}
+		var parts = n.toExponential( 14 ).split( 'e+' );
+		var digits = parts[ 0 ].replace( '.', '' );
+		for ( var zeros = Number( parts[ 1 ] ) - 14; zeros > 0; zeros-- ) {
+			digits += '0';
+		}
+		return digits;
+	};
 	var coins = function ( elm, res ) {
-		var n = Math.floor( res );
+		var digits = digitsOf( Math.floor( res ) );
 		elm.textContent = '';
-		for ( var i = 38; i >= 0; i -= 2 ) {
-			var expo = Math.pow( 10, i );
-			if ( n > expo ) {
-				elm.appendChild( picture( COINS[i / 2] + '_Coin.png' ) );
-				elm.appendChild( document.createTextNode( Math.floor( n / expo ) + ' ' ) );
-				n = n % expo;
+		for ( var coin = 0; digits.length > 0; coin++ ) {
+			var take = coin === COINS.length - 1 ? digits.length : Math.min( 2, digits.length );
+			var quantity = Number( digits.slice( -take ) );
+			if ( quantity > 0 ) {
+				elm.insertBefore( document.createTextNode( quantity + ' ' ), elm.firstChild );
+				elm.insertBefore( picture( COINS[ coin ] + '_Coin.png' ), elm.firstChild );
 			}
+			digits = digits.slice( 0, -take );
 		}
 		// idleon.wiki: a figure below one coin (a cost of 0) is written as the figure.
 		if ( !elm.firstChild ) {

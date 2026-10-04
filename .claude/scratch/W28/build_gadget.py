@@ -232,6 +232,13 @@ INTERVAL_NEW = """\t\t\tcase 'intervalAdd':
 """
 
 
+# Coins as Module:CoinDisplay lists them (25, to Twilight), two digits a coin from the
+# right, the highest taking the rest; digits past the 15th a double holds are zeros.
+# Written by the wiki agent, tested against Module:CoinDisplay's algorithm.
+COIN_TIERS_OLD = "\t// Coins as the game draws them, from Polarity down to Copper, as Common.js's\n\t// coindisplay: each coin is a hundred of the one below.\n\tvar COINS = [ 'Copper', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void', 'Lustre', 'Starfire', 'Dreadlo',\n\t\t'Godshard', 'Sunder', 'Tydal', 'Marbiglass', 'Orberal', 'Eclipse', 'Neuro', 'Isometric', 'Cyber', 'Synthesis',\n\t\t'Polarity' ];\n\tvar coins = function ( elm, res ) {\n\t\tvar n = Math.floor( res );\n\t\telm.textContent = '';\n\t\tfor ( var i = 38; i >= 0; i -= 2 ) {\n\t\t\tvar expo = Math.pow( 10, i );\n\t\t\tif ( n > expo ) {\n\t\t\t\telm.appendChild( picture( COINS[i / 2] + '_Coin.png' ) );\n\t\t\t\telm.appendChild( document.createTextNode( Math.floor( n / expo ) + ' ' ) );\n\t\t\t\tn = n % expo;\n\t\t\t}\n\t\t}\n"
+COIN_TIERS_NEW = "\t// Coins as Module:CoinDisplay lists them, Copper first: each coin is a\n\t// hundred of the one below, and the highest takes whatever is left. A new\n\t// coin is added to the end of both lists.\n\tvar COINS = [ 'Copper', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void', 'Lustre', 'Starfire', 'Dreadlo',\n\t\t'Godshard', 'Sunder', 'Tydal', 'Marbiglass', 'Orberal', 'Eclipse', 'Neuro', 'Isometric', 'Cyber', 'Synthesis',\n\t\t'Polarity', 'Solaris', 'Nebula', 'Aurora', 'Abyssal', 'Twilight' ];\n\t// A whole number's decimal digits: the 15 a double holds, zeros below them,\n\t// so a coin past the 15th digit shows nothing rather than rounding noise.\n\tvar digitsOf = function ( n ) {\n\t\tif ( n < 1e15 ) {\n\t\t\treturn String( n );\n\t\t}\n\t\tvar parts = n.toExponential( 14 ).split( 'e+' );\n\t\tvar digits = parts[ 0 ].replace( '.', '' );\n\t\tfor ( var zeros = Number( parts[ 1 ] ) - 14; zeros > 0; zeros-- ) {\n\t\t\tdigits += '0';\n\t\t}\n\t\treturn digits;\n\t};\n\tvar coins = function ( elm, res ) {\n\t\tvar digits = digitsOf( Math.floor( res ) );\n\t\telm.textContent = '';\n\t\tfor ( var coin = 0; digits.length > 0; coin++ ) {\n\t\t\tvar take = coin === COINS.length - 1 ? digits.length : Math.min( 2, digits.length );\n\t\t\tvar quantity = Number( digits.slice( -take ) );\n\t\t\tif ( quantity > 0 ) {\n\t\t\t\telm.insertBefore( document.createTextNode( quantity + ' ' ), elm.firstChild );\n\t\t\t\telm.insertBefore( picture( COINS[ coin ] + '_Coin.png' ), elm.firstChild );\n\t\t\t}\n\t\t\tdigits = digits.slice( 0, -take );\n\t\t}\n"
+
+
 def patches() -> list[tuple[str, str]]:
     """Each W28 addition as (text in W25's build, its replacement)."""
     return [
@@ -247,6 +254,7 @@ def patches() -> list[tuple[str, str]]:
         (COINS_OLD, COINS_NEW),
         (OFFSET_OLD, OFFSET_NEW),
         (INTERVAL_OLD, INTERVAL_NEW),
+        (COIN_TIERS_OLD, COIN_TIERS_NEW),
     ]
 
 
