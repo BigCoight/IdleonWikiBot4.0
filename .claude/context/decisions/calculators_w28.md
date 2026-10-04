@@ -121,3 +121,24 @@ read); the sandbox's figures equal the formulas logged out at 1280 and 375 px.
 A data page is patched rather than regenerated: `Module:Summoning/data.json`
 holds 116 battles live where the code builds 114 (stone 7), which is not
 W28's to publish.
+All 2,762 articles using `Module:GameTable` render without a module error after
+the second publish too.
+
+**15. Clamworks prices read a page-wide Promotion box** (the maintainer,
+2026-10-04). Every Clamworks price but PEARL VALUE's depends on the player's
+promotion (`Clam_PearlUpgReq` = 20 × (10 + 3 × promotion)^(t − 1)); one page
+field (W25 decision 18) holds it, and each cost formula reads it as well as
+`L`. The formula language gains named page inputs besides `L`. Rejected: costs
+at promotion 0, and no costs for Clamworks.
+
+**16. Dungeon Items get a box inside each item box.** They are drawn as one
+`{{RNGItem}}` per item, not a table: `Module:DungeonItems` passes the bonus as
+a `Module:PerLevel` fill (base + per × (level − 1)) and the cost lines inside
+the box's description, both driven by the fill's own level box (W25 decision
+26). `Template:RNGItem` is not edited. Rejected: leaving them out.
+
+**17. A row whose value starts at level 1 gets a box with a minimum of 1.**
+Worship's prayers are worth v × max(1, 1 + (L − 1) / 10); the box starts at 1,
+so the curve (v + v/10 per level from 1) and the game agree wherever the box
+allows. `Module:GameTable` takes a row's `minLevel`. Rejected: a box from 0
+with a note.
