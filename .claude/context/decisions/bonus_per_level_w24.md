@@ -300,6 +300,7 @@ the article goes out.
   `justiceRewards`, `wisdomRewards`), so a monument's table reports only its
   own unmatched notes.
 - A Bravery foe past `HolesInfo[33]` is named by the game's text,
-  `;]_BORED_GAMER_<n>`; what the font draws for `;` and `]` is on the
-  developer list.
+  `;]_BORED_GAMER_<n>`, drawn in the foe font: `;` is a colon and `]` a
+  slash (the game's pictures `;_w.png`, `]_w.png`), so ":/ BORED GAMER 1";
+  the maintainer's reading, confirmed from the pictures.
 - `Module:PerLevel` writes a counter's plural with `es` after s, sh, ch and x.

@@ -603,14 +603,17 @@ function p.monumentRewards(frame)
             { id = 'scale', head = heads[4] }, { id = 'cap', head = heads[5] } } })
 end
 
+local FOE_FONT = { ['['] = '%', [';'] = ':', [']'] = '/' }
+
 function p.braveryLines(frame)
     local part, lines = frame.args.part, data.braveryLines
     local rows, head = {}, nil
     if part == 'foes' then
         head = { 'Enemy', 'DIalogue' }
-        -- `[` is the font's per cent sign.
+        -- The foe font draws `[` as a per cent sign, `;` as a colon and `]` as
+        -- a slash (its pictures [_w, ;_w and ]_w).
         for _, one in ipairs(lines.foes) do
-            local foe = said((one.foe:gsub('%[', '%%')))
+            local foe = said((one.foe:gsub('[%[;%]]', FOE_FONT)))
             rows[#rows + 1] = { foe, said(one.line) }
         end
     elseif part == 'defeat' or part == 'fled' then
