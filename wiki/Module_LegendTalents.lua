@@ -18,7 +18,9 @@ local function figure(value)
     return string.format('%.10g', value)
 end
 
--- A Research Grid square's extra levels: `(+3)` with what adds them on hover.
+-- A Research Grid square's extra levels: `(+3)` with what adds them on hover,
+-- linking to the Grid on the Research page (its section: the board's square
+-- anchors are numbered in drawing order, which moves when a square is added).
 -- The span is Template:Tooltip's, written here with `vertical-align: baseline`:
 -- GameTable centres every span in a chip's value (it is meant for icons), which
 -- would sit the text below the figure beside it.
@@ -26,8 +28,8 @@ local function extra(raised)
     local hover = 'Up to +' .. figure(raised.extra) .. ' from Research Grid ' .. raised.square .. ' (' .. raised.name ..
         ', +' .. figure(raised.perLevel) .. ' per level, max level ' .. figure(raised.maxLevel) .. ')'
     return ' <span class="simple-tooltip simple-tooltip-inline tooltipstered" ' ..
-        'style="color: #640073; border-bottom: 0; vertical-align: baseline;" data-simple-tooltip="' ..
-        mw.text.encode(hover) .. '">(+' .. figure(raised.extra) .. ')</span>'
+        'style="border-bottom: 0; vertical-align: baseline;" data-simple-tooltip="' ..
+        mw.text.encode(hover) .. '">[[Research#The Grid|(+' .. figure(raised.extra) .. ')]]</span>'
 end
 
 function p.talents(frame)
