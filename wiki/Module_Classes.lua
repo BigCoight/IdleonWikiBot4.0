@@ -48,11 +48,9 @@ end
 function p.family(frame)
     local rows = {}
     for _, one in ipairs(data.family) do
-        -- 千 is the game's multiplier glyph: an x after the value.
-        local text = one.text:gsub('千', 'x')
         rows[#rows + 1] = { key = one.class, cells = {
             class = '{{ClassIcon|' .. one.class .. '|size=38}}',
-            bonus = T.text(text, { ['{'] = curve(one) }),
+            bonus = T.text(one.text, { ['{'] = curve(one) }, 'Classes Family'),
             from = string.format('%d', one.from),
         } }
     end

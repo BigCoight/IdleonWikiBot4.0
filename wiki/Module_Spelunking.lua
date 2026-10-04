@@ -322,7 +322,7 @@ function p.shop(frame)
         local most = tonumber(row.MaxLevel) or 0
         drawn[#drawn + 1] = { key = tostring(row.Name or ''), cells = {
             image = '[[File:SpelunkingShop' .. tostring(row.Ordering) .. '.png|link=]]',
-            name = "'''" .. tostring(row.Name or '') .. "'''",
+            name = "'''" .. T.glyphs(row.Name, 'Spelunking Shop') .. "'''",
             effect = '{{Autolink|' .. said .. '}}',
             cost = "'''Base unlock: '''" .. priced(row.UnlockCost, ladder) ..
                 "<br>'''Base level 1: '''" .. priced(row.LevelCost, ladder) ..
