@@ -33,9 +33,6 @@ A line that matches no row, or a call missing its closing
 }}
 {{TableNote|jewels|before Deadly Wrath Jewel|raw={{!}}colspan="5" style="text-align:center;" {{!}}'''The following are obtained by purchasing respective upgrades from [[Arcane Cultist#The Tesseract|Arcane Cultist's The Tesseract]]
 }}
-{{TableNote|jewels|Deadly Wrath Jewel|cost=&mdash;|next=&mdash;}}
-{{TableNote|jewels|North Winds Jewel|cost=&mdash;|next=&mdash;}}
-{{TableNote|jewels|Eternal Energy Jewel|cost=&mdash;|next=&mdash;}}
 {{TableNote|chips|Omega Nanochip|after=Passive cards bonus can't be doubled.}}
 {{TableNote|chips|Omega Motherboard|after=Passive cards bonus can't be doubled.}}
 |}

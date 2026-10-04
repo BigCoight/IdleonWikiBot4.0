@@ -330,3 +330,12 @@ def test_build_122_amplifiers_fill_from_the_game(extracted: Callable[[str], Vers
     assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
     assert rows[2]["curve"] == {"kind": "add", "per": 5} and rows[7]["curve"] == {"kind": "add", "per": 0.1}
     assert rows[5]["curve"] == {"kind": "add", "per": 1, "base": 1}
+
+
+def test_build_122_jewels_a_tesseract_upgrade_unlocks_name_it(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.subjects.laboratory import _jewels
+
+    jewels = {one["name"]: one for one in _jewels(Source.for_version(extracted("1.22")))}
+    assert jewels["North Winds Jewel"]["unlockedBy"] == "Jewel of the North Winds"
+    assert jewels["Deadly Wrath Jewel"]["unlockedBy"] == "Jewel of Deadly Wrath"
+    assert "unlockedBy" not in jewels["Pure Opal Rhombol"]

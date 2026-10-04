@@ -82,15 +82,18 @@ local function both(text, value, withNode)
     return T.text(said)
 end
 
+-- A jewel a Tesseract upgrade unlocks is not sold at the Jewel Spinner: its cost
+-- cell names the upgrade, and it has no date in the rotation.
 local function rows(list, picture, effect)
     local out = {}
     for _, one in ipairs(list) do
+        local unlocked = one.unlockedBy
         out[#out + 1] = { key = one.name, attrs = { picture = 'id="' .. one.name .. '"' }, cells = {
             picture = '{{Icons|' .. picture .. one.name .. '}}',
             name = '<b>' .. one.name .. '</b>',
             effect = effect(one),
-            cost = cost(one.cost),
-            next = '{{#invoke:Lab Rotation|when|' .. one.name .. '}}',
+            cost = unlocked and ('Unlocked by the [[Arcane Cultist#The Tesseract|Tesseract]] upgrade ' .. unlocked) or cost(one.cost),
+            next = unlocked and '&mdash;' or ('{{#invoke:Lab Rotation|when|' .. one.name .. '}}'),
         } }
     end
     return out

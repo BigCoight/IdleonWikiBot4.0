@@ -327,3 +327,13 @@ recommendations", 2026-10-04; review page `sandbox/W24/Notes 670`):
   Expansion and Miney Damagey Synergy (their marks are filled from the game,
   then the notes go); three Laboratory jewels and Salt Lick's Redox Salts wait
   for a code read.
+
+**689. Decision 688's code reads.** Salt Lick's Redox Salts: the game gives
+obol type k `ceil((level − k) / 4)` more slots, one slot a level in turn
+(Circle, Square, Hexagon, Sparkle), 8 at the most level: the table's
+"{1 per level}, +8 Max" is the game's and the note ("+4 Slots/Level, +8/type
+Max") goes. The Deadly Wrath, North Winds and Eternal Energy jewels are
+unlocked by the Tesseract upgrades "Jewel of …" ("Permanently unlocks a new
+Jewel in the Lab"), not sold at the Jewel Spinner (their spinner cost is one
+filler for all three): the data names the upgrade (`unlockedBy`), the table's
+cost cell says so and the rotation date is a dash, and the three notes go.
