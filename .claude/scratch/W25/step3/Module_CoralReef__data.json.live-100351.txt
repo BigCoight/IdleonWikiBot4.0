@@ -1,0 +1,416 @@
+{
+	"_generated": {
+		"by": "IdleonWikiBot",
+		"from": "1.22",
+		"notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+	},
+	"fish": [
+		{
+			"index": 0,
+			"pow": 5000,
+			"mapId": 301,
+			"place": "Refraction Bend"
+		},
+		{
+			"index": 2,
+			"pow": 40000000,
+			"mapId": 305,
+			"place": "Balloon Bay"
+		},
+		{
+			"index": 3,
+			"pow": 900000,
+			"mapId": 303,
+			"place": "Seaweed Street"
+		},
+		{
+			"index": 4,
+			"pow": 800000000000,
+			"mapId": 311,
+			"place": "Coralcave Outskirts"
+		}
+	],
+	"kid": [
+		{
+			"index": 0,
+			"text": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, +{% Divinity EXP gain for all!",
+			"cost": 10000000,
+			"costGrowth": 1.1,
+			"bonus": {
+				"kind": "linear",
+				"per": 10
+			},
+			"curve": {
+				"kind": "add",
+				"per": 10
+			},
+			"unlockLevel": null,
+			"unlockCost": 20000000,
+			"unlockChance": 0.1
+		},
+		{
+			"index": 1,
+			"text": "The Max Level of the ''Blessing'' upgrade for each @ Divinity is +{ levels higher!",
+			"cost": 60000000,
+			"costGrowth": 1.25,
+			"bonus": {
+				"kind": "linear",
+				"per": 2
+			},
+			"curve": {
+				"kind": "add",
+				"per": 2
+			},
+			"unlockLevel": 600,
+			"unlockCost": null,
+			"unlockChance": null
+		},
+		{
+			"index": 2,
+			"text": "God Rank now also gives }x Class EXP to all players! @ Total Bonus:$x Class EXP",
+			"cost": 360000000,
+			"costGrowth": 1.1,
+			"bonus": {
+				"kind": "curve",
+				"most": 20,
+				"half": 25
+			},
+			"curve": {
+				"kind": "decay",
+				"x1": 20,
+				"x2": 25
+			},
+			"unlockLevel": 900,
+			"unlockCost": null,
+			"unlockChance": null
+		},
+		{
+			"index": 3,
+			"text": "Divinity Skill Lv boosts Minor Link Bonuses a bit more! @ (Your Divinity LV of $ boosts Minor Link Bonuses by ^x)",
+			"cost": 2160000000,
+			"costGrowth": 1.1,
+			"bonus": {
+				"kind": "linear",
+				"per": 1
+			},
+			"curve": {
+				"kind": "add",
+				"per": 1
+			},
+			"unlockLevel": 1250,
+			"unlockCost": null,
+			"unlockChance": null
+		},
+		{
+			"index": 4,
+			"text": "Boosts Divinity PTS gain by +{% per Coral Reef upgrade! Total Bonus:+$% Divinity PTS",
+			"cost": 12960000000,
+			"costGrowth": 1.1,
+			"bonus": {
+				"kind": "linear",
+				"per": 2
+			},
+			"curve": {
+				"kind": "add",
+				"per": 2
+			},
+			"unlockLevel": 1700,
+			"unlockCost": null,
+			"unlockChance": null
+		},
+		{
+			"index": 5,
+			"text": "You now generate {% more Daily Coral for the Coral Reef back in W7 town!",
+			"cost": 77760000000,
+			"costGrowth": 1.1,
+			"bonus": {
+				"kind": "curve",
+				"most": 100,
+				"half": 40
+			},
+			"curve": {
+				"kind": "decay",
+				"x1": 100,
+				"x2": 40
+			},
+			"unlockLevel": 2200,
+			"unlockCost": null,
+			"unlockChance": null
+		}
+	],
+	"dancing": [
+		{
+			"index": 0,
+			"cost": 20,
+			"text": "+{% Daily Reef Coral",
+			"perLevel": 2,
+			"curve": {
+				"kind": "add",
+				"per": 2
+			},
+			"shrine": "Woodular Shrine",
+			"currency": "Reef Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 1,
+			"cost": 100,
+			"text": "+{% Spelunking POW",
+			"perLevel": 5,
+			"curve": {
+				"kind": "add",
+				"per": 5
+			},
+			"shrine": "Isaccian Shrine",
+			"currency": "Vibrant Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 2,
+			"cost": 250,
+			"text": "+{% Spelunking Amber gain",
+			"perLevel": 3,
+			"curve": {
+				"kind": "add",
+				"per": 3
+			},
+			"shrine": "Crystal Shrine",
+			"currency": "Glowing Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 3,
+			"cost": 1000,
+			"text": "}x Class EXP gain",
+			"perLevel": 4,
+			"curve": {
+				"kind": "add",
+				"per": 4
+			},
+			"shrine": "Pantheon Shrine",
+			"currency": "Char Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 4,
+			"cost": 3000,
+			"text": "+{% Research EXP",
+			"perLevel": 3,
+			"curve": {
+				"kind": "add",
+				"per": 3
+			},
+			"shrine": "Clover Shrine",
+			"currency": "Neon Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 5,
+			"cost": 25000,
+			"text": "+{% Minehead DMG潤Money",
+			"perLevel": 5,
+			"curve": {
+				"kind": "add",
+				"per": 5
+			},
+			"shrine": "Summereading Shrine",
+			"currency": "Aegean Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 6,
+			"cost": 500000,
+			"text": "+{% who knows",
+			"perLevel": 1,
+			"curve": {
+				"kind": "add",
+				"per": 1
+			},
+			"shrine": "Crescent Shrine",
+			"currency": "Gilded Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 7,
+			"cost": 10000000,
+			"text": "+{% who knows",
+			"perLevel": 1,
+			"curve": {
+				"kind": "add",
+				"per": 1
+			},
+			"shrine": "Undead Shrine",
+			"currency": "Twisted Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		},
+		{
+			"index": 8,
+			"cost": 250000000,
+			"text": "+{% who knows",
+			"perLevel": 1,
+			"curve": {
+				"kind": "add",
+				"per": 1
+			},
+			"shrine": "Primordial Shrine",
+			"currency": "Eternal Coral",
+			"shrineLevels": 100,
+			"bonusFrom": 200
+		}
+	],
+	"corals": [
+		{
+			"index": 0,
+			"text": "Every day you play, your Grind Time bubble gets +{ LVs",
+			"maxLevel": 15,
+			"costBase": 10,
+			"costGrowth": 1.25,
+			"perLevel": {},
+			"fills": {
+				"{": {
+					"kind": "add",
+					"per": 10
+				}
+			}
+		},
+		{
+			"index": 2,
+			"text": "Adds a new bonus to your Tome's Epilogue in World 4, which goes up with your Tome Score!",
+			"maxLevel": 10,
+			"costBase": 15,
+			"costGrowth": 1.75,
+			"perLevel": {},
+			"fills": {},
+			"levels": [
+				{
+					"level": 1,
+					"bonus": "}x Bones"
+				},
+				{
+					"level": 2,
+					"bonus": "}x Villager EXP"
+				},
+				{
+					"level": 3,
+					"bonus": "}x Dust"
+				},
+				{
+					"level": 4,
+					"bonus": "}x Artifact Find"
+				},
+				{
+					"level": 5,
+					"bonus": "}x Amber"
+				},
+				{
+					"level": 6,
+					"bonus": "+{% Palette Luck"
+				},
+				{
+					"level": 7,
+					"bonus": "}x Tachyon"
+				},
+				{
+					"level": 8,
+					"bonus": "+{% Research XP"
+				},
+				{
+					"level": 9,
+					"bonus": "}x Equinox"
+				},
+				{
+					"level": 10,
+					"bonus": "+{% W7 Skill 3"
+				}
+			]
+		},
+		{
+			"index": 3,
+			"text": "Adds a new mini 'Ninja Knowledge' upgrade, level it up with your Jade!",
+			"maxLevel": 12,
+			"costBase": 10,
+			"costGrowth": 1.65,
+			"perLevel": {},
+			"fills": {},
+			"levels": [
+				{
+					"level": 1,
+					"upgrade": "Strange Symbols"
+				},
+				{
+					"level": 2,
+					"upgrade": "Cheaper Stealth"
+				},
+				{
+					"level": 3,
+					"upgrade": "Admiring the Art"
+				},
+				{
+					"level": 4,
+					"upgrade": "Charming Symbols"
+				},
+				{
+					"level": 5,
+					"upgrade": "Funeral Flowers"
+				},
+				{
+					"level": 6,
+					"upgrade": "Double Gemstones"
+				},
+				{
+					"level": 7,
+					"upgrade": "Shhhhhhhhhhh"
+				},
+				{
+					"level": 8,
+					"upgrade": "Cheaper Mastery"
+				},
+				{
+					"level": 9,
+					"upgrade": "Cheaper Haste"
+				},
+				{
+					"level": 10,
+					"upgrade": "Cheaper Bargain"
+				},
+				{
+					"level": 11,
+					"upgrade": "True Battering"
+				},
+				{
+					"level": 12,
+					"upgrade": "Jadevalanche"
+				}
+			]
+		},
+		{
+			"index": 4,
+			"text": "The Gallery gives +{% higher bonuses, @ and has +} more slots for Trophies",
+			"maxLevel": 10,
+			"costBase": 40,
+			"costGrowth": 1.6,
+			"perLevel": {
+				"{": 3
+			},
+			"fills": {
+				"}": {
+					"kind": "ceil",
+					"per": 1,
+					"every": 4
+				},
+				"{": {
+					"kind": "add",
+					"per": 3
+				}
+			}
+		}
+	]
+}

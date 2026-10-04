@@ -1,19 +1,19 @@
-# Dispatch prompt — Task W25
+# Dispatch prompt — Task W30
 
 | | |
 | --- | --- |
-| **Task** | W25 — Calculators scoped to their row, from the bot's data |
-| **Brief** | [`.claude/tasks/W25-calculators-scoped-to-their-row-from-the-bots-data.md`](../tasks/W25-calculators-scoped-to-their-row-from-the-bots-data.md) |
+| **Task** | W30 — Royal Guardian, Statue flairs, Birthday Card drops, Darts wind, and the Killroy multiplier |
+| **Brief** | [`.claude/tasks/W30-royal-guardian-statues-birthday-card-darts-and-the-killroy-multiplier.md`](../tasks/W30-royal-guardian-statues-birthday-card-darts-and-the-killroy-multiplier.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
-| **Status** | **Ready.** The read-only inventory and design is the first stop. |
+| **Size** | **L** |
+| **Status** | **Ready.** The read-only source survey and the Killroy trace are the first stop. |
 
-**Why this model.** Opus: a gadget written against a third-party script's behaviour, editors' formulas traced on each page's notes, and a level box added to the module every bot table uses.
+**Why this model.** Opus: five game systems traced through the game's code to new repositories, and a multiplier discrepancy traced line by line for a report to the developer.
 
-**Why this effort.** `high`: the calculators must give the same results before and after, checked page by page.
+**Why this effort.** `high`: four editor-owned articles gain tables, and the Killroy report goes to the developer, so every value is checked against the code first.
 
-**Where it runs.** The worker branches from `main` (W19 merged) and reads the guide, the brief, W19's decisions and `context/state/calculator-task-proposal.md`.
+**Where it runs.** The worker branches from `main` and reads the guide, the brief, and the repositories it names.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -24,8 +24,8 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W25 — Calculators scoped to their row, from the bot's data
-BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W25-calculators-scoped-to-their-row-from-the-bots-data.md
+TASK: W30 — Royal Guardian, Statue flairs, Birthday Card drops, Darts wind, and the Killroy multiplier
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W30-royal-guardian-statues-birthday-card-darts-and-the-killroy-multiplier.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
 1. READ the guide whole, then the brief, then the files the brief names.
@@ -44,9 +44,9 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    `reports/questions-for-the-developer.md`.
 
 4. BRANCH from `main`, in the worktree you were given:
-         git switch -c task-W25-calculators main
+         git switch -c task-W30-royal-guardian main
    If you have no worktree of your own:
-         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W25-calculators ../wt-W25 main
+         git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W30-royal-guardian ../wt-W30 main
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it. Do not touch `wt-sources`: another session owns it.
 
@@ -67,43 +67,48 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      written in full. No render may show `<BAD NUMBER>` or `1 in INF`.
    - **Nothing is written without the maintainer's go in this session**, per
      change: show every page, what changes on it, and the diff first.
+   - **Nothing on the wiki names Claude, a task or a decision**: no
+     "Claude", no `.claude/` path, no task or decision number, in page
+     text, notes, module comments or edit summaries. A summary says what
+     changed in the wiki's terms.
    - Render with `action=parse` before asking; scan for `class="error"`.
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
      counts.
-   - **The inventory is read-only and a stop**: every calculator on Arcane
-     Cultist, Farming and Coral Reef, its fields and formulas, and the
-     gadget's design shown on the sandbox, with the brief's questions.
-   - **`MediaWiki:` pages are not the bot's to edit**: the gadget's JS, CSS
-     and definition line are written, tested on the sandbox, and handed to
-     the maintainer.
-   - **`Module:GameTable` is live on every bot table**: the level box is
-     additive, rendered before and after, published with the maintainer's go.
-   - **W24 and W26 run alongside.** W26 is reshaping the cards (layout,
-     quantities, order) in `Module:GameTable`: **hold every change to the
-     module until W26 has merged**, then merge `main` and build the level box
-     into the new card markup. The inventory, the gadget and its sandbox
-     tests need not wait. Coral Reef is also W24's: build on the live page.
-   - **Repositories**: this task builds none.
+   - **CHECK, DON'T RECALL.** Read every specific from its source: the code,
+     the live page, the data page. Run a real check before reporting anything
+     done; a step without its check's output is not done.
+   - **The survey is read-only and a stop**: each of the six items' source
+     in the game's code or lists, what the repositories hold, what is new,
+     and the Killroy trace in full, before any code.
+   - **Repositories**: this task builds its own (the maintainer,
+     2026-10-04), named by Task 8's rule, with docstrings. Read the
+     repositories the brief names before adding one.
+   - **Tables through `Module:GameTable`** (`T.draw`).
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 
 7. VERIFY. All pass and you paste the output:
-         python -m pytest -q
-         python -m ruff check idleonwikibot tests
-         python -m mypy
+         python -m pytest -q <the test files your change touches>
+         python -m ruff check <the files you changed>
+         python -m mypy <the files you changed>
+   - **Never run the whole suite** (`pytest -q` with no files): the
+     maintainer's rule. Run the test files for the modules and subjects you
+     changed, and any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.**
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 
 8. FINISH. Only if step 7 passed.
-   - **`git branch --show-current` must say `task-W25-calculators`.**
-   - Write `.claude/changes/W25-calculators.md` in the same commit:
+   - **`git branch --show-current` must say `task-W30-royal-guardian`.**
+   - Write `.claude/changes/W30-royal-guardian.md` in the same commit:
      `bump:` minor. `format:` true only if exported data's shape changed --
      export one capture with old code and new and compare the keys.
      `renderer:` true if rendered logic text moved. Say where the suite ran and
      what it skipped.
    - **Never edit `RELEASES.md`. Never edit `MASTER_STATE.md`** -- the board is
      on `main`; report your status and the architect updates it.
+   - **The change fragment names no task, decision or Claude** in its
+     text: it is read as release notes. It says what changed for a reader.
    - Subject names the task; body says what changed and what was measured. End
      with `Co-Authored-By:` naming your model.
    - **Merge `main` into your own branch** whenever `main` has moved, and

@@ -1,0 +1,41 @@
+{{TableNotes|Alchemy}}
+<div style="float:right">__TOC__</div>
+<div>
+{| class="wikitable cauldInput purple-cauldron"
+|-
+!colspan="2"|Input your levels to see cost reductions:
+|-
+|High-IQ Cauldron '''Cost Boost''' 
+|{{GameCalculator|id=cauldredux|placeholder=Level|min=0}}
+|-
+|'''Undeveloped Costs''' Bubble 
+|{{GameCalculator|id=costbubble|placeholder=Level|min=0}}
+|-
+|'''Barley Brew''' (Iron Bar) Vial 
+|{{GameCalculator|id=costvial|placeholder=Level|min=0}}
+|-
+|'''Purple Bargain''' Bubble
+|{{GameCalculator|id=bargain|placeholder=Level|min=0}}
+|-
+|''(If Mage)'' '''Mage is Best''' Bubble 
+|{{GameCalculator|id=multclass|placeholder=Level|min=0}}
+|-
+|'''Shop Bargain''' bought
+|{{GameCalculator|id=shopbargain|placeholder=Level|min=0}}
+|-
+|Max level Vials #<br/>if '''[[The_Rift#Rift_Bonuses|Rift - Vial Mastery]]''' is active
+|{{GameCalculator|id=riftmastery|placeholder=Lvl 13 Vials|min=0}}
+|-
+|'''S-M-R-T Achievement''' earned
+|{{GameCalculator|id=smrt|type=checkbox}}
+|-
+|'''Prisma Bonus'''
+|{{GameCalculator|id=prisma|placeholder=Prisma Bonus|min=2|step=0.01}}
+|}
+
+==Bubble Calcs==
+<div class="BubbleFlex GenericFlex purple-cauldron">
+{{#invoke:Alchemy|bubbles|cauldron=High-IQ Cauldron}}
+</div></div>
+
+{{#invoke:Alchemy|quickLook|cauldron=High-IQ Cauldron}}

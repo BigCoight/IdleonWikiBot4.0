@@ -14,6 +14,13 @@ whole before a wiki task.** A wiki task is numbered in series **W** on the board
   new task on the board; it is not built in the same session. No background
   agent or workflow writes code, files or wiki pages without the
   maintainer's explicit go.
+- **Nothing on the wiki names Claude, a task or a decision** (the maintainer,
+  2026-10-04). No "Claude", no `.claude/` path, no task number (`W28`,
+  `Task 8`), no decision number, in page text, notes, module and gadget
+  comments, or edit summaries. A summary says what changed in the wiki's terms
+  ("Wind Walker: compass costs drawn from the game"); a comment states the rule
+  itself, not where it was decided. The same holds for change fragments and
+  release notes. A game's own "W8" (World 8) is the game's text and stays.
 - **Only through `api.php`** (`https://idleon.wiki/api.php`). Never open the wiki
   in a browser, to read or to write.
 - **The credentials file is the maintainer's.** It sits beside the checkout
@@ -250,6 +257,13 @@ them.
   `frame:preprocess` its output (as `Module:CardTable` and `Module:ItemSources`
   do). Otherwise call `require('Module:NumberFormater')` directly.
 - A row template wraps its cell: `{{#if:{{{Chance|}}}|{{Chancedisplay|{{{Chance}}}}}|&mdash;}}`.
+- **Coins have one list: `Module:CoinDisplay/coins.json`**, the coin names
+  Copper first, each a hundred of the one before. `Module:CoinDisplay` reads it
+  with `mw.loadJsonData`; the calculator gadget and `Common.js`'s
+  `coindisplay` read it through `api.php` (`index.php?action=raw` serves a
+  Cloudflare challenge to scripts). No module, gadget or script holds a coin
+  list of its own; a coin price in Lua goes through `{{Coindisplay}}`. A new
+  coin is one line at the end of that page.
 
 ## Boards: `Module:GameTable`'s `p.cards`
 
@@ -284,10 +298,13 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
   listing, and the editors' own modules (BubbleQuickLook, Emperor Bonuses
   Table, HoleVillagers, Summoning Endless Table).
 - **Cards by default; `style` keeps a table.** A table with a text column (a
-  bonus, effect or description) takes upgrade cards; one of names and numbers
-  only takes number cards. `style = 'table'`, `'upgrade'` or `'numbers'` in the
-  `T.draw` spec overrides it, and an article's `#invoke` may override that with
-  `|style=`. Set `style` only on a table that reads badly as cards, chosen with
+  bonus, effect or description) takes upgrade cards, and so does one whose
+  rows lead with a name and carry two fields more (W26); one whose rows lead
+  with a number or a step (Level 3, Tier 2) takes number cards, or stays a
+  table at three columns or fewer. `form = 'table'`, `'upgrade'` or `'numbers'` in the
+  `T.draw` spec overrides it (the spec's key is `form`, not `style`), and an
+  article's `#invoke` may override that with `|style=`. Set it only on a table
+  that reads badly as cards, chosen with
   the maintainer. A table nested in a card is `form = 'table'`.
 - **One copy of every cell.** A look that differs by width is one markup
   restyled by CSS, never two copies: the Calculator gadget finds its fields by
@@ -296,6 +313,91 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
   `mobile` preset) and desktop. The narrow layout starts at 850 px. No word
   breaks mid-word, no column squeezes.
 - **A template in a `TableNote` keeps its own pipes** (`|`, never `{{!}}`).
+
+## Calculators and template quirks (W25)
+
+- **Calculators are the wiki's own gadget** (W25): a field is found within its
+  own row or card, not by page-wide id, and a row with `{N per level}` gets a
+  level box from `Module:PerLevel`. No calculator carries a hand-written
+  formula. In the gadget's formula language `ifnan(x, then, else)` is a test;
+  a default is `coalesce(x, 0)`.
+- **`#replace` stops at 1,000 characters**; use `Module:String`'s replace.
+- **A template's named arguments are trimmed**: write a leading space as
+  `&nbsp;`.
+- **TemplateSandbox renders a draft without saving**: `action=parse` or
+  `expandtemplates` with `templatesandboxtitle` and `templatesandboxtext`; one
+  page at a time, and no module may be saved in user space.
+- `index.php?action=raw` answers 403; read pages through `api.php`.
+- **The site's `.tooltip > span` rules hide and move a tooltip's `span`
+  children**: put no `span` inside a tooltip's text.
+
+## Cards read well (W26)
+
+The style list for every bot card. Decisions in `context/decisions/cards_w26.md`.
+Each comment the maintainer makes on the review sheet becomes a rule here,
+applied to every table of its kind.
+
+- **A quantity comes before its item**: `1x Crimson String`, `1.25 Kx Platinum
+  Bar`, through `{{Numdisplay}}`. A price in a resource is a quantity too:
+  `4.64 Kx Dead DNA`, never `Dead DNA: 4.64 K`. A picture alone before an
+  amount (a coin and its price) is the game's own form and stays.
+- **A card reads name, small fields, text, big fields.** A small field (a
+  number, a level, a short word) is a chip under the name. A big field sits
+  at the card's foot under a rule, label beside value, pushed to the bottom
+  so a row's costs line up: its head says cost, price, currency, item,
+  liquid, material, ingredient, recipe or requirement, or its value holds a
+  list, an item or a picture with a name. A further text line ("Recipe From")
+  follows the text. A column's `chip = 'big'` or `'small'` decides where the
+  rule reads it wrongly.
+- **Foot fields read at the card's own size**: values at the card text's size,
+  labels at 85% like a chip's. A picture shows at the size its module asks (a
+  vial at 52 px, its size in the game), capped at 80 px; a chip's picture stays
+  one line tall.
+- **Cards sit in a grid at every width**: `repeat(auto-fill, minmax(280px,
+  1fr))`, 4 to a row at 1920 px, 3 at 1440 px, 1 on a phone. **Cards sit
+  beside a page's infobox**: the card block is `display: flow-root` and the
+  list never clears floats; the [Collapse] toggle is pinned to the block's top
+  right corner, since floated it would narrow the whole grid. A list beside
+  an infobox keeps the narrower width for its whole length.
+- **Every drop table is cards** (`Module:Enemy`'s `form = 'upgrade'`). A
+  name's length is measured without an editor's bracketed note.
+- **Every card carries the Main Page's frame**, through the skin's variables:
+  `var(--accent-1)` border, `var(--base-2)` background, 3 px corners. The
+  picture sits in its box with nothing behind it (a square behind it read
+  badly where the picture overflowed), and a card has **no hover effect**:
+  nothing on it is clickable.
+  **No per-card shadow**: a blurred shadow on every card is repainted while a
+  long page scrolls (laggy on Fisticuffs). **No see-through paint on repeated
+  parts**: translucent chips and labels at `opacity` made desktop scrolling slow
+  (Fisticuffs' median frame 16.7-25 ms, 4.2 ms solid); chips are
+  `var(--base-1)` with a `var(--contrast-3)` border and 12 px corners, labels
+  opaque.
+- **Every colour comes from the skin's theme variables**, so the cards follow
+  light, dark and any theme that sets them; no fixed colour is written.
+  **TemplateStyles on this wiki takes `var()` only where a colour goes**
+  (`background`, `background-color`, `color`, and the colour inside `border`,
+  `border-top` or `outline`), with a literal colour as the only fallback. It
+  refuses `var()` in `border-color`, `box-shadow` and every size
+  (`border-radius`, `padding`, `font-size`, `gap`), a nested `var()`, and a
+  variable the stylesheet defines itself. A theme that reshapes cards does so
+  from the skin's own stylesheet, targeting the `gt-` classes.
+- **A card's name is the row's name, never its picture.** A picture drawn by a
+  template (`{{Icons}}`) measures as text: give its column `role = 'image'`.
+- **A value never runs past its card**: a chip wraps and keeps its line breaks.
+- **Every table and board has a title.** One drawn without a caption takes
+  its title from `Module:GameTable/titles.json`, keyed `<module>|<table name>`
+  (a board's id; `*` matches any run of text). A new table adds its key there,
+  worded like the article's heading over it; a table with no name passes a
+  default caption in its own module. An article's `|caption=` stands over both.
+- **On a phone a table's caption wraps** and stays in view while the table
+  scrolls, so its [Collapse] is on screen.
+- **The check and the sheet stay.** `.claude/scratch/card_check.py` renders
+  every article drawing through `Module:GameTable` and reports a quantity
+  after its item, a leaked placeholder, an empty field, a narrow table at full
+  width, a nameless card and an untitled table; it reports nothing on a
+  finished change. `User:BigCoight/sandbox/Card Review` draws three sample
+  cards from every table still under review through `Module:GameTable/review`
+  (`gt_rows=`); agreed cards leave it.
 
 ## Files
 
@@ -322,6 +424,11 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
   `Special:Undelete` restores the page and its history.
 
 ## Checking before and after
+
+- **Tests: the files your change touches, never the whole suite** (the
+  maintainer's rule). `pytest -q <files>` for the modules and subjects you
+  changed and any test that imports them; `ruff` and `mypy` on the files you
+  changed. The whole suite runs only when the maintainer asks.
 
 - **Render before handing over.** `action=parse` with `text=` renders against
   the live wiki and saves nothing. Reproduce the caller exactly: fill a

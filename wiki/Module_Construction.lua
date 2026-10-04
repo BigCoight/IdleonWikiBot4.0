@@ -40,7 +40,8 @@ function p.flags(frame)
         for column = 1, width do cells[tostring(column)] = cell(slots[column]) end
         rows[#rows + 1] = { key = at, cells = cells }
     end
-    return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
+    return T.draw(frame, { style = 'text-align:center;', head = false, caption = frame.args.caption or 'Flags',
+        columns = columns, rows = rows })
 end
 
 function p.tinyFlags(frame)
@@ -56,7 +57,8 @@ function p.tinyFlags(frame)
         for column = 1, width do cells[tostring(column)] = cell(slots[column]) end
         rows[#rows + 1] = { key = at, cells = cells }
     end
-    return T.draw(frame, { style = 'text-align:center;', head = false, columns = columns, rows = rows })
+    return T.draw(frame, { style = 'text-align:center;', head = false, caption = frame.args.caption or 'Tiny Flags',
+        columns = columns, rows = rows })
 end
 
 -- Each tier: the chance a new Tiny Cog is it, and what each kind of cog gives
@@ -200,7 +202,7 @@ function p.salts(frame)
         end
         rows[#rows + 1] = { key = one.salt, cells = cells }
     end
-    return T.draw(frame, { name = 'salts', form = 'table', class = 'wikitable sortable mw-collapsible', style = 'clear:left; width:100%;',
+    return T.draw(frame, { name = 'salts', form = 'upgrade', class = 'wikitable sortable mw-collapsible', style = 'clear:left; width:100%;',
         caption = 'Refinery', rows = rows, columns = columns })
 end
 

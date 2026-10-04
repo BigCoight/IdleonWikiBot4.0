@@ -1,0 +1,200 @@
+W25 sandbox test of the GameCalculator calculators: the draft of [[Template:Guildbonus]] (copy at [[User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus]]) with the arguments Module:Guilds passes. Compare with [[Guild Bonuses]].
+
+<div class="GenericFlex">
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Guild Gifts
+|bonus=+{% chance for an extra Guild Gift to be added to your...
+|X1=700
+|X2=100
+|form=decay
+|mlvl=100
+|baseC=10
+|incC=40
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Stat Runes
+|bonus=+{ Total All Stats
+|X1=40
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Guild Gifts
+|gbRLvl=2
+|baseC=20
+|incC=60
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Rucksack
+|bonus=+{% Total Carry Cap
+|X1=70
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Stat Runes
+|gbRLvl=4
+|baseC=20
+|incC=70
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Power of Pow
+|bonus=+{ Weapon Power
+|X1=10
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Rucksack
+|gbRLvl=5
+|baseC=20
+|incC=80
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=REM Fighting
+|bonus=+{% Fight AFK gain rate
+|X1=10
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Power of Pow
+|gbRLvl=8
+|baseC=30
+|incC=90
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Make or Break
+|bonus=+{% Production Rate in Town Skills
+|X1=30
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=REM Fighting
+|gbRLvl=10
+|baseC=30
+|incC=100
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Multi Tool
+|bonus=+{% Total Skill Efficiency
+|X1=30
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Rucksack
+|gbRLvl=5
+|baseC=20
+|incC=80
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Sleepy Skiller
+|bonus=+{% Skill AFK gain rate
+|X1=10
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Multi Tool
+|gbRLvl=8
+|baseC=30
+|incC=90
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Coin Supercharger
+|bonus=+{% Cash for each world you've reached
+|X1=20
+|X2=20
+|form=decay
+|mlvl=100
+|gbR=Sleepy Skiller
+|gbRLvl=5
+|baseC=30
+|incC=120
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Bonus GP for small guilds
+|bonus=+{% GP earned if your guild has ] members or less...
+|X1=200
+|X2=50
+|form=special1
+|mlvl=50
+|gbR=Guild Gifts
+|gbRLvl=2
+|baseC=10
+|incC=10
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Gold Charm
+|bonus=+{% Total Drop Rate
+|X1=40
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Guild Gifts
+|gbRLvl=2
+|baseC=20
+|incC=60
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Star Dazzle
+|bonus=+{ Star Talent Points
+|X1=120
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Gold Charm
+|gbRLvl=4
+|baseC=20
+|incC=70
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=C2 Card Spotter
+|bonus=+{% Card Drop Rate
+|X1=60
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Star Dazzle
+|gbRLvl=5
+|baseC=20
+|incC=80
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Bestone
+|bonus=+{% Stone Upgrade Success chance
+|X1=16
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=C2 Card Spotter
+|gbRLvl=8
+|baseC=30
+|incC=90
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Skilley Skillet
+|bonus=+{% Skill EXP for all skills
+|X1=30
+|X2=120
+|form=decay
+|mlvl=200
+|gbR=Bestone
+|gbRLvl=5
+|baseC=40
+|incC=150
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Craps
+|bonus=+{% chance to get an AFK Reroll
+|X1=28
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Star Dazzle
+|gbRLvl=5
+|baseC=20
+|incC=80
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Anotha One
+|bonus=+{% chance for 2x EXP when claiming AFK
+|X1=26
+|X2=50
+|form=decay
+|mlvl=50
+|gbR=Craps
+|gbRLvl=8
+|baseC=30
+|incC=90
+}}
+{{User:BigCoight/sandbox/W25 Calculators/Template/Guildbonus|name=Wait A Minute
+|bonus=+{% Nothing Yet
+|X1=1
+|X2=0
+|form=add
+|mlvl=0
+|gbR=Anotha One
+|gbRLvl=5
+|baseC=20
+|incC=80
+}}
+</div>

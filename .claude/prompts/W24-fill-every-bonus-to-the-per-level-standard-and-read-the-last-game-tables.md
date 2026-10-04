@@ -67,6 +67,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      written in full. No render may show `<BAD NUMBER>` or `1 in INF`.
    - **Nothing is written without the maintainer's go in this session**, per
      change: show every page, what changes on it, and the diff first.
+   - **Nothing on the wiki names Claude, a task or a decision**: no
+     "Claude", no `.claude/` path, no task or decision number, in page
+     text, notes, module comments or edit summaries. A summary says what
+     changed in the wiki's terms.
    - Render with `action=parse` before asking; scan for `class="error"`.
    - Test in the maintainer's sandbox before touching an article.
    - After publishing: purge what transcludes the change, re-check, report
@@ -90,9 +94,12 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      and the architect adds it to the guide on `main`.
 
 7. VERIFY. All pass and you paste the output:
-         python -m pytest -q
-         python -m ruff check idleonwikibot tests
-         python -m mypy
+         python -m pytest -q <the test files your change touches>
+         python -m ruff check <the files you changed>
+         python -m mypy <the files you changed>
+   - **Never run the whole suite** (`pytest -q` with no files): the
+     maintainer's rule. Run the test files for the modules and subjects you
+     changed, and any test that imports them (`grep -rl <module> tests`).
    - **A test or declaration your change breaks is yours to update.**
    - While iterating: `pytest tests/test_<what you touched>.py -n0`.
 
@@ -105,6 +112,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      what it skipped.
    - **Never edit `RELEASES.md`. Never edit `MASTER_STATE.md`** -- the board is
      on `main`; report your status and the architect updates it.
+   - **The change fragment names no task, decision or Claude** in its
+     text: it is read as release notes. It says what changed for a reader.
    - Subject names the task; body says what changed and what was measured. End
      with `Co-Authored-By:` naming your model.
    - **Merge `main` into your own branch** whenever `main` has moved, and

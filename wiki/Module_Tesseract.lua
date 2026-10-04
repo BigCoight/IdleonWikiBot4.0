@@ -58,7 +58,7 @@ function p.upgrades(frame)
             tachyon = '[[File:' .. one.cost.name .. '.png|32px|link=]] ' .. one.cost.name,
             requires = T.amount(one.requires),
             max = one.maxLevel and T.amount(one.maxLevel) or '',
-        } }
+        }, maxLevel = one.maxLevel }
     end
     return T.draw(frame, { name = 'upgrades', notes = T.notes('Data:Tesseract Notes'), caption = 'All Tesseract upgrades',
         columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' }, { id = 'bonus', head = 'Bonus' },

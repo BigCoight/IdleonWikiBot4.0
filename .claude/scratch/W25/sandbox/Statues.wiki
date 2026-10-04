@@ -1,0 +1,161 @@
+W25 sandbox test of the GameCalculator calculators: the draft of [[Template:ItemStatueBonus]] (copy at [[User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus]]) with the arguments Module:ItemSections passes on each item's page. Compare with each item's own page.
+
+=== [[Health Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|3|@Base Health
+|name=Health Statue
+}}
+
+=== [[Mining Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|@Mining Power
+|name=Mining Statue
+}}
+
+=== [[Thicc Skin Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|1|@Base Defence
+|name=Thicc Skin Statue
+}}
+
+=== [[Feasty Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|1|%@Food Effect
+|name=Feasty Statue
+}}
+
+=== [[Kachow Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.4|%@Crit Damage
+|name=Kachow Statue
+}}
+
+=== [[Lumberbob Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|@Choppin Power
+|name=Lumberbob Statue
+}}
+
+=== [[Oceanman Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|@Fishing Power
+|name=Oceanman Statue
+}}
+
+=== [[Ol Reliable Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|@Catchin Power
+|name=Ol Reliable Statue
+}}
+
+=== [[Speed Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.1|%@Move Speed
+|name=Speed Statue
+}}
+
+=== [[Exp Book Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.1|%@Class Exp
+|name=Exp Book Statue
+}}
+
+=== [[Power Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|3|@Base Damage
+|name=Power Statue
+}}
+
+=== [[Anvil Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.5|%@Product Spd
+|name=Anvil Statue
+}}
+
+=== [[Cauldron Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.5|%@Alchemy Exp
+|name=Cauldron Statue
+}}
+
+=== [[Beholder Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.2|%@Crit Chance
+|name=Beholder Statue
+}}
+
+=== [[Bullseye Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.8|%@Accuracy
+|name=Bullseye Statue
+}}
+
+=== [[Box Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|@Trappin Power
+|name=Box Statue
+}}
+
+=== [[Twosoul Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|@Worship Power
+|name=Twosoul Statue
+}}
+
+=== [[EhExPee Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.1|%@Skill Exp
+|name=EhExPee Statue
+}}
+
+=== [[Seesaw Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.5|%@Cons Exp
+|name=Seesaw Statue
+}}
+
+=== [[Pecunia Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|1|%@Coins
+|name=Pecunia Statue
+}}
+
+=== [[Mutton Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|%@Cooking Exp
+|name=Mutton Statue
+}}
+
+=== [[Egg Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.4|%@Breeding Exp
+|name=Egg Statue
+}}
+
+=== [[Battleaxe Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.2|%@Damage
+|name=Battleaxe Statue
+}}
+
+=== [[Spiral Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|1|%@Divinity Exp
+|name=Spiral Statue
+}}
+
+=== [[Boat Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.5|%@Sailing Spd
+|name=Boat Statue
+}}
+
+=== [[Compost Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.4|%@Farming Exp
+|name=Compost Statue
+}}
+
+=== [[Stealth Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|%@Stealth
+|name=Stealth Statue
+}}
+
+=== [[Essence Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.6|%@White Ess
+|name=Essence Statue
+}}
+
+=== [[Dragon Warrior Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.2|%@Statues Bonus
+|name=Dragon Warrior Statue
+}}
+
+=== [[Villager Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.3|%@Villager Exp
+|name=Villager Statue
+}}
+
+=== [[Spelunky Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.1|%@Spelunk Exp
+|name=Spelunky Statue
+}}
+
+=== [[Reef Coral Statue]] ===
+{{User:BigCoight/sandbox/W25 Calculators/Template/ItemStatueBonus|0.02|%@Daily Coral
+|name=Reef Coral Statue
+}}

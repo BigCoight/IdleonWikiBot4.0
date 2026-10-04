@@ -99,7 +99,7 @@ function p.fragmenting(frame)
             tier = tier.name, base = T.amount(tier.fragments), achievement = T.amount(tier.fragmentsWithAchievement),
         } }
     end
-    return T.draw(frame, { rows = rows, columns = { { id = 'tier', head = 'Tier' },
+    return T.draw(frame, { caption = frame.args.caption or 'Obol Fragmenting', rows = rows, columns = { { id = 'tier', head = 'Tier' },
         { id = 'base', head = 'Base Fragments' }, { id = 'achievement', head = 'Fragments w/ Achievement' } } })
 end
 
