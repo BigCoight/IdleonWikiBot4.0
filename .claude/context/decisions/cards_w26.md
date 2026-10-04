@@ -143,3 +143,14 @@ an interface admin's page) are a new task, filed by the architect.
 square behind a card's picture read badly (Research's shapes overflowed it)
 and the hover tint suggested something to click; both removed, the picture
 keeping its box so names line up (100474).
+
+**14. Tall sprites, empty foot fields, the sigils' head (the maintainer,
+2026-10-04).** A picture's box has a minimum height, not a fixed one: on
+Breeding 41 of 224 card pictures (walking sprites 48 px wide, up to 82 px
+tall) spilled out of their 48 x 48 box, 0 after. A field sits at a card's
+foot on every card when any row's value is big, and an empty foot field
+keeps its line as a dash, so cards list the same lines (Alchemy vials
+Level 1 had two lines fewer and a gap). The sigils' cost column is headed
+"Points per Level" (it lists all five levels). Published 100525-100527;
+Module:Alchemy rebuilt on W24's 100353 after the revid guard refused the
+first attempt.

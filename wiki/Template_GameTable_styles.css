@@ -224,7 +224,8 @@
 }
 
 /* A picture in a box of the table's size (gt-pic-32 ... gt-pic-80), centred,
-   so the names beside the pictures line up. */
+   so the names beside the pictures line up; a taller picture (a walking
+   sprite) makes its box taller rather than spilling out of it. */
 .gt-pic,
 .gt-name > span[typeof="mw:File"]:first-child {
 	flex: none;
@@ -236,7 +237,7 @@
 .gt-name > span[typeof="mw:File"]:first-child {
 	display: inline-flex;
 	width: 48px;
-	height: 48px;
+	min-height: 48px;
 	margin-right: 6px;
 	vertical-align: middle;
 }
@@ -251,22 +252,22 @@
 
 .gt-pic-32 .gt-pic {
 	width: 32px;
-	height: 32px;
+	min-height: 32px;
 }
 
 .gt-pic-48 .gt-pic {
 	width: 48px;
-	height: 48px;
+	min-height: 48px;
 }
 
 .gt-pic-64 .gt-pic {
 	width: 64px;
-	height: 64px;
+	min-height: 64px;
 }
 
 .gt-pic-80 .gt-pic {
 	width: 80px;
-	height: 80px;
+	min-height: 80px;
 }
 
 .gt-body {

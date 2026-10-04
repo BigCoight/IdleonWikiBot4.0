@@ -494,6 +494,19 @@ local function drawUpgrades(frame, spec, role, title, filled)
     if spec.caption and spec.caption ~= '' then
         out[#out + 1] = '<div class="gt-caption">' .. spec.caption .. '</div>'
     end
+    -- A column is a foot field when any row's value is big, so a field sits in
+    -- one place on every card.
+    local foot = {}
+    for _, column in ipairs(spec.columns) do
+        if column.id ~= title and role[column.id] ~= 'image' and role[column.id] ~= 'long' and filled[column.id] then
+            for _, row in ipairs(spec.rows) do
+                if not row.raw and not blank(row.cells[column.id]) and bigField(column, row.cells[column.id]) then
+                    foot[column.id] = true
+                    break
+                end
+            end
+        end
+    end
     out[#out + 1] = '<div class="gt-list' .. (folds ~= '' and ' mw-collapsible-content' or '') .. '">'
     for _, row in ipairs(spec.rows) do
         if row.raw then
@@ -518,15 +531,19 @@ local function drawUpgrades(frame, spec, role, title, filled)
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
                     if image == '' and cell ~= '' then image = cell end
+                elseif blank(cell) and foot[column.id] then
+                    -- A foot field keeps its line, a dash, so cards list the same lines.
+                    costs[#costs + 1] = '<div class="gt-cost"><span class="gt-label">' .. headText(column.head) ..
+                        '</span><span class="gt-value">&mdash;</span></div>'
                 elseif blank(cell) then
-                    -- no chip or line for a field with no data
+                    -- no chip for a field with no data
                 elseif role[column.id] == 'long' and body == '' then
                     body = cell
                 elseif role[column.id] == 'long' then
                     -- A further text column: a labelled line under the text.
                     more[#more + 1] = '<div class="gt-more"><span class="gt-label">' .. headText(column.head) ..
                         '</span>\n' .. cell .. '\n</div>'
-                elseif filled[column.id] and bigField(column, cell) then
+                elseif foot[column.id] then
                     costs[#costs + 1] = '<div class="gt-cost"><span class="gt-label">' .. headText(column.head) ..
                         '</span><span class="gt-value">' .. cell .. '</span></div>'
                 elseif filled[column.id] then
