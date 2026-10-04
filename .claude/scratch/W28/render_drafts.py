@@ -12,13 +12,14 @@ and leaked braces. Writes, under `sandbox/`:
   what a sandbox page would hold;
 - `<Article>.html`: the parse.
 
-    python .claude/scratch/W28/render_drafts.py [--kind 2]
+    python .claude/scratch/W28/render_drafts.py [--kind N]
 
-``--kind 2`` renders `kind2.py`'s articles instead of the first kind's.
+``--kind N`` renders `kind<N>.py`'s articles instead of the first kind's.
 """
 
 from __future__ import annotations
 
+import importlib
 import json
 import re
 import sys
@@ -73,11 +74,9 @@ def main() -> None:
     wiki = Wiki(DEFAULT_API)
     source = Source.for_version(Version("1.22", sections_root=SECTIONS))
     pages = PAGES
-    if "--kind" in sys.argv and sys.argv[sys.argv.index("--kind") + 1] == "2":
+    if "--kind" in sys.argv:
         sys.path.insert(0, str(HERE))
-        import kind2
-
-        pages = kind2.PAGES
+        pages = importlib.import_module("kind" + sys.argv[sys.argv.index("--kind") + 1]).PAGES
     for article, (module, builder) in pages.items():
         data_json = builder(source, "1.22").text
         module_text = combined(module, data_json)

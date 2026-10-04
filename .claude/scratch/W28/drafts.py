@@ -5,13 +5,14 @@ each), applies each replacement (every one must match exactly once, so a page
 that moved stops the build), and writes `drafts/<stem>.<base revid>.lua`.
 Nothing is sent to the wiki.
 
-    python .claude/scratch/W28/drafts.py [--kind 2]
+    python .claude/scratch/W28/drafts.py [--kind N]
 
-``--kind 2`` builds `kind2.py`'s replacements instead of the first kind's.
+``--kind N`` builds `kind<N>.py`'s replacements instead of the first kind's.
 """
 
 from __future__ import annotations
 
+import importlib
 import re
 import sys
 from pathlib import Path
@@ -199,11 +200,10 @@ def newest(title: str) -> tuple[int, Path]:
 
 def kind() -> dict[str, list[tuple[str, str]]]:
     """The replacements of the kind named on the command line (the first by default)."""
-    if "--kind" in sys.argv and sys.argv[sys.argv.index("--kind") + 1] == "2":
+    if "--kind" in sys.argv:
         sys.path.insert(0, str(HERE))
-        import kind2
-
-        return kind2.DRAFTS_BY_TITLE
+        kind = importlib.import_module("kind" + sys.argv[sys.argv.index("--kind") + 1])
+        return dict(kind.DRAFTS_BY_TITLE)
     return DRAFTS_BY_TITLE
 
 
