@@ -15,15 +15,18 @@ import pytest
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import arcade, boss
+from idleonwikibot.core.wiki.subjects import arcade, boss, upgrade_vault
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FACT,
     RULE,
     STAMP,
     ArcadeBonusCostRepo,
 )
-from idleonwikibot.repos.code_rules import game_rules
+from idleonwikibot.repos.code_rules import GameRule, game_rules
+from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
+
+VAULT_FACT, VAULT_RULE = "vault_cost_rule", "VaultUpgCost"
 
 
 @pytest.fixture(scope="module")
@@ -92,3 +95,38 @@ def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:
         at = row["showdown"]
         assert cost_formula.at(showdowns["healthFormula"], at) == pytest.approx(row["health"], rel=1e-12)
         assert showdowns["rewards"][int(cost_formula.at(showdowns["rewardFormula"], at))] == row["reward"]
+
+
+#: `VaultUpgCost`'s terms with every discount the player earns at nothing: the
+#: published cost is the game's price before them.
+NO_VAULT_DISCOUNTS: dict[str, object] = {
+    'Summoning("VaultUpgBonus",13,0)': 0,
+    "OptionsListAccount": {437: 0},
+    "Companions(99)": 0,
+    'SushiStuff("RoG_BonusQTY",38,0)': 0,
+    'SushiStuff("RoG_BonusQTY",47,0)': 0,
+}
+
+
+def vault_cost(rule: GameRule, position: int, level: int, base: float, scaling: float) -> float:
+    """The game's ``VaultUpgCost`` for the upgrade at ``position`` and ``level``, before discounts."""
+    lists = {"h": {"UpgradeVault": {position: {1: base, 2: scaling}}}}
+    return rule.run(position, 0, bindings={**NO_VAULT_DISCOUNTS, "UpgVault": {position: level}, "CustomLists": lists})
+
+
+def test_every_vault_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # The formula folds the rule's later-position growth into one multiplier
+    # from the repository; running the rule for every row at three levels
+    # catches a multiplier read for the wrong position.
+    repo = VaultUpgradeRepo.load(v122)
+    rules = game_rules(repo, VAULT_FACT)
+    if rules is None:
+        pytest.skip(f"1.22's facts predate {VAULT_FACT}: extract --facts-only --version 1.22")
+    rows = repo.as_list
+    assert len(rows) == 90
+    for position, one in enumerate(rows):
+        formula = upgrade_vault.cost_formula(one)
+        assert formula is not None, one.name
+        for level in (0, 25, 100):
+            game = vault_cost(rules[VAULT_RULE], position, level, float(one.base_cost), float(one.cost_scaling))
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (one.name, level)
