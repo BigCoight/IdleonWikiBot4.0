@@ -1,7 +1,10 @@
 """``Module:Bubba/data.json``: Bubba's upgrades, gifts and the bonuses he gives.
 
-- **Upgrades** (`BubbaUpgradeRepo`): name, the game's text, and the bonus per
-  level the text's `{` stands for.
+- **Upgrades** (`BubbaUpgradeRepo`): name, the game's text, the bonus per
+  level the text's `{` stands for, its most levels, and the cost of a level as a
+  formula on ``L`` (``costFormula``, in the calculator gadget's language): the
+  game's ``UpgCost`` before the player's discounts,
+  ``((t + 1)² × L + (2.4 + t ÷ 3.65)^t × growth^L) × multiplier`` at position ``t``.
 - **Gifts** (`BubbaGiftRepo`): name, the game's text, and the amount its `{`
   or `}` stands for.
 - **Bonuses** (`BubbaBonusRepo`): the rest-of-game bonus and its amount per
@@ -16,9 +19,11 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.models.world7.bubba_upgrade import BubbaUpgrade
 from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
 from idleonwikibot.repos.world7.bubba_fills_repo import BubbaFillsRepo
 from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
@@ -45,10 +50,18 @@ def fills(source: Source) -> dict[str, object] | None:
     }
 
 
+def cost_formula(position: int, one: BubbaUpgrade) -> str:
+    """The cost of the upgrade at ``position``'s next level at level ``L``, before discounts: ``UpgCost``."""
+    linear, start = (position + 1) ** 2, (2.4 + position / 3.65) ** position
+    rule = f"{number(linear)} * L + {number(start)} * pow({number(float(one.cost_exponent))}, L)"
+    return check(f"({rule}) * {number(float(one.cost_multiplier))}")
+
+
 def bubba_data(source: Source, version: str) -> DataPage:
     """Bubba's upgrades, gifts, bonuses and Megaflesh."""
     upgrades = [
-        {"index": at, "name": name, "text": said(one.description), "bonus": one.bonus}
+        {"index": at, "name": name, "text": said(one.description), "bonus": one.bonus,
+         "maxLevel": one.max_level, "costFormula": cost_formula(at, one)}
         for at, (name, one) in enumerate(source.repo(BubbaUpgradeRepo).items())
     ]
     gifts = [

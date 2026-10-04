@@ -163,13 +163,14 @@ ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
 )
-VAULT_COST = rules_fact(
-    "vault_cost_rule", "Summoning", ("VaultUpgCost",),
-    "an Upgrade Vault upgrade's cost by its level and position",
+SUMMONING_COSTS = rules_fact(
+    "summoning_cost_rules", "Summoning",
+    ("VaultUpgCost", "GrimoireUpgCost", "UpgCost", "OwlCost", "RooCost", "RooCost_T"),
+    "the cost of an upgrade's next level in the Upgrade Vault, the Grimoire, Summoning, Orion's and Poppy's",
 )
-GRIMOIRE_COST = rules_fact(
-    "grimoire_cost_rule", "Summoning", ("GrimoireUpgCost",),
-    "a Grimoire upgrade's cost by its level and position",
+BUBBA_COST = rules_fact(
+    "bubba_cost_rule", "Bubbastuff", ("UpgCost",),
+    "a Bubba upgrade's cost by its level and position",
 )
 ARCANE_COST = rules_fact(
     "arcane_cost_rule", "ArcaneType", ("ArcaneUpgCost",),
@@ -427,8 +428,8 @@ TABLE_RULES: tuple[Fact, ...] = (
     POST_OFFICE_RULES,
     DUNGEON_PARTY,
     ARCADE_COST,
-    VAULT_COST,
-    GRIMOIRE_COST,
+    SUMMONING_COSTS,
+    BUBBA_COST,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

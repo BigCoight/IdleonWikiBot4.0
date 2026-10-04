@@ -116,6 +116,11 @@ def _value(node: ast.expr, level: float) -> float:
     return math.fmod(left, right) if right else math.nan
 
 
+def geometric(first: float, growth: float) -> str:
+    """``first * growth^L``: a price that grows by ``growth`` a level."""
+    return check(f"{number(first)} * pow({number(growth)}, L)")
+
+
 def level_plus(base: float, growth: float, times: float = 1) -> str:
     """``(L + (base + L) * growth^L) * times``: a level's price that grows with the
     level and by ``growth`` a level, the shape of the Upgrade Vault's and the

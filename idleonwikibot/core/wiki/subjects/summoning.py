@@ -2,7 +2,10 @@
 
 - **Upgrades** (`SummoningUpgradeRepo`): each upgrade in its essence colour, in the
   game's order within the colour, with its text, amount per level, cost and
-  highest level (``None`` where the game's 9999 stands for no highest level).
+  highest level (``None`` where the game's 9999 stands for no highest level),
+  and the cost of a level as a formula on ``L`` (``costFormula``, in the
+  calculator gadget's language): the game's ``UpgCost``, ``cost × growth^L``,
+  before the player's discounts.
 - **Stones** (`SummoningStoneRepo`): each stone's opponents and its boss, as
   battles' ``at``, and the boss's base damage and base HP.
 - **Battles** (`SummoningBattleRepo`, `MonsterRepo`): every opponent a stone
@@ -15,6 +18,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -43,6 +47,7 @@ def summoning_data(source: Source, version: str) -> DataPage:
             "perLevel": one.bonus_quantity,
             "cost": one.cost,
             "costExponent": one.cost_exponent,
+            "costFormula": geometric(float(one.cost), float(one.cost_exponent)),
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,
             "discount": one.discount,
         }

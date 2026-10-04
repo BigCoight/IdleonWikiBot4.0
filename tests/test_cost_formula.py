@@ -19,7 +19,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     arcade,
     boss,
+    bubba,
     grimoire,
+    orion,
+    poppy,
     tesseract,
     upgrade_vault,
 )
@@ -36,8 +39,13 @@ from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgr
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
+from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
+from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
+from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 
-VAULT_FACT, VAULT_RULE = "vault_cost_rule", "VaultUpgCost"
+SUMMONING_FACT = "summoning_cost_rules"
+VAULT_RULE = "VaultUpgCost"
 
 
 @pytest.fixture(scope="module")
@@ -130,9 +138,9 @@ def test_every_vault_cost_formula_is_the_games_rule(v122: Version) -> None:
     # from the repository; running the rule for every row at three levels
     # catches a multiplier read for the wrong position.
     repo = VaultUpgradeRepo.load(v122)
-    rules = game_rules(repo, VAULT_FACT)
+    rules = game_rules(repo, SUMMONING_FACT)
     if rules is None:
-        pytest.skip(f"1.22's facts predate {VAULT_FACT}: extract --facts-only --version 1.22")
+        pytest.skip(f"1.22's facts predate {SUMMONING_FACT}: extract --facts-only --version 1.22")
     rows = repo.as_list
     assert len(rows) == 90
     for position, one in enumerate(rows):
@@ -174,7 +182,7 @@ NO_MASTERCLASS_DISCOUNTS: dict[str, object] = {
 @pytest.mark.parametrize(
     ("fact", "rule", "repo", "levels", "table", "subject", "terms"),
     [
-        ("grimoire_cost_rule", "GrimoireUpgCost", GrimoireUpgradeRepo, "Grimoire", "GrimoireUpg", grimoire, {}),
+        (SUMMONING_FACT, "GrimoireUpgCost", GrimoireUpgradeRepo, "Grimoire", "GrimoireUpg", grimoire, {}),
         ("arcane_cost_rule", "ArcaneUpgCost", TesseractUpgradeRepo, "Arcane", "ArcaneUpg", tesseract,
          {'ArcaneType("ArcaneUpgBonus",49,0)': 0, "getLOG(OptionsListAccount[392])": 0}),
     ],
@@ -204,4 +212,92 @@ def test_every_masterclass_cost_formula_is_the_games_rule(
             lists = {"h": {table: {position: {1: float(one.base_cost), 2: float(one.cost_scaling)}}}}
             game = rules[rule].run(position, 0, bindings={
                 **NO_MASTERCLASS_DISCOUNTS, **terms, levels: {position: level}, "CustomLists": lists})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
+
+
+#: `UpgCost`'s (Summoning) discounts at nothing.
+NO_SUMMONING_DISCOUNTS: dict[str, object] = {
+    "getbonus2(1,595,-1)": 0,
+    'JellyOperation("RoG_BonusQTY",27,0)': 0,
+    'SushiStuff("RoG_BonusQTY",9,0)': 0,
+    'SushiStuff("RoG_BonusQTY",34,0)': 0,
+    'ArcaneType("ArcaneUpgBonus",54,0)': 0,
+    **{f'Summoning("SummUpgBonus",{at},0)': 0 for at in (49, 57, 72, 75)},
+}
+
+
+def owlz(row: int, cost: float, growth: float) -> dict[str, object]:
+    """``CustomLists.h.Owlz`` holding one row's cost and growth."""
+    return {"h": {"Owlz": {row: {1: cost, 2: growth}}}}
+
+
+def levels_within(most: object) -> list[int]:
+    """Three levels the upgrade has (0 only for a single purchase)."""
+    top = int(most) - 1 if isinstance(most, int | float) and 0 < most < 9999 else 100
+    return sorted({0, min(10, top), min(25, top)})
+
+
+def test_every_summoning_orion_and_poppy_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # Orion's and Poppy's first upgrades are priced by the level as well;
+    # running every rule catches a first row priced as the rest.
+    repo = SummoningUpgradeRepo.load(v122)
+    rules = game_rules(repo, SUMMONING_FACT)
+    if rules is None:
+        pytest.skip(f"1.22's facts predate {SUMMONING_FACT}: extract --facts-only --version 1.22")
+    checked = 0
+    for position, one in enumerate(repo.as_list):
+        formula = cost_formula.geometric(float(one.cost), float(one.cost_exponent))
+        for level in levels_within(one.max_level):
+            lists = {"h": {"SummonUPG": {position: {4: float(one.cost), 5: float(one.cost_exponent)}}}}
+            game = rules["UpgCost"].run(position, 0, bindings={
+                **NO_SUMMONING_DISCOUNTS, "DNSM": {"h": {"CalcTalentMAP": {"h": {595: 0}}}},
+                "OptionsListAccount": {319: 0}, "CustomLists": lists,
+                'PixelHelperActor[24].behaviors.getBehavior("ActorEvents_623")': {"_GenINFO": {170: 0, "170": 0}},
+                "Summon": {0: {position: level}}})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
+            checked += 1
+    for key, owl in OrionUpgradeRepo.load(v122).items():
+        position = int(key)
+        formula = orion.cost_formula(position, float(owl.cost), float(owl.cost_exponent))
+        for level in (0, 10, 25):
+            game = rules["OwlCost"].run(position, 0, bindings={
+                'Summoning("OwlMegafeather",2,0)': 0, 'Summoning("OwlMegafeather",8,0)': 0,
+                "OptionsListAccount": {254: 0, 257: 0, 261: 0, 254 + position: level},
+                "CustomLists": owlz(position, float(owl.cost), float(owl.cost_exponent))})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(owl.name), level)
+            checked += 1
+    for key, roo in PoppyUpgradeRepo.load(v122).items():
+        row = int(key)
+        formula = poppy.cost_formula(row, float(roo.cost), float(roo.cost_exponent))
+        tar = row - poppy.FIRST_ROW >= poppy.POND_UPGRADES
+        position = row - poppy.FIRST_ROW - (poppy.POND_UPGRADES if tar else 0)
+        for level in (0, 10, 25):
+            terms: dict[str, object] = {
+                "DNSM": {"h": {}}, 'Summoning("RooMegafeather",10,0)': 0,
+                "CustomLists": owlz(row, float(roo.cost), float(roo.cost_exponent))}
+            if tar:
+                terms["OptionsListAccount"] = {304: 0, 297 + position: level}
+                game = rules["RooCost_T"].run(position, 0, bindings=terms)
+            else:
+                terms.update({'Summoning("EventShopOwned",52,0)': 0, 'Summoning("RooRESETbon",2,0)': 0,
+                              "OptionsListAccount": {268: 0, 272: 0, 300: 0, 304: 0, 268 + position: level}})
+                game = rules["RooCost"].run(position, 0, bindings=terms)
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(roo.name), level)
+            checked += 1
+    assert checked >= 3 * (9 + 20)
+
+
+def test_every_bubba_cost_formula_is_the_games_rule(v122: Version) -> None:
+    repo = BubbaUpgradeRepo.load(v122)
+    rules = game_rules(repo, "bubba_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate bubba_cost_rule: extract --facts-only --version 1.22")
+    for position, (_name, one) in enumerate(repo.items()):
+        formula = bubba.cost_formula(position, one)
+        lists = {"h": {"BubbaUpg": {position: {1: float(one.cost_multiplier), 2: float(one.cost_exponent)}}}}
+        for level in levels_within(one.max_level):
+            game = rules["UpgCost"].run(position, 0, bindings={
+                'Minehead("BonusQTY",5,0)': 0, 'Bubbastuff("CharismaBonus",1,0)': 0,
+                **{f'Bubbastuff("TotUpgBonus",{at},0)': 0 for at in (4, 18, 26)},
+                "Bubba": {1: {position: level}}, "CustomLists": lists})
             assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (str(one.name), level)
