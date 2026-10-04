@@ -26,6 +26,7 @@ from idleonwikibot.core.extract.basic_cog_roll import BASIC_COG_ROLL
 from idleonwikibot.core.extract.beanstalk_bonus import BEANSTALK_BONUS
 from idleonwikibot.core.extract.boost_cog_roll import BOOST_COG_ROLL
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
+from idleonwikibot.core.extract.bravery_overflow_name import BRAVERY_OVERFLOW_NAME
 from idleonwikibot.core.extract.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.button_bonuses import BUTTON_BONUSES
@@ -68,6 +69,7 @@ from idleonwikibot.core.extract.guild_giftbox import GUILD_GIFTBOX
 from idleonwikibot.core.extract.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
+from idleonwikibot.core.extract.jar_collectible_pages import JAR_COLLECTIBLE_PAGES
 from idleonwikibot.core.extract.jelly_rules import JELLY_RULES
 from idleonwikibot.core.extract.jelly_screen import JELLY_SCREEN
 from idleonwikibot.core.extract.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
@@ -77,6 +79,7 @@ from idleonwikibot.core.extract.justice_endings import JUSTICE_ENDINGS
 from idleonwikibot.core.extract.killroy_room_rules import KILLROY_ROOM
 from idleonwikibot.core.extract.killroy_shop_rules import KILLROY_SHOP
 from idleonwikibot.core.extract.lab_board import LAB_BOARD
+from idleonwikibot.core.extract.lamp_wish_costs import LAMP_WISH_COSTS
 from idleonwikibot.core.extract.legend_talent_fills import LEGEND_TALENT_FILLS
 from idleonwikibot.core.extract.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.core.extract.locate import parse
@@ -86,6 +89,7 @@ from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
 from idleonwikibot.core.extract.minehead_rules import MINEHEAD_RULES
 from idleonwikibot.core.extract.minehead_upgrade_fills import MINEHEAD_UPGRADE_FILLS
 from idleonwikibot.core.extract.minigame_upgrades import MINIGAME_UPGRADES
+from idleonwikibot.core.extract.monument_reward_waves import MONUMENT_REWARD_WAVES
 from idleonwikibot.core.extract.msa_bonuses import MSA_BONUSES
 from idleonwikibot.core.extract.obol_reroll import OBOL_REROLL
 from idleonwikibot.core.extract.obol_rules import OBOL_RULES
@@ -190,6 +194,10 @@ FACTS: tuple[Fact, ...] = (
     FOUNTAIN_FILLS,
     GUILD_BONUS_SCREEN,
     JUSTICE_ENDINGS,
+    JAR_COLLECTIBLE_PAGES,
+    LAMP_WISH_COSTS,
+    BRAVERY_OVERFLOW_NAME,
+    MONUMENT_REWARD_WAVES,
     BASIC_COG_ROLL,
     SCENE_MONSTERS,
     SCENE_PICTURES,

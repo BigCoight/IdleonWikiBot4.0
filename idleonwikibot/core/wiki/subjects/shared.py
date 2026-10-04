@@ -364,6 +364,11 @@ def scaling_curve(func: str, x1: float, x2: float) -> dict[str, Any] | None:
 FORMS = ("value", "multi", "up")
 
 
+def _plural(word: str) -> str:
+    """A counter's plural: ``levels``, ``wishes``."""
+    return word + ("es" if word.endswith(("s", "sh", "ch", "x")) else "s")
+
+
 def _counters(one: dict[str, Any]) -> tuple[str, str]:
     """The counter as a factor (``(level − 1)``) and as a term of a sum (``level − 1``).
 
@@ -389,7 +394,7 @@ def _expression(one: dict[str, Any], scale: float = 1, lead: float = 0) -> str:
         head = f"{n(start)} + " if start else ""
         if one.get("offset", 0):
             return f"{head}{n(scale)} × ⌊{counter} ÷ {n(one['x2'])}⌋" if scale != 1 else f"{head}⌊{counter} ÷ {n(one['x2'])}⌋"
-        return f"{head}{n(scale)} per {n(one['x2'])} {one.get('counter', 'level')}s"
+        return f"{head}{n(scale)} per {n(one['x2'])} {_plural(one.get('counter', 'level'))}"
     if kind in ("add", "addDecay"):
         per, base = one["per"] * scale, one.get("base", 0) * scale
         return f"{n(base)} + {n(per)} per {counter}" if base else f"{n(per)} per {counter}"

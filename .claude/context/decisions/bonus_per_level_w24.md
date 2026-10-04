@@ -282,3 +282,24 @@ Octopath, which lists him from the data).
 `mw.loadData`; such a module is tested on a sandbox page that calls it as many
 times as the article does, its `scribunto-limitreport-timeusage` read before
 the article goes out.
+
+**686. The Caverns calls are drawn by these rules** (decision 668 applied):
+- A wish's Buff is its game text with each mark filled per wish
+  (`{25 per wish}`); where the bonuses are lines after the Lamp's opening line,
+  the opening is left out. A wish whose text states no bonus keeps its text; a
+  `buff=` note replaces it.
+- A wish's cost per wish is the game's: flat, `intervalAdd` with counter
+  `wish` where the cost rises by 1 every `1 / per` wishes, or the curve of
+  `LampWishCost` for wishes 0 and 2. A wish costing 999 reads "Not yet in the
+  game".
+- A monument reward's first wave is the first wave at which the game's roll,
+  with its random part at its largest, reaches the reward; waves are numbered
+  from 1 (the counter plus 1, as each monument's screen writes it). The Opal
+  replaces a first choice from wave 1.
+- Each monument's Buff Type notes are a table of their own (`braveryRewards`,
+  `justiceRewards`, `wisdomRewards`), so a monument's table reports only its
+  own unmatched notes.
+- A Bravery foe past `HolesInfo[33]` is named by the game's text,
+  `;]_BORED_GAMER_<n>`; what the font draws for `;` and `]` is on the
+  developer list.
+- `Module:PerLevel` writes a counter's plural with `es` after s, sh, ch and x.

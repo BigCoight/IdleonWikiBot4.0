@@ -59,6 +59,14 @@ local function figure(value)
     return string.format('%.' .. math.max(4, whole) .. 'g', value)
 end
 
+-- A counter's plural: levels, wishes.
+local function plural(word)
+    for _, ending in ipairs({ 's', 'sh', 'ch', 'x' }) do
+        if word:sub(-#ending) == ending then return word .. 'es' end
+    end
+    return word .. 's'
+end
+
 -- The counter as a factor ((level − 1)) and as a term of a sum (level − 1):
 -- the level, or the curve's own counter, plus its offset.
 local function counters(curve)
@@ -81,7 +89,7 @@ local function expression(curve, scale, lead)
             local steps = '⌊' .. counter .. ' ÷ ' .. figure(curve.x2) .. '⌋'
             return head .. (scale ~= 1 and (figure(scale) .. ' × ' .. steps) or steps)
         end
-        return head .. figure(scale) .. ' per ' .. figure(curve.x2) .. ' ' .. (curve.counter or 'level') .. 's'
+        return head .. figure(scale) .. ' per ' .. figure(curve.x2) .. ' ' .. plural(curve.counter or 'level')
     elseif kind == 'add' or kind == 'addDecay' then
         local per, base = curve.per * scale, (curve.base or 0) * scale
         if base ~= 0 then return figure(base) .. ' + ' .. figure(per) .. ' per ' .. counter end

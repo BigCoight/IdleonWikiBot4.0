@@ -576,20 +576,31 @@ end
 -- A monument's rewards: an opal, then each bonus with how it grows. A bonus
 -- worth 30 or more a level decays toward that cap; a multiplier's cap is
 -- written `1 + cap/100`x.
+-- A monument's rewards: the Opal, then its ten rewards with the first wave each
+-- can be offered at (from the game's roll). The Opal can replace a wave's first
+-- choice from the first wave on (Bravery_OpalRewardChanceDEC and its kin). How
+-- a reward stacks is the wiki's remark: a note on Data:Caverns Notes, one
+-- table per monument (braveryRewards, justiceRewards, wisdomRewards):
+-- TableNote <table>|<n>|type=, n the reward from 1, or Opal.
 function p.monumentRewards(frame)
     local one = monument(frame)
     if one == nil then return '<span class="error">Caverns monumentRewards needs monument=0, 1 or 2</span>' end
-    local rows = { { ' +1 ' .. picture('Opal', 36) .. '&nbsp;Opal', '', '' } }
-    for _, reward in ipairs(one.rewards) do
-        local bonus = ' ' .. said(reward.bonus, nil, true)
+    local heads = headed(frame, { 'Bonus', 'Buff Type', 'Can Appear At', 'Scale Type', 'Cap' })
+    local rows = { { key = 'Opal', cells = { bonus = ' +1 ' .. picture('Opal', 36) .. '&nbsp;Opal',
+        type = '', wave = 'Wave 1+', scale = '', cap = '' } } }
+    for at, reward in ipairs(one.rewards) do
         local cap = ''
         if reward.decays then
             cap = tostring(reward.bonus):find('}', 1, true) and (written(1 + reward.value / 100) .. 'x')
                 or (written(reward.value) .. '%')
         end
-        rows[#rows + 1] = { bonus, reward.decays and 'Decay' or 'Linear', cap }
+        rows[#rows + 1] = { key = at, cells = { bonus = ' ' .. said(reward.bonus, nil, true), type = '',
+            wave = reward.wave and ('Wave ' .. reward.wave .. '+') or '', scale = reward.decays and 'Decay' or 'Linear', cap = cap } }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Bonus', 'Scale Type', 'Cap' }, rows)
+    return T.draw(frame, { name = one.name:lower() .. 'Rewards', class = classOf(frame), notes = T.notes('Data:Caverns Notes'),
+        caption = frame.args.caption, rows = rows, columns = {
+            { id = 'bonus', head = heads[1] }, { id = 'type', head = heads[2] }, { id = 'wave', head = heads[3] },
+            { id = 'scale', head = heads[4] }, { id = 'cap', head = heads[5] } } })
 end
 
 function p.braveryLines(frame)
@@ -597,10 +608,9 @@ function p.braveryLines(frame)
     local rows, head = {}, nil
     if part == 'foes' then
         head = { 'Enemy', 'DIalogue' }
-        -- `[` is the font's per cent sign. A line whose foe the game's list
-        -- does not name takes the wiki's name, foe<k>=.
-        for k, one in ipairs(lines.foes) do
-            local foe = one.foe ~= '' and said((one.foe:gsub('%[', '%%'))) or (frame.args['foe' .. k] or '')
+        -- `[` is the font's per cent sign.
+        for _, one in ipairs(lines.foes) do
+            local foe = said((one.foe:gsub('%[', '%%')))
             rows[#rows + 1] = { foe, said(one.line) }
         end
     elseif part == 'defeat' or part == 'fled' then
@@ -649,26 +659,52 @@ end
 
 -- A Lamp wish's cost after the first: its base, then one more every 1/perLevel
 -- levels, as the game floors `level * perLevel + base`.
+-- What each further wish costs, written as a curve of the wishes already made
+-- of that kind: a flat cost, a linear one through Module:PerLevel, or one of
+-- the two wishes whose cost is a curve of its own (rounded down, as the game
+-- does, where its power leaves a fraction).
 local function wishCost(one)
-    if one.base == nil or one.perLevel == nil then return nil end
-    if one.perLevel == 0 then return written(one.base) end
-    if one.perLevel >= 1 then return written(one.base) .. ' (+' .. written(one.perLevel) .. ' per level)' end
-    return written(one.base) .. ' (+1 every ' .. written(1 / one.perLevel) .. ' levels)'
+    if not one.made then return 'Not yet in the game' end
+    local curve = one.costCurve
+    if curve then
+        local text = written(curve.base) .. ' + ' .. written(curve.per) .. ' × wish + wish^' .. written(curve.power)
+        if curve.power ~= math.floor(curve.power) then text = '⌊' .. text .. '⌋' end
+        return '{' .. text .. '}' .. (curve.below and (' (up to ' .. written(curve.below) .. ' wishes)') or '')
+    end
+    if one.costFill then return PerLevel.text(one.costFill) end
+    return one.base and written(one.base) or ''
 end
 
--- The Lamp's wishes. What a wish grants is the wiki's to write: the game's text
--- is the Lamp's reply, not the bonus. Pass it as extra=Buff@4 and Buff:<k>=.
+-- What a wish grants, from the game's text: the Lamp's reply, with each mark
+-- filled as a curve of the wishes made. Where the bonuses are lines after the
+-- reply's opening, the opening is left out. A wish whose text states no bonus
+-- is the game's sentence; a note's buff= replaces it.
+local function wishBuff(one)
+    local fill = {}
+    for mark, curve in pairs(one.fills or {}) do fill[mark] = PerLevel.text(curve) end
+    local text = one.description or ''
+    if one.fills then
+        local opening, rest = text:match('^([^@{}~#%$]*)@(.*)$')
+        if opening and rest:find('[{}~#%$]') then text = rest end
+    end
+    return T.text(text, fill)
+end
+
+-- The Lamp's wishes. The wiki's notes (Data:Caverns Notes, TableNote
+-- lampWishes|<name>) fill the Notes column and may replace a cell: buff=.
 function p.lampWishes(frame)
+    local heads = headed(frame, { 'Image', 'Name', 'Unlock<br>Cost', 'Buff', 'Cost per Wish', 'Notes' })
     local rows = {}
     for _, one in ipairs(data.lamp) do
-        rows[#rows + 1] = {
-            picture('Lamp Wish' .. one.wish), one.name,
-            one.unlock and tostring(one.unlock) or ' - ',
-            one.made and (frame.args['cost' .. (one.wish + 1)] or wishCost(one) or '') or '?',
-        }
+        rows[#rows + 1] = { key = one.name, cells = {
+            image = picture('Lamp Wish' .. one.wish), name = one.name,
+            unlock = one.unlock and figure(one.unlock) or '-',
+            buff = wishBuff(one), cost = wishCost(one), notes = '' } }
     end
-    return drawn(frame, classOf(frame), frame.args.caption,
-        { 'Image', 'Name', 'Unlock<br>Cost', 'Cost per Upgrade' }, rows)
+    return T.draw(frame, { name = 'lampWishes', title = 'name', class = classOf(frame),
+        notes = T.notes('Data:Caverns Notes'), caption = frame.args.caption, rows = rows, columns = {
+            { id = 'image', head = heads[1] }, { id = 'name', head = heads[2] }, { id = 'unlock', head = heads[3] },
+            { id = 'buff', head = heads[4] }, { id = 'cost', head = heads[5] }, { id = 'notes', head = heads[6] } } })
 end
 
 function p.rupies(frame)
@@ -708,22 +744,24 @@ function p.jars(frame)
         { 'Name', 'Bonus', 'Cost To Unlock' }, rows)
 end
 
+-- The collectibles' pictures where the wiki's file is not the name with
+-- underscores.
+local COLLECTIBLE_FILES = { ['Minceraft Gem'] = 'Minecraft_Gem', ['Tabula Rasastone'] = 'Tabule_Rasastone' }
+
 function p.collectibles(frame)
-    -- The picture and the page are the wiki's, given by the collectible's name
-    -- (image:<Name>=, page:<Name>=): the article need not list them in the
-    -- game's order. A divider row before a collectible is before:<Name>=.
+    -- The page is the collectibles screen's, from the data; the picture is the
+    -- wiki's file for the name. A row of the wiki's own before a collectible
+    -- (the second page's unlock) is a note on Data:Caverns Notes, `before <Name>`.
     local heads = headed(frame, { 'Name', 'Bonus', 'Page' })
     local rows = {}
     for _, one in ipairs(data.jars.collectibles) do
         local name = titled(one.name)
-        local before = frame.args['before:' .. name]
-        if before and before ~= '' then rows[#rows + 1] = { raw = '!colspan="3"|' .. before } end
-        local file = frame.args['image:' .. name] or (name:gsub(' ', '_'))
+        local file = COLLECTIBLE_FILES[name] or (name:gsub(' ', '_'))
         rows[#rows + 1] = { key = name, cells = { name = picture(file) .. ' ' .. name, bonus = said(one.bonus, one.value),
-            page = frame.args['page:' .. name] or '' } }
+            page = one.page and figure(one.page) or '' } }
     end
     return T.draw(frame, { name = 'collectibles', title = 'name', class = classOf(frame, 'wikitable mw-collapsible'),
-        caption = frame.args.caption, rows = rows, columns = {
+        notes = T.notes('Data:Caverns Notes'), caption = frame.args.caption, rows = rows, columns = {
             { id = 'name', head = heads[1] }, { id = 'bonus', head = heads[2] }, { id = 'page', head = heads[3] } } })
 end
 

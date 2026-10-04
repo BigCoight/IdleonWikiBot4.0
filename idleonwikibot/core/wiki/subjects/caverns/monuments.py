@@ -18,10 +18,16 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
+from idleonwikibot.repos.world5.hole.bravery_overflow_name_repo import (
+    BraveryOverflowNameRepo,
+)
 from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
 from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
 from idleonwikibot.repos.world5.hole.justice_ending_repo import JusticeEndingRepo
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
+from idleonwikibot.repos.world5.hole.monument_reward_wave_repo import (
+    MonumentRewardWaveRepo,
+)
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 
 #: The monuments with pages, in the game's order (``HolesInfo[41]``).
@@ -38,10 +44,12 @@ AMP_MAX = (100, 100, 20, 100, 30, 20, 24, 40)
 def monument_rows(source: Source) -> list[dict[str, Any]]:
     """Each monument: its unlocks by hours, and its rewards with value and kind.
 
-    An unlock past the list of hours has no hours and is left out.
+    An unlock past the list of hours has no hours and is left out. A reward's
+    ``wave`` is the first wave it can be offered at (`MonumentRewardWaveRepo`).
     """
     unlocks = source.repo(MonumentUnlockRepo).as_list
     rewards = source.repo(MonumentRewardRepo).as_list
+    waves = source.repo(MonumentRewardWaveRepo)
     monuments = []
     for at, name in enumerate(MONUMENTS):
         mine = [one for one in rewards if one.monument == at]
@@ -58,6 +66,7 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
                     "bonus": said(game(one.description)),
                     "decays": number(one.value) >= DECAYS_FROM,
                     "value": number(one.value),
+                    **_wave(waves.get(f"{at}:{one.position}")),
                 }
                 for one in sorted(mine, key=lambda one: one.position)
             ],
@@ -65,19 +74,32 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
     return monuments
 
 
+
+def _wave(found: Any) -> dict[str, int]:
+    return {} if found is None else {"wave": int(found.wave)}
+
+
 def bravery_lines(source: Source) -> dict[str, Any]:
     """The Bravery monument's foes and their lines, and its two endings.
 
-    The game holds one more line than foe names; that line's foe is left blank.
+    The game holds more lines than foe names; a line past the names is the
+    foe the game names by `BraveryOverflowNameRepo` (its text, then a number
+    from 1), blank where that rule was not read.
     """
     endings = source.repo(BraveryLineRepo).as_list
+    overflow = source.repo(BraveryOverflowNameRepo).get("overflow")
+    foes = source.repo(BraveryEnemyRepo).as_list
+    named = sum(1 for one in foes if one.name is not None)
+
+    def foe(at: int, name: Any) -> str:
+        if name is not None:
+            return said(game(name))
+        return said(game(overflow.name(at + 1 - named))) if overflow is not None else ""
+
     return {
         "foes": [
-            {
-                "foe": "" if one.name is None else said(game(one.name)),
-                "line": "" if one.line is None else said(game(one.line)),
-            }
-            for one in source.repo(BraveryEnemyRepo).as_list
+            {"foe": foe(at, one.name), "line": "" if one.line is None else said(game(one.line))}
+            for at, one in enumerate(foes)
         ],
         "defeat": [said(game(one.text)) for one in endings if one.kind == "defeat"],
         "fled": [said(game(one.text)) for one in endings if one.kind == "fled"],

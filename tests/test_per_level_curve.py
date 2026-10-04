@@ -39,6 +39,7 @@ CASES = [
     (curve("intervalAdd", x1=1, x2=10), "value", "{1 + 1 per 10 levels}"),
     (curve("intervalAdd", x1=0, x2=10), "value", "{1 per 10 levels}"),
     (curve("intervalAdd", x1=1, x2=10), "multi", "{1.01 + 0.01 per 10 levels}"),
+    (curve("intervalAdd", x1=2, x2=2, counter="wish"), "value", "{2 + 1 per 2 wishes}"),
     (curve("decay", x1=20, x2=350, offset=-1), "value", "{20 × (level − 1) ÷ (350 + level − 1)}"),
     (curve("add", per=2, offset=-1), "value", "{2 per (level − 1)}"),
 ]

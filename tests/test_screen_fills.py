@@ -226,3 +226,72 @@ def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[
     bodies = source.repo(BasicCogBodyRepo).as_list
     assert [one.code for one in bodies][:2] == ["A00", "A0"]
     assert {one.code: one.name for one in bodies}["B4"] == "Penta"
+
+
+def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
+    from idleonwikibot.core.extract.jar_collectible_pages import _read
+
+    code = ('"JarExtraUI",2,0))for(i=0;40>i;)s=i++,0==a.engine.getGameAttribute("Holes")[24][s]'
+            '&&this._DL1.push(s);else for(i=0;16>i;)')
+    assert _read(code) == {"first": 16, "all": 40}
+
+
+def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
+    from idleonwikibot.core.extract.lamp_wish_costs import _read
+
+    level = 'c.asNumber(a.engine.getGameAttribute("Holes")[21][0|t])'
+    code = (f'"LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
+            f':2==t?Math.floor(1+(2*{level}+Math.pow({level},1.7)))')
+    assert _read(code) == {
+        "0": {"base": 1.0, "per": 2.0, "power": 2.0, "below": 11},
+        "2": {"base": 1.0, "per": 2.0, "power": 1.7},
+    }
+
+
+def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
+    from idleonwikibot.core.extract.bravery_overflow_name import _read
+
+    counter = 'c.asNumber(n.__cast(a.engine.getGameAttribute("PixelHelperActor")[25].behaviors.getBehavior("ActorEvents_670"),Ea)._GenINFO[76])'
+    code = (f'if("Bravery_EnemyName"==e)return {counter}<a.engine.getGameAttribute("CustomLists").h.HolesInfo[33].length?'
+            f'a.engine.getGameAttribute("CustomLists").h.HolesInfo[33][0|{counter}]:";]_BORED_GAMER_"+Math.round({counter}+1)')
+    assert _read(code) == {"prefix": ";]_BORED_GAMER_", "list": 33}
+
+
+def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> None:
+    from idleonwikibot.core.extract.monument_reward_waves import _read
+
+    w = "c.asNumber(this._GenINFO[{}])"
+    def roll(slot: int, counter: int, body: str) -> str:
+        return (f"this._DN1=c.randomInt(0,0|Math.min(9,{body.format(c=w.format(counter))}));"
+                f"this._GenINFO[{slot}][s]=this._DN1,")
+    def screen(slot: int, offset: str) -> str:
+        return (f'this._DN2=c.asNumber(this._GenINFO[{slot}][i]),this._DT1=10==this._DN2?"+1_Opal":'
+                f'"+"+h.string(a.engine.getGameAttribute("CustomLists").h.HolesInfo[32][{offset}]),')
+    bravery = "2+(Math.min(1,{c}/2)+(Math.min(3,{c}/4)+Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*{c}/15))))"
+    justice = "2+(Math.min(1,{c}/11)+(Math.min(3,{c}/16)+Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*{c}/25))))"
+    wisdom = ("Math.max(2,2+(Math.min(1,{c}/4)+(Math.min(3,({c}+2)/4)+"
+              "Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*({c}+2)/3)))))")
+    code = (roll(91, 76, bravery) + roll(138, 131, justice) + roll(207, 196, wisdom)
+            + screen(91, "0|this._DN2") + screen(138, "this._DN2+10|0") + screen(207, "this._DN2+20|0"))
+    assert _read(code) == {
+        "0": [1, 1, 1, 3, 5, 9, 13, 17, 32, 47],
+        "1": [1, 1, 1, 8, 17, 27, 33, 49, 52, 77],
+        "2": [1, 1, 1, 2, 3, 4, 6, 7, 9, 11],
+    }
+
+
+def test_build_122_caverns_data_carries_the_wishes_waves_and_foes(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.subjects.caverns.buff_caverns import lamp_rows
+    from idleonwikibot.core.wiki.subjects.caverns.monuments import (
+        bravery_lines,
+        monument_rows,
+    )
+
+    source = Source.for_version(extracted("1.22"))
+    wishes = {one["name"]: one for one in lamp_rows(source)}
+    assert wishes["More Wishes"]["costCurve"] == {"base": 1, "per": 2, "power": 2, "below": 11}
+    assert wishes["World 4 Stuff"]["costFill"] == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
+    assert wishes["World 4 Stuff"]["fills"]["{"] == {"kind": "add", "per": 25, "counter": "wish"}
+    assert "costFill" not in wishes["Another Try"] and wishes["Another Try"]["base"] == 6
+    assert [one["wave"] for one in monument_rows(source)[1]["rewards"]] == [1, 1, 1, 8, 17, 27, 33, 49, 52, 77]
+    assert bravery_lines(source)["foes"][-1]["foe"] == ";] BORED GAMER 1"
