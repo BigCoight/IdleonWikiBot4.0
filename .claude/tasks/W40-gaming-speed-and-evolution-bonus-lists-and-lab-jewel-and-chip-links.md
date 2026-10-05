@@ -48,7 +48,9 @@ two items added 2026-10-06 by tomxc. Quoted as given.
 ## Coordination
 
 W34 (subjects declared) is converting every subject and owns
-`Module:GameTable`; W39 owns the trap tables and Journeyman. **`StatBonusRepo`,
+`Module:GameTable`; W39 owns the trap tables and Journeyman. W43 (every game fact on a notes page from the code) traces the bonus lists'
+"From the notes" rows into `StatBonusRepo` after W40 merges, so keep W40's
+change to its two stats. **`StatBonusRepo`,
 the Gaming bonus tabs and `Module:ItemUsedIn`'s jewel and chip rows are
 W40's** until it merges; W34 converts them after. Messages copy the wiki
 agent.
