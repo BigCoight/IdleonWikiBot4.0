@@ -5,12 +5,14 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.models.item.statue_flair import StatueFlair, StatueFlairTier
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
+from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 
 #: The code facts: the Royal Guardian's rules, and the items statues spend.
 RULES, SCREEN = "royal_guardian_rules", "royal_statues"
@@ -29,7 +31,9 @@ class StatueFlairRepo(Repository[StatueFlair]):
     the next tier, ``StatueEXPmulti`` (through ``SF_bonus``) the multiplier at a
     tier, ``SF_maxLV`` the tiers there are. The marble is ``RGshard`` and the
     statue's :attr:`StatueData.flair_marble`, as the flair's purchase spends it.
-    The unlocking upgrade is the one whose bonus ``SF_unlocked`` reads.
+    The unlocking upgrade is the one whose bonus ``SF_unlocked`` reads. A marble
+    is obtainable where the drop's own expression of the map gives it on some
+    outpost map of a reached world.
 
     A build whose statues carry no marble column holds no flairs.
     """
@@ -39,6 +43,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
 
     statues: StatueRepo
     armory: ArmoryUpgradeRepo
+    outposts: RoyalOutpostRepo
 
     def build(self) -> None:
         rules = game_rules(self, RULES)
@@ -52,6 +57,15 @@ class StatueFlairRepo(Repository[StatueFlair]):
             self.version.problem(f"{type(self).__name__}: {error}")
             return
         bonus = rules["SF_bonus"]
+        try:
+            dropped = {
+                int(run_rule(str(screen["marble_drop"]), bindings={"CurrentMap": one.map_id}))
+                for one in self.outposts.as_list
+                if one.world_reached
+            }
+        except RuleRefused as error:
+            self.version.problem(f"{type(self).__name__}: the marble drop: {error}")
+            return
         for key, statue in self.statues.items():
             if statue.flair_marble is None:
                 continue
@@ -79,6 +93,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
                 statue=index,
                 marble=f"{screen['flair_prefix']}{statue.flair_marble}",
                 unlocked_by=unlock,
+                obtainable=statue.flair_marble in dropped,
                 tiers=tiers,
             ))
 

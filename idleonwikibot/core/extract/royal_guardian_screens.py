@@ -17,6 +17,8 @@ Three facts, each read from the code that draws or runs a screen:
   calls that spend them: a statue is restored with ``"<prefix>" + statue``,
   enchanted with one item named outright, and a normal statue's flair is
   bought with ``"<prefix>" + StatueInfo[statue][column]``, a statue's marble.
+  A marble drops from monsters as ``DropSomething("<prefix>" + <expression>)``;
+  the expression, of the current map, says which marble a map drops.
 - **Glorification**, the Orblet Shop upgrade the shop draws and sells in a
   branch of its own (``4 == this._DRI``): the three texts the screen shows in
   place of its description, by the current map's state; the level the purchase
@@ -76,7 +78,7 @@ def _texts(root: Node, source: bytes) -> list[tuple[Node, str]]:
 
 
 def read_royal_statues(root: Node, source: bytes) -> Record:
-    """``{"font", "glyphs", "restore_prefix", "enchant_item", "flair_prefix", "flair_column"}``.
+    """``{"font", "glyphs", "restore_prefix", "enchant_item", "flair_prefix", "flair_column", "marble_drop"}``.
 
     Raises:
         FactNotFound: If the picked list is not found once, or is not drawn
@@ -108,8 +110,7 @@ def read_royal_statues(root: Node, source: bytes) -> Record:
 
 def _statue_items(root: Node, source: bytes) -> Record:
     """What restoring, enchanting and flairing spend, from the calls that spend it."""
-    spent = matches(root, "((call_expression function: (member_expression property: (property_identifier) @f)"
-                    ' arguments: (arguments . (_) @what)) @call (#eq? @f "_customBlock_removeitems"))')
+    spent = spent_or_dropped(root, "_customBlock_removeitems")
     restores, flairs, enchants = [], [], []
     for one in spent:
         what = unwrapped(one["what"])
@@ -124,7 +125,14 @@ def _statue_items(root: Node, source: bytes) -> Record:
                 flairs.append((prefix, int(text_of((outer or columns)[-1]["n"], source))))
         elif what.type == "string" and _within_statue_event(one["call"], source):
             enchants.append(literal(what, source))
-    if len(set(restores)) != 1 or len(set(flairs)) != 1 or len(set(enchants)) != 1:
+    drops = []
+    for one in spent_or_dropped(root, "_customBlock_DropSomething"):
+        what = unwrapped(one["what"])
+        if what.type != "binary_expression" or unwrapped(field(what, "left")).type != "string":
+            continue
+        if restores and literal(unwrapped(field(what, "left")), source) == restores[0]:
+            drops.append(text_of(field(what, "right"), source))
+    if len(set(restores)) != 1 or len(set(flairs)) != 1 or len(set(enchants)) != 1 or len(set(drops)) != 1:
         raise FactNotFound(
             f"the statues spend {len(set(restores))} restore, {len(set(enchants))} enchant"
             f" and {len(set(flairs))} flair items, not one each"
@@ -135,7 +143,14 @@ def _statue_items(root: Node, source: bytes) -> Record:
         "enchant_item": enchants[0],
         "flair_prefix": flair_prefix,
         "flair_column": flair_column,
+        "marble_drop": drops[0],
     }
+
+
+def spent_or_dropped(root: Node, block: str) -> list[dict[str, Node]]:
+    """Every call of ``block`` with its first argument (``what``)."""
+    return matches(root, "((call_expression function: (member_expression property: (property_identifier) @f)"
+                   f' arguments: (arguments . (_) @what)) @call (#eq? @f "{block}"))')
 
 
 def _within_statue_event(call: Node, source: bytes) -> bool:

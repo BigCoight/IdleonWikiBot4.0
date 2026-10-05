@@ -9,6 +9,8 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS
 from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
+from idleonwikibot.repos.overrides import maps_per_world
 
 #: The code fact holding the rules.
 RULES = "royal_guardian_rules"
@@ -27,17 +29,28 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
     takes the kills ``RG_KillReq`` sets for the map, else its formula of the
     map's index and its portal's first kill count. **Neither is restated here**:
     the tables are bound as the game holds them.
+
+    **The worlds reached are the most the Armory can sell**: ``MapWorldsUnlocked``
+    is run with every Armory upgrade on a shelf at its highest level and every
+    one on no shelf at none, since nothing can buy it.
     """
 
     sections = (DETAILS, KILLS_SET, SCREENS, FACTS)
     category = "Worlds/7"
 
     maps: MapRepo
+    armory: ArmoryUpgradeRepo
 
     def build(self) -> None:
         rules = game_rules(self, RULES)
         if rules is None:
             return
+        try:
+            reached = int(rules["MapWorldsUnlocked"].run(0, 0, bindings={"RoyalG(...)": self._bought}))
+        except RuleRefused as error:
+            self.version.problem(f"{type(self).__name__}: the worlds reached: {error}")
+            return
+        per_world = maps_per_world()
         bindings: dict[str, Any] = {
             "CustomLists": {"h": {DETAILS: self.section(DETAILS)}},
             "CustomMaps": {"h": {
@@ -54,4 +67,20 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
             except RuleRefused as error:
                 self.version.problem(f"{type(self).__name__}: map {index}: {error}")
                 continue
-            self.add(str(index), RoyalOutpost(map_id=index, map=one.internal_name, kills=kills))
+            world = index // per_world
+            self.add(str(index), RoyalOutpost(
+                map_id=index, map=one.internal_name, kills=kills, world=world, world_reached=world < reached,
+            ))
+
+    def _bought(self, name: str, row: float, _: float) -> float:
+        """An Armory upgrade's bonus at the most a player can buy of it.
+
+        Raises:
+            RuleRefused: If the rule asks for anything but an Armory bonus.
+        """
+        if name != "ArmoryUpgBonus":
+            raise RuleRefused(f"MapWorldsUnlocked reads RoyalG({name!r})")
+        upgrades = self.armory.as_list
+        one = upgrades[int(row)]
+        on_shelf = getattr(one, "shelf", None) is not None
+        return float(one.value) * float(one.max_level) if on_shelf else 0.0

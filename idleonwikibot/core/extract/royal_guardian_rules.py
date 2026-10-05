@@ -8,7 +8,8 @@ returns (:mod:`core.extract.rule_expressions`) for a repository to run:
   multiplier (``SF_maxLV``, ``SF_costo``, ``SF_bonus``, ``StatueEXPmulti``) and
   the Armory upgrade that unlocks them (``SF_unlocked``); which maps get an
   outpost and the kills that clear one (``HasOutpost``, ``OutpostKillsReq``);
-  the stationary units an outpost's Command Rank adds (``PassiveUnitsz``).
+  the stationary units an outpost's Command Rank adds (``PassiveUnitsz``); how
+  many worlds the kingdom reaches (``MapWorldsUnlocked``).
 - ``Thingies``: an Orblet Shop upgrade's price and bonus (``OrbletMarketCost``,
   ``OrbletMarketBonus``).
 
@@ -34,6 +35,7 @@ ROYAL_GUARDIAN_RULES = rules_fact(
         "SF_bonus",
         "StatueEXPmulti",
         "HasOutpost",
+        "MapWorldsUnlocked",
         "OutpostKillsReq",
         "PassiveUnitsz",
     ),

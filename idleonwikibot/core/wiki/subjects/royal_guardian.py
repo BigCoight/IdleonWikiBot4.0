@@ -11,10 +11,11 @@ Four tables from the Royal Guardian's repositories:
   shows in its place (`OrbletGlorificationRepo`). ``costFormula`` is the
   price at level ``L`` in the calculator gadget's language, checked against
   every price the game's rule gives before it is published.
-- **flairs**: `StatueFlairRepo`, named by the statue's item.
+- **flairs**: `StatueFlairRepo`, named by the statue's item; a statue whose
+  marble drops nowhere the kingdom reaches is left out.
 - **outposts**: `RoyalOutpostRepo`, with each map's name and world from
-  `MapRepo`; a map whose name the game has not written (a placeholder) is
-  left out.
+  `MapRepo`; a map in a world the kingdom does not reach, or whose name the
+  game has not written (a placeholder), is left out.
 """
 
 from __future__ import annotations
@@ -118,7 +119,7 @@ def _orblets(source: Source) -> list[dict[str, Any]]:
 
 
 def _flairs(source: Source) -> dict[str, Any]:
-    flairs = source.repo(StatueFlairRepo).as_list
+    flairs = [one for one in source.repo(StatueFlairRepo).as_list if one.obtainable]
     statues = _statue_items(source)
     return {
         "unlockedBy": flairs[0].unlocked_by if flairs else None,
@@ -150,7 +151,7 @@ def _outposts(source: Source) -> list[dict[str, Any]]:
     out = []
     for one in source.repo(RoyalOutpostRepo).as_list:
         place = maps.get(one.map_id)
-        if place is not None and is_placeholder(str(place.name)):
+        if not one.world_reached or (place is not None and is_placeholder(str(place.name))):
             continue
         out.append({
             "map": said(place.name) if place and str(place.name) else one.map,

@@ -54,6 +54,8 @@ def test_a_flair_costs_its_statues_marble_and_multiplies_statue_exp(extracted: C
     coral = flairs.require("31")
     assert coral.marble == "RGshard6"
     assert [tier.cost for tier in coral.tiers] == [320, 1600, 8000]
+    # Briny Marble drops only on World 7 outposts, which the kingdom does not reach.
+    assert (power.obtainable, coral.obtainable) == (True, False)
     assert len(flairs.as_list) == 32
 
 
@@ -146,5 +148,18 @@ def test_the_birthday_card_page_names_the_recipe_by_its_item(extracted: Callable
 def test_an_unwritten_map_name_is_left_out_of_the_outposts(extracted: Callable[[str], Version]) -> None:
     outposts = _page(royal_guardian.royal_guardian_data, extracted("1.22"))["outposts"]
     # Map 324 is named `fillername` by the game: an outpost the rule allows, with no name.
-    assert len(outposts) == 116
     assert "fillername" not in {one["map"].lower() for one in outposts}
+
+
+def test_only_the_worlds_the_armory_can_reach_are_drawn(extracted: Callable[[str], Version]) -> None:
+    # Kingdom Expansions 2-4 are on Armory shelves in 1.22 and 5-8 on none, so
+    # the kingdom reaches Worlds 1-4; a marble drops only on its own world's
+    # outposts, so Toasty, Wispy and Briny are not obtainable.
+    repo = RoyalOutpostRepo.load(extracted("1.22")).as_list
+    assert {one.world for one in repo if one.world_reached} == {0, 1, 2, 3}
+    page = _page(royal_guardian.royal_guardian_data, extracted("1.22"))
+    assert len(page["outposts"]) == 67
+    assert {one["marble"] for one in page["flairs"]["rows"]} == {
+        "Leafy Marble", "Sandy Marble", "Frosty Marble", "Sparkly Marble",
+    }
+    assert len(page["flairs"]["rows"]) == 24

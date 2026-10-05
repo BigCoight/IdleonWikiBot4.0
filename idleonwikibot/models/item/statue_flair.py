@@ -30,6 +30,9 @@ class StatueFlair(Model):
     marble: str
     #: The Royal Armory upgrade that unlocks flairs, by name.
     unlocked_by: str
+    #: Whether the marble drops anywhere a player can reach: on an outpost map
+    #: of a world the kingdom reaches (`RoyalOutpostRepo`).
+    obtainable: bool
     tiers: list[StatueFlairTier]
 
     class Meta:
