@@ -30,6 +30,10 @@ class StatBonusGrant(Model):
     term: str
     #: The game's words for the effect, marks and all; "" where the row has none.
     text: str = ""
+    #: The term sits inside a ``1 + (…)/100`` factor of the formula: it scales
+    #: the stat by a percentage instead of adding to it (``% AGI`` against
+    #: ``Base AGI``). Read from the formula's arithmetic, never from the text.
+    percent: bool = False
 
     class Meta:
         match_on = "term"

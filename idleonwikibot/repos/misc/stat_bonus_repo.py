@@ -85,6 +85,7 @@ class StatBonusRepo(Repository[StatBonus]):
         grants: list[StatBonusGrant] = []
         includes: list[str] = []
         unresolved: list[StatBonusTerm] = []
+        percent = formulas.percent(rule)
         for term in formulas.terms(rule):
             source = resolver.source_of(term)
             target = formulas.reference(term)
@@ -101,18 +102,18 @@ class StatBonusRepo(Repository[StatBonus]):
                 reason = "computed key" if found.key_of(term) is None else "no row"
                 unresolved.append(StatBonusTerm(term=str(term), reason=reason))
             else:
-                grants.extend(self._grant(term, row, resolver) for row in rows)
+                grants.extend(self._grant(term, row, resolver, term in percent) for row in rows)
         if len({one.term for one in grants}) < LEAST_SOURCES:
             return None
         return StatBonus(id=rule, name=name, grants=grants, includes=includes,
                          unresolved=unresolved)
 
     @staticmethod
-    def _grant(term: Term, row: Row, resolver: Resolver) -> StatBonusGrant:
+    def _grant(term: Term, row: Row, resolver: Resolver, percent: bool) -> StatBonusGrant:
         held = resolver.repositories[row.repository][row.key]
         shown = held.get("displayName") or held.get("name") or row.key
         return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
-                              slot=row.slot, term=str(term), text=row.text)
+                              slot=row.slot, term=str(term), text=row.text, percent=percent)
 
     def _repositories(self, names: set[str]) -> dict[str, Rows]:
         """The rows of each named repository this build can build, as exported."""

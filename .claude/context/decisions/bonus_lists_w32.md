@@ -280,3 +280,24 @@ files and never uploaded without a go. For the rest, one shared page,
 text for every list at once. A row is drawn from the page's own notes first,
 then `Data:Bonus Notes`, then the game data. Rejected: shared page only; per page
 only.
+
+**25. A stat's two halves are told apart by the formula** (the maintainer:
+"split by formula, but do it now"). A grant is `percent` when its term sits
+inside a `1 + (…)/100` factor of the stat's formula; `{{BonusModifiers|part=flat}}`
+and `part=percent` draw each half. On 1.22, AGI is 28 flat and 40 percent
+(Agile Stamp and the Base AGI cards against Adaptation Revelation and the % AGI
+gear), matching the wiki's General and Percentage tables. Read from the
+arithmetic, never from a "%" in a text.
+
+**26. A page that lists one stat in sections cuts it by system.** Drop Rate's five
+tables become the Drop Rate list with `system=` per section (Alchemy, Talents,
+Laboratory, Equipment) and `except=` for Misc, the systems its other sections
+and its Cards and Obols tables draw left out. Its Cards, Obols and Trophies
+tables already draw from game data and stay.
+
+**27. A list shows a Notes column only where a note on it sets one**, so the
+editors' remarks on a game row ("From Gem Shop Pack") are carried as notes.
+
+**28. Drafts, 2026-10-05, with the go:** `User:BigCoight/sandbox/Bonus Lists/`
+Agility (101445), Mining (101446), Drop Rate (101447), their notes (101444)
+and the red/green Changes page (101448). 0 errors, 0 red links on each.

@@ -343,3 +343,14 @@ def test_a_rows_text_is_the_field_that_states_the_effect_this_term_reads() -> No
         "10% Mining Efficincy"]
     assert [r.text for r in resolver.rows(Term("table", "BoxRewards", ("MiningAFK",)))[1]] == [
         "MiningAFK"]
+
+
+def test_a_term_in_a_percent_factor_is_told_from_an_added_one() -> None:
+    # TotalStats("AGI") is (flat terms) * (1 + (percent terms)/100): which half a
+    # bonus is in comes from where it sits in the game's arithmetic, never from
+    # a "%" in its text.
+    from idleonwikibot.core.bonuses.terms import code_percent
+
+    code = ("function _(){return (1+(k._customBlock_GetTalentNumber(1,368)+w._customBlock_EtcBonuses(\"25\"))/100)"
+            "*(m._customBlock_StampBonusOfTypeX(\"BaseAGI\")+2*p._customBlock_AchieveStatus(3))}")
+    assert {str(one) for one in code_percent(code)} == {"GetTalentNumber(1, 368)", "EtcBonuses('25')"}

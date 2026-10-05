@@ -13,6 +13,12 @@ A list of bonuses, drawn from the game's own data by [[Module:Bonuses]].
 |-
 | <code>stat</code> || Stat names, separated by commas: every bonus the game's formula for that stat reads. The stat names are the keys of <code>stats</code> in [[Module:Bonuses/data.json]].
 |-
+| <code>part</code> || <code>flat</code> or <code>percent</code>: only the bonuses the game's formula adds to the stat, or only those it multiplies the stat by as a percentage. <code><nowiki>{{BonusModifiers|title=Percentage AGI|stat=AGI|part=percent}}</nowiki></code>
+|-
+| <code>system</code> || Only the bonuses of these systems, separated by commas, as the Category cell writes them: <code><nowiki>{{BonusModifiers|title=Laboratory|stat=Drop Rate|system=Laboratory, Lab Chips, Lab Jewels}}</nowiki></code>.
+|-
+| <code>except</code> || Every bonus but those of these systems: the list for a section that takes what the page's other lists leave.
+|-
 | <code>title</code> || The list's title. Also the first argument of a [[Template:TableNote|TableNote]] for one of its rows.
 |-
 | <code>style</code> || <code>cards</code> draws cards instead of the table.

@@ -199,6 +199,37 @@ def _aliases(root: Node, source: bytes) -> frozenset[str]:
     return frozenset(names)
 
 
+def _in_percent(node: Node, source: bytes) -> bool:
+    """Whether ``node`` is inside a ``1 + (…)/100`` factor: a percentage the
+    stat is multiplied by, not an amount added to it.
+
+    The walk stops at the first product: a term multiplied by something before
+    any ``/100`` (``2 * AchieveStatus(380)``) is still the operand of a sum, and
+    the walk carries on through that sum; a term that reaches a ``/ 100`` whose
+    quotient is added to a literal 1 is a percentage.
+    """
+    child, parent = node, node.parent
+    while parent is not None:
+        if parent.type == "binary_expression":
+            operator = parent.child_by_field_name("operator")
+            right = parent.child_by_field_name("right")
+            op = text_of(operator, source) if operator is not None else ""
+            if op == "/" and right is not None and text_of(right, source) == "100"                     and parent.child_by_field_name("left") == child:
+                above = parent.parent
+                while above is not None and above.type == "parenthesized_expression":
+                    above = above.parent
+                if above is not None and above.type == "binary_expression":
+                    other = above.child_by_field_name("left")
+                    if other is not None and text_of(other, source) == "1":
+                        return True
+                return False
+        if parent.type in ("statement_block", "program", "function_expression",
+                           "function_declaration", "expression_statement"):
+            return False
+        child, parent = parent, parent.parent
+    return False
+
+
 def code_terms(code: str) -> list[Term]:
     """Every term of one rule's code, in source order, each once.
 
@@ -244,6 +275,35 @@ def code_terms(code: str) -> list[Term]:
     return terms
 
 
+def code_percent(code: str) -> frozenset[Term]:
+    """The call terms of ``code`` that sit only inside ``1 + (…)/100`` factors."""
+    source = code.encode()
+    root = parse(source).root_node
+    places: dict[Term, set[bool]] = {}
+    for node in _walk(root):
+        if node.type != "call_expression":
+            continue
+        function = node.child_by_field_name("function")
+        arguments = node.child_by_field_name("arguments")
+        name = function.child_by_field_name("property") if function is not None and function.type == "member_expression" else function
+        if name is None or arguments is None:
+            continue
+        called = text_of(name, source)
+        if not called.startswith("_customBlock_"):
+            continue
+        term = Term("call", called.removeprefix("_customBlock_"),
+                    tuple(_literal(one, source) for one in arguments.named_children))
+        places.setdefault(term, set()).add(_in_percent(node, source))
+    aliases = _aliases(root, source)
+    for node in _walk(root):
+        found = _table_field(node, source, aliases)
+        if found is None or _is_written(node):
+            continue
+        term = Term("table", found[0], _key_after(found[1], source))
+        places.setdefault(term, set()).add(_in_percent(found[1], source))
+    return frozenset(term for term, where in places.items() if where == {True})
+
+
 def rule_code(rule: Mapping[str, Any]) -> str:
     """A stored rule's statements and expression, joined as the bundle runs them."""
     parts = [*rule.get("statements", [])]
@@ -279,6 +339,10 @@ class Formulas:
             for key, rule in branches.items():
                 rules[f"{block}.{key}"] = rule
         return cls(rules=rules, refused=dict(record.get("refused", {})))
+
+    def percent(self, stat: str) -> frozenset[Term]:
+        """The stat's terms that only multiply it by a percentage."""
+        return code_percent(rule_code(self.rules[stat]))
 
     def terms(self, stat: str) -> list[Term]:
         """The stat's own terms, other stats included as calls."""

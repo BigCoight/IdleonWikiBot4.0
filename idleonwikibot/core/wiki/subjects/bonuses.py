@@ -6,6 +6,10 @@ a list calls it by, and each named stat's list of them, so
 ``{{BonusModifiers|bonuses=Iron Ore Card, Golden Peanut}}`` and
 ``{{BonusModifiers|stat=Mining Efficiency}}`` draw from the same rows.
 
+A stat's ``percent`` lists the bonuses its formula multiplies it by as a
+percentage (``1 + (…)/100``), so a list can draw the flat half or the percent
+half of a stat (``% AGI`` apart from ``Base AGI``) by the game's arithmetic.
+
 **A bonus is a row and the effect read from it**: a post office box is three
 bonuses, one per slot; an item read for two misc stats is two. Where two
 bonuses would share a name, the name is told apart by the box's bonus number,
@@ -287,11 +291,14 @@ def bonuses_data(source: Source, version: str) -> DataPage:
         if not stat.name:
             continue
         listed = list(dict.fromkeys(names[_identity(one)] for one in stat.grants))
+        percent = list(dict.fromkeys(names[_identity(one)] for one in stat.grants if one.percent))
         lists[stat.name] = {
             "rule": stat.id,
             "bonuses": listed,
             "includes": [by_rule.get(one) or one for one in stat.includes],
         }
+        if percent:
+            lists[stat.name]["percent"] = percent
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": bonuses,
