@@ -13,6 +13,9 @@
   level (see :func:`grid_text`), with lines saying what the text leaves out:
   the Legend Talents a Fever square raises, and the sentence a companion
   changes.
+- **Lenses** (`ResearchMagnifierRepo`, `ResearchLensFillRepo`): each lens's name
+  and text, and ``fill``, the figure the screen writes for its ``{`` where it
+  has one (the Kaleidoscope's, with other systems' shares held at none).
 """
 
 from __future__ import annotations
@@ -40,6 +43,7 @@ from idleonwikibot.repos.world7.research_grid_fills_repo import (
     ONLY,
     ResearchGridFillsRepo,
 )
+from idleonwikibot.repos.world7.research_lens_fill_repo import ResearchLensFillRepo
 from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
 from idleonwikibot.repos.world7.research_shape_repo import ResearchShapeRepo
@@ -113,6 +117,17 @@ def grid(source: Source) -> dict[str, Any]:
     return {"width": found.width, "rows": found.size // found.width, "squares": rows}
 
 
+def _lenses(source: Source) -> list[dict[str, Any]]:
+    """Every lens's name and text, with the figure for its ``{`` where the screen fills one."""
+    fills = source.repo(ResearchLensFillRepo)
+    out = []
+    for one in source.repo(ResearchMagnifierRepo).as_list:
+        fill = fills.get(str(one.index))
+        out.append({"name": said(one.name), "text": said(one.description),
+                    **({"fill": fill.value} if fill is not None else {})})
+    return out
+
+
 def research_data(source: Source, version: str) -> DataPage:
     """Research's observations, Posty Notes and shapes."""
     maps = source.repo(MapNameRepo).as_list
@@ -133,7 +148,7 @@ def research_data(source: Source, version: str) -> DataPage:
             for _key, one in source.repo(ResearchShapeRepo).items()
         ],
         "grid": grid(source),
-        "lenses": [{"name": said(one.name), "text": said(one.description)} for one in source.repo(ResearchMagnifierRepo).as_list],
+        "lenses": _lenses(source),
     }
     return DataPage(
         title="Module:Research/data.json",

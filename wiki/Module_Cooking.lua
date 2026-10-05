@@ -9,6 +9,9 @@
 -- p.recipes every meal a table can unlock: three best spice combinations
 -- p.ribbons every ribbon rank: multiplier, alone and with each bonus
 -- p.kitchens every kitchen in unlock order: its coin cost and each upgrade's spice
+-- p.levels  every meal level as a plate on a board: the level, its plate and the
+--           plate's name (the wiki's, on Data:Cooking Notes), the meals the level
+--           costs and the total since level 1
 
 local data = mw.loadJsonData('Module:Cooking/data.json')
 local T = require('Module:GameTable')
@@ -155,28 +158,30 @@ function p.kitchens(frame)
         { id = 'fire', head = 'Fire Upgrade' }, { id = 'luck', head = 'Luck Upgrade' } } })
 end
 
--- A spice by the territory that forages it: the data names the territory's
--- fight, and the territory's name is the wiki's, on Data:Breeding Notes.
-local breedingNotes
-local function spice(index)
-    breedingNotes = breedingNotes or T.notes('Data:Breeding Notes')
-    local found = data.spices[index + 1]
-    local named = found and (breedingNotes.get('territories', found.fight) or {}).territory
-    return named and ('{{Spice|' .. named .. '}}') or ('Spice ' .. string.format('%d', index + 1))
-end
-
-function p.kitchens(frame)
-    local rows = {}
-    for _, one in ipairs(data.kitchens) do
-        rows[#rows + 1] = { key = one.kitchen, cells = {
-            order = string.format('%d', one.kitchen + 1),
-            cost = one.coinCost and ('{{Coindisplay|' .. string.format('%d', one.coinCost) .. '}}') or 'Initially Unlocked',
-            speed = spice(one.speed), fire = spice(one.fire), luck = spice(one.luck),
-        } }
+--- columns=, caption=: a card per meal level, ten to a row. Level 1 is where a
+--- meal starts and costs nothing; the plate is picture CookingPlate<level - 1>.
+--- A plate's name is the wiki's, from Data:Cooking Notes (table `plates`, row =
+--- the plate's number); a plate without one shows its level and picture only.
+function p.levels(frame)
+    local notes = T.notes('Data:Cooking Notes')
+    local columns = tonumber(frame.args.columns) or 10
+    local steps = { { level = 0 } }
+    for _, one in ipairs(data.mealLevels) do steps[#steps + 1] = one end
+    local cards = {}
+    for at, one in ipairs(steps) do
+        local plate = at - 1
+        local name = (notes.get('plates', tostring(plate)) or {}).name
+        local lines = { '[[File:CookingPlate' .. tostring(plate) .. '.png|link=]]', "'''Lvl " .. tostring(at) .. "'''" }
+        if name and name ~= '' then lines[#lines + 1] = name end
+        lines[#lines + 1] = '{{Tooltip|Cost for this level.|C}}: ' .. (one.cost and T.amount(one.cost) or '—')
+        lines[#lines + 1] = '{{Tooltip|Total cost to this level.|T}}: ' .. (one.total and T.amount(one.total) or '—')
+        cards[#cards + 1] = { row = math.floor(plate / columns), column = plate % columns, label = tostring(at),
+            body = table.concat(lines, '<br>') }
     end
-    return T.draw(frame, { name = 'kitchens', form = 'table', rows = rows, columns = {
-        { id = 'order', head = 'Unlock Order' }, { id = 'cost', head = 'Unlock Cost' }, { id = 'speed', head = 'Speed Upgrade' },
-        { id = 'fire', head = 'Fire Upgrade' }, { id = 'luck', head = 'Luck Upgrade' } } })
+    local out = T.cards(frame, { id = frame.args.id or 'meal-levels', caption = frame.args.caption or 'Meal Level Requirements',
+        columns = columns, cards = cards })
+    for _, line in ipairs(notes.problems('plates')) do out = out .. '\n' .. line end
+    return out
 end
 
 return p

@@ -10,6 +10,7 @@
 -- p.tinyCogs   the chance a new Tiny Cog is each tier, with no bonus to the roll
 -- p.jewelCogs  each Jewel Cog tier: the chance a new one stops at it and reaches
 --              it or better, and the boost it rolls
+-- p.basicCogs  each basic cog body: its picture on each cog tier that can roll it
 -- p.boostCogs  each boost area: its chance on each cog tier, given a boost
 -- p.boostBonuses each stat a boost raises: its chance and range on each tier
 -- p.refineryRanks each salt rank: cost multiplier, power per cycle and cap,
@@ -116,6 +117,33 @@ local AREA_FILE = { corners = 'Corner' }
 
 local function areaFile(area)
     return AREA_FILE[area] or mw.getContentLanguage():ucfirst(area)
+end
+
+-- The pictures' word for a body, where it is not the game's: the broken body
+-- is the plain word, and A0 and A4 are the word with B.
+local BODY_FILE = { A00 = 'Cog', A0 = 'CogB', A4 = 'DeckeredB' }
+
+-- A tier rolls a body of rank 0 to its most; the broken body on every tier.
+-- The first tier is given below every threshold, from level 1.
+function p.basicCogs(frame)
+    local cogs = data.basicCogs
+    local columns = { { id = 'type', head = 'Type' } }
+    for at, tier in ipairs(cogs.tiers) do
+        columns[#columns + 1] = { id = 't' .. at,
+            head = (TIER_FILE[tier.name] or tier.name) .. ' (Lvl ' .. string.format('%d', tier.fromLevel or 1) .. '+)' }
+    end
+    local rows = {}
+    for _, body in ipairs(cogs.bodies) do
+        local cells = { type = body.rank and body.name or (body.name .. ' (Broken)') }
+        for at, tier in ipairs(cogs.tiers) do
+            cells['t' .. at] = (body.rank == nil or body.rank <= tier.most)
+                and ('[[File:' .. (BODY_FILE[body.code] or body.name) .. '_' .. (TIER_FILE[tier.name] or tier.name) .. '.png|45px]]')
+                or 'Not Available'
+        end
+        rows[#rows + 1] = { key = body.code, cells = cells }
+    end
+    return T.draw(frame, { name = 'basicCogs', notes = reader(), form = 'table', class = 'wikitable mw-collapsible',
+        style = 'text-align: center; width:100%;', caption = frame.args.caption or 'Basic Cogs', columns = columns, rows = rows })
 end
 
 function p.boostCogs(frame)

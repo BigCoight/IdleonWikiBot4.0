@@ -27,6 +27,7 @@ def caverns_data(source: Source, version: str) -> DataPage:
     - ``schematics``, ``majiks``, ``fountain``, ``cove``: the shops;
     - ``monuments``, ``braveryLines``, ``amplifiers``;
     - ``justiceCases``: every case the Justice monument can bring;
+    - ``justiceEndings``: its judge's two end-of-run lines, with no chest and with some;
     - ``harp``, ``lamp``, ``jars``, ``gambit``, ``bellActions``, ``bellMethods``:
       the buff caverns.
     """
@@ -55,6 +56,7 @@ def caverns_data(source: Source, version: str) -> DataPage:
         "braveryLines": monuments.bravery_lines(source),
         "amplifiers": monuments.amplifier_rows(source),
         "justiceCases": monuments.justice_case_rows(source),
+        "justiceEndings": monuments.justice_endings(source),
         "harp": buff_caverns.harp_rows(source),
         "lamp": buff_caverns.lamp_rows(source),
         "jars": buff_caverns.jar_rows(source),

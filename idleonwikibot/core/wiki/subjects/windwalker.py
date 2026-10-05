@@ -26,11 +26,18 @@ import json
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    fitted_curve,
+)
+from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.compass_titan_repo import CompassTitanRepo
+from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS, CompassUpgradeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
@@ -96,6 +103,9 @@ def windwalker_data(source: Source, version: str) -> DataPage:
     for at, one in enumerate(upgrades):
         if not one.group:
             compass.append(_upgrade(one, at, "", rules, items, rando))
+    fills = {int(one.index): one for one in source.repo(CompassUpgradeFillRepo).as_list}
+    for row in compass:
+        row.update(_compass_fill(fills.get(int(row["index"]))))
 
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
@@ -131,6 +141,26 @@ def _upgrade(one: Any, at: int, group: str, rules: Any, items: ItemRepo, rando: 
         "value": one.bonus_value,
         "text": said(one.description),
     }
+
+
+def _compass_fill(fill: CompassUpgradeFill | None) -> dict[str, Any]:
+    """An upgrade's marks as its row publishes them.
+
+    ``curve`` is what ``{`` stands for (and ``}``, one plus it in hundredths);
+    ``dollarCurve`` what ``$`` stands for where the screen computes it from the
+    upgrade's level, ``dollarReadsSave`` where it reads the player.
+    """
+    if fill is None:
+        return {}
+    out: dict[str, Any] = {}
+    drawn = fitted_curve(fill.bonus)
+    if drawn is not None:
+        out["curve"] = drawn
+    if fill.dollar is not None and (dollar := fitted_curve(fill.dollar)) is not None:
+        out["dollarCurve"] = dollar
+    elif fill.dollar_reads_save:
+        out["dollarReadsSave"] = True
+    return out
 
 
 def _listing(rando: RandoListRepo, number: int) -> list[str]:

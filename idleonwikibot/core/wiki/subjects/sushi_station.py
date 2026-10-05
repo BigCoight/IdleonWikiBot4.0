@@ -12,15 +12,22 @@ from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
     DataPage,
+    curve,
+    fitted_curve,
     geometric,
     name_key,
     price,
     whole,
 )
+from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
+from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import (
+    SushiKnowledgeBonusRepo,
+)
 from idleonwikibot.repos.world7.sushi_repo import SushiRepo
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import (
     SushiStationUpgradeRepo,
 )
+from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 
 #: What the sushi station's upgrade table writes as a max level to mean none:
 #: `CanWeBuyUpg` lets any level through where the max is above this.
@@ -56,12 +63,17 @@ def sushi_rows(source: Source) -> list[dict[str, Any]]:
     ``tier`` counts from 1, which is what the wiki numbers the pictures by:
     ``Sushi Station Sushi 1.png`` is Fish Eggs, the game's row 0.
     ``unlockBonus`` is the sentence the Bonus screen draws, numbers filled in.
-    ``knowledge`` is the game's label, marks left in: the number in it reads a
-    save.
+    ``knowledge`` is the game's label, marks left in. ``knowledgeCurve`` is
+    what its mark stands for, per knowledge level (``{`` and ``^`` the value,
+    ``}`` one plus it in hundredths), and ``perfectedTimes`` how many times that a
+    perfected sushi gives; both are absent where the game's rule could not be
+    run.
     """
+    knowledge = {int(one.index): one for one in source.repo(SushiKnowledgeBonusRepo).as_list}
     rows: list[dict[str, Any]] = []
     for one in source.repo(SushiRepo).as_list:
         name = str(one.name)
+        gives = knowledge.get(int(one.index))
         rows.append(
             {
                 "tier": int(one.index) + 1,
@@ -76,6 +88,9 @@ def sushi_rows(source: Source) -> list[dict[str, Any]]:
                 "knowledgeBase": whole(one.knowledge_base),
             }
         )
+        if gives is not None and gives.per_level:
+            rows[-1]["knowledgeCurve"] = curve("add", per=float(gives.per_level))
+            rows[-1]["perfectedTimes"] = whole(float(gives.perfected_per_level) / float(gives.per_level))
     rows.sort(key=lambda row: row["tier"])
     return rows
 
@@ -135,7 +150,14 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     ``costExponent`` and ``costMultiplier`` are the table's own columns; a
     multiplier of 0 is read by the game as 1. ``firstCost`` and ``costToMax``
     are the game's prices from them (see :func:`_sushi_costs`).
+    ``curve`` is what the description's ``{`` stands for (and ``}``, one plus
+    it in hundredths). Its ``$`` is ``dollarCurve`` where the screen fills it
+    from the upgrade's own level, ``dollarValue`` where it fills a constant
+    (the station's multipliers on it read a save), and ``dollarReadsSave``
+    where the number is the station's own state; a row the screen does not
+    fill has none of the three.
     """
+    dollars = {int(one.row): one for one in source.repo(SushiUpgradeFillsRepo).as_list}
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(source.repo(SushiStationUpgradeRepo).as_list):
         name = str(one.name)
@@ -165,10 +187,24 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "costMultiplier": whole(one.cost_multiplier),
                 "firstCost": first,
                 "costToMax": total,
+                "curve": curve("add", per=float(one.bonus_per_level)),
             }
         )
+        rows[-1].update(_dollar(dollars.get(at)))
     rows.sort(key=lambda row: (row["order"] is None, row["order"] or 0, row["row"]))
     return rows
+
+
+def _dollar(fill: SushiUpgradeFill | None) -> dict[str, Any]:
+    """An upgrade's ``$`` as its row publishes it; see :func:`sushi_upgrade_rows`."""
+    if fill is None:
+        return {}
+    found = fill.curve
+    if found is None:
+        return {"dollarReadsSave": True}
+    if found.kind == "constant":
+        return {"dollarValue": whole(found.base)}
+    return {"dollarCurve": fitted_curve(found)}
 
 
 def sushi_station_data(source: Source, version: str) -> DataPage:

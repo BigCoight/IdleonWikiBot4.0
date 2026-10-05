@@ -37,6 +37,11 @@ def test_cooking_on_build_122(extracted: Callable[[str], Version]) -> None:
     meals = _page(cooking.cooking_data, extracted("1.22"))["meals"]
     assert len(meals) == 74
     assert (meals[0]["name"], meals[0]["perLevel"]) == ("Turkey of Thank", 2.0)
+    levels = _page(cooking.cooking_data, extracted("1.22"))["mealLevels"]
+    # Level 1 to 2 costs 15, then 27.04: the running total is 42.04.
+    assert [one["level"] for one in levels[:2]] == [1, 2]
+    assert levels[1]["total"] == pytest.approx(42.04)
+    assert levels[-1]["level"] == 159
 
 
 def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:

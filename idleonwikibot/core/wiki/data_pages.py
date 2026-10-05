@@ -114,6 +114,7 @@ from idleonwikibot.core.wiki.subjects import (
     upgrade_vault,
     weekly_battles,
     windwalker,
+    worlds,
     worship,
     zenith_market,
 )
@@ -234,6 +235,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     alchemy.alchemy_data,
     windwalker.windwalker_data,
     area.area_data,
+    worlds.worlds_data,
     events_page.events_data,
     event_shop.event_shop_data,
     enemy.enemy_data,

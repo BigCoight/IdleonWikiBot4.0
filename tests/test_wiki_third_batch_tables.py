@@ -31,8 +31,10 @@ def test_constellations(extracted: Callable[[str], Version]) -> None:
 
 
 def test_lenses_and_slots(extracted: Callable[[str], Version]) -> None:
-    assert [one["name"] for one in _page(research.research_data, extracted("1.22"))["lenses"]] == [
-        "Magnifying Glass", "Optical Monocle", "Kaleidoscope"]
+    lenses = _page(research.research_data, extracted("1.22"))["lenses"]
+    assert [one["name"] for one in lenses] == ["Magnifying Glass", "Optical Monocle", "Kaleidoscope"]
+    # The Kaleidoscope's { is the rule's base, 30%, with other systems' shares at none.
+    assert [one.get("fill") for one in lenses] == [None, None, 30]
     slots = _page(mechanics.mechanics_data, extracted("1.22"))["slots"]
     assert slots[:11] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
 

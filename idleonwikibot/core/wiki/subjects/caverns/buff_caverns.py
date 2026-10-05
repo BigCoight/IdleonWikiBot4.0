@@ -11,13 +11,18 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
+from idleonwikibot.core.wiki.subjects.shared import curve
 from idleonwikibot.models.world5.hole.lamp_wish import LampWish
 from idleonwikibot.repos.world5.hole.bell_action_repo import BellActionRepo
 from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
 from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
 from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
+from idleonwikibot.repos.world5.hole.jar_collectible_page_repo import (
+    JarCollectiblePageRepo,
+)
 from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
 from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
+from idleonwikibot.repos.world5.hole.lamp_wish_cost_repo import LampWishCostRepo
 from idleonwikibot.repos.world5.hole.lamp_wish_repo import LampWishRepo
 
 #: The harp's notes the game has made; the tenth is the last with a picture.
@@ -62,32 +67,75 @@ def lamp_rows(source: Source) -> list[dict[str, Any]]:
     this one (``LampWishCost(0)``: ``1 + 2k + k**2``); ``base`` and ``perLevel``
     are the cost of each further wish (``LampWishCost(t)``: ``floor(level *
     column 2 + column 1)``), None for the two wishes whose cost is a curve of
-    their own. ``values`` are the per-level bonuses ``LampBonuses`` grants.
-    A wish costing 999 is one the game has not made.
+    their own, which ``costCurve`` gives (`LampWishCostRepo`). ``values`` are
+    the per-level bonuses ``LampBonuses`` grants, and ``fills`` the same as the
+    marks of the wish's text stand for them, each so much per wish made. A
+    wish costing 999 is one the game has not made.
     """
     groups = [[number(v) for v in group.split(",")] for group in LAMP_BONUSES.split(";")]
     by_wish = {min(11, 4 + 2 * g): values for g, values in enumerate(groups)}
     by_wish[INFINITE_WISH] = [INFINITE_PER_LEVEL, INFINITE_PER_LEVEL / 4]
+    costs = source.repo(LampWishCostRepo)
     rows = []
     for at, wish in enumerate(source.repo(LampWishRepo).as_list):
         assert isinstance(wish, LampWish)
         made = float(wish.base_cost) < 999
-        curve = at in (0, 2)
+        curved = at in (0, 2)
         rows.append({
             "wish": at,
             "name": said(wish.name),
             "unlock": None if at == 0 else 1 + 2 * (at - 1) + (at - 1) ** 2,
-            "base": number(wish.base_cost) if made and not curve else None,
-            "perLevel": number(wish.cost_increment) if made and not curve else None,
+            "base": number(wish.base_cost) if made and not curved else None,
+            "perLevel": number(wish.cost_increment) if made and not curved else None,
             "made": made,
             "values": by_wish.get(at, []),
             "description": said(wish.desc),
+            **_wish_fills(said(wish.desc), by_wish.get(at, [])),
+            **(_wish_cost(costs.get(str(at)), wish.base_cost, wish.cost_increment) if made else {}),
         })
     return rows
 
 
+#: The marks a wish's text writes its bonuses with, in the order of its values.
+WISH_MARKS = ("{}~", "#$")
+
+
+def _wish_fills(text: str, values: list[Any]) -> dict[str, Any]:
+    """Each mark of a wish's text as a curve of the wishes made, from its values."""
+    for marks in WISH_MARKS:
+        found = [mark for mark in marks if mark in text]
+        if found and len(found) <= len(values):
+            return {"fills": {mark: curve("add", per=float(values[marks.index(mark)]), counter="wish") for mark in found}}
+    return {}
+
+
+def _wish_cost(cost: Any, base: Any, per: Any) -> dict[str, Any]:
+    """What each further wish costs: ``costFill``, a curve of the wishes made.
+
+    A cost that does not rise has neither, its ``base`` being the cost.
+    A linear cost ``floor(base + per * wishes)`` with ``per`` below 1 rises by 1
+    every ``1 / per`` wishes (``intervalAdd``); ``costCurve`` is the cost of a
+    wish with a curve of its own, ``floor(base + per * wishes + wishes ** power)``.
+    """
+    if cost is not None:
+        out = {"base": number(cost.base), "per": number(cost.per), "power": number(cost.power)}
+        if cost.below is not None:
+            out["below"] = int(cost.below)
+        return {"costCurve": out}
+    if base is None or per is None:
+        return {}
+    if per == 0:
+        return {}
+    if per >= 1:
+        return {"costFill": curve("add", per=float(per), base=float(base), counter="wish")}
+    return {"costFill": curve("intervalAdd", x1=float(base), x2=round(1 / per, 6), counter="wish")}
+
+
 def jar_rows(source: Source) -> dict[str, Any]:
     """The jars, their collectibles, and which rupies each jar gives.
+
+    A collectible's ``page`` is the collectibles screen's page it is on
+    (`JarCollectiblePageRepo`).
 
     A jar's cost (``JarNewJar_Cost``) is ``50 * (1 + k) ** 1.5 * 4.8 ** k`` for
     the jar after the ``k``-th, paid in rupie ``k`` (Hole resource ``20 + k``).
@@ -102,12 +150,14 @@ def jar_rows(source: Source) -> dict[str, Any]:
         }
         for one in source.repo(JarTypeRepo).as_list
     ]
+    pages = source.repo(JarCollectiblePageRepo)
     collectibles = [
         {
             "collectible": one.index,
             "name": said(game(one.name)),
             "value": number(one.bonus_per_level),
             "bonus": said(game(one.description)),
+            **({"page": page.page} if (page := pages.get(str(one.index))) is not None else {}),
         }
         for one in source.repo(JarCollectibleRepo).as_list
     ]

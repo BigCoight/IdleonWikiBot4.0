@@ -21,6 +21,10 @@ cost multiplier, power per cycle and power cap; ``salts`` (`RefineryCostRepo`,
 `RefineryUnlockRepo`) each salt's materials and what it costs to unlock. A salt
 whose materials include the game's ``FillerMaterial`` is not released and is
 left out.
+
+``basicCogs`` (`BasicCogTierRepo`, `BasicCogBodyRepo`) gives each cog tier's
+name, the Construction level it starts at and its highest body suffix, and each
+body's code and name (the broken one first, then one stat, then more).
 """
 
 from __future__ import annotations
@@ -30,6 +34,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.repos.world3.basic_cog_repo import BasicCogBodyRepo, BasicCogTierRepo
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 from idleonwikibot.repos.world3.construction_flag_slot_repo import (
     ConstructionFlagSlotRepo,
@@ -89,6 +94,15 @@ def _boost_cogs(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+def _basic_cogs(source: Source) -> dict[str, Any]:
+    return {
+        "tiers": [{"name": one.name, "fromLevel": one.from_level, "most": one.most}
+                  for one in source.repo(BasicCogTierRepo).as_list],
+        "bodies": [{"code": one.code, "name": one.name, "rank": one.rank}
+                   for one in source.repo(BasicCogBodyRepo).as_list],
+    }
+
+
 def _salts(source: Source) -> list[dict[str, Any]]:
     unlocks = source.repo(RefineryUnlockRepo)
     out: list[dict[str, Any]] = []
@@ -114,6 +128,7 @@ def construction_data(source: Source, version: str) -> DataPage:
         "tinyCogs": _tiny_cogs(source),
         "jewelCogs": _jewel_cogs(source),
         "boostCogs": _boost_cogs(source),
+        "basicCogs": _basic_cogs(source),
         "refineryRanks": [
             {"rank": one.rank, "costMulti": one.cost_multiplier, "perCycle": one.power_per_cycle, "cap": one.power_cap}
             for one in source.repo(RefinerySaltRankRepo).as_list

@@ -1,8 +1,10 @@
 """``Module:Beanstalk/data.json``: the golden foods the Beanstalk takes.
 
 - **Foods** (`BeanstalkFoodRepo`): each food in the stalk's order, its golden
-  food text with the amount written ``X``, whether the bonus is a percentage, and the bonus a stack of 10,000, 100,000 and 1 million
-  adds, from the game's ``GoldFoodBonuses`` with no golden food multiplier.
+  food text with the game's mark ``[`` where the amount goes, whether the
+  bonus is a percentage, and the bonus a stack of 10,000, 100,000 and 1
+  million adds, from the game's ``GoldFoodBonuses`` with no golden food
+  multiplier. The module fills the mark with the range those bonuses span.
 """
 
 from __future__ import annotations
@@ -22,7 +24,7 @@ def _foods(source: Source) -> list[dict[str, Any]]:
     out = []
     for one in source.repo(BeanstalkFoodRepo).as_list:
         out.append({
-            "food": source.item_name(one.item), "effect": one.effect.replace(AMOUNT, "X").strip(),
+            "food": source.item_name(one.item), "effect": one.effect.strip(),
             "percent": AMOUNT + "%" in one.effect, "stacks": one.stacks, "bonuses": one.bonuses,
         })
     return out

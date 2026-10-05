@@ -32,6 +32,7 @@
 -- source, and for a fishing accessory depth1-depth4, fishingexp,
 -- fishingspeed and fishingpower.
 
+local PerLevel = require('Module:PerLevel')
 local Sources = require('Module:ItemSources')
 
 local p = {}
@@ -211,8 +212,14 @@ function p.cards(frame)
         'CardData.DropChance=DropChance', {
             join = 'CardData.Item=ItemData.InternalName', where = table.concat(where, ' AND '),
             orderBy = 'CardData.Ordering', limit = 5000 })) do
+        -- The effect's { is the card's bonus, so much per tier.
+        local per = tonumber(row.Bonus)
+        local effect = tostring(row.Effect or '')
+        if per then
+            effect = effect:gsub('{', function() return PerLevel.text({ kind = 'add', per = per, counter = 'tier' }) end)
+        end
         out[#out + 1] = frame:expandTemplate { title = args.template, args = {
-            Name = mw.text.decode(row.Name or ''), effect = row.Effect or '', bonus = row.Bonus or '',
+            Name = mw.text.decode(row.Name or ''), effect = effect, bonus = row.Bonus or '',
             reqtier = row.TierRequirement or '', dropchance = row.DropChance or '',
         } }
     end

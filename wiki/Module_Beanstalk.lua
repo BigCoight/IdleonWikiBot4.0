@@ -14,11 +14,22 @@ local T = require('Module:GameTable')
 
 local p = {}
 
+-- A food's text with the game's mark `[` filled with the range its bonus
+-- spans, from the smallest stack to the largest ("by 17.2% → 34.2%").
+local function effect(one)
+    local unit = one.percent and '%' or ''
+    -- Counted as walked: # on a mw.loadJsonData table is 0.
+    local first, last
+    for _, bonus in ipairs(one.bonuses) do first, last = first or bonus, bonus end
+    local range = T.amount(first) .. unit .. ' → ' .. T.amount(last)
+    return (tostring(one.effect):gsub('%[', function() return range end, 1))
+end
+
 function p.foods(frame)
     local rows = {}
     for at, one in ipairs(data.foods) do
         rows[#rows + 1] = { key = one.food, cells = {
-            place = string.format('%d', at), food = '{{ItemDisplay|' .. one.food .. '}}', effect = one.effect,
+            place = string.format('%d', at), food = '{{ItemDisplay|' .. one.food .. '}}', effect = effect(one),
         } }
     end
     return T.draw(frame, { name = 'foods', caption = frame.args.caption or 'Foods the Beanstalk Takes',

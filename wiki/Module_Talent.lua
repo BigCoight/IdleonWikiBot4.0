@@ -5,6 +5,7 @@
 --
 --   p.store    one TalentStore per talent. Called by Data:Talents.
 --   p.talents  how many talents the data holds.
+--   p.note     a talent's note, cap or source. Called by Template:TalentTable/row.
 --
 -- Tab membership is Module:TalentTab and Data:Talent tabs.
 
@@ -52,6 +53,44 @@ function p.store(frame)
     end
     -- preprocess, or the calls are returned as text and nothing is stored.
     return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- A talent's note, level cap or source from Data:Talent notes (the TalentNotes
+-- table): the row naming this page first, then the `*` row. Returned through
+-- frame:preprocess, so tags in the text (<math>, <ref>) render in this page's
+-- own parse; a #cargo_query renders them apart, and they reach the page as
+-- `UNIQ--math` markers.
+--
+--   {{#invoke:Talent|note|Note|<NameKey>}}   Note, Max or Source
+local NOTE_FIELDS = { Note = true, Max = true, Source = true }
+
+function p.note(frame)
+    local field = mw.text.trim(frame.args[1] or '')
+    local key = mw.text.trim(frame.args[2] or '')
+    if not NOTE_FIELDS[field] or key == '' or key:find("'", 1, true) then
+        return ''
+    end
+    local pages = "Page='*'"
+    local page = mw.title.getCurrentTitle().text
+    if not page:find("'", 1, true) then
+        pages = "(Page='*' OR Page='" .. page .. "')"
+    end
+    local rows = mw.ext.cargo.query('TalentNotes', field, {
+        where = "NameKey='" .. key .. "' AND " .. pages .. ' AND ' .. field .. " LIKE '_%'",
+        orderBy = 'Page DESC',
+        limit = 1,
+    })
+    local one = rows[1] and rows[1][field]
+    if one == nil or one == '' then
+        return ''
+    end
+    -- Text that opens with list or table markup starts its own line, as the
+    -- query's rendering did; <nowiki/> keeps the line break when a template
+    -- trims the argument it arrives in.
+    if one:find('^[%*#:;]') or one:sub(1, 2) == '{|' then
+        one = '<nowiki/>\n' .. one
+    end
+    return frame:preprocess(one)
 end
 
 function p.talents()

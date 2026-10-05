@@ -9,6 +9,9 @@
 --               as {{Bubble}} cards, which calculate a bubble's bonus and cost;
 --               raw=1 returns the calls unexpanded
 -- p.quickLook   one cauldron's bubbles at a glance: picture, name, materials, bonus
+-- p.chart       one cauldron's bubbles with their bonus every `step` levels (step=25,
+--               to=250), then at the levels in `also` (also=1000,10000): what each
+--               bubble gives as it is levelled
 -- p.charge      what a cauldron's next bubble needs, by bubbles unlocked
 -- p.shop        one Liquid Shop's purchases (shop=1 or 2)
 -- p.shopCosts   one purchase's price as it is bought again (item=<name>,
@@ -464,5 +467,67 @@ function p.quickLook(frame)
         columns = { { id = 'icon', head = 'Icon' }, { id = 'name', head = 'Name' },
             { id = 'materials', head = 'Materials' }, { id = 'effect', head = 'Description' } } })
 end
+
+-- A bubble's bonus at a level, from its curve as the game computes it: `add`
+-- (and addDecay, linear to level 50,000) base + per × level, `decay`
+-- base + x1 × level ÷ (x2 + level), `decayMulti` one plus that.
+local function valueAt(curve, level)
+    local kind = curve.kind
+    if kind == 'add' or kind == 'addDecay' then
+        return (curve.base or 0) + curve.per * level
+    elseif kind == 'decay' then
+        return (curve.base or 0) + curve.x1 * level / (curve.x2 + level)
+    elseif kind == 'decayMulti' then
+        return 1 + curve.x1 * level / (curve.x2 + level)
+    end
+    return nil
+end
+
+-- One row a bubble: its picture, name and bonus (the game's text with its fill),
+-- then the bonus every `step` levels up to `to` and at each level in `also`. A
+-- multiplier's value carries its x. The game's placeholder bubbles (named
+-- Bubble) are left out.
+function p.chart(frame)
+    local wanted = frame.args.cauldron
+    local colour = COLOURS[wanted] or 'Orange'
+    local step = tonumber(frame.args.step) or 25
+    local to = tonumber(frame.args.to) or 250
+    local levels = {}
+    for level = step, to, step do levels[#levels + 1] = level end
+    for one in mw.text.gsplit(frame.args.also or '1000,10000', ',', true) do
+        local level = tonumber(mw.text.trim(one))
+        if level and level > to then levels[#levels + 1] = level end
+    end
+    local columns = { { id = 'icon', head = ' ' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Bonus' } }
+    for _, level in ipairs(levels) do
+        columns[#columns + 1] = { id = 'lv' .. level, head = 'Lv ' .. mw.language.getContentLanguage():formatNum(level),
+            align = 'right' }
+    end
+    local rows = {}
+    for _, card in ipairs(cards(wanted)) do
+        if card.name ~= 'Bubble' then
+            local fill = {}
+            if card.curve then
+                fill['{'] = PerLevel.text(card.curve)
+                fill['}'] = PerLevel.text(card.curve, 'multi')
+            end
+            local cells = {
+                icon = '[[File:' .. colour .. 'Bubble' .. card.number .. '.png|48px|link=]]',
+                name = card.name,
+                effect = tostring(card.quick or ''):gsub('%s*@%s*', ' ')
+                    :gsub('[{}%$]', function(mark) return fill[mark] or 'X' end),
+            }
+            for _, level in ipairs(levels) do
+                local value = card.curve and valueAt(card.curve, level)
+                cells['lv' .. level] = value and (T.amount(math.floor(value * 1000 + 0.5) / 1000) ..
+                    (card.curve.kind == 'decayMulti' and 'x' or '')) or ''
+            end
+            rows[#rows + 1] = { key = card.name, cells = cells }
+        end
+    end
+    return T.draw(frame, { name = 'chart', caption = frame.args.caption or (wanted .. ' bubbles by level'),
+        class = 'wikitable', rows = rows, columns = columns })
+end
+
 
 return p

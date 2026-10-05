@@ -1,0 +1,341 @@
+"""What the game's screens fill their marks with, and the curves read from them.
+
+The Sushi Station's Bonus screen fills a sushi's knowledge label from the
+game's own rule; its Upgrades screen, the bubble screen and the Wind Walker's
+Compass fill ``$`` row by row. Each is read from the code and run, never
+restated; these tests pin what that gives on 1.22.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.sushi_upgrade_fills import _read
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import sushi_station
+from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
+from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
+
+ROW = 'a.engine.getGameAttribute("CustomLists").h.Research[32][Math.round(c.asNumber(this._GenINFO[145])+i)]'
+
+#: The screen's shape, cut down: the description, a listed test, a single-row
+#: test, and the end of the fills.
+SCREEN = (
+    f'this._DT1=""+h.string(a.engine.getGameAttribute("CustomLists").h.SushiUPG[0|c.asNumber({ROW})][5]),'
+    'this._DT1=y.replace(this._DT1,"{","1"),'
+    f'D.contains("2 3".split(" "),{ROW})&&(this._DT1=y.replace(this._DT1,"$",""+Math.round(100*(1+'
+    f'c.asNumber(a.engine.getGameAttribute("Sushi")[2][0|c.asNumber({ROW})])/100))/100)),'
+    f'6==c.asNumber({ROW})&&(this._DT1=y.replace(this._DT1,"$",""+Math.round(m._customBlock_SushiStuff("MaxCookTier",0,0)+1))),'
+    "this._DL1=[]"
+)
+
+
+class TestTheScreensFills:
+    def test_every_filled_row_is_read_with_its_own_number(self) -> None:
+        dollar = _read(SCREEN)["dollar"]
+        assert list(dollar) == ["2", "3", "6"]
+        # The row expression is written as the row's number, so a repository can
+        # run it without knowing where on the screen the upgrade is listed.
+        assert 'Sushi")[2][0|c.asNumber(3)]' in dollar["3"]
+        assert dollar["6"] == '""+Math.round(m._customBlock_SushiStuff("MaxCookTier",0,0)+1)'
+
+    def test_a_screen_not_in_the_shape_is_refused(self) -> None:
+        with pytest.raises(FactNotFound):
+            _read(SCREEN.replace("[5]", "[6]"))
+
+
+class TestTheCurveFit:
+    def test_a_rounded_multiplier_is_one_plus_a_hundredth_per_level(self) -> None:
+        found = fit_level_curve(lambda level: round(100 * (1 + level / 100)) / 100)
+        assert found == LevelCurve(kind="add", base=1, per=0.01)
+
+    def test_a_value_that_does_not_move_is_a_constant(self) -> None:
+        assert fit_level_curve(lambda level: 1.5) == LevelCurve(kind="constant", base=1.5)
+
+    def test_the_games_discount_is_read_through_its_rounding(self) -> None:
+        found = fit_level_curve(lambda level: round(1e4 * (1 - 1 / (1 + 2 * level / 100))) / 100)
+        assert found == LevelCurve(kind="cheaper", per=2)
+
+    def test_a_step_is_read_where_the_small_levels_show_it(self) -> None:
+        # ceil(level / 4) lies on a quarter a level at 100, 200 and 700; levels 1
+        # to 3 show it is a step.
+        found = fit_level_curve(lambda level: float(math.ceil(level / 4)))
+        assert found == LevelCurve(kind="ceil", per=1, every=4)
+
+    def test_a_doubling_is_read_at_the_interval_the_game_doubles_on(self) -> None:
+        found = fit_level_curve(lambda level: 3.0 * level * 2 ** math.floor(level / 50))
+        assert found == LevelCurve(kind="double", per=3, every=50)
+
+    def test_a_value_on_no_curve_is_refused(self) -> None:
+        # A square is neither linear nor the discount: no notation is guessed.
+        assert fit_level_curve(lambda level: float(level * level)) is None
+
+
+class TestOnTheLatestBuild:
+    """Pinned to 1.22."""
+
+    @pytest.fixture
+    def source(self, extracted: Callable[[str], Version]) -> Source:
+        return Source.for_version(extracted("1.22"))
+
+    def test_a_sushis_bonus_per_level_grows_with_its_tier(self, source: Source) -> None:
+        bonus = {int(one.index): one for one in source.repo(SushiKnowledgeBonusRepo).as_list}
+        assert len(bonus) == 64
+        # Fish Eggs, base 20, tier 1; Live Squid, base 10, tier 20: 10 * (1 + 19/30).
+        assert bonus[0].per_level == 20
+        assert bonus[19].per_level == pytest.approx(10 * (1 + 19 / 30))
+        assert all(one.perfected_per_level == 2 * one.per_level for one in bonus.values())
+
+    def test_each_upgrades_dollar_is_what_the_screen_computes(self, source: Source) -> None:
+        fills = {int(one.row): one.curve for one in source.repo(SushiUpgradeFillsRepo).as_list}
+        assert fills[2] == LevelCurve(kind="add", base=1, per=0.01)
+        assert fills[6] == LevelCurve(kind="add", base=1, per=1)
+        assert fills[36] == LevelCurve(kind="cheaper", per=1)
+        assert fills[14] == LevelCurve(kind="constant", base=1.5)
+        # Fuel figures, sparks and sushi found are the station's own state.
+        assert {row for row, curve in fills.items() if curve is None} == {1, 8, 25, 28, 29}
+
+    def test_the_data_page_carries_each_fill(self, source: Source) -> None:
+        upgrades = {row["row"]: row for row in sushi_station.sushi_upgrade_rows(source)}
+        assert upgrades[36]["dollarCurve"] == {"kind": "cheaper", "per": 1}
+        assert upgrades[14]["dollarValue"] == 1.5
+        assert upgrades[8]["dollarReadsSave"] is True
+        assert "dollarCurve" not in upgrades[41]
+        sushi = sushi_station.sushi_rows(source)
+        assert sushi[0]["knowledgeCurve"] == {"kind": "add", "per": 20}
+        assert {row["perfectedTimes"] for row in sushi} == {2}
+
+
+class TestTheBubbleScreensDollar:
+    SCREEN = (
+        'this._DummyList=a.engine.getGameAttribute("CustomLists").h.AlchemyDescription[0][0],'
+        '0==this._DummyNumber&&5==this._DummyNumber2?this._DummyText=y.replace(this._DummyText,"$",""+f(x)):'
+        '0==this._DummyNumber&&7==this._DummyNumber2?(this._DummyText=y.replace(this._DummyText,"{",""+v),'
+        'this._DummyText=y.replace(this._DummyText,"$","Pickaxes_and_Fishing_Rods.")):0,'
+        "a.engine.gameAttributes.h.DummyText=this._DummyText"
+    )
+
+    def test_a_string_is_kept_and_an_expression_reads_the_player(self) -> None:
+        from idleonwikibot.core.extract.alchemy_bubble_fills import _read as read_bubbles
+
+        assert read_bubbles(self.SCREEN) == {
+            "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}
+
+
+def test_every_fact_has_its_own_name() -> None:
+    # Two facts under one name write one record over the other in
+    # _customblocks.json, and the repository reading the first then fails on
+    # the second's shape.
+    from collections import Counter
+
+    from idleonwikibot.core.extract.facts_pass import FACTS
+
+    assert [name for name, n in Counter(one.name for one in FACTS).items() if n > 1] == []
+
+
+def test_build_122_gives_every_compass_upgrade_its_curve(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
+
+    fills = {one.index: one for one in Source.for_version(extracted("1.22")).repo(CompassUpgradeFillRepo).as_list}
+    assert len(fills) == 173 and all(one.bonus is not None for one in fills.values())
+    # Moon of Sneak doubles every 50 levels; Knockoff Compass's $ is its bonus
+    # as the game's discount; a drop chance's $ reads the player.
+    assert fills[45].bonus == LevelCurve(kind="double", per=1, every=50)
+    assert fills[36].dollar == LevelCurve(kind="cheaper", per=1)
+    assert fills[4].dollar is None and fills[4].dollar_reads_save
+
+
+def test_build_122_reads_each_minehead_dollar(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import (
+        MineheadUpgradeFillRepo,
+    )
+
+    fills = {one.row: one for one in Source.for_version(extracted("1.22")).repo(MineheadUpgradeFillRepo).as_list}
+    # A list picked by level is read as the list; a multiplier keeps the x the
+    # screen writes after it; the discount is the game's.
+    assert fills[12].words is not None and fills[12].words[:3] == ["1.0", "1.2", "1.4"] and fills[12].unit == "x"
+    assert fills[14].curve == LevelCurve(kind="add", base=1.5, per=0.01) and fills[14].unit == "x"
+    assert fills[26].curve == LevelCurve(kind="cheaper", per=1)
+    # 1 in ceil(100 / (1 + level / 100)) lies on no curve the notation writes.
+    assert not fills[23].readable
+    # Numbahs shows the next level's number: what each level gives, 1 to 19.
+    assert fills[1].words is not None and fills[1].words[:3] == ["1", "2", "3"] and fills[1].words[-1] == "19"
+    # The grid sentence is the game's up to the player's own figures; its sizes are Research[9].
+    assert fills[2].sentence == "Expands your grid to $ tiles"
+    assert fills[2].words is not None and fills[2].words[1] == "4x3" and fills[2].words[-1] == "12x6"
+    assert fills[28].sentence == "+{% Mine Currency per POW 10 of your best ever hit" and fills[28].words is None
+
+
+def test_a_written_unit_and_a_level_list_are_read_apart() -> None:
+    from idleonwikibot.repos.screen_fill import level_list, number_and_unit
+
+    multiplier = 'y.replace(""+k._customBlock_NotateNumber(m._customBlock_Minehead("BluecrownMulti",0,0),"MultiplierInfo"),"#","")+"x"'
+    assert number_and_unit(multiplier) == ('m._customBlock_Minehead("BluecrownMulti",0,0)', "x")
+    assert level_list('"0 10 20".split(" ")[0|m._customBlock_Minehead("UpgradeQTY",17,0)]+"%"') == (["0", "10", "20"], "%", 17)
+
+
+def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
+        FountainUpgradeFillRepo,
+    )
+
+    fills = {(one.water, one.index): one.curve for one in Source.for_version(extracted("1.22")).repo(FountainUpgradeFillRepo).as_list}
+    # Currency kept at capacity: 10 + 50 x bonus / (100 + bonus), a decay over a base.
+    assert fills[(0, 8)] is not None and fills[(0, 8)].kind == "decay" and fills[(0, 8)].base == 10
+    # 1 + min(4, 4 x bonus) + bonus / 100 jumps when the first level is bought.
+    assert fills[(0, 12)] == LevelCurve(kind="add", base=5, per=0.1)
+    # min(16, 1 + bonus) is capped past the levels it is run at: no curve.
+    assert fills[(0, 10)] is None
+
+
+def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
+    from idleonwikibot.core.extract.guild_bonus_screen import _read
+
+    code = (
+        'y.replace(this._DummyText,"}",""+w._customBlock_FormatBonuses(100-x._customBlock_ArbitraryCode5Inputs(a,b,c)),'
+        'this._DummyText=y.replace(this._DummyText,"]",""+Math.round(c.asNumber(this._GenINFO[59][0|c.asNumber(this._GenINFO[64])])+10)),'
+        '0==this._GenINFO[64]?0<w._customBlock_SinTime(.6)&&(this._DummyText="...Storage_Chest_every_week._Next_in_"+w.t()):'
+        '9==this._GenINFO[64]?0<w._customBlock_SinTime(.5)&&(this._DummyText="...Upgrading_this_DECREASES_the_bonus_%@GP,_but_raises_the_Cap"):0'
+    )
+    # A line running into a readout (a timer) ends at its last sentence.
+    assert _read(code) == {"inverseOf": 100, "membersFrom": 10, "continued": {
+        "0": "...Storage Chest every week.",
+        "9": "...Upgrading this DECREASES the bonus % GP, but raises the Cap"}}
+
+
+
+def test_the_justice_endings_are_the_judges_two_lines() -> None:
+    from idleonwikibot.core.extract.justice_endings import _read
+
+    code = ('hasOwnProperty.call(e._GenINFO[143].h,"NoRewards!")?e._GenINFO[75]="So_uh..._next_time...":'
+            'e._GenINFO[75]="Well_that_was_stressful!"')
+    assert _read(code) == {"none": "So_uh..._next_time...", "chests": "Well_that_was_stressful!"}
+
+
+def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.repos.world3.basic_cog_repo import (
+        BasicCogBodyRepo,
+        BasicCogTierRepo,
+    )
+
+    source = Source.for_version(extracted("1.22"))
+    tiers = source.repo(BasicCogTierRepo).as_list
+    # Nooby from the start; Decent at 15, Superb at 40, Ulti at 70; one more body each.
+    assert [(one.name, one.from_level, one.most) for one in tiers] == [
+        ("Nooby", None, 1), ("Decent", 15, 2), ("Superb", 40, 3), ("Ulti", 70, 4)]
+    bodies = source.repo(BasicCogBodyRepo).as_list
+    assert [one.code for one in bodies][:2] == ["A00", "A0"]
+    assert {one.code: one.name for one in bodies}["B4"] == "Penta"
+
+
+def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
+    from idleonwikibot.core.extract.jar_collectible_pages import _read
+
+    code = ('"JarExtraUI",2,0))for(i=0;40>i;)s=i++,0==a.engine.getGameAttribute("Holes")[24][s]'
+            '&&this._DL1.push(s);else for(i=0;16>i;)')
+    assert _read(code) == {"first": 16, "all": 40}
+
+
+def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
+    from idleonwikibot.core.extract.lamp_wish_costs import _read
+
+    level = 'c.asNumber(a.engine.getGameAttribute("Holes")[21][0|t])'
+    code = (f'"LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
+            f':2==t?Math.floor(1+(2*{level}+Math.pow({level},1.7)))')
+    assert _read(code) == {
+        "0": {"base": 1.0, "per": 2.0, "power": 2.0, "below": 11},
+        "2": {"base": 1.0, "per": 2.0, "power": 1.7},
+    }
+
+
+def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
+    from idleonwikibot.core.extract.bravery_overflow_name import _read
+
+    counter = 'c.asNumber(n.__cast(a.engine.getGameAttribute("PixelHelperActor")[25].behaviors.getBehavior("ActorEvents_670"),Ea)._GenINFO[76])'
+    code = (f'if("Bravery_EnemyName"==e)return {counter}<a.engine.getGameAttribute("CustomLists").h.HolesInfo[33].length?'
+            f'a.engine.getGameAttribute("CustomLists").h.HolesInfo[33][0|{counter}]:";]_BORED_GAMER_"+Math.round({counter}+1)')
+    assert _read(code) == {"prefix": ";]_BORED_GAMER_", "list": 33}
+
+
+def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> None:
+    from idleonwikibot.core.extract.monument_reward_waves import _read
+
+    w = "c.asNumber(this._GenINFO[{}])"
+    def roll(slot: int, counter: int, body: str) -> str:
+        return (f"this._DN1=c.randomInt(0,0|Math.min(9,{body.format(c=w.format(counter))}));"
+                f"this._GenINFO[{slot}][s]=this._DN1,")
+    def screen(slot: int, offset: str) -> str:
+        return (f'this._DN2=c.asNumber(this._GenINFO[{slot}][i]),this._DT1=10==this._DN2?"+1_Opal":'
+                f'"+"+h.string(a.engine.getGameAttribute("CustomLists").h.HolesInfo[32][{offset}]),')
+    bravery = "2+(Math.min(1,{c}/2)+(Math.min(3,{c}/4)+Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*{c}/15))))"
+    justice = "2+(Math.min(1,{c}/11)+(Math.min(3,{c}/16)+Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*{c}/25))))"
+    wisdom = ("Math.max(2,2+(Math.min(1,{c}/4)+(Math.min(3,({c}+2)/4)+"
+              "Math.min(3,Math.floor(Math.pow(c.randomFloat(),2)*({c}+2)/3)))))")
+    code = (roll(91, 76, bravery) + roll(138, 131, justice) + roll(207, 196, wisdom)
+            + screen(91, "0|this._DN2") + screen(138, "this._DN2+10|0") + screen(207, "this._DN2+20|0"))
+    assert _read(code) == {
+        "0": [1, 1, 1, 3, 5, 9, 13, 17, 32, 47],
+        "1": [1, 1, 1, 8, 17, 27, 33, 49, 52, 77],
+        "2": [1, 1, 1, 2, 3, 4, 6, 7, 9, 11],
+    }
+
+
+def test_build_122_caverns_data_carries_the_wishes_waves_and_foes(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.subjects.caverns.buff_caverns import lamp_rows
+    from idleonwikibot.core.wiki.subjects.caverns.monuments import (
+        bravery_lines,
+        monument_rows,
+    )
+
+    source = Source.for_version(extracted("1.22"))
+    wishes = {one["name"]: one for one in lamp_rows(source)}
+    assert wishes["More Wishes"]["costCurve"] == {"base": 1, "per": 2, "power": 2, "below": 11}
+    assert wishes["World 4 Stuff"]["costFill"] == {"kind": "intervalAdd", "x1": 1, "x2": 5, "counter": "wish"}
+    assert wishes["World 4 Stuff"]["fills"]["{"] == {"kind": "add", "per": 25, "counter": "wish"}
+    assert "costFill" not in wishes["Another Try"] and wishes["Another Try"]["base"] == 6
+    assert [one["wave"] for one in monument_rows(source)[1]["rewards"]] == [1, 1, 1, 8, 17, 27, 33, 49, 52, 77]
+    assert bravery_lines(source)["foes"][-1]["foe"] == ";] BORED GAMER 1"
+
+
+def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> None:
+    from idleonwikibot.repos.screen_fill import list_entry, pieces
+
+    entry = ('y.replace(""+h.string(a.engine.getGameAttribute("CustomLists").h.Research[9]'
+             '[c.asNumber(a.engine.getGameAttribute("Research")[8][2])+1|0]),",","x")')
+    assert pieces('"Expands_your_grid_to_"+' + entry + '+"_tiles"') == ['"Expands_your_grid_to_"', entry, '"_tiles"']
+    assert pieces('"a+b"+f(1+2)') == ['"a+b"', "f(1+2)"]
+    assert list_entry(entry) == {"section": "Research", "index": 9, "row": 2, "next": True, "replace": (",", "x")}
+    assert list_entry('"x"') is None
+
+
+def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
+    from idleonwikibot.core.extract.amp_debuffs import _read
+
+    level = 'c.asNumber(a.engine.getGameAttribute("Holes")[12][{}])'
+    code = ('"AmpDebuff"==e)return 0==t?(5e3+800*' + level.format(0) + ')*Math.pow(1.25,' + level.format(0) + '):1==t?5*'
+            + level.format(1) + ':' + level.format(2) + '/10;if(')
+    assert _read(code) == {"0": "(5000 + 800 * L) * pow(1.25, L)", "1": "5 * L", "2": "L / 10"}
+
+
+def test_build_122_amplifiers_fill_from_the_game(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.subjects.caverns.monuments import amplifier_rows
+
+    rows = amplifier_rows(Source.for_version(extracted("1.22")))
+    assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
+    assert rows[2]["curve"] == {"kind": "add", "per": 5} and rows[7]["curve"] == {"kind": "add", "per": 0.1}
+    assert rows[5]["curve"] == {"kind": "add", "per": 1, "base": 1}
+
+
+def test_build_122_jewels_a_tesseract_upgrade_unlocks_name_it(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.subjects.laboratory import _jewels
+
+    jewels = {one["name"]: one for one in _jewels(Source.for_version(extracted("1.22")))}
+    assert jewels["North Winds Jewel"]["unlockedBy"] == "Jewel of the North Winds"
+    assert jewels["Deadly Wrath Jewel"]["unlockedBy"] == "Jewel of Deadly Wrath"
+    assert "unlockedBy" not in jewels["Pure Opal Rhombol"]

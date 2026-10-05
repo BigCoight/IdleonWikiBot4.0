@@ -25,6 +25,7 @@ writes it and reads it -- see :func:`behaviour_prototype`.
 
 from __future__ import annotations
 
+from bisect import bisect_right
 from collections.abc import Callable
 from typing import Any
 
@@ -32,7 +33,7 @@ from tree_sitter import Node, Query, QueryCursor
 
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator, parse_number, unescape
-from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.facts import FactNotFound, remembered
 from idleonwikibot.core.extract.locate import JAVASCRIPT, Definition
 from idleonwikibot.core.logic.dispatch import scan
 
@@ -308,6 +309,29 @@ def place_of(prototypes: dict[str, Node], node: Node, source: bytes) -> str:
     return loose or "?"
 
 
+#: One sequence's ``__name__`` assignments, by variable: the start byte of each
+#: and the behaviour it names, in document order.
+_Names = dict[str, tuple[list[int], list[str]]]
+
+def _names_in(sequence: Node, source: bytes) -> _Names:
+    """The ``__name__`` assignments in a sequence, by variable."""
+    names: _Names = {}
+    found = sorted(
+        matches(
+            sequence,
+            "((assignment_expression left: (member_expression object: (identifier) @var property:"
+            " (property_identifier) @field) right: (string (string_fragment) @name)) @set"
+            ' (#eq? @field "__name__"))',
+        ),
+        key=lambda one: one["set"].start_byte,
+    )
+    for one in found:
+        starts, behaviours = names.setdefault(text_of(one["var"], source), ([], []))
+        starts.append(one["set"].start_byte)
+        behaviours.append(text_of(one["name"], source).removeprefix("scripts."))
+    return names
+
+
 def _named_before(assignment: Node, variable: str, source: bytes) -> str | None:
     """The behaviour ``<variable>.__name__`` is set to earlier in ``assignment``'s sequence."""
     current = assignment
@@ -315,18 +339,10 @@ def _named_before(assignment: Node, variable: str, source: bytes) -> str | None:
         current = current.parent
     if current.type != "sequence_expression":
         return None
-    named: str | None = None
-    for one in matches(
-        current,
-        "((assignment_expression left: (member_expression object: (identifier) @var property:"
-        " (property_identifier) @field) right: (string (string_fragment) @name)) @set"
-        ' (#eq? @field "__name__"))',
-    ):
-        if one["set"].start_byte > assignment.start_byte:
-            break
-        if text_of(one["var"], source) == variable:
-            named = text_of(one["name"], source).removeprefix("scripts.")
-    return named
+    names: _Names = remembered(("names", current.start_byte, current.end_byte), lambda: _names_in(current, source))
+    starts, behaviours = names.get(variable, ([], []))
+    before = bisect_right(starts, assignment.start_byte)
+    return behaviours[before - 1] if before else None
 
 
 #: The account-wide list event prizes and drops raise.

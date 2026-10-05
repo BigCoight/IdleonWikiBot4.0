@@ -132,8 +132,8 @@ GIANT_MOB = rules_fact(
 )
 COOKING_RULES = rules_fact(
     "cooking_rules", "CookingR",
-    ("CookingMenuMealCosts", "CookingNewKitchenCoinCost", "CookingUpgSpiceCostType"),
-    "a meal's level-up cost, a kitchen's price and its upgrades' spices",
+    ("CookingMenuMealCosts", "CookingNewKitchenCoinCost", "CookingUpgSpiceCostType", "CookingMealMaxLVlol"),
+    "a meal's level-up cost and highest level, a kitchen's price and its upgrades' spices",
 )
 REFINERY_RULES = rules_fact(
     "refinery_rules", "Refinery", ("PowerCAP", "CostsMulti", "PowerPerCycle"),
@@ -476,6 +476,52 @@ HARVEST_RULES = Fact(
 )
 
 #: Every table rule, in the order the facts pass writes them.
+SUSHI_RULES = rules_fact(
+    "sushi_rules", "SushiStuff",
+    ("KnowledgeBonusSpecific", "UpgradeQTY", "MaxCookTier", "SlotEffect", "SaffronHRS",
+     "KnowledgeXP_base", "FireplaceEffect"),
+    "a sushi's knowledge bonus by its knowledge level, and what an upgrade's level gives",
+)
+
+
+CORAL_SHARE_RULES = rules_fact(
+    "coral_share_rules", "Thingies", ("GrindTimeDaily",),
+    "the Grind Time levels a day gives, which Brain Coral's level adds to",
+)
+
+
+COMPASS_BONUS_RULE = rules_fact(
+    "compass_bonus_rule", "Windwalker", ("CompassBonus",),
+    "a compass upgrade's bonus by its level",
+)
+
+
+RESEARCH_LENS_RULES = rules_fact(
+    "research_lens_rules", "ResearchStuff", ("Kalei_MultiBase",),
+    "how much stronger the Kaleidoscope makes the lenses beside it",
+)
+
+
+JELLY_OPERATION_RULES = rules_fact(
+    "jelly_operation_rules", "JellyOperation", ("UpgradeQTY", "VirusesAllowed", "RoidMulti"),
+    "what a Jelly Operator upgrade's level gives",
+)
+
+
+MINEHEAD_SCREEN_RULES = rules_fact(
+    "minehead_screen_rules", "Minehead", ("UpgradeQTY", "BluecrownMulti", "JackpotOdds", "JackpotTiles"),
+    "what a Minehead upgrade's level gives, as its screen reads it",
+)
+
+
+FOUNTAIN_RULES = rules_fact(
+    "fountain_rules", "Holes2",
+    ("Fount_CurrencyKEEP", "FountainBar_ActiveSpdMulti", "Fount_RoyalMulti", "Fount_LuckyCoinValuePER",
+     "SpacesOwned", "MaxStackSize", "Fount_MarblePerFill"),
+    "what a Fountain upgrade's bonus gives, as its screen reads it",
+)
+
+
 TABLE_RULES: tuple[Fact, ...] = (
     EQUINOX_BAR,
     GAMING_RULES,
@@ -516,5 +562,12 @@ TABLE_RULES: tuple[Fact, ...] = (
     KILLROY_RULE,
     ANVIL_RULES,
     HARVEST_RULES,
+    SUSHI_RULES,
+    CORAL_SHARE_RULES,
+    COMPASS_BONUS_RULE,
+    RESEARCH_LENS_RULES,
+    JELLY_OPERATION_RULES,
+    MINEHEAD_SCREEN_RULES,
+    FOUNTAIN_RULES,
 )
 

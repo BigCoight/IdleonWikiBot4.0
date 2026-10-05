@@ -2,7 +2,7 @@
 | label = PEOPLE
 | class = info
 | title = Editor-maintained. IdleonWikiBot never writes this page.
-| content = Anything The Caverns' Bell, Justice and Gambit tables need that the game does not state. [[Module:Caverns]] reads this page's text: saving it updates every table that draws the row.
+| content = Anything The Caverns' tables need that the game does not state. [[Module:Caverns]] reads this page's text: saving it updates every table that draws the row.
 }}
 
 One <code>{{tl|CavernsNote}}</code> per line. The first argument is the table
@@ -89,4 +89,56 @@ A line that matches nothing in the tables, or a call missing its closing
 {{CavernsNote|Gambit|Queen's Gambit|description=Jewels everywhere...|challenge=Every card is jeweled}}
 {{CavernsNote|Gambit|Castle's Gambit|description=One lane, one outcome|challenge=Only one lane}}
 {{CavernsNote|Gambit|Noob's Gambit|description=I like the grey ones!!!|challenge=You only have the normal gray slimes}}
+|}
+
+== Table notes ==
+The Lamp's wishes, the monuments' rewards and the jar collectibles read
+<code>{{tl|TableNote}}</code> calls: the table, the row, and each column to show
+your own text in. See [[Template:TableNote]] for the parameters.
+* <code>lampWishes</code>: row = the wish's name as the game spells it; <code>buff=</code> replaces the Buff cell (the game's text), <code>notes=</code> fills Notes.
+* <code>braveryRewards</code>, <code>justiceRewards</code>, <code>wisdomRewards</code>: a monument's rewards; row = the reward's number from 1 in the game's order, or <code>Opal</code>; <code>type=</code> fills Buff Type.
+* <code>collectibles</code>: row = the collectible's name; a row <code>before &lt;Name&gt;</code> with <code>raw=</code> draws a row of your own before it.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|braveryRewards|Opal|type=Self-Explanatory}}
+{{TableNote|braveryRewards|1|type=Additive to star sign, [[Alchemy/Vials#Void_Vial|Void vial]], [[Mining]] [[Cards]]}}
+{{TableNote|braveryRewards|2|type=Multiplicative}}
+{{TableNote|braveryRewards|3|type=Multiplicative}}
+{{TableNote|braveryRewards|4|type=Additive}}
+{{TableNote|braveryRewards|5|type=Multiplicative}}
+{{TableNote|braveryRewards|6|type=Multiplicative}}
+{{TableNote|braveryRewards|7|type=Additive}}
+{{TableNote|braveryRewards|8|type=Multiplicative}}
+{{TableNote|braveryRewards|9|type=Additive}}
+{{TableNote|braveryRewards|10|type=Additive}}
+{{TableNote|justiceRewards|Opal|type=Self-Explanatory}}
+{{TableNote|justiceRewards|1|type=Additive to star sign, [[Alchemy/Vials#Ew_Gross_Gross|Mosquisnow vial]], [[Catching]] [[Cards]]}}
+{{TableNote|justiceRewards|2|type=Multiplicative}}
+{{TableNote|justiceRewards|3|type=Multiplicative}}
+{{TableNote|justiceRewards|4|type=Additive}}
+{{TableNote|justiceRewards|5|type=Multiplicative}}
+{{TableNote|justiceRewards|6|type=Multiplicative}}
+{{TableNote|justiceRewards|7|type=Additive}}
+{{TableNote|justiceRewards|8|type=Additive}}
+{{TableNote|justiceRewards|9|type=Additive}}
+{{TableNote|justiceRewards|10|type=Additive}}
+{{TableNote|wisdomRewards|Opal|type=Self-Explanatory}}
+{{TableNote|wisdomRewards|1|type=Additive to star sign, [[Alchemy/Vials#The_Spanish_Sahara|Tundra Logs vial]], [[Choppin]] [[Cards]]}}
+{{TableNote|wisdomRewards|2|type=Multiplicative}}
+{{TableNote|wisdomRewards|3|type=Multiplicative}}
+{{TableNote|wisdomRewards|4|type=Additive}}
+{{TableNote|wisdomRewards|5|type=Multiplicative}}
+{{TableNote|wisdomRewards|6|type=Multiplicative}}
+{{TableNote|wisdomRewards|7|type=Additive}}
+{{TableNote|wisdomRewards|8|type=Additive}}
+{{TableNote|wisdomRewards|9|type=Additive}}
+{{TableNote|wisdomRewards|10|type=Additive}}
+{{TableNote|lampWishes|More Wishes|buff=Unlocks New Wish Types|notes=First Wish counts as an Unlocked Wish for cost purposes}}
+{{TableNote|lampWishes|Another Try|buff=Reset All Invested Opals/Conjurer Points/Summoning doublers/Jar Collectibles Enchantment LVs}}
+{{TableNote|lampWishes|World 4 Stuff|notes=Cooking and Breeding - Multiplicative<br>Lab - Additive}}
+{{TableNote|lampWishes|A Moderate Discount|notes=Multiplicative, essentially x0.85 every purchase}}
+{{TableNote|lampWishes|World 5 Things|notes=All Multiplicative}}
+{{TableNote|lampWishes|World 6 Majigers|notes=All Multiplicative}}
+{{TableNote|collectibles|before Rosemerald|raw=!The second page is unlocked from [[The Caverns/Kaipu#Kaipu,_Engineer_of_Schematics|Kaipu]]}}
 |}
