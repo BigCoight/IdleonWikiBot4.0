@@ -1,0 +1,307 @@
+--- Armor Upgrade Stone G
++++ Armor Upgrade Stone G
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Armor Upgrade Stone G|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Armor Upgrade Stone G|Source=Alchemy: Weak UPG Stone|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Armor Upgrade Stone I
++++ Armor Upgrade Stone I
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Armor Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Armor Upgrade Stone I|Source=Alchemy: Weak UPG Stone|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze AGI Obol
++++ Bronze AGI Obol
+@@ -1,6 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze AGI Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze AGI Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Bronze AGI Obol|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Bronze AGI Obol|Source=Alchemy: Mediocre Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze LUK Obol
++++ Bronze LUK Obol
+@@ -1,5 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze LUK Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze LUK Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Bronze LUK Obol|Source=Alchemy: Mediocre Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Cards
++++ Bronze Obol of Cards
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Cards|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemSources}}
+--- Bronze Obol of Chippin Chops
++++ Bronze Obol of Chippin Chops
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Chippin Chops|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Chippin Chops|Source=Alchemy: Mediocre Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Construction
++++ Bronze Obol of Construction
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Construction|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Construction|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Defence
++++ Bronze Obol of Defence
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Defence|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Defence|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Few Flies
++++ Bronze Obol of Few Flies
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Few Flies|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Few Flies|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Finite Fish
++++ Bronze Obol of Finite Fish
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Finite Fish|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Finite Fish|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Multikill
++++ Bronze Obol of Multikill
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Multikill|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Multikill|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Puny Damage
++++ Bronze Obol of Puny Damage
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Puny Damage|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Puny Damage|Source=Alchemy: Mediocre Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Small Swings
++++ Bronze Obol of Small Swings
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Small Swings|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Small Swings|Source=Alchemy: Mediocre Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Trapping
++++ Bronze Obol of Trapping
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Trapping|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Trapping|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze Obol of Worship
++++ Bronze Obol of Worship
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Worship|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze Obol of Worship|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze STR Obol
++++ Bronze STR Obol
+@@ -1,6 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze STR Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze STR Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Bronze STR Obol|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Bronze STR Obol|Source=Alchemy: Mediocre Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Bronze WIS Obol
++++ Bronze WIS Obol
+@@ -1,6 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bronze WIS Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Bronze WIS Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Bronze WIS Obol|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Bronze WIS Obol|Source=Alchemy: Mediocre Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Dense Water
++++ Dense Water
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Dense Water|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Dense Water|Source=Alchemy: Liquid Shop|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Distilled Water
++++ Distilled Water
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Distilled Water|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemSources}}
+--- Gem
++++ Gem
+@@ -2,3 +2,2 @@
+ {{Otheruses|the gem shop currency}}
+-{{ItemWrittenSourceStore|Item=Gem|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Gem|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+--- Gold AGI Obol
++++ Gold AGI Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Gold AGI Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Gold AGI Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+--- Gold LUK Obol
++++ Gold LUK Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Gold LUK Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Gold LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Gold STR Obol
++++ Gold STR Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Gold STR Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Gold STR Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+--- Gold WIS Obol
++++ Gold WIS Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Gold WIS Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Gold WIS Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+--- Golden Obol of Cards
++++ Golden Obol of Cards
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Cards|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Golden Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Helmet Upgrade Stone I
++++ Helmet Upgrade Stone I
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Helmet Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Helmet Upgrade Stone I|Source=Alchemy: Weak UPG Stone|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Silver AGI Obol
++++ Silver AGI Obol
+@@ -1,5 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver AGI Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver AGI Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Silver AGI Obol|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver LUK Obol
++++ Silver LUK Obol
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver LUK Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver LUK Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Big Bark
++++ Silver Obol of Big Bark
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Big Bark|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Big Bark|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Big Bark|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Big Bugs
++++ Silver Obol of Big Bugs
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Big Bugs|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Big Bugs|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Big Bugs|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Cards
++++ Silver Obol of Cards
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Cards|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Cards|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+--- Silver Obol of Construction
++++ Silver Obol of Construction
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Construction|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Construction|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Little Damage
++++ Silver Obol of Little Damage
+@@ -1,5 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Little Damage|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Little Damage|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Little Damage|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Little Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Moderate Mining
++++ Silver Obol of Moderate Mining
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Moderate Mining|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Moderate Mining|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Moderate Mining|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Puny Pikes
++++ Silver Obol of Puny Pikes
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Puny Pikes|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Puny Pikes|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Puny Pikes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Trapping
++++ Silver Obol of Trapping
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Trapping|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Trapping|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver Obol of Worship
++++ Silver Obol of Worship
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Worship|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Worship|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver STR Obol
++++ Silver STR Obol
+@@ -1,5 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver STR Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver STR Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Silver STR Obol|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Silver WIS Obol
++++ Silver WIS Obol
+@@ -1,5 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver WIS Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Silver WIS Obol|Source=Alchemy: Decent Obols|Link=Alchemy#Liquid Shop}}
+-{{ItemWrittenSourceStore|Item=Silver WIS Obol|Source=Alchemy: Grand Obols|Link=Alchemy#Liquid Shop}}
+ {{ItemWrittenSourceStore|Item=Silver WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Small Experience Balloon
++++ Small Experience Balloon
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Small Experience Balloon|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Small Experience Balloon|Source=Giant Monsters|Link=Giant Monsters}}
+--- Talent Point Tab 2
++++ Talent Point Tab 2
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Talent Point Tab 2|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Talent Point Tab 2|Source=Killroy&#39;s Slaughterhouse|Link=Killroy&#39;s Slaughterhouse}}
+--- Talent Point Tab 3
++++ Talent Point Tab 3
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Talent Point Tab 3|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+ {{ItemWrittenSourceStore|Item=Talent Point Tab 3|Source=Killroy&#39;s Slaughterhouse|Link=Killroy&#39;s Slaughterhouse}}
+--- Tool Upgrade Stone I
++++ Tool Upgrade Stone I
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Tool Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Tool Upgrade Stone I|Source=Alchemy: Weak UPG Stone|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}
+--- Weapon Upgrade Stone I
++++ Weapon Upgrade Stone I
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Weapon Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+-{{ItemWrittenSourceStore|Item=Weapon Upgrade Stone I|Source=Alchemy: Weak UPG Stone|Link=Alchemy#Liquid Shop}}
+ {{ItemSources}}

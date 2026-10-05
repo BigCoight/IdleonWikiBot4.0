@@ -1,0 +1,66 @@
+--- Boring Brick
++++ Boring Brick
+@@ -3,3 +3,2 @@
+ |lvlreq=12|num=3|expcraft=16|time=350}}
+-{{ItemWrittenSourceStore|Item=Boring Brick|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 12+|Category=Smithing}}
+ {{ItemSources}}
+--- Chain Link
++++ Chain Link
+@@ -3,3 +3,2 @@
+ |lvlreq=17|num=4|expcraft=25|time=700}}
+-{{ItemWrittenSourceStore|Item=Chain Link|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 17+|Category=Smithing}}
+ {{ItemSources}}
+--- Leather Hide
++++ Leather Hide
+@@ -3,3 +3,2 @@
+ |lvlreq=25|num=5|expcraft=35|time=1200}}
+-{{ItemWrittenSourceStore|Item=Leather Hide|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 25+|Category=Smithing}}
+ {{ItemSources}}
+--- Lugi Bracket
++++ Lugi Bracket
+@@ -3,3 +3,2 @@
+ |lvlreq=35|num=7|expcraft=65|time=3000}}
+-{{ItemWrittenSourceStore|Item=Lugi Bracket|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 35+|Category=Smithing}}
+ {{ItemSources}}
+--- PVC Pipe
++++ PVC Pipe
+@@ -3,3 +3,2 @@
+ |lvlreq=70|num=11|expcraft=140|time=12000}}
+-{{ItemWrittenSourceStore|Item=PVC Pipe|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 70+|Category=Smithing}}
+ {{ItemSources}}
+--- Pinion Spur
++++ Pinion Spur
+@@ -3,3 +3,2 @@
+ |lvlreq=30|num=6|expcraft=50|time=2000}}
+-{{ItemWrittenSourceStore|Item=Pinion Spur|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 30+|Category=Smithing}}
+ {{ItemSources}}
+--- Purple Screw
++++ Purple Screw
+@@ -3,3 +3,2 @@
+ |lvlreq=43|num=8|expcraft=75|time=4000}}
+-{{ItemWrittenSourceStore|Item=Purple Screw|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 43+|Category=Smithing}}
+ {{ItemSources}}
+--- Tangled Cords
++++ Tangled Cords
+@@ -3,3 +3,2 @@
+ |lvlreq=60|num=10|expcraft=110|time=8500}}
+-{{ItemWrittenSourceStore|Item=Tangled Cords|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 60+|Category=Smithing}}
+ {{ItemSources}}
+--- Thingymabob
++++ Thingymabob
+@@ -3,3 +3,2 @@
+ |lvlreq=50|num=9|expcraft=90|time=6000}}
+-{{ItemWrittenSourceStore|Item=Thingymabob|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 50+|Category=Smithing}}
+ {{ItemSources}}
+--- Thread
++++ Thread
+@@ -3,3 +3,2 @@
+ |lvlreq=1|num=1|expcraft=6|time=100}}
+-{{ItemWrittenSourceStore|Item=Thread|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|Category=Smithing}}
+ {{ItemSources}}
+--- Trusty Nails
++++ Trusty Nails
+@@ -3,3 +3,2 @@
+ |lvlreq=5|num=2|expcraft=10|time=200}}
+-{{ItemWrittenSourceStore|Item=Trusty Nails|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText=[[File:Smithing Skill IconMini.png{{!}}link=Smithing]] 5+|Category=Smithing}}
+ {{ItemSources}}

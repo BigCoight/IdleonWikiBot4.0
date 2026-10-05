@@ -1,0 +1,36 @@
+--- 1 HR Time Candy
++++ 1 HR Time Candy
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Giftmas 2020|Link=Events/Giftmas{{!}}Giftmas Box|Category=Event}}
+-{{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+ {{ItemSources}}
+--- 2 HR Time Candy
++++ 2 HR Time Candy
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Giftmas 2021|Link=Events/Giftmas{{!}}2021 Giftmas Login Bonus|Category=Event}}
+-{{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+ {{ItemSources}}
+--- 4 HR Time Candy
++++ 4 HR Time Candy
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Giftmas 2021|Link=Events/Giftmas{{!}}2021 Giftmas Login Bonus|Category=Event}}
+-{{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+ {{ItemSources}}
+--- Black Pearl
++++ Black Pearl
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Black Pearl|Source=Killroy|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+ {{ItemWrittenSourceStore|Item=Black Pearl|Source=Killroy|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
+--- Cooking Ladle
++++ Cooking Ladle
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Cooking Ladle|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+ {{ItemSources}}
+--- Holy Pearl
++++ Holy Pearl
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Holy Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
+-{{ItemWrittenSourceStore|Item=Holy Pearl|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+ {{ItemWrittenSourceStore|Item=Holy Pearl|Source=Valentslimes Day 2025|Link=Events/Valentslimes Day{{!}}Choco Box|Category=Event}}

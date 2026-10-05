@@ -1,0 +1,5 @@
+Chizoar Bodyplate: ('Chizoar Bodyplate', 'Frostbite Tundra Merit Shop', 'Tasks/Frostbite_Tundra#Merit_Shop'): 0 calls for 1 rows
+Chizoar Helmet: ('Chizoar Helmet', 'Frostbite Tundra Merit Shop', 'Tasks/Frostbite_Tundra#Merit_Shop'): 0 calls for 1 rows
+Chizoar Scaled Leggings: ('Chizoar Scaled Leggings', 'Frostbite Tundra Merit Shop', 'Tasks/Frostbite_Tundra#Merit_Shop'): 0 calls for 1 rows
+Chizoar Walkers: ('Chizoar Walkers', 'Frostbite Tundra Merit Shop', 'Tasks/Frostbite_Tundra#Merit_Shop'): 0 calls for 1 rows
+Chizoars Caustic Scarf: ('Chizoars Caustic Scarf', 'Frostbite Tundra Merit Shop', 'Tasks/Frostbite_Tundra#Merit_Shop'): 0 calls for 1 rows

@@ -10,6 +10,7 @@ not named in --take-over, or when its revision moves before the save.
     python remove_written.py --set cardpack          dry run; diffs and a Changes page
     python remove_written.py --set cardpack --go     write that set
     python remove_written.py --sets                  the sets and their counts
+    python remove_written.py --audit rows.csv        only the rows that CSV holds
 
 A set is the audit's `route` column (cardpack, liquidshop, event, ...); a page
 holding rows of several sets is edited once per set.
@@ -32,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
-AUDIT = ROOT / ".claude/context/state/item_sources_audit.csv"
+AUDIT = ROOT / ".claude/context/state/item_sources_audit.csv"  # --audit names another
 OUT = HERE.parent / "removals"
 CALL = re.compile(r"\{\{\s*ItemWrittenSourceStore\s*\|", re.I)
 SUMMARY = "Item sources: notes the game's data now gives, or proves wrong, removed"
@@ -92,7 +93,7 @@ def params(call: str) -> dict[str, str]:
 def planned(which: str | None) -> dict[str, list[dict[str, str]]]:
     """The rows that go, by page, for one set or all."""
     by_page: dict[str, list[dict[str, str]]] = collections.defaultdict(list)
-    with AUDIT.open(encoding="utf-8") as handle:
+    with Path(AUDIT).open(encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
             if not row["group"].startswith(("A:", "A!")):
                 continue
@@ -144,7 +145,11 @@ def main() -> None:
     parser.add_argument("--sets", action="store_true")
     parser.add_argument("--go", action="store_true")
     parser.add_argument("--take-over", default="")
+    parser.add_argument("--audit", help="a CSV of the audit's shape holding only the rows to remove")
     args = parser.parse_args()
+    if args.audit:
+        global AUDIT
+        AUDIT = Path(args.audit)
     if args.sets:
         counts = collections.Counter()
         pages = collections.defaultdict(set)
@@ -188,7 +193,7 @@ def main() -> None:
                 continue
             w.edit(page, new, SUMMARY)
             done += 1
-    name = args.set or "all"
+    name = re.sub(r"[^A-Za-z0-9_-]+", "_", args.set or "all")
     (OUT / f"{name}.diff").write_text(
         "\n".join(line for _, _, d in changes for line in d), encoding="utf-8")
     (OUT / f"{name}.refused.txt").write_text("\n".join(refused), encoding="utf-8")

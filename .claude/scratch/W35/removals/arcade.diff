@@ -1,0 +1,146 @@
+--- 1 HR Time Candy
++++ 1 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Arcade|Link=Arcade#Copper-0{{!}}Arcade|SpecialText=Copper}}
+ {{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- 12 HR Time Candy
++++ 12 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- 2 HR Time Candy
++++ 2 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Arcade|Link=Arcade#Silver-0{{!}}Arcade|SpecialText=Silver}}
+ {{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- 4 HR Time Candy
++++ 4 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+ {{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- 72 HR Time Candy
++++ 72 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=72 HR Time Candy|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+ {{ItemWrittenSourceStore|Item=72 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- Ancient Card Pack
++++ Ancient Card Pack
+@@ -2,3 +2,2 @@
+ Contains 4 cards from these sets: Yum-Yum Desert, Medium Resources, Bosses n Nightmares (40% Chance).{{#invoke:CardPack|odds|pack=CardPack2|pass=0|notes=yes}}<noinclude>{{Sources/datarow|Item=Sandy Pot Card}}{{Sources/datarow|Item=Mimic Card}}{{Sources/datarow|Item=Crabcake Card}}{{Sources/datarow|Item=Mafioso Card}}{{Sources/datarow|Item=Sand Castle Card}}{{Sources/datarow|Item=Pincermin Card}}{{Sources/datarow|Item=Mashed Potato Card}}{{Sources/datarow|Item=Tyson Card}}{{Sources/datarow|Item=Moonmoon Card}}{{Sources/datarow|Item=Sand Giant Card}}{{Sources/datarow|Item=Snelbie Card}}{{Sources/datarow|Item=Dig Doug Card}}{{Sources/datarow|Item=Crystal Crabal Card}}{{Sources/datarow|Item=Dementia Ore Card}}{{Sources/datarow|Item=Platinum Ore Card}}{{Sources/datarow|Item=Void Ore Card}}{{Sources/datarow|Item=Potty Rolls Card}}{{Sources/datarow|Item=Veiny Logs Card}}{{Sources/datarow|Item=Tropilogs Card}}{{Sources/datarow|Item=Fruitfly Card}}{{Sources/datarow|Item=Sentient Cereal Card}}{{Sources/datarow|Item=Bloach Card}}{{Sources/datarow|Item=Cinder Forge Card}}{{Sources/datarow|Item=Forest Soul Card}}{{Sources/datarow|Item=Dune Soul Card}}{{Sources/datarow|Item=Froge Card}}{{Sources/datarow|Item=Crabbo Card}}{{Sources/datarow|Item=Scorpie Card}}{{Sources/datarow|Item=Gilded Efaunt Card}}{{Sources/datarow|Item=Boop Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}{{Sources/datarow|Item=Chaotic Amarok Card}}{{Sources/datarow|Item=Biggie Hours Card}}{{Sources/datarow|Item=King Doot Card}}{{Sources/datarow|Item=Efaunt Card}}{{Sources/datarow|Item=Chaotic Efaunt Card}}</noinclude>
+-{{ItemWrittenSourceStore|Item=Ancient Card Pack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+ {{ItemSources}}
+--- Arcade Ball Stamp
++++ Arcade Ball Stamp
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Arcade Ball Stamp|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=Arcade Ball Stamp|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+ {{ItemSources}}
+--- Ball Timer Stamp
++++ Ball Timer Stamp
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Ball Timer Stamp|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=Ball Timer Stamp|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+ {{ItemSources}}
+--- BallJoePickle
++++ BallJoePickle
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=BallJoePickle|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=BallJoePickle|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemSources}}
+--- Eternal Card Pack
++++ Eternal Card Pack
+@@ -2,3 +2,2 @@
+ Contains 4 cards from these sets: Frostbite Tundra, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack3|pass=0|caption=First 3 cards|notes=yes}}<noinclude>{{Sources/datarow|Item=Sheepie Card}}{{Sources/datarow|Item=Frost Flake Card}}{{Sources/datarow|Item=Sir Stache Card}}{{Sources/datarow|Item=Bloque Card}}{{Sources/datarow|Item=Mamooth Card}}{{Sources/datarow|Item=Snowman Card}}{{Sources/datarow|Item=Penguin Card}}{{Sources/datarow|Item=Thermister Card}}{{Sources/datarow|Item=Quenchie Card}}{{Sources/datarow|Item=Cryosnake Card}}{{Sources/datarow|Item=Bop Box Card}}{{Sources/datarow|Item=Neyeptune Card}}{{Sources/datarow|Item=Xylobone Card}}{{Sources/datarow|Item=Bloodbone Card}}{{Sources/datarow|Item=Dedotated Ram Card}}{{Sources/datarow|Item=Crystal Cattle Card}}{{Sources/datarow|Item=Lustre Ore Card}}{{Sources/datarow|Item=Tundra Logs Card}}{{Sources/datarow|Item=Wispy Lumber Card}}{{Sources/datarow|Item=Rooted Soul Card}}{{Sources/datarow|Item=Mousey Card}}{{Sources/datarow|Item=Owlio Card}}{{Sources/datarow|Item=Pingy Card}}{{Sources/datarow|Item=Bunny Card}}{{Sources/datarow|Item=Mosquisnow Card}}{{Sources/datarow|Item=Flycicle Card}}{{Sources/datarow|Item=Frigid Soul Card}}{{Sources/datarow|Item=Squishy Soul Card}}{{Sources/datarow|Item=Cubed Logs Card}}{{Sources/datarow|Item=Alien Hive Chunk Card}}{{Sources/datarow|Item=Worker Bee Card}}{{Sources/datarow|Item=Fairy Card}}{{Sources/datarow|Item=Starfire Ore Card}}{{Sources/datarow|Item=Dung Beat Card}}{{Sources/datarow|Item=Honker Card}}{{Sources/datarow|Item=Blobfish Card}}{{Sources/datarow|Item=Blighted Chizoar Card}}{{Sources/datarow|Item=Boop Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}{{Sources/datarow|Item=Efaunt Card}}{{Sources/datarow|Item=Chaotic Amarok Card}}{{Sources/datarow|Item=Biggie Hours Card}}{{Sources/datarow|Item=King Doot Card}}{{Sources/datarow|Item=Dilapidated Slush Card}}{{Sources/datarow|Item=Chaotic Efaunt Card}}{{Sources/datarow|Item=Chizoar Card}}{{Sources/datarow|Item=Chaotic Chizoar Card}}</noinclude>{{#invoke:CardPack|odds|pack=CardPack3|pass=3|caption=Last Card (Boss Roll)|notes=yes}}
+-{{ItemWrittenSourceStore|Item=Eternal Card Pack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+ {{ItemWrittenSourceStore|Item=Eternal Card Pack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+--- Gold Ball Stamp
++++ Gold Ball Stamp
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Gold Ball Stamp|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=Gold Ball Stamp|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+ {{ItemSources}}
+--- Gold Food Coupon
++++ Gold Food Coupon
+@@ -2,4 +2,2 @@
+ <table class='wikitable'><tr><th>Item</th><th>Chance</th></tr><tr><td>{{ItemDisplay|Golden Nomwich}}</td><td>40%</td></tr><tr><td>{{ItemDisplay|Golden Jam}}</td><td>25%</td></tr><tr><td>{{ItemDisplay|Golden Kebabs}}</td><td>15%</td></tr><tr><td>{{ItemDisplay|Golden Meat Pie}}</td><td>11%</td></tr><tr><td>{{ItemDisplay|Golden Bread}}</td><td>5%</td></tr><tr><td>{{ItemDisplay|Golden Ham}}</td><td>4%</td></tr></table>{{Sources/datarow|item=Golden Jam|SpecialText=25%}}{{Sources/datarow|item=Golden Kebabs|SpecialText=15%}}{{Sources/datarow|item=Golden Meat Pie|SpecialText=11%}}{{Sources/datarow|item=Golden Nomwhich|SpecialText=40%}}{{Sources/datarow|item=Golden Ham|SpecialText=4%}}{{Sources/datarow|item=Golden Bread|SpecialText=5%}}
+-{{ItemWrittenSourceStore|Item=Gold Food Coupon|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=Gold Food Coupon|Source=Arcade|Link=Arcade#Copper-0{{!}}Arcade|SpecialText=Copper}}
+ {{ItemSources}}
+--- Large Experience Balloon
++++ Large Experience Balloon
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Large Experience Balloon|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+ {{ItemWrittenSourceStore|Item=Large Experience Balloon|Source=Guild Giftbox|Link=Guild Giftbox}}
+--- Marvelous Obol Stack
++++ Marvelous Obol Stack
+@@ -49,3 +49,2 @@
+ {{DropTable|Dementia Obol of Pop Pop Pop Pop|0.002|1}}
+-{{ItemWrittenSourceStore|Item=Marvelous Obol Stack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+ {{ItemWrittenSourceStore|Item=Marvelous Obol Stack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+--- Medium Experience Balloon
++++ Medium Experience Balloon
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Medium Experience Balloon|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+ {{ItemWrittenSourceStore|Item=Medium Experience Balloon|Source=Guild Giftbox|Link=Guild Giftbox}}
+--- Premium AGI Stone
++++ Premium AGI Stone
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Premium AGI Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemSources}}
+--- Premium LUK Stone
++++ Premium LUK Stone
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Premium LUK Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemWrittenSourceStore|Item=Premium LUK Stone|Source=Guild Giftbox|Link=Guild Giftbox}}
+--- Premium STR Stone
++++ Premium STR Stone
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Premium STR Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemSources}}
+--- Premium WIS Stone
++++ Premium WIS Stone
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Premium WIS Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemSources}}
+--- Quality Obol Stack
++++ Quality Obol Stack
+@@ -36,3 +36,2 @@
+ -->
+-{{ItemWrittenSourceStore|Item=Quality Obol Stack|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemWrittenSourceStore|Item=Quality Obol Stack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+--- Really Really Resource Coupon
++++ Really Really Resource Coupon
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Really Really Resource Coupon|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=Really Really Resource Coupon|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+ {{ItemSources}}
+--- Resource Coupon
++++ Resource Coupon
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Resource Coupon|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=Resource Coupon|Source=Arcade|Link=Arcade#Silver-0{{!}}Arcade|SpecialText=Silver}}
+ {{ItemSources}}
+--- The Red Boaty
++++ The Red Boaty
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=The Red Boaty|Source=Arcade|Link=Arcade}}
+-{{ItemWrittenSourceStore|Item=The Red Boaty|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+ {{ItemSources}}

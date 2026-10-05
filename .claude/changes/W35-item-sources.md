@@ -1,0 +1,57 @@
+---
+task: W35
+bump: minor
+format: false
+renderer: false
+---
+- **Item sources read from more of the game.** `ItemSourceRepo`'s routes
+  move to `repos/item/sources/`, one module per family (`shops`, `drops`,
+  `opened`, `rewards`, `crafted`, `custom`), and gain: card packs (all seven,
+  a new account's odds of one pack giving a card, `CardPackCardRepo`), the
+  Liquid Shop, the Level Up Gift bubble, Arcade balls (odds per ball), the
+  Idle Skilling Crossover, Mining, Choppin and Catching nodes, traps (each
+  critter, its shiny and its card), the forge, obol combining, obol stacks
+  (exact odds including the raised third draw, `ObolStackRepo`), a random
+  event boss's loot, Worship totem battles (each Soul by its totem's map),
+  talents and star signs that roll items (It's Your Birthday!, Milkyway
+  Candies, Gum Drop, Gum Drop Major), the Flurbo Shop's keychain rows and a
+  dungeon's Loot Dice (keychains by tier), the Trash Island trades, the
+  running event's box drop, and each dungeon's kill drops and monster cards
+  by dungeon (`dungeon_kills` code fact, `DungeonKillRepo`).
+- **Corrections.** The Flurbo Shop's rows 0 to 3 are keychain draws, not the
+  dungeon keys their ids spell; a critter's and a Soul's own drop list is the
+  trap's or the battle's, not a second source; an item the Gem Shop always
+  sells is not a Limited Special; the Souls' code grant is Worship's and the
+  island trades' grant is Island Expeditions', not Trapping's or the weekly
+  shop's.
+- **Code grants that name a place publish as that place** (`publish_as` in
+  `overrides/names/code_grants.toml`): the Gem Shop's, the dungeons', the
+  islands'. `overrides/tables/custom_sources.toml` keeps only what no route
+  reads (27 entries), each under the kind it is, and is published in the
+  data page.
+- **Wiki naming** (`core/wiki/subjects/item_source.py`): a Gem Shop or
+  Limited Special offer keeps its title only where it says more than the
+  item's name, capitalised as a title; a bubble links its cauldron page at
+  its heading; a dungeon and the giant-monster table take the wiki's names
+  from `overrides/wiki/source_names.toml`.
+- **`Module:ItemSources`**: a Type for every kind, linked to the page about
+  it; `Remove=yes` on `Template:ItemWrittenSourceStore` takes a read source
+  off an item's page, its pages listed in a tracking category; an editor's
+  note matches a read source only when one label holds every word of the
+  other. `Module:ItemSources/sandbox` draws notes as rows of their own and
+  never merged.
+- **Measured.** Build 1.22's data page: 7,211 sources on 2,084 items, from
+  6,367 before. Of the 1,473 written sources on item pages, 1,306 are read
+  from the game and 12 contradicted by it, and are removed from the item
+  pages; 70 event rows and 84 others have no game source and stay. Hub pages:
+  873 of 1,107 `Sources/datarow` calls read from the game, 16 contradicted.
+
+`format: false`: `ItemSourceRepo`'s exported keys and its TypeScript model
+are identical between `main` and this branch (both exported from build 1.22);
+the `SourceKind` enum gains 17 values, and `CardPackCardRepo`,
+`ObolStackRepo` and `DungeonKillRepo` add exports of their own.
+`renderer: false`: no rendered logic text moved. Tests: the 56 test files
+that import the changed modules, 1,447 passed and 130 skipped for the
+extracted builds a worktree does not hold; ruff and mypy clean on the 25
+changed modules. `dungeon_kills` is a new code fact: `extract --facts-only`
+on 1.22 adds it to `main`'s sections.
