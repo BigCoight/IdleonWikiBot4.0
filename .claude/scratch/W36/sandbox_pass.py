@@ -17,7 +17,9 @@ just before. Without --write it prints the plan and writes nothing.
     python .claude/scratch/W36/sandbox_pass.py [--write] [--no-gadget]
 
 ``--no-gadget`` leaves `Calculator.js` as it is; the change list then says the
-build is handed over without a test copy.
+build is handed over without a test copy. ``--draft-only`` writes the draft
+alone, and ``--gadget-category`` keeps the gadget's category on it, so the
+installed GameCalculator loads there.
 """
 
 from __future__ import annotations
@@ -42,6 +44,7 @@ GADGET_PAGE = "User:BigCoight/Calculator.js"
 GADGET = ROOT / ".claude" / "context" / "state" / "mediawiki" / "Gadget-GameCalculator.js"
 SECTIONS = ROOT / "generated" / "sections"
 SUMMARY = "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)"
+SUMMARY_GADGET = "Sandbox: the calculator gadget loads on the draft (nothing live changes)"
 ROW = {
     "-": 'style="background-color:rgba(220,40,40,0.22)"',
     "+": 'style="background-color:rgba(40,170,60,0.22)"',
@@ -118,6 +121,16 @@ def without_categories(text: str) -> str:
     return re.sub(r"\[\[\s*Category\s*:[^\]]*\]\]", "", text, flags=re.I)
 
 
+#: Holds the gadget's category while every other category is dropped.
+MARK = "<<gadget category>>"
+
+
+def without_categories_but_the_gadgets(text: str) -> str:
+    """Every category dropped but the one that loads the GameCalculator gadget."""
+    kept = "[[Category:Pages using gadget GameCalculator]]"
+    return without_categories(text.replace(kept, MARK)).replace(MARK, kept)
+
+
 def revision(w: Wiki, title: str) -> dict[str, object] | None:
     got = w._call({"action": "query", "format": "json", "prop": "revisions", "titles": title,
                    "rvprop": "ids|user", "rvlimit": "1"})
@@ -127,23 +140,28 @@ def revision(w: Wiki, title: str) -> dict[str, object] | None:
 
 def main() -> int:
     w = Wiki(DEFAULT_API)
-    draft = without_categories((HERE / "sandbox" / "Gaming.wiki").read_text(encoding="utf-8"))
+    expanded = (HERE / "sandbox" / "Gaming.wiki").read_text(encoding="utf-8")
+    keep = "--gadget-category" in sys.argv
+    draft = without_categories_but_the_gadgets(expanded) if keep else without_categories(expanded)
     gadget = "--no-gadget" not in sys.argv
-    pages = [(DRAFT, draft), (CHANGES, changes(w, gadget))]
-    if gadget:
-        pages.append((GADGET_PAGE, GADGET.read_text(encoding="utf-8")))
+    pages = [(DRAFT, draft)]
+    if "--draft-only" not in sys.argv:
+        pages.append((CHANGES, changes(w, gadget)))
+        if gadget:
+            pages.append((GADGET_PAGE, GADGET.read_text(encoding="utf-8")))
     before = {title: revision(w, title) for title, _ in pages}
     for title, text in pages:
         print(f"{title}: {len(text):,} characters, now {before[title] or 'missing'}")
     if "--write" not in sys.argv:
-        (HERE / "sandbox" / "Changes.txt").write_text(pages[1][1], encoding="utf-8")
-        print("plan only; the change list is in sandbox/Changes.txt")
+        if len(pages) > 1:
+            (HERE / "sandbox" / "Changes.txt").write_text(pages[1][1], encoding="utf-8")
+        print(f"plan only; gadget categories on the draft: {draft.count('Pages using gadget GameCalculator')}")
         return 0
     w.log_in(*upload.credentials(None, None))
     for title, text in pages:
         if revision(w, title) != before[title]:
             raise SystemExit(f"{title} moved since it was read")
-        w.edit(title, text, SUMMARY)
+        w.edit(title, text, SUMMARY_GADGET if keep and title == DRAFT else SUMMARY)
         print(f"wrote {title}: {revision(w, title)}")
     return 0
 
