@@ -116,6 +116,12 @@ local function added(page, title, seen)
     return out
 end
 
+--- Names joined as a sentence says them: "a", "a and b", "a, b and c".
+local function spoken(list)
+    if #list <= 1 then return list[1] or '' end
+    return table.concat(list, ', ', 1, #list - 1) .. ' and ' .. list[#list]
+end
+
 -- The families a list is grouped in, in this order, with the picture on each
 -- family's heading row.
 local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World 3', 'World 4', 'World 5',
@@ -186,7 +192,8 @@ end
 --- The list. Arguments: `bonuses` (names, comma-separated), `stat` (stat names,
 --- comma-separated), `part` (`flat` or `percent`), `system` and `except` (systems
 --- to keep, or to leave out; comma-separated), `title`, `style` (`cards` draws cards; a table in closed
---- families otherwise), `notes` (a notes page other than the article's own).
+--- families otherwise), `notes` (a notes page other than the article's own). A place where the
+--- formula counts other bonuses (a dungeon, a cavern, a world) is a list of its own below.
 function p.list(frame)
     local args = frame:getParent().args
     if not args.bonuses and not args.stat then args = frame.args end
@@ -244,30 +251,87 @@ function p.list(frame)
         page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
     end
     local reader = T.notes(page)
-    -- A Notes column only where a note on this list says something there.
-    local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
-        { id = 'text', head = 'Description' } }
-    for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
-        if mw.text.trim(one.args[1] or '') == title and (one.args.note or '') ~= '' then
-            columns[#columns + 1] = { id = 'note', head = 'Notes' }
-            break
+    -- One list: cards where `style=cards`, otherwise a table in families. A
+    -- Notes column only where a note on that list says something there.
+    local function draw(name, listed, shown)
+        local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
+            { id = 'text', head = 'Description' } }
+        for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+            if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then
+                columns[#columns + 1] = { id = 'note', head = 'Notes' }
+                break
+            end
+        end
+        if args.style == 'cards' then
+            local rows = {}
+            for _, one in ipairs(listed) do rows[#rows + 1] = row(one, data) end
+            for _, one in ipairs(added(page, name, shown)) do rows[#rows + 1] = one end
+            return T.draw(frame, { name = name, caption = name, form = 'upgrade', notes = reader,
+                class = 'wikitable mw-collapsible', columns = columns, rows = rows })
+        end
+        return T.draw(frame, { name = name, caption = name, form = 'table', class = 'wikitable mw-collapsible',
+            style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns),
+            rows = familyRows(listed, data, added(page, name, shown), reader, name, columns) })
+    end
+    -- The places the formula counts other bonuses in (a dungeon, a cavern, a
+    -- world), each drawn as its own list below the main one.
+    local places, placeOrder = {}, {}
+    for _, stat in ipairs(split(args.stat)) do
+        for _, place in ipairs((data.stats[stat] or {}).places or {}) do
+            local held = places[place.id]
+            if not held then
+                held = { label = place.label, stat = stat, replaces = place.replaces, fixed = place.fixed,
+                    names = {}, seen = {}, includes = {} }
+                places[place.id] = held
+                placeOrder[#placeOrder + 1] = place.id
+            end
+            for _, name in ipairs(place.bonuses) do
+                if wanted(name, place) and not held.seen[name] then
+                    held.seen[name] = true
+                    held.names[#held.names + 1] = name
+                end
+            end
+            for _, other in ipairs(place.includes or {}) do held.includes[#held.includes + 1] = other end
         end
     end
-    local out
-    if args.style == 'cards' then
-        local rows = {}
-        for _, name in ipairs(names) do rows[#rows + 1] = row(name, data) end
-        for _, one in ipairs(added(page, title, seen)) do rows[#rows + 1] = one end
-        out = { T.draw(frame, { name = title, caption = title, form = 'upgrade', notes = reader,
-            class = 'wikitable mw-collapsible', columns = columns, rows = rows }) }
-    else
-        out = { T.draw(frame, { name = title, caption = title, form = 'table', class = 'wikitable mw-collapsible',
-            style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns),
-            rows = familyRows(names, data, added(page, title, seen), reader, title, columns) }) }
+    local outside = {}
+    for _, id in ipairs(placeOrder) do
+        if places[id].replaces then outside[#outside + 1] = places[id].label end
     end
+    local out = {}
+    if #outside > 0 then
+        out[#out + 1] = "<small>''These count everywhere except " .. spoken(outside) ..
+            "; what counts there is below.''</small>"
+    end
+    out[#out + 1] = draw(title, names, seen)
     if #also > 0 then
         out[#out + 1] = '<small>Also raised by everything that raises: ' ..
             table.concat(also, ', ') .. '.</small>'
+    end
+    for _, id in ipairs(placeOrder) do
+        local place = places[id]
+        local name = title .. ' in ' .. place.label
+        local said
+        if not place.replaces then
+            said = 'Only in ' .. place.label .. ', on top of the bonuses above.'
+        elseif place.fixed then
+            said = 'In ' .. place.label .. ', ' .. place.stat .. ' is ' .. T.amount(place.fixed) ..
+                '; the bonuses above do not apply there.'
+        elseif #place.names > 0 or #place.includes > 0 then
+            said = 'In ' .. place.label .. ', ' .. place.stat ..
+                ' comes only from these; the bonuses above do not apply there.'
+        else
+            said = 'In ' .. place.label .. ', ' .. place.stat ..
+                ' is set by the game alone; the bonuses above do not apply there.'
+        end
+        out[#out + 1] = "\n<p>''" .. said .. "''</p>"
+        if #place.names > 0 or #added(page, name, place.seen) > 0 then
+            out[#out + 1] = draw(name, place.names, place.seen)
+        end
+        if #place.includes > 0 then
+            out[#out + 1] = '<small>Also raised by everything that raises: ' ..
+                table.concat(place.includes, ', ') .. '.</small>'
+        end
     end
     for _, line in ipairs(errors) do out[#out + 1] = line end
     return table.concat(out, '\n')

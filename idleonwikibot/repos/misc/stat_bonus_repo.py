@@ -6,11 +6,23 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from idleonwikibot.core.bonuses.places import (
+    GUARD_CALLS,
+    RulePlaces,
+    cavern_names,
+    rule_places,
+)
 from idleonwikibot.core.bonuses.resolve import Resolver, Row, Rows, bonus_terms
-from idleonwikibot.core.bonuses.terms import Formulas, Term
-from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusTerm
+from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
+from idleonwikibot.models.misc.stat_bonus import (
+    StatBonus,
+    StatBonusGrant,
+    StatBonusPlace,
+    StatBonusTerm,
+)
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
 
@@ -42,9 +54,11 @@ class _Direct:
     """What one rule's own formula reads, before other rules are followed."""
 
     grants: list[StatBonusGrant]
-    #: The rules it reads, each with whether it reads it inside a percentage.
-    includes: list[tuple[str, bool]]
+    #: The rules it reads, each with whether it reads it inside a percentage
+    #: and the place it reads it in ("" wherever the stat counts).
+    includes: list[tuple[str, bool, str]]
     unresolved: list[StatBonusTerm]
+    places: RulePlaces
 
 
 class StatBonusRepo(Repository[StatBonus]):
@@ -86,13 +100,15 @@ class StatBonusRepo(Repository[StatBonus]):
                 direct[rule] = self._direct(rule, formulas, resolver)
             return direct[rule]
 
+        place_names = self._place_names()
         for rule in formulas.rules:
             mine = own(rule)
             if len({one.term for one in mine.grants}) < LEAST_SOURCES:
                 continue
-            grants, includes, unresolved = self._expanded(rule, own, names)
+            grants, includes, unresolved, held = self._expanded(rule, own, names)
             self.add(rule, StatBonus(id=rule, name=names.get(rule), grants=grants,
-                                     includes=includes, unresolved=unresolved))
+                                     includes=includes, unresolved=unresolved,
+                                     places=self._places(mine.places, grants, held, place_names)))
         unnamed = sorted(set(names) - set(self.by_key))
         if unnamed:
             self.version.problem(
@@ -103,61 +119,116 @@ class StatBonusRepo(Repository[StatBonus]):
     @staticmethod
     def _expanded(
         rule: str, own: Callable[[str], _Direct], names: Mapping[str, str]
-    ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm]]:
+    ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm], dict[str, list[str]]]:
         """The stat's grants with those of every unnamed rule it reads.
 
         A rule with a name is a stat of its own (LUK in Drop Rate) and stays an
         include. A rule without one is a piece of this stat's formula (Drop
         Rate's Glunko multiplier) and its rows are this stat's, each saying the
         rule it came through. A row read inside a percentage factor of this
-        formula is a percentage here, whatever it is inside its own rule.
+        formula is a percentage here, whatever it is inside its own rule; a row
+        of a piece read in a place counts in that place.
+
+        Returns:
+            The grants, the named stats read wherever the stat counts, the
+            unresolved terms, and the named stats read in each place.
         """
         mine = own(rule)
         grants = list(mine.grants)
         unresolved = list(mine.unresolved)
         includes: list[str] = []
-        seen = {rule}
-        queue = [(target, inside) for target, inside in mine.includes]
+        held: dict[str, list[str]] = {}
+        seen = {(rule, "")}
+        queue = list(mine.includes)
         while queue:
-            target, inside = queue.pop(0)
-            if target in seen:
+            target, inside, where = queue.pop(0)
+            if (target, where) in seen:
                 continue
-            seen.add(target)
+            seen.add((target, where))
             if target in names:
-                if target not in includes:
-                    includes.append(target)
+                kept = held.setdefault(where, []) if where else includes
+                if target not in kept:
+                    kept.append(target)
                 continue
             theirs = own(target)
-            grants.extend(one.model_copy(update={"via": target, "percent": one.percent or inside})
+            grants.extend(one.model_copy(update={"via": target, "percent": one.percent or inside,
+                                                 "where": where or one.where})
                           for one in theirs.grants)
             unresolved.extend(theirs.unresolved)
-            queue.extend((deeper, inside or deeper_inside) for deeper, deeper_inside in theirs.includes)
-        return grants, includes, unresolved
+            queue.extend((deeper, inside or deeper_inside, where or deeper_where)
+                         for deeper, deeper_inside, deeper_where in theirs.includes)
+        return grants, includes, unresolved, held
+
+    @staticmethod
+    def _places(
+        found: RulePlaces,
+        grants: list[StatBonusGrant],
+        held: Mapping[str, list[str]],
+        place_names: Mapping[tuple[str, int], str],
+    ) -> list[StatBonusPlace]:
+        """The places the stat's own formula names where something is said
+        there: a grant or a named stat counts there, or the place replaces the
+        stat."""
+        used = {one.where for one in grants} | set(held)
+        out: list[StatBonusPlace] = []
+        for place in sorted(found.replaces, key=lambda one: (one.kind, one.start or 0, one.end or 0)):
+            replaces = found.replaces[place]
+            if str(place) not in used and not replaces:
+                continue
+            name = place_names.get((place.kind, place.start), "") if place.start is not None else ""
+            out.append(StatBonusPlace(
+                id=str(place), kind=place.kind, start=place.start, end=place.end, name=name,
+                replaces=replaces, fixed=found.fixed.get(place),
+                includes=list(held.get(str(place), []))))
+        return out
+
+    def _place_names(self) -> dict[tuple[str, int], str]:
+        """The game's names for maps by number, and for caverns by index."""
+        names: dict[tuple[str, int], str] = {
+            ("cavern", index): name for index, name in cavern_names().items()}
+        if MapNameRepo(self.version).sections_present():
+            for one in Loader.for_version(self.version).get(MapNameRepo).as_list:
+                names[("map", one.id)] = one.name
+        return names
 
     def _direct(self, rule: str, formulas: Formulas, resolver: Resolver) -> _Direct:
-        """The rule's own grants, the rules it reads, and its unresolved terms."""
+        """The rule's own grants, the rules it reads, and its unresolved terms.
+
+        A term read in two places is a grant in each (:mod:`core.bonuses.places`).
+        """
         grants: list[StatBonusGrant] = []
-        includes: list[tuple[str, bool]] = []
+        includes: list[tuple[str, bool, str]] = []
         unresolved: list[StatBonusTerm] = []
         percent = formulas.percent(rule)
+        found = rule_places(rule_code(formulas.rules[rule]))
+
+        def wheres(term: Term) -> list[str]:
+            return [str(one) if one is not None else "" for one in found.terms.get(term) or [None]]
+
         for term in formulas.terms(rule):
             source = resolver.source_of(term)
             target = formulas.reference(term)
             if source is None and target is not None:
-                if target != rule and target not in {one for one, _ in includes}:
-                    includes.append((target, term in percent))
+                if target != rule:
+                    for where in wheres(term):
+                        if (target, where) not in {(one, at) for one, _, at in includes}:
+                            includes.append((target, term in percent, where))
                 continue
-            if term.kind == "save" or resolver.is_working(term):
+            if term.kind == "save" or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
-            found, rows = resolver.rows(term)
-            if found is None:
+            found_source, rows = resolver.rows(term)
+            if found_source is None:
                 unresolved.append(StatBonusTerm(term=str(term), reason="no source"))
             elif not rows:
-                reason = "computed key" if found.key_of(term) is None else "no row"
+                reason = "computed key" if found_source.key_of(term) is None else "no row"
                 unresolved.append(StatBonusTerm(term=str(term), reason=reason))
             else:
-                grants.extend(self._grant(term, row, resolver, term in percent) for row in rows)
-        return _Direct(grants, includes, unresolved)
+                aimed = found.targets.get(term, "")
+                for where in wheres(term):
+                    grants.extend(self._grant(term, row, resolver, term in percent)
+                                  .model_copy(update={"where": where, "target": aimed})
+                                  for row in rows)
+        return _Direct(grants, includes, unresolved, found)
 
     @staticmethod
     def _grant(term: Term, row: Row, resolver: Resolver, percent: bool) -> StatBonusGrant:

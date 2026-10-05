@@ -48,6 +48,17 @@
 # dropped.** Every repository named with it here is built one row per section
 # row; a repository that filters rows is matched by a field instead.
 #
+# ## A cavern's name
+#
+#   [[cavern]]
+#   index    = 17                      # the cavern, as `Holes[0][player]` holds it
+#   name     = "The Cove"
+#   evidence = "..."                   # the game's own text that names it
+#
+# A formula can count other terms inside one cavern
+# (`core/bonuses/places.py`). The game holds no list of cavern names, so each
+# name rests on the text that shows it.
+#
 # ## Working terms
 #
 #   [[working]]
@@ -1125,3 +1136,11 @@ reason = "the gods' minor-bonus kinds, a lookup list"
 [[working]]
 table = "blokcritretDUNG"
 reason = "a dungeon combat roll"
+
+
+# --- Caverns -------------------------------------------------------------------
+
+[[cavern]]
+index = 17
+name = "The Cove"
+evidence = "HolesInfo[69] holds one villager line per cavern; entry 17 reads \"The first {} upgrades each day in The Cove are 15% cheaper\". The upgrades Holes2(\"Cglunko_upgBon\") reads (RandoListo2[12]) say \"Boost Drop Rate here in The Cove\", and Drop Rate reads them only where Holes[0][player] is 17 on map 216."

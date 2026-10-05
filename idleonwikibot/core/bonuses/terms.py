@@ -238,21 +238,23 @@ def code_terms(code: str) -> list[Term]:
     terms.
     """
     source = code.encode()
-    root = parse(source).root_node
+    terms: list[Term] = []
+    seen: set[Term] = set()
+    for term, _ in term_nodes(parse(source).root_node, source):
+        if term not in seen:
+            seen.add(term)
+            terms.append(term)
+    return terms
+
+
+def term_nodes(root: Node, source: bytes) -> Iterator[tuple[Term, Node]]:
+    """Every place a term is read in the parsed rule, in source order."""
     aliases = _aliases(root, source)
     written: set[str] = set()
     for node in _walk(root):
         found = _table_field(node, source, aliases)
         if found is not None and _is_written(node):
             written.add(found[0])
-    terms: list[Term] = []
-    seen: set[Term] = set()
-
-    def add(term: Term) -> None:
-        if term not in seen:
-            seen.add(term)
-            terms.append(term)
-
     for node in _walk(root):
         if node.type == "call_expression":
             function = node.child_by_field_name("function")
@@ -261,18 +263,17 @@ def code_terms(code: str) -> list[Term]:
             if name is not None and arguments is not None:
                 called = text_of(name, source)
                 if called.startswith("_customBlock_"):
-                    add(Term("call", called.removeprefix("_customBlock_"),
-                             tuple(_literal(one, source) for one in arguments.named_children)))
+                    yield (Term("call", called.removeprefix("_customBlock_"),
+                                tuple(_literal(one, source) for one in arguments.named_children)), node)
                     continue
             attribute = _attribute(node, source)
             if attribute is not None and attribute not in DNSM_NAMES and not _is_written(node):
-                add(Term("save", attribute, _save_indexes(node, source)))
+                yield Term("save", attribute, _save_indexes(node, source)), node
             continue
         found = _table_field(node, source, aliases)
         if found is None or found[0] in written or _is_written(node):
             continue
-        add(Term("table", found[0], _key_after(found[1], source)))
-    return terms
+        yield Term("table", found[0], _key_after(found[1], source)), node
 
 
 def code_percent(code: str) -> frozenset[Term]:

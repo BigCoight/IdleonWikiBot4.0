@@ -20,7 +20,9 @@ from idleonwikibot.core.wiki.subjects.bonuses import (
     _named,
     bonus_systems,
     bonuses_data,
+    place_label,
 )
+from idleonwikibot.models.misc.stat_bonus import StatBonusPlace
 from idleonwikibot.repos.version import Version
 
 MODULE = Path(__file__).parents[1] / "wiki" / "Module_Bonuses.lua"
@@ -117,3 +119,20 @@ def test_a_picture_the_wiki_does_not_hold_is_not_named(page: dict[str, Any]) -> 
 
     held = wiki_pictures()
     assert all(one["picture"] in held for one in page["bonuses"].values() if "picture" in one)
+
+
+def test_a_place_is_called_what_a_player_calls_it() -> None:
+    assert place_label(StatBonusPlace(id="dungeon", kind="dungeon")) == "dungeons"
+    assert place_label(StatBonusPlace(id="cavern 17", kind="cavern", start=17, name="The Cove")) == (
+        "The Cove (Cavern 18)")
+    assert place_label(StatBonusPlace(id="map 43", kind="map", start=43, name="The_Royal_Castle")) == (
+        "The Royal Castle")
+    assert place_label(StatBonusPlace(id="maps 100-150", kind="maps", start=100, end=150)) == "World 3"
+    assert place_label(StatBonusPlace(id="maps 0-300", kind="maps", start=0, end=300)) == "Worlds 1\u20136"
+
+
+def test_a_place_only_bonus_is_not_on_the_main_list(page: dict[str, Any]) -> None:
+    drop = page["stats"]["Drop Rate"]
+    cove = next(one for one in drop["places"] if one["id"] == "cavern 17")
+    assert cove["replaces"] and cove["label"] == "The Cove (Cavern 18)"
+    assert cove["bonuses"] and not set(cove["bonuses"]) & set(drop["bonuses"])

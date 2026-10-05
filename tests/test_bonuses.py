@@ -12,6 +12,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.bonuses.places import Place, rule_places
 from idleonwikibot.core.bonuses.resolve import Resolver, Source, Working, bonus_terms
 from idleonwikibot.core.bonuses.terms import Formulas, Term, code_terms, rule_code
 from idleonwikibot.core.extract.facts import FactNotFound
@@ -366,5 +367,94 @@ def test_an_unnamed_rule_a_stat_reads_gives_its_rows_to_the_stat(
 
     drop = StatBonusRepo.load(extracted("1.22")).require("TotalStats.Drop_Rarity")
     assert any(one.via == "Holes2.Cglunko_DR" for one in drop.grants)
+    assert all(one.where == "cavern 17" for one in drop.grants if one.via == "Holes2.Cglunko_DR")
     assert "TotalStats.LUK" in drop.includes
     assert not any(one.startswith(("Holes2.", "Breeding.")) for one in drop.includes)
+
+
+MAP = 'a.engine.getGameAttribute("CurrentMap")'
+CAVERN = 'a.engine.getGameAttribute("Holes")[0][a.engine.getGameAttribute("GetPlayersUsernames").indexOf(a.engine.getGameAttribute("UserInfo")[0])]'
+
+
+def _places(body: str) -> dict[str, list[str]]:
+    found = rule_places("function _(){" + body + "}")
+    out: dict[str, list[str]] = {}
+    for term, places in found.terms.items():
+        for place in places:
+            out.setdefault(str(place) if place else "", []).append(str(term))
+    return out
+
+
+def test_a_dungeon_branch_replaces_the_stat_and_the_other_side_counts_everywhere_else() -> None:
+    found = rule_places(
+        "function _(){return -1!=p._customBlock_Dungon()?p._customBlock_DungeonStat(\"FOODHP\")"
+        ":q._customBlock_GoldFoodBonuses(\"HealthFoods\")+w._customBlock_EtcBonuses(\"9\")}")
+    assert {str(term): [str(one) for one in places] for term, places in found.terms.items()} == {
+        "DungeonStat('FOODHP')": ["dungeon"],
+        "GoldFoodBonuses('HealthFoods')": ["None"],
+        "EtcBonuses('9')": ["None"],
+    }
+    assert found.replaces == {Place("dungeon"): True}
+
+
+def test_a_cavern_overwriting_the_total_replaces_it() -> None:
+    # Drop Rate's shape: the total is written, then overwritten in The Cove by
+    # a value that does not read it.
+    t = f"{DNSM}.h.TotStatMAP"
+    found = rule_places(
+        f"function _(){{return t={t},i=w._customBlock_EtcBonuses(\"2\")+w._customBlock_CardBonusREAL(10),t.h[e]=i,"
+        f"216=={MAP}&&17=={CAVERN}&&(t={t},i=m._customBlock_Holes2(\"Cglunko_DR\",0,0),t.h[e]=i),{t}.h[e]}}")
+    assert found.replaces == {Place("cavern", 17): True}
+    assert [str(one) for one in found.terms[Term("call", "Holes2", ("Cglunko_DR", 0, 0))]] == ["cavern 17"]
+
+
+def test_a_branch_per_world_adds_and_says_its_maps() -> None:
+    found = rule_places(
+        f"function _(){{return {DNSM}.h.KpKDumm=0,100<={MAP}&&150>{MAP}?(s={DNSM},r=w._customBlock_EtcBonuses(\"68\"),"
+        f"s.h.KpKDumm=r):50<={MAP}&&100>{MAP}&&(s={DNSM},r=w._customBlock_EtcBonuses(\"70\"),s.h.KpKDumm=r),"
+        f"300<={MAP}?{DNSM}.h.KpKDumm2=0:(s={DNSM},r=k._customBlock_GetTalentNumber(1,141),s.h.KpKDumm2=r),"
+        f"1+(c.asNumber({DNSM}.h.KpKDumm)+c.asNumber({DNSM}.h.KpKDumm2)+w._customBlock_EtcBonuses(\"96\"))/100}}")
+    terms = {str(term): [str(one) for one in places] for term, places in found.terms.items()}
+    assert terms["EtcBonuses('68')"] == ["maps 100-150"]
+    assert terms["EtcBonuses('70')"] == ["maps 50-100"]
+    assert terms["GetTalentNumber(1, 141)"] == ["maps 0-300"]
+    assert terms["EtcBonuses('96')"] == ["None"]
+    assert not any(found.replaces.values())
+
+
+def test_a_return_under_a_map_fixes_the_stat_there() -> None:
+    found = rule_places(
+        f"function _(){{if(43=={MAP})return 10;;return w._customBlock_EtcBonuses(\"31\")+w._customBlock_CardBonusREAL(5)}}")
+    assert found.replaces == {Place("map", 43): True}
+    assert found.fixed == {Place("map", 43): 10.0}
+
+
+def test_a_hit_on_a_boss_is_a_target_not_a_place() -> None:
+    found = rule_places(
+        "function _(){return r=a.engine.getGameAttribute(\"MonsterDefinitionsGET\"),"
+        "-1!=(\"\"+h.string(r.h[_].h.SpecialType)).indexOf(\"a\")&&(i=k._customBlock_StampBonusOfTypeX(\"BossDmg\")),i}")
+    assert found.targets == {Term("call", "StampBonusOfTypeX", ("BossDmg",)): "boss"}
+    assert found.replaces == {}
+
+
+def test_a_guard_the_code_cannot_split_says_nothing_about_a_place() -> None:
+    # A negated `&&` is an `||`: neither part holds on its own.
+    found = rule_places(
+        f"function _(){{return 100<={MAP}&&150>{MAP}?0:w._customBlock_EtcBonuses(\"2\")}}")
+    assert [str(one) for one in found.terms[Term("call", "EtcBonuses", ("2",))]] == ["None"]
+
+
+def test_places_on_1_22(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    drop = repo.require("TotalStats.Drop_Rarity")
+    places = {one.id: one for one in drop.places}
+    assert places["cavern 17"].name == "The Cove" and places["cavern 17"].replaces
+    assert {one.repository for one in drop.grants if one.where == "cavern 17"} == {"CoveUpgradeRepo"}
+    assert places["dungeon"].replaces and places["dungeon"].includes == ["TotalStats.LUK"]
+    crit = {one.id: one for one in repo.require("CritChance.CritChance").places}
+    assert crit["map 43"].name == "The Royal Castle" and crit["map 43"].fixed == 10
+    kills = {one.id: one for one in repo.require("ArbitraryCode.KillPerKill").places}
+    assert {"maps 50-100", "maps 300-350", "maps 0-300"} <= set(kills)
+    assert not any(one.replaces for one in kills.values())

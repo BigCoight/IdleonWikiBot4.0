@@ -37,6 +37,13 @@ class StatBonusGrant(Model):
     #: The unnamed rule of the stat's formula the row was read in
     #: (``Holes2.Cglunko_DR`` inside Drop Rate); "" where the stat reads it itself.
     via: str = ""
+    #: Where the term counts, a :class:`StatBonusPlace` id of its stat; ""
+    #: wherever the stat does. A term the formula reads in two places is two
+    #: grants.
+    where: str = ""
+    #: The monsters it counts against, where the formula says: ``boss``,
+    #: ``worship``, ``bug nest``; "" for any.
+    target: str = ""
 
     class Meta:
         match_on = "term"
@@ -64,6 +71,40 @@ class StatBonusTerm(Model):
         return f"{self.term}: {self.reason}"
 
 
+class StatBonusPlace(Model):
+    """A place where the stat's formula counts other terms, or none.
+
+    Read from the guards of the formula's code (:mod:`core.bonuses.places`).
+    """
+
+    #: ``dungeon``, ``dungeon 2``, ``cavern 17``, ``map 306``, ``maps 100-150``.
+    id: str
+    #: ``dungeon``, ``cavern``, ``map`` or ``maps``.
+    kind: str
+    #: The dungeon's number, the cavern's index, the map's number, or the first
+    #: map of a range.
+    start: int | None = None
+    #: One past the last map of a range.
+    end: int | None = None
+    #: The game's name for it: a map's display name, a cavern's; "" for a
+    #: dungeon or a range of maps.
+    name: str = ""
+    #: The formula sets the stat here without the terms that count elsewhere:
+    #: in The Cove Drop Rate is the Cove's upgrades alone. False: these terms
+    #: count here on top of the rest.
+    replaces: bool = False
+    #: The number the formula sets the stat to here, where it sets a number.
+    fixed: float | None = None
+    #: The named stats the formula reads here (LUK, for Drop Rate in a dungeon).
+    includes: list[str] = []
+
+    class Meta:
+        match_on = "id"
+
+    def render(self) -> str:
+        return f"{self.id}{' (replaces)' if self.replaces else ''}"
+
+
 class StatBonus(Model):
     """One stat and every game row its formula reads.
 
@@ -71,7 +112,8 @@ class StatBonus(Model):
     which two or more terms read game rows. ``grants`` are the rows its formula
     reads, those of the unnamed rules it reads included (``via``); ``includes``
     are the named stats it reads (Mining Efficiency reads All Skill Efficiency),
-    whose grants are theirs and are not repeated here.
+    whose grants are theirs and are not repeated here. ``includes`` are those
+    read wherever the stat counts; a place's own are on the place.
     """
 
     #: The rule, ``<block>.<branch>``.
@@ -82,6 +124,9 @@ class StatBonus(Model):
     grants: list[StatBonusGrant] = []
     includes: list[str] = []
     unresolved: list[StatBonusTerm] = []
+    #: Where the formula counts other terms than everywhere else; a grant's
+    #: ``where`` names one.
+    places: list[StatBonusPlace] = []
 
     class Meta:
         match_on = "id"

@@ -38,7 +38,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     curve,
     scaling_curve,
 )
-from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant
+from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
@@ -338,6 +338,52 @@ def _groups(
     return out
 
 
+#: The game draws its worlds in blocks of 50 map numbers
+#: (``floor(CurrentMap/50)`` in the shrine rule).
+MAPS_PER_WORLD = 50
+
+
+def place_label(place: StatBonusPlace) -> str:
+    """What a list calls a place: "dungeons", "The Cove (Cavern 18)", "World 3"."""
+    if place.kind == "dungeon":
+        return "dungeons" if place.start is None else f"dungeon {place.start}"
+    if place.kind == "cavern":
+        number = f"Cavern {(place.start or 0) + 1}"
+        return f"{place.name} ({number})" if place.name else number
+    if place.kind == "map":
+        return place.name.replace("_", " ") if place.name else f"map {place.start}"
+    start, end = place.start or 0, place.end
+    if end is not None and start % MAPS_PER_WORLD == 0 and end % MAPS_PER_WORLD == 0:
+        first, last = start // MAPS_PER_WORLD + 1, end // MAPS_PER_WORLD
+        return f"World {first}" if first == last else f"Worlds {first}\u2013{last}"
+    return f"maps {start}\u2013{end - 1}" if end is not None else f"maps from {start}"
+
+
+def _place_entries(
+    stat: StatBonus,
+    bonuses: dict[str, dict[str, Any]],
+    names: dict[_Bonus, str],
+    by_rule: dict[str, str | None],
+) -> list[dict[str, Any]]:
+    """Each place of the stat: its label, whether it replaces the stat there,
+    the number it sets, and the bonuses and stats that count there."""
+    out = []
+    for place in stat.places:
+        here = _without_twins([one for one in stat.grants if one.where == place.id], bonuses, names)
+        entry: dict[str, Any] = {"id": place.id, "label": place_label(place),
+                                 "replaces": place.replaces,
+                                 "bonuses": list(dict.fromkeys(names[_identity(one)] for one in here))}
+        percent = list(dict.fromkeys(names[_identity(one)] for one in here if one.percent))
+        if percent:
+            entry["percent"] = percent
+        if place.includes:
+            entry["includes"] = [by_rule.get(one) or one for one in place.includes]
+        if place.fixed is not None:
+            entry["fixed"] = place.fixed
+        out.append(entry)
+    return out
+
+
 def bonuses_data(source: Source, version: str) -> DataPage:
     """Every bonus by name, and each named stat's list of them."""
     stats = source.repo(StatBonusRepo).as_list
@@ -347,7 +393,7 @@ def bonuses_data(source: Source, version: str) -> DataPage:
     for stat in stats:
         if not stat.name:
             continue
-        kept = _without_twins(stat.grants, bonuses, names)
+        kept = _without_twins([one for one in stat.grants if not one.where], bonuses, names)
         listed = list(dict.fromkeys(names[_identity(one)] for one in kept))
         percent = list(dict.fromkeys(names[_identity(one)] for one in kept if one.percent))
         lists[stat.name] = {
@@ -360,6 +406,9 @@ def bonuses_data(source: Source, version: str) -> DataPage:
         groups = _groups(kept, bonuses, names)
         if groups:
             lists[stat.name]["groups"] = groups
+        places = _place_entries(stat, bonuses, names, by_rule)
+        if places:
+            lists[stat.name]["places"] = places
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": bonuses,

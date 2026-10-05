@@ -321,3 +321,42 @@ wanted in one table, each family's rows folding under its heading, all
 closed at first: rows are `mw-collapsible mw-collapsed` with their own ids,
 the heading carries an `mw-customtoggle-` class per row. Starting collapsed is
 the maintainer's call for these lists.
+
+**32. Where a bonus counts is read from the formula, and a place has its own
+table.** The maintainer, 2026-10-05: Drop Rate's Cove-only rows go in a table
+of their own saying they apply only in The Cove (Cavern 18) and nowhere else;
+every stat and source is checked the same way, automatically. Measured on 1.22
+(`.claude/scratch/W32/guards.py`, 453 rules): a term is guarded by the left of
+an `&&`, the test of a `?:` (negated on the else side) or of an `if`. The place
+guards found: `Dungon()` against -1 (12 rules: Drop Rate, STR, AGI, WIS, LUK,
+Defence, Max HP, Max MP, Movement Speed, Crit Chance, Crit Damage, food
+healing); `CurrentMap==216` with `Holes[0][player]==17` (Drop Rate, Fighting
+AFK Gains, Multikill and its base: The Cove); `CurrentMap` ranges in steps of
+50 (Kill Per Kill, one bonus per world); `CurrentMap==306` (Fighting AFK
+Gains, The Clamworks). A place **replaces** the stat where the guarded code
+writes the stat's value without reading it (The Cove's
+`Holes2("Cglunko_DR")` is built from Cove upgrades alone; a dungeon's is
+`1+(LUK+DungeonStat("DropRarity"))/100`), and **adds** otherwise. The main
+table's caption names the places that replace it. Done in this task; the
+article rollout waits for it.
+
+**33. Every list whose formula has a dungeon branch gets an "in dungeons"
+table**, the dungeon's own upgrade with a line saying the rest do not apply.
+
+**34. Targets are worded "Only against bosses"** for a term guarded by the
+monster's `SpecialType` holding `a` (109 monsters: world bosses and their
+variants, event bosses, Glunko, forges, souls, some fishing and cavern
+monsters; the guarded terms are the game's `DamageMultipliers("Boss")`,
+`BossDmg` stamp, `StarSigns.BossDamage`, vault upgrade 22). Worship mobs and
+bug nests are worded the same way. On 1.22 no named stat holds a target guard:
+Damage (`DamageDealed.Max`) has none, and the boss multipliers sit in the
+per-hit `CreateDmgPixel`. Detection is general; a boss-damage list is offered
+separately.
+
+**35. Place names come from the game.** A map by `MapRepo`'s display name; a
+world by the map number in blocks of 50 (the game's own `floor(CurrentMap/50)`
+in the shrine rule); dungeons as the game's dungeon state. The Cove is cavern
+index 17: the game holds no cavern-name list, and the name rests on the
+per-cavern rows (`HolesInfo[69][17]` "upgrades each day in The Cove", Cove
+upgrades "Drop Rate here in The Cove"), recorded as a naming override with
+that evidence.
