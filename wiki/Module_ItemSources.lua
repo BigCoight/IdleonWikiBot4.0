@@ -265,9 +265,10 @@ local function same_source(ours, theirs)
         if not left[word] then only_right = only_right + 1 end
     end
     if shared == 0 then return false end
-    -- One label saying everything the other does, or two words in common. A
-    -- single shared word is `Gold Ore` against `Gold Chest`, which is not it.
-    return only_left == 0 or only_right == 0 or shared >= 2
+    -- One label saying everything the other does. Two words in common is not
+    -- enough: `Eternal Card Pack` and `Galaxy Card Pack` share two and are two
+    -- packs, and one word in common is `Gold Ore` against `Gold Chest`.
+    return only_left == 0 or only_right == 0
 end
 
 --- What an editor has written down about where this item comes from.
