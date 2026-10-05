@@ -402,3 +402,21 @@ a tier box, from `Card.bonus_curve`; the Base and star columns stay.
 `Module:Stamps` draws each category's stamps from the stamp repository: the
 bonus per level with a level box, and the source, in place of the page's
 `{{ItemTable}}` calls. The shared item templates are left alone.
+
+**43. Divinity's gods are drawn from the game.** The maintainer, 2026-10-05:
+a `Module:Divinity` gods table replaces the hand-written `Template:Divines/row`
+rows: the major bonus, the minor link bonus by Divinity level and the blessing
+by blessing level, each with a box, from `DivinityGod`'s curves. The notes
+under the table stay.
+
+**44. The Emperor's rewards by times won.** A small table under the showdowns:
+each reward with a box for times won, filled from `EmperorBonus.bonus_curve`.
+
+**45. Each shrine's article draws its bonus.** The bonus line in each shrine
+article becomes a module call: the game's text filled from
+`ConstructionShrine.bonus_curve` with a level box. The rest of the article
+stays, and Construction keeps transcluding it.
+
+**46. Dungeons' passive stats are drawn from the game.** A `Module:Dungeons`
+table replaces the hand-written maxima: each passive's text filled per level
+with a box, and its value at the most level the game allows.
