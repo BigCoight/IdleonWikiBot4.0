@@ -1,0 +1,433 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "sets": [
+  {
+   "name": "Copper Set",
+   "armour": [
+    "Copper Helmet",
+    "Copper Platebody",
+    "Copper Platelegs"
+   ],
+   "tools": [
+    "Copper Pickaxe",
+    "Copper Chopper",
+    "Copper Fish Rod",
+    "Copper Netted Net",
+    "Silkskin Traps",
+    "Ceramic Skull"
+   ],
+   "toolsRequired": 1,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 60.0,
+   "text": "+{% Mining and Chopping Efficiency"
+  },
+  {
+   "name": "Iron Set",
+   "armour": [
+    "Iron Helmet",
+    "Iron Platebody",
+    "Iron Platelegs"
+   ],
+   "tools": [
+    "Iron Pickaxe",
+    "Iron Hatchet",
+    "Iron Fishing Rod",
+    "Reinforced Net",
+    "Ceramic Skull"
+   ],
+   "toolsRequired": 1,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 25.0,
+   "text": "+{% Class EXP Gain"
+  },
+  {
+   "name": "Amarok Set",
+   "armour": [
+    "Amarok Helmet",
+    "Amarok Bodyplate",
+    "Amarok Hinds",
+    "Amarok Paws"
+   ],
+   "tools": [],
+   "toolsRequired": 0,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 40.0,
+   "text": "+{% Accuracy and Defence"
+  },
+  {
+   "name": "Gold Set",
+   "armour": [
+    "Gold Helmet",
+    "Gold Platebody",
+    "Gold Platelegs",
+    "Gold Boots"
+   ],
+   "tools": [
+    "Gold Pickaxe",
+    "Golden Axe",
+    "Gold Fishing Rod",
+    "Golden Net",
+    "Ceramic Skull"
+   ],
+   "toolsRequired": 1,
+   "weapons": [
+    "Bandage Wraps",
+    "Royal Bayonet",
+    "Spiked Menace",
+    "Starlight"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 50.0,
+   "text": "}x Coins Dropped by Monsters"
+  },
+  {
+   "name": "Platinum Set",
+   "armour": [
+    "Platinum Helmet",
+    "Platinum Platbody",
+    "Platinum Shins",
+    "Platinum Boots"
+   ],
+   "tools": [
+    "Platinum Pickaxe",
+    "Plat Hatchet",
+    "Plat Fishing Rod",
+    "Platinet",
+    "Wooden Traps",
+    "Horned Skull"
+   ],
+   "toolsRequired": 1,
+   "weapons": [
+    "Enforced Slasher",
+    "Pharaoh Bow",
+    "Crows Nest"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 60.0,
+   "text": "+{% Fishing and Catching Efficiency"
+  },
+  {
+   "name": "Efaunt Set",
+   "armour": [
+    "Efaunt Helmet",
+    "Efaunt Ribcage",
+    "Efaunt Hipilium",
+    "Efaunts Broken Ankles"
+   ],
+   "tools": [],
+   "toolsRequired": 0,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 25.0,
+   "text": "+{% Drop Rate"
+  },
+  {
+   "name": "Dementia Set",
+   "armour": [
+    "Dementia Helmet",
+    "Dementia Body",
+    "Dementia Shins",
+    "Dementia Boots"
+   ],
+   "tools": [
+    "Dementia Pickaxe",
+    "Dementia Dicer",
+    "Dementia Rod for Fishing",
+    "Dementia Net",
+    "Natural Traps",
+    "Prickle Skull"
+   ],
+   "toolsRequired": 2,
+   "weapons": [
+    "Uninflated Glove",
+    "The Ice Breaker",
+    "Blizzard Bow",
+    "Spriggly Storm"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 50.0,
+   "text": "+{% Critters and Souls gained"
+  },
+  {
+   "name": "Void Set",
+   "armour": [
+    "Void Imperium Helmet",
+    "Void Imperium Platebody",
+    "Void Imperium Shardshins",
+    "Void Imperium Kicks"
+   ],
+   "tools": [
+    "Void Imperium Pik",
+    "Void Imperium Axe",
+    "Void Imperium Rod",
+    "Void Imperium Net",
+    "Steel Traps",
+    "Manifested Skull"
+   ],
+   "toolsRequired": 2,
+   "weapons": [
+    "Eclectic Ordeal",
+    "Deuscythe",
+    "Blackhole Bow",
+    "Grey Gatsby"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 10.0,
+   "text": "+{% AFK Gains"
+  },
+  {
+   "name": "Chizoar Set",
+   "armour": [
+    "Chizoar Helmet",
+    "Chizoar Bodyplate",
+    "Chizoar Scaled Leggings",
+    "Chizoar Walkers"
+   ],
+   "tools": [],
+   "toolsRequired": 0,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 40.0,
+   "text": "+{% All Skill EXP Gain"
+  },
+  {
+   "name": "Lustre Set",
+   "armour": [
+    "Lustre Veil",
+    "Lustre Chestplate",
+    "Lustre Scales",
+    "Lustre Shieldshoe"
+   ],
+   "tools": [
+    "Lustre Pickaxe",
+    "Lustre Logger",
+    "Lustre Rod",
+    "Lustre Netting",
+    "Meaty Traps",
+    "Glauss Skull"
+   ],
+   "toolsRequired": 2,
+   "weapons": [
+    "Knuckle Sabers",
+    "Slimsharp Fin",
+    "Shardsure Leif",
+    "Skullslip Hallow"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 75.0,
+   "text": "+{% Total Damage"
+  },
+  {
+   "name": "Diabolical Set",
+   "armour": [
+    "Diabolical Headcase",
+    "Diabolical Abdomen",
+    "Diabolical Trimed Leg Guards",
+    "Diabolical Toe Tips"
+   ],
+   "tools": [
+    "Starfire Pickaxe",
+    "Starfire Hatchet",
+    "Starfire Rod",
+    "Starfire Trim Netting",
+    "Royal Traps",
+    "Luciferian Skull"
+   ],
+   "toolsRequired": 2,
+   "weapons": [
+    "Diabolical Gauntlet",
+    "Diabolical Flesh Ripper",
+    "Diabolical Continuit",
+    "Diabolical Opticule"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 20.0,
+   "text": "+{% Faster Monster Respawning"
+  },
+  {
+   "name": "Troll Set",
+   "armour": [
+    "Thin Veil of The Troll",
+    "Trollish Garb",
+    "Twisted Scales",
+    "Soles of the Troll"
+   ],
+   "tools": [],
+   "toolsRequired": 0,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 25.0,
+   "text": "}x Higher Bonuses from Tome"
+  },
+  {
+   "name": "Secret Set",
+   "armour": [
+    "Mark of Member",
+    "Mittens of the Gods",
+    "Member Hoodie",
+    "Club Member",
+    "Vman Nametag"
+   ],
+   "tools": [],
+   "toolsRequired": 0,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 25.0,
+   "text": "}x Gold Food effect"
+  },
+  {
+   "name": "Magma Set",
+   "armour": [
+    "Magma Core Headdress",
+    "Magma Core Wavemaille",
+    "Magma Core Battleskirt",
+    "Magma Core Lavarunners"
+   ],
+   "tools": [
+    "Dreadlo Pickolo",
+    "Dreadlo Hatchet",
+    "Dreadlo Rod",
+    "Dreadlo Matted Netting",
+    "Egalitarian Traps",
+    "Dreadnaught Skull"
+   ],
+   "toolsRequired": 3,
+   "weapons": [
+    "Molten Core Knucklers",
+    "Magma Maul",
+    "Sediment Core Grunkler",
+    "Cattle Core Soothsayer Staff"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 100.0,
+   "text": "+{% Lab and Divinity EXP Gain"
+  },
+  {
+   "name": "Kattlekruk Set",
+   "armour": [
+    "Skulled Helmet of the Divine",
+    "Serrated Chest of the Divine",
+    "Spiked Leggings of the Divine",
+    "Devious Slippers of the Divine",
+    "Eternal Flames of The Divine"
+   ],
+   "tools": [],
+   "toolsRequired": 0,
+   "weapons": [
+    "Crackled Skull Destroyer",
+    "Skull Lance",
+    "Spine Tingler Sniper",
+    "Staff of the Undead Plague"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 5.0,
+   "text": "+{ LV for all Talents"
+  },
+  {
+   "name": "Marbiglass Set",
+   "armour": [
+    "Marbiglass Headdress",
+    "Marbiglass Tunic",
+    "Marbiglass Legplates",
+    "Marbiglass Soles"
+   ],
+   "tools": [
+    "Marbiglass Pickaxe",
+    "Marbiglass Hatchet",
+    "Marbiglass Rod",
+    "Marbiglass Netting",
+    "Forbidden Traps",
+    "Cultist Skull"
+   ],
+   "toolsRequired": 4,
+   "weapons": [
+    "Pentastud Slapper",
+    "Elegant Spear",
+    "Pristine Longbow",
+    "Sparky Marble Staff"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 10.0,
+   "text": "+{% All Stat"
+  },
+  {
+   "name": "Godshard Set",
+   "armour": [
+    "Crown of the Gods",
+    "Robe of the Gods",
+    "Tatters of the Gods",
+    "Drip of the Gods"
+   ],
+   "tools": [
+    "Destroyer of the Mollo Gomme",
+    "Annihilator of the Yggdrasil",
+    "Angler of the Iliunne",
+    "Wrangler of the Qoxzul",
+    "Containment of the Zrgyios",
+    "Crystal Skull of Esquire Vnoze"
+   ],
+   "toolsRequired": 6,
+   "weapons": [
+    "Mittens of the Gods",
+    "Massive Godbreaker",
+    "Doublestring Godshooter",
+    "Magnifique Godcaster"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 15.0,
+   "text": "}x Higher Winners Bonuses from Summoning"
+  },
+  {
+   "name": "Emperor Set",
+   "armour": [
+    "Emperor Kabuto",
+    "Emperor Sokutai Ho",
+    "Emperor Zubon",
+    "Emperor Geta",
+    "Demented Emperor Opal",
+    "Bramble of the Emperor",
+    "Gilded Emperor Wings"
+   ],
+   "tools": [],
+   "toolsRequired": 0,
+   "weapons": [],
+   "weaponsRequired": 0,
+   "bonus": 20.0,
+   "text": "Ribbons and Exalted Stamps give }x more multi"
+  },
+  {
+   "name": "Prehistoric Set",
+   "armour": [
+    "Prehistoric Battlehair",
+    "Prehistoric Parka",
+    "Prehistoric Pantaloons",
+    "Prehistoric Bracers"
+   ],
+   "tools": [
+    "Prehistoric Pickaxe",
+    "Prehistoric Choppah",
+    "Prehistoric Rod",
+    "Prehistoric Netting",
+    "Prehistoric Traps",
+    "Prehistoric Skull"
+   ],
+   "toolsRequired": 6,
+   "weapons": [
+    "Talon of the Hawk",
+    "Sabertoothed Gorehacker",
+    "Raptor Shardslinger",
+    "Beastly Orblauncher"
+   ],
+   "weaponsRequired": 1,
+   "bonus": 100.0,
+   "text": "}x EXP Gain in all World 7 Skills"
+  }
+ ]
+}

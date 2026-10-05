@@ -1,0 +1,2207 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "areas": [
+  {
+   "map": 1,
+   "name": "Spore Meadows",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Green Mushroom"
+   ],
+   "amount": 15,
+   "exits": [
+    {
+     "to": "Froggy Fields",
+     "kills": 21.0
+    }
+   ]
+  },
+  {
+   "map": 2,
+   "name": "Froggy Fields",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Frog"
+   ],
+   "amount": 34,
+   "exits": [
+    {
+     "to": "Valley Of The Beans",
+     "kills": 25.0
+    },
+    {
+     "to": "Grandfrog's Backyard",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 14,
+   "name": "Valley Of The Beans",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Bored Bean"
+   ],
+   "amount": 22,
+   "exits": [
+    {
+     "to": "Jungle Perimeter",
+     "kills": 50.0
+    },
+    {
+     "to": "Birch Enclave",
+     "kills": 2000.0
+    }
+   ]
+  },
+  {
+   "map": 17,
+   "name": "Birch Enclave",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Red Mushroom"
+   ],
+   "amount": 15,
+   "exits": []
+  },
+  {
+   "map": 16,
+   "name": "Jungle Perimeter",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Slime"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "Winding Willows",
+     "kills": 60.0
+    },
+    {
+     "to": "The Base Of The Bark",
+     "kills": 3000.0
+    }
+   ]
+  },
+  {
+   "map": 13,
+   "name": "The Base Of The Bark",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Walking Stick"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "Hollowed Trunk",
+     "kills": 2500.0
+    },
+    {
+     "to": "The Roots",
+     "kills": 50000.0
+    }
+   ]
+  },
+  {
+   "map": 30,
+   "name": "The Roots",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Nutto"
+   ],
+   "amount": 1,
+   "exits": []
+  },
+  {
+   "map": 18,
+   "name": "Hollowed Trunk",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Nutto"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "Where the Branches End",
+     "kills": 5000.0
+    }
+   ]
+  },
+  {
+   "map": 31,
+   "name": "Where the Branches End",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Wood Mushroom"
+   ],
+   "amount": 7,
+   "exits": []
+  },
+  {
+   "map": 19,
+   "name": "Winding Willows",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Baby Boa"
+   ],
+   "amount": 17,
+   "exits": [
+    {
+     "to": "Vegetable Patch",
+     "kills": 90.0
+    }
+   ]
+  },
+  {
+   "map": 24,
+   "name": "Vegetable Patch",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Carrotman"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Forest Outskirts",
+     "kills": 120.0
+    },
+    {
+     "to": "Spike Surprise",
+     "kills": 2000.0
+    }
+   ]
+  },
+  {
+   "map": 26,
+   "name": "Forest Outskirts",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Glublin"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Encroaching Forest Villas",
+     "kills": 130.0
+    }
+   ]
+  },
+  {
+   "map": 27,
+   "name": "Encroaching Forest Villas",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Wode Board"
+   ],
+   "amount": 17,
+   "exits": [
+    {
+     "to": "Spike Surprise",
+     "kills": 30.0
+    },
+    {
+     "to": "Tucked Away",
+     "kills": 4200.0
+    }
+   ]
+  },
+  {
+   "map": 28,
+   "name": "Tucked Away",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Gigafrog"
+   ],
+   "amount": 16,
+   "exits": []
+  },
+  {
+   "map": 39,
+   "name": "Grandfrog's Backyard",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Frog"
+   ],
+   "amount": 5,
+   "exits": [
+    {
+     "to": "Froggy Fields",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 6,
+   "name": "Tunnels Entrance",
+   "world": "Blunder Hills",
+   "kind": "MINING",
+   "targets": [
+    "Copper"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "Freefall Caverns",
+     "kills": 10.0
+    }
+   ]
+  },
+  {
+   "map": 7,
+   "name": "Freefall Caverns",
+   "world": "Blunder Hills",
+   "kind": "MINING",
+   "targets": [
+    "Iron",
+    "Gold"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "The Ol' Straightaway",
+     "kills": 25.0
+    },
+    {
+     "to": "The Royal Castle",
+     "kills": 81.0
+    }
+   ]
+  },
+  {
+   "map": 10,
+   "name": "The Ol' Straightaway",
+   "world": "Blunder Hills",
+   "kind": "MINING",
+   "targets": [
+    "Plat",
+    "Dementia"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "Echoing Egress",
+     "kills": 40.0
+    }
+   ]
+  },
+  {
+   "map": 11,
+   "name": "Echoing Egress",
+   "world": "Blunder Hills",
+   "kind": "MINING",
+   "targets": [
+    "Void",
+    "Lustre"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "Miningg2",
+     "kills": 50.0
+    },
+    {
+     "to": "Slip Slidy Ledges",
+     "kills": 60.0
+    }
+   ]
+  },
+  {
+   "map": 12,
+   "name": "Slip Slidy Ledges",
+   "world": "Blunder Hills",
+   "kind": "MINING",
+   "targets": [
+    "Starfire",
+    "Dreadlo"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "Motherlode Pit",
+     "kills": 60.0
+    }
+   ]
+  },
+  {
+   "map": 32,
+   "name": "Motherlode Pit",
+   "world": "Blunder Hills",
+   "kind": "MINING",
+   "targets": [
+    "Godshard"
+   ],
+   "amount": null,
+   "exits": []
+  },
+  {
+   "map": 8,
+   "name": "Poopy Sewers",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Poop"
+   ],
+   "amount": 28,
+   "exits": [
+    {
+     "to": "Rats Nest",
+     "kills": 20000.0
+    }
+   ]
+  },
+  {
+   "map": 15,
+   "name": "Rats Nest",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Rat"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "The Office",
+     "kills": 35000.0
+    }
+   ]
+  },
+  {
+   "map": 9,
+   "name": "The Office",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Poop"
+   ],
+   "amount": 7,
+   "exits": [
+    {
+     "to": "Meel's Crypt",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 38,
+   "name": "Meel's Crypt",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Boop"
+   ],
+   "amount": 30,
+   "exits": [
+    {
+     "to": "The Office",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 29,
+   "name": "End Of The Road",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Wode Board"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Encroaching Forest Villas",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 36,
+   "name": "Dewdrop Colosseum",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Frog"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Froggy Fields",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 40,
+   "name": "Grandfrog's Gazebo",
+   "world": "Blunder Hills",
+   "kind": "FIGHTING",
+   "targets": [
+    "Frog"
+   ],
+   "amount": 1,
+   "exits": []
+  },
+  {
+   "map": 51,
+   "name": "Jar Bridge",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sandy Pot"
+   ],
+   "amount": 17,
+   "exits": [
+    {
+     "to": "The Mimic Hole",
+     "kills": 100.0
+    }
+   ]
+  },
+  {
+   "map": 52,
+   "name": "The Mimic Hole",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mimic"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Dessert Dunes",
+     "kills": 120.0
+    },
+    {
+     "to": "Bandit Bob's Hideout",
+     "kills": 1000.0
+    }
+   ]
+  },
+  {
+   "map": 67,
+   "name": "Bandit Bob's Hideout",
+   "world": "Yum-Yum Desert",
+   "kind": "CATCHING",
+   "targets": [
+    "Butterflies"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "Heaty Hole",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 70,
+   "name": "Heaty Hole",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mimic"
+   ],
+   "amount": 1,
+   "exits": [
+    {
+     "to": "Bandit Bob's Hideout",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 53,
+   "name": "Dessert Dunes",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Crabcake"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "The Grandioso Canyon",
+     "kills": 150.0
+    }
+   ]
+  },
+  {
+   "map": 57,
+   "name": "The Grandioso Canyon",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mafioso"
+   ],
+   "amount": 15,
+   "exits": [
+    {
+     "to": "Shifty Sandbox",
+     "kills": 200.0
+    }
+   ]
+  },
+  {
+   "map": 58,
+   "name": "Shifty Sandbox",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sand Castle"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "Pincer Plateau",
+     "kills": 250.0
+    }
+   ]
+  },
+  {
+   "map": 59,
+   "name": "Pincer Plateau",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Pincermin"
+   ],
+   "amount": 14,
+   "exits": [
+    {
+     "to": "Slamabam Straightaway",
+     "kills": 300.0
+    }
+   ]
+  },
+  {
+   "map": 60,
+   "name": "Slamabam Straightaway",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mashed Potato"
+   ],
+   "amount": 17,
+   "exits": [
+    {
+     "to": "The Ring",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 62,
+   "name": "The Ring",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Tyson"
+   ],
+   "amount": 17,
+   "exits": [
+    {
+     "to": "Slamabam Straightaway",
+     "kills": 0
+    },
+    {
+     "to": "Up Up Down Down",
+     "kills": 1000.0
+    }
+   ]
+  },
+  {
+   "map": 63,
+   "name": "Up Up Down Down",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Moonmoon"
+   ],
+   "amount": 15,
+   "exits": [
+    {
+     "to": "Sands of Time",
+     "kills": 2000.0
+    }
+   ]
+  },
+  {
+   "map": 64,
+   "name": "Sands of Time",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sand Giant"
+   ],
+   "amount": 27,
+   "exits": [
+    {
+     "to": "Djonnuttown",
+     "kills": 0
+    },
+    {
+     "to": "Mummy Memorial",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 69,
+   "name": "Mummy Memorial",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sand Giant"
+   ],
+   "amount": 1,
+   "exits": [
+    {
+     "to": "Sands of Time",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 65,
+   "name": "Djonnuttown",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Snelbie"
+   ],
+   "amount": 13,
+   "exits": [
+    {
+     "to": "Sands of Time",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 54,
+   "name": "Salty Shores",
+   "world": "Yum-Yum Desert",
+   "kind": "FISHING",
+   "targets": [
+    "Goldfish",
+    "Hermit Can",
+    "Jellyfish",
+    "Bloach"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "Faraway Piers",
+     "kills": 15.0
+    }
+   ]
+  },
+  {
+   "map": 55,
+   "name": "Faraway Piers",
+   "world": "Yum-Yum Desert",
+   "kind": "FISHING",
+   "targets": [
+    "Goldfish",
+    "Hermit Can",
+    "Jellyfish",
+    "Bloach"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "Deepwater Docks",
+     "kills": 30.0
+    }
+   ]
+  },
+  {
+   "map": 61,
+   "name": "Deepwater Docks",
+   "world": "Yum-Yum Desert",
+   "kind": "FISHING",
+   "targets": [
+    "Skelefish",
+    "Sand Shark",
+    "Manta Ray",
+    "Kraken"
+   ],
+   "amount": null,
+   "exits": []
+  },
+  {
+   "map": 66,
+   "name": "Efaunt's Tomb",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Snelbie"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Djonnuttown",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 68,
+   "name": "Sandstone Colosseum",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mimic"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "The Mimic Hole",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 71,
+   "name": "Gravel Tomb",
+   "world": "Yum-Yum Desert",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mimic"
+   ],
+   "amount": 1,
+   "exits": [
+    {
+     "to": "Bandit Bob's Hideout",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 72,
+   "name": "YumYum Islands",
+   "world": "Yum-Yum Desert",
+   "kind": "FISHING",
+   "targets": [
+    "Skelefish",
+    "Sand Shark",
+    "Manta Ray",
+    "Kraken"
+   ],
+   "amount": null,
+   "exits": [
+    {
+     "to": "YumYum Islands",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 101,
+   "name": "Steep Sheep Ledge",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sheepie"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Snowfield Outskirts",
+     "kills": 1000.0
+    }
+   ]
+  },
+  {
+   "map": 103,
+   "name": "Snowfield Outskirts",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Frost Flake"
+   ],
+   "amount": 14,
+   "exits": [
+    {
+     "to": "The Stache Split",
+     "kills": 2000.0
+    }
+   ]
+  },
+  {
+   "map": 104,
+   "name": "The Stache Split",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sir Stache"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Refrigeration Station",
+     "kills": 3000.0
+    },
+    {
+     "to": "Wam Wonderland",
+     "kills": 100000.0
+    }
+   ]
+  },
+  {
+   "map": 116,
+   "name": "Wam Wonderland",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Dedotated Ram"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Hell Hath Frozen Over",
+     "kills": 250000.0
+    }
+   ]
+  },
+  {
+   "map": 117,
+   "name": "Hell Hath Frozen Over",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Bloodbone"
+   ],
+   "amount": 17,
+   "exits": []
+  },
+  {
+   "map": 105,
+   "name": "Refrigeration Station",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Bloque"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Mamooooth Mountain",
+     "kills": 4000.0
+    }
+   ]
+  },
+  {
+   "map": 106,
+   "name": "Mamooooth Mountain",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mamooth"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Rollin' Tundra",
+     "kills": 6000.0
+    }
+   ]
+  },
+  {
+   "map": 107,
+   "name": "Rollin' Tundra",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Snowman"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Signature Slopes",
+     "kills": 8000.0
+    }
+   ]
+  },
+  {
+   "map": 108,
+   "name": "Signature Slopes",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Penguin"
+   ],
+   "amount": 13,
+   "exits": [
+    {
+     "to": "Thermonuclear Climb",
+     "kills": 11000.0
+    }
+   ]
+  },
+  {
+   "map": 109,
+   "name": "Thermonuclear Climb",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Thermister"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "Waterlogged Entrance",
+     "kills": 15000.0
+    }
+   ]
+  },
+  {
+   "map": 110,
+   "name": "Waterlogged Entrance",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Quenchie"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Cryo Catacombs",
+     "kills": 18000.0
+    }
+   ]
+  },
+  {
+   "map": 111,
+   "name": "Cryo Catacombs",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Cryosnake"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Overpass of Sound",
+     "kills": 22000.0
+    }
+   ]
+  },
+  {
+   "map": 112,
+   "name": "Overpass of Sound",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Bop Box"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "Crystal Basecamp",
+     "kills": 35000.0
+    }
+   ]
+  },
+  {
+   "map": 113,
+   "name": "Crystal Basecamp",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Neyeptune"
+   ],
+   "amount": 22,
+   "exits": []
+  },
+  {
+   "map": 114,
+   "name": "Chizoar's Cavern",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Neyeptune"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Crystal Basecamp",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 115,
+   "name": "Coldsnap Colosseum",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Frost Flake"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Snowfield Outskirts",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 118,
+   "name": "Inside the Igloo",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sheepie"
+   ],
+   "amount": 5,
+   "exits": []
+  },
+  {
+   "map": 119,
+   "name": "Igloo's Basement",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sheepie"
+   ],
+   "amount": 3,
+   "exits": [
+    {
+     "to": "Inside the Igloo",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 120,
+   "name": "Equinox Valley",
+   "world": "Frostbite Tundra",
+   "kind": "FIGHTING",
+   "targets": [
+    "Dedotated Ram"
+   ],
+   "amount": 1,
+   "exits": [
+    {
+     "to": "Hell Hath Frozen Over",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 151,
+   "name": "Spaceway Raceway",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Purp Mushroom"
+   ],
+   "amount": 13,
+   "exits": [
+    {
+     "to": "TV Outpost",
+     "kills": 5000.0
+    }
+   ]
+  },
+  {
+   "map": 152,
+   "name": "TV Outpost",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "TV"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Donut Drive-In",
+     "kills": 12000.0
+    }
+   ]
+  },
+  {
+   "map": 153,
+   "name": "Donut Drive-In",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Donut"
+   ],
+   "amount": 17,
+   "exits": [
+    {
+     "to": "Outskirts of Fallstar Isle",
+     "kills": 18000.0
+    }
+   ]
+  },
+  {
+   "map": 154,
+   "name": "Outskirts of Fallstar Isle",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Demon Genie"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Mountainous Deugh",
+     "kills": 25000.0
+    }
+   ]
+  },
+  {
+   "map": 155,
+   "name": "Mountainous Deugh",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Soda Can"
+   ],
+   "amount": 26,
+   "exits": [
+    {
+     "to": "Wurm Highway",
+     "kills": 40000.0
+    }
+   ]
+  },
+  {
+   "map": 156,
+   "name": "Wurm Highway",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Flying Worm"
+   ],
+   "amount": 22,
+   "exits": [
+    {
+     "to": "Jelly Cube Bridge",
+     "kills": 60000.0
+    }
+   ]
+  },
+  {
+   "map": 157,
+   "name": "Jelly Cube Bridge",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Gelatinous Cuboid"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Cocoa Tunnel",
+     "kills": 90000.0
+    }
+   ]
+  },
+  {
+   "map": 158,
+   "name": "Cocoa Tunnel",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Choccie"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "Standstill Plains",
+     "kills": 120000.0
+    }
+   ]
+  },
+  {
+   "map": 159,
+   "name": "Standstill Plains",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Biggole Wurm"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Shelled Shores",
+     "kills": 150000.0
+    }
+   ]
+  },
+  {
+   "map": 160,
+   "name": "Shelled Shores",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Clammie"
+   ],
+   "amount": 22,
+   "exits": [
+    {
+     "to": "The Untraveled Octopath",
+     "kills": 190000.0
+    }
+   ]
+  },
+  {
+   "map": 161,
+   "name": "The Untraveled Octopath",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Octodar"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Flamboyant Bayou",
+     "kills": 250000.0
+    }
+   ]
+  },
+  {
+   "map": 162,
+   "name": "Flamboyant Bayou",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Flombeige"
+   ],
+   "amount": 26,
+   "exits": [
+    {
+     "to": "Enclave of Eyes",
+     "kills": 300000.0
+    }
+   ]
+  },
+  {
+   "map": 163,
+   "name": "Enclave of Eyes",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Stilted Seeker"
+   ],
+   "amount": 14,
+   "exits": []
+  },
+  {
+   "map": 164,
+   "name": "Astro Colosseum",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Purp Mushroom"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "TV Outpost",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 165,
+   "name": "Enclave a la Troll",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "Stilted Seeker"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Enclave of Eyes",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 166,
+   "name": "The Rift",
+   "world": "Hyperion Nebula",
+   "kind": "FIGHTING",
+   "targets": [
+    "The Rift"
+   ],
+   "amount": 40,
+   "exits": [
+    {
+     "to": "The Untraveled Octopath",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 201,
+   "name": "Naut Sake Perimeter",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Suggma"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Niagrilled Falls",
+     "kills": 15000.0
+    }
+   ]
+  },
+  {
+   "map": 202,
+   "name": "Niagrilled Falls",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Maccie"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "The Killer Roundabout",
+     "kills": 25000.0
+    }
+   ]
+  },
+  {
+   "map": 203,
+   "name": "The Killer Roundabout",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mister Brightside"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "Cracker Jack Lake",
+     "kills": 40000.0
+    }
+   ]
+  },
+  {
+   "map": 204,
+   "name": "Cracker Jack Lake",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Cheese Nub"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "The Great Molehill",
+     "kills": 50000.0
+    }
+   ]
+  },
+  {
+   "map": 205,
+   "name": "The Great Molehill",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Stiltmole"
+   ],
+   "amount": 30,
+   "exits": [
+    {
+     "to": "Erruption River",
+     "kills": 75000.0
+    }
+   ]
+  },
+  {
+   "map": 206,
+   "name": "Erruption River",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Molti"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Mount Doomish",
+     "kills": 100000.0
+    }
+   ]
+  },
+  {
+   "map": 207,
+   "name": "Mount Doomish",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Purgatory Stalker"
+   ],
+   "amount": 26,
+   "exits": [
+    {
+     "to": "OJ Bay",
+     "kills": 200000.0
+    }
+   ]
+  },
+  {
+   "map": 208,
+   "name": "OJ Bay",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Citringe"
+   ],
+   "amount": 27,
+   "exits": [
+    {
+     "to": "Lampar Lake",
+     "kills": 300000.0
+    }
+   ]
+  },
+  {
+   "map": 209,
+   "name": "Lampar Lake",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Lampar"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Spitfire River",
+     "kills": 450000.0
+    }
+   ]
+  },
+  {
+   "map": 210,
+   "name": "Spitfire River",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Fire Spirit"
+   ],
+   "amount": 23,
+   "exits": [
+    {
+     "to": "Miner Mole Outskirts",
+     "kills": 600000.0
+    }
+   ]
+  },
+  {
+   "map": 211,
+   "name": "Miner Mole Outskirts",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Biggole Mole"
+   ],
+   "amount": 22,
+   "exits": [
+    {
+     "to": "Crawly Catacombs",
+     "kills": 1000000.0
+    }
+   ]
+  },
+  {
+   "map": 212,
+   "name": "Crawly Catacombs",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Crawler"
+   ],
+   "amount": 27,
+   "exits": [
+    {
+     "to": "The Worm Nest",
+     "kills": 3000000.0
+    }
+   ]
+  },
+  {
+   "map": 213,
+   "name": "The Worm Nest",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Tremor Wurm"
+   ],
+   "amount": 35,
+   "exits": []
+  },
+  {
+   "map": 214,
+   "name": "KattleKruk's Volcano",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Biggole Mole"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Miner Mole Outskirts",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 215,
+   "name": "Molten Colosseum",
+   "world": "Smolderin' Plateau",
+   "kind": "FIGHTING",
+   "targets": [
+    "Maccie"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Niagrilled Falls",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 251,
+   "name": "Gooble Goop Creek",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Sprout Spirit"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Picnic Bridgeways",
+     "kills": 30000.0
+    }
+   ]
+  },
+  {
+   "map": 252,
+   "name": "Picnic Bridgeways",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Ricecake"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "Irrigation Station",
+     "kills": 50000.0
+    }
+   ]
+  },
+  {
+   "map": 253,
+   "name": "Irrigation Station",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "River Spirit"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Troll Playground",
+     "kills": 100000.0
+    }
+   ]
+  },
+  {
+   "map": 254,
+   "name": "Troll Playground",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Baby Troll"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Edge of the Valley",
+     "kills": 250000.0
+    }
+   ]
+  },
+  {
+   "map": 255,
+   "name": "Edge of the Valley",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Woodlin Spirit"
+   ],
+   "amount": 22,
+   "exits": [
+    {
+     "to": "Bamboo Laboredge",
+     "kills": 400000.0
+    }
+   ]
+  },
+  {
+   "map": 256,
+   "name": "Bamboo Laboredge",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Bamboo Spirit"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Lightway Path",
+     "kills": 1100000.0
+    }
+   ]
+  },
+  {
+   "map": 257,
+   "name": "Lightway Path",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Lantern Spirit"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Troll Broodnest",
+     "kills": 3200000.0
+    }
+   ]
+  },
+  {
+   "map": 258,
+   "name": "Troll Broodnest",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mama Troll"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "Above the Clouds",
+     "kills": 8000000.0
+    }
+   ]
+  },
+  {
+   "map": 259,
+   "name": "Above the Clouds",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Leek Spirit"
+   ],
+   "amount": 26,
+   "exits": [
+    {
+     "to": "Sleepy Skyline",
+     "kills": 12000000.0
+    }
+   ]
+  },
+  {
+   "map": 260,
+   "name": "Sleepy Skyline",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Ceramic Spirit"
+   ],
+   "amount": 22,
+   "exits": [
+    {
+     "to": "Dozey Dogpark",
+     "kills": 25000000.0
+    }
+   ]
+  },
+  {
+   "map": 261,
+   "name": "Dozey Dogpark",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Skydoggie Spirit"
+   ],
+   "amount": 24,
+   "exits": [
+    {
+     "to": "Yolkrock Basin",
+     "kills": 70000000.0
+    }
+   ]
+  },
+  {
+   "map": 262,
+   "name": "Yolkrock Basin",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Royal Egg"
+   ],
+   "amount": 27,
+   "exits": [
+    {
+     "to": "Chieftain Stairway",
+     "kills": 100000000.0
+    }
+   ]
+  },
+  {
+   "map": 263,
+   "name": "Chieftain Stairway",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Minichief Spirit"
+   ],
+   "amount": 31,
+   "exits": [
+    {
+     "to": "Emperor's Castle Doorstep",
+     "kills": 150000000.0
+    }
+   ]
+  },
+  {
+   "map": 264,
+   "name": "Emperor's Castle Doorstep",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Samurai Guardian"
+   ],
+   "amount": 36,
+   "exits": []
+  },
+  {
+   "map": 265,
+   "name": "Whimsical Colosseum",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Ricecake"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Picnic Bridgeways",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 266,
+   "name": "Emperor's Castle",
+   "world": "Spirited Valley",
+   "kind": "FIGHTING",
+   "targets": [
+    "Samurai Guardian"
+   ],
+   "amount": 0,
+   "exits": [
+    {
+     "to": "Emperor's Castle Doorstep",
+     "kills": 0
+    }
+   ]
+  },
+  {
+   "map": 301,
+   "name": "Refraction Bend",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Equinox Broadbass"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Doodle Reef",
+     "kills": 100000.0
+    }
+   ]
+  },
+  {
+   "map": 302,
+   "name": "Doodle Reef",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Doodlefish"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Seaweed Street",
+     "kills": 250000.0
+    }
+   ]
+  },
+  {
+   "map": 303,
+   "name": "Seaweed Street",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Eamsy Earl"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Plastic Basin",
+     "kills": 10000000.0
+    },
+    {
+     "to": "Barnacle Curb",
+     "kills": 1500000.0
+    }
+   ]
+  },
+  {
+   "map": 307,
+   "name": "Plastic Basin",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Litterfish"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Middle of Nowhere",
+     "kills": 250000000.0
+    },
+    {
+     "to": "Puffpuff Overpass",
+     "kills": 20000000.0
+    }
+   ]
+  },
+  {
+   "map": 310,
+   "name": "Middle of Nowhere",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Spearfish"
+   ],
+   "amount": 25,
+   "exits": [
+    {
+     "to": "Coralcave Outskirts",
+     "kills": 500000000.0
+    }
+   ]
+  },
+  {
+   "map": 311,
+   "name": "Coralcave Outskirts",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Coralcave Crab"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Coralcave Perimeter",
+     "kills": 1000000000.0
+    }
+   ]
+  },
+  {
+   "map": 312,
+   "name": "Coralcave Perimeter",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Coralcave Guardian"
+   ],
+   "amount": 40,
+   "exits": []
+  },
+  {
+   "map": 308,
+   "name": "Puffpuff Overpass",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Pufferblob"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "Pinpoint Summit",
+     "kills": 60000000.0
+    }
+   ]
+  },
+  {
+   "map": 309,
+   "name": "Pinpoint Summit",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Demonblub"
+   ],
+   "amount": 16,
+   "exits": []
+  },
+  {
+   "map": 304,
+   "name": "Barnacle Curb",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Shellslug"
+   ],
+   "amount": 15,
+   "exits": [
+    {
+     "to": "Balloon Bay",
+     "kills": 5000000.0
+    }
+   ]
+  },
+  {
+   "map": 305,
+   "name": "Balloon Bay",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Balloonfish"
+   ],
+   "amount": 29,
+   "exits": [
+    {
+     "to": "Deep End of the Koipond",
+     "kills": 20000000.0
+    },
+    {
+     "to": "The Clamworks",
+     "kills": 1000000.0
+    }
+   ]
+  },
+  {
+   "map": 315,
+   "name": "Deep End of the Koipond",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Trench Fish"
+   ],
+   "amount": 17,
+   "exits": [
+    {
+     "to": "Minefield",
+     "kills": 2000000.0
+    }
+   ]
+  },
+  {
+   "map": 316,
+   "name": "Minefield",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Boomy Mine"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "Pirate Upper Deck",
+     "kills": 6000000.0
+    }
+   ]
+  },
+  {
+   "map": 317,
+   "name": "Pirate Upper Deck",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Pirate Underling"
+   ],
+   "amount": 23,
+   "exits": [
+    {
+     "to": "Pirate Mess Hall",
+     "kills": 1000000000.0
+    },
+    {
+     "to": "Sushi Perimeter",
+     "kills": 40000000.0
+    }
+   ]
+  },
+  {
+   "map": 325,
+   "name": "Pirate Mess Hall",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Pirate Deckhand"
+   ],
+   "amount": 33,
+   "exits": [
+    {
+     "to": "Dreadnaught Chamber",
+     "kills": 2000000000.0
+    }
+   ]
+  },
+  {
+   "map": 326,
+   "name": "Dreadnaught Chamber",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Dreadnaught Captain"
+   ],
+   "amount": 37,
+   "exits": []
+  },
+  {
+   "map": 318,
+   "name": "Sushi Perimeter",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Eggroll"
+   ],
+   "amount": 16,
+   "exits": [
+    {
+     "to": "Jellofish Fields",
+     "kills": 60000000.0
+    }
+   ]
+  },
+  {
+   "map": 319,
+   "name": "Jellofish Fields",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Jellofish"
+   ],
+   "amount": 21,
+   "exits": [
+    {
+     "to": "Where the Kelp Meets Trench",
+     "kills": 125000000.0
+    }
+   ]
+  },
+  {
+   "map": 320,
+   "name": "Where the Kelp Meets Trench",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Kelpfish"
+   ],
+   "amount": 18,
+   "exits": [
+    {
+     "to": "Trench Precipice",
+     "kills": 250000000.0
+    }
+   ]
+  },
+  {
+   "map": 321,
+   "name": "Trench Precipice",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Mantaray"
+   ],
+   "amount": 19,
+   "exits": [
+    {
+     "to": "The Glowing Underbelly",
+     "kills": 350000000.0
+    }
+   ]
+  },
+  {
+   "map": 322,
+   "name": "The Glowing Underbelly",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Glowfish"
+   ],
+   "amount": 20,
+   "exits": [
+    {
+     "to": "Ancient Fissure",
+     "kills": 500000000.0
+    }
+   ]
+  },
+  {
+   "map": 323,
+   "name": "Ancient Fissure",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Ancientfish"
+   ],
+   "amount": 16,
+   "exits": []
+  },
+  {
+   "map": 306,
+   "name": "The Clamworks",
+   "world": "Shimmerfin Deep",
+   "kind": "FIGHTING",
+   "targets": [
+    "Noble Clam"
+   ],
+   "amount": 25,
+   "exits": []
+  }
+ ]
+}

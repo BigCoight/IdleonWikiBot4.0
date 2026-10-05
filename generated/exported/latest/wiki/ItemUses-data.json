@@ -4,7 +4,7 @@
   "from": "1.22",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
   "items": 613,
-  "uses": 1752
+  "uses": 1778
  },
  "uses": [
   {
@@ -2582,6 +2582,14 @@
   {
    "item": "DesertA1",
    "ordering": 6,
+   "kind": "AnvilPoint",
+   "key": "86-100",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 14844
+  },
+  {
+   "item": "DesertA1",
+   "ordering": 7,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -2717,6 +2725,14 @@
   {
    "item": "DesertA3",
    "ordering": 3,
+   "kind": "AnvilPoint",
+   "key": "101-115",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 18449
+  },
+  {
+   "item": "DesertA3",
+   "ordering": 4,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -2724,7 +2740,7 @@
   },
   {
    "item": "DesertA3",
-   "ordering": 4,
+   "ordering": 5,
    "kind": "Quest",
    "key": "Speccius: More like 'Sleepius' lmao",
    "repository": "NpcRepo",
@@ -2837,6 +2853,14 @@
   {
    "item": "DesertB1",
    "ordering": 3,
+   "kind": "AnvilPoint",
+   "key": "116-130",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 22302
+  },
+  {
+   "item": "DesertB1",
+   "ordering": 4,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -2844,7 +2868,7 @@
   },
   {
    "item": "DesertB1",
-   "ordering": 4,
+   "ordering": 5,
    "kind": "Quest",
    "key": "Centurion: Which one of yous is the Mafia?",
    "repository": "NpcRepo",
@@ -2877,6 +2901,14 @@
   {
    "item": "DesertB3",
    "ordering": 2,
+   "kind": "AnvilPoint",
+   "key": "131-150",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 36119
+  },
+  {
+   "item": "DesertB3",
+   "ordering": 3,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -2917,6 +2949,14 @@
   {
    "item": "DesertC1",
    "ordering": 3,
+   "kind": "AnvilPoint",
+   "key": "151-175",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 56115
+  },
+  {
+   "item": "DesertC1",
+   "ordering": 4,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -2924,7 +2964,7 @@
   },
   {
    "item": "DesertC1",
-   "ordering": 4,
+   "ordering": 5,
    "kind": "Quest",
    "key": "Wellington: Findin' Fingerprints",
    "repository": "NpcRepo",
@@ -2941,6 +2981,14 @@
   {
    "item": "DesertC2",
    "ordering": 2,
+   "kind": "AnvilPoint",
+   "key": "176-200",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 69153
+  },
+  {
+   "item": "DesertC2",
+   "ordering": 3,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -2948,7 +2996,7 @@
   },
   {
    "item": "DesertC2",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "Quest",
    "key": "Wellington: Findin' Fingerprints",
    "repository": "NpcRepo",
@@ -3021,6 +3069,14 @@
   {
    "item": "DesertC4",
    "ordering": 1,
+   "kind": "AnvilPoint",
+   "key": "201-225",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 83052
+  },
+  {
+   "item": "DesertC4",
+   "ordering": 2,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -3028,7 +3084,7 @@
   },
   {
    "item": "DesertC4",
-   "ordering": 2,
+   "ordering": 3,
    "kind": "Quest",
    "key": "Djonnut: Genie Dieting",
    "repository": "NpcRepo",
@@ -3036,7 +3092,7 @@
   },
   {
    "item": "DesertC4",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "Quest",
    "key": "Lord of the Hunt: Pelt for the Pelt God",
    "repository": "NpcRepo",
@@ -6277,6 +6333,14 @@
   {
    "item": "Forest1",
    "ordering": 4,
+   "kind": "AnvilPoint",
+   "key": "56-70",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 8443
+  },
+  {
+   "item": "Forest1",
+   "ordering": 5,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -6340,6 +6404,14 @@
   {
    "item": "Forest3",
    "ordering": 5,
+   "kind": "AnvilPoint",
+   "key": "71-85",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 11503
+  },
+  {
+   "item": "Forest3",
+   "ordering": 6,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -6459,6 +6531,14 @@
   {
    "item": "GalaxyA1",
    "ordering": 4,
+   "kind": "AnvilPoint",
+   "key": "376-410",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 286469
+  },
+  {
+   "item": "GalaxyA1",
+   "ordering": 5,
    "kind": "PostOffice",
    "key": "Cosmic Carrier",
    "repository": "PostOfficeOrderRepo",
@@ -6466,7 +6546,7 @@
   },
   {
    "item": "GalaxyA1",
-   "ordering": 5,
+   "ordering": 6,
    "kind": "Quest",
    "key": "Nebula Neddy: Task Requirement Affirmative",
    "repository": "NpcRepo",
@@ -6474,7 +6554,7 @@
   },
   {
    "item": "GalaxyA1",
-   "ordering": 6,
+   "ordering": 7,
    "kind": "Quest",
    "key": "Rift Ripper: Entering The Rift...",
    "repository": "NpcRepo",
@@ -6562,6 +6642,14 @@
   {
    "item": "GalaxyA3",
    "ordering": 3,
+   "kind": "AnvilPoint",
+   "key": "411-440",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 276091
+  },
+  {
+   "item": "GalaxyA3",
+   "ordering": 4,
    "kind": "PostOffice",
    "key": "Cosmic Carrier",
    "repository": "PostOfficeOrderRepo",
@@ -6569,7 +6657,7 @@
   },
   {
    "item": "GalaxyA3",
-   "ordering": 4,
+   "ordering": 5,
    "kind": "Quest",
    "key": "Nebula Neddy: Task Requirement Affirmative",
    "repository": "NpcRepo",
@@ -6584,8 +6672,24 @@
    "quantity": 130000
   },
   {
+   "item": "GalaxyA4",
+   "ordering": 2,
+   "kind": "AnvilPoint",
+   "key": "441-470",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 305321
+  },
+  {
    "item": "GalaxyB1",
    "ordering": 1,
+   "kind": "AnvilPoint",
+   "key": "471-500",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 335497
+  },
+  {
+   "item": "GalaxyB1",
+   "ordering": 2,
    "kind": "PostOffice",
    "key": "Cosmic Carrier",
    "repository": "PostOfficeOrderRepo",
@@ -6625,6 +6729,14 @@
   {
    "item": "GalaxyB3",
    "ordering": 2,
+   "kind": "AnvilPoint",
+   "key": "501-540",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 495864
+  },
+  {
+   "item": "GalaxyB3",
+   "ordering": 3,
    "kind": "PostOffice",
    "key": "Cosmic Carrier",
    "repository": "PostOfficeOrderRepo",
@@ -6648,6 +6760,14 @@
   {
    "item": "GalaxyC1",
    "ordering": 1,
+   "kind": "AnvilPoint",
+   "key": "541-600",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 852041
+  },
+  {
+   "item": "GalaxyC1",
+   "ordering": 2,
    "kind": "PostOffice",
    "key": "Cosmic Carrier",
    "repository": "PostOfficeOrderRepo",
@@ -6790,6 +6910,14 @@
   {
    "item": "GalaxyC4",
    "ordering": 5,
+   "kind": "AnvilPoint",
+   "key": "601-700",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 1725270
+  },
+  {
+   "item": "GalaxyC4",
+   "ordering": 6,
    "kind": "PostOffice",
    "key": "Cosmic Carrier",
    "repository": "PostOfficeOrderRepo",
@@ -7163,6 +7291,14 @@
   {
    "item": "Grasslands1",
    "ordering": 9,
+   "kind": "AnvilPoint",
+   "key": "1-5",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 38
+  },
+  {
+   "item": "Grasslands1",
+   "ordering": 10,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -7195,6 +7331,14 @@
   {
    "item": "Grasslands2",
    "ordering": 4,
+   "kind": "AnvilPoint",
+   "key": "6-15",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 446
+  },
+  {
+   "item": "Grasslands2",
+   "ordering": 5,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -7202,7 +7346,7 @@
   },
   {
    "item": "Grasslands2",
-   "ordering": 5,
+   "ordering": 6,
    "kind": "Quest",
    "key": "Picnic Stowaway: The Most Important Meal of the Day",
    "repository": "NpcRepo",
@@ -7258,6 +7402,14 @@
   {
    "item": "Grasslands3",
    "ordering": 7,
+   "kind": "AnvilPoint",
+   "key": "16-25",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 1129
+  },
+  {
+   "item": "Grasslands3",
+   "ordering": 8,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -7265,7 +7417,7 @@
   },
   {
    "item": "Grasslands3",
-   "ordering": 8,
+   "ordering": 9,
    "kind": "Quest",
    "key": "Picnic Stowaway: The Most Important Meal of the Day",
    "repository": "NpcRepo",
@@ -7273,7 +7425,7 @@
   },
   {
    "item": "Grasslands3",
-   "ordering": 9,
+   "ordering": 10,
    "kind": "Quest",
    "key": "Funguy: Mushroom Munchies",
    "repository": "NpcRepo",
@@ -7633,6 +7785,14 @@
   {
    "item": "Jungle1",
    "ordering": 7,
+   "kind": "AnvilPoint",
+   "key": "26-40",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 3342
+  },
+  {
+   "item": "Jungle1",
+   "ordering": 8,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -7640,7 +7800,7 @@
   },
   {
    "item": "Jungle1",
-   "ordering": 8,
+   "ordering": 9,
    "kind": "Quest",
    "key": "Hamish: Slime for Storage",
    "repository": "NpcRepo",
@@ -7648,7 +7808,7 @@
   },
   {
    "item": "Jungle1",
-   "ordering": 9,
+   "ordering": 10,
    "kind": "Quest",
    "key": "Funguy: Mushroom Munchies",
    "repository": "NpcRepo",
@@ -7688,6 +7848,14 @@
   {
    "item": "Jungle3",
    "ordering": 1,
+   "kind": "AnvilPoint",
+   "key": "41-55",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 5710
+  },
+  {
+   "item": "Jungle3",
+   "ordering": 2,
    "kind": "PostOffice",
    "key": "Dudes Next Door",
    "repository": "PostOfficeOrderRepo",
@@ -7695,7 +7863,7 @@
   },
   {
    "item": "Jungle3",
-   "ordering": 2,
+   "ordering": 3,
    "kind": "Quest",
    "key": "Stiltzcho: Investigator by Day, Prankster by Night",
    "repository": "NpcRepo",
@@ -11241,6 +11409,14 @@
   {
    "item": "SnowA2",
    "ordering": 6,
+   "kind": "AnvilPoint",
+   "key": "226-250",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 97751
+  },
+  {
+   "item": "SnowA2",
+   "ordering": 7,
    "kind": "PostOffice",
    "key": "Alpine Suppliers",
    "repository": "PostOfficeOrderRepo",
@@ -11248,7 +11424,7 @@
   },
   {
    "item": "SnowA2",
-   "ordering": 7,
+   "ordering": 8,
    "kind": "Quest",
    "key": "Djonnut: The Blue New World",
    "repository": "NpcRepo",
@@ -11256,7 +11432,7 @@
   },
   {
    "item": "SnowA2",
-   "ordering": 8,
+   "ordering": 9,
    "kind": "Quest",
    "key": "Iceland Irwin: Crikey, it's cold out!",
    "repository": "NpcRepo",
@@ -11321,6 +11497,14 @@
   {
    "item": "SnowA4",
    "ordering": 1,
+   "kind": "AnvilPoint",
+   "key": "351-375",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 181978
+  },
+  {
+   "item": "SnowA4",
+   "ordering": 2,
    "kind": "PostOffice",
    "key": "Alpine Suppliers",
    "repository": "PostOfficeOrderRepo",
@@ -11337,6 +11521,14 @@
   {
    "item": "SnowB1",
    "ordering": 2,
+   "kind": "AnvilPoint",
+   "key": "251-280",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 137768
+  },
+  {
+   "item": "SnowB1",
+   "ordering": 3,
    "kind": "PostOffice",
    "key": "Alpine Suppliers",
    "repository": "PostOfficeOrderRepo",
@@ -11344,7 +11536,7 @@
   },
   {
    "item": "SnowB1",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "Quest",
    "key": "Djonnut: The Blue New World",
    "repository": "NpcRepo",
@@ -11439,6 +11631,14 @@
   {
    "item": "SnowB3",
    "ordering": 2,
+   "kind": "AnvilPoint",
+   "key": "281-310",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 161274
+  },
+  {
+   "item": "SnowB3",
+   "ordering": 3,
    "kind": "PostOffice",
    "key": "Alpine Suppliers",
    "repository": "PostOfficeOrderRepo",
@@ -11509,6 +11709,14 @@
   {
    "item": "SnowC1",
    "ordering": 4,
+   "kind": "AnvilPoint",
+   "key": "311-350",
+   "repository": "AnvilPointCostRepo",
+   "quantity": 253626
+  },
+  {
+   "item": "SnowC1",
+   "ordering": 5,
    "kind": "PostOffice",
    "key": "Alpine Suppliers",
    "repository": "PostOfficeOrderRepo",

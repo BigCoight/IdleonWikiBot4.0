@@ -36,7 +36,7 @@
 #
 # Twenty-four of the forty-nine are mentions, and four of those are one word that
 # happens to be an item id -- `GuildIconRepo.colour = "Gold"`,
-# `CookingMealRepo.bonusKey = "Cash"`, `DungeonPassiveRepo.levelUpText = "EXP"`, and
+# `CookingMealRepo.bonusKey = "Cash"`, `DungeonPassiveRepo.statKey = "EXP"`, and
 # `ObolRarityRepo`'s keys `Gold` and `Void`. A larger family of the same thing is
 # the resource nodes: `Copper`, `OakTree`, `Fish1` and `Bug1` are monster ids in
 # `MonsterRepo` and `CardRepo` *and* item ids, and the two are different things.
@@ -227,7 +227,7 @@ reason = "the colour word `Gold` collides with an item id"
 [[route]]
 repository = "DungeonPassiveRepo"
 verdict = "Mention"
-fields = "passives[].levelUpText"
+fields = "passives[].statKey"
 sample = 1
 reason = "the stat key `EXP` collides with an item id"
 

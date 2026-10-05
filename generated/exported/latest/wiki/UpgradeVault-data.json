@@ -1310,5 +1310,117 @@
    "extraLevels": null,
    "everyLevels": null
   }
+ ],
+ "glimbo": [
+  {
+   "item": "Char Coral",
+   "vault": "Monster Tax",
+   "bogo": true
+  },
+  {
+   "item": "Divinity Pearl",
+   "vault": "Wicked Smart",
+   "bogo": true
+  },
+  {
+   "item": "Spontaneity Salts",
+   "vault": "Major Discount",
+   "bogo": false
+  },
+  {
+   "item": "Dioxide Synthesis",
+   "vault": "Go Go Secret Owl",
+   "bogo": true
+  },
+  {
+   "item": "Immaculate Eye",
+   "vault": "Vault Mastery",
+   "bogo": false
+  },
+  {
+   "item": "Purbunni",
+   "vault": "Active Murdering",
+   "bogo": false
+  },
+  {
+   "item": "Purple Salt",
+   "vault": "Go Go Secret Kangaroo Mouse",
+   "bogo": true
+  },
+  {
+   "item": "Neon Coral",
+   "vault": "Critters 'n Souls",
+   "bogo": true
+  },
+  {
+   "item": "Nullo Salt",
+   "vault": "Kitchen Dream-mare",
+   "bogo": true
+  },
+  {
+   "item": "Diamond Duck",
+   "vault": "Foraging Forever",
+   "bogo": true
+  },
+  {
+   "item": "24 HR Time Candy",
+   "vault": "Teh TOM",
+   "bogo": false
+  },
+  {
+   "item": "Crosslink Salt",
+   "vault": "Pet Punchies",
+   "bogo": true
+  },
+  {
+   "item": "Propagated Salt",
+   "vault": "Vault Mastery II",
+   "bogo": false
+  },
+  {
+   "item": "Deepsea Soul",
+   "vault": "Artifact Find Chance",
+   "bogo": true
+  },
+  {
+   "item": "Zenith Cluster",
+   "vault": "Go Go Bubba the Seal",
+   "bogo": true
+  },
+  {
+   "item": "Pirate Anchor",
+   "vault": "Mega Bits",
+   "bogo": true
+  },
+  {
+   "item": "Voodofish",
+   "vault": "Divinity Points",
+   "bogo": true
+  },
+  {
+   "item": "Cooking Ladle",
+   "vault": "Better Captains",
+   "bogo": true
+  },
+  {
+   "item": "Tuttle",
+   "vault": "Finders Keepers",
+   "bogo": true
+  },
+  {
+   "item": "Chapter Five 'Sunken Plunder'",
+   "vault": "Bigger Better Beans",
+   "bogo": true
+  },
+  {
+   "item": "Silver Pen",
+   "vault": "Rest of the Essentials",
+   "bogo": true
+  },
+  {
+   "item": "Anionic Salt",
+   "vault": "Vault Mastery III",
+   "bogo": false
+  }
  ]
 }

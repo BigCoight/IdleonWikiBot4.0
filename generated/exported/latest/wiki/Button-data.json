@@ -1,0 +1,3220 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "tasks": [
+  {
+   "text": "Have a total of { STR or more"
+  },
+  {
+   "text": "Have a total of { AGI or more"
+  },
+  {
+   "text": "Have a total of { WIS or more"
+  },
+  {
+   "text": "Have a total of { LUK or more"
+  },
+  {
+   "text": "Have { of the 1st type of Deathbringer Bones in your Grimoire"
+  },
+  {
+   "text": "Have { of the 2nd type of Windwalker Dust in your Compass"
+  },
+  {
+   "text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract"
+  },
+  {
+   "text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract"
+  },
+  {
+   "text": "Level up your DRAGON Statue to at least LV {"
+  },
+  {
+   "text": "Level up your MINING Statue to at least LV {"
+  },
+  {
+   "text": "Level up your LUMBERBOB Statue to at least LV {"
+  },
+  {
+   "text": "Level up your OCEANMAN Statue to at least LV {"
+  },
+  {
+   "text": "Level up your OL RELIABLE Statue to at least LV {"
+  },
+  {
+   "text": "Level up your BOX Statue to at least LV {"
+  },
+  {
+   "text": "Level up your TWOSOUL Statue to at least LV {"
+  },
+  {
+   "text": "Have a {x Class EXP multi or higher"
+  },
+  {
+   "text": "Have a {x Drop Rate multi or higher"
+  },
+  {
+   "text": "Level up your Crystallin Stamp to at least LV {"
+  },
+  {
+   "text": "Level up your Roid Ragin Bubble to at least LV {"
+  },
+  {
+   "text": "Level up your Swift Steppin Bubble to at least LV {"
+  },
+  {
+   "text": "Level up your Stable Jenius Bubble to at least LV {"
+  },
+  {
+   "text": "Have a Construction Build Rate of at least {/hr"
+  },
+  {
+   "text": "Have a 3d Printer sample of Copper Ore of at least {/hr"
+  },
+  {
+   "text": "Save up { Feathers for your pal Orion"
+  },
+  {
+   "text": "Have a total of { Waves, according to your Miniature Soul Apparatus"
+  },
+  {
+   "text": "Have a Breeding Mob with at least { power in your 1st storage slot"
+  },
+  {
+   "text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds"
+  },
+  {
+   "text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking"
+  },
+  {
+   "text": "Level up your Sausy Sausage meal to at least LV {"
+  },
+  {
+   "text": "Have a Tome Score of at least { PTS"
+  },
+  {
+   "text": "Reach Laboratory LV { or higher"
+  },
+  {
+   "text": "Reach Sneaking LV { or higher"
+  },
+  {
+   "text": "Reach Spelunking LV { or higher"
+  },
+  {
+   "text": "Reach Mining LV { or higher"
+  },
+  {
+   "text": "Reach Choppin LV { or higher"
+  },
+  {
+   "text": "Reach Divinity LV { or higher"
+  },
+  {
+   "text": "Save up { Divinity PTS"
+  },
+  {
+   "text": "Save up { bars of gold in Sailing"
+  },
+  {
+   "text": "Have a total Artifact Find Chance multi of {x or higher in Sailing"
+  },
+  {
+   "text": "Save up { Gaming Bits"
+  },
+  {
+   "text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell"
+  },
+  {
+   "text": "Have a total Palette Multi of {x or higher in Gaming"
+  },
+  {
+   "text": "Find at least { items, as shown by the Slab"
+  },
+  {
+   "text": "Save up { White Essence in Summoning"
+  },
+  {
+   "text": "Reach a total of { Total Career Wins in Summoning"
+  },
+  {
+   "text": "Check a Crop Transfer Ticket worth at least { Magic Beans"
+  },
+  {
+   "text": "Save up { Jade from the Ninja Castle"
+  },
+  {
+   "text": "Have a total of {% Golden Food Bonus, as shown by The Beanstalk"
+  },
+  {
+   "text": "Find a total of { Crops, as shown by your Crop Scientist"
+  },
+  {
+   "text": "Have a max damage range of { crystal damage, as shown in Player Info"
+  },
+  {
+   "text": "Have a total Spelunking POW of { or more"
+  },
+  {
+   "text": "Have a Best Depth of at least { in Chucklemire"
+  },
+  {
+   "text": "Save up { Coins in your inventory... like, money, those coins"
+  },
+  {
+   "text": "Reach Showdown { or higher at the Emperor's Castle in World 6"
+  },
+  {
+   "text": "Save up { Bucks at your Sushi Station"
+  },
+  {
+   "text": "Save up { Fish for your pal Poppy"
+  },
+  {
+   "text": "Save up { Meat Slices for best friend Bubba"
+  }
+ ],
+ "bonuses": [
+  {
+   "label": "}x Res. XP",
+   "perPress": 2.0
+  },
+  {
+   "label": "}x Minehead",
+   "perPress": 3.0
+  },
+  {
+   "label": "}x Sushi",
+   "perPress": 2.0
+  },
+  {
+   "label": "}x Arti. Odds",
+   "perPress": 2.0
+  },
+  {
+   "label": "}x Xtra",
+   "perPress": 4.0
+  },
+  {
+   "label": "}x Spelunk",
+   "perPress": 5.0
+  },
+  {
+   "label": "}x Cooking SPD",
+   "perPress": 4.0
+  },
+  {
+   "label": "}x Crop Evo",
+   "perPress": 25.0
+  },
+  {
+   "label": "+{% Class XP",
+   "perPress": 5.0
+  }
+ ],
+ "presses": [
+  {
+   "press": 1,
+   "task": 42,
+   "requirement": 500.0,
+   "bonus": 0
+  },
+  {
+   "press": 2,
+   "task": 32,
+   "requirement": 27.0,
+   "bonus": 0
+  },
+  {
+   "press": 3,
+   "task": 15,
+   "requirement": 132.0,
+   "bonus": 0
+  },
+  {
+   "press": 4,
+   "task": 6,
+   "requirement": 2222.0,
+   "bonus": 0
+  },
+  {
+   "press": 5,
+   "task": 28,
+   "requirement": 27.0,
+   "bonus": 0
+  },
+  {
+   "press": 6,
+   "task": 34,
+   "requirement": 78.0,
+   "bonus": 1
+  },
+  {
+   "press": 7,
+   "task": 3,
+   "requirement": 506.0,
+   "bonus": 1
+  },
+  {
+   "press": 8,
+   "task": 19,
+   "requirement": 254.0,
+   "bonus": 1
+  },
+  {
+   "press": 9,
+   "task": 54,
+   "requirement": 10395333.0,
+   "bonus": 1
+  },
+  {
+   "press": 10,
+   "task": 11,
+   "requirement": 114.0,
+   "bonus": 1
+  },
+  {
+   "press": 11,
+   "task": 11,
+   "requirement": 115.0,
+   "bonus": 2
+  },
+  {
+   "press": 12,
+   "task": 24,
+   "requirement": 539.0,
+   "bonus": 2
+  },
+  {
+   "press": 13,
+   "task": 38,
+   "requirement": 1546.0,
+   "bonus": 2
+  },
+  {
+   "press": 14,
+   "task": 37,
+   "requirement": 4898011.0,
+   "bonus": 2
+  },
+  {
+   "press": 15,
+   "task": 23,
+   "requirement": 291929260254.0,
+   "bonus": 2
+  },
+  {
+   "press": 16,
+   "task": 1,
+   "requirement": 1935.0,
+   "bonus": 3
+  },
+  {
+   "press": 17,
+   "task": 2,
+   "requirement": 2022.0,
+   "bonus": 3
+  },
+  {
+   "press": 18,
+   "task": 22,
+   "requirement": 1076126.0,
+   "bonus": 3
+  },
+  {
+   "press": 19,
+   "task": 16,
+   "requirement": 43.0,
+   "bonus": 3
+  },
+  {
+   "press": 20,
+   "task": 14,
+   "requirement": 129.0,
+   "bonus": 3
+  },
+  {
+   "press": 21,
+   "task": 9,
+   "requirement": 130.0,
+   "bonus": 4
+  },
+  {
+   "press": 22,
+   "task": 9,
+   "requirement": 132.0,
+   "bonus": 4
+  },
+  {
+   "press": 23,
+   "task": 26,
+   "requirement": 274680.0,
+   "bonus": 4
+  },
+  {
+   "press": 24,
+   "task": 31,
+   "requirement": 299.0,
+   "bonus": 4
+  },
+  {
+   "press": 25,
+   "task": 47,
+   "requirement": 2900.0,
+   "bonus": 4
+  },
+  {
+   "press": 26,
+   "task": 13,
+   "requirement": 138.0,
+   "bonus": 5
+  },
+  {
+   "press": 27,
+   "task": 5,
+   "requirement": 142242.0,
+   "bonus": 5
+  },
+  {
+   "press": 28,
+   "task": 41,
+   "requirement": 18.0,
+   "bonus": 5
+  },
+  {
+   "press": 29,
+   "task": 26,
+   "requirement": 361832.0,
+   "bonus": 5
+  },
+  {
+   "press": 30,
+   "task": 4,
+   "requirement": 607503.0,
+   "bonus": 5
+  },
+  {
+   "press": 31,
+   "task": 18,
+   "requirement": 561.0,
+   "bonus": 6
+  },
+  {
+   "press": 32,
+   "task": 28,
+   "requirement": 38.0,
+   "bonus": 6
+  },
+  {
+   "press": 33,
+   "task": 34,
+   "requirement": 91.0,
+   "bonus": 6
+  },
+  {
+   "press": 34,
+   "task": 15,
+   "requirement": 10070.0,
+   "bonus": 6
+  },
+  {
+   "press": 35,
+   "task": 0,
+   "requirement": 4466.0,
+   "bonus": 6
+  },
+  {
+   "press": 36,
+   "task": 56,
+   "requirement": 133175523.0,
+   "bonus": 7
+  },
+  {
+   "press": 37,
+   "task": 13,
+   "requirement": 154.0,
+   "bonus": 7
+  },
+  {
+   "press": 38,
+   "task": 35,
+   "requirement": 193.0,
+   "bonus": 7
+  },
+  {
+   "press": 39,
+   "task": 40,
+   "requirement": 4775.0,
+   "bonus": 7
+  },
+  {
+   "press": 40,
+   "task": 20,
+   "requirement": 765.0,
+   "bonus": 7
+  },
+  {
+   "press": 41,
+   "task": 21,
+   "requirement": 6639077582.0,
+   "bonus": 8
+  },
+  {
+   "press": 42,
+   "task": 7,
+   "requirement": 104217.0,
+   "bonus": 8
+  },
+  {
+   "press": 43,
+   "task": 8,
+   "requirement": 163.0,
+   "bonus": 8
+  },
+  {
+   "press": 44,
+   "task": 42,
+   "requirement": 758.0,
+   "bonus": 8
+  },
+  {
+   "press": 45,
+   "task": 30,
+   "requirement": 232.0,
+   "bonus": 8
+  },
+  {
+   "press": 46,
+   "task": 52,
+   "requirement": 3.6722007727913363e+17,
+   "bonus": 0
+  },
+  {
+   "press": 47,
+   "task": 17,
+   "requirement": 99.0,
+   "bonus": 0
+  },
+  {
+   "press": 48,
+   "task": 12,
+   "requirement": 171.0,
+   "bonus": 0
+  },
+  {
+   "press": 49,
+   "task": 2,
+   "requirement": 8271.0,
+   "bonus": 0
+  },
+  {
+   "press": 50,
+   "task": 31,
+   "requirement": 411.0,
+   "bonus": 0
+  },
+  {
+   "press": 51,
+   "task": 45,
+   "requirement": 184202.0,
+   "bonus": 1
+  },
+  {
+   "press": 52,
+   "task": 12,
+   "requirement": 177.0,
+   "bonus": 1
+  },
+  {
+   "press": 53,
+   "task": 22,
+   "requirement": 143313697.0,
+   "bonus": 1
+  },
+  {
+   "press": 54,
+   "task": 33,
+   "requirement": 102.0,
+   "bonus": 1
+  },
+  {
+   "press": 55,
+   "task": 37,
+   "requirement": 734913031.0,
+   "bonus": 1
+  },
+  {
+   "press": 56,
+   "task": 6,
+   "requirement": 2022358.0,
+   "bonus": 2
+  },
+  {
+   "press": 57,
+   "task": 0,
+   "requirement": 11763.0,
+   "bonus": 2
+  },
+  {
+   "press": 58,
+   "task": 25,
+   "requirement": 91380.0,
+   "bonus": 2
+  },
+  {
+   "press": 59,
+   "task": 24,
+   "requirement": 703.0,
+   "bonus": 2
+  },
+  {
+   "press": 60,
+   "task": 39,
+   "requirement": 1.4130386091738736e+37,
+   "bonus": 2
+  },
+  {
+   "press": 61,
+   "task": 10,
+   "requirement": 190.0,
+   "bonus": 3
+  },
+  {
+   "press": 62,
+   "task": 4,
+   "requirement": 121275326.0,
+   "bonus": 3
+  },
+  {
+   "press": 63,
+   "task": 33,
+   "requirement": 106.0,
+   "bonus": 3
+  },
+  {
+   "press": 64,
+   "task": 53,
+   "requirement": 57.0,
+   "bonus": 3
+  },
+  {
+   "press": 65,
+   "task": 19,
+   "requirement": 1808.0,
+   "bonus": 3
+  },
+  {
+   "press": 66,
+   "task": 17,
+   "requirement": 129.0,
+   "bonus": 4
+  },
+  {
+   "press": 67,
+   "task": 29,
+   "requirement": 10293.0,
+   "bonus": 4
+  },
+  {
+   "press": 68,
+   "task": 30,
+   "requirement": 301.0,
+   "bonus": 4
+  },
+  {
+   "press": 69,
+   "task": 10,
+   "requirement": 202.0,
+   "bonus": 4
+  },
+  {
+   "press": 70,
+   "task": 5,
+   "requirement": 84085771.0,
+   "bonus": 4
+  },
+  {
+   "press": 71,
+   "task": 36,
+   "requirement": 789746957.0,
+   "bonus": 5
+  },
+  {
+   "press": 72,
+   "task": 39,
+   "requirement": 7.509466514979724e+42,
+   "bonus": 5
+  },
+  {
+   "press": 73,
+   "task": 23,
+   "requirement": 4.770574165868067e+21,
+   "bonus": 5
+  },
+  {
+   "press": 74,
+   "task": 1,
+   "requirement": 24859.0,
+   "bonus": 5
+  },
+  {
+   "press": 75,
+   "task": 41,
+   "requirement": 47.0,
+   "bonus": 5
+  },
+  {
+   "press": 76,
+   "task": 21,
+   "requirement": 478468405627.0,
+   "bonus": 6
+  },
+  {
+   "press": 77,
+   "task": 16,
+   "requirement": 254.0,
+   "bonus": 6
+  },
+  {
+   "press": 78,
+   "task": 8,
+   "requirement": 216.0,
+   "bonus": 6
+  },
+  {
+   "press": 79,
+   "task": 32,
+   "requirement": 127.0,
+   "bonus": 6
+  },
+  {
+   "press": 80,
+   "task": 27,
+   "requirement": 9.0,
+   "bonus": 6
+  },
+  {
+   "press": 81,
+   "task": 27,
+   "requirement": 9.0,
+   "bonus": 7
+  },
+  {
+   "press": 82,
+   "task": 7,
+   "requirement": 9697501.0,
+   "bonus": 7
+  },
+  {
+   "press": 83,
+   "task": 14,
+   "requirement": 223.0,
+   "bonus": 7
+  },
+  {
+   "press": 84,
+   "task": 44,
+   "requirement": 216.0,
+   "bonus": 7
+  },
+  {
+   "press": 85,
+   "task": 36,
+   "requirement": 2999062754.0,
+   "bonus": 7
+  },
+  {
+   "press": 86,
+   "task": 20,
+   "requirement": 3724.0,
+   "bonus": 8
+  },
+  {
+   "press": 87,
+   "task": 3,
+   "requirement": 11666.0,
+   "bonus": 8
+  },
+  {
+   "press": 88,
+   "task": 35,
+   "requirement": 318.0,
+   "bonus": 8
+  },
+  {
+   "press": 89,
+   "task": 25,
+   "requirement": 184925.0,
+   "bonus": 8
+  },
+  {
+   "press": 90,
+   "task": 48,
+   "requirement": 159.0,
+   "bonus": 8
+  },
+  {
+   "press": 91,
+   "task": 40,
+   "requirement": 40560.0,
+   "bonus": 0
+  },
+  {
+   "press": 92,
+   "task": 38,
+   "requirement": 27281.0,
+   "bonus": 0
+  },
+  {
+   "press": 93,
+   "task": 18,
+   "requirement": 4737.0,
+   "bonus": 0
+  },
+  {
+   "press": 94,
+   "task": 50,
+   "requirement": 1.075138100970878e+17,
+   "bonus": 0
+  },
+  {
+   "press": 95,
+   "task": 29,
+   "requirement": 13982.0,
+   "bonus": 0
+  },
+  {
+   "press": 96,
+   "task": 43,
+   "requirement": 6.677570304223297e+19,
+   "bonus": 1
+  },
+  {
+   "press": 97,
+   "task": 55,
+   "requirement": 1.959553324262941e+19,
+   "bonus": 1
+  },
+  {
+   "press": 98,
+   "task": 49,
+   "requirement": 426943.0,
+   "bonus": 1
+  },
+  {
+   "press": 99,
+   "task": 46,
+   "requirement": 9.956824444577827e+44,
+   "bonus": 1
+  },
+  {
+   "press": 100,
+   "task": 51,
+   "requirement": 90.0,
+   "bonus": 1
+  },
+  {
+   "press": 101,
+   "task": 42,
+   "requirement": 1100.0,
+   "bonus": 2
+  },
+  {
+   "press": 102,
+   "task": 32,
+   "requirement": 157.0,
+   "bonus": 2
+  },
+  {
+   "press": 103,
+   "task": 15,
+   "requirement": 155302954.0,
+   "bonus": 2
+  },
+  {
+   "press": 104,
+   "task": 6,
+   "requirement": 1089659844.0,
+   "bonus": 2
+  },
+  {
+   "press": 105,
+   "task": 28,
+   "requirement": 67.0,
+   "bonus": 2
+  },
+  {
+   "press": 106,
+   "task": 34,
+   "requirement": 128.0,
+   "bonus": 3
+  },
+  {
+   "press": 107,
+   "task": 3,
+   "requirement": 25562.0,
+   "bonus": 3
+  },
+  {
+   "press": 108,
+   "task": 19,
+   "requirement": 7937.0,
+   "bonus": 3
+  },
+  {
+   "press": 109,
+   "task": 54,
+   "requirement": 5.337258326178814e+19,
+   "bonus": 3
+  },
+  {
+   "press": 110,
+   "task": 11,
+   "requirement": 264.0,
+   "bonus": 3
+  },
+  {
+   "press": 111,
+   "task": 11,
+   "requirement": 265.0,
+   "bonus": 4
+  },
+  {
+   "press": 112,
+   "task": 24,
+   "requirement": 889.0,
+   "bonus": 4
+  },
+  {
+   "press": 113,
+   "task": 38,
+   "requirement": 58509.0,
+   "bonus": 4
+  },
+  {
+   "press": 114,
+   "task": 37,
+   "requirement": 995094013732.0,
+   "bonus": 4
+  },
+  {
+   "press": 115,
+   "task": 23,
+   "requirement": 1.1868710380581243e+29,
+   "bonus": 4
+  },
+  {
+   "press": 116,
+   "task": 1,
+   "requirement": 157897.0,
+   "bonus": 5
+  },
+  {
+   "press": 117,
+   "task": 2,
+   "requirement": 165002.0,
+   "bonus": 5
+  },
+  {
+   "press": 118,
+   "task": 22,
+   "requirement": 1263709706710.0,
+   "bonus": 5
+  },
+  {
+   "press": 119,
+   "task": 16,
+   "requirement": 917.0,
+   "bonus": 5
+  },
+  {
+   "press": 120,
+   "task": 14,
+   "requirement": 279.0,
+   "bonus": 5
+  },
+  {
+   "press": 121,
+   "task": 9,
+   "requirement": 280.0,
+   "bonus": 6
+  },
+  {
+   "press": 122,
+   "task": 9,
+   "requirement": 282.0,
+   "bonus": 6
+  },
+  {
+   "press": 123,
+   "task": 26,
+   "requirement": 27132834.0,
+   "bonus": 6
+  },
+  {
+   "press": 124,
+   "task": 31,
+   "requirement": 729.0,
+   "bonus": 6
+  },
+  {
+   "press": 125,
+   "task": 47,
+   "requirement": 12900.0,
+   "bonus": 6
+  },
+  {
+   "press": 126,
+   "task": 13,
+   "requirement": 288.0,
+   "bonus": 7
+  },
+  {
+   "press": 127,
+   "task": 5,
+   "requirement": 397034181154.0,
+   "bonus": 7
+  },
+  {
+   "press": 128,
+   "task": 41,
+   "requirement": 140.0,
+   "bonus": 7
+  },
+  {
+   "press": 129,
+   "task": 26,
+   "requirement": 35741704.0,
+   "bonus": 7
+  },
+  {
+   "press": 130,
+   "task": 4,
+   "requirement": 9370201858626.0,
+   "bonus": 7
+  },
+  {
+   "press": 131,
+   "task": 18,
+   "requirement": 17510.0,
+   "bonus": 8
+  },
+  {
+   "press": 132,
+   "task": 28,
+   "requirement": 78.0,
+   "bonus": 8
+  },
+  {
+   "press": 133,
+   "task": 34,
+   "requirement": 141.0,
+   "bonus": 8
+  },
+  {
+   "press": 134,
+   "task": 15,
+   "requirement": 11825316330.0,
+   "bonus": 8
+  },
+  {
+   "press": 135,
+   "task": 0,
+   "requirement": 364404.0,
+   "bonus": 8
+  },
+  {
+   "press": 136,
+   "task": 56,
+   "requirement": 156389808458965.0,
+   "bonus": 0
+  },
+  {
+   "press": 137,
+   "task": 13,
+   "requirement": 304.0,
+   "bonus": 0
+  },
+  {
+   "press": 138,
+   "task": 35,
+   "requirement": 443.0,
+   "bonus": 0
+  },
+  {
+   "press": 139,
+   "task": 40,
+   "requirement": 292244.0,
+   "bonus": 0
+  },
+  {
+   "press": 140,
+   "task": 20,
+   "requirement": 23864.0,
+   "bonus": 0
+  },
+  {
+   "press": 141,
+   "task": 21,
+   "requirement": 1348814083718655.0,
+   "bonus": 1
+  },
+  {
+   "press": 142,
+   "task": 7,
+   "requirement": 8704447225.0,
+   "bonus": 1
+  },
+  {
+   "press": 143,
+   "task": 8,
+   "requirement": 313.0,
+   "bonus": 1
+  },
+  {
+   "press": 144,
+   "task": 42,
+   "requirement": 1358.0,
+   "bonus": 1
+  },
+  {
+   "press": 145,
+   "task": 30,
+   "requirement": 532.0,
+   "bonus": 1
+  },
+  {
+   "press": 146,
+   "task": 52,
+   "requirement": 3.9636585466715804e+36,
+   "bonus": 2
+  },
+  {
+   "press": 147,
+   "task": 17,
+   "requirement": 259.0,
+   "bonus": 2
+  },
+  {
+   "press": 148,
+   "task": 12,
+   "requirement": 321.0,
+   "bonus": 2
+  },
+  {
+   "press": 149,
+   "task": 2,
+   "requirement": 674856.0,
+   "bonus": 2
+  },
+  {
+   "press": 150,
+   "task": 31,
+   "requirement": 841.0,
+   "bonus": 2
+  },
+  {
+   "press": 151,
+   "task": 45,
+   "requirement": 62499967.0,
+   "bonus": 3
+  },
+  {
+   "press": 152,
+   "task": 12,
+   "requirement": 327.0,
+   "bonus": 3
+  },
+  {
+   "press": 153,
+   "task": 22,
+   "requirement": 168295201645061.0,
+   "bonus": 3
+  },
+  {
+   "press": 154,
+   "task": 33,
+   "requirement": 152.0,
+   "bonus": 3
+  },
+  {
+   "press": 155,
+   "task": 37,
+   "requirement": 149307043695973.0,
+   "bonus": 3
+  },
+  {
+   "press": 156,
+   "task": 6,
+   "requirement": 991615293540.0,
+   "bonus": 4
+  },
+  {
+   "press": 157,
+   "task": 0,
+   "requirement": 959713.0,
+   "bonus": 4
+  },
+  {
+   "press": 158,
+   "task": 25,
+   "requirement": 888003.0,
+   "bonus": 4
+  },
+  {
+   "press": 159,
+   "task": 24,
+   "requirement": 1053.0,
+   "bonus": 4
+  },
+  {
+   "press": 160,
+   "task": 39,
+   "requirement": 7.282483350946405e+84,
+   "bonus": 4
+  },
+  {
+   "press": 161,
+   "task": 10,
+   "requirement": 340.0,
+   "bonus": 5
+  },
+  {
+   "press": 162,
+   "task": 4,
+   "requirement": 1870566622015761.0,
+   "bonus": 5
+  },
+  {
+   "press": 163,
+   "task": 33,
+   "requirement": 156.0,
+   "bonus": 5
+  },
+  {
+   "press": 164,
+   "task": 53,
+   "requirement": 107.0,
+   "bonus": 5
+  },
+  {
+   "press": 165,
+   "task": 19,
+   "requirement": 56396.0,
+   "bonus": 5
+  },
+  {
+   "press": 166,
+   "task": 17,
+   "requirement": 289.0,
+   "bonus": 6
+  },
+  {
+   "press": 167,
+   "task": 29,
+   "requirement": 30737.0,
+   "bonus": 6
+  },
+  {
+   "press": 168,
+   "task": 30,
+   "requirement": 601.0,
+   "bonus": 6
+  },
+  {
+   "press": 169,
+   "task": 10,
+   "requirement": 352.0,
+   "bonus": 6
+  },
+  {
+   "press": 170,
+   "task": 5,
+   "requirement": 234704509534597.0,
+   "bonus": 6
+  },
+  {
+   "press": 171,
+   "task": 36,
+   "requirement": 10883196658208.0,
+   "bonus": 7
+  },
+  {
+   "press": 172,
+   "task": 39,
+   "requirement": 3.8702102345103074e+90,
+   "bonus": 7
+  },
+  {
+   "press": 173,
+   "task": 23,
+   "requirement": 1.9395302503943986e+39,
+   "bonus": 7
+  },
+  {
+   "press": 174,
+   "task": 1,
+   "requirement": 2028235.0,
+   "bonus": 7
+  },
+  {
+   "press": 175,
+   "task": 41,
+   "requirement": 372.0,
+   "bonus": 7
+  },
+  {
+   "press": 176,
+   "task": 21,
+   "requirement": 9.720701651460464e+16,
+   "bonus": 8
+  },
+  {
+   "press": 177,
+   "task": 16,
+   "requirement": 5388.0,
+   "bonus": 8
+  },
+  {
+   "press": 178,
+   "task": 8,
+   "requirement": 366.0,
+   "bonus": 8
+  },
+  {
+   "press": 179,
+   "task": 32,
+   "requirement": 257.0,
+   "bonus": 8
+  },
+  {
+   "press": 180,
+   "task": 27,
+   "requirement": 14.0,
+   "bonus": 8
+  },
+  {
+   "press": 181,
+   "task": 27,
+   "requirement": 14.0,
+   "bonus": 0
+  },
+  {
+   "press": 182,
+   "task": 7,
+   "requirement": 809957261426.0,
+   "bonus": 0
+  },
+  {
+   "press": 183,
+   "task": 14,
+   "requirement": 373.0,
+   "bonus": 0
+  },
+  {
+   "press": 184,
+   "task": 44,
+   "requirement": 416.0,
+   "bonus": 0
+  },
+  {
+   "press": 185,
+   "task": 36,
+   "requirement": 41328921198080.0,
+   "bonus": 0
+  },
+  {
+   "press": 186,
+   "task": 20,
+   "requirement": 116143.0,
+   "bonus": 1
+  },
+  {
+   "press": 187,
+   "task": 3,
+   "requirement": 589198.0,
+   "bonus": 1
+  },
+  {
+   "press": 188,
+   "task": 35,
+   "requirement": 568.0,
+   "bonus": 1
+  },
+  {
+   "press": 189,
+   "task": 25,
+   "requirement": 1797046.0,
+   "bonus": 1
+  },
+  {
+   "press": 190,
+   "task": 48,
+   "requirement": 259.0,
+   "bonus": 1
+  },
+  {
+   "press": 191,
+   "task": 40,
+   "requirement": 2482371.0,
+   "bonus": 2
+  },
+  {
+   "press": 192,
+   "task": 38,
+   "requirement": 1032149.0,
+   "bonus": 2
+  },
+  {
+   "press": 193,
+   "task": 18,
+   "requirement": 147767.0,
+   "bonus": 2
+  },
+  {
+   "press": 194,
+   "task": 50,
+   "requirement": 4.649939691345993e+25,
+   "bonus": 2
+  },
+  {
+   "press": 195,
+   "task": 29,
+   "requirement": 41754.0,
+   "bonus": 2
+  },
+  {
+   "press": 196,
+   "task": 43,
+   "requirement": 1.6555934511204606e+31,
+   "bonus": 3
+  },
+  {
+   "press": 197,
+   "task": 55,
+   "requirement": 1.030751679195398e+30,
+   "bonus": 3
+  },
+  {
+   "press": 198,
+   "task": 49,
+   "requirement": 2360587452.0,
+   "bonus": 3
+  },
+  {
+   "press": 199,
+   "task": 46,
+   "requirement": 6.196147063758909e+84,
+   "bonus": 3
+  },
+  {
+   "press": 200,
+   "task": 51,
+   "requirement": 140.0,
+   "bonus": 3
+  },
+  {
+   "press": 201,
+   "task": 42,
+   "requirement": 1700.0,
+   "bonus": 4
+  },
+  {
+   "press": 202,
+   "task": 32,
+   "requirement": 287.0,
+   "bonus": 4
+  },
+  {
+   "press": 203,
+   "task": 15,
+   "requirement": 182374347645543.0,
+   "bonus": 4
+  },
+  {
+   "press": 204,
+   "task": 6,
+   "requirement": 534288812248096.0,
+   "bonus": 4
+  },
+  {
+   "press": 205,
+   "task": 28,
+   "requirement": 107.0,
+   "bonus": 4
+  },
+  {
+   "press": 206,
+   "task": 34,
+   "requirement": 178.0,
+   "bonus": 5
+  },
+  {
+   "press": 207,
+   "task": 3,
+   "requirement": 1291005.0,
+   "bonus": 5
+  },
+  {
+   "press": 208,
+   "task": 19,
+   "requirement": 247561.0,
+   "bonus": 5
+  },
+  {
+   "press": 209,
+   "task": 54,
+   "requirement": 2.7402996792857196e+32,
+   "bonus": 5
+  },
+  {
+   "press": 210,
+   "task": 11,
+   "requirement": 414.0,
+   "bonus": 5
+  },
+  {
+   "press": 211,
+   "task": 11,
+   "requirement": 415.0,
+   "bonus": 6
+  },
+  {
+   "press": 212,
+   "task": 24,
+   "requirement": 1239.0,
+   "bonus": 6
+  },
+  {
+   "press": 213,
+   "task": 38,
+   "requirement": 2213586.0,
+   "bonus": 6
+  },
+  {
+   "press": 214,
+   "task": 37,
+   "requirement": 2.0216615995730474e+17,
+   "bonus": 6
+  },
+  {
+   "press": 215,
+   "task": 23,
+   "requirement": 4.825356868153543e+46,
+   "bonus": 6
+  },
+  {
+   "press": 216,
+   "task": 1,
+   "requirement": 12882568.0,
+   "bonus": 7
+  },
+  {
+   "press": 217,
+   "task": 2,
+   "requirement": 13462284.0,
+   "bonus": 7
+  },
+  {
+   "press": 218,
+   "task": 22,
+   "requirement": 1.4839913063700554e+18,
+   "bonus": 7
+  },
+  {
+   "press": 219,
+   "task": 16,
+   "requirement": 19424.0,
+   "bonus": 7
+  },
+  {
+   "press": 220,
+   "task": 14,
+   "requirement": 429.0,
+   "bonus": 7
+  },
+  {
+   "press": 221,
+   "task": 9,
+   "requirement": 430.0,
+   "bonus": 8
+  },
+  {
+   "press": 222,
+   "task": 9,
+   "requirement": 432.0,
+   "bonus": 8
+  },
+  {
+   "press": 223,
+   "task": 26,
+   "requirement": 2680176116.0,
+   "bonus": 8
+  },
+  {
+   "press": 224,
+   "task": 31,
+   "requirement": 1159.0,
+   "bonus": 8
+  },
+  {
+   "press": 225,
+   "task": 47,
+   "requirement": 22900.0,
+   "bonus": 8
+  },
+  {
+   "press": 226,
+   "task": 13,
+   "requirement": 438.0,
+   "bonus": 0
+  },
+  {
+   "press": 227,
+   "task": 5,
+   "requirement": 1.1082221343396032e+18,
+   "bonus": 0
+  },
+  {
+   "press": 228,
+   "task": 41,
+   "requirement": 1119.0,
+   "bonus": 0
+  },
+  {
+   "press": 229,
+   "task": 26,
+   "requirement": 3530558588.0,
+   "bonus": 0
+  },
+  {
+   "press": 230,
+   "task": 4,
+   "requirement": 1.4452722944816364e+20,
+   "bonus": 0
+  },
+  {
+   "press": 231,
+   "task": 18,
+   "requirement": 546148.0,
+   "bonus": 1
+  },
+  {
+   "press": 232,
+   "task": 28,
+   "requirement": 118.0,
+   "bonus": 1
+  },
+  {
+   "press": 233,
+   "task": 34,
+   "requirement": 191.0,
+   "bonus": 1
+  },
+  {
+   "press": 234,
+   "task": 15,
+   "requirement": 1.3886628024635382e+16,
+   "bonus": 1
+  },
+  {
+   "press": 235,
+   "task": 0,
+   "requirement": 29731168.0,
+   "bonus": 1
+  },
+  {
+   "press": 236,
+   "task": 56,
+   "requirement": 1.8365065562580287e+20,
+   "bonus": 2
+  },
+  {
+   "press": 237,
+   "task": 13,
+   "requirement": 454.0,
+   "bonus": 2
+  },
+  {
+   "press": 238,
+   "task": 35,
+   "requirement": 693.0,
+   "bonus": 2
+  },
+  {
+   "press": 239,
+   "task": 40,
+   "requirement": 17886160.0,
+   "bonus": 2
+  },
+  {
+   "press": 240,
+   "task": 20,
+   "requirement": 744344.0,
+   "bonus": 2
+  },
+  {
+   "press": 241,
+   "task": 21,
+   "requirement": 2.7402894604803873e+20,
+   "bonus": 3
+  },
+  {
+   "press": 242,
+   "task": 7,
+   "requirement": 727015154115152.0,
+   "bonus": 3
+  },
+  {
+   "press": 243,
+   "task": 8,
+   "requirement": 463.0,
+   "bonus": 3
+  },
+  {
+   "press": 244,
+   "task": 42,
+   "requirement": 1958.0,
+   "bonus": 3
+  },
+  {
+   "press": 245,
+   "task": 30,
+   "requirement": 832.0,
+   "bonus": 3
+  },
+  {
+   "press": 246,
+   "task": 52,
+   "requirement": 4.278248942979399e+55,
+   "bonus": 4
+  },
+  {
+   "press": 247,
+   "task": 17,
+   "requirement": 419.0,
+   "bonus": 4
+  },
+  {
+   "press": 248,
+   "task": 12,
+   "requirement": 471.0,
+   "bonus": 4
+  },
+  {
+   "press": 249,
+   "task": 2,
+   "requirement": 55060485.0,
+   "bonus": 4
+  },
+  {
+   "press": 250,
+   "task": 31,
+   "requirement": 1271.0,
+   "bonus": 4
+  },
+  {
+   "press": 251,
+   "task": 45,
+   "requirement": 21206369105.0,
+   "bonus": 5
+  },
+  {
+   "press": 252,
+   "task": 12,
+   "requirement": 477.0,
+   "bonus": 5
+  },
+  {
+   "press": 253,
+   "task": 22,
+   "requirement": 1.9763131898011134e+20,
+   "bonus": 5
+  },
+  {
+   "press": 254,
+   "task": 33,
+   "requirement": 202.0,
+   "bonus": 5
+  },
+  {
+   "press": 255,
+   "task": 37,
+   "requirement": 3.0333648139820417e+19,
+   "bonus": 5
+  },
+  {
+   "press": 256,
+   "task": 6,
+   "requirement": 4.862149965503401e+17,
+   "bonus": 6
+  },
+  {
+   "press": 257,
+   "task": 0,
+   "requirement": 78301549.0,
+   "bonus": 6
+  },
+  {
+   "press": 258,
+   "task": 25,
+   "requirement": 8629346.0,
+   "bonus": 6
+  },
+  {
+   "press": 259,
+   "task": 24,
+   "requirement": 1403.0,
+   "bonus": 6
+  },
+  {
+   "press": 260,
+   "task": 39,
+   "requirement": 3.753228214182908e+132,
+   "bonus": 6
+  },
+  {
+   "press": 261,
+   "task": 10,
+   "requirement": 490.0,
+   "bonus": 7
+  },
+  {
+   "press": 262,
+   "task": 4,
+   "requirement": 2.885186631590914e+22,
+   "bonus": 7
+  },
+  {
+   "press": 263,
+   "task": 33,
+   "requirement": 206.0,
+   "bonus": 7
+  },
+  {
+   "press": 264,
+   "task": 53,
+   "requirement": 157.0,
+   "bonus": 7
+  },
+  {
+   "press": 265,
+   "task": 19,
+   "requirement": 1759067.0,
+   "bonus": 7
+  },
+  {
+   "press": 266,
+   "task": 17,
+   "requirement": 449.0,
+   "bonus": 8
+  },
+  {
+   "press": 267,
+   "task": 29,
+   "requirement": 91786.0,
+   "bonus": 8
+  },
+  {
+   "press": 268,
+   "task": 30,
+   "requirement": 901.0,
+   "bonus": 8
+  },
+  {
+   "press": 269,
+   "task": 10,
+   "requirement": 502.0,
+   "bonus": 8
+  },
+  {
+   "press": 270,
+   "task": 5,
+   "requirement": 6.551192437371049e+20,
+   "bonus": 8
+  },
+  {
+   "press": 271,
+   "task": 36,
+   "requirement": 1.4997711416480918e+17,
+   "bonus": 0
+  },
+  {
+   "press": 272,
+   "task": 39,
+   "requirement": 1.994619355373579e+138,
+   "bonus": 0
+  },
+  {
+   "press": 273,
+   "task": 23,
+   "requirement": 7.885377024655175e+56,
+   "bonus": 0
+  },
+  {
+   "press": 274,
+   "task": 1,
+   "requirement": 165480678.0,
+   "bonus": 0
+  },
+  {
+   "press": 275,
+   "task": 41,
+   "requirement": 2972.0,
+   "bonus": 0
+  },
+  {
+   "press": 276,
+   "task": 21,
+   "requirement": 1.9748856870275415e+22,
+   "bonus": 1
+  },
+  {
+   "press": 277,
+   "task": 16,
+   "requirement": 114112.0,
+   "bonus": 1
+  },
+  {
+   "press": 278,
+   "task": 8,
+   "requirement": 516.0,
+   "bonus": 1
+  },
+  {
+   "press": 279,
+   "task": 32,
+   "requirement": 387.0,
+   "bonus": 1
+  },
+  {
+   "press": 280,
+   "task": 27,
+   "requirement": 19.0,
+   "bonus": 1
+  },
+  {
+   "press": 281,
+   "task": 27,
+   "requirement": 19.0,
+   "bonus": 2
+  },
+  {
+   "press": 282,
+   "task": 7,
+   "requirement": 6.764946561599273e+16,
+   "bonus": 2
+  },
+  {
+   "press": 283,
+   "task": 14,
+   "requirement": 523.0,
+   "bonus": 2
+  },
+  {
+   "press": 284,
+   "task": 44,
+   "requirement": 616.0,
+   "bonus": 2
+  },
+  {
+   "press": 285,
+   "task": 36,
+   "requirement": 5.695378414538108e+17,
+   "bonus": 2
+  },
+  {
+   "press": 286,
+   "task": 20,
+   "requirement": 3622678.0,
+   "bonus": 3
+  },
+  {
+   "press": 287,
+   "task": 3,
+   "requirement": 29757403.0,
+   "bonus": 3
+  },
+  {
+   "press": 288,
+   "task": 35,
+   "requirement": 818.0,
+   "bonus": 3
+  },
+  {
+   "press": 289,
+   "task": 25,
+   "requirement": 17463147.0,
+   "bonus": 3
+  },
+  {
+   "press": 290,
+   "task": 48,
+   "requirement": 359.0,
+   "bonus": 3
+  },
+  {
+   "press": 291,
+   "task": 40,
+   "requirement": 151928237.0,
+   "bonus": 4
+  },
+  {
+   "press": 292,
+   "task": 38,
+   "requirement": 39049737.0,
+   "bonus": 4
+  },
+  {
+   "press": 293,
+   "task": 18,
+   "requirement": 4609058.0,
+   "bonus": 4
+  },
+  {
+   "press": 294,
+   "task": 50,
+   "requirement": 2.0110848191157656e+34,
+   "bonus": 4
+  },
+  {
+   "press": 295,
+   "task": 29,
+   "requirement": 124684.0,
+   "bonus": 4
+  },
+  {
+   "press": 296,
+   "task": 43,
+   "requirement": 4.104770972848299e+42,
+   "bonus": 5
+  },
+  {
+   "press": 297,
+   "task": 55,
+   "requirement": 5.421893913316996e+40,
+   "bonus": 5
+  },
+  {
+   "press": 298,
+   "task": 49,
+   "requirement": 13051784316451.0,
+   "bonus": 5
+  },
+  {
+   "press": 299,
+   "task": 46,
+   "requirement": 3.8558717841646144e+124,
+   "bonus": 5
+  },
+  {
+   "press": 300,
+   "task": 51,
+   "requirement": 190.0,
+   "bonus": 5
+  },
+  {
+   "press": 301,
+   "task": 42,
+   "requirement": 2300.0,
+   "bonus": 6
+  },
+  {
+   "press": 302,
+   "task": 32,
+   "requirement": 417.0,
+   "bonus": 6
+  },
+  {
+   "press": 303,
+   "task": 15,
+   "requirement": 2.1416464950284966e+20,
+   "bonus": 6
+  },
+  {
+   "press": 304,
+   "task": 6,
+   "requirement": 2.6197582338266415e+20,
+   "bonus": 6
+  },
+  {
+   "press": 305,
+   "task": 28,
+   "requirement": 147.0,
+   "bonus": 6
+  },
+  {
+   "press": 306,
+   "task": 34,
+   "requirement": 228.0,
+   "bonus": 7
+  },
+  {
+   "press": 307,
+   "task": 3,
+   "requirement": 65202135.0,
+   "bonus": 7
+  },
+  {
+   "press": 308,
+   "task": 19,
+   "requirement": 7721779.0,
+   "bonus": 7
+  },
+  {
+   "press": 309,
+   "task": 54,
+   "requirement": 1.4069475137564915e+45,
+   "bonus": 7
+  },
+  {
+   "press": 310,
+   "task": 11,
+   "requirement": 564.0,
+   "bonus": 7
+  },
+  {
+   "press": 311,
+   "task": 11,
+   "requirement": 565.0,
+   "bonus": 8
+  },
+  {
+   "press": 312,
+   "task": 24,
+   "requirement": 1589.0,
+   "bonus": 8
+  },
+  {
+   "press": 313,
+   "task": 38,
+   "requirement": 83747527.0,
+   "bonus": 8
+  },
+  {
+   "press": 314,
+   "task": 37,
+   "requirement": 4.107265812864615e+22,
+   "bonus": 8
+  },
+  {
+   "press": 315,
+   "task": 23,
+   "requirement": 1.9618027703441427e+64,
+   "bonus": 8
+  },
+  {
+   "press": 316,
+   "task": 1,
+   "requirement": 1051069638.0,
+   "bonus": 0
+  },
+  {
+   "press": 317,
+   "task": 2,
+   "requirement": 1098367772.0,
+   "bonus": 0
+  },
+  {
+   "press": 318,
+   "task": 22,
+   "requirement": 1.7426709517926355e+24,
+   "bonus": 0
+  },
+  {
+   "press": 319,
+   "task": 16,
+   "requirement": 411335.0,
+   "bonus": 0
+  },
+  {
+   "press": 320,
+   "task": 14,
+   "requirement": 579.0,
+   "bonus": 0
+  },
+  {
+   "press": 321,
+   "task": 9,
+   "requirement": 580.0,
+   "bonus": 1
+  },
+  {
+   "press": 322,
+   "task": 9,
+   "requirement": 582.0,
+   "bonus": 1
+  },
+  {
+   "press": 323,
+   "task": 26,
+   "requirement": 264747276162.0,
+   "bonus": 1
+  },
+  {
+   "press": 324,
+   "task": 31,
+   "requirement": 1589.0,
+   "bonus": 1
+  },
+  {
+   "press": 325,
+   "task": 47,
+   "requirement": 32900.0,
+   "bonus": 1
+  },
+  {
+   "press": 326,
+   "task": 13,
+   "requirement": 588.0,
+   "bonus": 2
+  },
+  {
+   "press": 327,
+   "task": 5,
+   "requirement": 3.0933263616490607e+24,
+   "bonus": 2
+  },
+  {
+   "press": 328,
+   "task": 41,
+   "requirement": 8942.0,
+   "bonus": 2
+  },
+  {
+   "press": 329,
+   "task": 26,
+   "requirement": 348747891563.0,
+   "bonus": 2
+  },
+  {
+   "press": 330,
+   "task": 4,
+   "requirement": 2.2292070509381788e+27,
+   "bonus": 2
+  },
+  {
+   "press": 331,
+   "task": 18,
+   "requirement": 17035129.0,
+   "bonus": 3
+  },
+  {
+   "press": 332,
+   "task": 28,
+   "requirement": 158.0,
+   "bonus": 3
+  },
+  {
+   "press": 333,
+   "task": 34,
+   "requirement": 241.0,
+   "bonus": 3
+  },
+  {
+   "press": 334,
+   "task": 15,
+   "requirement": 1.6307254074200778e+22,
+   "bonus": 3
+  },
+  {
+   "press": 335,
+   "task": 0,
+   "requirement": 2425721901.0,
+   "bonus": 3
+  },
+  {
+   "press": 336,
+   "task": 56,
+   "requirement": 2.1566343513130528e+26,
+   "bonus": 4
+  },
+  {
+   "press": 337,
+   "task": 13,
+   "requirement": 604.0,
+   "bonus": 4
+  },
+  {
+   "press": 338,
+   "task": 35,
+   "requirement": 943.0,
+   "bonus": 4
+  },
+  {
+   "press": 339,
+   "task": 40,
+   "requirement": 1094684603.0,
+   "bonus": 4
+  },
+  {
+   "press": 340,
+   "task": 20,
+   "requirement": 23217132.0,
+   "bonus": 4
+  },
+  {
+   "press": 341,
+   "task": 21,
+   "requirement": 5.567250830090093e+25,
+   "bonus": 5
+  },
+  {
+   "press": 342,
+   "task": 7,
+   "requirement": 6.072195288922409e+19,
+   "bonus": 5
+  },
+  {
+   "press": 343,
+   "task": 8,
+   "requirement": 613.0,
+   "bonus": 5
+  },
+  {
+   "press": 344,
+   "task": 42,
+   "requirement": 2558.0,
+   "bonus": 5
+  },
+  {
+   "press": 345,
+   "task": 30,
+   "requirement": 1132.0,
+   "bonus": 5
+  },
+  {
+   "press": 346,
+   "task": 52,
+   "requirement": 4.617807967710626e+74,
+   "bonus": 6
+  },
+  {
+   "press": 347,
+   "task": 17,
+   "requirement": 579.0,
+   "bonus": 6
+  },
+  {
+   "press": 348,
+   "task": 12,
+   "requirement": 621.0,
+   "bonus": 6
+  },
+  {
+   "press": 349,
+   "task": 2,
+   "requirement": 4492303356.0,
+   "bonus": 6
+  },
+  {
+   "press": 350,
+   "task": 31,
+   "requirement": 1701.0,
+   "bonus": 6
+  },
+  {
+   "press": 351,
+   "task": 45,
+   "requirement": 7195365220992.0,
+   "bonus": 7
+  },
+  {
+   "press": 352,
+   "task": 12,
+   "requirement": 627.0,
+   "bonus": 7
+  },
+  {
+   "press": 353,
+   "task": 22,
+   "requirement": 2.3208111615798217e+26,
+   "bonus": 7
+  },
+  {
+   "press": 354,
+   "task": 33,
+   "requirement": 252.0,
+   "bonus": 7
+  },
+  {
+   "press": 355,
+   "task": 37,
+   "requirement": 6.162671141919122e+24,
+   "bonus": 7
+  },
+  {
+   "press": 356,
+   "task": 6,
+   "requirement": 2.3840397017919887e+23,
+   "bonus": 8
+  },
+  {
+   "press": 357,
+   "task": 0,
+   "requirement": 6388507355.0,
+   "bonus": 8
+  },
+  {
+   "press": 358,
+   "task": 25,
+   "requirement": 83857371.0,
+   "bonus": 8
+  },
+  {
+   "press": 359,
+   "task": 24,
+   "requirement": 1753.0,
+   "bonus": 8
+  },
+  {
+   "press": 360,
+   "task": 39,
+   "requirement": 1.9343294517670214e+180,
+   "bonus": 8
+  },
+  {
+   "press": 361,
+   "task": 10,
+   "requirement": 640.0,
+   "bonus": 0
+  },
+  {
+   "press": 362,
+   "task": 4,
+   "requirement": 4.450149917750851e+29,
+   "bonus": 0
+  },
+  {
+   "press": 363,
+   "task": 33,
+   "requirement": 256.0,
+   "bonus": 0
+  },
+  {
+   "press": 364,
+   "task": 53,
+   "requirement": 207.0,
+   "bonus": 0
+  },
+  {
+   "press": 365,
+   "task": 19,
+   "requirement": 54867771.0,
+   "bonus": 0
+  },
+  {
+   "press": 366,
+   "task": 17,
+   "requirement": 609.0,
+   "bonus": 1
+  },
+  {
+   "press": 367,
+   "task": 29,
+   "requirement": 274090.0,
+   "bonus": 1
+  },
+  {
+   "press": 368,
+   "task": 30,
+   "requirement": 1201.0,
+   "bonus": 1
+  },
+  {
+   "press": 369,
+   "task": 10,
+   "requirement": 652.0,
+   "bonus": 1
+  },
+  {
+   "press": 370,
+   "task": 5,
+   "requirement": 1.8286023748146723e+27,
+   "bonus": 1
+  },
+  {
+   "press": 371,
+   "task": 36,
+   "requirement": 2.0667764701505195e+21,
+   "bonus": 2
+  },
+  {
+   "press": 372,
+   "task": 39,
+   "requirement": 1.0279819781765176e+186,
+   "bonus": 2
+  },
+  {
+   "press": 373,
+   "task": 23,
+   "requirement": 3.20588816845294e+74,
+   "bonus": 2
+  },
+  {
+   "press": 374,
+   "task": 1,
+   "requirement": 13501323295.0,
+   "bonus": 2
+  },
+  {
+   "press": 375,
+   "task": 41,
+   "requirement": 23748.0,
+   "bonus": 2
+  },
+  {
+   "press": 376,
+   "task": 21,
+   "requirement": 4.0122345244905986e+27,
+   "bonus": 3
+  },
+  {
+   "press": 377,
+   "task": 16,
+   "requirement": 2416563.0,
+   "bonus": 3
+  },
+  {
+   "press": 378,
+   "task": 8,
+   "requirement": 666.0,
+   "bonus": 3
+  },
+  {
+   "press": 379,
+   "task": 32,
+   "requirement": 517.0,
+   "bonus": 3
+  },
+  {
+   "press": 380,
+   "task": 27,
+   "requirement": 24.0,
+   "bonus": 3
+  },
+  {
+   "press": 381,
+   "task": 27,
+   "requirement": 24.0,
+   "bonus": 4
+  },
+  {
+   "press": 382,
+   "task": 7,
+   "requirement": 5.650236643437092e+21,
+   "bonus": 4
+  },
+  {
+   "press": 383,
+   "task": 14,
+   "requirement": 673.0,
+   "bonus": 4
+  },
+  {
+   "press": 384,
+   "task": 44,
+   "requirement": 816.0,
+   "bonus": 4
+  },
+  {
+   "press": 385,
+   "task": 36,
+   "requirement": 7.84858020593419e+21,
+   "bonus": 4
+  },
+  {
+   "press": 386,
+   "task": 20,
+   "requirement": 112996415.0,
+   "bonus": 5
+  },
+  {
+   "press": 387,
+   "task": 3,
+   "requirement": 1502896111.0,
+   "bonus": 5
+  },
+  {
+   "press": 388,
+   "task": 35,
+   "requirement": 1068.0,
+   "bonus": 5
+  },
+  {
+   "press": 389,
+   "task": 25,
+   "requirement": 169701581.0,
+   "bonus": 5
+  },
+  {
+   "press": 390,
+   "task": 48,
+   "requirement": 459.0,
+   "bonus": 5
+  },
+  {
+   "press": 391,
+   "task": 40,
+   "requirement": 9298446481.0,
+   "bonus": 6
+  },
+  {
+   "press": 392,
+   "task": 38,
+   "requirement": 1477385214.0,
+   "bonus": 6
+  },
+  {
+   "press": 393,
+   "task": 18,
+   "requirement": 143762996.0,
+   "bonus": 6
+  },
+  {
+   "press": 394,
+   "task": 50,
+   "requirement": 8.697880871885383e+42,
+   "bonus": 6
+  },
+  {
+   "press": 395,
+   "task": 29,
+   "requirement": 372328.0,
+   "bonus": 6
+  },
+  {
+   "press": 396,
+   "task": 43,
+   "requirement": 1.0177102795456776e+54,
+   "bonus": 7
+  },
+  {
+   "press": 397,
+   "task": 55,
+   "requirement": 2.851989882782539e+51,
+   "bonus": 7
+  },
+  {
+   "press": 398,
+   "task": 49,
+   "requirement": 7.216384789177373e+16,
+   "bonus": 7
+  },
+  {
+   "press": 399,
+   "task": 46,
+   "requirement": 2.39951490223301e+164,
+   "bonus": 7
+  },
+  {
+   "press": 400,
+   "task": 51,
+   "requirement": 240.0,
+   "bonus": 7
+  },
+  {
+   "press": 401,
+   "task": 42,
+   "requirement": 2900.0,
+   "bonus": 8
+  },
+  {
+   "press": 402,
+   "task": 32,
+   "requirement": 547.0,
+   "bonus": 8
+  },
+  {
+   "press": 403,
+   "task": 15,
+   "requirement": 2.5149642857570728e+26,
+   "bonus": 8
+  },
+  {
+   "press": 404,
+   "task": 6,
+   "requirement": 1.2845361995930408e+26,
+   "bonus": 8
+  },
+  {
+   "press": 405,
+   "task": 28,
+   "requirement": 187.0,
+   "bonus": 8
+  },
+  {
+   "press": 406,
+   "task": 34,
+   "requirement": 278.0,
+   "bonus": 0
+  },
+  {
+   "press": 407,
+   "task": 3,
+   "requirement": 3293030451.0,
+   "bonus": 0
+  },
+  {
+   "press": 408,
+   "task": 19,
+   "requirement": 240853167.0,
+   "bonus": 0
+  },
+  {
+   "press": 409,
+   "task": 54,
+   "requirement": 7.223667255916863e+57,
+   "bonus": 0
+  },
+  {
+   "press": 410,
+   "task": 11,
+   "requirement": 714.0,
+   "bonus": 0
+  },
+  {
+   "press": 411,
+   "task": 11,
+   "requirement": 715.0,
+   "bonus": 1
+  },
+  {
+   "press": 412,
+   "task": 24,
+   "requirement": 1939.0,
+   "bonus": 1
+  },
+  {
+   "press": 413,
+   "task": 38,
+   "requirement": 3168455648.0,
+   "bonus": 1
+  },
+  {
+   "press": 414,
+   "task": 37,
+   "requirement": 8.344439277616542e+27,
+   "bonus": 1
+  },
+  {
+   "press": 415,
+   "task": 23,
+   "requirement": 7.975928444029621e+81,
+   "bonus": 1
+  },
+  {
+   "press": 416,
+   "task": 1,
+   "requirement": 85755214097.0,
+   "bonus": 2
+  },
+  {
+   "press": 417,
+   "task": 2,
+   "requirement": 89614198732.0,
+   "bonus": 2
+  },
+  {
+   "press": 418,
+   "task": 22,
+   "requirement": 2.04644193883475e+30,
+   "bonus": 2
+  },
+  {
+   "press": 419,
+   "task": 16,
+   "requirement": 8710881.0,
+   "bonus": 2
+  },
+  {
+   "press": 420,
+   "task": 14,
+   "requirement": 729.0,
+   "bonus": 2
+  },
+  {
+   "press": 421,
+   "task": 9,
+   "requirement": 730.0,
+   "bonus": 3
+  },
+  {
+   "press": 422,
+   "task": 9,
+   "requirement": 732.0,
+   "bonus": 3
+  },
+  {
+   "press": 423,
+   "task": 26,
+   "requirement": 26151684517891.0,
+   "bonus": 3
+  },
+  {
+   "press": 424,
+   "task": 31,
+   "requirement": 2019.0,
+   "bonus": 3
+  },
+  {
+   "press": 425,
+   "task": 47,
+   "requirement": 42900.0,
+   "bonus": 3
+  },
+  {
+   "press": 426,
+   "task": 13,
+   "requirement": 738.0,
+   "bonus": 4
+  },
+  {
+   "press": 427,
+   "task": 5,
+   "requirement": 8.634250917010467e+30,
+   "bonus": 4
+  },
+  {
+   "press": 428,
+   "task": 41,
+   "requirement": 71448.0,
+   "bonus": 4
+  },
+  {
+   "press": 429,
+   "task": 26,
+   "requirement": 34449248991885.0,
+   "bonus": 4
+  },
+  {
+   "press": 430,
+   "task": 4,
+   "requirement": 3.4383583598236836e+34,
+   "bonus": 4
+  },
+  {
+   "press": 431,
+   "task": 18,
+   "requirement": 531349660.0,
+   "bonus": 5
+  },
+  {
+   "press": 432,
+   "task": 28,
+   "requirement": 198.0,
+   "bonus": 5
+  },
+  {
+   "press": 433,
+   "task": 34,
+   "requirement": 291.0,
+   "bonus": 5
+  },
+  {
+   "press": 434,
+   "task": 15,
+   "requirement": 1.9149827803320907e+28,
+   "bonus": 5
+  },
+  {
+   "press": 435,
+   "task": 0,
+   "requirement": 197911055064.0,
+   "bonus": 5
+  },
+  {
+   "press": 436,
+   "task": 56,
+   "requirement": 2.5325647269891893e+32,
+   "bonus": 6
+  },
+  {
+   "press": 437,
+   "task": 13,
+   "requirement": 754.0,
+   "bonus": 6
+  },
+  {
+   "press": 438,
+   "task": 35,
+   "requirement": 1193.0,
+   "bonus": 6
+  },
+  {
+   "press": 439,
+   "task": 40,
+   "requirement": 66997856148.0,
+   "bonus": 6
+  },
+  {
+   "press": 440,
+   "task": 20,
+   "requirement": 724175045.0,
+   "bonus": 6
+  },
+  {
+   "press": 441,
+   "task": 21,
+   "requirement": 1.1310586801915946e+31,
+   "bonus": 7
+  },
+  {
+   "press": 442,
+   "task": 7,
+   "requirement": 5.071635084647964e+24,
+   "bonus": 7
+  },
+  {
+   "press": 443,
+   "task": 8,
+   "requirement": 763.0,
+   "bonus": 7
+  },
+  {
+   "press": 444,
+   "task": 42,
+   "requirement": 3158.0,
+   "bonus": 7
+  },
+  {
+   "press": 445,
+   "task": 30,
+   "requirement": 1432.0,
+   "bonus": 7
+  },
+  {
+   "press": 446,
+   "task": 52,
+   "requirement": 4.984317348256381e+93,
+   "bonus": 8
+  },
+  {
+   "press": 447,
+   "task": 17,
+   "requirement": 739.0,
+   "bonus": 8
+  },
+  {
+   "press": 448,
+   "task": 12,
+   "requirement": 771.0,
+   "bonus": 8
+  },
+  {
+   "press": 449,
+   "task": 2,
+   "requirement": 366520373357.0,
+   "bonus": 8
+  },
+  {
+   "press": 450,
+   "task": 31,
+   "requirement": 2131.0,
+   "bonus": 8
+  },
+  {
+   "press": 451,
+   "task": 45,
+   "requirement": 2441402411130411.0,
+   "bonus": 0
+  },
+  {
+   "press": 452,
+   "task": 12,
+   "requirement": 777.0,
+   "bonus": 0
+  },
+  {
+   "press": 453,
+   "task": 22,
+   "requirement": 2.725359763578524e+32,
+   "bonus": 0
+  },
+  {
+   "press": 454,
+   "task": 33,
+   "requirement": 302.0,
+   "bonus": 0
+  },
+  {
+   "press": 455,
+   "task": 37,
+   "requirement": 1.2520259821167549e+30,
+   "bonus": 0
+  },
+  {
+   "press": 456,
+   "task": 6,
+   "requirement": 1.1689572185237977e+29,
+   "bonus": 1
+  },
+  {
+   "press": 457,
+   "task": 0,
+   "requirement": 521228847568.0,
+   "bonus": 1
+  },
+  {
+   "press": 458,
+   "task": 25,
+   "requirement": 814900558.0,
+   "bonus": 1
+  },
+  {
+   "press": 459,
+   "task": 24,
+   "requirement": 2103.0,
+   "bonus": 1
+  },
+  {
+   "press": 460,
+   "task": 39,
+   "requirement": 9.969099171305982e+227,
+   "bonus": 1
+  },
+  {
+   "press": 461,
+   "task": 10,
+   "requirement": 790.0,
+   "bonus": 2
+  },
+  {
+   "press": 462,
+   "task": 4,
+   "requirement": 6.863969933043091e+36,
+   "bonus": 2
+  },
+  {
+   "press": 463,
+   "task": 33,
+   "requirement": 306.0,
+   "bonus": 2
+  },
+  {
+   "press": 464,
+   "task": 53,
+   "requirement": 257.0,
+   "bonus": 2
+  },
+  {
+   "press": 465,
+   "task": 19,
+   "requirement": 1711403042.0,
+   "bonus": 2
+  },
+  {
+   "press": 466,
+   "task": 17,
+   "requirement": 769.0,
+   "bonus": 3
+  },
+  {
+   "press": 467,
+   "task": 29,
+   "requirement": 818481.0,
+   "bonus": 3
+  },
+  {
+   "press": 468,
+   "task": 30,
+   "requirement": 1501.0,
+   "bonus": 3
+  },
+  {
+   "press": 469,
+   "task": 10,
+   "requirement": 802.0,
+   "bonus": 3
+  },
+  {
+   "press": 470,
+   "task": 5,
+   "requirement": 5.104088571880967e+33,
+   "bonus": 3
+  },
+  {
+   "press": 471,
+   "task": 36,
+   "requirement": 2.8481445328210793e+25,
+   "bonus": 4
+  },
+  {
+   "press": 472,
+   "task": 39,
+   "requirement": 5.297988032698022e+233,
+   "bonus": 4
+  },
+  {
+   "press": 473,
+   "task": 23,
+   "requirement": 1.3033896688124417e+92,
+   "bonus": 4
+  },
+  {
+   "press": 474,
+   "task": 1,
+   "requirement": 1101552959110.0,
+   "bonus": 4
+  },
+  {
+   "press": 475,
+   "task": 41,
+   "requirement": 189759.0,
+   "bonus": 4
+  },
+  {
+   "press": 476,
+   "task": 21,
+   "requirement": 8.151370980739605e+32,
+   "bonus": 5
+  },
+  {
+   "press": 477,
+   "task": 16,
+   "requirement": 51175805.0,
+   "bonus": 5
+  },
+  {
+   "press": 478,
+   "task": 8,
+   "requirement": 816.0,
+   "bonus": 5
+  },
+  {
+   "press": 479,
+   "task": 32,
+   "requirement": 647.0,
+   "bonus": 5
+  },
+  {
+   "press": 480,
+   "task": 27,
+   "requirement": 29.0,
+   "bonus": 5
+  },
+  {
+   "press": 481,
+   "task": 27,
+   "requirement": 29.0,
+   "bonus": 6
+  },
+  {
+   "press": 482,
+   "task": 7,
+   "requirement": 4.719205663509625e+26,
+   "bonus": 6
+  },
+  {
+   "press": 483,
+   "task": 14,
+   "requirement": 823.0,
+   "bonus": 6
+  },
+  {
+   "press": 484,
+   "task": 44,
+   "requirement": 1016.0,
+   "bonus": 6
+  },
+  {
+   "press": 485,
+   "task": 36,
+   "requirement": 1.0815824123598237e+26,
+   "bonus": 6
+  },
+  {
+   "press": 486,
+   "task": 20,
+   "requirement": 3524517289.0,
+   "bonus": 7
+  },
+  {
+   "press": 487,
+   "task": 3,
+   "requirement": 75903690215.0,
+   "bonus": 7
+  },
+  {
+   "press": 488,
+   "task": 35,
+   "requirement": 1318.0,
+   "bonus": 7
+  },
+  {
+   "press": 489,
+   "task": 25,
+   "requirement": 1649108614.0,
+   "bonus": 7
+  },
+  {
+   "press": 490,
+   "task": 48,
+   "requirement": 559.0,
+   "bonus": 7
+  },
+  {
+   "press": 491,
+   "task": 40,
+   "requirement": 569091753062.0,
+   "bonus": 8
+  },
+  {
+   "press": 492,
+   "task": 38,
+   "requirement": 55894540086.0,
+   "bonus": 8
+  },
+  {
+   "press": 493,
+   "task": 18,
+   "requirement": 4484170258.0,
+   "bonus": 8
+  },
+  {
+   "press": 494,
+   "task": 50,
+   "requirement": 3.761807107408468e+51,
+   "bonus": 8
+  },
+  {
+   "press": 495,
+   "task": 29,
+   "requirement": 1111836.0,
+   "bonus": 8
+  },
+  {
+   "press": 496,
+   "task": 43,
+   "requirement": 2.5232448288686017e+65,
+   "bonus": 0
+  },
+  {
+   "press": 497,
+   "task": 55,
+   "requirement": 1.5001854373277202e+62,
+   "bonus": 0
+  },
+  {
+   "press": 498,
+   "task": 49,
+   "requirement": 3.989968586887378e+20,
+   "bonus": 0
+  },
+  {
+   "press": 499,
+   "task": 46,
+   "requirement": 1.4932217896051503e+204,
+   "bonus": 0
+  },
+  {
+   "press": 500,
+   "task": 51,
+   "requirement": 290.0,
+   "bonus": 0
+  }
+ ]
+}

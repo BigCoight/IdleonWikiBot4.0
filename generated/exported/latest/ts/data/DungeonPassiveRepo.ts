@@ -18,8 +18,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 1,
                         "x2": 0
                     },
-                    "stat": new GameText("_"),
-                    "levelUpText": new GameText("maxHp")
+                    "unit": new GameText("_"),
+                    "statKey": new GameText("maxHp")
                 },
                 {
                     "effect": new GameText("Max MP"),
@@ -28,8 +28,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 1,
                         "x2": 0
                     },
-                    "stat": new GameText("_"),
-                    "levelUpText": new GameText("maxMp")
+                    "unit": new GameText("_"),
+                    "statKey": new GameText("maxMp")
                 },
                 {
                     "effect": new GameText("Base Damage"),
@@ -38,8 +38,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 100,
                         "x2": 100
                     },
-                    "stat": new GameText("_"),
-                    "levelUpText": new GameText("baseDmg")
+                    "unit": new GameText("_"),
+                    "statKey": new GameText("baseDmg")
                 },
                 {
                     "effect": new GameText("Total Dmg"),
@@ -48,8 +48,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 250,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("pctDmg")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("pctDmg")
                 },
                 {
                     "effect": new GameText("Crit Chance"),
@@ -58,8 +58,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 50,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("critChance")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("critChance")
                 },
                 {
                     "effect": new GameText("Move Speed"),
@@ -68,8 +68,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 70,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("MoveSpeed")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("MoveSpeed")
                 },
                 {
                     "effect": new GameText("Block Chance"),
@@ -78,8 +78,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 50,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("BlockChance")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("BlockChance")
                 },
                 {
                     "effect": new GameText("Drop Rarity"),
@@ -88,8 +88,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 150,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("DropRarity")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("DropRarity")
                 }
             ]
         }),
@@ -103,8 +103,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 50,
                         "x2": 80
                     },
-                    "stat": new GameText("_"),
-                    "levelUpText": new GameText("WepPow")
+                    "unit": new GameText("_"),
+                    "statKey": new GameText("WepPow")
                 },
                 {
                     "effect": new GameText("Talent Pts"),
@@ -113,8 +113,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 1,
                         "x2": 0
                     },
-                    "stat": new GameText("_"),
-                    "levelUpText": new GameText("TalPtAll")
+                    "unit": new GameText("_"),
+                    "statKey": new GameText("TalPtAll")
                 },
                 {
                     "effect": new GameText("Class Exp"),
@@ -123,8 +123,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 45,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("EXP")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("EXP")
                 },
                 {
                     "effect": new GameText("Skilling Exp"),
@@ -133,8 +133,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 90,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("skillEXP")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("skillEXP")
                 },
                 {
                     "effect": new GameText("Monster Cash"),
@@ -143,8 +143,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 75,
                         "x2": 100
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("MonsterCash")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("MonsterCash")
                 },
                 {
                     "effect": new GameText("Accuracy"),
@@ -153,8 +153,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 1,
                         "x2": 0
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("Acc")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("Acc")
                 },
                 {
                     "effect": new GameText("Defence"),
@@ -163,8 +163,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 1,
                         "x2": 0
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("Def")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("Def")
                 },
                 {
                     "effect": new GameText("AFK Gains"),
@@ -173,8 +173,8 @@ export const initDungeonPassiveRepo = () => {
                         "x1": 10,
                         "x2": 50
                     },
-                    "stat": new GameText("%"),
-                    "levelUpText": new GameText("AFKgains")
+                    "unit": new GameText("%"),
+                    "statKey": new GameText("AFKgains")
                 }
             ]
         })    
