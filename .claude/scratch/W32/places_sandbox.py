@@ -10,6 +10,7 @@ lua = (wt / "wiki/Module_Bonuses.lua").read_text(encoding="utf-8")
 data = json.loads((wt / "generated/exported/1.22/wiki/Bonuses-data.json").read_text(encoding="utf-8"))
 BASE = "User:BigCoight/sandbox/Bonus Places"
 LISTS = {"Drop Rate": "Drop Rate", "Critical Chance": "Critical Chance", "Kill Per Kill": "Kill Per Kill",
+         "Boss Damage": "Boss Damage",
          "STR": "STR"}
 w = Wiki(DEFAULT_API)
 pages = {}
