@@ -89,7 +89,7 @@ local function added(page, title, seen)
 end
 
 --- The list. Arguments: `bonuses` (names, comma-separated), `stat` (stat names,
---- comma-separated), `title`, `style` (`table` keeps a table), `notes` (a notes
+--- comma-separated), `title`, `style` (`cards` draws cards), `notes` (a notes
 --- page other than the article's own).
 function p.list(frame)
     local args = frame:getParent().args
@@ -123,8 +123,11 @@ function p.list(frame)
         page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
     end
     for _, one in ipairs(added(page, title, seen)) do rows[#rows + 1] = one end
+    -- A table by default: these lists read better as rows, and a long text
+    -- with a per-level formula takes less room in a cell than on a card.
     local style = args.style
-    if style == '' then style = nil end
+    if not style or style == '' then style = 'table' end
+    if style == 'cards' then style = 'upgrade' end
     local out = { T.draw(frame, { name = title, caption = title, form = style, notes = T.notes(page),
         class = 'wikitable mw-collapsible',
         columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },

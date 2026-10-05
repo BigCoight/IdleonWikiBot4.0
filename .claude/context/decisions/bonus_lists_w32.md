@@ -265,3 +265,18 @@ code still does not reach becomes a note, word for word.
 lists (Coins, Drop Rate, Coral Reef, Crystal Monster, Glimbo's Swap Meet,
 3D Printer) keeps `Data:<Article> Notes`. Rejected: each article's own notes
 page, which would repeat a /General row on ten pages.
+
+**23. Bonus lists draw as a table by default** (the maintainer, 2026-10-05):
+cards look well, but a list of bonuses reads better as rows, and a long text with
+a per-level formula takes less room in a cell than on a card; most other tables
+stay cards. `style=cards` draws cards. Published with the go: `Module:Bonuses`
+rev 101439, `Template:BonusModifiers` rev 101440; Mining by stat draws 42 table
+rows, Glimbo with `style=cards` 3 cards, 0 errors.
+
+**24. A picture reaches a bonus in every list.** The bot links the wiki's existing
+picture for each bonus where the game has one, found by SHA-1 among the wiki's
+files and never uploaded without a go. For the rest, one shared page,
+`Data:Bonus Notes`, keyed by bonus name with the table `all`, sets a picture or
+text for every list at once. A row is drawn from the page's own notes first,
+then `Data:Bonus Notes`, then the game data. Rejected: shared page only; per page
+only.
