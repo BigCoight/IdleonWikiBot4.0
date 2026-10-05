@@ -166,3 +166,30 @@ wiki text yet. Unlabelled terms (`CalcTalentMAP[43]`, `ExtraMinEff`,
 **11. Drop Rate's three hand-written tables (35 rows) are in scope.** They do
 not use `Skillingbonus`; the maintainer answered "You can do it", so they
 move to `{{BonusModifiers}}` in this task.
+
+## Revised, 2026-10-05: rows come from the game
+
+The maintainer: "We should rely minimally on the notes page. Most should come
+from the game code." This replaces answers 2, 3, 4 and 10 above where they
+differ; 1, 5, 6, 7, 8, 9 and 11 stand.
+
+**12. Every row is drawn from the repository.** Name, picture, category (the
+source system, linked) and the game's effect text, with `{N per level}` where
+the repository has the curve. Today's wiki texts are **not** seeded.
+
+**13. `Data:Bonuses` holds only the exceptions**: a row the formulas do not
+reach (Big Pick, an active skill; a group row the wiki keeps), written whole
+there. It is small, not the 180 KB page of answer 2. A per-page change stays
+a `TableNote` on `Data:<Article> Notes` (answer 6), used rarely. The wording
+question (answer 3) no longer arises for game rows; the Printer Sampling
+disagreement is settled by the game's own figure.
+
+**14. `bonuses=` takes the game's display name**, with a qualifier the bot
+derives from the game where one source holds several bonuses: the box bonus
+number ("Utilitarian Capsule (Bonus 3)"), the ballot's stat ("Bonus Ballot
+(Mining Efficiency)"), a god's Major or Minor. An unknown name draws an error
+row naming the nearest game names. Rejected: repository keys.
+
+**15. A stat list draws every bonus the repository reaches**, the game's text
+for each; there is no "no wiki text yet" marker (answer 10), since the game's
+text is the text. Unlabelled terms still go to the developer list.
