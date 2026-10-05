@@ -1,8 +1,0 @@
-The bonuses [[Template:BonusModifiers]] lists that the game's stat formulas do not reach.
-
-Every other bonus is drawn from [[Module:Bonuses/data.json]], which IdleonWikiBot writes from the game every update. '''Add a bonus here only when the game's data does not have it''': an active skill, or a row the wiki keeps for a group of bonuses. A bonus written here with a name the data also holds is drawn from here instead.
-
-{| class="wikitable sortable"
-! Name !! Category !! Description
-{{Bonus|Big Pick|system=Warrior Talent|page=Warrior#Big Pick|icon={{TalentIcon|Big Pick|Warrior|y}}|text=A single hit with multiplied Mining Efficiency (Active)}}
-|}

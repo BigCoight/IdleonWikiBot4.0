@@ -220,3 +220,33 @@ rewritten `_rules.json` export, which no repository reads.
 7. `core/wiki/subjects/bonuses.py` writes `Module:Bonuses/data.json`; then
    `Module:Bonuses`, `Template:BonusModifiers` and `Data:Bonuses`, each with
    its go.
+
+## The lists, 2026-10-05
+
+**18. A list with a stat is drawn by stat; wiki-only rows are notes.** Each
+`Skillingbonus` list whose heading corresponds to a stat (89 of 103) becomes
+`{{BonusModifiers|title=…|stat=…}}`: every bonus the game's formula reads. A row
+the formulas do not reach (Big Pick, an active skill) is a `TableNote` on the
+page's notes page naming a bonus the list lacks, which `Module:Bonuses` adds at
+the list's end with the note's `name`, `system` and `text`. `Data:Bonuses` and
+`Template:Bonus` (answer 13) are dropped: notes do the same job on the page
+that needs it. Rejected: the same rows by name; stat lists that drop wiki-only
+rows.
+
+**19. Sandbox, 2026-10-05.** `User:BigCoight/sandbox/Bonuses` (rev 101424):
+Glimbo's three rows by name, Mining Power & Efficiency by stat as cards and as
+a table. Parsed: 0 errors, 0 leaked braces, 44 cards, 42 table rows. At
+1440 px: content 876 px, three cards a row at 287 px, nothing overflowing. At
+375 px: one card a row at 361 px, no clipped name, no sideways scroll; the table
+form is 473 px inside the skin's scrolling wrapper.
+
+### The check, both ways (1.22, live wiki 2026-10-05)
+
+- 1,094 rows: 590 match a bonus by name, 50 more by name and the list's stat,
+  27 are ambiguous, 427 match none.
+- 546 matched rows are read by their list's stat formula; 1,100 bonuses the
+  formulas read are named by no list of that stat (Mining Power & Efficiency
+  misses 23, among them 13 tools, Skill Strengthen, Copper Set, the Mining
+  ballot and the Bravery Monument; Drop Rate misses 146).
+- On the wiki and not in the formula: Drop Rate's Silkrode Motherboard, Omega
+  Nanochip, Omega Motherboard, Science Highlighter and Measurement 16.

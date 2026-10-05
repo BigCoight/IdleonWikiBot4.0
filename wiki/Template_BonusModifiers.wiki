@@ -2,15 +2,14 @@
 A list of bonuses, drawn from the game's own data by [[Module:Bonuses]].
 
 === Usage ===
-<pre>{{BonusModifiers|title=Glimbo Bonuses|bonuses=Glimbo Insider Trading Secrets, Glimbo BOGO Offer, Glimbo Coupon}}
-{{BonusModifiers|stat=Mining Efficiency}}
-{{BonusModifiers|title=Mining Power & Efficiency|stat=Mining Efficiency, Mining Power|bonuses=Big Pick}}</pre>
+<pre>{{BonusModifiers|title=Mining Power & Efficiency|stat=Mining Efficiency, Mining Power}}
+{{BonusModifiers|title=Glimbo Bonuses|bonuses=Glimbo Insider Trading Secrets, Glimbo BOGO Offer, Glimbo Coupon}}</pre>
 
 === Parameters ===
 {| class="wikitable"
 ! Parameter !! Notes
 |-
-| <code>bonuses</code> || Bonus names, separated by commas, as [[Module:Bonuses/data.json]] or [[Data:Bonuses]] writes them. Where one name covers several bonuses, the name carries which one in brackets: <code>Dwarven Supplies (Bonus 1)</code>, <code>Bonus Ballot (Mining Efficiency)</code>.
+| <code>bonuses</code> || Bonus names, separated by commas, as [[Module:Bonuses/data.json]] writes them. Where one name covers several bonuses, the name carries which one in brackets: <code>Dwarven Supplies (Bonus 1)</code>, <code>Bonus Ballot (Mining Efficiency)</code>.
 |-
 | <code>stat</code> || Stat names, separated by commas: every bonus the game's formula for that stat reads. The stat names are the keys of <code>stats</code> in [[Module:Bonuses/data.json]].
 |-
@@ -22,9 +21,10 @@ A list of bonuses, drawn from the game's own data by [[Module:Bonuses]].
 |}
 
 === What to edit ===
-* A bonus the game's formulas do not reach (an active skill, a row standing for a group): add it to [[Data:Bonuses]].
-* A remark or a different text for one row on one page: a [[Template:TableNote|TableNote]] on the page's notes page, <code><nowiki>{{TableNote|<list title>|<bonus name>|note=...}}</nowiki></code>.
-* Everything else is the game's and is rewritten every update.
+Every row is the game's and is rewritten every update. What the game does not say is a [[Template:TableNote|TableNote]] on the page's notes page (<code>Data:&lt;page&gt; Notes</code>), keyed by the list's title:
+* A different text for one row: <code><nowiki>{{TableNote|Mining Power & Efficiency|Viking Cap|text=10% Mining Efficiency (Warriors only)}}</nowiki></code>.
+* A bonus the game's formulas do not reach (an active skill, a row standing for a group), added at the end of the list: <code><nowiki>{{TableNote|Mining Power & Efficiency|Big Pick|name={{TalentIcon|Big Pick|Warrior|y}}|system=[[Warrior#Big Pick|Warrior Talent]]|text=A single hit with multiplied Mining Efficiency (Active)}}</nowiki></code>.
+The cells a note can set are <code>name</code>, <code>system</code> and <code>text</code>.
 
 [[Category:Table templates]]
 </noinclude>

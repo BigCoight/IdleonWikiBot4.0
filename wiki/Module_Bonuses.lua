@@ -1,26 +1,25 @@
--- Draws a list of bonuses: by name, by stat, or both.
+-- Draws a list of bonuses: by stat, by name, or both.
 --
+--   {{BonusModifiers|stat=Mining Efficiency, Mining Power}}
 --   {{BonusModifiers|title=Glimbo Bonuses|bonuses=Glimbo Insider Trading Secrets, Glimbo Coupon}}
---   {{BonusModifiers|stat=Mining Efficiency}}
 --
 -- THE ROWS ARE THE GAME'S. Module:Bonuses/data.json holds every bonus the
 -- game's stat formulas read, under the name a list calls it by: the system it
 -- belongs to, the page that system is on, the game's own text and, where the
--- game has one, the curve its number grows by. IdleonWikiBot rewrites it every
--- update; nothing typed there survives.
+-- game has one, the curve its number grows by. A stat's list is every bonus its
+-- formula reads. IdleonWikiBot rewrites the data every update; nothing typed
+-- there survives.
 --
--- WHAT THE GAME DOES NOT SAY goes on two editors' pages:
---   * Data:Bonuses holds a bonus the formulas do not reach (an active skill, a
---     group the wiki lists as one row), one call per bonus:
---       {{Bonus|Big Pick|system=Warrior Talent|page=Warrior#Big Pick|text=A single hit with multiplied Mining Efficiency (Active)}}
---     A bonus written there with a name the data also holds is drawn from
---     Data:Bonuses instead.
---   * A change to one row on one page is a TableNote on that page's notes page
---     (Data:<page> Notes), keyed by the list's title and the bonus's name:
---       {{TableNote|Mining Power & Efficiency|Viking Cap|note=Warriors only}}
+-- WHAT THE GAME DOES NOT SAY is a TableNote on the page's notes page
+-- (Data:<page> Notes, or the page `notes=` names), keyed by the list's title:
+--   * a note on a row the list has changes that row's cells:
+--       {{TableNote|Mining Power & Efficiency|Viking Cap|text=10% Mining Efficiency (Warriors only)}}
+--   * a note naming a bonus the list does not have adds it, at the end:
+--       {{TableNote|Mining Power & Efficiency|Big Pick|name={{TalentIcon|Big Pick|Warrior|y}}|system=[[Warrior#Big Pick|Warrior Talent]]|text=A single hit with multiplied Mining Efficiency (Active)}}
+--   The cells are name, system and text.
 --
--- A name neither page holds is drawn as an error row naming it, never dropped:
--- a list that quietly lost a row reads as complete.
+-- A name `bonuses=` gives that the data does not hold is drawn as an error row
+-- naming it, never dropped: a list that quietly lost a row reads as complete.
 
 local T = require('Module:GameTable')
 local Notes = require('Module:Notes')
@@ -29,7 +28,6 @@ local PerLevel = require('Module:PerLevel')
 local p = {}
 
 local DATA = 'Module:Bonuses/data.json'
-local EXTRA = 'Data:Bonuses'
 
 local function split(list)
     local out = {}
@@ -38,18 +36,6 @@ local function split(list)
         if one ~= '' then out[#out + 1] = one end
     end
     return out
-end
-
--- The bonuses Data:Bonuses holds, by name.
-local extras
-local function extra()
-    if extras then return extras end
-    extras = {}
-    for _, one in ipairs(Notes.read(EXTRA, 'Bonus').notes) do
-        local name = mw.text.trim(one.args[1] or '')
-        if name ~= '' then extras[name] = one.args end
-    end
-    return extras
 end
 
 local function link(page, words)
@@ -75,25 +61,31 @@ local function textCell(bonus)
 end
 
 local function row(name, data)
-    local written = extra()[name]
-    if written then
-        return { key = name, cells = {
-            name = written.icon or name,
-            system = link(written.page, written.system or ''),
-            text = written.text or '&mdash;',
-        } }
-    end
     local bonus = data.bonuses[name]
     if not bonus then
         return { key = name, cells = { name = name, system = '',
             text = '<span class="error">No bonus called ' .. mw.text.nowiki(name) ..
-                ' in ' .. DATA .. ' or on ' .. EXTRA .. '</span>' } }
+                ' in ' .. DATA .. '</span>' } }
     end
     return { key = name, cells = {
         name = nameCell(name, bonus),
         system = link(bonus.page, bonus.system),
         text = textCell(bonus),
     } }
+end
+
+-- The rows the notes page adds: a TableNote for this list naming a bonus the
+-- list does not have. Its cells come from the note itself.
+local function added(page, title, seen)
+    local out = {}
+    for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+        local key = mw.text.trim(one.args[2] or '')
+        if mw.text.trim(one.args[1] or '') == title and key ~= '' and not seen[key] then
+            seen[key] = true
+            out[#out + 1] = { key = key, cells = { name = key, system = '', text = '' } }
+        end
+    end
+    return out
 end
 
 --- The list. Arguments: `bonuses` (names, comma-separated), `stat` (stat names,
@@ -130,6 +122,7 @@ function p.list(frame)
     if not page or page == '' then
         page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
     end
+    for _, one in ipairs(added(page, title, seen)) do rows[#rows + 1] = one end
     local style = args.style
     if style == '' then style = nil end
     local out = { T.draw(frame, { name = title, caption = title, form = style, notes = T.notes(page),
