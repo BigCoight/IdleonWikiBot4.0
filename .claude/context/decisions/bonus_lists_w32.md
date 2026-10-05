@@ -360,3 +360,18 @@ index 17: the game holds no cavern-name list, and the name rests on the
 per-cavern rows (`HolesInfo[69][17]` "upgrades each day in The Cove", Cove
 upgrades "Drop Rate here in The Cove"), recorded as a naming override with
 that evidence.
+
+**36. A list's curve comes from one source in the bot.** The maintainer,
+2026-10-05: the data must not be repeated. Bonuses data takes each row's curve
+from the same repository field, or the same fill repository, that the
+system's own page uses: one code path, nothing typed twice. Measured on 1.22:
+981 listed rows carry a `{`, `}` or `$` and no curve. About 455 have the curve
+on their own row (23 systems, Prayers, Meals, Shiny Pets, Family Bonuses…),
+about 113 in a fill repository (Compass, Legend Talents, Minehead, Fountain),
+and about 413 hold none yet (achievements, artifacts, companions…; each
+checked against the code that fills the mark).
+
+**37. Places that add share one table, a section per place.** Kill Per Kill's
+seven one-row tables become one table under the main list, a heading per
+place (the world's icon), closed at first. Places that replace the stat keep
+a table of their own.

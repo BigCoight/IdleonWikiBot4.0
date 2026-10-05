@@ -170,3 +170,11 @@ def test_a_text_pattern_takes_the_slots_entry_and_writes_the_games_blank_as_noth
     pattern = "+{#a}{passives[].unit} {passives[].effect}"
     assert _filled(pattern, row, 0, 0) == "+{ Max HP"
     assert _filled(pattern, row, 0, 1) == "+{% Crit Chance"
+
+
+def test_a_place_carries_its_kind_and_a_single_worlds_icon(page: dict[str, Any]) -> None:
+    worlds = {one["label"]: one for one in page["stats"]["Kill Per Kill"]["places"]}
+    assert worlds["World 3"]["kind"] == "maps" and worlds["World 3"]["icon"] == "Quest Icon World3"
+    assert "icon" not in worlds["Worlds 1–6"]
+    # A view keeps only the places its own rows count in.
+    assert all(one["bonuses"] for one in page["stats"]["Boss Damage"].get("places", []))

@@ -378,6 +378,14 @@ def place_label(place: StatBonusPlace) -> str:
 TARGET_WORDS = {"boss": "bosses", "worship": "worship mobs", "bug nest": "bug nests"}
 
 
+def place_icon(place: StatBonusPlace) -> str:
+    """The wiki's picture for a place where it has one: a single world's quest icon."""
+    start, end = place.start or 0, place.end
+    if place.kind == "maps" and end is not None and end - start == MAPS_PER_WORLD and start % MAPS_PER_WORLD == 0:
+        return f"Quest Icon World{start // MAPS_PER_WORLD + 1}"
+    return ""
+
+
 def _place_entries(
     stat: StatBonus,
     grants: list[StatBonusGrant],
@@ -394,7 +402,7 @@ def _place_entries(
         if place.id not in listed and not place.replaces:
             continue
         here = _without_twins([one for one in grants if one.where == place.id], bonuses, names)
-        entry: dict[str, Any] = {"id": place.id, "label": place_label(place),
+        entry: dict[str, Any] = {"id": place.id, "kind": place.kind, "label": place_label(place),
                                  "replaces": place.replaces,
                                  "bonuses": list(dict.fromkeys(names[_identity(one)] for one in here))}
         percent = list(dict.fromkeys(names[_identity(one)] for one in here if one.percent))
@@ -404,6 +412,9 @@ def _place_entries(
             entry["includes"] = [by_rule.get(one) or one for one in place.includes]
         if place.fixed is not None:
             entry["fixed"] = place.fixed
+        icon = place_icon(place)
+        if icon:
+            entry["icon"] = icon
         out.append(entry)
     return out
 
@@ -458,9 +469,13 @@ def bonuses_data(source: Source, version: str) -> DataPage:
         listed = _stat_list(viewed, grants, held, bonuses, names, by_rule)
         listed["only"] = TARGET_WORDS.get(view.target, view.target)
         listed.pop("targets", None)
-        # A place's named stats are read for every hit, not for this target's.
-        for place in listed.get("places", []):
+        # A place says something of a view only where the view's own rows count
+        # there; its named stats are read for every hit, not for this target's.
+        listed["places"] = [place for place in listed.get("places", []) if place["bonuses"]]
+        for place in listed["places"]:
             place.pop("includes", None)
+        if not listed["places"]:
+            del listed["places"]
         lists[view.name] = listed
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},

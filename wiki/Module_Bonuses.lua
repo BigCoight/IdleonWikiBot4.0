@@ -154,12 +154,34 @@ local function aimedRow(name, data, aimed)
     return one
 end
 
---- The rows in families, each family closed under a heading row that opens it.
---- A row is `mw-collapsible mw-collapsed` with an id of its own, and the heading
+--- Rows in sections, each section closed under a heading row that opens it. A
+--- row is `mw-collapsible mw-collapsed` with an id of its own, and the heading
 --- carries an `mw-customtoggle-` class for each of its rows, so one click opens
---- or closes that family alone. Rows the notes add come last, as their own family.
---- The rows stay rows of the table (their attributes on `line`), so the table
---- applies the notes and gives a row with a per-level amount its level box.
+--- or closes that section alone. The rows stay rows of the table (their
+--- attributes on `line`), so the table applies the notes and gives a row with a
+--- per-level amount its level box. `sections` are { label, icon, rows }.
+local function sectionRows(sections, title, width)
+    local slug = mw.uri.anchorEncode(title):gsub('[^%w_%-]', '')
+    local out = {}
+    for at, section in ipairs(sections) do
+        local toggles = {}
+        for n, one in ipairs(section.rows) do
+            local id = slug .. '-' .. at .. '-' .. n
+            toggles[#toggles + 1] = 'mw-customtoggle-' .. id
+            one.line = ' class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id .. '"'
+        end
+        local icon = section.icon and ('[[File:' .. section.icon .. '.png|24px|link=]] ') or ''
+        out[#out + 1] = { raw = '|- class="' .. table.concat(toggles, ' ') .. '" style="cursor:pointer"\n' ..
+            '| colspan="' .. width .. '" style="background-color:var(--base-1);font-weight:bold;' ..
+            'text-align:left;padding:4px 10px" | ' .. icon .. section.label ..
+            ' <small style="font-weight:normal">(' .. #section.rows .. ') &#9662;</small>' }
+        for _, one in ipairs(section.rows) do out[#out + 1] = one end
+    end
+    return out
+end
+
+--- The rows in families, in the families' order; rows the notes add come last,
+--- as their own family.
 local function familyRows(names, data, extra, title, width, aimed)
     local rank = {}
     for i, one in ipairs(FAMILIES) do rank[one] = i end
@@ -174,24 +196,11 @@ local function familyRows(names, data, extra, title, width, aimed)
         order[#order + 1] = NOTED
         byFamily[NOTED] = extra
     end
-    local slug = mw.uri.anchorEncode(title):gsub('[^%w_%-]', '')
-    local rows = {}
-    for at, family in ipairs(order) do
-        local toggles, members = {}, {}
-        for n, one in ipairs(byFamily[family]) do
-            local id = slug .. '-' .. at .. '-' .. n
-            toggles[#toggles + 1] = 'mw-customtoggle-' .. id
-            one.line = ' class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id .. '"'
-            members[#members + 1] = one
-        end
-        local icon = ICONS[family] and ('[[File:' .. ICONS[family] .. '.png|24px|link=]] ') or ''
-        rows[#rows + 1] = { raw = '|- class="' .. table.concat(toggles, ' ') .. '" style="cursor:pointer"\n' ..
-            '| colspan="' .. width .. '" style="background-color:var(--base-1);font-weight:bold;' ..
-            'text-align:left;padding:4px 10px" | ' .. icon .. family ..
-            ' <small style="font-weight:normal">(' .. #members .. ') &#9662;</small>' }
-        for _, one in ipairs(members) do rows[#rows + 1] = one end
+    local sections = {}
+    for _, family in ipairs(order) do
+        sections[#sections + 1] = { label = family, icon = ICONS[family], rows = byFamily[family] }
     end
-    return rows
+    return sectionRows(sections, title, width)
 end
 
 --- The list. Arguments: `bonuses` (names, comma-separated), `stat` (stat names,
@@ -265,7 +274,7 @@ function p.list(frame)
         for name, words in pairs((data.stats[stat] or {}).targets or {}) do aimed[name] = words end
         only = only or (data.stats[stat] or {}).only
     end
-    local function draw(name, listed, shown)
+    local function draw(name, listed, shown, sections)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
             { id = 'text', head = 'Description' } }
         for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
@@ -281,9 +290,15 @@ function p.list(frame)
             return T.draw(frame, { name = name, caption = name, form = 'upgrade', notes = reader,
                 class = 'wikitable mw-collapsible', columns = columns, rows = rows })
         end
+        local rows
+        if sections then
+            rows = sectionRows(sections, name, #columns)
+        else
+            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed)
+        end
         return T.draw(frame, { name = name, caption = name, form = 'table', class = 'wikitable mw-collapsible',
             style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns), notes = reader,
-            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed) })
+            rows = rows })
     end
     -- The places the formula counts other bonuses in (a dungeon, a cavern, a
     -- world), each drawn as its own list below the main one.
@@ -293,7 +308,7 @@ function p.list(frame)
             local held = places[place.id]
             if not held then
                 held = { label = place.label, stat = stat, replaces = place.replaces, fixed = place.fixed,
-                    names = {}, seen = {}, includes = {} }
+                    kind = place.kind, icon = place.icon, names = {}, seen = {}, includes = {} }
                 places[place.id] = held
                 placeOrder[#placeOrder + 1] = place.id
             end
@@ -321,30 +336,51 @@ function p.list(frame)
         out[#out + 1] = '<small>Also raised by everything that raises: ' ..
             table.concat(also, ', ') .. '.</small>'
     end
+    -- A place that replaces the stat is a list of its own, opened by what it
+    -- says; the places that add share one list, a section each.
+    local adding, worlds = {}, true
     for _, id in ipairs(placeOrder) do
         local place = places[id]
-        local name = title .. ' in ' .. place.label
-        local said
         if not place.replaces then
-            said = nil
-        elseif place.fixed then
-            said = 'In ' .. place.label .. ', ' .. place.stat .. ' is ' .. T.amount(place.fixed) ..
-                '; the bonuses above do not apply there.'
-        elseif #place.names > 0 or #place.includes > 0 then
-            said = 'In ' .. place.label .. ', ' .. place.stat ..
-                ' comes only from these; the bonuses above do not apply there.'
+            if #place.names > 0 then adding[#adding + 1] = place end
+            if place.kind ~= 'maps' then worlds = false end
         else
-            said = 'In ' .. place.label .. ', ' .. place.stat ..
-                ' is set by the game alone; the bonuses above do not apply there.'
+            local name = title .. ' in ' .. place.label
+            local said
+            if place.fixed then
+                said = 'In ' .. place.label .. ', ' .. place.stat .. ' is ' .. T.amount(place.fixed) ..
+                    '; the bonuses above do not apply there.'
+            elseif #place.names > 0 or #place.includes > 0 then
+                said = 'In ' .. place.label .. ', ' .. place.stat ..
+                    ' comes only from these; the bonuses above do not apply there.'
+            else
+                said = 'In ' .. place.label .. ', ' .. place.stat ..
+                    ' is set by the game alone; the bonuses above do not apply there.'
+            end
+            out[#out + 1] = "\n<p>''" .. said .. "''</p>"
+            if #place.names > 0 or #added(page, name, place.seen) > 0 then
+                out[#out + 1] = draw(name, place.names, place.seen)
+            end
+            if #place.includes > 0 then
+                out[#out + 1] = '<small>Also raised by everything that raises: ' ..
+                    table.concat(place.includes, ', ') .. '.</small>'
+            end
         end
-        if said then out[#out + 1] = "\n<p>''" .. said .. "''</p>" end
-        if #place.names > 0 or #added(page, name, place.seen) > 0 then
-            out[#out + 1] = draw(name, place.names, place.seen)
+    end
+    if #adding > 0 then
+        local name = title .. (worlds and ' by world' or ' only in some places')
+        local sections, lines = {}, {}
+        for _, place in ipairs(adding) do
+            local rows = {}
+            for _, one in ipairs(place.names) do rows[#rows + 1] = aimedRow(one, data, aimed) end
+            sections[#sections + 1] = { label = place.label, icon = place.icon, rows = rows }
+            if #place.includes > 0 then
+                lines[#lines + 1] = 'In ' .. place.label .. ', also raised by everything that raises: ' ..
+                    table.concat(place.includes, ', ') .. '.'
+            end
         end
-        if #place.includes > 0 then
-            out[#out + 1] = '<small>Also raised by everything that raises: ' ..
-                table.concat(place.includes, ', ') .. '.</small>'
-        end
+        out[#out + 1] = draw(name, {}, {}, sections)
+        for _, line in ipairs(lines) do out[#out + 1] = '<small>' .. line .. '</small>' end
     end
     for _, line in ipairs(errors) do out[#out + 1] = line end
     return table.concat(out, '\n')
