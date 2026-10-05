@@ -35,16 +35,17 @@ renderer: false
   its heading; a dungeon and the giant-monster table take the wiki's names
   from `overrides/wiki/source_names.toml`.
 - **`Module:ItemSources`**: a Type for every kind, linked to the page about
-  it; `Remove=yes` on `Template:ItemWrittenSourceStore` takes a read source
-  off an item's page, its pages listed in a tracking category; an editor's
-  note matches a read source only when one label holds every word of the
-  other. `Module:ItemSources/sandbox` draws notes as rows of their own and
-  never merged.
+  it. An editor's note (`Template:ItemWrittenSourceStore`) is drawn as a row of
+  its own, after the sources the game gives, and never replaces one;
+  `Remove=yes` takes a read source off an item's page, its pages listed in a
+  tracking category.
 - **Measured.** Build 1.22's data page: 7,211 sources on 2,084 items, from
   6,367 before. Of the 1,473 written sources on item pages, 1,306 are read
-  from the game and 12 contradicted by it, and are removed from the item
-  pages; 70 event rows and 84 others have no game source and stay. Hub pages:
-  873 of 1,107 `Sources/datarow` calls read from the game, 16 contradicted.
+  from the game and 12 contradicted by it, and are removed; 70 event rows and
+  84 others have no game source and stay, each with a Category. Of the 1,107
+  `Sources/datarow` calls on hub pages, 972 are read from the game, 12
+  contradicted and 88 already on the item's page, and are removed; 13 move to
+  their item's page; 22 stay for pages the old infoboxes still draw.
 
 `format: false`: `ItemSourceRepo`'s exported keys and its TypeScript model
 are identical between `main` and this branch (both exported from build 1.22);

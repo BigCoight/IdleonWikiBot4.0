@@ -291,8 +291,6 @@ end
 -- game, and the vein it is mined from is written here.
 --
 -- `WrittenSourceData`, which the item pages fill themselves, a call per source.
--- `ExtraSourceData` still holds the same sources, written on the hub pages that
--- record them, so reading both would draw every one of them twice.
 local function written(name)
     local rows = mw.ext.cargo.query('WrittenSourceData',
         'Source,Link,SpecialText,Category,Chance,Quantity,Remove',

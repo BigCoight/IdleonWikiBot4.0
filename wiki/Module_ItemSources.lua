@@ -284,12 +284,13 @@ end
 
 --- What an editor has written down about where this item comes from.
 --
+-- Drawn as rows of their own, after the game's; a note never replaces a
+-- source the bot reads. `Remove=yes` takes a read source out instead.
+--
 -- Sources the game's tables do not hold: Copper Ore's chest is read from the
 -- game, and the vein it is mined from is written here.
 --
 -- `WrittenSourceData`, which the item pages fill themselves, a call per source.
--- `ExtraSourceData` still holds the same sources, written on the hub pages that
--- record them, so reading both would draw every one of them twice.
 local function written(name)
     local rows = mw.ext.cargo.query('WrittenSourceData',
         'Source,Link,SpecialText,Category,Chance,Quantity,Remove',
@@ -395,22 +396,8 @@ function p.summary(internal, name)
         end
     end
     for _, row in ipairs(rows) do
-        local mine = nil
-        for _, said in ipairs(hand) do
-            if same_source(row.SourceName or '',
-                           (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
-                mine = said
-                break
-            end
-        end
-        -- A written rate turns an impossible row back into a source; without
-        -- one there is nothing to name here either.
-        if removed_by(row, removed) then -- an editor removed it
-        elseif impossible(row) and not (mine ~= nil and measured(mine.Chance) ~= '') then
-            mine = nil -- and the written row, if any, is drawn on its own below
-        elseif mine ~= nil then
-            seen[mine] = true
-            put(written_cell(mine))
+        -- The game's sources as it gives them; the notes follow, each its own.
+        if removed_by(row, removed) or impossible(row) then -- nothing to name
         else
             local said = cell(row)
             -- A row with no name is not nothing: the kind is the whole answer,
@@ -427,7 +414,7 @@ function p.summary(internal, name)
         end
     end
     for _, said in ipairs(hand) do
-        if not seen[said] then put(written_cell(said)) end
+        put(written_cell(said))
     end
     -- Capped: an item can have 224 sources and the row is one line. The
     -- overflow links the tables on the same page, which hold all of them with
@@ -623,7 +610,6 @@ function p.render(frame)
     -- says Drop and no rate is claimed.
     local name = one.Name or mw.title.getCurrentTitle().subpageText
     local hand, removed = written(name)
-    local seen = {}
     local cut = 0
 
     local dropped, rest = {}, {}
@@ -637,36 +623,8 @@ function p.render(frame)
             cut = cut + 1
             row = nil
         end
-        -- A written source replaces the read one describing the same thing: it
-        -- links the section that explains it and names the exact node.
-        local mine = nil
-        for _, said in ipairs(row ~= nil and hand or {}) do
-            if same_source(row.SourceName or '',
-                           (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
-                mine = said
-                break
-            end
-        end
-        if mine ~= nil then
-            -- The written link and blurb replace the read name, and a written
-            -- Chance or Quantity replaces the read one. The row stays one row.
-            row = {
-                Kind = row.Kind,
-                SharedTable = row.SharedTable,
-                Rolls = row.Rolls,
-                WaitsOn = row.WaitsOn,
-                RanIn = row.RanIn,
-                Gone = row.Gone,
-                TypePage = row.TypePage,
-                Chance = measured(mine.Chance) ~= '' and mine.Chance or row.Chance,
-                Quantity = (mine.Quantity or '') ~= '' and mine.Quantity
-                    or row.Quantity,
-                SourceName = written_cell(mine), Page = '', Written = true,
-            }
-            seen[mine] = true
-        end
-        -- Tested after the written row is applied, so a written rate keeps
-        -- the row.
+        -- A read row is drawn as the game gives it. An editor's note never
+        -- replaces it: each note is a row of its own, after the game's.
         if row == nil or impossible(row) then -- nothing to draw
         elseif measured(row.Chance) ~= '' then
             dropped[#dropped + 1] = row
@@ -683,14 +641,10 @@ function p.render(frame)
         -- than the wiki's.
         return "''No source recorded.''" .. category
     end
-    local spare = {}
-    for _, said in ipairs(hand) do
-        if not seen[said] then spare[#spare + 1] = said end
-    end
     -- Wrapped so the infobox's Source row has somewhere to send a reader when
     -- there are more sources than a line can hold.
     return frame:preprocess('<div id="' .. ANCHOR .. '">\n' ..
-                            sources(dropped, rest, spare, name) .. '\n</div>') .. category
+                            sources(dropped, rest, hand, name) .. '\n</div>') .. category
 end
 
 return p
