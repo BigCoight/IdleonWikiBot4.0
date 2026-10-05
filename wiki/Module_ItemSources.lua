@@ -35,6 +35,7 @@ local KIND = {
     Trapping = 'Trapping',
     Forge = 'Forge',
     ObolCombining = 'Obol Combining',
+    Dungeon = 'Dungeon',
     Code = 'Game code',
     Custom = 'Other',
 }
@@ -57,6 +58,9 @@ local KIND_PAGE = {
     Crossover = 'Events/Idle Skilling Crossover',
     Forge = 'Forging',
     RandomEvent = 'Random Events',
+    Dungeon = 'Dungeons',
+    Trapping = 'Trapping',
+    LiquidShop = 'Alchemy#Liquid_Shop',
 }
 
 -- The page each kind's Type cell links: the page about that way of getting
@@ -89,6 +93,7 @@ local TYPE_PAGE = {
     Trapping = 'Trapping',
     Forge = 'Forging',
     ObolCombining = 'Obols#Obol_Combining',
+    Dungeon = 'Dungeons',
 }
 
 -- The kinds named by a Gem Shop offer: the shop's link, then the offer's own

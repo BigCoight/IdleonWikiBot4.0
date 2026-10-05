@@ -40,6 +40,9 @@ if TYPE_CHECKING:
 #: drop argument is refused.
 WEEKLY_ITEMS = "Items"
 
+#: The Gem Shop tab holding the current Limited Specials period.
+LIMITED_TAB = "Limited Specials"
+
 
 def vendors(shops: VendorRepo, map_name: Namer, found: Found) -> None:
     """Everything a map's vendor stocks, named by the map it stands on."""
@@ -62,12 +65,24 @@ def gem_shop(gems: GemShopItemRepo, found: Found) -> None:
     """Everything the Gem Shop sells, named by the shop's own title for it.
 
     A purchase whose item is a placeholder is a slot the game has not filled and
-    sources nothing.
+    sources nothing. **A purchase in the shop's Limited Specials tab is the
+    current period's offer**, which `opened.timely` reads with every earlier
+    period; where that route already gives the item, the tab's copy is left
+    out. Runs after it. **An item the shop sells outside that tab is not a
+    limited one**, whatever periods also offered it: its Limited Specials rows
+    are dropped, or a list would mark a permanent item as time-limited.
     """
     for purchase in gems.as_list:
-        if str(purchase.item).strip().lower() in placeholder_names():
+        item = str(purchase.item)
+        if item.strip().lower() in placeholder_names():
             continue
-        found[str(purchase.item)].append(
+        held = found.get(item, [])
+        if str(purchase.section) == LIMITED_TAB:
+            if any(one.kind is SourceKind.LimitedSpecial for one in held):
+                continue
+        elif held:
+            held[:] = [one for one in held if one.kind is not SourceKind.LimitedSpecial]
+        found[item].append(
             ItemSource(
                 kind=SourceKind.GemShop,
                 origin="GemShopItemRepo",

@@ -115,7 +115,7 @@ def _repo() -> ItemSourceRepo:
     repo.gems = _Rows(  # type: ignore[assignment]
         {
             "Quest90": SimpleNamespace(
-                item="Quest90", shop_name="2 HOUR LANTERN", quantity=1
+                item="Quest90", shop_name="2 HOUR LANTERN", quantity=1, section="Caverns"
             )
         }
     )
@@ -847,3 +847,106 @@ def test_a_random_event_drop_from_a_later_world_says_so_and_a_statue_states_no_c
 def test_an_obol_stack_is_an_item_used() -> None:
     [one] = _run("_obol_stacks")
     assert (one.kind, one.name, one.chance) == (SourceKind.ItemUse, "Hyper Obol Stack", 0.25)
+
+
+def test_a_hand_written_entry_is_published_under_the_kind_it_names() -> None:
+    # The table holds a quest's reward, a drop, a bundle; read as one kind
+    # `Custom`, every one would say Other where the game's own word exists.
+    kinds = {one.kind for one in _run("_custom")}
+    assert SourceKind.Quest in kinds
+    assert SourceKind.Drop in kinds
+
+
+def test_a_grant_from_a_place_is_published_as_that_place() -> None:
+    repo = _repo()
+    repo.code = _Rows(  # type: ignore[assignment]
+        {
+            "Dung3Ice": SimpleNamespace(
+                item="Dung3Ice",
+                grants=[
+                    SimpleNamespace(
+                        reference="scripts.ActorEvents_124._customBlock_dungeonKill",
+                        bundle="",
+                        quantity=1,
+                        runtime=False,
+                    )
+                ],
+            )
+        }
+    )
+    found = _DefaultDict()
+    repo._code(found)
+    [one] = found["Dung3Ice"]
+    assert (one.kind, one.name, one.named_by) == (SourceKind.Dungeon, "", SourceNamedBy.Kind)
+
+
+def test_a_place_grant_gives_way_to_the_places_own_route() -> None:
+    # The Liquid Shop route reads the same purchase branch the alchemy shop's
+    # grant is compiled into; publishing both would list one purchase twice.
+    repo = _repo()
+    repo.code = _Rows(  # type: ignore[assignment]
+        {
+            "PureWater": SimpleNamespace(
+                item="PureWater",
+                grants=[
+                    SimpleNamespace(
+                        reference="scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+                        bundle="",
+                        quantity=1,
+                        runtime=False,
+                    )
+                ],
+            )
+        }
+    )
+    found = _DefaultDict()
+    repo._liquid_shop(found)
+    repo._code(found)
+    assert [one.kind for one in found["PureWater"]] == [SourceKind.LiquidShop]
+
+
+def test_a_critters_own_drop_list_becomes_the_traps_and_is_not_repeated() -> None:
+    # Each critter is also a monster of its name whose drops are the critter
+    # at 100% and its card. Read as a drop and again as the trap, the critter
+    # would be listed twice; the card would say it drops from a monster.
+    repo = _repo()
+    found = _DefaultDict()
+    for item, chance in (("Critter1", 1.0), ("CardsC11", 0.00022)):
+        found[item].append(
+            ItemSource(
+                kind=SourceKind.Drop, reference="CritterCard1", name="Froge",
+                named_by=SourceNamedBy.Monster, origin="MonsterDropRepo", chance=chance,
+            )
+        )
+    repo._trapping(found)
+    assert [(one.kind, one.chance) for one in found["Critter1"]] == [(SourceKind.Trapping, 1.0)]
+    assert [one.kind for one in found["CardsC11"]] == [SourceKind.Trapping]
+    assert [one.origin for one in found["Critter1A"]] == ["TrappingCritterRepo"]
+
+
+def test_the_shops_limited_specials_tab_gives_way_to_the_limited_specials_route() -> None:
+    repo = _repo()
+    repo.gems = _Rows(  # type: ignore[assignment]
+        {
+            "EquipmentKeychain11": SimpleNamespace(
+                item="EquipmentKeychain11", shop_name="DROP RATE KEYCHAIN",
+                quantity=1, section="Limited Specials",
+            )
+        }
+    )
+    found = _DefaultDict()
+    found["EquipmentKeychain11"].append(
+        ItemSource(kind=SourceKind.LimitedSpecial, origin="TimelySourceRepo")
+    )
+    repo._shops(found)
+    assert [one.kind for one in found["EquipmentKeychain11"]] == [SourceKind.LimitedSpecial]
+
+
+def test_an_item_the_shop_always_sells_is_not_a_limited_special() -> None:
+    # A list marks an item with a Limited Specials row as time-limited; one the
+    # shop sells every day is not, whatever period also offered it.
+    repo = _repo()
+    found = _DefaultDict()
+    found["Quest90"].append(ItemSource(kind=SourceKind.LimitedSpecial, origin="TimelySourceRepo"))
+    repo._shops(found)
+    assert [one.kind for one in found["Quest90"]] == [SourceKind.GemShop]

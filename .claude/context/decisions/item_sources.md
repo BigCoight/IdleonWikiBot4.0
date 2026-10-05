@@ -106,3 +106,15 @@ repositories they read and the mapping they fill: `shops`, `drops`, `opened`,
 file stays under the 400-line cap.
 - **Rejected:** mixin classes, which keep each route's dependencies implicit;
   one file over the cap.
+
+**746. A code grant whose handler names a place a reader can go is
+published, under that place's kind.** `overrides/names/code_grants.toml`
+names each handler; the gem shop's grants publish as Gem Shop, the alchemy
+shop's as Liquid Shop, Trapping's as Trapping, and the dungeons' as a new
+Dungeon kind linked to Dungeons. A grant named "Killing a monster", "A chat
+command" or "Starting a quest", or not named, stays unpublished: it tells a
+reader nothing they can act on. A written row naming one dungeon still
+relabels the read "Dungeons" row, and stays until the bot tells the
+dungeons apart.
+- **Rejected:** keeping every code grant unpublished, which leaves 83 rows
+  (45 dungeon, 38 Gem Shop) as editors' notes.

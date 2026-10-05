@@ -201,21 +201,42 @@ def harvests(nodes: SkillingNodeRepo, item: Namer, found: Found) -> None:
 
 
 def trapping(critters: TrappingCritterRepo, item: Namer, found: Found) -> None:
-    """Every critter a trap catches, and its shiny.
+    """Every critter a trap catches, its shiny, and what the catch can drop.
 
-    Opening a trap drops the trapped critter, and at the shiny rate the
-    critter's id with `SHINY` appended. Named by the critter; the shiny rate
-    moves with the trap and the player's bonuses and carries no chance.
+    **A critter is a monster too, and its drop list is the trap's catch.** The
+    game defines each critter as a monster of the same name (``CritterCard1`` is
+    Froge) whose drops are the critter at 100% and its card; the monster
+    routes read that list as a drop. Those rows are the trap's, so they are
+    taken over here and become `SourceKind.Trapping`, chance and quantity kept,
+    and no second row is added for the critter. A critter with no such monster
+    gets a row of its own.
+
+    Opening a trap also drops, at the shiny rate, the critter's id with
+    `SHINY` appended; the rate moves with the trap and the player's bonuses
+    and carries no chance. Named by the critter.
+
+    Runs after `monster_drops`, whose rows it takes over.
     """
     for critter in critters.as_list:
-        for caught in (str(critter.internal_name), str(critter.internal_name) + SHINY):
+        own, name = str(critter.internal_name), str(critter.display_name)
+        monsters = {
+            one.reference
+            for one in found.get(own, [])
+            if one.kind is SourceKind.Drop and one.origin == "MonsterDropRepo" and one.name == name
+        }
+        if monsters:
+            for sources in found.values():
+                for at, one in enumerate(sources):
+                    if one.kind is SourceKind.Drop and one.reference in monsters:
+                        sources[at] = one.model_copy(update={"kind": SourceKind.Trapping})
+        for caught in ([] if monsters else [own]) + [own + SHINY]:
             if not item(caught)[0]:
                 continue
             found[caught].append(
                 ItemSource(
                     kind=SourceKind.Trapping,
-                    reference=str(critter.internal_name),
-                    name=str(critter.display_name),
+                    reference=own,
+                    name=name,
                     named_by=SourceNamedBy.Row,
                     origin="TrappingCritterRepo",
                 )

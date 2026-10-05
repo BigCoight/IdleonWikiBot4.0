@@ -41,3 +41,7 @@ def test_a_drop_the_game_leaves_unnamed_takes_the_wikis_name_where_listed() -> N
     said = _shown(SourceKind.Drop, "", reference="GiantMobzz69")
     assert (said["name"], said["page"]) == ("Giant Monsters", "Giant Monsters")
     assert _shown(SourceKind.Drop, "", reference="GrasslandsBoss")["name"] == ""
+
+
+def test_an_offer_titled_only_with_the_shops_name_shows_no_title() -> None:
+    assert _shown(SourceKind.GemShop, "Gem Shop", item_name="Inventory Bag V")["name"] == ""

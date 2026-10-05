@@ -15,7 +15,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.item_source_repo import CUSTOM_ORIGIN, ItemSourceRepo
+from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import load, placeholder_names
@@ -136,6 +136,9 @@ def _condition(source: Source, condition: str) -> str:
 #: The kinds named by an offer title the game writes in capitals.
 SHOP_TITLED = frozenset({SourceKind.GemShop, SourceKind.LimitedSpecial})
 
+#: The shop's own name, which a title adds nothing to.
+SHOP_WORDS = frozenset({"gem", "shop"})
+
 #: Where a bubble's cauldron page lives: ``Alchemy/<cauldron>``.
 CAULDRON_PAGE = "Alchemy/{cauldron}"
 
@@ -169,7 +172,9 @@ def _presented(source: Source, item: str, one: Any, said: dict[str, Any]) -> Non
     if one.kind in SHOP_TITLED:
         title = _capitalised(name)
         mine, theirs = _words(title), _words(source.item_name(item))
-        said["name"] = "" if not mine or mine <= theirs or theirs <= mine else title
+        said["name"] = (
+            "" if not mine or mine <= SHOP_WORDS or mine <= theirs or theirs <= mine else title
+        )
     elif one.kind == SourceKind.LiquidShop:
         said["name"] = _capitalised(name)
     elif one.kind == SourceKind.Bubble and one.reference:
@@ -216,20 +221,17 @@ def item_source_data(source: Source, version: str) -> DataPage:
     can be told about the occasion is `Killing a monster` or nothing at all.
     That is not a source a reader can act on, so those rows are not published.
 
-    **Only what the game says.** The sources a person wrote down --
-    `custom_sources.toml`, whose evidence is the wiki rather than the bundle --
-    are not here. They are published to `WrittenSourceData` instead, on the page
-    of the item each is about, beside the wiki's own hand-written rows. A table
-    holding both kinds cannot be asked which it is looking at.
+    **The bot's own hand-written sources are here too**, so an item page holds
+    only what its editors wrote. `custom_sources.toml` holds what no route reads
+    from the game, each entry under the kind it is; its rows say so in
+    ``origin``, which names the file, so a query can still tell them from the
+    game's.
     """
     rows: list[dict[str, Any]] = []
     for item, held in source.repo(ItemSourceRepo).items():
         # Filtered before numbering: `ordering` is the source's place in the
         # item's list, and skipping mid-count would leave gaps in it.
-        from_game = [
-            one for one in held.sources
-            if one.origin != CUSTOM_ORIGIN and one.kind not in NOT_PUBLISHED
-        ]
+        from_game = [one for one in held.sources if one.kind not in NOT_PUBLISHED]
         for at, one in enumerate(from_game, start=1):
             said = one.model_dump(by_alias=True)
             said["name"] = _source_name(source, one)

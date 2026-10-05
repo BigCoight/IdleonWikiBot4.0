@@ -78,5 +78,7 @@ class SourceKind(StrEnum):
     Forge = "Forge"
     #: Made by combining obols of the tier below.
     ObolCombining = "ObolCombining"
+    #: Handed over in a dungeon: a run's rewards and what its monsters drop.
+    Dungeon = "Dungeon"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

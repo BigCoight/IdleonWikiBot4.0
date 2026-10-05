@@ -106,6 +106,7 @@ def random_event_bosses(
 def code_grants(
     grants: ItemCodeGrantRepo,
     names: dict[str, tuple[str, SourceNamedBy]],
+    places: dict[str, SourceKind],
     found: Found,
 ) -> None:
     """Everything the game's code hands over where no table describes it.
@@ -130,10 +131,17 @@ def code_grants(
     reads (`REPLACES`) is that route's hand-out and is left out where the
     route gives the item.
 
+    **A handler that is a place a reader can go publishes as that place.** A
+    grant from a handler in ``places`` takes the place's kind (the gem shop's
+    scene as `SourceKind.GemShop`, the dungeons' handlers as
+    `SourceKind.Dungeon`) and is named by the kind; it is left out where that
+    kind's own route already gives the item.
+
     Args:
         grants: The code grants.
         names: Every handler this build can name (`ItemSourceRepo` works them
             out), to the name and how it was arrived at.
+        places: The named handlers that are places, to the kind they publish as.
         found: What the earlier routes found, filled further here.
     """
     for entry in grants.as_list:
@@ -145,12 +153,24 @@ def code_grants(
                 continue
             bundle = str(grant.bundle) if grant.bundle else ""
             name, named_by = names.get(str(grant.reference), ("", SourceNamedBy.Unnamed))
+            place = None if bundle else places.get(str(grant.reference))
+            if place is not None and any(
+                one.kind is place and one.origin != "ItemCodeGrantRepo"
+                for one in found.get(str(entry.item), [])
+            ):
+                continue
+            if bundle:
+                kind, name, named_by = SourceKind.Bundle, "", SourceNamedBy.Unnamed
+            elif place is not None:
+                kind, name, named_by = place, "", SourceNamedBy.Kind
+            else:
+                kind = SourceKind.Code
             found[str(entry.item)].append(
                 ItemSource(
-                    kind=SourceKind.Bundle if bundle else SourceKind.Code,
+                    kind=kind,
                     reference=bundle,
-                    name="" if bundle else name,
-                    named_by=SourceNamedBy.Unnamed if bundle else named_by,
+                    name=name,
+                    named_by=named_by,
                     origin="ItemCodeGrantRepo",
                     quantity=grant.quantity,
                     runtime=grant.runtime,

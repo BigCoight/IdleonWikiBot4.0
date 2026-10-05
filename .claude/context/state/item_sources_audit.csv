@@ -150,18 +150,18 @@ Ball Timer Stamp,Ball Timer Stamp,Arcade,Arcade,None,None,arcade,A: read from th
 Ball Timer Stamp,Ball Timer Stamp,Arcade,Arcade#Gold-0|Arcade,Gold,None,arcade,A: read from the game; the row can go,Arcade: ,
 Baller,Baller,Swishy Hoops,Minigames#Swishy Hoops|Swishy Hoops,40+ Points,Minigame Reward,other:Minigames,"C: no game source; kept, with a Category",,
 Balling Nametag,Balling Nametag,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
-BallJoePickle,BallJoePickle,Arcade,Arcade,None,None,arcade,"C: no game source; kept, with a Category",,
-BallJoePickle,BallJoePickle,Arcade,Arcade#Dementia-0|Arcade,Dementia,None,arcade,"C: no game source; kept, with a Category",,
+BallJoePickle,BallJoePickle,Arcade,Arcade,None,None,arcade,A: read from the game; the row can go,Arcade: Arcade,
+BallJoePickle,BallJoePickle,Arcade,Arcade#Dementia-0|Arcade,Dementia,None,arcade,A: read from the game; the row can go,Arcade: Arcade,
 Balloon Dog Chain,Balloon Dog Chain,Flurbo Shop - Tier 2 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 2,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: Average Keychain,
 Bamboo Logs,Bamboo Logs,Choppin-Bamboo Tree,Choppin,[[Bamboo Tree]],Skilling,skilling,A: read from the game; the row can go,Choppin: Bamboo,
 Bandit Bob Card,Bandit Bob Card,Bandit Bob,Bandit Bob,Survive first contact.,None,other:Bandit Bob,"C: no game source; kept, with a Category",,
 Bandit Bob Mask,Bandit Bob Mask,Falloween Event,Events/Falloween|Falloween Treat,None,Event,event,A: read from the game; the row can go,EventBox: Falloween Treat,
-Bandit Bob Mask,Bandit Bob Mask,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
+Bandit Bob Mask,Bandit Bob Mask,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Baseball Hat,Baseball Hat,Character Creation,Character Creation,None,None,other:Character Creation,"C: no game source; kept, with a Category",,
-Baseball Hat,Baseball Hat,Starter Hat,Starter Hat,None,None,other:Starter Hat,"C: no game source; kept, with a Category",,
+Baseball Hat,Baseball Hat,Starter Hat,Starter Hat,None,None,other:Starter Hat,A: read from the game; the row can go,Custom: Starter Hat,
 Basement Cube,Basement Cube,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Beach Bro,Beach Bro,Gem Shop,Gem Shop#Seasonal/Limited Time Packs|Gem Shop,Seasonal Pack,None,limited,"C: no game source; kept, with a Category",,Limited
-Beach Bro,Beach Bro,Summer Bundle Gem Offer,Summer Bundle Gem Offer,None,None,other:Summer Bundle Gem Offer,"C: no game source; kept, with a Category",,
+Beach Bro,Beach Bro,Summer Bundle Gem Offer,Summer Bundle Gem Offer,None,None,other:Summer Bundle Gem Offer,A: read from the game; the row can go,Bundle: Summer Bundle Gem Offer,
 Beach Oyster,Beach Oyster,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A: read from the game; the row can go,EventBox: Summer Cooler,
 Beach Oyster,Beach Oyster,Summer Cooler,Summer Cooler,None,None,event,A: read from the game; the row can go,EventBox: Summer Cooler,
 Bedsheet with Holes,Bedsheet with Holes,Falloween Event,Events/Falloween|Falloween Treat,None,Event,event,A: read from the game; the row can go,EventBox: Falloween Treat,
@@ -169,7 +169,7 @@ Bedsheet with Holes,Bedsheet with Holes,Giftmas 2024,Events/Giftmas|Giftmas Pres
 Bedsheet with Holes,Bedsheet with Holes,Giftmas 2025,Events/Giftmas|Giftmas Gift,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
 Beefie Card,Beefie Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Beefie Card,Beefie Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Beeg Egg,Beeg Egg,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,"C: no game source; kept, with a Category",,Limited
+Beeg Egg,Beeg Egg,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,A: read from the game; the row can go,GemShop: ,
 Beholder Statue,Beholder Statue,Random Events,Random Events,World 3+,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Bejeweled Ring,Bejeweled Ring,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dungeon Shop,flurbo,A: read from the game; the row can go,FlurboShop: ,
 Big Bunny,Big Bunny,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,Bundle: ,
@@ -208,7 +208,7 @@ Bleach Logs Card,Bleach Logs Card,Newbie Card Pack,Newbie Card Pack,None,None,ca
 Blighted Chizoar Card,Blighted Chizoar Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Blighted Chizoar Card,Blighted Chizoar Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Blighted Chizoar Shard Cape,Blighted Chizoar Shard Cape,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,"C: no game source; kept, with a Category",,Limited
-Blinding Lantern,Blinding Lantern,Gem Shop,Gem Shop#Oddities|Gem Shop,None,None,gemshop,A: read from the game; the row can go,LimitedSpecial: 2 Hour Lantern,
+Blinding Lantern,Blinding Lantern,Gem Shop,Gem Shop#Oddities|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: 2 Hour Lantern,
 Blitzkrieg Troll Card,Blitzkrieg Troll Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Blitzkrieg Troll Card,Blitzkrieg Troll Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Bloach,Bloach,Fishing-Small Fish Pool,Fishing|Small Fish Pool,Purple Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Small Fish,
@@ -234,11 +234,11 @@ Bored Bean Card,Bored Bean Card,Newbie Card Pack,Newbie Card Pack,None,None,card
 Boring Brick,Boring Brick,Smithing,Smithing#Anvil Production|Anvil Production,[[File:Smithing Skill IconMini.png|link=Smithing]] 12+,Smithing,anvil,A: read from the game; the row can go,AnvilProduce: ,
 Borzoi Topper,Borzoi Topper,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
 Bossius Obol Stack,Bossius Obol Stack,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: Random Boss Obol,
-Bottled Wind,Bottled Wind,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
-Bottled Wind,Bottled Wind,Gem Shop,Gem Shop#World 5|Gem Shop,None,None,gemshop,A: read from the game; the row can go,LimitedSpecial: ,
+Bottled Wind,Bottled Wind,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,GemShop: ,
+Bottled Wind,Bottled Wind,Gem Shop,Gem Shop#World 5|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Box Statue,Box Statue,Random Events,Random Events,World 3+,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Breezy Soul,Breezy Soul,Worship,Worship#Totems|Worship,Breezy Battle,None,worship,"C: no game source; kept, with a Category",,Worship
-Broken Weapon,Broken Weapon,Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy,Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy,None,None,other:Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy,"C: no game source; kept, with a Category",,
+Broken Weapon,Broken Weapon,Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy,Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy,None,None,other:Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy,A: read from the game; the row can go,Quest: Dug at the end of the 'Treasure Hunt 2' quest from Walupiggy,
 Bronze AGI Obol,Bronze AGI Obol,Alchemy Liquid Shop 1,Alchemy#Liquids|Alchemy Shop,None,Alchemy,liquidshop,A: read from the game; the row can go,LiquidShop: Mediocre Obols,
 Bronze AGI Obol,Bronze AGI Obol,Alchemy: Decent Obols,Alchemy#Liquid Shop,None,None,liquidshop,A: read from the game; the row can go,LiquidShop: Decent Obols,
 Bronze AGI Obol,Bronze AGI Obol,Alchemy: Grand Obols,Alchemy#Liquid Shop,None,None,liquidshop,A: read from the game; the row can go,LiquidShop: Grand Obols,
@@ -275,7 +275,7 @@ Bronze WIS Obol,Bronze WIS Obol,Alchemy Liquid Shop 1,Alchemy#Liquids|Alchemy Sh
 Bronze WIS Obol,Bronze WIS Obol,Alchemy: Decent Obols,Alchemy#Liquid Shop,None,None,liquidshop,A: read from the game; the row can go,LiquidShop: Decent Obols,
 Bronze WIS Obol,Bronze WIS Obol,Alchemy: Grand Obols,Alchemy#Liquid Shop,None,None,liquidshop,A: read from the game; the row can go,LiquidShop: Grand Obols,
 Bronze WIS Obol,Bronze WIS Obol,Alchemy: Mediocre Obols,Alchemy#Liquid Shop,None,None,liquidshop,A: read from the game; the row can go,LiquidShop: Mediocre Obols,
-Bubble Ring,Bubble Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
+Bubble Ring,Bubble Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,GemShop: ,
 Bubble Ring,Bubble Ring,Giftmas 2024,Events/Giftmas|Golden Gift,None,Event,event,A?: event row; check the edition by item,EventBox: Golden Oyster,
 Bubble Ring,Bubble Ring,Summer Break Event,Events/Summer Break|Golden Oyster,None,Event,event,A: read from the game; the row can go,EventBox: Golden Oyster,
 Bubbulyte Card,Bubbulyte Card,Anniversary Box,Events/Anniversary|3rd Anniversary Event Boxes,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
@@ -309,7 +309,7 @@ Caustic Glaciaxus Card,Caustic Glaciaxus Card,Dungeons: Igloo's Basement,Dungeon
 Cedar Pendant,Cedar Pendant,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dungeon Shop,flurbo,A: read from the game; the row can go,FlurboShop: ,
 Celebration Mane,Celebration Mane,4th Anniversary Event,Events/Anniversary|4th Anniversary Event,None,None,event,A?: event row; check the edition by item,EventBox: Anniversary Box,
 Chain Link,Chain Link,Smithing,Smithing#Anvil Production|Anvil Production,[[File:Smithing Skill IconMini.png|link=Smithing]] 17+,Smithing,anvil,A: read from the game; the row can go,AnvilProduce: ,
-Chains of the Gilded Vaultguard,Chains of the Gilded Vaultguard,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,"C: no game source; kept, with a Category",,Limited
+Chains of the Gilded Vaultguard,Chains of the Gilded Vaultguard,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,A: read from the game; the row can go,GemShop: ,
 Chains of the Gilded Vaultguard,Chains of the Gilded Vaultguard,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rotating Pack,None,bundle,"C: no game source; kept, with a Category",,Gem Shop
 Chaotic Amarok Card,Chaotic Amarok Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 Chaotic Amarok Card,Chaotic Amarok Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
@@ -331,13 +331,13 @@ Chapter Two &#039;Decay Surrounds&#039;,Chapter Two &#039;Decay Surrounds&#039;,
 Cheese Nub Card,Cheese Nub Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Cherry Choco,Cherry Choco,Valentslimes Day,Events/Valentslimes Day|Choco Box,None,Event,event,A: read from the game; the row can go,EventBox: Choco Box,
 Cherry Choco,Cherry Choco,Valentslimes Day 2025,Events/Valentslimes Day|Choco Box,None,Event,event,A: read from the game; the row can go,EventBox: Choco Box,
-Chizoar Bodyplate,Chizoar Bodyplate,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,"C: no game source; kept, with a Category",,
+Chizoar Bodyplate,Chizoar Bodyplate,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,A: read from the game; the row can go,TaskUnlock: Frostbite Tundra Merit Shop,
 Chizoar Card,Chizoar Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Chizoar Card,Chizoar Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
-Chizoar Helmet,Chizoar Helmet,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,"C: no game source; kept, with a Category",,
-Chizoar Scaled Leggings,Chizoar Scaled Leggings,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,"C: no game source; kept, with a Category",,
-Chizoar Walkers,Chizoar Walkers,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,"C: no game source; kept, with a Category",,
-Chizoars Caustic Scarf,Chizoars Caustic Scarf,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,"C: no game source; kept, with a Category",,
+Chizoar Helmet,Chizoar Helmet,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,A: read from the game; the row can go,TaskUnlock: Frostbite Tundra Merit Shop,
+Chizoar Scaled Leggings,Chizoar Scaled Leggings,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,A: read from the game; the row can go,TaskUnlock: Frostbite Tundra Merit Shop,
+Chizoar Walkers,Chizoar Walkers,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,A: read from the game; the row can go,TaskUnlock: Frostbite Tundra Merit Shop,
+Chizoars Caustic Scarf,Chizoars Caustic Scarf,Frostbite Tundra Merit Shop,Tasks/Frostbite_Tundra#Merit_Shop,None,None,other:Tasks/Frostbite_Tundra,A: read from the game; the row can go,TaskUnlock: Frostbite Tundra Merit Shop,
 Choccie Card,Choccie Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Chocco Box Card,Chocco Box Card,Valentslimes Day,Events/Valentslimes Day|Choco Box,None,Event,event,A: read from the game; the row can go,EventBox: Choco Box,
 Chocco Box Card,Chocco Box Card,Valentslimes Day 2025,Events/Valentslimes Day|Choco Box,None,Event,event,A: read from the game; the row can go,EventBox: Choco Box,
@@ -450,7 +450,7 @@ Dense Water,Dense Water,Alchemy: Liquid Shop,Alchemy#Liquid Shop,None,None,liqui
 Desert Topaz,Desert Topaz,Amarok,Amarok,Any Difficulty,Custom Drops,other:Amarok,A: read from the game; the row can go,Drop: Amarok,
 Diamond Duck,Diamond Duck,Trapping Shiny,Trapping#Critters|Trapping,Honker,Skilling,trapping,A: read from the game; the row can go,Trapping: Honker,
 Diamond Honker Chain,Diamond Honker Chain,Flurbo Shop - Tier 3 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 3,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: Deluxe Keychain,
-Dice Dynamo,Dice Dynamo,Roll Da Dice,Special Talents#Special Talent Book Sources,None,None,talent,"C: no game source; kept, with a Category",,Talents
+Dice Dynamo,Dice Dynamo,Roll Da Dice,Special Talents#Special Talent Book Sources,None,None,talent,A: read from the game; the row can go,Custom: Roll Da Dice,
 Dig Doug Card,Dig Doug Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 Dilapidated Slush Card,Dilapidated Slush Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Dilapidated Slush Card,Dilapidated Slush Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
@@ -461,16 +461,16 @@ Divinity Pearl,Divinity Pearl,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limite
 Divinity Pearl,Divinity Pearl,Killroy's Room,Killroy's Slaughterhouse|Killroy,Room,None,other:Killroy's Slaughterhouse,"C: no game source; kept, with a Category",,
 Divinity Pearl,Divinity Pearl,Valentslimes Day 2025,Events/Valentslimes Day|Choco Box,None,Event,event,A: read from the game; the row can go,EventBox: Choco Box,
 Donut Card,Donut Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
-Dootophone,Dootophone,King Doot,King Doot,None,None,other:King Doot,"C: no game source; kept, with a Category",,
+Dootophone,Dootophone,King Doot,King Doot,None,None,other:King Doot,A: read from the game; the row can go,Drop: King Doot,
 Dr Defecaus Card,Dr Defecaus Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 Dr Defecaus Card,Dr Defecaus Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Dr Defecaus Card,Dr Defecaus Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
-Dragonroll Mantlepiece,Dragonroll Mantlepiece,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,"C: no game source; kept, with a Category",,Limited
+Dragonroll Mantlepiece,Dragonroll Mantlepiece,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,A: read from the game; the row can go,GemShop: ,
 Dreadlo Bar,Dreadlo Bar,Forging,Forging|Forged from Ore,None,None,forge,A: read from the game; the row can go,Forge: ,
 Dreadlo Ore,Dreadlo Ore,Mining-Dreadlo Vein,Mining,[[Dreadlo Vein]],Skilling,skilling,A: read from the game; the row can go,Mining: Dreadlo,
 Dreadlo Ore Card,Dreadlo Ore Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Dream Particulate,Dream Particulate,Catching-Dream Particulate,Catching,[[Dream Particulate]],Skilling,skilling,A: read from the game; the row can go,Catching: Dream Particulate,
-Dried Paint Blob,Dried Paint Blob,Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy,Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy,None,None,other:Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy,"C: no game source; kept, with a Category",,
+Dried Paint Blob,Dried Paint Blob,Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy,Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy,None,None,other:Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy,A: read from the game; the row can go,Quest: Dug at the end of the 'Treasure Hunt 3' quest from Walupiggy,
 Dumbphone Chain,Dumbphone Chain,Flurbo Shop - Tier 1 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 1,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: No Keychain,
 Dune Killer Ring,Dune Killer Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: World 2 Kill Ring,
 Dune Soul,Dune Soul,Worship,Worship#Totems|Worship,Wakawaka War,None,worship,"C: no game source; kept, with a Category",,Worship
@@ -491,7 +491,7 @@ Easter Egg Backpack,Easter Egg Backpack,Gem Shop,Gem Shop#Limited Specials|Gem S
 Easter Egg Backpack,Easter Egg Backpack,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rotating Pack,None,bundle,A: read from the game; the row can go,Bundle: ,
 Easter Tool Upgrade Stone,Easter Tool Upgrade Stone,Easter Event,Events/Easter|Egg Capsule,None,Event,event,A: read from the game; the row can go,EventBox: Egg Capsule,
 Easter Weapon Stone,Easter Weapon Stone,Easter Event,Events/Easter|Egg Capsule,None,Event,event,A: read from the game; the row can go,EventBox: Egg Capsule,
-Easy FB Tundra NPC Token,Easy FB Tundra NPC Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,"C: no game source; kept, with a Category",,
+Easy FB Tundra NPC Token,Easy FB Tundra NPC Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,A: read from the game; the row can go,Quest: Hoggindaz: The Fresh Prince of the Tundra,
 Efaunt Card,Efaunt Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 Efaunt Card,Efaunt Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Effervescent Logs,Effervescent Logs,Choppin-Effervescent Eucalyptus Tree,Choppin,[[Effervescent Eucalyptus Tree]],Skilling,skilling,A: read from the game; the row can go,Choppin: Effervescent Eucalyptus,
@@ -503,7 +503,7 @@ Egggulyte Card,Egggulyte Card,4th Anniversary Event,Events/Anniversary|4th Anniv
 Egggulyte Card,Egggulyte Card,Anniversary Box,Events/Anniversary|3rd Anniversary Event Boxes,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Egggulyte Card,Egggulyte Card,Easter Event,Events/Easter|Egg Capsule,None,Event,event,A: read from the game; the row can go,EventBox: Egg Capsule,
 EhExPee Statue,EhExPee Statue,Random Events,Random Events,World 3+,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
-Elderly Peanut,Elderly Peanut,Cactolyte: Peanut De-Aging,Cactolyte#Peanut De-Aging,None,None,other:Cactolyte,"C: no game source; kept, with a Category",,
+Elderly Peanut,Elderly Peanut,Cactolyte: Peanut De-Aging,Cactolyte#Peanut De-Aging,None,None,other:Cactolyte,A: read from the game; the row can go,Quest: Cactolyte: Peanut De-Aging,
 Eldritch Croaker Card,Eldritch Croaker Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Ele Sorcerer Pointed Hat,Ele Sorcerer Pointed Hat,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: Elemental Sorcerer Hat,
 Elf Twist Ring,Elf Twist Ring,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dungeon Shop,flurbo,A: read from the game; the row can go,FlurboShop: ,
@@ -560,8 +560,8 @@ Forest Fibres,Forest Fibres,Choppin-Forest Tree,Choppin,[[Forest Tree]],Skilling
 Forest Fibres Card,Forest Fibres Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Forest Soul,Forest Soul,Worship,Worship#Totems|Worship,Goblin Gorfest,None,worship,"C: no game source; kept, with a Category",,Worship
 Forest Soul Card,Forest Soul Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
-Forest Villas Flyer Thingy,Forest Villas Flyer Thingy,Tiki Chief,"Tiki Chief|Three Strikes, you're Out!",None,None,other:Tiki Chief,"C: no game source; kept, with a Category",,
-Forest Villas Flyer Thingy,Forest Villas Flyer Thingy,"Tiki Chief: Three Strikes, you're Out!","Tiki Chief#Three Strikes, you're Out!",None,None,other:Tiki Chief,"C: no game source; kept, with a Category",,
+Forest Villas Flyer Thingy,Forest Villas Flyer Thingy,Tiki Chief,"Tiki Chief|Three Strikes, you're Out!",None,None,other:Tiki Chief,A: read from the game; the row can go,"Quest: Tiki Chief: Three Strikes, you're Out!",
+Forest Villas Flyer Thingy,Forest Villas Flyer Thingy,"Tiki Chief: Three Strikes, you're Out!","Tiki Chief#Three Strikes, you're Out!",None,None,other:Tiki Chief,A: read from the game; the row can go,"Quest: Tiki Chief: Three Strikes, you're Out!",
 Forlorn Grandfrogger Card,Forlorn Grandfrogger Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Forlorn Grandfrogger Card,Forlorn Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Frigid Soul,Frigid Soul,Worship,Worship#Totems|Worship,Frosty Firefight,None,worship,"C: no game source; kept, with a Category",,Worship
@@ -579,7 +579,7 @@ Fruitfly Card,Fruitfly Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpa
 Funny 2hr Slice,Funny 2hr Slice,Giftmas 2025,Events/Giftmas|Giftmas Ticket,None,Event,event,A: read from the game; the row can go,EventMinigame: ,
 Funny Hat,Funny Hat,Idle Skilling Crossover Event,Events/Idle Skilling Crossover|Idle Skilling Crossover,None,Event,crossover,A: read from the game; the row can go,Crossover: ,
 Galaxial Amethyst,Galaxial Amethyst,Chizoar,Chizoar,Any Difficulty,Custom Drops,other:Chizoar,A: read from the game; the row can go,Drop: Chizoar,
-Galaxy Card Pack,Galaxy Card Pack,Gem Shop,Gem Shop#Cards|Gem Shop,None,None,gemshop,A: read from the game; the row can go,LimitedSpecial: ,
+Galaxy Card Pack,Galaxy Card Pack,Gem Shop,Gem Shop#Cards|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Gaming Fertilizer,Gaming Fertilizer,Gem Shop,Gem Shop#World 5|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Gelatinous Cuboid Card,Gelatinous Cuboid Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Gem,Gem,4th Anniversary Event,Events/Anniversary|4th Anniversary Event,None,None,event,A?: event row; check the edition by item,EventBox: Summer Cooler,
@@ -768,37 +768,37 @@ Golden Obol of Worship,Golden Obol of Worship,Obols,Obols#Obol_Combining|Obol Al
 Golden Oyster,Golden Oyster,Summer Break Event,Events/Summer Break|Summer Break Event,None,Event,event,A?: event row; check the edition by item,EventBox: Summer Cooler,
 Golden Sixes Stamp,Golden Sixes Stamp,Island Expeditions,Island Expeditions,Trash Island,None,island,"C: no game source; kept, with a Category",,Island Expeditions
 Goldfish,Goldfish,Fishing-Small Fish Pool,Fishing|Small Fish Pool,Green Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Small Fish,
-Goldfish (Dungeon),Goldfish (Dungeon),Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Goldfish (Dungeon),Goldfish (Dungeon),Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Dungeons: Igloo's Basement,
 Goldfish Card,Goldfish Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Grandfrogger Card,Grandfrogger Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Grandfrogger Card,Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Green Beanie,Green Beanie,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,"C: no game source; kept, with a Category",,Limited
 Green Mushroom Card,Green Mushroom Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Grey Beret,Grey Beret,Character Creation,Character Creation,None,None,other:Character Creation,"C: no game source; kept, with a Category",,
-Grey Beret,Grey Beret,Starter Hat,Starter Hat,None,None,other:Starter Hat,"C: no game source; kept, with a Category",,
+Grey Beret,Grey Beret,Starter Hat,Starter Hat,None,None,other:Starter Hat,A: read from the game; the row can go,Custom: Starter Hat,
 Grumbie the Hatchet Hammer,Grumbie the Hatchet Hammer,Random Events,Random Events,Mega Grumblo,None,randomevent,A: read from the game; the row can go,RandomEvent: Grumblo,
 Grumblo Card,Grumblo Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Grumblo Card,Grumblo Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Grumpy Obol of the Grandfrogger,Grumpy Obol of the Grandfrogger,Random Events,Random Events,Angry Frogs,None,randomevent,A: read from the game; the row can go,RandomEvent: Grandfrogger,
-Guild Giftbox,Guild Giftbox,Alchemy: Level up Gift,Alchemy#Level up Gift,None,None,levelupgift,"C: no game source; kept, with a Category",,
+Guild Giftbox,Guild Giftbox,Alchemy: Level up Gift,Alchemy#Level up Gift,None,None,levelupgift,A: read from the game; the row can go,Custom: Alchemy: Level up Gift,
 Guild Giftbox,Guild Giftbox,Guild Gifts,Guilds#Guild Giftboxes|Guilds,None,Guild Talent,other:Guilds,"C: no game source; kept, with a Category",,
 Gummy Bunny,Gummy Bunny,Easter Event,Events/Easter|Egg Capsule,None,Event,event,A: read from the game; the row can go,EventBox: Egg Capsule,
 Hallowed Tail Pendant,Hallowed Tail Pendant,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dungeon Shop,flurbo,A: read from the game; the row can go,FlurboShop: ,
-Halloween Pumpkin,Halloween Pumpkin,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Halloween Pumpkin,Halloween Pumpkin,Gem Shop,Gem Shop#Retired Shop Items|Gem Shop,Retired,None,limited,"C: no game source; kept, with a Category",,Limited
+Halloween Pumpkin,Halloween Pumpkin,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Halloween Pumpkin,Halloween Pumpkin,Gem Shop,Gem Shop#Retired Shop Items|Gem Shop,Retired,None,limited,A: read from the game; the row can go,GemShop: ,
 Halloween Pumpkin,Halloween Pumpkin,Twitch Prizes,Twitch Prizes,None,None,other:Twitch Prizes,"C: no game source; kept, with a Category",,
-Hard FB Tundra NPC Token,Hard FB Tundra NPC Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,"C: no game source; kept, with a Category",,
+Hard FB Tundra NPC Token,Hard FB Tundra NPC Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,A: read from the game; the row can go,Quest: Hoggindaz: The Fresh Prince of the Tundra,
 Hat Premiumifier,Hat Premiumifier,4th Anniversary Event,Events/Anniversary|4th Anniversary Event,None,None,event,A?: event row; check the edition by item,EventBox: Anniversary Box,
 Hat Premiumifier,Hat Premiumifier,Anniversary Box,Events/Anniversary|3rd Anniversary Event Boxes,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
-Hat Premiumifier,Hat Premiumifier,Gem Shop,Gem Shop#Premium Stones|Gem Shop,None,None,gemshop,A: read from the game; the row can go,LimitedSpecial: ,
+Hat Premiumifier,Hat Premiumifier,Gem Shop,Gem Shop#Premium Stones|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Hat Premiumifier,Hat Premiumifier,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Present,
 Hatchet Stamp,Hatchet Stamp,Mr Pigibank,Mr Pigibank,None,None,other:Mr Pigibank,"C: no game source; kept, with a Category",,
-Hatchet Stamp,Hatchet Stamp,Start,Start,None,None,other:Start,"C: no game source; kept, with a Category",,
+Hatchet Stamp,Hatchet Stamp,Start,Start,None,None,other:Start,A: read from the game; the row can go,Custom: Start,
 Health Statue,Health Statue,Alchemy: Level up Gift,Alchemy#Level up Gift,None,None,levelupgift,A: read from the game; the row can go,Bubble: Level Up Gift,
 Health Statue,Health Statue,Level Up Gift,Alchemy#Level Up Gift Rewards|Level Up Gift Bubble,None,Bubble,levelupgift,A: read from the game; the row can go,Bubble: Level Up Gift,
 Health Statue,Health Statue,Random Events,Random Events,World 1+,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Heart Stamp,Heart Stamp,Mr Pigibank,Mr Pigibank,None,None,other:Mr Pigibank,"C: no game source; kept, with a Category",,
-Heart Stamp,Heart Stamp,Start,Start,None,None,other:Start,"C: no game source; kept, with a Category",,
+Heart Stamp,Heart Stamp,Start,Start,None,None,other:Start,A: read from the game; the row can go,Custom: Start,
 Helmet Upgrade Stone I,Helmet Upgrade Stone I,Alchemy Liquid Shop 1,Alchemy#Liquids|Alchemy Shop,None,Alchemy,liquidshop,A: read from the game; the row can go,LiquidShop: Weak Upg Stone,
 Helmet Upgrade Stone I,Helmet Upgrade Stone I,Alchemy: Weak UPG Stone,Alchemy#Liquid Shop,None,None,liquidshop,A: read from the game; the row can go,LiquidShop: Weak Upg Stone,
 Helper Elf Hat,Helper Elf Hat,Giftmas 2025,Events/Giftmas|Giftmas Gift,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
@@ -816,14 +816,14 @@ Holy Pearl,Holy Pearl,Phone Box,Events/iOS Release|Phone Box,None,Event,event,A:
 Holy Pearl,Holy Pearl,Random Events,Random Events,Any,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Holy Pearl,Holy Pearl,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A: read from the game; the row can go,EventBox: Summer Cooler,
 Holy Pearl,Holy Pearl,Valentslimes Day 2025,Events/Valentslimes Day|Choco Box,None,Event,event,A?: event row; check the edition by item,EventBox: Phone Box,
-HONK Ring,HONK Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
+HONK Ring,HONK Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,GemShop: ,
 Honker,Honker,Trapping Normal,Trapping#Critters|Trapping,None,Skilling,trapping,A: read from the game; the row can go,Trapping: Honker,
 Honker Card,Honker Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Honker Card,Honker Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A!: the game gives it another way; the row is wrong,CardPack: Eternal Card Pack,
 Horn Chain,Horn Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,"C: no game source; kept, with a Category",,Dungeon
 Horn Chain,Horn Chain,Flurbo Shop - Tier 1 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 1,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: No Keychain,
 Hotdog Hero,Hotdog Hero,Anniversary Box,Events/Anniversary|3rd Anniversary Event Boxes,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
-Hotdog Hero,Hotdog Hero,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
+Hotdog Hero,Hotdog Hero,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Hotdog Hero,Hotdog Hero,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A: read from the game; the row can go,EventBox: Summer Cooler,
 Husky Hat,Husky Hat,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Present,
 Hyper Obol Stack,Hyper Obol Stack,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: Random Hyper Obol,
@@ -839,23 +839,23 @@ IdleOn 4th Anniversary Card,IdleOn 4th Anniversary Card,4th Anniversary Event,Ev
 Inevitable Snakenhotep Card,Inevitable Snakenhotep Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Inevitable Snakenhotep Card,Inevitable Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Inventory Bag U,Inventory Bag U,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: Item Backpack Space,
-Inventory Bag V,Inventory Bag V,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag V,Inventory Bag V,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag W,Inventory Bag W,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag W,Inventory Bag W,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag X,Inventory Bag X,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag X,Inventory Bag X,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag Y,Inventory Bag Y,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag Y,Inventory Bag Y,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag Z,Inventory Bag Z,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Inventory Bag Z,Inventory Bag Z,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
+Inventory Bag V,Inventory Bag V,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag V,Inventory Bag V,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag W,Inventory Bag W,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag W,Inventory Bag W,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag X,Inventory Bag X,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag X,Inventory Bag X,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag Y,Inventory Bag Y,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag Y,Inventory Bag Y,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag Z,Inventory Bag Z,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Inventory Bag Z,Inventory Bag Z,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Iron Bar,Iron Bar,Forging,Forging|Forged from Ore,None,None,forge,A: read from the game; the row can go,Forge: ,
 Iron Ore,Iron Ore,Mining-Iron Vein,Mining,[[Iron Vein]],Skilling,skilling,A: read from the game; the row can go,Mining: Iron,
 Iron Ore Card,Iron Ore Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Island Adventurer Nametag,Island Adventurer Nametag,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rotating Pack,None,bundle,A: read from the game; the row can go,Bundle: ,
 Jade Scarab,Jade Scarab,Trapping Shiny,Trapping#Critters|Trapping,Dung Beat,Skilling,trapping,A: read from the game; the row can go,Trapping: Dung Beat,
 Jellyfish,Jellyfish,Fishing-Small Fish Pool,Fishing|Small Fish Pool,Red Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Small Fish,
-Jellyfish (Dungeon),Jellyfish (Dungeon),Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Jellyfish (Dungeon),Jellyfish (Dungeon),Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Dungeons: Igloo's Basement,
 Jellyfish Card,Jellyfish Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Jumbo Shrimp,Jumbo Shrimp,Island Expeditions,Island Expeditions,Seasalt Island,None,island,"C: no game source; kept, with a Category",,Island Expeditions
 Jungle Logs,Jungle Logs,Choppin-Jungle Tree,Choppin,[[Jungle Tree]],Skilling,skilling,A: read from the game; the row can go,Choppin: Jungle Tree,
@@ -874,7 +874,7 @@ King Frog Card,King Frog Card,Dungeon Card Pack,Dungeon Card Pack,None,None,card
 King Frog Card,King Frog Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Kraken,Kraken,Fishing-Medium Fish Pool,Fishing|Medium Fish Pool,Purple Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Medium Fish,
 Kraken Card,Kraken Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
-Krunk Token,Krunk Token,Krunk,Krunk,None,None,other:Krunk,"C: no game source; kept, with a Category",,
+Krunk Token,Krunk Token,Krunk,Krunk,None,None,other:Krunk,A: read from the game; the row can go,Drop: Krunk,
 Ladybug,Ladybug,Catching-Ladybug Nest,Catching,[[Ladybug Nest]],Skilling,skilling,A: read from the game; the row can go,Catching: Ladybug,
 Lampar Card,Lampar Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Large Experience Balloon,Large Experience Balloon,Arcade,Arcade#Dreadlo-0|Arcade,Dreadlo,None,arcade,A: read from the game; the row can go,Arcade: ,
@@ -883,7 +883,7 @@ Large Experience Balloon,Large Experience Balloon,Giftmas 2024,Events/Giftmas|Gi
 Large Experience Balloon,Large Experience Balloon,Giftmas 2024,Events/Giftmas|Golden Gift,None,Event,event,A: read from the game; the row can go,EventBox: Golden Gift,
 Large Experience Balloon,Large Experience Balloon,Guild Giftbox,Guild Giftbox,None,None,guildgiftbox,A: read from the game; the row can go,ItemUse: Guild Giftbox,
 Large Experience Balloon,Large Experience Balloon,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A?: event row; check the edition by item,EventBox: Falloween Treat,
-Lava Sez Buy More Gems,Lava Sez Buy More Gems,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
+Lava Sez Buy More Gems,Lava Sez Buy More Gems,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Lava Slimer Card,Lava Slimer Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Lava Slimer Card,Lava Slimer Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Lazlo Card,Lazlo Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
@@ -933,7 +933,7 @@ Mashed Potato Card,Mashed Potato Card,Ancient Card Pack,Ancient Card Pack,None,N
 Massive Troll Card,Massive Troll Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Massive Troll Card,Massive Troll Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Master of Nothing,Master of Nothing,Island Expeditions,Island Expeditions,Fractal Island,None,island,"C: no game source; kept, with a Category",,Island Expeditions
-Mayonnaise Bottle,Mayonnaise Bottle,Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy,Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy,None,None,other:Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy,"C: no game source; kept, with a Category",,
+Mayonnaise Bottle,Mayonnaise Bottle,Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy,Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy,None,None,other:Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy,A: read from the game; the row can go,Quest: Dug at the end of the 'Treasure Hunt 1' quest from Walupiggy,
 Meaning of Giftmas Card,Meaning of Giftmas Card,2021 Giftmas Box,2021 Giftmas Box,None,None,event,A: read from the game; the row can go,EventBox: 2021 Giftmas Box,
 Meaning of Giftmas Card,Meaning of Giftmas Card,Choco Box,Choco Box,None,None,event,A?: event row; check the edition by item,EventBox: Summer Cooler,
 Meaning of Giftmas Card,Meaning of Giftmas Card,Giftmas 2020,Events/Giftmas|Giftmas Box,None,Event,event,A?: event row; check the edition by item,EventBox: Summer Cooler,
@@ -943,7 +943,7 @@ Meaning of Giftmas Card,Meaning of Giftmas Card,Giftmas 2025,Events/Giftmas|Gift
 Meat Cube,Meat Cube,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Meat Cube,Meat Cube,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Meat Cube,Meat Cube,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Med FB Tundra NPC Token,Med FB Tundra NPC Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,"C: no game source; kept, with a Category",,
+Med FB Tundra NPC Token,Med FB Tundra NPC Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,A: read from the game; the row can go,Quest: Hoggindaz: The Fresh Prince of the Tundra,
 Medium Experience Balloon,Medium Experience Balloon,4th Anniversary Event,Events/Anniversary|4th Anniversary Event,None,None,event,A?: event row; check the edition by item,EventBox: Falloween Treat,
 Medium Experience Balloon,Medium Experience Balloon,Arcade,Arcade#Gold-0|Arcade,Gold,None,arcade,A: read from the game; the row can go,Arcade: ,
 Medium Experience Balloon,Medium Experience Balloon,Falloween Event,Events/Falloween|Falloween Treat,None,Event,event,A: read from the game; the row can go,EventBox: Falloween Treat,
@@ -955,8 +955,8 @@ Medium Experience Balloon,Medium Experience Balloon,Summer Break Event,Events/Su
 Megafeather Nametag,Megafeather Nametag,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
 Megafeather Nametag,Megafeather Nametag,Giftmas 2024,Events/Giftmas|Golden Gift,None,Event,event,A?: event row; check the edition by item,EventBox: Golden Oyster,
 Megafeather Nametag,Megafeather Nametag,Summer Break Event,Events/Summer Break|Golden Oyster,None,Event,event,A: read from the game; the row can go,EventBox: Golden Oyster,
-Megalodon,Megalodon,Catch the Megalodon in the Fishing minigame,Catch the Megalodon in the Fishing minigame,None,None,other:Catch the Megalodon in the Fishing minigame,"C: no game source; kept, with a Category",,
-Megalodon,Megalodon,Fishing Minigame,Fishing Minigame,Catching the Megalodon,None,other:Fishing Minigame,"C: no game source; kept, with a Category",,
+Megalodon,Megalodon,Catch the Megalodon in the Fishing minigame,Catch the Megalodon in the Fishing minigame,None,None,other:Catch the Megalodon in the Fishing minigame,A: read from the game; the row can go,Custom: Catch the Megalodon in the Fishing minigame,
+Megalodon,Megalodon,Fishing Minigame,Fishing Minigame,Catching the Megalodon,None,other:Fishing Minigame,A: read from the game; the row can go,Custom: Catch the Megalodon in the Fishing minigame,
 Meteorhead,Meteorhead,Random Events,Random Events,Meteorite,None,randomevent,A: read from the game; the row can go,RandomEvent: Fallen Meteor,
 Meteorite Ring,Meteorite Ring,Random Events,Random Events,Meteorite,None,randomevent,A: read from the game; the row can go,RandomEvent: Fallen Meteor,
 Milk Choco,Milk Choco,2021 Giftmas Box,2021 Giftmas Box,None,None,event,A?: event row; check the edition by item,EventBox: Choco Box,
@@ -1041,7 +1041,7 @@ Phoenix Wings,Phoenix Wings,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random
 Phoenix Wings,Phoenix Wings,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rotating Pack,None,bundle,A: read from the game; the row can go,Bundle: ,
 Phone Box,Phone Box,iOS Release Event,Events/iOS Release|iOS Release,None,Event,event,"C: no game source; kept, with a Category",,
 Pickaxe Stamp,Pickaxe Stamp,Mr Pigibank,Mr Pigibank,None,None,other:Mr Pigibank,"C: no game source; kept, with a Category",,
-Pickaxe Stamp,Pickaxe Stamp,Start,Start,None,None,other:Start,"C: no game source; kept, with a Category",,
+Pickaxe Stamp,Pickaxe Stamp,Start,Start,None,None,other:Start,A: read from the game; the row can go,Custom: Start,
 Piggy Chain,Piggy Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,"C: no game source; kept, with a Category",,Dungeon
 Piggy Chain,Piggy Chain,Flurbo Shop - Tier 1 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 1,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: No Keychain,
 Pincer Hand Chain,Pincer Hand Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,"C: no game source; kept, with a Category",,Dungeon
@@ -1123,7 +1123,7 @@ Premium STR Stone,Premium STR Stone,Gem Shop,Gem Shop#Premium Stones|Gem Shop,No
 Premium WIS Stone,Premium WIS Stone,Arcade,Arcade#Dementia-0|Arcade,Dementia,None,arcade,A: read from the game; the row can go,Arcade: ,
 Premium WIS Stone,Premium WIS Stone,Gem Shop,Gem Shop#Premium Stones|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Propeller Cap,Propeller Cap,Character Creation,Character Creation,None,None,other:Character Creation,"C: no game source; kept, with a Category",,
-Propeller Cap,Propeller Cap,Starter Hat,Starter Hat,None,None,other:Starter Hat,"C: no game source; kept, with a Category",,
+Propeller Cap,Propeller Cap,Starter Hat,Starter Hat,None,None,other:Starter Hat,A: read from the game; the row can go,Custom: Starter Hat,
 Purbunni,Purbunni,Trapping Shiny,Trapping#Critters|Trapping,Bunny,Skilling,trapping,A: read from the game; the row can go,Trapping: Bunny,
 Purgatory Stalker Card,Purgatory Stalker Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Purp Mushroom Card,Purp Mushroom Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
@@ -1169,7 +1169,7 @@ Sand Pile,Sand Pile,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|
 Sand Shark,Sand Shark,Fishing-Medium Fish Pool,Fishing|Medium Fish Pool,Yellow Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Medium Fish,
 Sand Shark Card,Sand Shark Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Sandy Pot Card,Sandy Pot Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
-Sanic Ring,Sanic Ring,Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.,Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.,None,None,other:Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.,"C: no game source; kept, with a Category",,
+Sanic Ring,Sanic Ring,Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.,Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.,None,None,other:Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.,A: read from the game; the row can go,Drop: Has a 1/1M chance to drop from active kills if the Blue Hedgehog is equipped.,
 Sanic Ring,Sanic Ring,Star Signs,Star Signs|Star Sign: Chronus-9a,None,None,other:Star Signs,"C: no game source; kept, with a Category",,
 Santa Hat,Santa Hat,Giftmas 2020,Events/Giftmas|Giftmas Box,None,Event,event,A?: event row; check the edition by item,EventBox: Giftmas Gift,
 Santa Hat,Santa Hat,Giftmas 2021,Events/Giftmas|2021 Giftmas Login Bonus,None,Event,event,A?: event row; check the edition by item,EventBox: Giftmas Gift,
@@ -1183,7 +1183,7 @@ Seal Team Skipper Hat,Seal Team Skipper Hat,Gem Shop,Gem Shop#Rotating Packs|Gem
 Seaweed Logs,Seaweed Logs,Choppin-Ancient Seaweed Tree,Choppin,[[Ancient Seaweed Tree]],Skilling,skilling,A: read from the game; the row can go,Choppin: Ancient Seaweed,
 Sentient Cereal,Sentient Cereal,Catching-Sentient Bowl,Catching,[[Sentient Bowl]],Skilling,skilling,A: read from the game; the row can go,Drop: Sandstone Silver Chest,
 Sentient Cereal Card,Sentient Cereal Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
-Sesame Seed,Sesame Seed,Active Mimics (1/100),Mimic,None,None,other:Mimic,"C: no game source; kept, with a Category",,
+Sesame Seed,Sesame Seed,Active Mimics (1/100),Mimic,None,None,other:Mimic,A: read from the game; the row can go,Drop: Active Mimics (1/100),
 Sesame Seed,Sesame Seed,"Mimics, Quest",Bandit Bob#The Desert Dungeon Prequest|Bandit Bob,From Mimics,Quest,dungeon,"C: no game source; kept, with a Category",,
 Sheepie Card,Sheepie Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Shell Snake Card,Shell Snake Card,4th Anniversary Event,Events/Anniversary|4th Anniversary Event,None,None,event,A?: event row; check the edition by item,EventBox: Summer Cooler,
@@ -1267,9 +1267,9 @@ Small Experience Balloon,Small Experience Balloon,Its Your Birthday!,Journeyman#
 Small Experience Balloon,Small Experience Balloon,Level Up Gift,Alchemy#Level Up Gift Rewards|Level Up Gift Bubble,None,Bubble,levelupgift,A: read from the game; the row can go,Bubble: Level Up Gift,
 Small Experience Balloon,Small Experience Balloon,Random Events,Random Events,Any,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Smitty&#039;s Bubble Blowing Hat,Smitty&#039;s Bubble Blowing Hat,Falloween Event,Events/Falloween|Falloween Treat,None,Event,event,A: read from the game; the row can go,EventBox: Falloween Treat,
-Smitty&#039;s Bubble Blowing Hat,Smitty&#039;s Bubble Blowing Hat,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Smitty&#039;s Bubble Blowing Hat,Smitty&#039;s Bubble Blowing Hat,Gem Shop,Gem Shop#Retired Shop Items|Gem Shop,Retired,None,limited,"C: no game source; kept, with a Category",,Limited
-Smolderin Card Pack,Smolderin Card Pack,Gem Shop,Gem Shop#Cards|Gem Shop,None,None,gemshop,A: read from the game; the row can go,LimitedSpecial: ,
+Smitty&#039;s Bubble Blowing Hat,Smitty&#039;s Bubble Blowing Hat,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Smitty&#039;s Bubble Blowing Hat,Smitty&#039;s Bubble Blowing Hat,Gem Shop,Gem Shop#Retired Shop Items|Gem Shop,Retired,None,limited,A: read from the game; the row can go,GemShop: ,
+Smolderin Card Pack,Smolderin Card Pack,Gem Shop,Gem Shop#Cards|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Snakenhotep Card,Snakenhotep Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
 Snakenhotep Card,Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Snelbie Card,Snelbie Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
@@ -1315,33 +1315,33 @@ Stat Wallstreet Stamp,Stat Wallstreet Stamp,Island Expeditions,Island Expedition
 Statue Coupon,Statue Coupon,Giftmas 2025,Events/Giftmas|Giftmas Ticket,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
 Steam Cap,Steam Cap,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
 Steam Cap,Steam Cap,Steam Launch Event,Events|Steam Launch Event,None,None,event,A?: event row; check the edition by item,LimitedSpecial: ,
-Steam Cap,Steam Cap,Steam Launch Event,Steam Launch Event,None,None,other:Steam Launch Event,"C: no game source; kept, with a Category",,
+Steam Cap,Steam Cap,Steam Launch Event,Steam Launch Event,None,None,other:Steam Launch Event,A: read from the game; the row can go,Custom: Steam Launch Event,
 Steamy Time Candy,Steamy Time Candy,Steam Launch Event,Events|Steam Launch Event,None,None,event,"C: no game source; kept, with a Category",,Event
 Stilted Seeker Card,Stilted Seeker Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Stiltmole Card,Stiltmole Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Storage Chest 31,Storage Chest 31,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: Storage Chest Space,
-Storage Chest 32,Storage Chest 32,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 32,Storage Chest 32,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 33,Storage Chest 33,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 33,Storage Chest 33,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 34,Storage Chest 34,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 34,Storage Chest 34,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 35,Storage Chest 35,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 35,Storage Chest 35,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 36,Storage Chest 36,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 36,Storage Chest 36,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 37,Storage Chest 37,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 37,Storage Chest 37,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 38,Storage Chest 38,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 38,Storage Chest 38,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 39,Storage Chest 39,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 39,Storage Chest 39,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 40,Storage Chest 40,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 40,Storage Chest 40,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 41,Storage Chest 41,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 41,Storage Chest 41,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 42,Storage Chest 42,Gem Shop,Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
-Storage Chest 42,Storage Chest 42,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,"C: no game source; kept, with a Category",,Gem Shop
+Storage Chest 32,Storage Chest 32,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 32,Storage Chest 32,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 33,Storage Chest 33,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 33,Storage Chest 33,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 34,Storage Chest 34,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 34,Storage Chest 34,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 35,Storage Chest 35,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 35,Storage Chest 35,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 36,Storage Chest 36,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 36,Storage Chest 36,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 37,Storage Chest 37,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 37,Storage Chest 37,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 38,Storage Chest 38,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 38,Storage Chest 38,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 39,Storage Chest 39,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 39,Storage Chest 39,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 40,Storage Chest 40,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 40,Storage Chest 40,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 41,Storage Chest 41,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 41,Storage Chest 41,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 42,Storage Chest 42,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
+Storage Chest 42,Storage Chest 42,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Straw Hat,Straw Hat,Sprout Spirit,Sprout Spirit,Only after unlocking it in [[Sneaking|Ninja Castle]],Drop,other:Sprout Spirit,A: read from the game; the row can go,Drop: Sprout Spirit,
 Strawbiggy,Strawbiggy,Anniversary Box,Events/Anniversary|3rd Anniversary Event Boxes,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Strawbiggy,Strawbiggy,Gem Shop,Gem Shop#Retired Shop Items|Gem Shop,Retired,None,limited,A: read from the game; the row can go,LimitedSpecial: Strawberry Hat,
@@ -1371,7 +1371,7 @@ Summer Weapon Stone,Summer Weapon Stone,Summer Cooler,Summer Cooler,None,None,ev
 Sushi Chain,Sushi Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,"C: no game source; kept, with a Category",,Dungeon
 Sushi Chain,Sushi Chain,Flurbo Shop - Tier 3 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 3,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: Deluxe Keychain,
 Sword Stamp,Sword Stamp,Mr Pigibank,Mr Pigibank,None,None,other:Mr Pigibank,"C: no game source; kept, with a Category",,
-Sword Stamp,Sword Stamp,Start,Start,None,None,other:Start,"C: no game source; kept, with a Category",,
+Sword Stamp,Sword Stamp,Start,Start,None,None,other:Start,A: read from the game; the row can go,Custom: Start,
 Taco Chain,Taco Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,"C: no game source; kept, with a Category",,Dungeon
 Taco Chain,Taco Chain,Flurbo Shop - Tier 2 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 2,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: Average Keychain,
 Talent Point Reset Fragment,Talent Point Reset Fragment,Guild Giftbox,Guild Giftbox,None,None,guildgiftbox,A: read from the game; the row can go,ItemUse: Guild Giftbox,
@@ -1410,11 +1410,11 @@ Timeless Watch,Timeless Watch,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rotating
 Tool Upgrade Stone I,Tool Upgrade Stone I,Alchemy Liquid Shop 1,Alchemy#Liquids|Alchemy Shop,None,Alchemy,liquidshop,A: read from the game; the row can go,LiquidShop: Weak Upg Stone,
 Tool Upgrade Stone I,Tool Upgrade Stone I,Alchemy: Weak UPG Stone,Alchemy#Liquid Shop,None,None,liquidshop,A: read from the game; the row can go,LiquidShop: Weak Upg Stone,
 Tottoise,Tottoise,Trapping Shiny,Trapping#Critters|Trapping,Tuttle,Skilling,trapping,A: read from the game; the row can go,Trapping: Tuttle,
-TP Pete Token,TP Pete Token,TP Pete,TP Pete,None,None,other:TP Pete,"C: no game source; kept, with a Category",,
+TP Pete Token,TP Pete Token,TP Pete,TP Pete,None,None,other:TP Pete,A: read from the game; the row can go,Drop: TP Pete,
 Traffic Cone,Traffic Cone,Character Creation,Character Creation,None,None,other:Character Creation,"C: no game source; kept, with a Category",,
-Traffic Cone,Traffic Cone,Starter Hat,Starter Hat,None,None,other:Starter Hat,"C: no game source; kept, with a Category",,
+Traffic Cone,Traffic Cone,Starter Hat,Starter Hat,None,None,other:Starter Hat,A: read from the game; the row can go,Custom: Starter Hat,
 Trailblazer,Trailblazer,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rotating Pack,None,bundle,A: read from the game; the row can go,Bundle: ,
-Trailblazer,Trailblazer,"The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)","The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)",None,None,"other:The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)","C: no game source; kept, with a Category",,
+Trailblazer,Trailblazer,"The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)","The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)",None,None,"other:The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)",A: read from the game; the row can go,"Bundle: The only way to obtain this is when the Lava Supporter Pack is available, or from contests (discord, twitch, twitter)",
 Trailblazer,Trailblazer,Twitch Prizes,Twitch Prizes,None,None,other:Twitch Prizes,"C: no game source; kept, with a Category",,
 Trash Tuna Nametag,Trash Tuna Nametag,Island Expeditions,Island Expeditions,Trash Island,None,island,"C: no game source; kept, with a Category",,Island Expeditions
 Treasure Nametag,Treasure Nametag,Summer Break Event,Events/Summer Break|Summer Event,None,Event,event,A?: event row; check the edition by item,EventBox: Summer Cooler,
@@ -1427,9 +1427,9 @@ Tundra Killer Ring,Tundra Killer Ring,Gem Shop,Gem Shop#Limited Specials|Gem Sho
 Tundra Logs,Tundra Logs,Choppin-Saharan Foal,Choppin,[[Saharan Foal]],Skilling,skilling,A: read from the game; the row can go,Choppin: Saharan Foal,
 Tundra Logs Card,Tundra Logs Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Tundra Logs Card,Tundra Logs Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
-Tundra Misc Completion Token,Tundra Misc Completion Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,"C: no game source; kept, with a Category",,
-Tundra NPC Completion Token,Tundra NPC Completion Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,"C: no game source; kept, with a Category",,
-Tundra Skills Completion Token,Tundra Skills Completion Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,"C: no game source; kept, with a Category",,
+Tundra Misc Completion Token,Tundra Misc Completion Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,A: read from the game; the row can go,Quest: Hoggindaz: The Fresh Prince of the Tundra,
+Tundra NPC Completion Token,Tundra NPC Completion Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,A: read from the game; the row can go,Quest: Hoggindaz: The Fresh Prince of the Tundra,
+Tundra Skills Completion Token,Tundra Skills Completion Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,A: read from the game; the row can go,Quest: Hoggindaz: The Fresh Prince of the Tundra,
 Tuttle,Tuttle,Trapping Normal,Trapping#Critters|Trapping,None,Skilling,trapping,A: read from the game; the row can go,Trapping: Tuttle,
 TV Card,TV Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Twosoul Statue,Twosoul Statue,Random Events,Random Events,World 3+,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
@@ -1451,7 +1451,7 @@ Warped Helmet Upgrade Stone,Warped Helmet Upgrade Stone,Guild Giftbox,Guild Gift
 Warped Weapon Upgrade Stone,Warped Weapon Upgrade Stone,Guild Giftbox,Guild Giftbox,None,None,guildgiftbox,A: read from the game; the row can go,ItemUse: Guild Giftbox,
 Wartooth Chain,Wartooth Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,"C: no game source; kept, with a Category",,Dungeon
 Wartooth Chain,Wartooth Chain,Flurbo Shop - Tier 1 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 1,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: No Keychain,
-Wealth Ring,Wealth Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: Money Talks Chat Ring,
+Wealth Ring,Wealth Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,GemShop: Money Talks Chat Ring,
 Wealth Ring,Wealth Ring,Giftmas 2024,Events/Giftmas|Golden Gift,None,Event,event,A?: event row; check the edition by item,EventBox: Golden Oyster,
 Wealth Ring,Wealth Ring,Summer Break Event,Events/Summer Break|Golden Oyster,None,Event,event,A: read from the game; the row can go,EventBox: Golden Oyster,
 Weapon Upgrade Stone I,Weapon Upgrade Stone I,Alchemy Liquid Shop 1,Alchemy#Liquids|Alchemy Shop,None,Alchemy,liquidshop,A: read from the game; the row can go,LiquidShop: Weak Upg Stone,

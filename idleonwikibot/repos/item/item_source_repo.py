@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
 from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
@@ -374,7 +375,29 @@ class ItemSourceRepo(Repository[ItemSources]):
         rewards.post_office(self.post, found)
 
     def _code(self, found: dict[str, list[ItemSource]]) -> None:
-        rewards.code_grants(self.code, self._handler_names(), found)
+        names = self._handler_names()
+        rewards.code_grants(self.code, names, self._places(names), found)
+
+    def _places(
+        self, names: dict[str, tuple[str, SourceNamedBy]]
+    ) -> dict[str, SourceKind]:
+        """The named handlers that are places, to the kind each publishes as.
+
+        Only a handler whose name survived the evidence check counts, and a
+        `publish_as` that is no `SourceKind` is reported and ignored.
+        """
+        places: dict[str, SourceKind] = {}
+        for handler, one in code_grant_names().items():
+            if not one.publish_as or handler not in names:
+                continue
+            try:
+                places[handler] = SourceKind(one.publish_as)
+            except ValueError:
+                self.version.problem(
+                    f"overrides/names/code_grants.toml publishes {handler} as "
+                    f"{one.publish_as!r}, which is no source kind"
+                )
+        return places
 
     def _recipes(self, found: dict[str, list[ItemSource]]) -> None:
         crafted.recipes(self.recipes, found)

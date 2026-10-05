@@ -25,10 +25,14 @@ CUSTOM_ORIGIN = "overrides/tables/custom_sources.toml"
 
 
 def custom(problem: Callable[[str], None], found: Found) -> None:
-    """Everything written down by hand.
+    """Everything written down by hand, each under the kind its entry names.
 
-    An empty file is reported through ``problem``, never passed over: every
-    source the game holds nowhere would be missing at once.
+    An entry's ``kind`` is the way the item is got -- a quest's reward, a drop,
+    a bundle -- so the source reads like the game's own of that kind; without
+    one, or with one that is no `SourceKind`, it is `SourceKind.Custom`, and
+    the second is reported. An empty file is reported through ``problem``,
+    never passed over: every source the game holds nowhere would be missing at
+    once.
     """
     entries = load("custom_sources").get("source", [])
     if not entries:
@@ -37,10 +41,15 @@ def custom(problem: Callable[[str], None], found: Found) -> None:
             "box, dungeon shop and contest prize is missing"
         )
     for entry in entries:
+        try:
+            kind = SourceKind(str(entry.get("kind", SourceKind.Custom)))
+        except ValueError:
+            problem(f"{CUSTOM_ORIGIN}: {entry['name']!r} names no source kind {entry['kind']!r}")
+            kind = SourceKind.Custom
         for item in entry["items"]:
             found[str(item)].append(
                 ItemSource(
-                    kind=SourceKind.Custom,
+                    kind=kind,
                     origin=CUSTOM_ORIGIN,
                     name=str(entry["name"]),
                     named_by=SourceNamedBy.Written,
