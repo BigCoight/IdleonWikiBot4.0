@@ -300,6 +300,7 @@ sends nothing.
 | `Module:AtomCollider/data.json` | none: drawn from the JSON |
 | `Module:Beanstalk/data.json` | none: drawn from the JSON |
 | `Module:BigFish/data.json` | none: drawn from the JSON |
+| `Module:BirthdayCard/data.json` | none: drawn from the JSON |
 | `Module:BonusBallot/data.json` | none: drawn from the JSON |
 | `Module:Bosses/data.json` | none: drawn from the JSON |
 | `Module:Breeding/data.json` | none: drawn from the JSON |
@@ -376,6 +377,7 @@ sends nothing.
 | `Module:UpgradeVault/data.json` | none: drawn from the JSON |
 | `Module:WeeklyBattles/data.json` | none: drawn from the JSON |
 | `Module:WindWalker/data.json` | none: drawn from the JSON |
+| `Module:RoyalGuardian/data.json` | none: drawn from the JSON |
 | `Module:Worlds/data.json` | none: drawn from the JSON |
 | `Module:Worship/data.json` | none: drawn from the JSON |
 | `Module:ZenithMarket/data.json` | none: drawn from the JSON |
