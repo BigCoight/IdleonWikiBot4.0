@@ -2948,5 +2948,183 @@
    "text": "Boosts Sticker odds by 2x daily, resets when finding one",
    "image": "Doggie Sticker.png"
   }
+ ],
+ "markets": [
+  {
+   "name": "LAND PLOTS",
+   "text": "You get { extra plots of land to plant crops in",
+   "perLevel": 1.0,
+   "maxLevel": 20,
+   "cost": 2,
+   "costExponent": 2.0,
+   "cropId": 0,
+   "cropIdIncrement": 2.0,
+   "cropsFound": 0
+  },
+  {
+   "name": "STRONGER VINES",
+   "text": "+{% chance for +1 crop when fully grown",
+   "perLevel": 2.0,
+   "maxLevel": 500,
+   "cost": 2,
+   "costExponent": 1.13,
+   "cropId": 1,
+   "cropIdIncrement": 0.18,
+   "cropsFound": 3
+  },
+  {
+   "name": "NUTRITIOUS SOIL",
+   "text": "+{% growth speed for all land",
+   "perLevel": 1.0,
+   "maxLevel": 500,
+   "cost": 3,
+   "costExponent": 1.12,
+   "cropId": 7,
+   "cropIdIncrement": 0.15,
+   "cropsFound": 8
+  },
+  {
+   "name": "SMARTER SEEDS",
+   "text": "+{% farming EXP gain from all sources",
+   "perLevel": 3.0,
+   "maxLevel": 500,
+   "cost": 6,
+   "costExponent": 1.1,
+   "cropId": 21,
+   "cropIdIncrement": 0.14,
+   "cropsFound": 14
+  },
+  {
+   "name": "BIOLOGY BOOST",
+   "text": "+{% chance of crop evolution, or 'next crop' chance",
+   "perLevel": 15.0,
+   "maxLevel": 500,
+   "cost": 10,
+   "costExponent": 1.1,
+   "cropId": 46,
+   "cropIdIncrement": 0.09,
+   "cropsFound": 31
+  },
+  {
+   "name": "PRODUCT DOUBLER",
+   "text": "+{% chance for crops to be worth 2x when collected",
+   "perLevel": 3.0,
+   "maxLevel": 500,
+   "cost": 15,
+   "costExponent": 1.2,
+   "cropId": 30,
+   "cropIdIncrement": 0.12,
+   "cropsFound": 42
+  },
+  {
+   "name": "MORE BEENZ",
+   "text": "+{% magic beans gained when trading in crops",
+   "perLevel": 2.0,
+   "maxLevel": 500,
+   "cost": 25,
+   "costExponent": 1.15,
+   "cropId": 61,
+   "cropIdIncrement": 0.11,
+   "cropsFound": 53
+  },
+  {
+   "name": "RANK BOOST",
+   "text": "Plots earn +{% more Rank XP when a crop is collected",
+   "perLevel": 3.0,
+   "maxLevel": 500,
+   "cost": 30,
+   "costExponent": 1.2,
+   "cropId": 84,
+   "cropIdIncrement": 0.11,
+   "cropsFound": 80
+  },
+  {
+   "name": "OVERGROWTH",
+   "text": "Unlocks Overgrowth (OG). Each OG doubles crop value ~ EXP",
+   "perLevel": 1.0,
+   "maxLevel": 1,
+   "cost": 10,
+   "costExponent": 1.1,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 19
+  },
+  {
+   "name": "EVOLUTION GMO",
+   "text": "}x crop evolution chance per crop you have 200 of",
+   "perLevel": 0.8,
+   "maxLevel": 500,
+   "cost": 15,
+   "costExponent": 1.08,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 25
+  },
+  {
+   "name": "SPEED GMO",
+   "text": "+{% growth speed per crop you have 1000 of",
+   "perLevel": 0.3,
+   "maxLevel": 500,
+   "cost": 25,
+   "costExponent": 1.155,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 36
+  },
+  {
+   "name": "OG FERTILIZER",
+   "text": "}x higher chance for Overgrowth to occur",
+   "perLevel": 1.0,
+   "maxLevel": 500,
+   "cost": 40,
+   "costExponent": 1.06,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 48
+  },
+  {
+   "name": "EXP GMO",
+   "text": "+{% farming EXP gain crop you have 2500 of",
+   "perLevel": 1.0,
+   "maxLevel": 100,
+   "cost": 60,
+   "costExponent": 1.095,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 57
+  },
+  {
+   "name": "LAND RANK",
+   "text": "Each plot now gets Rank XP when a crop is collected.",
+   "perLevel": 1.0,
+   "maxLevel": 1,
+   "cost": 80,
+   "costExponent": 1.05,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 61
+  },
+  {
+   "name": "VALUE GMO",
+   "text": "+{% crop value per per crop you have 10000 of",
+   "perLevel": 0.02,
+   "maxLevel": 500,
+   "cost": 150,
+   "costExponent": 1.125,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 95
+  },
+  {
+   "name": "SUPER GMO",
+   "text": "+{% all 'GMO' bonuses per crop you have 100K",
+   "perLevel": 0.5,
+   "maxLevel": 50,
+   "cost": 250,
+   "costExponent": 1.2,
+   "cropId": 2,
+   "cropIdIncrement": 0.1,
+   "cropsFound": 109
+  }
  ]
 }

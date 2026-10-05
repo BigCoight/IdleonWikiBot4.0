@@ -781,5 +781,350 @@
    "cosmosWidth": 46,
    "cosmosHeight": 42
   }
+ ],
+ "constellations": [
+  {
+   "name": "A1",
+   "map": "Blunder Hills",
+   "requirement": "Reach Lv 30 on four players @ Progress:{/}",
+   "players": 4.0,
+   "points": 3
+  },
+  {
+   "name": "A2",
+   "map": "Where the Branches End",
+   "requirement": "AFK here for 1+ hours. @ Progress:{/}",
+   "players": 1.0,
+   "points": 3
+  },
+  {
+   "name": "A3",
+   "map": "Valley Of The Beans",
+   "requirement": "Reach this star on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 3
+  },
+  {
+   "name": "A4",
+   "map": "Tucked Away",
+   "requirement": "Reach this star on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 4
+  },
+  {
+   "name": "A5",
+   "map": "The Office",
+   "requirement": "Defeat Dr. Defecaus on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 5
+  },
+  {
+   "name": "A6",
+   "map": "Freefall Caverns",
+   "requirement": "Reach this star as any Archer Class @ Progress:{/}",
+   "players": 1.0,
+   "points": 3
+  },
+  {
+   "name": "A7",
+   "map": "Winding Willows",
+   "requirement": "AFK here for 2+ hours on 2 players @ Progress:{/}",
+   "players": 2.0,
+   "points": 3
+  },
+  {
+   "name": "A8",
+   "map": "Dewdrop Colosseum",
+   "requirement": "Clear the colosseum on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 4
+  },
+  {
+   "name": "A9",
+   "map": "End Of The Road",
+   "requirement": "Defeat Amarok in under 20 seconds on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 5
+  },
+  {
+   "name": "A10",
+   "map": "Echoing Egress",
+   "requirement": "Reach this star as any Mage Class @ Progress:{/}",
+   "players": 1.0,
+   "points": 4
+  },
+  {
+   "name": "B1",
+   "map": "The Mimic Hole",
+   "requirement": "Reach this star on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 4
+  },
+  {
+   "name": "B2",
+   "map": "Faraway Piers",
+   "requirement": "Reach this star as any Mage Class @ Progress:{/}",
+   "players": 1.0,
+   "points": 4
+  },
+  {
+   "name": "B3",
+   "map": "The Grandioso Canyon",
+   "requirement": "AFK here for 4+ hours on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 4
+  },
+  {
+   "name": "B4",
+   "map": "Slamabam Straightaway",
+   "requirement": "Reach this star on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 5
+  },
+  {
+   "name": "B5",
+   "map": "Sandstone Colosseum",
+   "requirement": "Clear the colosseum on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 3
+  },
+  {
+   "name": "B6",
+   "map": "Efaunt's Tomb",
+   "requirement": "Defeat Efaunt as any Beginner Class @ Progress:{/}",
+   "players": 1.0,
+   "points": 5
+  },
+  {
+   "name": "B7",
+   "map": "Up Up Down Down",
+   "requirement": "AFK here for 8+ hours on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 3
+  },
+  {
+   "name": "B8",
+   "map": "YumYum Grotto",
+   "requirement": "Reach Lv 65 on four players @ Progress:{/}",
+   "players": 4.0,
+   "points": 4
+  },
+  {
+   "name": "C1",
+   "map": "Frostbite Towndra",
+   "requirement": "Reach Lv 90 on 6 players @ Progress:{/}",
+   "players": 6.0,
+   "points": 6
+  },
+  {
+   "name": "C2",
+   "map": "Steep Sheep Ledge",
+   "requirement": "Defeat a sheepie barehanded on four players @ Progress:{/}",
+   "players": 4.0,
+   "points": 4
+  },
+  {
+   "name": "C3",
+   "map": "Trappers Folley",
+   "requirement": "Reach Lv 15 trapping on five players @ Progress:{/}",
+   "players": 5.0,
+   "points": 4
+  },
+  {
+   "name": "C4",
+   "map": "Refrigeration Station",
+   "requirement": "AFK for 16+ hrs on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 4
+  },
+  {
+   "name": "C5",
+   "map": "Rollin' Tundra",
+   "requirement": "Reach wave 11 on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 5
+  },
+  {
+   "name": "C6",
+   "map": "Thermonuclear Climb",
+   "requirement": "AFK for 10+ hrs on 9 players @ Progress:{/}",
+   "players": 9.0,
+   "points": 5
+  },
+  {
+   "name": "C7",
+   "map": "Crystal Basecamp",
+   "requirement": "Reach this star on 6 players @ Progress:{/}",
+   "players": 6.0,
+   "points": 6
+  },
+  {
+   "name": "C8",
+   "map": "Hell Hath Frozen Over",
+   "requirement": "Kill a bloodbone on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 5
+  },
+  {
+   "name": "D1",
+   "map": "Outer World Town",
+   "requirement": "Reach Lv 120 on 8 players @ Progress:{/}",
+   "players": 8.0,
+   "points": 5
+  },
+  {
+   "name": "D2",
+   "map": "Spaceway Raceway",
+   "requirement": "Defeat all mushrooms before any respawn on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 3
+  },
+  {
+   "name": "D3",
+   "map": "Donut Drive-In",
+   "requirement": "Reach Lv 15 Cooking on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 4
+  },
+  {
+   "name": "D4",
+   "map": "Wurm Highway",
+   "requirement": "Reach this star on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 4
+  },
+  {
+   "name": "D5",
+   "map": "Cocoa Tunnel",
+   "requirement": "Defeat all choccies before any respawn on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 3
+  },
+  {
+   "name": "D6",
+   "map": "Standstill Plains",
+   "requirement": "Reach this star on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 3
+  },
+  {
+   "name": "D7",
+   "map": "Shelled Shores",
+   "requirement": "Hit a megacrit on a Clammy on 4 players @ Progress:{/}",
+   "players": 4.0,
+   "points": 3
+  },
+  {
+   "name": "E1",
+   "map": "Magma Rivertown",
+   "requirement": "Reach Lv 200 on 10 players @ Progress:{/}",
+   "players": 10.0,
+   "points": 5
+  },
+  {
+   "name": "E2",
+   "map": "Niagrilled Falls",
+   "requirement": "Defeat all maccies before any respawn on 6 players @ Progress:{/}",
+   "players": 6.0,
+   "points": 4
+  },
+  {
+   "name": "E3",
+   "map": "Cracker Jack Lake",
+   "requirement": "Reach this star on 10 players @ Progress:{/}",
+   "players": 10.0,
+   "points": 3
+  },
+  {
+   "name": "E4",
+   "map": "Erruption River",
+   "requirement": "Successfully gather dandielogs on 3 players @ Progress:{/}",
+   "players": 3.0,
+   "points": 4
+  },
+  {
+   "name": "E5",
+   "map": "OJ Bay",
+   "requirement": "Defeat all citringes before any respawn on 7 players @ Progress:{/}",
+   "players": 7.0,
+   "points": 5
+  },
+  {
+   "name": "E6",
+   "map": "Miner Mole Outskirts",
+   "requirement": "Reach this star on 10 players @ Progress:{/}",
+   "players": 10.0,
+   "points": 5
+  },
+  {
+   "name": "E7",
+   "map": "The Worm Nest",
+   "requirement": "Defeat 100 Wurms in under 100 sec from entering the map, on 5 players @ Progress:{/}",
+   "players": 5.0,
+   "points": 8
+  },
+  {
+   "name": "F1",
+   "map": "Spirit Village",
+   "requirement": "Reach Lv 420 on 4 players, and keep this Constellation a secret... just a lil' secret between you and me... @ Progress:{/}",
+   "players": 4.0,
+   "points": 7
+  },
+  {
+   "name": "F2",
+   "map": "Gooble Goop Creek",
+   "requirement": "Take no damage on 3 players, you need 28521 DEF to be damageless @ Progress:{/}",
+   "players": 3.0,
+   "points": 6
+  },
+  {
+   "name": "F3",
+   "map": "Irrigation Station",
+   "requirement": "Reach this star on 10 players @ Progress:{/}",
+   "players": 10.0,
+   "points": 6
+  },
+  {
+   "name": "F4",
+   "map": "Edge of the Valley",
+   "requirement": "Defeat all Woodlins without a helmet or weapon equipped on 3 players. You must enter the map without helmet or weapon. @ Progress:{/}",
+   "players": 3.0,
+   "points": 6
+  },
+  {
+   "name": "F5",
+   "map": "Lightway Path",
+   "requirement": "Run from left portal to right portal without touching a lantern spirit, on 4 players. All mobs must be alive when you start. @ Progress:{/}",
+   "players": 4.0,
+   "points": 6
+  },
+  {
+   "name": "F6",
+   "map": "Above the Clouds",
+   "requirement": "Defeat a Giant Leek Spirit on 5 players @ Progress:{/}",
+   "players": 5.0,
+   "points": 7
+  },
+  {
+   "name": "F7",
+   "map": "Dozey Dogpark",
+   "requirement": "Successfully gather Effervescent Logs on 5 players @ Progress:{/}",
+   "players": 5.0,
+   "points": 7
+  },
+  {
+   "name": "F8",
+   "map": "Yolkrock Basin",
+   "requirement": "Defeat all Royal Eggs before any respawn on 7 players @ Progress:{/}",
+   "players": 7.0,
+   "points": 8
+  },
+  {
+   "name": "F9",
+   "map": "Emperor's Castle Doorstep",
+   "requirement": "Defeat 100 Samurai Guardians within 100 seconds of entering the map, on 8 players @ Progress:{/}",
+   "players": 8.0,
+   "points": 9
+  }
  ]
 }

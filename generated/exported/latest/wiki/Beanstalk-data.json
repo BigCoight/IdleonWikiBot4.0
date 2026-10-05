@@ -1,0 +1,264 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "foods": [
+  {
+   "food": "Golden Peanut",
+   "effect": "Increases Mining Efficiency by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    17.215201343144223,
+    25.02331077083636,
+    34.23352243467944
+   ]
+  },
+  {
+   "food": "Butter Bar",
+   "effect": "Increases your Base Accuracy by X. And tastes great!",
+   "percent": false,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    34.430402686288446,
+    50.04662154167272,
+    68.46704486935889
+   ]
+  },
+  {
+   "food": "Golden Jam",
+   "effect": "Increases your Max Health by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    17.215201343144223,
+    25.02331077083636,
+    34.23352243467944
+   ]
+  },
+  {
+   "food": "Golden Kebabs",
+   "effect": "Increases Total Damage to all monsters by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    11.476800895429482,
+    16.682207180557572,
+    22.82234828978629
+   ]
+  },
+  {
+   "food": "Golden Meat Pie",
+   "effect": "Increases your Total Defence by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    17.215201343144223,
+    25.02331077083636,
+    34.23352243467944
+   ]
+  },
+  {
+   "food": "Golden Nomwich",
+   "effect": "Increases Base Damage Dealt to all monsters by X.",
+   "percent": false,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    229.53601790858966,
+    333.6441436111515,
+    456.4469657957258
+   ]
+  },
+  {
+   "food": "Golden Ham",
+   "effect": "Increases Skill EXP earned from all skills by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    10.329120805886534,
+    15.013986462501817,
+    20.540113460807664
+   ]
+  },
+  {
+   "food": "Golden Bread",
+   "effect": "Boosts coins dropped by mobs by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    17.215201343144223,
+    25.02331077083636,
+    34.23352243467944
+   ]
+  },
+  {
+   "food": "Golden Ribs",
+   "effect": "Increases Fishing Efficiency by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    22.953601790858965,
+    33.364414361115145,
+    45.64469657957258
+   ]
+  },
+  {
+   "food": "Golden Cheese",
+   "effect": "Claiming AFK gains levels up shrines X% faster.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    11.476800895429482,
+    16.682207180557572,
+    22.82234828978629
+   ]
+  },
+  {
+   "food": "Golden Grilled Cheese Nomwich",
+   "effect": "STR AGI WIS and LUK all increased by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    5.738400447714741,
+    8.341103590278786,
+    11.411174144893145
+   ]
+  },
+  {
+   "food": "Golden Hampter Gummy Candy",
+   "effect": "Claiming AFK gives Sailing AFK time X% chance.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    13.198321029743905,
+    19.18453825764121,
+    26.24570053325424
+   ]
+  },
+  {
+   "food": "Golden Nigiri",
+   "effect": "Increases Class EXP gain by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    22.953601790858965,
+    33.364414361115145,
+    45.64469657957258
+   ]
+  },
+  {
+   "food": "Golden Dumpling",
+   "effect": "Increases all AFK Gains rate by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    2.295360179085897,
+    3.336441436111515,
+    4.564469657957258
+   ]
+  },
+  {
+   "food": "Golden Cake",
+   "effect": "Increases Drop Rate by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    4.590720358171794,
+    6.67288287222303,
+    9.128939315914517
+   ]
+  },
+  {
+   "food": "Golden Saltwater Taffy",
+   "effect": "Increases Spelunking EXP gain by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    0.5738400447714742,
+    0.8341103590278788,
+    1.1411174144893146
+   ]
+  },
+  {
+   "food": "Golden Sugar Cookie",
+   "effect": "Increases Joe Momma by X%.",
+   "percent": true,
+   "stacks": [
+    10000,
+    100000,
+    1000000
+   ],
+   "bonuses": [
+    1.1476800895429484,
+    1.6682207180557576,
+    2.282234828978629
+   ]
+  }
+ ]
+}

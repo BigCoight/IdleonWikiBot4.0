@@ -871,5 +871,19 @@
     "text": "Regal Mobs now have a {10 per level}% chance to give +3 kills for your Royal Guardian's Orb of Virisimilitude instead of simply +2 kills"
    }
   ]
- }
+ },
+ "lenses": [
+  {
+   "name": "Magnifying Glass",
+   "text": "When placed on an observation, this lens will give you Research EXP!"
+  },
+  {
+   "name": "Optical Monocle",
+   "text": "When placed on an observation, this lens will give insight for that observation, which levels it up over time!"
+  },
+  {
+   "name": "Kaleidoscope",
+   "text": "When placed on an observation, all adjacent lenses will be {% more powerful!"
+  }
+ ]
 }

@@ -2926,5 +2926,77 @@
   "emperor": "Ribbons and Exalted Stamps give }x more multi",
   "equinox": "Ribbons give +1% extra multi every 10 Ranks!",
   "jelly": "Ribbons that are Tier 20 or above now give a +{% higher multiplier to meal bonus!"
- }
+ },
+ "kitchens": [
+  {
+   "kitchen": 0,
+   "coinCost": null,
+   "speed": 0,
+   "fire": 1,
+   "luck": 2
+  },
+  {
+   "kitchen": 1,
+   "coinCost": 8200000.0,
+   "speed": 2,
+   "fire": 3,
+   "luck": 4
+  },
+  {
+   "kitchen": 2,
+   "coinCost": 75000000.0,
+   "speed": 4,
+   "fire": 5,
+   "luck": 6
+  },
+  {
+   "kitchen": 3,
+   "coinCost": 400000000.0,
+   "speed": 6,
+   "fire": 7,
+   "luck": 8
+  },
+  {
+   "kitchen": 4,
+   "coinCost": 8000000000.0,
+   "speed": 8,
+   "fire": 9,
+   "luck": 10
+  },
+  {
+   "kitchen": 5,
+   "coinCost": 50000000000.0,
+   "speed": 10,
+   "fire": 11,
+   "luck": 12
+  },
+  {
+   "kitchen": 6,
+   "coinCost": 2130000000000.0,
+   "speed": 12,
+   "fire": 13,
+   "luck": 14
+  },
+  {
+   "kitchen": 7,
+   "coinCost": 60000000000000.0,
+   "speed": 14,
+   "fire": 15,
+   "luck": 16
+  },
+  {
+   "kitchen": 8,
+   "coinCost": 2000000000000000.0,
+   "speed": 16,
+   "fire": 17,
+   "luck": 18
+  },
+  {
+   "kitchen": 9,
+   "coinCost": 1e+17,
+   "speed": 18,
+   "fire": 19,
+   "luck": 20
+  }
+ ]
 }

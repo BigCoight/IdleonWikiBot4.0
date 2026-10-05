@@ -3527,5 +3527,250 @@
     "when": "never"
    }
   ]
+ },
+ "pageReads": {
+  "rows": [
+   {
+    "levels": 1,
+    "canFrom": 100,
+    "alwaysFrom": 100
+   },
+   {
+    "levels": 2,
+    "canFrom": 101,
+    "alwaysFrom": 144
+   },
+   {
+    "levels": 3,
+    "canFrom": 144,
+    "alwaysFrom": 208
+   },
+   {
+    "levels": 4,
+    "canFrom": 208,
+    "alwaysFrom": 299
+   },
+   {
+    "levels": 5,
+    "canFrom": 299,
+    "alwaysFrom": 430
+   },
+   {
+    "levels": 6,
+    "canFrom": 430,
+    "alwaysFrom": 618
+   },
+   {
+    "levels": 7,
+    "canFrom": 618,
+    "alwaysFrom": 890
+   },
+   {
+    "levels": 8,
+    "canFrom": 890,
+    "alwaysFrom": 1281
+   },
+   {
+    "levels": 9,
+    "canFrom": 1281,
+    "alwaysFrom": 1843
+   },
+   {
+    "levels": 10,
+    "canFrom": 1843,
+    "alwaysFrom": 2653
+   },
+   {
+    "levels": 11,
+    "canFrom": 2653,
+    "alwaysFrom": 3818
+   },
+   {
+    "levels": 12,
+    "canFrom": 3818,
+    "alwaysFrom": 5496
+   },
+   {
+    "levels": 13,
+    "canFrom": 5496,
+    "alwaysFrom": 7910
+   },
+   {
+    "levels": 14,
+    "canFrom": 7910,
+    "alwaysFrom": 11386
+   },
+   {
+    "levels": 15,
+    "canFrom": 11386,
+    "alwaysFrom": 16388
+   },
+   {
+    "levels": 16,
+    "canFrom": 16388,
+    "alwaysFrom": 23589
+   },
+   {
+    "levels": 17,
+    "canFrom": 23589,
+    "alwaysFrom": 33953
+   },
+   {
+    "levels": 18,
+    "canFrom": 33953,
+    "alwaysFrom": 48872
+   },
+   {
+    "levels": 19,
+    "canFrom": 48872,
+    "alwaysFrom": 70346
+   },
+   {
+    "levels": 20,
+    "canFrom": 70346,
+    "alwaysFrom": 101255
+   },
+   {
+    "levels": 21,
+    "canFrom": 101255,
+    "alwaysFrom": 145746
+   },
+   {
+    "levels": 22,
+    "canFrom": 145746,
+    "alwaysFrom": 209786
+   },
+   {
+    "levels": 23,
+    "canFrom": 209786,
+    "alwaysFrom": 301964
+   },
+   {
+    "levels": 24,
+    "canFrom": 301964,
+    "alwaysFrom": 434645
+   },
+   {
+    "levels": 25,
+    "canFrom": 434645,
+    "alwaysFrom": 625625
+   },
+   {
+    "levels": 26,
+    "canFrom": 625625,
+    "alwaysFrom": 900521
+   },
+   {
+    "levels": 27,
+    "canFrom": 900521,
+    "alwaysFrom": 1296205
+   },
+   {
+    "levels": 28,
+    "canFrom": 1296205,
+    "alwaysFrom": 1865750
+   },
+   {
+    "levels": 29,
+    "canFrom": 1865750,
+    "alwaysFrom": 2685549
+   },
+   {
+    "levels": 30,
+    "canFrom": 2685549,
+    "alwaysFrom": 3865564
+   },
+   {
+    "levels": 31,
+    "canFrom": 3865564,
+    "alwaysFrom": 5564070
+   },
+   {
+    "levels": 32,
+    "canFrom": 5564070,
+    "alwaysFrom": 8008890
+   },
+   {
+    "levels": 33,
+    "canFrom": 8008890,
+    "alwaysFrom": 11527949
+   },
+   {
+    "levels": 34,
+    "canFrom": 11527949,
+    "alwaysFrom": 16593263
+   },
+   {
+    "levels": 35,
+    "canFrom": 16593263,
+    "alwaysFrom": 23884246
+   },
+   {
+    "levels": 36,
+    "canFrom": 23884246,
+    "alwaysFrom": 34378845
+   },
+   {
+    "levels": 37,
+    "canFrom": 34378845,
+    "alwaysFrom": 49484711
+   },
+   {
+    "levels": 38,
+    "canFrom": 49484711,
+    "alwaysFrom": 71228006
+   },
+   {
+    "levels": 39,
+    "canFrom": 71228006,
+    "alwaysFrom": 102525179
+   },
+   {
+    "levels": 40,
+    "canFrom": 102525179,
+    "alwaysFrom": 147574149
+   },
+   {
+    "levels": 41,
+    "canFrom": 147574149,
+    "alwaysFrom": 212417375
+   },
+   {
+    "levels": 42,
+    "canFrom": 212417375,
+    "alwaysFrom": 305752339
+   },
+   {
+    "levels": 43,
+    "canFrom": 305752339,
+    "alwaysFrom": 440098145
+   },
+   {
+    "levels": 44,
+    "canFrom": 440098145,
+    "alwaysFrom": 633474721
+   },
+   {
+    "levels": 45,
+    "canFrom": 633474721,
+    "alwaysFrom": 911819845
+   },
+   {
+    "levels": 46,
+    "canFrom": 911819845,
+    "alwaysFrom": 1312468204
+   },
+   {
+    "levels": 47,
+    "canFrom": 1312468204,
+    "alwaysFrom": 1889159131
+   },
+   {
+    "levels": 48,
+    "canFrom": 1889159131,
+    "alwaysFrom": null
+   }
+  ],
+  "boostedBy": "{% extra Chapter LVs from Pages"
  }
 }

@@ -249,6 +249,68 @@
    "perLevel": 3.0
   }
  ],
+ "megaflesh": [
+  {
+   "index": 0,
+   "name": "GLAZED HAM",
+   "text": "+1% Meat Slices produced per total upgrade level. @ Current Bonus:$x"
+  },
+  {
+   "index": 1,
+   "name": "MUTTON CHOP",
+   "text": "Bubba's IdleOn Bonuses are all 1.20x higher"
+  },
+  {
+   "index": 2,
+   "name": "BACON SIZZLER",
+   "text": "You can now select 2 Gifts at the start of each run"
+  },
+  {
+   "index": 3,
+   "name": "PORK CUBE",
+   "text": "Bubba's IdleOn Bonuses are now all 1.40x higher"
+  },
+  {
+   "index": 4,
+   "name": "SOOSHI",
+   "text": "+1 Dice rolled, +5 max sides per Dice, and worser rolls are ignored"
+  },
+  {
+   "index": 5,
+   "name": "GRAND SALMON",
+   "text": "Double tap a Charisma Attribute to emulsify it, making it give 3x bonus"
+  },
+  {
+   "index": 6,
+   "name": "GOLDEN HAM",
+   "text": "Bubba's IdleOn Bonuses are now 1.60x higher"
+  },
+  {
+   "index": 7,
+   "name": "BEEF PIE",
+   "text": "Start each new run with 50 Pats to make Bubba happy!"
+  },
+  {
+   "index": 8,
+   "name": "BIG TENDERLOIN",
+   "text": "You now have a 75% chance to get free meat when upgrading the Smoke Room"
+  },
+  {
+   "index": 9,
+   "name": "SIRLOIN STEAK",
+   "text": "Bubba's IdleOn Bonuses are all 1.80x higher"
+  },
+  {
+   "index": 10,
+   "name": "AMBIGUOUS MEAT",
+   "text": "Your chance to find Dollars, Quarters, and Nickels is now double"
+  },
+  {
+   "index": 11,
+   "name": "CHROMATIC MEAT",
+   "text": "Bubba's IdleOn Bonuses are all $x higher"
+  }
+ ],
  "fills": {
   "patsCap": 3.0,
   "happinessMost": 2.0,

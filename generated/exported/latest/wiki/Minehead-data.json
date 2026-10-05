@@ -245,5 +245,341 @@
    "text": "Uh, yea. This is MY upgrade, NOT yours. I maxed it out because I'm me, duh.",
    "research": 99.0
   }
+ ],
+ "opponents": [
+  {
+   "order": 1,
+   "name": "Bronzehead",
+   "ordinal": "first",
+   "title": "the honorable",
+   "bonus": "}x Total Damage and }x Drop Rate! @ (NOTE:All Bonuses earned from beating Opponents affect the rest of the game)",
+   "amount": 10.0,
+   "hitPoints": 5.0,
+   "depthCharges": 1
+  },
+  {
+   "order": 2,
+   "name": "Gemhead",
+   "ordinal": "second",
+   "title": "the honorable",
+   "bonus": "+{% AFK gains for Research! This affects offline Research, you get 100% gains if you're online! Current Research AFK rate: $%.",
+   "amount": 2.0,
+   "hitPoints": 14.4,
+   "depthCharges": 1
+  },
+  {
+   "order": 3,
+   "name": "Yarnhead",
+   "ordinal": "third",
+   "title": "the honorable",
+   "bonus": "+{ new Research Magnifier to study your Observations!",
+   "amount": 1.0,
+   "hitPoints": 42.120000000000005,
+   "depthCharges": 1
+  },
+  {
+   "order": 4,
+   "name": "Sashimihead",
+   "ordinal": "fourth",
+   "title": "the honorable",
+   "bonus": "Increases the Max LV of 'Blooming Axe' upgrade in Breeding by +{ LVs",
+   "amount": 40.0,
+   "hitPoints": 116.64000000000001,
+   "depthCharges": 2
+  },
+  {
+   "order": 5,
+   "name": "Bleckhead",
+   "ordinal": "fifth",
+   "title": "the honorable",
+   "bonus": "+{% Damage per Weapon POW. Based on your current weapon, you're getting $x Damage",
+   "amount": 1.0,
+   "hitPoints": 304.4304,
+   "depthCharges": 2
+  },
+  {
+   "order": 6,
+   "name": "Saturnhead",
+   "ordinal": "sixth",
+   "title": "the honorable",
+   "bonus": "All of Bubba the Seal's upgrades are }x cheaper than normal",
+   "amount": 100.0,
+   "hitPoints": 755.8272000000001,
+   "depthCharges": 2
+  },
+  {
+   "order": 7,
+   "name": "Basshead",
+   "ordinal": "seventh",
+   "title": "the honorable",
+   "bonus": "Multiplies Minehead Currency gain by }x",
+   "amount": 50.0,
+   "hitPoints": 1802.6478720000002,
+   "depthCharges": 3
+  },
+  {
+   "order": 8,
+   "name": "Kelphead",
+   "ordinal": "eighth",
+   "title": "the honorable",
+   "bonus": "Unlock another Atom for your Atom Collider, which boosts minehead currency gain when upgraded",
+   "amount": 1.0,
+   "hitPoints": 7701.728002560001,
+   "depthCharges": 4
+  },
+  {
+   "order": 9,
+   "name": "Snouthead",
+   "ordinal": "ninth",
+   "title": "the honorable",
+   "bonus": "+{ more weekly Exotic Market purchases for Farming, and first few purchases cost no crops",
+   "amount": 2.0,
+   "hitPoints": 17328.888005760004,
+   "depthCharges": 4
+  },
+  {
+   "order": 10,
+   "name": "Threadhead",
+   "ordinal": "tenth",
+   "title": "the honorable",
+   "bonus": "+{ Max LVs for blessing upgrades, for all Divinities",
+   "amount": 80.0,
+   "hitPoints": 38164.32746680321,
+   "depthCharges": 5
+  },
+  {
+   "order": 11,
+   "name": "Clownhead",
+   "ordinal": "eleventh",
+   "title": "the honorable",
+   "bonus": "+{% extra AFK gains for research",
+   "amount": 3.0,
+   "hitPoints": 154276.54154939813,
+   "depthCharges": 5
+  },
+  {
+   "order": 12,
+   "name": "Goldhead",
+   "ordinal": "twelfth",
+   "title": "the honorable",
+   "bonus": "}x multiplier to Bucks gained in the Sushi Station",
+   "amount": 25.0,
+   "hitPoints": 332082.10700357804,
+   "depthCharges": 5
+  },
+  {
+   "order": 13,
+   "name": "Maizehead",
+   "ordinal": "thirteenth",
+   "title": "the honorable",
+   "bonus": "+{ new Magnifier, with which you can more carefully observe your Observations!",
+   "amount": 1.0,
+   "hitPoints": 2822823.5622195513,
+   "depthCharges": 6
+  },
+  {
+   "order": 14,
+   "name": "Ironhead",
+   "ordinal": "fourteenth",
+   "title": "the honorable",
+   "bonus": "+{ LVs for your Grind Time bubble every day",
+   "amount": 30.0,
+   "hitPoints": 10975725.41828094,
+   "depthCharges": 7
+  },
+  {
+   "order": 15,
+   "name": "Purrhead",
+   "ordinal": "fifteenth",
+   "title": "the honorable",
+   "bonus": "+{% grand discovery chance per Spelunking LV",
+   "amount": 2.0,
+   "hitPoints": 22847179.787947796,
+   "depthCharges": 8
+  },
+  {
+   "order": 16,
+   "name": "Screamhead",
+   "ordinal": "sixteenth",
+   "title": "the honorable",
+   "bonus": "+{ daily bubble LVs from Kattlekruk divinity",
+   "amount": 10.0,
+   "hitPoints": 47158973.5465815,
+   "depthCharges": 10
+  },
+  {
+   "order": 17,
+   "name": "Ballhead",
+   "ordinal": "seventeenth",
+   "title": "the honorable",
+   "bonus": "The trapping bonus from your Magnesium Atom keeps increasing for +{ extra days",
+   "amount": 20.0,
+   "hitPoints": 178741016.494849,
+   "depthCharges": 10
+  },
+  {
+   "order": 18,
+   "name": "Grosshead",
+   "ordinal": "eighteenth",
+   "title": "the honorable",
+   "bonus": "}x higher chance to grow Chemical Plants in Gaming",
+   "amount": 5.0,
+   "hitPoints": 363767860.4093668,
+   "depthCharges": 11
+  },
+  {
+   "order": 19,
+   "name": "Blindhead",
+   "ordinal": "nineteenth",
+   "title": "the honorable",
+   "bonus": "+{ more Trimmed Construction Slot, which build things $x faster",
+   "amount": 1.0,
+   "hitPoints": 735931216.8653764,
+   "depthCharges": 12
+  },
+  {
+   "order": 20,
+   "name": "Detahead",
+   "ordinal": "twentieth",
+   "title": "the honorable",
+   "bonus": "}x extra Monument AFK Hours gained from all sources for all monuments",
+   "amount": 25.0,
+   "hitPoints": 10958505364.603415,
+   "depthCharges": 12
+  },
+  {
+   "order": 21,
+   "name": "Brainhead",
+   "ordinal": "twenty first",
+   "title": "the honorable",
+   "bonus": "+{ new Magnifier, further expanding your capacity to scrutinize and systematically examine your Observations",
+   "amount": 1.0,
+   "hitPoints": 21944406992.61834,
+   "depthCharges": 12
+  },
+  {
+   "order": 22,
+   "name": "Brainhead",
+   "ordinal": "twenty second",
+   "title": "the honorable",
+   "bonus": "+{% Hat Rack bonus multi",
+   "amount": 2.0,
+   "hitPoints": 43749947805.25642,
+   "depthCharges": 14
+  },
+  {
+   "order": 23,
+   "name": "Leopahead",
+   "ordinal": "twenty third",
+   "title": "the honorable",
+   "bonus": "}x daily amber gains from your Biggest Hauls in Spelunking",
+   "amount": 50.0,
+   "hitPoints": 160712824403.017,
+   "depthCharges": 14
+  },
+  {
+   "order": 24,
+   "name": "Baldhead",
+   "ordinal": "twenty fourth",
+   "title": "the honorable",
+   "bonus": "Nothing... yet...",
+   "amount": 23.0,
+   "hitPoints": 317940019818.98175,
+   "depthCharges": 14
+  },
+  {
+   "order": 25,
+   "name": "Royalhead",
+   "ordinal": "twenty fifth",
+   "title": "the honorable",
+   "bonus": "Nothing... yet...",
+   "amount": 24.0,
+   "hitPoints": 626847254040.4166,
+   "depthCharges": 15
+  },
+  {
+   "order": 26,
+   "name": "Stouthead",
+   "ordinal": "twenty sixth",
+   "title": "the honorable",
+   "bonus": "Nothing... yet...",
+   "amount": 25.0,
+   "hitPoints": 2279216615690.955,
+   "depthCharges": 15
+  },
+  {
+   "order": 27,
+   "name": "Chillhead",
+   "ordinal": "twenty seventh",
+   "title": "the honorable",
+   "bonus": "Nothing... yet...",
+   "amount": 26.0,
+   "hitPoints": 17866296392765.133,
+   "depthCharges": 16
+  },
+  {
+   "order": 28,
+   "name": "Summerhead",
+   "ordinal": "twenty eighth",
+   "title": "the honorable",
+   "bonus": "Nothing... yet...",
+   "amount": 27.0,
+   "hitPoints": 34918104163073.73,
+   "depthCharges": 17
+  },
+  {
+   "order": 29,
+   "name": "Tentahead",
+   "ordinal": "twenty ninth",
+   "title": "the honorable",
+   "bonus": "Nothing... yet...",
+   "amount": 28.0,
+   "hitPoints": 125935089433068.12,
+   "depthCharges": 18
+  },
+  {
+   "order": 30,
+   "name": "Humungohead",
+   "ordinal": "thirtieth",
+   "title": "the honorable",
+   "bonus": "Nothing... yet...",
+   "amount": 29.0,
+   "hitPoints": 244935850060051.3,
+   "depthCharges": 18
+  },
+  {
+   "order": 31,
+   "name": "Mr Minehead",
+   "ordinal": "final",
+   "title": "the big man himself",
+   "bonus": "Nothing... yet...",
+   "amount": 30.0,
+   "hitPoints": 475340826625942.75,
+   "depthCharges": 19
+  },
+  {
+   "order": 32,
+   "name": "Boghead",
+   "ordinal": "permanent",
+   "title": "the never ending",
+   "bonus": "Nothing... yet...",
+   "amount": 31.0,
+   "hitPoints": 1703085791349619.0,
+   "depthCharges": 19
+  }
+ ],
+ "lowers": [
+  {
+   "name": "Less Charge",
+   "system": "Super Bit"
+  },
+  {
+   "name": "Reach Lv 1000 on ALL your characters!",
+   "system": "Equinox cloud"
+  },
+  {
+   "name": "Depth Charge Disposal",
+   "system": "Jade Emporium"
+  }
  ]
 }

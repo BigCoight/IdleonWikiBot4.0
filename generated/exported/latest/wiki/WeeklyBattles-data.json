@@ -264,5 +264,908 @@
    "base": 30.0,
    "power": 1.0
   }
- ]
+ ],
+ "bosses": [
+  {
+   "name": "Eclectic Lazlo",
+   "health": 200,
+   "healthMulti": 2.6,
+   "requires": [
+    2,
+    3,
+    18
+   ]
+  },
+  {
+   "name": "Decibop Box",
+   "health": 250,
+   "healthMulti": 2.8,
+   "requires": [
+    1,
+    21,
+    2
+   ]
+  },
+  {
+   "name": "Mutalius Cuboid",
+   "health": 300,
+   "healthMulti": 2.7,
+   "requires": [
+    5,
+    19,
+    4
+   ]
+  },
+  {
+   "name": "Jupiteye Major",
+   "health": 400,
+   "healthMulti": 2.5,
+   "requires": [
+    6,
+    24,
+    18
+   ]
+  },
+  {
+   "name": "The Nugenator",
+   "health": 100,
+   "healthMulti": 3.7,
+   "requires": [
+    17,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "Fat Eggplonk",
+   "health": 600,
+   "healthMulti": 2.3,
+   "requires": [
+    4,
+    18,
+    19
+   ]
+  },
+  {
+   "name": "Mollo Gomm",
+   "health": 1000,
+   "healthMulti": 1.9,
+   "requires": [
+    0,
+    15,
+    18
+   ]
+  },
+  {
+   "name": "Unit T-31",
+   "health": 200,
+   "healthMulti": 3.0,
+   "requires": [
+    8,
+    9,
+    20
+   ]
+  },
+  {
+   "name": "SWR Containment",
+   "health": 350,
+   "healthMulti": 2.6,
+   "requires": [
+    7,
+    23,
+    24
+   ]
+  }
+ ],
+ "shop": [
+  {
+   "section": "UI",
+   "name": "Galaxy UI",
+   "cost": 50.0,
+   "internal": "UImain_a",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Hardwood UI",
+   "cost": 15.0,
+   "internal": "UImain_b",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Deadwood UI",
+   "cost": 15.0,
+   "internal": "UImain_c",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Corkboard UI",
+   "cost": 25.0,
+   "internal": "UImain_d",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Catacomb UI",
+   "cost": 40.0,
+   "internal": "UImain_e",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Rift UI",
+   "cost": 35.0,
+   "internal": "UImain_f",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Magma UI",
+   "cost": 40.0,
+   "internal": "UImain_g",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Grassy UI",
+   "cost": 30.0,
+   "internal": "UImain_h",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Sandburn UI",
+   "cost": 25.0,
+   "internal": "UImain_i",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Graveyard UI",
+   "cost": 20.0,
+   "internal": "UImain_j",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Goldwood UI",
+   "cost": 60.0,
+   "internal": "UImain_k",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "UI",
+   "name": "Peachwood UI",
+   "cost": 20.0,
+   "internal": "UImain_l",
+   "text": null,
+   "item": null
+  },
+  {
+   "section": "Items",
+   "name": "Pink Headband",
+   "cost": 999.0,
+   "internal": "EquipmentHats10",
+   "text": "The legendary Pink Headband",
+   "item": "Pink Headband"
+  },
+  {
+   "section": "Items",
+   "name": "Killroy Skulls",
+   "cost": 14.0,
+   "internal": "Quest69",
+   "text": "25 Skulls for Killroy's Shop, deposited instantly for use",
+   "item": null
+  },
+  {
+   "section": "Items",
+   "name": "Trophy Starbook",
+   "cost": 25.0,
+   "internal": "TalentBook1",
+   "text": "Trophy Star Talent book with random Max LV up to Lv 100",
+   "item": null
+  },
+  {
+   "section": "Items",
+   "name": "Death Starbook",
+   "cost": 25.0,
+   "internal": "TalentBook1",
+   "text": "Death Star Talent book with random Max LV up to Lv 100",
+   "item": null
+  },
+  {
+   "section": "Items",
+   "name": "The Crow Perch",
+   "cost": 125.0,
+   "internal": "EquipmentHats84",
+   "text": "A little crow on a hat, perfect for premiumify-ing",
+   "item": "The Crow Perch"
+  },
+  {
+   "section": "Items",
+   "name": "Gold Food",
+   "cost": 12.0,
+   "internal": "FoodG",
+   "text": "100 Gold Food of the type shown to the left",
+   "item": null
+  },
+  {
+   "section": "Items",
+   "name": "Statues",
+   "cost": 12.0,
+   "internal": "EquipmentStatues",
+   "text": "1000 Statues of the type shown to the left",
+   "item": null
+  },
+  {
+   "section": "Items",
+   "name": "Silver Pocketwatch",
+   "cost": 2.0,
+   "internal": "Quest76",
+   "text": "Alter your daily reset time forward or backward by 15 mins",
+   "item": "Silver Pocketwatch"
+  },
+  {
+   "section": "Items",
+   "name": "Gold Pocketwatch",
+   "cost": 50.0,
+   "internal": "Quest77",
+   "text": "Shift time forward by 24 hours, triggering daily bonuses and resets",
+   "item": "Gold Pocketwatch"
+  }
+ ],
+ "picks": {
+  "FoodG": [
+   {
+    "level": 1,
+    "map": null,
+    "items": [
+     {
+      "item": "Golden Jam",
+      "chance": 0.4
+     },
+     {
+      "item": "Golden Kebabs",
+      "chance": 0.2
+     },
+     {
+      "item": "Golden Meat Pie",
+      "chance": 0.2
+     },
+     {
+      "item": "Golden Nomwich",
+      "chance": 0.2
+     }
+    ]
+   },
+   {
+    "level": 2,
+    "map": "Blunder Hills",
+    "items": [
+     {
+      "item": "Golden Jam",
+      "chance": 0.286
+     },
+     {
+      "item": "Golden Kebabs",
+      "chance": 0.143
+     },
+     {
+      "item": "Golden Meat Pie",
+      "chance": 0.143
+     },
+     {
+      "item": "Golden Nomwich",
+      "chance": 0.143
+     },
+     {
+      "item": "Golden Ham",
+      "chance": 0.143
+     },
+     {
+      "item": "Golden Bread",
+      "chance": 0.142
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "map": "YumYum Grotto",
+    "items": [
+     {
+      "item": "Golden Jam",
+      "chance": 0.223
+     },
+     {
+      "item": "Golden Kebabs",
+      "chance": 0.111
+     },
+     {
+      "item": "Golden Meat Pie",
+      "chance": 0.111
+     },
+     {
+      "item": "Golden Nomwich",
+      "chance": 0.111
+     },
+     {
+      "item": "Golden Ham",
+      "chance": 0.111
+     },
+     {
+      "item": "Golden Bread",
+      "chance": 0.111
+     },
+     {
+      "item": "Golden Ribs",
+      "chance": 0.111
+     },
+     {
+      "item": "Golden Cheese",
+      "chance": 0.111
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "map": "Frostbite Towndra",
+    "items": [
+     {
+      "item": "Golden Jam",
+      "chance": 0.182
+     },
+     {
+      "item": "Golden Kebabs",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Meat Pie",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Nomwich",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Ham",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Bread",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Ribs",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Cheese",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Grilled Cheese Nomwich",
+      "chance": 0.091
+     },
+     {
+      "item": "Golden Hampter Gummy Candy",
+      "chance": 0.09
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "map": "Outer World Town",
+    "items": [
+     {
+      "item": "Golden Jam",
+      "chance": 0.154
+     },
+     {
+      "item": "Golden Kebabs",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Meat Pie",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Nomwich",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Ham",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Bread",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Ribs",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Cheese",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Grilled Cheese Nomwich",
+      "chance": 0.077
+     },
+     {
+      "item": "Golden Hampter Gummy Candy",
+      "chance": 0.23
+     }
+    ]
+   }
+  ],
+  "EquipmentStatues": [
+   {
+    "level": 1,
+    "map": null,
+    "items": [
+     {
+      "item": "Power Statue",
+      "chance": 0.143
+     },
+     {
+      "item": "Speed Statue",
+      "chance": 0.072
+     },
+     {
+      "item": "Mining Statue",
+      "chance": 0.071
+     },
+     {
+      "item": "Feasty Statue",
+      "chance": 0.072
+     },
+     {
+      "item": "Health Statue",
+      "chance": 0.071
+     },
+     {
+      "item": "Kachow Statue",
+      "chance": 0.071
+     },
+     {
+      "item": "Lumberbob Statue",
+      "chance": 0.072
+     },
+     {
+      "item": "Thicc Skin Statue",
+      "chance": 0.071
+     },
+     {
+      "item": "Oceanman Statue",
+      "chance": 0.072
+     },
+     {
+      "item": "Ol Reliable Statue",
+      "chance": 0.071
+     },
+     {
+      "item": "Exp Book Statue",
+      "chance": 0.072
+     },
+     {
+      "item": "Anvil Statue",
+      "chance": 0.071
+     },
+     {
+      "item": "Cauldron Statue",
+      "chance": 0.071
+     }
+    ]
+   },
+   {
+    "level": 2,
+    "map": "Blunder Hills",
+    "items": [
+     {
+      "item": "Power Statue",
+      "chance": 0.112
+     },
+     {
+      "item": "Speed Statue",
+      "chance": 0.055
+     },
+     {
+      "item": "Mining Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Feasty Statue",
+      "chance": 0.055
+     },
+     {
+      "item": "Health Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Kachow Statue",
+      "chance": 0.055
+     },
+     {
+      "item": "Lumberbob Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Thicc Skin Statue",
+      "chance": 0.055
+     },
+     {
+      "item": "Oceanman Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Ol Reliable Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Exp Book Statue",
+      "chance": 0.055
+     },
+     {
+      "item": "Anvil Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Cauldron Statue",
+      "chance": 0.055
+     },
+     {
+      "item": "Beholder Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Bullseye Statue",
+      "chance": 0.055
+     },
+     {
+      "item": "Box Statue",
+      "chance": 0.056
+     },
+     {
+      "item": "Twosoul Statue",
+      "chance": 0.055
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "map": "YumYum Grotto",
+    "items": [
+     {
+      "item": "Power Statue",
+      "chance": 0.091
+     },
+     {
+      "item": "Speed Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Mining Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Feasty Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Health Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Kachow Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Lumberbob Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Thicc Skin Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Oceanman Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Ol Reliable Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Exp Book Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Anvil Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Cauldron Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Beholder Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Bullseye Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Box Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Twosoul Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "EhExPee Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Seesaw Statue",
+      "chance": 0.046
+     },
+     {
+      "item": "Pecunia Statue",
+      "chance": 0.045
+     },
+     {
+      "item": "Mutton Statue",
+      "chance": 0.045
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "map": "Frostbite Towndra",
+    "items": [
+     {
+      "item": "Power Statue",
+      "chance": 0.077
+     },
+     {
+      "item": "Speed Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Mining Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Feasty Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Health Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Kachow Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Lumberbob Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Thicc Skin Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Oceanman Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Ol Reliable Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Exp Book Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Anvil Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Cauldron Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Beholder Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Bullseye Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Box Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Twosoul Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "EhExPee Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Seesaw Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Pecunia Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Mutton Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Egg Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Battleaxe Statue",
+      "chance": 0.039
+     },
+     {
+      "item": "Spiral Statue",
+      "chance": 0.038
+     },
+     {
+      "item": "Boat Statue",
+      "chance": 0.038
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "map": "Outer World Town",
+    "items": [
+     {
+      "item": "Power Statue",
+      "chance": 0.067
+     },
+     {
+      "item": "Speed Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Mining Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Feasty Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Health Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Kachow Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Lumberbob Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Thicc Skin Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Oceanman Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Ol Reliable Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Exp Book Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Anvil Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Cauldron Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Beholder Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Bullseye Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Box Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Twosoul Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "EhExPee Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Seesaw Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Pecunia Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Mutton Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Egg Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Battleaxe Statue",
+      "chance": 0.033
+     },
+     {
+      "item": "Spiral Statue",
+      "chance": 0.034
+     },
+     {
+      "item": "Boat Statue",
+      "chance": 0.166
+     }
+    ]
+   }
+  ]
+ },
+ "trophies": {
+  "perDifficulty": [
+   6,
+   7,
+   7,
+   7,
+   8
+  ],
+  "clouds": [
+   {
+    "challenge": "Get 400 kills in a single Killroy run. Why do they keep respawning anyway, are they stupid?",
+    "reward": "+1 Trophy per Weekly Battle boss kill forever"
+   },
+   {
+    "challenge": "Greenstack 75 different items in your Storage Chest",
+    "reward": "+1 Trophy per Weekly Battle boss kill forever"
+   }
+  ]
+ }
 }
