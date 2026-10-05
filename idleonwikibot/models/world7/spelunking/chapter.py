@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model, held
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class SpelunkingChapterBonus(Model):
+class SpelunkingChapterBonus(BonusCurved):
     """One bonus line inside a chapter."""
 
     name: DisplayText = at(0)
@@ -51,6 +52,10 @@ class SpelunkingChapterBonus(Model):
 
     def render(self) -> str:
         return f"{self.name} ({self.scaling})"
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus's scaling."""
+        return LevelCurve.of(self.scaling)
 
 
 class SpelunkingChapter(Model):

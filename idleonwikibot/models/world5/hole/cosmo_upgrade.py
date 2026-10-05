@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class CosmoUpgrade(Model):
+class CosmoUpgrade(BonusCurved):
     """A Cosmo upgrade, and what one level of it gives.
 
     Named by the game's own rules rather than inferred: it multiplies
@@ -39,3 +40,7 @@ class CosmoUpgrade(Model):
 
     def render(self) -> str:
         return f"{self.group}.{self.index} {self.name}"
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.bonus_per_level)

@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import DisplayText, Numeric
 
 
-class PostOfficeUpgrade(Model):
+class PostOfficeUpgrade(BonusCurved):
     """One of the three bonuses a post office box offers."""
 
     bonus: DisplayText
@@ -28,3 +28,7 @@ class PostOfficeUpgrade(Model):
 
     def render(self) -> str:
         return self.bonus
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus's scaling."""
+        return LevelCurve.of(self.scaling)

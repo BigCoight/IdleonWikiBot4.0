@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -36,7 +37,7 @@ class ExoticMarketUpgrade(Model):
         return f"{self.name}: {self.bonus}"
 
 
-class OrbletMarketUpgrade(Model):
+class OrbletMarketUpgrade(BonusCurved):
     """One Orblet Market upgrade.
 
 Seven columns, all of them named by the developer's own notes -- whose
@@ -64,3 +65,7 @@ Seven columns, all of them named by the developer's own notes -- whose
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.bonus_per_level)

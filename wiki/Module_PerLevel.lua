@@ -12,6 +12,8 @@
 --   { kind = 'cheaper', per = 1 }                    {100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
 --   { kind = 'power', per = 3 }                      {3^level}
 --   { kind = 'intervalAdd', x1 = 1, x2 = 10 }        {1 + 1 per 10 levels}
+--   { kind = 'add', per = -2, base = 600 }           {600 − 2 per level}
+--   { kind = 'addRising', x1 = 1, x2 = 0.02 }        {1 × level + 0.02 × level × (level + 1) ÷ 2}
 -- A decay with a base writes it first: {10 + 50 × level ÷ (10 + level)}; one
 -- that falls from its base has a negative x1: {100 − 200 × level ÷ (50 + level)}.
 -- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
@@ -92,8 +94,15 @@ local function expression(curve, scale, lead)
         return head .. figure(scale) .. ' per ' .. figure(curve.x2) .. ' ' .. plural(curve.counter or 'level')
     elseif kind == 'add' or kind == 'addDecay' then
         local per, base = curve.per * scale, (curve.base or 0) * scale
-        if base ~= 0 then return figure(base) .. ' + ' .. figure(per) .. ' per ' .. counter end
-        return figure(per) .. ' per ' .. counter
+        -- A falling value (the game's reduce) reads 600 − 2 per level.
+        if base ~= 0 then
+            return figure(base) .. (per < 0 and ' − ' or ' + ') .. figure(math.abs(per)) .. ' per ' .. counter
+        end
+        return (per < 0 and '−' or '') .. figure(math.abs(per)) .. ' per ' .. counter
+    elseif kind == 'addRising' then
+        -- The game's add with an x2: x1 a level, and x2 more each level after.
+        return figure(curve.x1 * scale) .. ' × ' .. counter .. ' + ' .. figure(curve.x2 * scale) .. ' × ' ..
+            counter .. ' × (' .. term .. ' + 1) ÷ 2'
     elseif kind == 'decay' or kind == 'decayMulti' then
         local x1, base = curve.x1 * scale, (curve.base or 0) * scale
         local decay = figure(math.abs(x1)) .. ' × ' .. counter .. ' ÷ (' .. figure(curve.x2) .. ' + ' .. term .. ')'

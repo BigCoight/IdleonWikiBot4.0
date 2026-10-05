@@ -252,6 +252,7 @@ CURVES: dict[str, tuple[str, ...]] = {
     "cheaper": ("per",),
     "power": ("per",),
     "intervalAdd": ("x1", "x2"),
+    "addRising": ("x1", "x2"),
 }
 
 #: The game's ``addDECAY`` is ``per`` a level up to this level, and slows after it.
@@ -328,6 +329,10 @@ def fitted_curve(found: Any) -> dict[str, Any] | None:
     """
     if found is None or found.kind == "constant":
         return None
+    if found.kind in ("intervalAdd", "decayMulti", "addRising"):
+        return curve(found.kind, x1=found.x1, x2=found.x2)
+    if found.kind == "addDecay":
+        return curve("addDecay", per=found.per)
     if found.kind == "ceil":
         return curve("ceil", per=found.per, every=found.every)
     if found.kind == "double":

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class DungeonItem(Model):
+class DungeonItem(BonusCurved):
     """One RNG item, picked up inside a dungeon and levelled as you go."""
 
     name: DisplayText
@@ -27,3 +27,7 @@ class DungeonItem(Model):
 
     def render(self) -> str:
         return self.name
+
+    def own_curve(self) -> LevelCurve | None:
+        """``DungItems[6] + DungItems[2] × level`` (``DungeonCalc("BonusCalcs", 1)``)."""
+        return LevelCurve.per_level(self.increment, self.base_value)

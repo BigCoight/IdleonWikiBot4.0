@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.models.base import Model
 from idleonwikibot.models.common.component import Component, component_for
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.item.definition import ItemDefinition
 from idleonwikibot.models.item.specific.base_item import BaseItem
@@ -17,7 +17,7 @@ from idleonwikibot.models.types import Count, Numeric, despace
 STAMP_COLUMNS = 13
 
 
-class StampData(Model):
+class StampData(BonusCurved):
     """The upgrade curve and the two cost curves behind one stamp.
 
     Packed into the stamp's first description line as thirteen comma-separated
@@ -85,6 +85,10 @@ class StampData(Model):
 
     def render(self) -> str:
         return f"{self.effect} ({self.scaling.func if self.scaling else ''})"
+
+    def own_curve(self) -> LevelCurve | None:
+        """The stamp's scaling."""
+        return LevelCurve.of(self.scaling)
 
 
 class StampItem(BonusItem):

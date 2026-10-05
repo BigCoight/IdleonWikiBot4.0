@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric, ShippedName
 
 
-class BreedingShinyBonus(Model):
+class BreedingShinyBonus(BonusCurved):
     """The bonus a pet's shiny levels give.
 
     Reached in two hops: a pet's unlock order indexes a 70-long list of bonus
@@ -24,6 +25,10 @@ class BreedingShinyBonus(Model):
 
     def render(self) -> str:
         return f"{self.description} ({self.per_level}/level)"
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.per_level)
 
 
 class BreedingPet(Model):

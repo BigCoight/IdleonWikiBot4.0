@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class FarmingSticker(Model):
+class FarmingSticker(BonusCurved):
     """A sticker of the Sticker Depot, from three `Research` entries by position.
 
     ``}`` and ``{`` in the description are where the game writes the bonus as a
@@ -33,3 +33,7 @@ class FarmingSticker(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """This much a sticker."""
+        return LevelCurve.per_level(self.value_per_sticker)

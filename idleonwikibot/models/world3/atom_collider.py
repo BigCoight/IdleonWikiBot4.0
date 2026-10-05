@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class AtomCollider(Model):
+class AtomCollider(BonusCurved):
     """One AtomCollider row."""
 
     name: DisplayText = column(0)
@@ -22,3 +23,7 @@ class AtomCollider(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """``Atoms[t] × AtomInfo[t][4]`` (``AtomCollider("AtomBonuses")``)."""
+        return LevelCurve.per_level(self.bonus_per_lv)

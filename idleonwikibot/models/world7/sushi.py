@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -44,7 +45,7 @@ class Sushi(Model):
         return str(self.name)
 
 
-class SushiStationUpgrade(Model):
+class SushiStationUpgrade(BonusCurved):
     """One upgrade to the station itself.
 
     **Every column here is named by a rule the game runs, and none of them by
@@ -91,3 +92,7 @@ class SushiStationUpgrade(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.bonus_per_level)

@@ -45,6 +45,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     fitted_curve,
     scaling_curve,
 )
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
@@ -397,6 +398,12 @@ def _curve(system: System, row: dict[str, Any], slot: int | None,
         return None
     path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
     found = _field(row, path, slot)
+    # The repository's own curve for the row (``BonusCurved.bonus_curve``).
+    if isinstance(found, dict) and "kind" in found:
+        held = fitted_curve(LevelCurve.model_validate(found))
+        if held is not None and system.counter != "level":
+            held["counter"] = system.counter
+        return held
     if isinstance(found, int | float) and not isinstance(found, bool) and found:
         start = _field(row, system.base, slot) if system.base else None
         base = float(start) if isinstance(start, int | float) and not isinstance(start, bool) else 0

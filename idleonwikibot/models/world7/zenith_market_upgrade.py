@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class ZenithMarketUpgrade(Model):
+class ZenithMarketUpgrade(BonusCurved):
     """One Zenith Market upgrade.
 
     The four columns between the name and the description were read off the
@@ -29,3 +30,7 @@ class ZenithMarketUpgrade(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """``floor(ZenithMarket[t][4] × level)`` (``Spelunk("ZenithMarketBonus")``)."""
+        return LevelCurve.per_level(self.bonus_per_level)
