@@ -112,6 +112,33 @@ live; **W32** owns `core/bonuses/`, `StatBonusRepo` and `bonus_fields.toml`,
 and W30 tells it each new field that states a bonus; **W30** owns Minigames'
 Darts table and its new repositories.
 
+## Added 2026-10-05: the curves belong to the repositories and the systems' own pages
+
+> Surely w32 has permission to do both. I want to make sure on their
+> respective pages, these per levels are also accounted for
+
+From `.claude/context/state/bonus-lists-residue.md`:
+
+1. **The repositories hold the curves.** Every curve `Module:Bonuses` finds
+   itself (from a page module's rule such as `exotic_curve`, `palette_curve`,
+   `_kid_curve`, or a fill repository read beside the system) moves into the
+   system's repository as a field, read from the game's formula, so the bonus
+   list and the system's page read the same field. This task builds them
+   (repositories and facts are allowed).
+2. **`Module:PerLevel` writes the missing kinds**: `add` with an `x2`, and
+   `reduce`, with the gadget's matching formulas; the 10 talents whose
+   scaling it cannot write today are drawn.
+3. **Each system's own page shows the same per-level values.** For every
+   system whose bonus rows now carry a curve, a fixed amount or tiers, its own
+   page (talents, stamps, bubbles, the Caverns systems, palette, Coral Kid,
+   sigils, gemstones, Divinity…) draws the bonus to the per-level standard
+   (`{N per level}`, a level box) from the same repository field. A page that
+   already does is checked against the bonus list's value at three levels;
+   one that does not is listed and drawn.
+4. **The totals read from progress** (Caverns totals, card set stars, crops
+   found, summoning wins, gambit points, tome points) stay `X` where the game
+   fills them from a save, per the standard, and are named in the report.
+
 ## Acceptance
 
 - `StatBonusRepo` is built from the decoded formulas, with no description
