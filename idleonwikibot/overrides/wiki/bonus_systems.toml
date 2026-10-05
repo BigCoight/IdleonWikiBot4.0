@@ -26,6 +26,9 @@
 #                                        #   that much a level
 #   base       = "baseValue"             # where the curve is a number a level,
 #                                        #   the field it starts from
+#   second     = "detail.second"         # the curve `}` stands for where the row
+#                                        #   has its own (a talent's second scaling);
+#                                        #   otherwise `}` is one plus `{` over 100
 #   counter    = "tier"                  # what the curve grows with, where not a level
 #   amount     = "..."                   # a fixed amount the game writes as "["
 #   text       = "+{#a}{x} {y}"          # the effect's words where the row holds
@@ -103,7 +106,8 @@ repository = "TalentRepo"
 system = "Talents"
 page = "Talents"
 case = "title"
-curve = "detail.first,detail.second"
+curve = "detail.first"
+second = "detail.second"
 picture = "{name}.png"
 family = "Talents"
 
@@ -172,6 +176,7 @@ family = "World 2"
 repository = "CookingMealRepo"
 system = "Meals"
 page = "Cooking"
+curve = "bonusQty"
 picture = "{name}.png"
 family = "World 4"
 
@@ -227,6 +232,7 @@ family = "World 5"
 repository = "GrimoireUpgradeRepo"
 system = "Grimoire"
 page = "Grimoire"
+curve = "value"
 picture = "GrimoireUpg{#i}.png"
 family = "World 6"
 
@@ -242,6 +248,7 @@ family = "Talents"
 repository = "TesseractUpgradeRepo"
 system = "Tesseract"
 page = "Tesseract"
+curve = "value"
 family = "World 7"
 
 [[system]]
@@ -362,6 +369,7 @@ family = "World 6"
 repository = "SneakingUpgradeRepo"
 system = "Sneaking"
 page = "Sneaking"
+curve = "bonusPerLevel"
 picture = "{name}.png"
 family = "World 6"
 

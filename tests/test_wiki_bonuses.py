@@ -189,3 +189,10 @@ def test_a_prayer_grows_a_tenth_of_its_base_a_level(page: dict[str, Any]) -> Non
 def test_a_family_bonus_and_a_legend_talent_carry_their_curves(page: dict[str, Any]) -> None:
     assert page["bonuses"]["Thanatos's Teachings"]["curve"] == {"kind": "add", "per": 200}
     assert "curve" in page["bonuses"]["Death Bringer Family Bonus"]
+
+
+def test_a_talent_fills_its_braces_from_its_two_scalings(page: dict[str, Any]) -> None:
+    talents = [one for one in page["bonuses"].values() if one.get("system") == "Talents"]
+    assert any("secondCurve" in one for one in talents)
+    # intervalAdd is x1 + floor(level / x2) in the game, and drawn as such.
+    assert any(one.get("curve", {}).get("kind") == "intervalAdd" for one in talents)

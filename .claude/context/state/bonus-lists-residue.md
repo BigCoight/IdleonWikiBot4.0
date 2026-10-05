@@ -20,3 +20,25 @@ field, so every subject reads one value. Owner: the Architect (repositories).
 | `ExoticMarketUpgradeRepo` | `bonusValue` a level, or `bonusValue × level ÷ (EXOTIC_HALF + level)` where `diminishing` is 1 | `subjects/farming.py` `exotic_curve` |
 | `ArcadeBonusRepo` | its `scaling` read as `add`, `decay` or `intervalAdd`, any other kind none | `subjects/arcade.py` `_arcade_curve` |
 | `FarmingLandRankUpgradeRepo` | the value a level, or `most × value × level ÷ (half + level)` | `curve_most`, `curve_half` |
+| `CookingMealRepo` | `level × MealINFO[r][2]` (`bonusQty`), times the meal multipliers | `TalentCalc(-6)` |
+| `GrimoireUpgradeRepo`, `TesseractUpgradeRepo` | `level × GrimoireUpg[t][5]` / `ArcaneUpg[t][5]` (`value`), times other bonuses | `Summoning("GrimoireUpgBonus")`, `ArcaneType("ArcaneUpgBonus")` |
+| `SneakingUpgradeRepo` | `level × NinjaUpg[t][5]` (`bonusPerLevel`); four upgrades add an account term | `Ninja` upgrade bonus |
+
+## Module:PerLevel has no notation for two of the game's scalings
+
+The lists leave these rows' marks unfilled. Owner: whoever owns `Module:PerLevel`
+and `subjects/shared.py` `scaling_curve`.
+
+| Scaling | The game's value at level L (`ArbitraryCode5Inputs`) | Rows |
+| --- | --- | --- |
+| `add` with an x2 | `x1·L + x2·L(L+1)/2` | 9 talents (Brute Efficiency…) |
+| `reduce` | `x1 − x2·L` (PerLevel's `add` would write "+ −2 per level") | Bored To Death |
+
+`intervalAdd` (`x1 + ⌊L/x2⌋`) is drawn by PerLevel but `scaling_curve` returns
+none for it; the lists read it themselves.
+
+## Texts whose marks are not fills
+
+| System | What the marks are |
+| --- | --- |
+| Achievements | reward texts carry `*`, `{` and `&` as display marks ("*{3% Class EXP bonus &for all characters"); the amount is fixed, so no curve. The lists should show them as the game's achievement screen does. |

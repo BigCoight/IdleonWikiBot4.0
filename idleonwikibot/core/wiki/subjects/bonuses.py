@@ -76,6 +76,9 @@ class System:
     picture: str = ""
     #: Where a curve is a number a level, the field holding what it starts from.
     base: str = ""
+    #: The curve ``}`` stands for where the row has one of its own (a talent's
+    #: second scaling); otherwise ``}`` is one plus ``{`` over 100.
+    second: str = ""
     #: The effect's words where the row holds them in pieces: ``{field}`` from
     #: the row, ``{#a}`` the amount's mark. "" takes the game's text as it is.
     text: str = ""
@@ -280,8 +283,12 @@ def _curve(system: System, row: dict[str, Any], slot: int | None) -> dict[str, A
         base = float(start) if isinstance(start, int | float) and not isinstance(start, bool) else 0
         made: dict[str, Any] | None = curve("add", per=float(found), base=base)
     elif isinstance(found, dict) and found.get("x1") is not None:
-        made = scaling_curve(str(found.get("func", "")), float(found["x1"]),
-                             float(found.get("x2") or 0))
+        func, x1, x2 = str(found.get("func", "")), float(found["x1"]), float(found.get("x2") or 0)
+        made = scaling_curve(func, x1, x2)
+        # The game's `intervalAdd` is x1 + floor(level / x2) (ArbitraryCode5Inputs),
+        # which Module:PerLevel draws though the shared reading leaves it out.
+        if made is None and func == "intervalAdd" and x2:
+            made = curve("intervalAdd", x1=x1, x2=x2)
     else:
         return None
     if made is not None and system.counter != "level":
@@ -349,6 +356,10 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         made = _curve(system, row, bonus.slot)
         if made is not None:
             entry["curve"] = made
+        if system.second:
+            other = _curve(System(system.repository, system.system, curve=system.second), row, bonus.slot)
+            if other is not None:
+                entry["secondCurve"] = other
         entry.update(_fill_curves(source, bonus.repository, row,
                                   places.get(bonus.repository, {}).get(bonus.key, 0), fills))
         amount = _field(row, system.amount, bonus.slot) if system.amount else None

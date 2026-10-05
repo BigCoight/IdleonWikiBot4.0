@@ -79,6 +79,8 @@ local function textCell(bonus)
         fill['{'] = PerLevel.text(bonus.curve)
         fill['}'] = PerLevel.text(bonus.curve, 'multi')
     end
+    -- A row with a second curve of its own fills `}` from it (a talent's second scaling).
+    if bonus.secondCurve then fill['}'] = PerLevel.text(bonus.secondCurve) end
     -- `$` is what the system's screen computes from the level, where it does.
     if bonus.dollarCurve then fill['$'] = PerLevel.text(bonus.dollarCurve) end
     local text = T.withoutTotals(bonus.text)
