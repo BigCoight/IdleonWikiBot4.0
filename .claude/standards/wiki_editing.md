@@ -270,6 +270,9 @@ them.
   `frame:preprocess` its output (as `Module:CardTable` and `Module:ItemSources`
   do). Otherwise call `require('Module:NumberFormater')` directly.
 - A row template wraps its cell: `{{#if:{{{Chance|}}}|{{Chancedisplay|{{{Chance}}}}}|&mdash;}}`.
+- **Bits have one list too: `Module:BitDisplay/bits.json`**, the game's bit
+  colours and base values, read by `Module:BitDisplay`, `Template:Bitsdisplay`
+  and the calculator gadget. A bit price is drawn through them, never typed.
 - **Coins have one list: `Module:CoinDisplay/coins.json`**, the coin names
   Copper first, each a hundred of the one before. `Module:CoinDisplay` reads it
   with `mw.loadJsonData`; the calculator gadget and `Common.js`'s
