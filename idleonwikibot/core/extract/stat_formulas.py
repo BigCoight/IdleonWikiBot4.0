@@ -32,6 +32,7 @@ from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.extract.rule_expressions import rule_of_branch
+from idleonwikibot.core.extract.shared_statements import shared_for, shared_statements
 from idleonwikibot.core.extract.table_rules import function_rule
 from idleonwikibot.core.logic.dispatch import Branch, scan
 
@@ -101,7 +102,9 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
     """Every readable branch of one block, and the reason each other one is not.
 
     A block with no dispatch is one rule, filed under the block's own name, as
-    the logic pages file it (``CritChance.CritChance``).
+    the logic pages file it (``CritChance.CritChance``). A branch that reads a
+    total the block computes before its branches (``AFKgainzzALL``) carries the
+    statements that compute it, ahead of its own (:mod:`shared_statements`).
     """
     rules: dict[str, object] = {}
     refused: dict[str, str] = {}
@@ -114,11 +117,19 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
         except FactNotFound as error:
             refused[f"{block}.{block}"] = str(error)
         return rules, refused
+    definition = _definition(body, source)
+    param = next((one for one in definition.parameters if one not in dispatch.taken[0].params), "")
+    shared = shared_statements(body, param, source) if param else []
     for branch in dispatch.taken:
         try:
-            rules[branch.key] = rule_of_branch(branch, source)
+            rule = rule_of_branch(branch, source)
         except FactNotFound:
-            rules[branch.key] = _setting_rule(branch, source)
+            rule = _setting_rule(branch, source)
+        said = ";".join([*rule.get("statements", []), str(rule.get("expression") or "")]) if isinstance(rule, dict) else ""
+        before = shared_for(shared, branch.key, branch.body.start_byte, said, param, source)
+        if before and isinstance(rule, dict):
+            rule = {**rule, "statements": [*before, *rule.get("statements", [])]}
+        rules[branch.key] = rule
     return rules, refused
 
 

@@ -205,6 +205,14 @@ def test_a_row_is_found_at_its_place_in_the_game_s_table(page: dict[str, Any]) -
     assert page["bonuses"]["World 6 Majigers (Bonus 2)"]["marks"]["}"] == {"kind": "add", "per": 35}
 
 
+def test_a_skill_s_afk_gains_read_the_total_every_skill_shares(page: dict[str, Any]) -> None:
+    # AFKgainrates adds AFKgainzzALL, computed before its branches for every
+    # skill but fighting; the Primordial Shrine (Shrine(8)) is in it.
+    mining = set(page["stats"]["Mining AFK Gains"]["bonuses"])
+    assert "Primordial Shrine" in mining and len(mining) > 50
+    assert "Primordial Shrine" in page["stats"]["Fighting AFK Gains"]["bonuses"]
+
+
 def test_a_shrine_is_floored_and_its_save_readout_cut(page: dict[str, Any]) -> None:
     # The shrine screen writes floor((level - 1) * increment + base) for `{`,
     # and the hours to its next level, from a save, for `}`.
