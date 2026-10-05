@@ -375,3 +375,21 @@ checked against the code that fills the mark).
 seven one-row tables become one table under the main list, a heading per
 place (the world's icon), closed at first. Places that replace the stat keep
 a table of their own.
+
+**38. Each repository row holds its bonus curve.** The maintainer,
+2026-10-05 (brief, "the curves belong to the repositories"): a system's model
+gains `bonus_curve` (and `second_curve` where its text has a `}` of its own), a
+`LevelCurve` the repository builds from the game's formula columns or the fill
+repository beside it. `LevelCurve` gains the game's `intervalAdd`, `add` with an
+x2, and `reduce`. The bonus list and the system's own page read the one field;
+the bonus subject's own rules and `curve` paths go.
+
+**39. Module:PerLevel spells the two new scalings out:** `add` with an x2 as
+`{1 × level + 0.02 × level × (level + 1) ÷ 2}`, `reduce` as `{600 − 2 per
+level}`, each with a level box; the gadget computes `x1·L + x2·L(L+1)/2` and
+`x1 − x2·L` (a build the maintainer installs).
+
+**40. The systems' own pages: audit first, then sets.** Code first; then a
+report of every system's own page (does it draw the per-level value, and its
+value at three levels against the bonus list); then sandbox drafts as template
+calls, published in sets, each with the maintainer's go.
