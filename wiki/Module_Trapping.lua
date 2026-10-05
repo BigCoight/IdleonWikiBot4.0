@@ -110,9 +110,9 @@ local function text(box)
     local function multiplier(kind)
         local game = { { 'type', 'plain' }, { 'format', 'game' } }
         return field(id .. kind, { game[1], game[2], { 'formula', atTier(tier, values[kind]) } },
-                T.amount(values[kind][1])) .. '&times; <small>(' ..
+                T.amount(values[kind][1])) .. '&times; (' ..
             field(id .. kind .. 'Rate', { game[1], game[2], { 'formula', atTier(tier, rates[kind]) } },
-                T.amount(rates[kind][1])) .. '&times;/h)</small>'
+                T.amount(rates[kind][1])) .. '&times;/h)'
     end
     local labels = {}
     for at = 1, count do labels[at] = 'Tier ' .. at .. ' of ' .. count end
