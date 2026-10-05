@@ -306,17 +306,18 @@ function p.shop(frame)
             seen = column
             drawn[#drawn + 1] = { raw = "! colspan='6' | Column " .. column }
         end
-        -- `Filled` is the game's sentence with the numbers a page can carry
-        -- already in it, and `?` where the number is one only a save has. What
-        -- is left for a page to do is the two marks that are presentation: `{`,
-        -- the per-level bonus, which the wiki writes as '''(N/Lvl)''', and `@`,
-        -- a line break the game already puts a space either side of.
+        -- `filled` (the bot's data, else the store's `Filled`) is the game's
+        -- sentence with the numbers a page can carry already in it, and `?`
+        -- where the number is one only a save has. What is left for a page to
+        -- do is the two marks that are presentation: `{`, the per-level bonus,
+        -- and `@`, a line break the game already puts a space either side of.
         --
-        -- `Description` is the fallback and is the raw sentence, for a wiki
-        -- whose store has not been re-run since `Filled` was declared. Its
-        -- marks become `?` rather than `x`: the game writes `x` after a
-        -- multiplier itself.
-        local sentence = row.Filled
+        -- `Description` is the fallback and is the raw sentence. Its marks
+        -- become `?` rather than `x`: the game writes `x` after a multiplier
+        -- itself.
+        local one = byName[tostring(row.Name or '')] or {}
+        local sentence = one.filled
+        if sentence == nil or sentence == '' then sentence = row.Filled end
         if sentence == nil or sentence == '' then
             sentence = (row.Description or ''):gsub('[%$#%^~%[%]}]', '?')
         end
@@ -329,7 +330,6 @@ function p.shop(frame)
             end)
             :gsub('@', '')
         local most = tonumber(row.MaxLevel) or 0
-        local one = byName[tostring(row.Name or '')] or {}
         local capped = most > 0 and most < 99999 and most or nil
         drawn[#drawn + 1] = { key = tostring(row.Name or ''), maxLevel = capped, cells = {
             image = '[[File:SpelunkingShop' .. tostring(row.Ordering) .. '.png|link=]]',
