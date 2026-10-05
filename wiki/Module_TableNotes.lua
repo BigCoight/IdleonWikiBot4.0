@@ -43,17 +43,26 @@ end
 -- The entries every call in the page's wikitext, and every infobox in it, would
 -- draw: the page's own text only, so a call made by a transcluded page is not
 -- seen until it is made.
-local function expected()
+local function expected(frame)
     local out = {}
     local ok, text = pcall(function() return mw.title.getCurrentTitle():getContent() end)
     if not ok or not text then return out end
-    for body in text:gmatch('{{%s*TableNotes%s*|([^{}]*)}}') do
-        local args = { }
-        for part in mw.text.gsplit(body, '|', true) do
-            local key, value = part:match('^%s*(%a+)%s*=(.*)$')
-            if key then args[key] = value else args[#args + 1] = part end
+    -- Examples in <pre> and <nowiki>, and comments, are not calls.
+    text = text:gsub('<pre.-</pre>', ''):gsub('<nowiki>.-</nowiki>', ''):gsub('<!%-%-.-%-%->', '')
+    -- The calls are written under the template's own name: TableNotes, or its
+    -- full title where it is called from another namespace.
+    local title = frame:getParent():getTitle()
+    local names = { title, (title:gsub('^Template:', '')) }
+    for _, name in ipairs(names) do
+        local pattern = '{{%s*' .. name:gsub('%W', '%%%0') .. '%s*|([^{}]*)}}'
+        for body in text:gmatch(pattern) do
+            local args = {}
+            for part in mw.text.gsplit(body, '|', true) do
+                local key, value = part:match('^%s*(%a+)%s*=(.*)$')
+                if key then args[key] = value else args[#args + 1] = part end
+            end
+            for _, one in ipairs(entries(args)) do out[#out + 1] = one end
         end
-        for _, one in ipairs(entries(args)) do out[#out + 1] = one end
     end
     for name, one in pairs(INFOBOXES) do
         if text:find('{{%s*' .. name .. '%s*[|}]') then
@@ -105,7 +114,7 @@ function p.notice(frame)
     end
     if not fresh then return '' end
     if not drawn then
-        for _, one in ipairs(expected()) do add(one) end
+        for _, one in ipairs(expected(frame)) do add(one) end
     end
     for _, one in ipairs(own) do
         if not named[key(one)] then add(one) end
