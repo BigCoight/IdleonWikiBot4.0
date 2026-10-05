@@ -1,4 +1,4 @@
-<includeonly><div style="display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;margin:.3rem 0;padding:.35rem .6rem;border:1px solid var(--accent-0);border-left-width:6px;border-radius:3px;background:var(--base-2);font-size:.8rem;line-height:1.4;clear:both"><span style="flex:none;padding:.05rem .4rem;border:1px solid var(--accent-0);border-radius:3px;background:var(--accent-3);font-size:.7rem;font-weight:bold;letter-spacing:.06em">DATA</span><div style="flex:1 1 11rem;min-width:0">Drawn from game data, so an edit to its tables or infobox does not stay.{{#if:{{{1|}}}|&#32;Add notes on {{#invoke:TableNotes|pages}} how.|{{#if:{{{note|}}}|&#32;Add a {{{what|note}}} with {{tl|{{{note}}}}} on this page.}}}} A wrong value: put {{tl|Outdated}} at the top and tell us on Discord. [[Help:Bot Data]]</div></div></includeonly><noinclude>
+<includeonly>{{#invoke:TableNotes|notice}}</includeonly><noinclude>
 
 Says, at the top of a page, that its tables are drawn from game data, which notes page or template holds the wiki's own facts about them, and what to do about a wrong value.
 
@@ -6,6 +6,10 @@ IdleonWikiBot publishes the game's data to a `Module:X/data.json` page and a
 module draws the article's tables from it. Anything the game does not say (a
 link, a remark, a tidier wording) is kept by editors on a `Data:X Notes` page,
 which the module reads. This box points editors there.
+
+A page draws one box however many calls it makes: the first names every notes
+page and note template the page reads, and a later call whose notes are already
+named draws nothing.
 
 === Usage ===
 At the very top of the article:
