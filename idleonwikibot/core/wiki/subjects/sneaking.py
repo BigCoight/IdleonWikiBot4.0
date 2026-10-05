@@ -27,7 +27,12 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    fitted_curve,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world6.sneaking_item import (
     SneakingCharm,
@@ -231,6 +236,8 @@ def sneaking_data(source: Source, version: str) -> DataPage:
                 "base": one.base_value,
                 "scale": one.scale,
                 "half": rules.gem_half if rules else None,
+                **({"curve": {**drawn, "counter": "gem"}}
+                   if one.bonus_curve is not None and (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
                 "text": said(labels[at]) if at < len(labels) else None,
                 "drops": drops.get(key, []),
             }
