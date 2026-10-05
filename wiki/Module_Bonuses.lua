@@ -79,6 +79,8 @@ local function textCell(bonus)
         fill['{'] = PerLevel.text(bonus.curve)
         fill['}'] = PerLevel.text(bonus.curve, 'multi')
     end
+    -- `$` is what the system's screen computes from the level, where it does.
+    if bonus.dollarCurve then fill['$'] = PerLevel.text(bonus.dollarCurve) end
     local text = T.withoutTotals(bonus.text)
     -- `[` is a golden food's amount, which T.text does not take as a mark.
     if bonus.amount then text = text:gsub('%[', function() return T.amount(bonus.amount) end) end

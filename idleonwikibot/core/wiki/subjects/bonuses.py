@@ -38,13 +38,21 @@ from idleonwikibot.core.wiki.subjects.shared import (
     NOTICE,
     DataPage,
     curve,
+    fitted_curve,
     scaling_curve,
 )
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
+    FountainUpgradeFillRepo,
+)
+from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
+from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
+from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 
 
 @dataclass(frozen=True, slots=True)
@@ -206,6 +214,54 @@ CURVE_RULES: dict[str, Callable[[dict[str, Any], int | None], dict[str, Any] | N
 }
 
 
+@dataclass(frozen=True, slots=True)
+class _Fill:
+    """Where a system's screen fills are held: the fill repository, how a fill
+    row is keyed, how the system's row is keyed the same way, and which of the
+    fill's curves stands for which mark (``curve`` for ``{``, ``dollarCurve``
+    for ``$``)."""
+
+    repository: type[Repository[Any]]
+    fill_key: Callable[[Any], tuple[int, ...]]
+    row_key: Callable[[dict[str, Any], int], tuple[int, ...]]
+    marks: dict[str, str]
+
+
+#: The fill repositories the systems' own pages read, joined as those pages join
+#: them (`subjects/windwalker.py`, `legend_talents.py`, `minehead.py`,
+#: `sushi_station.py`, `caverns/workshop.py`).
+FILLS: dict[str, _Fill] = {
+    "CompassUpgradeRepo": _Fill(CompassUpgradeFillRepo, lambda one: (int(one.index),),
+                                lambda row, at: (at,), {"curve": "bonus", "dollarCurve": "dollar"}),
+    "LegendTalentRepo": _Fill(LegendTalentFillRepo, lambda one: (int(one.index),),
+                              lambda row, at: (at,), {"dollarCurve": "curve"}),
+    "MineheadUpgradeRepo": _Fill(MineheadUpgradeFillRepo, lambda one: (int(one.row),),
+                                 lambda row, at: (at,), {"dollarCurve": "curve"}),
+    "SushiStationUpgradeRepo": _Fill(SushiUpgradeFillsRepo, lambda one: (int(one.row),),
+                                     lambda row, at: (at,), {"dollarCurve": "curve"}),
+    "FountainUpgradeRepo": _Fill(FountainUpgradeFillRepo, lambda one: (int(one.water), int(one.index)),
+                                 lambda row, at: (int(row.get("group", 0)), int(row.get("index", 0))),
+                                 {"dollarCurve": "curve"}),
+}
+
+
+def _fill_curves(source: Source, repository: str, row: dict[str, Any], at: int,
+                 held: dict[str, dict[tuple[int, ...], Any]]) -> dict[str, dict[str, Any]]:
+    """The row's curves from its system's fill repository, by mark."""
+    fill = FILLS.get(repository)
+    if fill is None:
+        return {}
+    if repository not in held:
+        held[repository] = {fill.fill_key(one): one for one in source.repo(fill.repository).as_list}
+    found = held[repository].get(fill.row_key(row, at))
+    out = {}
+    for mark, field in fill.marks.items():
+        drawn = fitted_curve(getattr(found, field, None)) if found is not None else None
+        if drawn is not None:
+            out[mark] = drawn
+    return out
+
+
 def _curve(system: System, row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
     """The row's per-level curve: a scaling, or a number a level.
 
@@ -271,6 +327,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     rows = _rows(source, {one.repository for one in feeds})
     places = {repo: {key: at for at, key in enumerate(held)} for repo, held in rows.items()}
     drawn: dict[_Bonus, dict[str, Any]] = {}
+    fills: dict[str, dict[tuple[int, ...], Any]] = {}
     for bonus in feeds:
         row = rows.get(bonus.repository, {}).get(bonus.key, {})
         system = systems.get(bonus.repository, System(bonus.repository, bonus.repository))
@@ -292,6 +349,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         made = _curve(system, row, bonus.slot)
         if made is not None:
             entry["curve"] = made
+        entry.update(_fill_curves(source, bonus.repository, row,
+                                  places.get(bonus.repository, {}).get(bonus.key, 0), fills))
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount
