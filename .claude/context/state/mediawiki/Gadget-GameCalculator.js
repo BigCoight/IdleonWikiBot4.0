@@ -43,7 +43,8 @@
  *    game writes bits: floored on its ladder, in the colour it is counted in;
  *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), a fill of kind
  *    addRising (the game's add with an x2) as x1 * level + x2 * level * (level + 1) / 2,
- *    and every kind counts from the level plus data-offset; a fill counting something
+ *    a fill of kind charm as a Sneaking charm's stat, min(x1 + x2 L / (50 + L), x2) +
+ *    x2 L / (900 + L), and every kind counts from the level plus data-offset; a fill counting something
  *    other than the level computes from its row's box where the row's data-gt-counter
  *    names the same thing (a card's tier); a fill with data-form="down" computes
  *    rounded down (a value the game floors).
@@ -1287,6 +1288,11 @@
 			case 'intervalAdd':
 				// idleon.wiki: x1 + 1 per x2 levels, the game's intervalAdd.
 				value = 'intervaladd(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 1 ) + ')';
+				break;
+			case 'charm':
+				// idleon.wiki: a Sneaking charm's stat, min(x1 + x2 L / (50 + L), x2) + x2 L / (900 + L).
+				value = 'min(' + number( 'x1', 0 ) + ' + ' + number( 'x2', 0 ) + ' * ' + level + ' / (50 + ' + level + '), ' +
+					number( 'x2', 0 ) + ') + ' + number( 'x2', 0 ) + ' * ' + level + ' / (900 + ' + level + ')';
 				break;
 			case 'addRising':
 				// idleon.wiki: the game's add with an x2: x1 a level, and x2 more each level after.
