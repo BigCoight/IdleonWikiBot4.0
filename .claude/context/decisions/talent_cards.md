@@ -78,3 +78,36 @@ The maintainer asked for these in this task:
   the Max values on `Data:Talent notes` leave the notes page.
 - **Every tab drawn**: Infinilyte, Spiritual Monk and Special Talent 5 have tabs
   and no `TalentTable` call.
+
+## 8. Max levels from every talent book
+
+A talent has no maximum level of its own in the game: a talent book sets it,
+written `3` + the talent's id + the level (`3617150` is Studious Quester at
+150). The maintainer chose a repository of every talent book (2026-10-05): the
+talent, the level or its range, and the source (quest rewards, drop tables,
+books the game's code grants, the Liquid Shop's and the Flurbo Shop's random
+books). A card shows the highest level a book gives and the game's sources; the
+Special Talents' Max and Source leave `Data:Talent notes`. The three class
+talents raised by other talents (Fist of Rage, Quickness Boots, Book of the
+Wise) and the Talent Library's player-dependent caps stay notes.
+
+## 9. The special tabs turn into cards together
+
+The four Special Talent tabs share one page. A special tab is held while any
+special tab holds a mark `Module:PerLevel` cannot fill, so the page never mixes
+cards and blocks.
+
+## 10. A note is a line under the text
+
+Note is a labelled line under the description, drawn only on a card that has
+one; Source stays at the foot. (Measured: at the foot, 13 of Barbarian's 15
+cards read "Note —".) This supersedes the Note half of decision 5.
+
+## 11. A narrow five-across card wraps its head
+
+Measured on the sandbox: a card a fifth of the page wide holds its picture,
+name and level box on one line only at 1920 px (261 px cards). At 1600 px 29 of
+58 boxes ran past their card, and at 1440 px and below nearly all of them did,
+with the page scrolling sideways at 1280, 1024 and 900 px. With the head
+allowed to wrap, the box sits under the name: 0 past their card from 1920 px to
+900 px, five to a row kept. At 375 px the cards are one to a row, 361 px wide.

@@ -314,6 +314,13 @@
 	.gt-across-5 .gt-list {
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 	}
+
+	/* A card a fifth of the page wide is too narrow for its picture, name and
+	   level box on one line below about 1900 px: the box wraps under the name. */
+	.gt-across-5 .gt-head {
+		flex-wrap: wrap;
+		row-gap: 4px;
+	}
 }
 
 .gt-body {
