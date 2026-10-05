@@ -12,9 +12,10 @@ Writes, each only if missing or on the revision read just before:
 - `User:BigCoight/sandbox/Talent Cards/Changes`: every changed line of each
   live page a later go would write, red and green.
 
-Without --write it prints the plan and writes nothing.
+Without --write it prints the plan and writes nothing. ``--only <title>``
+(repeatable) writes only the pages named.
 
-    python .claude/scratch/W37/sandbox_pass.py [--write]
+    python .claude/scratch/W37/sandbox_pass.py [--write] [--only <title>]...
 """
 
 from __future__ import annotations
@@ -172,6 +173,11 @@ def main() -> int:
     if "--write" not in sys.argv:
         print("plan only; the texts are under sandbox/")
         return 0
+    only = [sys.argv[at + 1] for at, arg in enumerate(sys.argv) if arg == "--only"]
+    if only:
+        unknown = set(only) - {title for title, _, _ in pages}
+        assert not unknown, unknown
+        pages = [page for page in pages if page[0] in only]
     w.log_in(*upload.credentials(None, None))
     for title, text, model in pages:
         if revision(w, title) != before[title]:

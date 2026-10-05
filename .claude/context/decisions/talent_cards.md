@@ -111,3 +111,17 @@ name and level box on one line only at 1920 px (261 px cards). At 1600 px 29 of
 with the page scrolling sideways at 1280, 1024 and 900 px. With the head
 allowed to wrap, the box sits under the name: 0 past their card from 1920 px to
 900 px, five to a row kept. At 375 px the cards are one to a row, 361 px wide.
+
+## 12. Pictures named by the data; the empty tabs left; one switch
+
+- **A talent's picture is named by the talent data** (the maintainer,
+  2026-10-05): the wiki's own file where one holds the game's picture, found
+  by SHA-1, else the game's picture uploaded in the wiki's naming with its own
+  go. Today `Teleki'net'ic Logs.png` is missing (the wiki holds
+  `Teleki'Net'Ic_Logs.png`) and `Agi Again.png` has no file.
+- **Infinilyte, Spiritual Monk and Special Talent 5 are left** until the game
+  names their talents; 1.22 fills only "C" and "Special53".
+- **The live switch waits for the talent books**: `Module:Talent`,
+  `Module:GameTable`, `Template:GameTable/styles.css` and then
+  `Template:TalentTable` are published once the cards carry the game's max
+  levels and sources, in one switch.
