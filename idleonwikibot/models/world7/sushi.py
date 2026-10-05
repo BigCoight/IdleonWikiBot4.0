@@ -86,6 +86,11 @@ class SushiStationUpgrade(BonusCurved):
     #: no place, and 0 for a table that has no order at all.
     display_order: Count = 0
 
+    #: What the screen fills the text's ``$`` with at each level, where it
+    #: computes it from the level (its fill repository); None where it reads
+    #: the player's state or writes no ``$``.
+    dollar_curve: LevelCurve | None = None
+
     class Meta:
         width = 6
         match_on = "name"

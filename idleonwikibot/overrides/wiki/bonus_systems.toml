@@ -20,7 +20,14 @@
 #                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
 #   icon       = "item"                  # "item": {{ItemDisplay|<name>}}, the
 #                                        #   wiki's own picture and link
-#   curve      = "scaling"               # the row's per-level scaling, for
+#   curve      = "bonusCurve"            # the row's curve as its repository holds
+#                                        #   it (`BonusCurved.bonus_curve`); "a,b"
+#                                        #   picks by slot, "a@field,b@field" by the
+#                                        #   text the term reads (a god's passive or
+#                                        #   blessing). A scaling or a number a level
+#                                        #   is still read, for the
+#   dollar     = "dollarCurve"           # the curve `$` stands for (a fill's)
+#   (curve, formerly)                    # the row's per-level scaling, for
 #                                        #   {N per level}; "[]" takes the slot's;
 #                                        #   "a,b" picks by slot; a number is
 #                                        #   that much a level
@@ -117,8 +124,8 @@ repository = "TalentRepo"
 system = "Talents"
 page = "Talents"
 case = "title"
-curve = "detail.first"
-second = "detail.second"
+curve = "detail.bonusCurve"
+second = "detail.secondCurve"
 picture = "{name}.png"
 family = "Talents"
 
@@ -135,6 +142,8 @@ family = "World 2"
 repository = "CompassUpgradeRepo"
 system = "Compass"
 page = "Compass"
+curve = "bonusCurve"
+dollar = "dollarCurve"
 picture = "Compass {name}.png"
 family = "World 7"
 
@@ -221,6 +230,7 @@ repository = "ExoticMarketUpgradeRepo"
 system = "Exotic Market"
 page = "Farming"
 case = "title"
+curve = "bonusCurve"
 family = "World 6"
 
 [[system]]
@@ -301,6 +311,7 @@ family = "World 5"
 repository = "WorshipPrayerRepo"
 system = "Prayers"
 page = "Prayers"
+curve = "bonusCurve,curseCurve"
 picture = "{name}.png"
 family = "World 3"
 
@@ -313,6 +324,7 @@ mark = "}"
 mark_where = "kind=gemstone"
 counter = "gem"
 fixed = "bonusValue"
+curve = "bonusCurve"
 picture = "{name}.png"
 family = "World 6"
 
@@ -344,6 +356,7 @@ repository = "SushiStationUpgradeRepo"
 system = "Sushi Station"
 page = "Sushi Station"
 curve = "bonusCurve"
+dollar = "dollarCurve"
 family = "World 7"
 
 [[system]]
@@ -351,6 +364,7 @@ repository = "LegendTalentRepo"
 system = "Legend Talents"
 page = "Legend Talents"
 curve = "bonusCurve"
+dollar = "dollarCurve"
 picture = "{name}.png"
 family = "Talents"
 
@@ -358,6 +372,7 @@ family = "Talents"
 repository = "GamingPaletteRepo"
 system = "Gaming Palette"
 page = "Gaming"
+curve = "bonusCurve"
 family = "World 5"
 
 [[system]]
@@ -380,6 +395,7 @@ repository = "MonumentRewardRepo"
 system = "Monuments"
 page = "The Caverns"
 name = "{monumentName} Monument"
+curve = "bonusCurve"
 picture = "{monumentName} Monument Icon.png"
 family = "World 5"
 
@@ -409,6 +425,7 @@ family = "World 6"
 repository = "FarmingLandRankUpgradeRepo"
 system = "Land Ranks"
 page = "Farming"
+curve = "bonusCurve"
 family = "World 6"
 
 [[system]]
@@ -439,7 +456,8 @@ system = "Family Bonuses"
 page = "Family bonus"
 name = "{name} Family Bonus"
 case = "title"
-curve = "familyScaling"
+curve = "bonusCurve"
+second = "secondCurve"
 family = "Talents"
 
 [[system]]
@@ -462,6 +480,7 @@ repository = "HoleMeasurementRepo"
 system = "Measurements"
 page = "The Caverns"
 name = "Measurement"
+curve = "bonusCurve"
 family = "World 5"
 
 [[system]]
@@ -498,6 +517,7 @@ repository = "MineheadUpgradeRepo"
 system = "Minehead"
 page = "Minehead"
 curve = "bonusCurve"
+dollar = "dollarCurve"
 family = "World 7"
 
 [[system]]
@@ -541,6 +561,7 @@ family = "World 5"
 repository = "DivinityGodRepo"
 system = "Divinity"
 page = "Divinity"
+curve = "passiveCurve@passiveBonus,blessingCurve@blessingBonus"
 picture = "{name}.png"
 family = "World 5"
 
@@ -570,6 +591,7 @@ family = "World 6"
 repository = "ConstructionShrineRepo"
 system = "Shrines"
 page = "Construction"
+curve = "bonusCurve"
 picture = "{name}.png"
 family = "World 3"
 
@@ -577,6 +599,7 @@ family = "World 3"
 repository = "BigFishBonusRepo"
 system = "Big Fish"
 page = ""
+curve = "bonusCurve"
 family = "World 7"
 
 [[system]]
@@ -663,6 +686,7 @@ repository = "CoralKidUpgradeRepo"
 system = "Coral Kid"
 page = "Coral Reef"
 name = "Coral Kid"
+curve = "bonus.bonusCurve"
 family = "World 7"
 
 [[system]]
@@ -753,6 +777,7 @@ repository = "RoyalStatueRepo"
 system = "Royal Statues"
 page = "Royal Guardian"
 name = "Royal Statue"
+curve = "bonusCurve"
 family = "World 7"
 
 [[system]]

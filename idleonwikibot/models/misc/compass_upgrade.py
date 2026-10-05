@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class CompassUpgrade(Model):
+class CompassUpgrade(BonusCurved):
     """An upgrade, and which of the compass's five groups it belongs to.
 
     ``group`` is not on the row. Five `RANDOlist` entries hold the indices of
@@ -40,6 +40,11 @@ class CompassUpgrade(Model):
 
     #: The group's name, or empty for the 8 in none.
     group: str = ""
+
+    #: What the screen fills the text's ``$`` with at each level, where it
+    #: computes it from the level (its fill repository); None where it reads
+    #: the player's state or writes no ``$``.
+    dollar_curve: LevelCurve | None = None
 
     class Meta:
         width = 12

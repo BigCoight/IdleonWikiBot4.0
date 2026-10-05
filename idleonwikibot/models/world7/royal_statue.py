@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class RoyalStatue(Model):
+class RoyalStatue(BonusCurved):
     """A Royal Statue of the Armory: what it boosts, how its bonus grows, and what it takes.
 
     Read from entries 40, 41, 42 of the ragged ``Research`` list, in step, with
@@ -48,3 +48,7 @@ class RoyalStatue(Model):
 
     def render(self) -> str:
         return self.name or str(self.description)
+
+    def own_curve(self) -> LevelCurve | None:
+        """``base + per × (level − 1)``; its ``}`` is one plus that over 100."""
+        return LevelCurve.per_level(self.bonus_per_level, self.base_bonus - self.bonus_per_level)

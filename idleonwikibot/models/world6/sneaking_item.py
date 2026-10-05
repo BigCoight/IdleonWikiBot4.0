@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
@@ -127,7 +128,7 @@ class SneakingPristineCharm(SneakingItem):
     bonus: DisplayText = column(5)
 
 
-class SneakingGemstone(SneakingItem):
+class SneakingGemstone(SneakingItem, BonusCurved):
     """A gemstone, whose bonus rises towards a ceiling with the count owned."""
 
     #: The hue of the sparkles drawn when the gemstone is used.

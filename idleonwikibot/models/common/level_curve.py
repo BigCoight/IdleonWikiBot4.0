@@ -155,10 +155,18 @@ class BonusCurved(Model):
         super().model_post_init(context)
         if self.bonus_curve is None:
             self.bonus_curve = self.own_curve()
+        for key, made in self.other_curves().items():
+            if getattr(self, key) is None:
+                setattr(self, key, made)
 
     def own_curve(self) -> LevelCurve | None:
         """The curve the row's own columns give; None where they give none."""
         return None
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The curves of the row's other marks (a talent's ``}``, a prayer's
+        curse), by the field each is held in."""
+        return {}
 
 
 def _snap(value: float, figures: int = 10) -> float:

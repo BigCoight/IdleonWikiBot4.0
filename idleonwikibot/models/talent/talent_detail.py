@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import DisplayText
 
@@ -11,7 +11,7 @@ from idleonwikibot.models.types import DisplayText
 NO_FORMULA = "txt"
 
 
-class TalentDetail(Model):
+class TalentDetail(BonusCurved):
     """One talent as the talent table itself has it, keyed by the game's id.
 
     The name comes from ``TalentIconNames`` rather than ``TalentNamesLANG``: the
@@ -65,3 +65,16 @@ class TalentDetail(Model):
 
     def render(self) -> str:
         return self.name
+
+    #: What the text's ``}`` is at each level: the second scaling.
+    second_curve: LevelCurve | None = None
+
+    def own_curve(self) -> LevelCurve | None:
+        """The first scaling, what the text's ``{`` is."""
+        return LevelCurve.of(self.first)
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The curves of the row's other marks, by field."""
+        return {
+            "second_curve": LevelCurve.of(self.second),
+        }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
 
 
 class MineheadUpgradeRepo(Repository[SushiStationUpgrade]):
@@ -18,6 +19,8 @@ class MineheadUpgradeRepo(Repository[SushiStationUpgrade]):
     sections = ("MineheadUPG",)
     category = "Worlds/7"
 
+    fills: MineheadUpgradeFillRepo
+
     def build(self) -> None:
         for index, row in enumerate(self.section()):
             try:
@@ -26,3 +29,13 @@ class MineheadUpgradeRepo(Repository[SushiStationUpgrade]):
                 self.version.problem(f"MineheadUPG row {index}: {error}")
                 continue
             self.add(str(upgrade.name), upgrade)
+        self._fills()
+
+    def _fills(self) -> None:
+        """Each row's curves from the Minehead screen's fills, joined by its place among the keyed rows."""
+        held = {int(one.row): one for one in self.fills.as_list}
+        for at, one in enumerate(self.by_key.values()):
+            found = held.get(at)
+            if found is None:
+                continue
+            one.dollar_curve = found.curve

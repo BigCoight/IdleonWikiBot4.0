@@ -29,14 +29,9 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
-from types import SimpleNamespace
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.big_fish import HALF as BIG_FISH_HALF
-from idleonwikibot.core.wiki.subjects.caverns.monuments import DECAYS_FROM
-from idleonwikibot.core.wiki.subjects.coral_reef import _kid_curve as kid_curve
-from idleonwikibot.core.wiki.subjects.farming import exotic_curve
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
@@ -48,20 +43,12 @@ from idleonwikibot.core.wiki.subjects.shared import (
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
-from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
-from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
 )
-from idleonwikibot.repos.world6.sneaking_rules_repo import ONLY as SNEAKING_RULES
-from idleonwikibot.repos.world6.sneaking_rules_repo import SneakingRulesRepo
-from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
-from idleonwikibot.repos.world7.minehead_upgrade_fill_repo import MineheadUpgradeFillRepo
-from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
 
 
 @dataclass(frozen=True, slots=True)
@@ -105,6 +92,9 @@ class System:
     brace: str = ""
     #: Where ``mark`` and ``brace`` hold for some rows only: ``field=value``.
     mark_where: str = ""
+    #: The row's curve for ``$`` where its screen computes one from the level
+    #: (``dollar_curve``, from the system's fill repository).
+    dollar: str = ""
     #: The effect's words where the row holds them in pieces: ``{field}`` from
     #: the row, ``{#a}`` the amount's mark. "" takes the game's text as it is.
     text: str = ""
@@ -200,139 +190,6 @@ def _number(value: Any) -> float | None:
     return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
 
 
-def _prayer_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A prayer's bonus (slot 0) or curse (slot 1): ``round(q × max(1, 1 + (level − 1)/10))``
-    over ``PrayerInfo[i][3 + slot]`` (``prayersReal``): ``0.9q + q/10`` a level."""
-    q = _number(row.get("curseQuantityPerLevel" if slot == 1 else "baseQuantity"))
-    return curve("add", per=round(q / 10, 10), base=round(q * 0.9, 10)) if q else None
-
-
-def _exotic_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """An Exotic Market upgrade, as ``Module:Farming`` draws it (``exotic_curve``)."""
-    value = _number(row.get("bonusValue"))
-    return exotic_curve(value, row.get("diminishing") == 1) if value else None
-
-
-def _land_rank_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A land rank upgrade: the value a level, or ``most × value × level ÷ (half + level)``
-    where the game's code gives the curve (``core.extract.farming_rules``)."""
-    value, most, half = (_number(row.get(key)) for key in ("value", "curveMost", "curveHalf"))
-    if not value:
-        return None
-    if most is None or half is None:
-        return curve("add", per=value)
-    return curve("decay", x1=round(most * value, 10), x2=half)
-
-
-def _statue_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A royal statue's ``base + per × (level − 1)``; its ``}`` is one plus that over 100."""
-    base, per = _number(row.get("baseBonus")), _number(row.get("bonusPerLevel"))
-    if base is None or not per:
-        return None
-    return curve("add", per=per, base=round(base - per, 10))
-
-
-def _shrine_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A shrine's ``(level − 1) × increment + base`` (``Shrine``, over ``ShrineInfo``)."""
-    base, per = _number(row.get("baseBonus")), _number(row.get("increment"))
-    if base is None or not per:
-        return None
-    return curve("add", per=per, base=round(base - per, 10))
-
-
-def _palette_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A Gaming palette colour, as ``Module:Gaming`` draws it (``palette_curve``): its
-    value a level, or ``value × level ÷ (decay_half + level)`` for a decay colour."""
-    value = _number(row.get("bonusValue"))
-    rule = source.repo(GamingPaletteRuleRepo).by_key.get(PALETTE_RULE)
-    if not value or rule is None:
-        return None
-    if int(row.get("usesDecay") or 0):
-        return curve("decay", x1=value, x2=float(rule.decay_half))
-    return curve("add", per=value)
-
-
-def _big_fish_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A piece of the Big Fish's advice: ``max × level ÷ (HALF + level)``
-    (``Spelunk("BigFishBonuses")``, as ``Module:BigFish`` draws it)."""
-    most = _number(row.get("maxBonus"))
-    return curve("decay", x1=most, x2=BIG_FISH_HALF) if most else None
-
-
-def _monument_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A monument reward (``MonumentROGbonuses``): its value a level below
-    ``DECAYS_FROM``, else ``0.1 × ceil(level ÷ (250 + level) × 10 × value)``,
-    drawn without the tenth's rounding."""
-    value = _number(row.get("value"))
-    if not value:
-        return None
-    if value >= DECAYS_FROM:
-        return curve("decay", x1=value, x2=MONUMENT_HALF)
-    return curve("add", per=value)
-
-
-def _measurement_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A measurement's base bonus (``Holes("MeasurementBaseBonus")``):
-    ``base × level ÷ (100 + level)`` where it approaches its cap, else ``base`` a
-    level. The measured stat's multiplier is the player's progress, not a level."""
-    base = _number(row.get("baseBonus"))
-    if not base:
-        return None
-    if row.get("approachesCap"):
-        return curve("decay", x1=base, x2=MEASUREMENT_HALF)
-    return curve("add", per=base)
-
-
-def _coral_kid_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A Coral Kid upgrade, as ``Module:CoralReef`` draws it (``_kid_curve``)."""
-    bonus = row.get("bonus")
-    if not isinstance(bonus, dict):
-        return None
-    return kid_curve(SimpleNamespace(**bonus))
-
-
-def _gemstone_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A gemstone: ``base + scale × n ÷ (half + n)`` for ``n`` collected
-    (``Ninja("GemstoneBonus")``), as ``Module:Sneaking`` fills its ``}``."""
-    base, scale = _number(row.get("baseValue")), _number(row.get("scale"))
-    rules = source.repo(SneakingRulesRepo).by_key.get(SNEAKING_RULES)
-    if row.get("kind") != "gemstone" or base is None or not scale or rules is None:
-        return None
-    return curve("decay", x1=scale, x2=float(rules.gem_half), base=base)
-
-
-def _divinity_curve(row: dict[str, Any], slot: int | None, source: Source, text: str) -> dict[str, Any] | None:
-    """A god's passive, ``passiveMax × level ÷ (60 + level)`` over the divinity
-    level (``Divinity("DivMinorBonus")``), or its blessing, ``blessingPerLevel``
-    a blessing level (``Divinity("BlesssBonus")``); told apart by the text read."""
-    if text == row.get("passiveBonus"):
-        most = _number(row.get("passiveMax"))
-        return curve("decay", x1=most, x2=DIVINITY_HALF) if most else None
-    if text == row.get("blessingBonus"):
-        per = _number(row.get("blessingPerLevel"))
-        return curve("add", per=per) if per else None
-    return None
-
-
-#: The systems whose curve is the game's rule over several fields of the row.
-#: Each belongs on the repository as one field; until then it is put together
-#: here, once (`.claude`-side residue lists them).
-CURVE_RULES: dict[str, Callable[[dict[str, Any], int | None, Source, str], dict[str, Any] | None]] = {
-    "BigFishBonusRepo": _big_fish_curve,
-    "ConstructionShrineRepo": _shrine_curve,
-    "DivinityGodRepo": _divinity_curve,
-    "SneakingItemRepo": _gemstone_curve,
-    "CoralKidUpgradeRepo": _coral_kid_curve,
-    "HoleMeasurementRepo": _measurement_curve,
-    "MonumentRewardRepo": _monument_curve,
-    "GamingPaletteRepo": _palette_curve,
-    "WorshipPrayerRepo": _prayer_curve,
-    "ExoticMarketUpgradeRepo": _exotic_curve,
-    "FarmingLandRankUpgradeRepo": _land_rank_curve,
-    "RoyalStatueRepo": _statue_curve,
-}
-
-
 @dataclass(frozen=True, slots=True)
 class _Fill:
     """Where a system's screen fills are held: the fill repository, how a fill
@@ -350,14 +207,6 @@ class _Fill:
 #: them (`subjects/windwalker.py`, `legend_talents.py`, `minehead.py`,
 #: `sushi_station.py`, `caverns/workshop.py`).
 FILLS: dict[str, _Fill] = {
-    "CompassUpgradeRepo": _Fill(CompassUpgradeFillRepo, lambda one: (int(one.index),),
-                                lambda row, at: (at,), {"curve": "bonus", "dollarCurve": "dollar"}),
-    "LegendTalentRepo": _Fill(LegendTalentFillRepo, lambda one: (int(one.index),),
-                              lambda row, at: (at,), {"dollarCurve": "curve"}),
-    "MineheadUpgradeRepo": _Fill(MineheadUpgradeFillRepo, lambda one: (int(one.row),),
-                                 lambda row, at: (at,), {"dollarCurve": "curve"}),
-    "SushiStationUpgradeRepo": _Fill(SushiUpgradeFillsRepo, lambda one: (int(one.row),),
-                                     lambda row, at: (at,), {"dollarCurve": "curve"}),
     "FountainUpgradeRepo": _Fill(FountainUpgradeFillRepo, lambda one: (int(one.water), int(one.index)),
                                  lambda row, at: (int(row.get("group", 0)), int(row.get("index", 0))),
                                  {"dollarCurve": "curve"}),
@@ -387,16 +236,17 @@ def _curve(system: System, row: dict[str, Any], slot: int | None,
 
     ``a,b`` picks the path by the slot (a talent's first or second scaling).
     """
-    rule = CURVE_RULES.get(system.repository)
-    if rule is not None and source is not None:
-        ruled = rule(row, slot, source, text)
-        if ruled is not None and system.counter != "level":
-            ruled["counter"] = system.counter
-        return ruled
     paths = [one.strip() for one in system.curve.split(",") if one.strip()]
     if not paths:
         return None
-    path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
+    if all("@" in one for one in paths):
+        # The curve of the mark whose text the term reads (a god's passive or blessing).
+        picked = [one.split("@")[0] for one in paths if row.get(one.split("@")[1]) == text]
+        if not picked:
+            return None
+        path = picked[0]
+    else:
+        path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
     found = _field(row, path, slot)
     # The repository's own curve for the row (``BonusCurved.bonus_curve``).
     if isinstance(found, dict) and "kind" in found:
@@ -504,6 +354,11 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             other = _curve(System(system.repository, system.system, curve=system.second), row, bonus.slot)
             if other is not None:
                 entry["secondCurve"] = other
+        dollar = _field(row, system.dollar, bonus.slot) if system.dollar else None
+        if isinstance(dollar, dict) and "kind" in dollar:
+            drawn_dollar = fitted_curve(LevelCurve.model_validate(dollar))
+            if drawn_dollar is not None:
+                entry["dollarCurve"] = drawn_dollar
         entry.update(_fill_curves(source, bonus.repository, row,
                                   places.get(bonus.repository, {}).get(bonus.key, 0), fills))
         amount = _field(row, system.amount, bonus.slot) if system.amount else None

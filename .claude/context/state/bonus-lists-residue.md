@@ -2,32 +2,25 @@
 
 Items the bonus lists leave open. Each names what reopens it and who acts.
 
-## The repositories should store each bonus's curve
+## The repositories hold each bonus's curve (done)
 
-`Module:Bonuses/data.json` draws a row's level calculator from a curve. Where
-the repository holds only the pieces (a per-level number, a base, a rule the
-game applies to them), `core/wiki/subjects/bonuses.py` puts them together. The
-curve is game data and belongs on the repository row, as `Scaling` or a curve
-field, so every subject reads one value. Owner: the Architect (repositories).
+Each system's row holds `bonus_curve` (`BonusCurved`, `models/common/level_curve.py`),
+with `second_curve`, `curse_curve`, `passive_curve`/`blessing_curve` and
+`dollar_curve` where a row has more than one mark. 45 models build it from their own
+columns or a game constant; `SneakingItemRepo`, `GamingPaletteRepo`,
+`CompassUpgradeRepo`, `LegendTalentRepo`, `MineheadUpgradeRepo` and
+`SushiStationUpgradeRepo` set it from the rule or fill repository beside them.
+`Module:Bonuses/data.json` reads only these fields.
 
-| Repository | What the game does with it | Read in the bundle |
-| --- | --- | --- |
-| `WorshipPrayerRepo` | bonus `round(PrayerInfo[i][3] × max(1, 1 + (level − 1)/10))`; the curse the same over `[4]`, which the model calls `curse_quantity_per_level` though it is the curse's base | `prayersReal` |
-| `SpelunkingUpgradeRepo` | `SpelunkUpg[t][4] × level` | `Spelunk("ShopUpgBonus")` |
-| `JarCollectibleRepo` | `level × HolesInfo[67][t]`'s second field `× (1 + LegendPTS_bonus(29)/100)` | `Holes2("JarCollectibleBonus")` |
-| `ZenithMarketUpgradeRepo` | `floor(ZenithMarket[t][4] × level)` | `Spelunk("ZenithMarketBonus")` |
-| `RoyalStatueRepo` | `base + per × (level − 1)`, its `}` one plus that over 100 | `subjects/royal_guardian.py` `_multiplier` |
-| `ExoticMarketUpgradeRepo` | `bonusValue` a level, or `bonusValue × level ÷ (EXOTIC_HALF + level)` where `diminishing` is 1 | `subjects/farming.py` `exotic_curve` |
-| `ArcadeBonusRepo` | its `scaling` read as `add`, `decay` or `intervalAdd`, any other kind none | `subjects/arcade.py` `_arcade_curve` |
-| `FarmingLandRankUpgradeRepo` | the value a level, or `most × value × level ÷ (half + level)` | `curve_most`, `curve_half` |
-| `CookingMealRepo` | `level × MealINFO[r][2]` (`bonusQty`), times the meal multipliers | `TalentCalc(-6)` |
-| `GrimoireUpgradeRepo`, `TesseractUpgradeRepo` | `level × GrimoireUpg[t][5]` / `ArcaneUpg[t][5]` (`value`), times other bonuses | `Summoning("GrimoireUpgBonus")`, `ArcaneType("ArcaneUpgBonus")` |
-| `SneakingUpgradeRepo` | `level × NinjaUpg[t][5]` (`bonusPerLevel`); four upgrades add an account term | `Ninja` upgrade bonus |
+| Left as it is | Why |
+| --- | --- |
+| `FountainUpgradeRepo`'s `$` | its fill repository reads `FountainUpgradeRepo` itself; the bonus subject joins the fill for `$` |
 
-## Module:PerLevel has no notation for two of the game's scalings
+## Module:PerLevel's two missing scalings (written, not yet published)
 
-The lists leave these rows' marks unfilled. Owner: whoever owns `Module:PerLevel`
-and `subjects/shared.py` `scaling_curve`.
+`LevelCurve` holds them (`addRising`, and `reduce` as a falling `add`), the list
+draws them, and `Module:PerLevel` writes them in the worktree; the gadget's
+`addRising` is a build (`.claude/scratch/W32/build_gadget.py`) the maintainer installs.
 
 | Scaling | The game's value at level L (`ArbitraryCode5Inputs`) | Rows |
 | --- | --- | --- |

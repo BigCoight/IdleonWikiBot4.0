@@ -460,3 +460,31 @@ def test_places_on_1_22(extracted: Callable[..., Version]) -> None:
     kills = {one.id: one for one in repo.require("ArbitraryCode.KillPerKill").places}
     assert {"maps 50-100", "maps 300-350", "maps 0-300"} <= set(kills)
     assert not any(one.replaces for one in kills.values())
+
+
+def test_a_curve_is_the_games_scaling() -> None:
+    from idleonwikibot.models.common.level_curve import LevelCurve
+    from idleonwikibot.models.formula import evaluate
+
+    # The game's add with an x2, and reduce, at three levels.
+    rising = LevelCurve.of_scaling("add", 1, 0.02)
+    assert rising is not None and rising.kind == "addRising"
+    assert all(abs(rising.at(level) - evaluate("add", 1, 0.02, level)) < 1e-9 for level in (1, 10, 100))
+    falling = LevelCurve.of_scaling("reduce", 600, 2)
+    assert falling is not None and falling.at(10) == 580
+
+
+def test_the_repositories_hold_the_bonus_curves(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.base import Loader
+    from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
+    from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
+    from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
+
+    loader = Loader.for_version(extracted("1.22"))
+    prayer = loader.get(WorshipPrayerRepo).as_list[1]
+    # prayersReal: round(q * max(1, 1 + (level - 1) / 10)).
+    assert prayer.bonus_curve is not None and prayer.curse_curve is not None
+    assert abs(prayer.bonus_curve.at(11) - prayer.base_quantity * 2) < 1e-9
+    gem = loader.get(SneakingItemRepo).by_key["NjGem0"]
+    assert gem.bonus_curve is not None and gem.bonus_curve.kind == "decay"
+    assert all(one.bonus_curve is not None for one in loader.get(CompassUpgradeRepo).as_list)

@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, held
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.base import held
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText
 
 
-class GameClass(Model):
+class GameClass(BonusCurved):
     """A class: what it gives the family and the account, and what it becomes.
 
     Four tables describe the classes between them. They are joined by class
@@ -53,3 +54,16 @@ class GameClass(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    #: What the family bonus's ``}`` is at each level.
+    second_curve: LevelCurve | None = None
+
+    def own_curve(self) -> LevelCurve | None:
+        """``FormatBonuses(level, func, x1, x2)`` over the family scaling."""
+        return LevelCurve.of(self.family_scaling)
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The curves of the row's other marks, by field."""
+        return {
+            "second_curve": LevelCurve.of(self.second_family_scaling),
+        }

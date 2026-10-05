@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from typing import ClassVar
+
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class DivinityGod(Model):
+class DivinityGod(BonusCurved):
     """A god: its two bonuses, its blessing, and where it sits on the map.
 
     ``bonus_index`` points at another row of the same section, which is where
@@ -40,3 +42,19 @@ class DivinityGod(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    #: The divinity level a passive is half grown at (``60 + level``).
+    PASSIVE_HALF: ClassVar[int] = 60
+
+    #: The passive at each divinity level: ``passiveMax × level ÷ (60 + level)`` (``DivMinorBonus``).
+    passive_curve: LevelCurve | None = None
+
+    #: The blessing at each blessing level: ``blessingPerLevel`` a level (``BlesssBonus``).
+    blessing_curve: LevelCurve | None = None
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The curves of the row's other marks, by field."""
+        return {
+            "passive_curve": LevelCurve.decayed(self.passive_max, self.PASSIVE_HALF),
+            "blessing_curve": LevelCurve.per_level(self.blessing_per_level),
+        }
