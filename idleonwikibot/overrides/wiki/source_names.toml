@@ -1,10 +1,14 @@
-# What the wiki calls a drop source the game leaves unnamed, and its page.
+# What the wiki calls a source the game leaves unnamed, and its page.
 #
 # A drop table the game reaches from its own code rather than from a monster
 # has no name in the game: `GiantMobzz69` is the table a giant monster rolls
 # when it dies (`GenerateMonsterDrops(1, "GiantMobzz69")` in the kill branch).
-# The item subject publishes such a source unnamed unless it is listed here;
-# the name and page are the wiki's, used only on the wiki.
+# A dungeon is only a number to the game (`Dungon()` answers 1 to 3); each is
+# matched to its wiki page by its boss, which the kill function tests in that
+# dungeon's branch: Grandfrogger (frogGR) in 1, Snakenhotep (snakeZ) in 2,
+# Glaciaxus (iceBossZ) in 3. The item subject publishes such a source unnamed
+# unless it is listed here; the name and page are the wiki's, used only on the
+# wiki.
 #
 # ## An entry
 #
@@ -21,3 +25,18 @@
 reference = "GiantMobzz69"
 name = "Giant Monsters"
 page = "Giant Monsters"
+
+[[source]]
+reference = "Dungeon1"
+name = "Grandfrog's Gazebo"
+page = "Dungeons/Grandfrog's Gazebo"
+
+[[source]]
+reference = "Dungeon2"
+name = "Crypt of Snakenhotep"
+page = "Dungeons/Crypt of Snakenhotep"
+
+[[source]]
+reference = "Dungeon3"
+name = "Glacial Basement"
+page = "Dungeons/Glacial Basement"

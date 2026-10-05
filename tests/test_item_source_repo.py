@@ -281,6 +281,10 @@ def _repo() -> ItemSourceRepo:
     repo.box_drops = _Rows(  # type: ignore[assignment]
         {"drop": SimpleNamespace(item="Quest109", tokens=[])}
     )
+    repo.dungeon_kills = _Rows(  # type: ignore[assignment]
+        {"1": SimpleNamespace(dungeon=1, monsters=["frogP"], items=["DungeonA1"])}
+    )
+    repo.cards_held = _Rows({"X0": SimpleNamespace(monster="frogP")})  # type: ignore[assignment]
     repo.stacks = _Rows(  # type: ignore[assignment]
         {"GemP25:ObolHyper0": SimpleNamespace(stack="GemP25", item="ObolHyper0", chance=0.25)}
     )
@@ -354,6 +358,7 @@ ROUTES = (
     ("_ability_drops", "overrides/tables/ability_drops.toml"),
     ("_loot_dice", "DungeonKeychainBonusRepo"),
     ("_event_box_drops", "EventBoxDropRepo"),
+    ("_dungeon_kills", "DungeonKillRepo"),
 )
 
 

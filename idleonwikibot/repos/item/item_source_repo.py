@@ -36,10 +36,12 @@ from idleonwikibot.models.item.item_source import ItemSource, ItemSources
 from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
 )
+from idleonwikibot.repos.dungeons.dungeon_kill_repo import DungeonKillRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
@@ -191,6 +193,8 @@ class ItemSourceRepo(Repository[ItemSources]):
     stacks: ObolStackRepo | None
     totems: WorshipTotemRepo | None
     box_drops: EventBoxDropRepo | None
+    dungeon_kills: DungeonKillRepo | None
+    cards_held: CardRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -216,6 +220,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._harvests(found)
         self._trapping(found)
         self._worship(found)
+        self._dungeon_kills(found)
         self._forge(found)
         self._obol_combining(found)
         self._shops(found)
@@ -430,6 +435,10 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _trapping(self, found: dict[str, list[ItemSource]]) -> None:
         if self.critters is not None:
             drops.trapping(self.critters, self._item, found)
+
+    def _dungeon_kills(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.dungeon_kills is not None and self.cards_held is not None:
+            drops.dungeon_kills(self.dungeon_kills, self.cards_held, found)
 
     def _liquid_shop(self, found: dict[str, list[ItemSource]]) -> None:
         if self.liquid_rewards is not None and self.liquid_purchases is not None:

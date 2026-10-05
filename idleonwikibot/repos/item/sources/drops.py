@@ -19,6 +19,8 @@ from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
+    from idleonwikibot.repos.card.card_repo import CardRepo
+    from idleonwikibot.repos.dungeons.dungeon_kill_repo import DungeonKillRepo
     from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
     from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
     from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
@@ -239,5 +241,41 @@ def trapping(critters: TrappingCritterRepo, item: Namer, found: Found) -> None:
                     name=name,
                     named_by=SourceNamedBy.Row,
                     origin="TrappingCritterRepo",
+                )
+            )
+
+
+#: How the game names a dungeon in a source's reference: ``Dungeon`` and the
+#: number `Dungon()` answers, as its own code writes ``DungAction("Dungeon3")``.
+DUNGEON = "Dungeon"
+
+
+def dungeon_kills(kills: DungeonKillRepo, cards: CardRepo, found: Found) -> None:
+    """What a dungeon's kills drop, and each of its monsters' cards, by dungeon.
+
+    `DungeonKillRepo` gives each dungeon's monsters and the items its branch of
+    the kill function drops. A monster's card is the card `CardRepo` gives it,
+    or a harder variant's: a variant is its monster's id with a number after it
+    (``frogGR2``), and its card falls in the same dungeon. Referenced by the
+    dungeon (``Dungeon1``) and unnamed: the game has no name for a dungeon
+    beyond its number.
+    """
+    by_monster: dict[str, list[str]] = {}
+    for key, card in cards.items():
+        by_monster.setdefault(str(card.monster), []).append(f"Cards{key}")
+    for dungeon in kills.as_list:
+        reference = f"{DUNGEON}{int(dungeon.dungeon)}"
+        given = list(dungeon.items)
+        for monster, held in by_monster.items():
+            base = monster.rstrip("0123456789")
+            if monster in dungeon.monsters or (base != monster and base in dungeon.monsters):
+                given += held
+        for item in dict.fromkeys(given):
+            found[item].append(
+                ItemSource(
+                    kind=SourceKind.Dungeon,
+                    reference=reference,
+                    named_by=SourceNamedBy.Unnamed,
+                    origin="DungeonKillRepo",
                 )
             )
