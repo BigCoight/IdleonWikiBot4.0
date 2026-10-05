@@ -49,3 +49,8 @@ evidence = "list=allimages prefix WIS, 2026-10-05; File:Wis_Wumbo.png is missing
 talent = "Experience Booster"
 file = "Just_EXP.png"
 evidence = "list=allimages&aisha1 of the game's UISkillIcon for Experience Booster, 2026-10-05: the wiki holds the same bytes as Just_EXP.png"
+
+[[picture]]
+talent = "'str'ess Tested Garb"
+file = "'Str'Ess_Tested_Garb.png"
+evidence = "list=allimages prefix 'Str, 2026-10-05; File:'str'ess_Tested_Garb.png is missing"
