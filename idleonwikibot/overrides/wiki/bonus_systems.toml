@@ -32,6 +32,12 @@
 #   fixed      = "bonusValue"            # a fixed amount (no level): `{` is the
 #                                        #   number, `}` one plus it over 100
 #   fixed_raw  = true                    #   ...or both marks the number as it is
+#   tiers      = "a,b,c"                 # the amount at each tier, where it grows by
+#                                        #   tier and not by level: `{` reads (a/b/c)
+#   mark       = "}"                     # the mark the curve fills as its value,
+#                                        #   where it is not `{`
+#   brace      = "+"                     # what `{` reads where it is not a fill
+#   mark_where = "kind=gemstone"         # mark and brace for these rows only
 #   strip      = "*{&"                   # marks in the text that are display marks
 #                                        #   and not fills (an achievement's reward)
 #   counter    = "tier"                  # what the curve grows with, where not a level
@@ -302,6 +308,11 @@ family = "World 3"
 repository = "SneakingItemRepo"
 system = "Sneaking"
 page = "Sneaking"
+brace = "+"
+mark = "}"
+mark_where = "kind=gemstone"
+counter = "gem"
+fixed = "bonusValue"
 picture = "{name}.png"
 family = "World 6"
 
@@ -359,6 +370,8 @@ family = "World 7"
 repository = "SailingArtifactRepo"
 system = "Artifacts"
 page = "Sailing"
+fixed = "qtyBonus"
+fixed_raw = true
 picture = "{name}.png"
 family = "World 5"
 
@@ -549,6 +562,8 @@ repository = "EmperorBonusRepo"
 system = "Emperor"
 page = "Emperor"
 name = "Emperor Bonus"
+curve = "value"
+counter = "award"
 family = "World 6"
 
 [[system]]
@@ -716,6 +731,7 @@ repository = "AlchemySigilRepo"
 system = "Sigils"
 page = "Alchemy"
 case = "title"
+tiers = "unlockBonus,boostBonus,level2Bonus,level3Bonus,level4Bonus"
 picture = "{name} Sigil.png"
 family = "World 2"
 

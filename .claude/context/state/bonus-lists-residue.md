@@ -42,3 +42,22 @@ none for it; the lists read it themselves.
 | System | What the marks are |
 | --- | --- |
 | Achievements | reward texts carry `*`, `{` and `&` as display marks ("*{3% Class EXP bonus &for all characters"); the amount is fixed, so no curve. The lists should show them as the game's achievement screen does. |
+
+## Marks the game fills from the player's progress
+
+These rows' `{`, `}` or `$` stand for a total the game reads from the save (a
+count, points, discoveries), not a level, so no curve draws them; the lists
+leave the mark as the game's text has it. A calculator for them would take
+that count as its input. 59 rows on 1.22:
+
+| System | What fills the mark |
+| --- | --- |
+| The Caverns (16) | the building's running total ("Total Bonus: {x") |
+| Card Sets (10) | `Cards[3]`, the set's total from the stars held |
+| Crop Scientist (9) | crops discovered |
+| Summoning win bonuses (8) | wins in each circuit |
+| Gambit (6) | powers of 10 of the gambit points |
+| Tome (3), Gaming Superbits (3), Laboratory (3), an Elixir (1) | tome points, spelunk discoveries, the lab's own counts |
+
+Measurements also multiply their base by the measured stat's progress; the
+lists draw the base by level only.

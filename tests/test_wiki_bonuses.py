@@ -205,3 +205,12 @@ def test_a_fixed_amount_and_display_marks(page: dict[str, Any]) -> None:
     assert jewels and all(one.get("fixedRaw") for one in jewels if "fixed" in one)
     achievements = [one for one in page["bonuses"].values() if one.get("system") == "Achievements"]
     assert achievements and not any(mark in one.get("text", "") for one in achievements for mark in "*{&")
+
+
+def test_tiers_gemstones_and_gods(page: dict[str, Any]) -> None:
+    assert page["bonuses"]["Big Muscle"]["tiers"] == [10.0, 20.0, 40.0, 100.0, 200.0]
+    gem = page["bonuses"]["Aquamarine"]
+    assert gem["brace"] == "+" and gem["secondCurve"]["kind"] == "decay"
+    # A pristine charm is fixed, and does not take the gemstones' `+`.
+    assert "brace" not in page["bonuses"]["Gumball Necklace"]
+    assert page["bonuses"]["Arctis (Skill EXP)"]["curve"]["kind"] == "decay"

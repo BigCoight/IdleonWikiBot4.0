@@ -79,6 +79,14 @@ local function textCell(bonus)
         fill['{'] = PerLevel.text(bonus.curve)
         fill['}'] = PerLevel.text(bonus.curve, 'multi')
     end
+    -- A row that grows by tier reads every tier's amount, as Module:Alchemy writes a sigil's.
+    if bonus.tiers then
+        local each = {}
+        for at, one in ipairs(bonus.tiers) do each[at] = string.format('%.10g', one) end
+        fill['{'] = '(' .. table.concat(each, '/') .. ')'
+    end
+    -- What `{` reads where it is not a fill (a gemstone's `+`).
+    if bonus.brace then fill['{'] = bonus.brace end
     -- A row with a second curve of its own fills `}` from it (a talent's second scaling).
     if bonus.secondCurve then fill['}'] = PerLevel.text(bonus.secondCurve) end
     -- A fixed amount: `{` is the number, `}` one plus it over 100 (or the number
