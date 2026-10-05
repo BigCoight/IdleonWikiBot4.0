@@ -14,6 +14,7 @@ import re
 import sys
 
 sys.path.insert(0, ".")
+from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 w = Wiki(DEFAULT_API)
@@ -39,16 +40,28 @@ def scan(html: str) -> dict[str, int]:
 
 def render(title: str, text: str) -> str:
     got = w._call({"action": "parse", "format": "json", "title": title, "text": text,
-                   "contentmodel": "wikitext", "prop": "text", "disablelimitreport": 1,
+                   "contentmodel": "wikitext", "prop": "text", "disablelimitreport": "1",
                    "templatesandboxtitle": "Module:Trapping", "templatesandboxtext": LUA,
                    "templatesandboxcontentmodel": "Scribunto"}, post=True)
-    return got["parse"]["text"]["*"]
+    return str(got["parse"]["text"]["*"])
+
+
+def live(title: str) -> str:
+    """A page's wikitext; empty for a page that does not exist."""
+    return w.read(title) or ""
+
+
+def log_in() -> None:
+    """Log in as the bot, from the maintainer's credentials file."""
+    name, password = upload.credentials(None, None)
+    assert name and password, "no credentials"
+    w.log_in(name, password)
 
 
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[sys.argv.index("--html") + 1]) if "--html" in sys.argv else None
     for title in HAND_PAGES + OTHERS:
-        html = render(title, converted(title, w.read(title)))
+        html = render(title, converted(title, live(title)))
         tables = re.findall(r'<table class="wikitable sortable gt-table.*?</table>', html, re.S)
         rows = sum(t.count("<tr") - 1 for t in tables)
         print(f"{title}: tables {len(tables)}, tier rows {rows}, {scan(html)}")

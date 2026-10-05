@@ -19,9 +19,10 @@ import sys
 sys.argv, go = sys.argv[:1], "--go" in sys.argv
 sys.path.insert(0, ".")
 sys.path.insert(0, ".claude/scratch")
-from w39_render import HAND_PAGES, converted, scan  # noqa: E402
+from typing import Any  # noqa: E402
 
-from idleonwikibot.core.wiki import upload  # noqa: E402
+from w39_render import HAND_PAGES, converted, log_in, scan  # noqa: E402
+
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 BOX = "User:BigCoight/sandbox/Trap Data/"
@@ -33,14 +34,14 @@ LUA = pathlib.Path("wiki/Module_Trapping.lua").read_text(encoding="utf-8")
 w = Wiki(DEFAULT_API)
 
 
-def revision(title: str) -> dict | None:
+def revision(title: str) -> dict[str, Any] | None:
     got = w._call({"action": "query", "prop": "revisions", "titles": title, "rvprop": "ids|user", "rvlimit": "1"})
     page = next(iter(got["query"]["pages"].values()))
     return page["revisions"][0] if "revisions" in page else None
 
 
 live = {t: w.read(t) or "" for t in [LIVE_MODULE, *HAND_PAGES]}
-revisions = {t: revision(t) for t in live}
+revisions = {t: revision(t) or {} for t in live}
 
 pages = {
     BOX + "Cardboard Traps": "{{#invoke:Trapping/sandbox|item|item=TrapBoxSet1}}\n",
@@ -86,7 +87,7 @@ if __name__ == "__main__":
         print("\nnothing was sent. Pass --go to send it.")
         raise SystemExit(0)
 
-    w.log_in(*upload.credentials(None, None))
+    log_in()
     if draft_now is not None and draft_now["user"] != "BigCoight":
         raise SystemExit(f"{DRAFT_TITLE} was edited by {draft_now['user']}: nothing was sent")
     w.edit(DRAFT_TITLE, LUA, "Trap box tiers drawn as a sortable table (draft)")
